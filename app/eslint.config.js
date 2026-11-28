@@ -52,7 +52,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['vite.config.ts', 'eslint.config.js', 'tests/**/*.ts', 'src/**/*.test.ts'],
+    files: ['vite.config.ts', 'eslint.config.js', 'scripts/**/*.ts', 'tests/**/*.ts', 'src/**/*.test.ts'],
     languageOptions: { globals: globals.node },
   },
   prettier,
