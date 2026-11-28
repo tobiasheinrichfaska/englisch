@@ -2,6 +2,7 @@
 # exactly (stunden/, app/src/daten/), the MP3 list must belong to the current texts (a new text without
 # its MP3 fails `npm test`), lint, unit tests, build and browser checks. WebKit runs on Linux: the
 # Windows Server runner never finishes an MP3 (no audio device), and its WebKit has no WebRTC.
+# After all checks a push to main publishes to the live area, a push to test to the test area.
 name: Tests
 
 on:
@@ -15,7 +16,8 @@ permissions:
 
 concurrency:
   group: tests-${{ github.ref }}
-  cancel-in-progress: true
+  # a newer push to a branch must never cut off a publication that is running
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   pruefen:
@@ -106,3 +108,59 @@ jobs:
           path: .tmp/e2e-*.png
           retention-days: 14
           if-no-files-found: ignore
+
+  # Publishing, only for pushes to main and test: this job builds without any secret ...
+  paket:
+    name: Paket zum Veröffentlichen
+    needs: [pruefen, webkit]
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/test')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - run: npm ci
+        working-directory: app
+      - run: npm run build
+        working-directory: app
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app
+          path: app/dist
+          retention-days: 3
+          if-no-files-found: error
+
+  # ... and this one holds the password of one storage zone and runs only our own script, no dependencies.
+  veroeffentlichen:
+    name: Veröffentlichen
+    needs: paket
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: ${{ github.ref_name == 'main' && 'live' || 'test' }}
+    concurrency:
+      group: veroeffentlichen-${{ github.ref_name }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            app/scripts
+            app/src/build
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: app
+          path: paket
+      - name: Hochladen und nachlesen
+        env:
+          BUNNY_ZONE: ${{ vars.BUNNY_ZONE }}
+          BUNNY_ADRESSE: ${{ secrets.BUNNY_ADRESSE }}
+          BUNNY_STORAGE_PASSWORT: ${{ secrets.BUNNY_STORAGE_PASSWORT }}
+        run: node app/scripts/veroeffentlichen.ts paket
