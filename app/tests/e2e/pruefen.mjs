@@ -929,7 +929,7 @@ async function tonBeitritt(engine, pruefe) {
 
   const ipad = await neu();
   await ipad.addInitScript(({ rate, samples }) => {
-    navigator.mediaDevices.getUserMedia = async (wunsch) => {
+    const stattdessen = async (wunsch) => {
       if (!wunsch.audio) throw new DOMException('no camera here', 'NotFoundError');
       const ctx = new AudioContext();
       await ctx.resume();
@@ -944,6 +944,9 @@ async function tonBeitritt(engine, pruefe) {
       window.__mikrofon = ziel.stream;
       return ziel.stream;
     };
+    // A plain assignment does not stick in WebKit: the real (missing) microphone would be asked.
+    Object.defineProperty(MediaDevices.prototype, 'getUserMedia', { configurable: true, writable: true, value: stattdessen });
+    Object.defineProperty(navigator.mediaDevices, 'getUserMedia', { configurable: true, writable: true, value: stattdessen });
   }, ton);
   await ipad.goto(NETZ_SEITE);
   await ipad.waitForTimeout(500);
@@ -953,7 +956,11 @@ async function tonBeitritt(engine, pruefe) {
   await ipad.getByRole('button', { name: '🎤 Mit dem Mikrofon hören' }).click({ timeout: 10000 });
   const beginn = Date.now();
   const gehoert = await ipad.getByRole('img', { name: 'Antwort' }).waitFor({ timeout: 30000 }).then(() => true, () => false);
-  pruefe('Ton: das iPad hört die Einladung vom Lehrergerät und zeigt seine Antwort', gehoert, `${Math.round((Date.now() - beginn) / 100) / 10} s`);
+  // On failure say what the page showed (nothing heard, noise only, some parts, an error) and what the
+  // recording graph did — WebKit on Linux has no way to be tried at a desk.
+  const gezeigt = gehoert ? '' : ` – ${(await ipad.locator('[role=status], [role=alert]').allTextContents()).join(' | ').slice(0, 300)}`
+    + ` – Mikrofon-Spuren: ${await ipad.evaluate(() => window.__mikrofon?.getTracks().map((t) => t.readyState).join(',') ?? 'keine')}`;
+  pruefe('Ton: das iPad hört die Einladung vom Lehrergerät und zeigt seine Antwort', gehoert, `${Math.round((Date.now() - beginn) / 100) / 10} s${gezeigt}`);
   if (gehoert) {
     await gastgeber.getByTestId('antwort-eingabe').fill(await ipad.getByTestId('antwort-text').inputValue());
     await gastgeber.getByRole('button', { name: 'Verbinden' }).click();
