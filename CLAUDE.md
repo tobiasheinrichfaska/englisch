@@ -22,7 +22,12 @@ devices.
    merges into `main`** — a session never does, even with green checks.
 5. After a release `main` and `test` hold the same state; a fix goes the same way.
 
-Automatic publishing is not set up yet (Known Limitations).
+Publishing is part of the workflow `.github/workflows/tests.yml`: after all checks of a push to `test` or
+`main`, job `paket` builds (no secret) and job `veroeffentlichen` uploads with the password of that one
+storage zone (environment `test` or `live`: secrets `BUNNY_STORAGE_PASSWORT` and `BUNNY_ADRESSE`, variable
+`BUNNY_ZONE`; job runs no dependencies). Only changed files go up, `sw.js` and then `index.html` last,
+nothing is deleted, and the result is read back. To publish again: run the workflow by hand on that branch.
+The test area has no login.
 
 ## Rules
 
@@ -61,6 +66,7 @@ its MODEL_CARD (some need a credit, some are non-commercial).
 | `tests/` | pytest for generator and tools |
 | `app/src/logic/` | Exercises, shared round, navigation, network codes, sound modem (pure) |
 | `app/src/io/` | Storage, WebRTC, camera, microphone, audio |
+| `app/src/build/`, `app/scripts/` | Build steps (CSP), icons, publishing (`veroeffentlichen.ts`) |
 | `app/src/ui/` | React |
 | `app/public/vorlesen/` | One MP3 per text read aloud |
 | `app/tests/` | vitest and the browser checks (`tests/e2e/pruefen.mjs`) |
@@ -73,7 +79,9 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
 
 ## Known Limitations
 
-- Automatic publishing (live and test) and the branch protection are not set up yet.
+- Publishing deletes nothing: files of older versions stay in the storage until removed by hand.
+- A publication replaces the page of an open lesson at the next reload.
+- The branch protection forces pull requests with green checks, it cannot tell who clicks merge.
 - `docs/data-model.html` and `docs/` in general are missing.
 - The hosting must send `Permissions-Policy: camera=(self), microphone=(self)` for camera and microphone.
 - Joining by sound is untried on real devices; the answer of a joining iPad is still a QR code for the
