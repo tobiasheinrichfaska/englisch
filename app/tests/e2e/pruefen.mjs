@@ -929,7 +929,7 @@ async function tonBeitritt(engine, pruefe) {
 
   const ipad = await neu();
   await ipad.addInitScript(({ rate, samples }) => {
-    navigator.mediaDevices.getUserMedia = async (wunsch) => {
+    const stattdessen = async (wunsch) => {
       if (!wunsch.audio) throw new DOMException('no camera here', 'NotFoundError');
       const ctx = new AudioContext();
       await ctx.resume();
@@ -944,6 +944,9 @@ async function tonBeitritt(engine, pruefe) {
       window.__mikrofon = ziel.stream;
       return ziel.stream;
     };
+    // A plain assignment does not stick in WebKit: the real (missing) microphone would be asked.
+    Object.defineProperty(MediaDevices.prototype, 'getUserMedia', { configurable: true, writable: true, value: stattdessen });
+    Object.defineProperty(navigator.mediaDevices, 'getUserMedia', { configurable: true, writable: true, value: stattdessen });
   }, ton);
   await ipad.goto(NETZ_SEITE);
   await ipad.waitForTimeout(500);
