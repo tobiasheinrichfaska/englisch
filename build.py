@@ -1,0 +1,103 @@
+"""Build every lesson (data/lessons/) into stunden/<file>.html, and the app data.
+
+Usage: python build.py            # validate + build all
+       python build.py --check    # validate only
+"""
+
+import json
+import sys
+from pathlib import Path
+
+from src.logic.app_export import app_daten, sprechtexte, validate_menu
+from src.logic.lesson import duplicate_errors, resolve_vocab, validate_lesson
+from src.render.html_page import render_lesson
+
+ROOT = Path(__file__).parent
+DATA = ROOT / "data"
+OUT = ROOT / "stunden"
+APP_MENU = DATA / "app.json"
+APP_OUT = ROOT / "app" / "src" / "daten" / "uebungen.json"
+# Every text the app reads aloud — input of tools/vorlesen.py (the MP3 files).
+APP_TEXTE = ROOT / "app" / "src" / "daten" / "sprechtexte.json"
+
+
+def load_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_vocab_store() -> dict[str, dict]:
+    sets = [load_json(p) for p in sorted((DATA / "vocab").glob("*.json"))]
+    return {s["id"]: s for s in sets}
+
+
+def load_app_inhalte() -> dict[str, dict]:
+    """Content of the app's own exercises: data/app/<name>.json by name."""
+    return {p.stem: load_json(p) for p in sorted((DATA / "app").glob("*.json"))}
+
+
+def load_geschichten(ordner: Path = DATA / "app") -> dict[str, dict]:
+    """The app's story and conversation files by name: <ordner>/geschichten/<id>.json (levels of
+    „Geschichten“, some with choices) and <ordner>/gespraeche/<id>.json (levels of „Gespräche“). Both share
+    one name space — a story and a conversation of the same name are refused, never one silently replaced."""
+    dateien = [*sorted((ordner / "geschichten").glob("*.json")), *sorted((ordner / "gespraeche").glob("*.json"))]
+    alle: dict[str, dict] = {}
+    for p in dateien:
+        if p.stem in alle:
+            raise ValueError(f"a story and a conversation are both named '{p.stem}' — rename one of them")
+        alle[p.stem] = load_json(p)
+    return alle
+
+
+def load_documents(store: dict[str, dict]) -> list[dict]:
+    """All lessons with vocab references resolved (an unknown reference becomes an `_error` entry)."""
+    docs = []
+    for path in sorted((DATA / "lessons").glob("*.json")):
+        doc = load_json(path)
+        try:
+            docs.append(resolve_vocab(doc, store))
+        except KeyError as exc:
+            docs.append(dict(doc, _error=f"unknown vocab set {exc}"))
+    return docs
+
+
+def main(argv: list[str]) -> int:
+    sys.stdout.reconfigure(encoding="utf-8")  # umlauts in Git Bash / piped output
+    docs = load_documents(load_vocab_store())
+    failed = False
+    for doc in docs:
+        for err in ([doc["_error"]] if "_error" in doc else validate_lesson(doc)):
+            print(f"FEHLER {doc.get('id', '?')}: {err}")
+            failed = True
+    for err in duplicate_errors(docs):
+        print(f"FEHLER: {err}")
+        failed = True
+    menu = load_json(APP_MENU)
+    by_id = {d["id"]: d for d in docs}
+    vocab = load_vocab_store()
+    inhalte = load_app_inhalte()
+    geschichten = load_geschichten()
+    for err in validate_menu(menu, by_id, vocab, inhalte, geschichten):
+        print(f"FEHLER {APP_MENU.name}: {err}")
+        failed = True
+    if failed:
+        return 1
+    if "--check" in argv:
+        print(f"OK: {len(docs)} Dokument(e) und das App-Menü gültig")
+        return 0
+    OUT.mkdir(exist_ok=True)
+    for doc in docs:
+        target = OUT / f"{doc['file']}.html"
+        target.write_text(render_lesson(doc), encoding="utf-8", newline="\n")
+        print(f"geschrieben: {target.relative_to(ROOT)}")
+    APP_OUT.parent.mkdir(parents=True, exist_ok=True)
+    daten = app_daten(menu, by_id, vocab, inhalte, geschichten)
+    APP_OUT.write_text(json.dumps(daten, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"geschrieben: {APP_OUT.relative_to(ROOT)}")
+    texte = sprechtexte(daten)
+    APP_TEXTE.write_text(json.dumps(texte, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"geschrieben: {APP_TEXTE.relative_to(ROOT)} ({len(texte)} Sprechtexte)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,256 @@
+{
+  "titel": "Can=Kann I=ich help=helfen you?=dir?",
+  "rollen": { "A": "🧑‍🍳", "B": "🙋" },
+  "start": "start",
+  "schritte": [
+    {
+      "id": "start",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Hello!=Hallo! Can=Kann I=ich help=helfen you?=dir?", "ziel": "hilfe" },
+        { "text": "Hi!=Hi! Do=Tust you=du want=wollen an=ein ice_cream?=Eis?", "ziel": "eis-frage" }
+      ]
+    },
+    {
+      "id": "hilfe",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes,=Ja, please.=bitte. A=Ein chocolate=Schokoladen ice_cream,=Eis, please.=bitte.", "ziel": "schoko" },
+        { "text": "Yes,=Ja, please.=bitte. An=Einen orange=Orangen juice,=Saft, please.=bitte.", "ziel": "saft" },
+        { "text": "Hello!=Hallo! What=Was ice_cream=Eis do=tut you=ihr have?=haben?", "ziel": "sorten" }
+      ]
+    },
+    {
+      "id": "eis-frage",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes,=Ja, please!=bitte! A=Ein banana=Bananen ice_cream.=Eis.", "ziel": "banane" },
+        { "text": "No,=Nein, thank=danke you.=dir. I=Ich am=bin thirsty.=durstig.", "ziel": "durst" }
+      ]
+    },
+    {
+      "id": "schoko",
+      "rolle": "A",
+      "optionen": [
+        { "text": "A=Ein big=großes or=oder a=ein small=kleines ice_cream?=Eis?", "ziel": "groesse" },
+        { "text": "Sorry,=Entschuldigung, we=wir have=haben no=keine chocolate.=Schokolade.", "ziel": "keine" }
+      ]
+    },
+    {
+      "id": "saft",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Here=Hier you=du are.=bist. That=Das is=ist one=ein pound.=Pfund.", "ziel": "zahlen" },
+        { "text": "A=Einen big=großen or=oder a=einen small=kleinen juice?=Saft?", "ziel": "groesse" }
+      ]
+    },
+    {
+      "id": "sorten",
+      "rolle": "A",
+      "optionen": [
+        { "text": "We=Wir have=haben vanilla=Vanille and=und orange.=Orange.", "ziel": "auswahl" },
+        { "text": "We=Wir have=haben ten!=zehn! Look=Schau at=an the=das picture.=Bild.", "ziel": "bild" }
+      ]
+    },
+    {
+      "id": "banane",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Here=Hier you=du are.=bist. That=Das is=ist two=zwei pounds.=Pfund.", "ziel": "zahlen" },
+        { "text": "Sorry,=Entschuldigung, we=wir have=haben no=keine banana.=Banane.", "ziel": "keine" }
+      ]
+    },
+    {
+      "id": "durst",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Do=Tust you=du want=wollen water=Wasser or=oder juice?=Saft?", "ziel": "wasser-saft" },
+        { "text": "We=Wir have=haben orange=Orangen juice=Saft and=und apple=Apfel juice.=Saft.", "ziel": "saefte" }
+      ]
+    },
+    {
+      "id": "groesse",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Big,=Groß, please!=bitte!", "ziel": "gross" },
+        { "text": "Small,=Klein, please.=bitte.", "ziel": "klein" }
+      ]
+    },
+    {
+      "id": "keine",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Oh=Oh no!=nein! What=Was do=tut you=ihr have?=haben?", "ziel": "sorten" },
+        { "text": "OK.=OK. Vanilla,=Vanille, please.=bitte.", "ziel": "vanille" }
+      ]
+    },
+    {
+      "id": "zahlen",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Here=Hier you=du are.=bist.", "ziel": "danke" },
+        { "text": "Oh=Oh no!=nein! Where=Wo is=ist my=mein money?=Geld?", "ziel": "geld" }
+      ]
+    },
+    {
+      "id": "auswahl",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Vanilla,=Vanille, please.=bitte.", "ziel": "vanille" },
+        { "text": "Vanilla=Vanille and=und orange,=Orange, please!=bitte!", "ziel": "zwei" }
+      ]
+    },
+    {
+      "id": "bild",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Wow!=Wow! The=Das green=grüne ice_cream,=Eis, please!=bitte!", "ziel": "gruen" },
+        { "text": "Hmm.=Hmm. Vanilla,=Vanille, please.=bitte.", "ziel": "vanille" }
+      ]
+    },
+    {
+      "id": "wasser-saft",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Water,=Wasser, please.=bitte.", "ziel": "wasser" },
+        { "text": "Juice,=Saft, please.=bitte.", "ziel": "saft" }
+      ]
+    },
+    {
+      "id": "saefte",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Apple=Apfel juice,=Saft, please.=bitte.", "ziel": "saft" },
+        { "text": "Hmm.=Hmm. Water,=Wasser, please.=bitte.", "ziel": "wasser" }
+      ]
+    },
+    {
+      "id": "gross",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Here=Hier you=du are.=bist. That=Das is=ist three=drei pounds.=Pfund.", "ziel": "zahlen" },
+        { "text": "Here=Hier you=du are.=bist. It=Es is=ist free=gratis today!=heute!", "ziel": "gratis" }
+      ]
+    },
+    {
+      "id": "klein",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Here=Hier you=du are.=bist. That=Das is=ist one=ein pound.=Pfund.", "ziel": "zahlen" },
+        { "text": "Here=Hier you=du are.=bist. That=Das is=ist five=fünf pounds!=Pfund!", "ziel": "teuer" }
+      ]
+    },
+    {
+      "id": "vanille",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Here=Hier you=du are.=bist. That=Das is=ist two=zwei pounds.=Pfund.", "ziel": "zahlen" },
+        { "text": "Here=Hier you=du are.=bist. That=Das is=ist ten=zehn pounds!=Pfund!", "ziel": "teuer" }
+      ]
+    },
+    {
+      "id": "zwei",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Here=Hier you=du are.=bist. That=Das is=ist three=drei pounds.=Pfund.", "ziel": "zahlen" },
+        { "text": "Two=Zwei ice_creams?=Eis? That=Das is=ist ten=zehn pounds!=Pfund!", "ziel": "teuer" }
+      ]
+    },
+    {
+      "id": "gruen",
+      "rolle": "A",
+      "optionen": [
+        { "text": "That=Das is=ist apple=Apfel ice_cream.=Eis. Two=Zwei pounds,=Pfund, please.=bitte.", "ziel": "zahlen" },
+        { "text": "Green?=Grün? That=Das is=ist fish=Fisch ice_cream!=Eis!", "ziel": "fisch" }
+      ]
+    },
+    {
+      "id": "wasser",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Here=Hier you=du are.=bist. Water=Wasser is=ist free.=gratis.", "ziel": "gratis" },
+        { "text": "A=Ein big=großes or=oder a=ein small=kleines water?=Wasser?", "ziel": "groesse" }
+      ]
+    },
+    {
+      "id": "danke",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Thank=Danke you!=dir! Goodbye!=Tschüss!", "ziel": "tschuess" },
+        { "text": "Thank=Danke you!=dir! Have=Hab a=einen nice=schönen day!=Tag!", "ziel": "schoenen-tag" }
+      ]
+    },
+    {
+      "id": "geld",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Is=Ist it=es in=in your=deiner bag?=Tasche?", "ziel": "tasche" },
+        { "text": "No=Kein problem!=Problem! It=Es is=ist free=gratis today.=heute.", "ziel": "gratis" }
+      ]
+    },
+    {
+      "id": "fisch",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Fish?=Fisch? Yuck!=Igitt!", "ziel": "igitt" },
+        { "text": "So=So cool!=cool! Fish=Fisch ice_cream,=Eis, please!=bitte!", "ziel": "mutig" }
+      ]
+    },
+    {
+      "id": "gratis",
+      "rolle": "B",
+      "optionen": [
+        { "text": "So=So cool!=cool! Thank=Danke you!=dir!" },
+        { "text": "Wow,=Wow, thank=danke you!=dir! Goodbye!=Tschüss!" }
+      ]
+    },
+    {
+      "id": "teuer",
+      "rolle": "B",
+      "optionen": [
+        { "text": "What?=Was? Oh=Oh no!=nein!" },
+        { "text": "Hmm.=Hmm. OK,=OK, here=hier you=du are.=bist." }
+      ]
+    },
+    {
+      "id": "tasche",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes!=Ja! Here=Hier you=du are.=bist." },
+        { "text": "Yes,=Ja, it=es is!=ist! Thank=Danke you!=dir!" }
+      ]
+    },
+    {
+      "id": "tschuess",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Goodbye!=Tschüss!" },
+        { "text": "Bye!=Tschüss! See=Sehe you!=dich!" }
+      ]
+    },
+    {
+      "id": "schoenen-tag",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Thank=Danke you!=dir! You=Du too!=auch!" },
+        { "text": "Thank=Danke you!=dir! Goodbye!=Tschüss!" }
+      ]
+    },
+    {
+      "id": "igitt",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! No,=Nein, it=es is=ist apple!=Apfel!" },
+        { "text": "Ha=Ha ha!=ha! Vanilla=Vanille is=ist good=gut too.=auch." }
+      ]
+    },
+    {
+      "id": "mutig",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! It=Es is=ist apple=Apfel ice_cream!=Eis!" },
+        { "text": "Here=Hier you=du are!=bist! It=Es is=ist free=gratis today!=heute!" }
+      ]
+    }
+  ]
+}

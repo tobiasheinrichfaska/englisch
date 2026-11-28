@@ -1,0 +1,24 @@
+{
+  "plus-minus": [
+    { "name": "Zahlen 1 bis 5", "a": [1, 5], "b": [1, 5] },
+    { "name": "Bis 10, auch mit null", "a": [0, 10], "b": [0, 10], "min": 1, "max": 10, "auswahl": 30 },
+    { "name": "Bis 20, ohne Zehnerübergang", "a": [11, 18], "b": [1, 8], "max": 19, "uebergang": false, "auswahl": 30 },
+    { "name": "Bis 20, mit Zehnerübergang", "a": [2, 9], "b": [2, 9], "min": 11, "auswahl": 30 },
+    { "name": "Zehnerzahlen bis 100", "a": [10, 90], "b": [10, 90], "schritt": 10, "max": 100, "auswahl": 30 },
+    { "name": "Bis 100, ohne Übergang", "a": [11, 87], "b": [11, 87], "max": 99, "uebergang": false, "auswahl": 30 },
+    { "name": "Bis 100, mit Übergang", "a": [11, 89], "b": [11, 89], "max": 100, "uebergang": true, "auswahl": 30 },
+    { "name": "Hunderterzahlen bis 1000", "a": [100, 900], "b": [100, 900], "schritt": 100, "max": 1000, "auswahl": 30 },
+    { "name": "Hunderter und Zehner, ohne Übergang", "a": [110, 890], "b": [10, 90], "schritt": 10, "max": 990, "uebergang": false, "auswahl": 30 },
+    { "name": "Hunderter und Zehner, mit Übergang", "a": [110, 890], "b": [10, 90], "schritt": 10, "max": 990, "uebergang": true, "auswahl": 30 }
+  ],
+  "mal-geteilt": [
+    { "name": "Zahlen 1 bis 5", "a": [1, 5], "b": [1, 5] },
+    { "name": "Einer-, Zweier- und Zehnerreihe", "a": [1, 10], "reihen": [1, 2, 10] },
+    { "name": "Fünferreihe", "a": [1, 10], "reihen": [5] },
+    { "name": "Dreier- und Viererreihe", "a": [1, 10], "reihen": [3, 4] },
+    { "name": "Sechser- und Siebenerreihe", "a": [1, 10], "reihen": [6, 7] },
+    { "name": "Achter- und Neunerreihe", "a": [1, 10], "reihen": [8, 9] },
+    { "name": "Das ganze Einmaleins", "a": [1, 10], "b": [1, 10], "auswahl": 40 },
+    { "name": "Zahlen 11 bis 20 mit 2 bis 5", "a": [11, 20], "reihen": [2, 3, 4, 5], "max": 100, "auswahl": 40 }
+  ]
+}

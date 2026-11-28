@@ -1,0 +1,51 @@
+{
+  "titel": "A=Ein Picnic=Picknick in=in the=dem Park=Park",
+  "start": "picknick",
+  "szenen": [
+    {
+      "id": "picknick",
+      "zeilen": [
+        { "text": "It=Es is=ist a=ein sunny=sonniger day.=Tag.", "bild": "☀️" },
+        { "text": "Mia=Mia and=und Tom=Tom go=gehen to=zu the=dem park.=Park." },
+        { "text": "They=Sie sit=sitzen under=unter a=einem big=großen tree.=Baum.", "bild": "🌳" },
+        { "text": "They=Sie have=haben a=ein picnic.=Picknick.", "bild": "🧺" },
+        { "text": "Mia=Mia has=hat six=sechs apples.=Äpfel.", "bild": "🍎" },
+        { "text": "Tom=Tom has=hat a=eine banana=Banane and=und orange=Orange juice.=Saft." },
+        { "text": "Tom=Tom likes=mag bananas.=Bananen. Mia=Mia likes=mag apples.=Äpfel." },
+        { "text": "They=Sie eat=essen and=und drink.=trinken. Yummy!=Lecker!" },
+        { "text": "Then=Dann they=sie play=spielen with=mit a=einem ball.=Ball.", "bild": "⚽" },
+        { "text": "Tom=Tom kicks=schießt the=den ball=Ball to=zu Mia.=Mia." },
+        { "text": "Mia=Mia kicks=schießt the=den ball=Ball to=zu Tom.=Tom." },
+        { "text": "Tom=Tom has=hat the=den ball.=Ball. He=Er runs.=rennt." },
+        { "text": "Mia=Mia runs=rennt too.=auch. Run,=Renn, Mia,=Mia, run!=renn!" },
+        { "text": "But=Aber then=dann a=ein dog=Hund runs=rennt to=zu the=dem ball.=Ball.", "bild": "🐕" },
+        { "text": "The=Der dog=Hund is=ist small.=klein. It=Es is=ist very=sehr happy.=glücklich." },
+        { "text": "It=Es is=ist brown=braun and=und white.=weiß." },
+        { "text": "The=Der dog=Hund takes=nimmt the=den ball=Ball and=und runs!=rennt!", "bild": "🐶" },
+        { "text": "They=Sie run=rennen and=und run.=rennen. But=Aber the=der dog=Hund is=ist very=sehr fast.=schnell.", "bild": "🏃" },
+        { "text": "Tom=Tom says:=sagt: “No,=“Nein, no,=nein, no!=nein! My=Mein ball!”=Ball!”", "bild": "🙅" },
+        { "text": "Mia=Mia laughs.=lacht. She=Sie makes=macht a=ein video.=Video." },
+        { "text": "Tom=Tom and=und the=der dog=Hund are=sind in=in the=dem video.=Video.", "bild": "📱" },
+        { "text": "Now=Jetzt the=der dog=Hund runs=rennt to=zu the=dem picnic.=Picknick." },
+        { "text": "The=Der dog=Hund eats=isst an=einen apple.=Apfel.", "bild": "🍎" },
+        { "text": "It=Es eats=isst a=eine banana=Banane too.=auch.", "bild": "🍌" },
+        { "text": "Then=Dann the=der dog=Hund drinks=trinkt the=den juice!=Saft!", "bild": "🧃" },
+        { "text": "Tom=Tom is=ist not=nicht happy.=glücklich. “My=“Mein juice!”=Saft!”" },
+        { "text": "Mia=Mia says:=sagt: “Tom,=“Tom, here=hier is=ist an=ein apple=Apfel for=für you.”=dich.”", "bild": "🍎" },
+        { "text": "Tom=Tom says:=sagt: “Thank=“Danke you,=dir, Mia!”=Mia!”" },
+        { "text": "Now=Jetzt the=der dog=Hund is=ist not=nicht hungry.=hungrig." },
+        { "text": "The=Der dog=Hund sleeps=schläft in=in the=der sun.=Sonne.", "bild": "😴" },
+        { "text": "The=Der dog=Hund is=ist very=sehr tired=müde now.=jetzt." },
+        { "text": "Mia=Mia laughs:=lacht: “Look,=“Schau, Tom!=Tom! A=Ein cool=cooler dog!”=Hund!”", "bild": "😎" },
+        { "text": "Tom=Tom takes=nimmt the=den ball.=Ball. He=Er laughs=lacht too.=auch." },
+        { "text": "Then=Dann Lea=Lea from=aus Mia's=Mias class=Klasse comes=kommt to=zu the=dem picnic.=Picknick.", "bild": "👧" },
+        { "text": "Lea=Lea says:=sagt: “Oh,=“Oh, this=dies is=ist my=mein dog!”=Hund!”", "bild": "😮" },
+        { "text": "Mia=Mia laughs:=lacht: “Your=“Dein dog=Hund likes=mag our=unser picnic!”=Picknick!”", "bild": "😂" },
+        { "text": "Lea=Lea is=ist red.=rot. “My=“Mein dog=Hund likes=mag apples=Äpfel and=und juice!”=Saft!”", "bild": "😳" },
+        { "text": "Tom=Tom says:=sagt: “Lea,=“Lea, you=du can=kannst play=spielen with=mit us!”=uns!”", "bild": "⚽" },
+        { "text": "Now=Jetzt Mia,=Mia, Tom,=Tom, Lea=Lea and=und the=der dog=Hund play.=spielen.", "bild": "🐶" },
+        { "text": "Yes!=Ja! A=Ein very=sehr good=guter day=Tag in=in the=dem park!=Park!", "bild": "😊" }
+      ]
+    }
+  ]
+}

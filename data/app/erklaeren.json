@@ -1,0 +1,919 @@
+{
+  "karten": [
+    {
+      "wort": "elephant",
+      "de": "Elefant",
+      "bild": "🐘",
+      "saetze": [
+        "It=Es is=ist an=ein animal.=Tier.",
+        "It=Es is=ist very=sehr big.=groß.",
+        "It=Es is=ist grey.=grau.",
+        "It=Es has=hat a=eine long=lange nose.=Nase."
+      ],
+      "hilfen": [
+        { "en": "nose", "de": "Nase" },
+        { "en": "grey", "de": "grau" },
+        { "en": "big", "de": "groß" },
+        { "en": "ears", "de": "Ohren" },
+        { "en": "long", "de": "lang" },
+        { "en": "Africa", "de": "Afrika" },
+        { "en": "water", "de": "Wasser" },
+        { "en": "drink", "de": "trinken" },
+        { "en": "animal", "de": "Tier" },
+        { "en": "zoo", "de": "Zoo" }
+      ]
+    },
+    {
+      "wort": "giraffe",
+      "de": "Giraffe",
+      "bild": "🦒",
+      "saetze": [
+        "It=Es is=ist a=ein big=großes animal.=Tier.",
+        "It=Es lives=lebt in=in Africa.=Afrika.",
+        "It=Es is=ist yellow=gelb and=und brown.=braun.",
+        "It=Es has=hat a=einen very=sehr long=langen neck.=Hals."
+      ],
+      "hilfen": [
+        { "en": "neck", "de": "Hals" },
+        { "en": "long", "de": "lang" },
+        { "en": "legs", "de": "Beine" },
+        { "en": "yellow", "de": "gelb" },
+        { "en": "brown", "de": "braun" },
+        { "en": "tree", "de": "Baum" },
+        { "en": "Africa", "de": "Afrika" },
+        { "en": "big", "de": "groß" },
+        { "en": "eat", "de": "essen" },
+        { "en": "animal", "de": "Tier" }
+      ]
+    },
+    {
+      "wort": "monkey",
+      "de": "Affe",
+      "bild": "🐒",
+      "saetze": [
+        "It=Es is=ist a=ein small=kleines animal.=Tier.",
+        "It=Es is=ist brown=braun and=und funny.=lustig.",
+        "It=Es can=kann climb=klettern up=hoch a=einen tree.=Baum.",
+        "It=Es likes=mag bananas.=Bananen."
+      ],
+      "hilfen": [
+        { "en": "banana", "de": "Banane" },
+        { "en": "climb", "de": "klettern" },
+        { "en": "tree", "de": "Baum" },
+        { "en": "funny", "de": "lustig" },
+        { "en": "jungle", "de": "Dschungel" },
+        { "en": "brown", "de": "braun" },
+        { "en": "small", "de": "klein" },
+        { "en": "run", "de": "rennen" },
+        { "en": "eat", "de": "essen" },
+        { "en": "animal", "de": "Tier" }
+      ]
+    },
+    {
+      "wort": "lion",
+      "de": "Löwe",
+      "bild": "🦁",
+      "saetze": [
+        "It=Es is=ist a=ein wild=wildes animal.=Tier.",
+        "It=Es is=ist big=groß and=und yellow.=gelb.",
+        "It=Es eats=isst meat.=Fleisch.",
+        "It=Es is=ist the=der king=König of=von the=den animals.=Tieren."
+      ],
+      "hilfen": [
+        { "en": "king", "de": "König" },
+        { "en": "hair", "de": "Haare" },
+        { "en": "cat", "de": "Katze" },
+        { "en": "yellow", "de": "gelb" },
+        { "en": "loud", "de": "laut" },
+        { "en": "meat", "de": "Fleisch" },
+        { "en": "Africa", "de": "Afrika" },
+        { "en": "big", "de": "groß" },
+        { "en": "eat", "de": "essen" },
+        { "en": "animal", "de": "Tier" }
+      ]
+    },
+    {
+      "wort": "penguin",
+      "de": "Pinguin",
+      "bild": "🐧",
+      "saetze": [
+        "It=Es is=ist a=ein bird.=Vogel.",
+        "It=Es can=kann swim.=schwimmen.",
+        "It=Es is=ist black=schwarz and=und white.=weiß.",
+        "It=Es lives=lebt on=auf the=dem ice.=Eis."
+      ],
+      "hilfen": [
+        { "en": "black", "de": "schwarz" },
+        { "en": "white", "de": "weiß" },
+        { "en": "bird", "de": "Vogel" },
+        { "en": "ice", "de": "Eis" },
+        { "en": "swim", "de": "schwimmen" },
+        { "en": "cold", "de": "kalt" },
+        { "en": "fish", "de": "Fisch" },
+        { "en": "water", "de": "Wasser" },
+        { "en": "small", "de": "klein" },
+        { "en": "eat", "de": "essen" }
+      ]
+    },
+    {
+      "wort": "kangaroo",
+      "de": "Känguru",
+      "bild": "🦘",
+      "saetze": [
+        "It=Es is=ist a=ein brown=braunes animal.=Tier.",
+        "It=Es eats=isst grass.=Gras.",
+        "It=Es can=kann jump=springen very=sehr high.=hoch.",
+        "It=Es lives=lebt in=in Australia.=Australien."
+      ],
+      "hilfen": [
+        { "en": "jump", "de": "springen" },
+        { "en": "Australia", "de": "Australien" },
+        { "en": "bag", "de": "Beutel" },
+        { "en": "baby", "de": "Baby" },
+        { "en": "legs", "de": "Beine" },
+        { "en": "brown", "de": "braun" },
+        { "en": "grass", "de": "Gras" },
+        { "en": "big", "de": "groß" },
+        { "en": "eat", "de": "essen" },
+        { "en": "animal", "de": "Tier" }
+      ]
+    },
+    {
+      "wort": "banana",
+      "de": "Banane",
+      "bild": "🍌",
+      "saetze": [
+        "You=Du can=kannst eat=essen it.=es.",
+        "It=Es is=ist sweet.=süß.",
+        "It=Es is=ist long=lang and=und yellow.=gelb.",
+        "Monkeys=Affen like=mögen it.=es."
+      ],
+      "hilfen": [
+        { "en": "yellow", "de": "gelb" },
+        { "en": "long", "de": "lang" },
+        { "en": "monkey", "de": "Affe" },
+        { "en": "fruit", "de": "Obst" },
+        { "en": "green", "de": "grün" },
+        { "en": "sweet", "de": "süß" },
+        { "en": "tree", "de": "Baum" },
+        { "en": "breakfast", "de": "Frühstück" },
+        { "en": "eat", "de": "essen" }
+      ]
+    },
+    {
+      "wort": "apple",
+      "de": "Apfel",
+      "bild": "🍎",
+      "saetze": [
+        "It=Es is=ist a=eine fruit.=Frucht.",
+        "It=Es is=ist small=klein and=und round.=rund.",
+        "It=Es comes=kommt from=von a=einem tree.=Baum.",
+        "It=Es is=ist red=rot or=oder green.=grün."
+      ],
+      "hilfen": [
+        { "en": "red", "de": "rot" },
+        { "en": "round", "de": "rund" },
+        { "en": "green", "de": "grün" },
+        { "en": "fruit", "de": "Obst" },
+        { "en": "tree", "de": "Baum" },
+        { "en": "juice", "de": "Saft" },
+        { "en": "sweet", "de": "süß" },
+        { "en": "small", "de": "klein" },
+        { "en": "eat", "de": "essen" }
+      ]
+    },
+    {
+      "wort": "ice cream",
+      "de": "Eis",
+      "bild": "🍦",
+      "saetze": [
+        "It=Es is=ist sweet=süß and=und yummy.=lecker.",
+        "You=Du eat=isst it=es in=im summer.=Sommer.",
+        "It=Es is=ist very=sehr cold.=kalt.",
+        "It=Es can=kann be=sein chocolate=Schokolade or=oder vanilla.=Vanille."
+      ],
+      "hilfen": [
+        { "en": "cold", "de": "kalt" },
+        { "en": "sweet", "de": "süß" },
+        { "en": "summer", "de": "Sommer" },
+        { "en": "vanilla", "de": "Vanille" },
+        { "en": "chocolate", "de": "Schokolade" },
+        { "en": "strawberry", "de": "Erdbeere" },
+        { "en": "yummy", "de": "lecker" },
+        { "en": "pink", "de": "rosa" },
+        { "en": "eat", "de": "essen" }
+      ]
+    },
+    {
+      "wort": "sun",
+      "de": "Sonne",
+      "bild": "☀️",
+      "saetze": [
+        "It=Es is=ist big=groß and=und round.=rund.",
+        "It=Es is=ist yellow.=gelb.",
+        "It=Es is=ist very=sehr hot.=heiß.",
+        "It=Es is=ist up=oben in=in the=dem sky.=Himmel."
+      ],
+      "hilfen": [
+        { "en": "sky", "de": "Himmel" },
+        { "en": "hot", "de": "heiß" },
+        { "en": "yellow", "de": "gelb" },
+        { "en": "day", "de": "Tag" },
+        { "en": "warm", "de": "warm" },
+        { "en": "summer", "de": "Sommer" },
+        { "en": "round", "de": "rund" },
+        { "en": "up", "de": "oben" },
+        { "en": "big", "de": "groß" },
+        { "en": "see", "de": "sehen" }
+      ]
+    },
+    {
+      "wort": "water",
+      "de": "Wasser",
+      "bild": "💧",
+      "saetze": [
+        "You=Du can=kannst drink=trinken it.=es.",
+        "It=Es is=ist in=in the=dem sea.=Meer.",
+        "You=Du can=kannst swim=schwimmen in=in it.=es.",
+        "It=Es is=ist wet.=nass."
+      ],
+      "hilfen": [
+        { "en": "wet", "de": "nass" },
+        { "en": "drink", "de": "trinken" },
+        { "en": "swim", "de": "schwimmen" },
+        { "en": "sea", "de": "Meer" },
+        { "en": "rain", "de": "Regen" },
+        { "en": "glass", "de": "Glas" },
+        { "en": "blue", "de": "blau" },
+        { "en": "fish", "de": "Fisch" },
+        { "en": "cold", "de": "kalt" }
+      ]
+    },
+    {
+      "wort": "zoo",
+      "de": "Zoo",
+      "bild": "🐾",
+      "saetze": [
+        "It=Es is=ist a=ein big=großer park.=Park.",
+        "You=Du go=gehst there=dort with=mit your=deiner family.=Familie.",
+        "You=Du see=siehst many=viele animals=Tiere there.=dort.",
+        "Lions=Löwen and=und monkeys=Affen live=leben in=in it.=es."
+      ],
+      "hilfen": [
+        { "en": "animals", "de": "Tiere" },
+        { "en": "lion", "de": "Löwe" },
+        { "en": "elephant", "de": "Elefant" },
+        { "en": "monkey", "de": "Affe" },
+        { "en": "tiger", "de": "Tiger" },
+        { "en": "see", "de": "sehen" },
+        { "en": "photo", "de": "Foto" },
+        { "en": "family", "de": "Familie" },
+        { "en": "go", "de": "gehen" },
+        { "en": "big", "de": "groß" }
+      ]
+    },
+    {
+      "wort": "dog",
+      "de": "Hund",
+      "bild": "🐶",
+      "saetze": [
+        "It=Es has=hat four=vier legs.=Beine.",
+        "It=Es is=ist a=ein pet.=Haustier.",
+        "It=Es likes=mag bones.=Knochen.",
+        "It=Es says=sagt woof!=wuff!"
+      ],
+      "hilfen": [
+        { "en": "bark", "de": "bellen" },
+        { "en": "bone", "de": "Knochen" },
+        { "en": "walk", "de": "spazieren" },
+        { "en": "pet", "de": "Haustier" },
+        { "en": "ball", "de": "Ball" },
+        { "en": "friend", "de": "Freund" },
+        { "en": "run", "de": "rennen" },
+        { "en": "garden", "de": "Garten" },
+        { "en": "legs", "de": "Beine" },
+        { "en": "animal", "de": "Tier" }
+      ]
+    },
+    {
+      "wort": "cat",
+      "de": "Katze",
+      "bild": "🐱",
+      "saetze": [
+        "It=Es is=ist small=klein and=und soft.=weich.",
+        "It=Es is=ist a=ein pet.=Haustier.",
+        "It=Es likes=mag milk.=Milch.",
+        "It=Es can=kann catch=fangen a=eine mouse.=Maus."
+      ],
+      "hilfen": [
+        { "en": "mouse", "de": "Maus" },
+        { "en": "milk", "de": "Milch" },
+        { "en": "pet", "de": "Haustier" },
+        { "en": "sofa", "de": "Sofa" },
+        { "en": "sleep", "de": "schlafen" },
+        { "en": "soft", "de": "weich" },
+        { "en": "climb", "de": "klettern" },
+        { "en": "small", "de": "klein" },
+        { "en": "legs", "de": "Beine" },
+        { "en": "animal", "de": "Tier" }
+      ]
+    },
+    {
+      "wort": "horse",
+      "de": "Pferd",
+      "bild": "🐴",
+      "saetze": [
+        "It=Es is=ist big=groß and=und brown.=braun.",
+        "It=Es lives=lebt on=auf a=einem farm.=Bauernhof.",
+        "It=Es can=kann run=rennen very=sehr fast.=schnell.",
+        "You=Du can=kannst ride=reiten it.=es."
+      ],
+      "hilfen": [
+        { "en": "ride", "de": "reiten" },
+        { "en": "farm", "de": "Bauernhof" },
+        { "en": "carrot", "de": "Karotte" },
+        { "en": "fast", "de": "schnell" },
+        { "en": "run", "de": "rennen" },
+        { "en": "grass", "de": "Gras" },
+        { "en": "big", "de": "groß" },
+        { "en": "brown", "de": "braun" },
+        { "en": "legs", "de": "Beine" },
+        { "en": "animal", "de": "Tier" }
+      ]
+    },
+    {
+      "wort": "football",
+      "de": "Fußball",
+      "bild": "⚽",
+      "saetze": [
+        "It=Es is=ist a=ein sport.=Sport.",
+        "You=Du play=spielst it=es with=mit a=einem ball.=Ball.",
+        "A=Eine team=Mannschaft has=hat eleven=elf players.=Spieler.",
+        "You=Du kick=trittst the=den ball.=Ball."
+      ],
+      "hilfen": [
+        { "en": "goal", "de": "Tor" },
+        { "en": "ball", "de": "Ball" },
+        { "en": "kick", "de": "treten" },
+        { "en": "goalkeeper", "de": "Torwart" },
+        { "en": "team", "de": "Mannschaft" },
+        { "en": "referee", "de": "Schiedsrichter" },
+        { "en": "match", "de": "Spiel" },
+        { "en": "eleven", "de": "elf" },
+        { "en": "play", "de": "spielen" },
+        { "en": "grass", "de": "Gras" }
+      ]
+    },
+    {
+      "wort": "pizza",
+      "de": "Pizza",
+      "bild": "🍕",
+      "saetze": [
+        "It=Es is=ist food.=Essen.",
+        "It=Es is=ist round=rund and=und hot.=heiß.",
+        "It=Es has=hat cheese=Käse and=und tomatoes.=Tomaten.",
+        "It=Es comes=kommt from=aus Italy.=Italien."
+      ],
+      "hilfen": [
+        { "en": "Italy", "de": "Italien" },
+        { "en": "cheese", "de": "Käse" },
+        { "en": "tomato", "de": "Tomate" },
+        { "en": "salami", "de": "Salami" },
+        { "en": "round", "de": "rund" },
+        { "en": "oven", "de": "Ofen" },
+        { "en": "hot", "de": "heiß" },
+        { "en": "yummy", "de": "lecker" },
+        { "en": "dinner", "de": "Abendessen" },
+        { "en": "eat", "de": "essen" }
+      ]
+    },
+    {
+      "wort": "school",
+      "de": "Schule",
+      "bild": "🏫",
+      "saetze": [
+        "It=Es is=ist a=ein big=großes house.=Haus.",
+        "Children=Kinder go=gehen there.=dort.",
+        "You=Du learn=lernst English=Englisch there.=dort.",
+        "Teachers=Lehrer work=arbeiten there.=dort."
+      ],
+      "hilfen": [
+        { "en": "teacher", "de": "Lehrer" },
+        { "en": "learn", "de": "lernen" },
+        { "en": "homework", "de": "Hausaufgaben" },
+        { "en": "class", "de": "Klasse" },
+        { "en": "lesson", "de": "Stunde" },
+        { "en": "maths", "de": "Mathe" },
+        { "en": "book", "de": "Buch" },
+        { "en": "friends", "de": "Freunde" },
+        { "en": "morning", "de": "Morgen" },
+        { "en": "Monday", "de": "Montag" }
+      ]
+    },
+    {
+      "wort": "teacher",
+      "de": "Lehrer",
+      "bild": "🧑‍🏫",
+      "saetze": [
+        "It=Es is=ist a=ein job.=Beruf.",
+        "This=Diese person=Person works=arbeitet at=an a=einer school.=Schule.",
+        "This=Diese person=Person writes=schreibt on=auf the=die board.=Tafel.",
+        "This=Diese person=Person gives=gibt you=dir homework.=Hausaufgaben."
+      ],
+      "hilfen": [
+        { "en": "school", "de": "Schule" },
+        { "en": "homework", "de": "Hausaufgaben" },
+        { "en": "board", "de": "Tafel" },
+        { "en": "class", "de": "Klasse" },
+        { "en": "lesson", "de": "Stunde" },
+        { "en": "test", "de": "Test" },
+        { "en": "learn", "de": "lernen" },
+        { "en": "help", "de": "helfen" },
+        { "en": "book", "de": "Buch" },
+        { "en": "job", "de": "Beruf" }
+      ]
+    },
+    {
+      "wort": "book",
+      "de": "Buch",
+      "bild": "📖",
+      "saetze": [
+        "It=Es is=ist in=in your=deiner bag.=Tasche.",
+        "It=Es has=hat many=viele pages.=Seiten.",
+        "It=Es has=hat a=eine story.=Geschichte.",
+        "You=Du can=kannst read=lesen it.=es."
+      ],
+      "hilfen": [
+        { "en": "read", "de": "lesen" },
+        { "en": "pages", "de": "Seiten" },
+        { "en": "story", "de": "Geschichte" },
+        { "en": "library", "de": "Bibliothek" },
+        { "en": "words", "de": "Wörter" },
+        { "en": "pictures", "de": "Bilder" },
+        { "en": "paper", "de": "Papier" },
+        { "en": "school", "de": "Schule" },
+        { "en": "bag", "de": "Tasche" },
+        { "en": "open", "de": "öffnen" }
+      ]
+    },
+    {
+      "wort": "bed",
+      "de": "Bett",
+      "bild": "🛏️",
+      "saetze": [
+        "It=Es is=ist in=in your=deinem room.=Zimmer.",
+        "It=Es is=ist big=groß and=und soft.=weich.",
+        "It=Es has=hat a=ein pillow.=Kissen.",
+        "You=Du sleep=schläfst in=in it.=es."
+      ],
+      "hilfen": [
+        { "en": "sleep", "de": "schlafen" },
+        { "en": "pillow", "de": "Kissen" },
+        { "en": "night", "de": "Nacht" },
+        { "en": "blanket", "de": "Decke" },
+        { "en": "tired", "de": "müde" },
+        { "en": "dream", "de": "träumen" },
+        { "en": "soft", "de": "weich" },
+        { "en": "room", "de": "Zimmer" },
+        { "en": "evening", "de": "Abend" },
+        { "en": "morning", "de": "Morgen" }
+      ]
+    },
+    {
+      "wort": "bike",
+      "de": "Fahrrad",
+      "bild": "🚲",
+      "saetze": [
+        "Many=Viele children=Kinder have=haben one.=eins.",
+        "It=Es has=hat two=zwei wheels.=Räder.",
+        "It=Es has=hat a=eine bell.=Klingel.",
+        "You=Du can=kannst ride=fahren it.=es."
+      ],
+      "hilfen": [
+        { "en": "wheels", "de": "Räder" },
+        { "en": "ride", "de": "fahren" },
+        { "en": "helmet", "de": "Helm" },
+        { "en": "bell", "de": "Klingel" },
+        { "en": "two", "de": "zwei" },
+        { "en": "fast", "de": "schnell" },
+        { "en": "street", "de": "Straße" },
+        { "en": "park", "de": "Park" },
+        { "en": "school", "de": "Schule" }
+      ]
+    },
+    {
+      "wort": "birthday",
+      "de": "Geburtstag",
+      "bild": "🎂",
+      "saetze": [
+        "It=Es is=ist a=ein good=guter day.=Tag.",
+        "You=Du have=hast a=eine party.=Party.",
+        "You=Du get=bekommst presents.=Geschenke.",
+        "You=Du are=bist one=ein year=Jahr older.=älter."
+      ],
+      "hilfen": [
+        { "en": "cake", "de": "Kuchen" },
+        { "en": "presents", "de": "Geschenke" },
+        { "en": "candles", "de": "Kerzen" },
+        { "en": "party", "de": "Party" },
+        { "en": "happy", "de": "glücklich" },
+        { "en": "sing", "de": "singen" },
+        { "en": "old", "de": "alt" },
+        { "en": "year", "de": "Jahr" },
+        { "en": "friends", "de": "Freunde" },
+        { "en": "day", "de": "Tag" }
+      ]
+    },
+    {
+      "wort": "rain",
+      "de": "Regen",
+      "bild": "🌧️",
+      "saetze": [
+        "It=Es is=ist water.=Wasser.",
+        "It=Es comes=kommt from=von the=dem sky.=Himmel.",
+        "It=Es makes=macht you=dich wet.=nass.",
+        "You=Du need=brauchst an=einen umbrella.=Regenschirm."
+      ],
+      "hilfen": [
+        { "en": "umbrella", "de": "Regenschirm" },
+        { "en": "wet", "de": "nass" },
+        { "en": "clouds", "de": "Wolken" },
+        { "en": "water", "de": "Wasser" },
+        { "en": "drops", "de": "Tropfen" },
+        { "en": "grey", "de": "grau" },
+        { "en": "weather", "de": "Wetter" },
+        { "en": "sky", "de": "Himmel" },
+        { "en": "autumn", "de": "Herbst" },
+        { "en": "cold", "de": "kalt" }
+      ]
+    },
+    {
+      "wort": "rabbit",
+      "de": "Kaninchen",
+      "bild": "🐰",
+      "saetze": [
+        "It=Es is=ist a=ein small=kleines pet.=Haustier.",
+        "It=Es has=hat long=lange ears.=Ohren.",
+        "It=Es is=ist soft=weich and=und white.=weiß.",
+        "It=Es likes=mag carrots.=Karotten."
+      ],
+      "hilfen": [
+        { "en": "ears", "de": "Ohren" },
+        { "en": "carrot", "de": "Karotte" },
+        { "en": "Easter", "de": "Ostern" },
+        { "en": "jump", "de": "springen" },
+        { "en": "soft", "de": "weich" },
+        { "en": "pet", "de": "Haustier" },
+        { "en": "white", "de": "weiß" },
+        { "en": "grass", "de": "Gras" },
+        { "en": "small", "de": "klein" },
+        { "en": "animal", "de": "Tier" }
+      ]
+    },
+    {
+      "wort": "chicken",
+      "de": "Huhn",
+      "bild": "🐔",
+      "saetze": [
+        "It=Es is=ist a=ein bird.=Vogel.",
+        "It=Es lives=lebt on=auf a=einem farm.=Bauernhof.",
+        "It=Es lays=legt eggs.=Eier.",
+        "It=Es says=sagt cluck!=gack!"
+      ],
+      "hilfen": [
+        { "en": "egg", "de": "Ei" },
+        { "en": "farm", "de": "Bauernhof" },
+        { "en": "feathers", "de": "Federn" },
+        { "en": "bird", "de": "Vogel" },
+        { "en": "wings", "de": "Flügel" },
+        { "en": "cluck", "de": "gackern" },
+        { "en": "white", "de": "weiß" },
+        { "en": "brown", "de": "braun" },
+        { "en": "eat", "de": "essen" },
+        { "en": "animal", "de": "Tier" }
+      ]
+    },
+    {
+      "wort": "bus",
+      "de": "Bus",
+      "bild": "🚌",
+      "saetze": [
+        "It=Es is=ist big=groß and=und long.=lang.",
+        "It=Es has=hat many=viele seats.=Sitze.",
+        "It=Es takes=nimmt children=Kinder to=zu school.=Schule.",
+        "You=Du need=brauchst a=ein ticket.=Ticket."
+      ],
+      "hilfen": [
+        { "en": "driver", "de": "Fahrer" },
+        { "en": "stop", "de": "Haltestelle" },
+        { "en": "ticket", "de": "Ticket" },
+        { "en": "seats", "de": "Sitze" },
+        { "en": "school", "de": "Schule" },
+        { "en": "street", "de": "Straße" },
+        { "en": "wheels", "de": "Räder" },
+        { "en": "people", "de": "Leute" },
+        { "en": "long", "de": "lang" },
+        { "en": "big", "de": "groß" }
+      ]
+    },
+    {
+      "wort": "car",
+      "de": "Auto",
+      "bild": "🚗",
+      "saetze": [
+        "It=Es has=hat four=vier wheels.=Räder.",
+        "You=Du sit=sitzt in=in it.=es.",
+        "Your=Dein dad=Papa can=kann drive=fahren it.=es.",
+        "It=Es is=ist in=in the=der garage.=Garage."
+      ],
+      "hilfen": [
+        { "en": "drive", "de": "fahren" },
+        { "en": "wheels", "de": "Räder" },
+        { "en": "garage", "de": "Garage" },
+        { "en": "street", "de": "Straße" },
+        { "en": "key", "de": "Schlüssel" },
+        { "en": "fast", "de": "schnell" },
+        { "en": "doors", "de": "Türen" },
+        { "en": "four", "de": "vier" },
+        { "en": "dad", "de": "Papa" },
+        { "en": "sit", "de": "sitzen" }
+      ]
+    },
+    {
+      "wort": "train",
+      "de": "Zug",
+      "bild": "🚆",
+      "saetze": [
+        "It=Es is=ist very=sehr long.=lang.",
+        "It=Es is=ist at=an the=dem station.=Bahnhof.",
+        "It=Es goes=geht on=auf rails.=Schienen.",
+        "It=Es says=sagt choo_choo!=tschu_tschu!"
+      ],
+      "hilfen": [
+        { "en": "station", "de": "Bahnhof" },
+        { "en": "rails", "de": "Schienen" },
+        { "en": "ticket", "de": "Ticket" },
+        { "en": "long", "de": "lang" },
+        { "en": "travel", "de": "reisen" },
+        { "en": "fast", "de": "schnell" },
+        { "en": "seats", "de": "Sitze" },
+        { "en": "city", "de": "Stadt" },
+        { "en": "window", "de": "Fenster" },
+        { "en": "go", "de": "gehen" }
+      ]
+    },
+    {
+      "wort": "phone",
+      "de": "Handy",
+      "bild": "📱",
+      "saetze": [
+        "It=Es is=ist small=klein and=und flat.=flach.",
+        "It=Es has=hat a=eine camera.=Kamera.",
+        "You=Du can=kannst call=anrufen your=deine friends.=Freunde.",
+        "You=Du can=kannst play=spielen games=Spiele on=auf it.=es."
+      ],
+      "hilfen": [
+        { "en": "call", "de": "anrufen" },
+        { "en": "apps", "de": "Apps" },
+        { "en": "camera", "de": "Kamera" },
+        { "en": "screen", "de": "Bildschirm" },
+        { "en": "games", "de": "Spiele" },
+        { "en": "photo", "de": "Foto" },
+        { "en": "video", "de": "Video" },
+        { "en": "battery", "de": "Akku" },
+        { "en": "pocket", "de": "Tasche" },
+        { "en": "friends", "de": "Freunde" }
+      ]
+    },
+    {
+      "wort": "chair",
+      "de": "Stuhl",
+      "bild": "🪑",
+      "saetze": [
+        "You=Du sit=sitzt on=auf it.=es.",
+        "It=Es has=hat four=vier legs.=Beine.",
+        "It=Es is=ist at=an the=dem table.=Tisch.",
+        "It=Es is=ist in=in the=der kitchen.=Küche."
+      ],
+      "hilfen": [
+        { "en": "sit", "de": "sitzen" },
+        { "en": "table", "de": "Tisch" },
+        { "en": "legs", "de": "Beine" },
+        { "en": "wood", "de": "Holz" },
+        { "en": "four", "de": "vier" },
+        { "en": "kitchen", "de": "Küche" },
+        { "en": "sofa", "de": "Sofa" },
+        { "en": "classroom", "de": "Klassenzimmer" },
+        { "en": "room", "de": "Zimmer" },
+        { "en": "house", "de": "Haus" }
+      ]
+    },
+    {
+      "wort": "tree",
+      "de": "Baum",
+      "bild": "🌳",
+      "saetze": [
+        "It=Es is=ist big=groß and=und green.=grün.",
+        "It=Es has=hat many=viele leaves.=Blätter.",
+        "It=Es is=ist in=in the=dem forest.=Wald.",
+        "Apples=Äpfel grow=wachsen on=an it.=es."
+      ],
+      "hilfen": [
+        { "en": "leaves", "de": "Blätter" },
+        { "en": "forest", "de": "Wald" },
+        { "en": "wood", "de": "Holz" },
+        { "en": "green", "de": "grün" },
+        { "en": "climb", "de": "klettern" },
+        { "en": "birds", "de": "Vögel" },
+        { "en": "apple", "de": "Apfel" },
+        { "en": "park", "de": "Park" },
+        { "en": "garden", "de": "Garten" },
+        { "en": "big", "de": "groß" }
+      ]
+    },
+    {
+      "wort": "snow",
+      "de": "Schnee",
+      "bild": "❄️",
+      "saetze": [
+        "It=Es is=ist white=weiß and=und cold.=kalt.",
+        "It=Es comes=kommt in=im winter.=Winter.",
+        "It=Es falls=fällt from=von the=dem sky.=Himmel.",
+        "Children=Kinder play=spielen in=in it.=es."
+      ],
+      "hilfen": [
+        { "en": "winter", "de": "Winter" },
+        { "en": "white", "de": "weiß" },
+        { "en": "sledge", "de": "Schlitten" },
+        { "en": "cold", "de": "kalt" },
+        { "en": "ice", "de": "Eis" },
+        { "en": "Christmas", "de": "Weihnachten" },
+        { "en": "December", "de": "Dezember" },
+        { "en": "mountains", "de": "Berge" },
+        { "en": "sky", "de": "Himmel" },
+        { "en": "wet", "de": "nass" }
+      ]
+    },
+    {
+      "wort": "moon",
+      "de": "Mond",
+      "bild": "🌙",
+      "saetze": [
+        "It=Es is=ist in=in the=dem sky.=Himmel.",
+        "You=Du see=siehst it=es at=an night.=Nacht.",
+        "It=Es is=ist white=weiß and=und round.=rund.",
+        "It=Es is=ist not=nicht the=die sun.=Sonne."
+      ],
+      "hilfen": [
+        { "en": "night", "de": "Nacht" },
+        { "en": "stars", "de": "Sterne" },
+        { "en": "sky", "de": "Himmel" },
+        { "en": "astronaut", "de": "Astronaut" },
+        { "en": "round", "de": "rund" },
+        { "en": "dark", "de": "dunkel" },
+        { "en": "white", "de": "weiß" },
+        { "en": "space", "de": "Weltall" },
+        { "en": "sun", "de": "Sonne" },
+        { "en": "sleep", "de": "schlafen" }
+      ]
+    },
+    {
+      "wort": "cake",
+      "de": "Kuchen",
+      "bild": "🍰",
+      "saetze": [
+        "It=Es is=ist sweet=süß and=und yummy.=lecker.",
+        "You=Du eat=isst it=es on=an your=deinem birthday.=Geburtstag.",
+        "Grandma=Oma makes=macht it.=es.",
+        "It=Es has=hat sugar=Zucker and=und eggs.=Eier."
+      ],
+      "hilfen": [
+        { "en": "birthday", "de": "Geburtstag" },
+        { "en": "candles", "de": "Kerzen" },
+        { "en": "bake", "de": "backen" },
+        { "en": "sweet", "de": "süß" },
+        { "en": "party", "de": "Party" },
+        { "en": "chocolate", "de": "Schokolade" },
+        { "en": "sugar", "de": "Zucker" },
+        { "en": "yummy", "de": "lecker" },
+        { "en": "grandma", "de": "Oma" },
+        { "en": "eat", "de": "essen" }
+      ]
+    },
+    {
+      "wort": "chocolate",
+      "de": "Schokolade",
+      "bild": "🍫",
+      "saetze": [
+        "It=Es is=ist brown=braun and=und sweet.=süß.",
+        "Many=Viele children=Kinder like=mögen it.=es.",
+        "You=Du get=bekommst it=es at=an Easter.=Ostern.",
+        "It=Es is=ist bad=schlecht for=für your=deine teeth.=Zähne."
+      ],
+      "hilfen": [
+        { "en": "cocoa", "de": "Kakao" },
+        { "en": "brown", "de": "braun" },
+        { "en": "sweet", "de": "süß" },
+        { "en": "Easter", "de": "Ostern" },
+        { "en": "milk", "de": "Milch" },
+        { "en": "sugar", "de": "Zucker" },
+        { "en": "teeth", "de": "Zähne" },
+        { "en": "cake", "de": "Kuchen" },
+        { "en": "yummy", "de": "lecker" },
+        { "en": "eat", "de": "essen" }
+      ]
+    },
+    {
+      "wort": "egg",
+      "de": "Ei",
+      "bild": "🥚",
+      "saetze": [
+        "It=Es comes=kommt from=von a=einem chicken.=Huhn.",
+        "It=Es is=ist white=weiß or=oder brown.=braun.",
+        "You=Du eat=isst it=es for=zum breakfast.=Frühstück.",
+        "You=Du paint=bemalst it=es at=an Easter.=Ostern."
+      ],
+      "hilfen": [
+        { "en": "chicken", "de": "Huhn" },
+        { "en": "Easter", "de": "Ostern" },
+        { "en": "breakfast", "de": "Frühstück" },
+        { "en": "yellow", "de": "gelb" },
+        { "en": "white", "de": "weiß" },
+        { "en": "brown", "de": "braun" },
+        { "en": "oval", "de": "oval" },
+        { "en": "cake", "de": "Kuchen" },
+        { "en": "small", "de": "klein" },
+        { "en": "eat", "de": "essen" }
+      ]
+    },
+    {
+      "wort": "bread",
+      "de": "Brot",
+      "bild": "🍞",
+      "saetze": [
+        "It=Es is=ist brown=braun or=oder white.=weiß.",
+        "You=Du eat=isst it=es with=mit butter.=Butter.",
+        "You=Du buy=kaufst it=es at=an the=der bakery.=Bäckerei.",
+        "It=Es is=ist in=in a=einem sandwich.=Sandwich."
+      ],
+      "hilfen": [
+        { "en": "bakery", "de": "Bäckerei" },
+        { "en": "sandwich", "de": "Sandwich" },
+        { "en": "toast", "de": "Toast" },
+        { "en": "butter", "de": "Butter" },
+        { "en": "slice", "de": "Scheibe" },
+        { "en": "breakfast", "de": "Frühstück" },
+        { "en": "jam", "de": "Marmelade" },
+        { "en": "cheese", "de": "Käse" },
+        { "en": "brown", "de": "braun" },
+        { "en": "eat", "de": "essen" }
+      ]
+    },
+    {
+      "wort": "doctor",
+      "de": "Arzt",
+      "bild": "🧑‍⚕️",
+      "saetze": [
+        "It=Es is=ist a=ein job.=Beruf.",
+        "This=Diese person=Person works=arbeitet in=in a=einem hospital.=Krankenhaus.",
+        "This=Diese person=Person helps=hilft you=dir when=wenn you=du are=bist ill.=krank.",
+        "This=Diese person=Person wears=trägt a=einen white=weißen coat.=Kittel."
+      ],
+      "hilfen": [
+        { "en": "ill", "de": "krank" },
+        { "en": "hospital", "de": "Krankenhaus" },
+        { "en": "medicine", "de": "Medizin" },
+        { "en": "ambulance", "de": "Krankenwagen" },
+        { "en": "patient", "de": "Patient" },
+        { "en": "healthy", "de": "gesund" },
+        { "en": "help", "de": "helfen" },
+        { "en": "coat", "de": "Kittel" },
+        { "en": "white", "de": "weiß" },
+        { "en": "job", "de": "Beruf" }
+      ]
+    },
+    {
+      "wort": "Christmas",
+      "de": "Weihnachten",
+      "bild": "🎄",
+      "saetze": [
+        "It=Es is=ist in=im December.=Dezember.",
+        "You=Du have=hast a=einen tree=Baum in=in the=dem living_room.=Wohnzimmer.",
+        "You=Du get=bekommst presents.=Geschenke.",
+        "You=Du sing=singst songs=Lieder with=mit your=deiner family.=Familie."
+      ],
+      "hilfen": [
+        { "en": "Santa", "de": "Weihnachtsmann" },
+        { "en": "December", "de": "Dezember" },
+        { "en": "presents", "de": "Geschenke" },
+        { "en": "tree", "de": "Baum" },
+        { "en": "biscuits", "de": "Kekse" },
+        { "en": "candles", "de": "Kerzen" },
+        { "en": "snow", "de": "Schnee" },
+        { "en": "winter", "de": "Winter" },
+        { "en": "family", "de": "Familie" },
+        { "en": "sing", "de": "singen" }
+      ]
+    }
+  ]
+}

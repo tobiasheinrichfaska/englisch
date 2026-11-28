@@ -1,0 +1,344 @@
+{
+  "titel": "A=Ein Dragon=Drache in=in the=dem Park=Park",
+  "start": "park",
+  "szenen": [
+    {
+      "id": "park",
+      "zeilen": [
+        { "text": "It=Es is=ist Saturday.=Samstag. Mia=Mia and=und Tom=Tom are=sind in=in the=dem park.=Park.", "bild": "☀️" },
+        { "text": "The=Die sun=Sonne is=ist hot.=heiß. The=Der park=Park is=ist very=sehr green.=grün.", "bild": "🌳" },
+        { "text": "They=Sie have=haben a=ein picnic.=Picknick. They=Sie have=haben apples=Äpfel and=und bananas.=Bananen.", "bild": "🧺" },
+        { "text": "Tom=Tom has=hat orange=Orangen juice=Saft and=und biscuits=Kekse too.=auch.", "bild": "🧃" },
+        { "text": "Then=Dann Tom=Tom hears=hört a=ein noise=Geräusch in=in a=einem tree.=Baum.", "bild": "👂" },
+        { "text": "Tom=Tom says:=sagt: “Mia,=“Mia, what=was is=ist in=in the=dem tree?”=Baum?”", "bild": "🤔" },
+        { "text": "Mia=Mia looks=schaut up.=hoch." },
+        { "text": "In=In the=dem tree=Baum is=ist a=ein small=kleiner green=grüner dragon!=Drache!", "bild": "🐉" },
+        { "text": "He=Er has=hat small=kleine wings=Flügel and=und a=einen long=langen tail.=Schwanz." },
+        { "text": "The=Der dragon=Drache is=ist small=klein like=wie a=eine cat.=Katze.", "bild": "🐱" },
+        { "text": "Mia=Mia says:=sagt: “Hello,=“Hallo, little=kleiner dragon!”=Drache!”", "bild": "👋" },
+        { "text": "He=Er comes=kommt down=runter and=und eats=isst an=einen apple.=Apfel. Crunch!=Knack!", "bild": "🍎" },
+        { "text": "Then=Dann he=er eats=isst six=sechs bananas!=Bananen!", "bild": "🍌" },
+        { "text": "Mia=Mia laughs:=lacht: “Now=“Jetzt we=wir have=haben no=keine bananas!”=Bananen!”" },
+        { "text": "Tom=Tom laughs:=lacht: “You=“Du are=bist very=sehr hungry!”=hungrig!”", "bild": "😂" },
+        { "text": "But=Aber the=der dragon=Drache is=ist sad.=traurig. “Where=“Wo is=ist my=meine mum?”=Mama?”", "bild": "😢" },
+        { "text": "Tom=Tom says:=sagt: “Is=“Ist your=deine mum=Mama a=ein big=großer dragon?”=Drache?”" },
+        { "text": "The=Der dragon=Drache says:=sagt: “Yes,=“Ja, she=sie is=ist very=sehr big!”=groß!”", "bild": "🐲" }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Mia=Mia say?=sagen?",
+        "optionen": [
+          { "text": "“Come=“Komm to=zu my=meinem house!”=Haus!”", "ziel": "haus" },
+          { "text": "“We=“Wir can=können look=schauen for=nach your=deiner mum!”=Mama!”", "ziel": "suchen" }
+        ]
+      }
+    },
+    {
+      "id": "haus",
+      "zeilen": [
+        { "text": "They=Sie go=gehen to=zu Mia's=Mias house.=Haus.", "bild": "🏠" },
+        { "text": "The=Der dragon=Drache sits=sitzt in=in Mia's=Mias bag.=Tasche.", "bild": "🎒" },
+        { "text": "Grandma=Oma is=ist in=in the=der kitchen.=Küche. She=Sie has=hat a=einen big=großen cake.=Kuchen.", "bild": "👵" },
+        { "text": "Mia=Mia says:=sagt: “Grandma,=“Oma, this=dies is=ist a=ein dragon!”=Drache!”", "bild": "🐉" },
+        { "text": "The=Der dragon=Drache looks=schaut at=an Grandma.=Oma." },
+        { "text": "Grandma=Oma looks=schaut at=an the=den dragon.=Drachen. Then=Dann she=sie laughs.=lacht.", "bild": "😄" },
+        { "text": "“A=“Ein dragon?=Drache? So=So cool!=cool! I=Ich like=mag dragons!”=Drachen!”", "bild": "😎" },
+        { "text": "Grandma=Oma says:=sagt: “Dragon,=“Drache, are=bist you=du hungry?”=hungrig?”", "bild": "🍰" },
+        { "text": "The=Der dragon=Drache says:=sagt: “Yes,=“Ja, I=ich am=bin very=sehr hungry!”=hungrig!”", "bild": "😋" },
+        { "text": "The=Der dragon=Drache eats=isst cake=Kuchen with=mit Grandma.=Oma. Yummy!=Lecker!", "bild": "🎂" },
+        { "text": "He=Er eats=isst very=sehr fast.=schnell." },
+        { "text": "Tom=Tom goes=geht to=zu his=seinem house.=Haus. “Bye,=“Tschüss, dragon!”=Drache!”", "bild": "👋" },
+        { "text": "Now=Jetzt it=es is=ist night.=Nacht. The=Der dragon=Drache is=ist very=sehr tired.=müde.", "bild": "🌙" },
+        { "text": "Grandma=Oma says:=sagt: “The=“Der dragon=Drache can=kann sleep=schlafen here.”=hier.”", "bild": "🛏️" }
+      ],
+      "wahl": {
+        "frage": "Where=Wo does=tut the=der dragon=Drache sleep?=schlafen?",
+        "optionen": [
+          { "text": "In=In Mia's=Mias bedroom.=Schlafzimmer.", "ziel": "schlafzimmer" },
+          { "text": "On=Auf the=dem sofa=Sofa in=in the=dem living_room.=Wohnzimmer.", "ziel": "wohnzimmer" }
+        ]
+      }
+    },
+    {
+      "id": "schlafzimmer",
+      "zeilen": [
+        { "text": "The=Der dragon=Drache sleeps=schläft in=in Mia's=Mias bedroom.=Schlafzimmer.", "bild": "🛏️" },
+        { "text": "He=Er sleeps=schläft on=auf Mia's=Mias bed=Bett like=wie a=eine cat.=Katze.", "bild": "🐱" },
+        { "text": "But=Aber in=in the=der night=Nacht he=er is=ist sad.=traurig.", "bild": "😢" },
+        { "text": "He=Er looks=schaut out=hinaus of=aus the=dem window.=Fenster.", "bild": "🪟" },
+        { "text": "The=Der moon=Mond is=ist big=groß and=und white.=weiß.", "bild": "🌙" },
+        { "text": "“Mum?=“Mama? Mum,=Mama, where=wo are=bist you?”=du?”" },
+        { "text": "Mia=Mia hears=hört the=den dragon.=Drachen. She=Sie opens=öffnet her=ihre eyes.=Augen.", "bild": "👀" },
+        { "text": "Mia=Mia is=ist sad=traurig too.=auch." },
+        { "text": "She=Sie says:=sagt: “Little=“Kleiner dragon,=Drache, we=wir can=können find=finden your=deine mum.”=Mama.”", "bild": "💚" }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Mia=Mia do?=tun?",
+        "optionen": [
+          { "text": "Mia=Mia sings=singt a=ein song=Lied for=für the=den dragon.=Drachen.", "ziel": "lied" },
+          { "text": "Mia=Mia makes=macht a=ein video=Video of=von the=dem dragon.=Drachen.", "ziel": "video" }
+        ]
+      }
+    },
+    {
+      "id": "lied",
+      "zeilen": [
+        { "text": "Mia=Mia sings=singt a=ein song.=Lied. It=Es is=ist a=ein very=sehr nice=schönes song.=Lied.", "bild": "🎶" },
+        { "text": "It=Es is=ist a=ein song=Lied from=von Mia's=Mias grandma.=Oma.", "bild": "👵" },
+        { "text": "The=Der dragon=Drache listens.=hört. Then=Dann he=er sleeps.=schläft.", "bild": "😴" },
+        { "text": "Mia=Mia sleeps=schläft too.=auch." },
+        { "text": "Now=Jetzt it=es is=ist morning.=Morgen. There=Da is=ist a=ein loud=lautes noise=Geräusch in=in the=dem garden.=Garten.", "bild": "👂" },
+        { "text": "Mia=Mia looks=schaut out=hinaus of=aus the=dem window.=Fenster." },
+        { "text": "In=In the=dem garden=Garten is=ist a=ein very,=sehr, very=sehr big=großer dragon!=Drache!", "bild": "🐲" },
+        { "text": "She=Sie is=ist big=groß like=wie a=ein house!=Haus!", "bild": "🏠" },
+        { "text": "The=Der small=kleine dragon=Drache says:=sagt: “Mum!”=“Mama!”", "bild": "💚" },
+        { "text": "The=Die mum=Mama says:=sagt: “I=“Ich hear=höre your=dein song,=Lied, Mia.=Mia. Thank=Danke you!”=dir!”" },
+        { "text": "She=Sie sings=singt the=das song=Lied too.=auch." },
+        { "text": "Grandma=Oma looks=schaut out=hinaus of=aus the=dem window.=Fenster.", "bild": "👵" },
+        { "text": "She=Sie laughs:=lacht: “Two=“Zwei dragons=Drachen in=in my=meinem garden!”=Garten!”", "bild": "😂" },
+        { "text": "Now=Jetzt the=der small=kleine dragon=Drache comes=kommt to=zu Mia=Mia every=jeden Saturday.=Samstag.", "bild": "🐉" },
+        { "text": "And=Und Mia=Mia sings=singt the=das song=Lied again.=wieder.", "bild": "🎶" }
+      ]
+    },
+    {
+      "id": "video",
+      "zeilen": [
+        { "text": "Mia=Mia makes=macht a=ein video=Video of=von the=dem dragon.=Drachen.", "bild": "📱" },
+        { "text": "The=Der dragon=Drache looks=schaut very=sehr sad=traurig in=in the=dem video.=Video.", "bild": "😢" },
+        { "text": "In=In the=dem video=Video the=der dragon=Drache says:=sagt: “Mum,=“Mama, where=wo are=bist you?”=du?”" },
+        { "text": "Mia=Mia sends=schickt the=das video=Video to=zu Tom.=Tom.", "bild": "📲" },
+        { "text": "Tom=Tom sends=schickt it=es to=zu his=seiner family.=Familie. Then=Dann everybody=jeder sends=schickt it.=es." },
+        { "text": "Now=Jetzt the=das video=Video is=ist on=auf every=jedem phone.=Handy.", "bild": "📱" },
+        { "text": "Now=Jetzt it=es is=ist morning.=Morgen. Mia's=Mias phone=Handy rings.=klingelt.", "bild": "☎️" },
+        { "text": "It=Es is=ist Grandpa.=Opa. He=Er says:=sagt: “Mia!=“Mia! I=Ich see=sehe your=dein video!”=Video!”", "bild": "👴" },
+        { "text": "“And=“Und I=ich see=sehe a=einen very=sehr big=großen dragon=Drachen in=in my=meinem garden!”=Garten!”" },
+        { "text": "Mia,=Mia, Grandma=Oma and=und the=der dragon=Drache go=gehen to=zu Grandpa's=Opas house.=Haus.", "bild": "🏡" },
+        { "text": "Grandpa=Opa sits=sitzt in=in the=dem garden.=Garten.", "bild": "👴" },
+        { "text": "There=Da is=ist the=die mum!=Mama! She=Sie sleeps=schläft under=unter a=einem tree.=Baum.", "bild": "🌳" },
+        { "text": "The=Der small=kleine dragon=Drache runs=rennt to=zu his=seiner mum.=Mama. “Mum!=“Mama! Mum!”=Mama!”", "bild": "💚" },
+        { "text": "The=Die mum=Mama opens=öffnet her=ihre eyes.=Augen. She=Sie is=ist very=sehr happy.=glücklich.", "bild": "🥰" },
+        { "text": "Grandpa=Opa laughs:=lacht: “She=“Sie is=ist very=sehr nice.=nett. But=Aber she=sie eats=isst all=alle my=meine apples!”=Äpfel!”", "bild": "🍎" },
+        { "text": "Now=Jetzt there=da are=sind no=keine apples=Äpfel in=in Grandpa's=Opas garden.=Garten.", "bild": "😅" },
+        { "text": "But=Aber there=da are=sind two=zwei very=sehr happy=glückliche dragons!=Drachen!", "bild": "🐉" },
+        { "text": "Grandpa=Opa says:=sagt: “It=“Es is=ist OK.=OK. I=Ich like=mag dragons!”=Drachen!”", "bild": "😄" }
+      ]
+    },
+    {
+      "id": "wohnzimmer",
+      "zeilen": [
+        { "text": "The=Der dragon=Drache sleeps=schläft on=auf the=dem sofa=Sofa in=in the=dem living_room.=Wohnzimmer.", "bild": "🛋️" },
+        { "text": "Grandma=Oma says:=sagt: “Good=“Gute night,=Nacht, little=kleiner dragon!”=Drache!”", "bild": "👵" },
+        { "text": "Grandma's=Omas cat=Katze sleeps=schläft on=auf the=dem dragon.=Drachen.", "bild": "🐈" },
+        { "text": "The=Die cat=Katze likes=mag the=den dragon.=Drachen." },
+        { "text": "The=Der dragon=Drache is=ist very=sehr warm.=warm." },
+        { "text": "But=Aber in=in the=der night=Nacht the=der dragon=Drache is=ist not=nicht tired.=müde.", "bild": "🌙" },
+        { "text": "Now=Jetzt it=es is=ist very=sehr quiet=still in=in the=dem house.=Haus." },
+        { "text": "He=Er is=ist hungry=hungrig again!=wieder!", "bild": "😋" },
+        { "text": "He=Er looks=schaut at=an the=die cat.=Katze. The=Die cat=Katze sleeps.=schläft.", "bild": "🐈" }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut the=der dragon=Drache do?=tun?",
+        "optionen": [
+          { "text": "He=Er goes=geht into=in the=die kitchen.=Küche.", "ziel": "kueche" },
+          { "text": "He=Er looks=schaut at=an the=den TV.=Fernseher.", "ziel": "fernseher" }
+        ]
+      }
+    },
+    {
+      "id": "kueche",
+      "zeilen": [
+        { "text": "In=In the=der kitchen=Küche the=der dragon=Drache eats=isst and=und eats.=isst.", "bild": "🍽️" },
+        { "text": "He=Er opens=öffnet the=den cupboard.=Schrank.", "bild": "🚪" },
+        { "text": "He=Er eats=isst the=den cake,=Kuchen, six=sechs apples=Äpfel and=und all=alle the=die biscuits.=Kekse.", "bild": "🍪" },
+        { "text": "Then=Dann he=er drinks=trinkt the=die milk=Milch and=und the=den orange=Orangen juice.=Saft.", "bild": "🥛" },
+        { "text": "Then=Dann he=er sleeps=schläft on=auf the=dem kitchen=Küche floor.=Boden.", "bild": "😴" },
+        { "text": "Now=Jetzt it=es is=ist morning.=Morgen. Grandma=Oma comes=kommt into=in the=die kitchen.=Küche.", "bild": "👵" },
+        { "text": "Oh=Oh no!=nein! There=Da is=ist no=kein cake=Kuchen and=und no=keine milk.=Milch.", "bild": "😱" },
+        { "text": "Grandma=Oma says:=sagt: “Where=“Wo is=ist my=mein cake?”=Kuchen?”", "bild": "😮" },
+        { "text": "And=Und the=der dragon=Drache is=ist not=nicht small=klein now.=jetzt. He=Er is=ist very=sehr big!=groß!", "bild": "🐲" },
+        { "text": "He=Er is=ist big=groß like=wie an=ein elephant!=Elefant!", "bild": "🐘" },
+        { "text": "He=Er is=ist too=zu big=groß for=für the=die kitchen!=Küche!", "bild": "😂" },
+        { "text": "Grandma=Oma laughs:=lacht: “Now=“Jetzt you=du can=kannst fly=fliegen to=zu your=deiner mum!”=Mama!”" },
+        { "text": "Mia=Mia sits=sitzt on=auf the=dem dragon.=Drachen. They=Sie fly=fliegen up,=hoch, up,=hoch, up!=hoch!", "bild": "🐉" },
+        { "text": "Mia=Mia says:=sagt: “Wow,=“Wow, I=ich can=kann fly!”=fliegen!”", "bild": "😃" },
+        { "text": "They=Sie see=sehen the=den park,=Park, the=die school=Schule and=und the=den zoo.=Zoo.", "bild": "🏫" },
+        { "text": "And=Und there=da is=ist the=die mum!=Mama! She=Sie is=ist in=in the=dem park.=Park.", "bild": "🌳" },
+        { "text": "Mum=Mama laughs:=lacht: “Wow!=“Wow! My=Mein small=kleiner dragon=Drache is=ist big=groß now!”=jetzt!”", "bild": "😄" },
+        { "text": "Now=Jetzt Mia=Mia has=hat two=zwei dragon=Drachen friends.=Freunde.", "bild": "💚" }
+      ]
+    },
+    {
+      "id": "fernseher",
+      "zeilen": [
+        { "text": "The=Der dragon=Drache looks=schaut at=an the=den TV.=Fernseher.", "bild": "📺" },
+        { "text": "The=Die cat=Katze looks=schaut at=an the=den TV=Fernseher too.=auch.", "bild": "🐈" },
+        { "text": "On=Auf TV=Fernsehen is=ist a=ein very=sehr big=großer green=grüner dragon!=Drache!", "bild": "🐲" },
+        { "text": "She=Sie is=ist in=in the=dem park.=Park. She=Sie is=ist very=sehr sad.=traurig.", "bild": "😢" },
+        { "text": "A=Ein man=Mann on=auf TV=Fernsehen says:=sagt: “Where=“Wo is=ist her=ihr baby?”=Baby?”", "bild": "🎙️" },
+        { "text": "The=Der small=kleine dragon=Drache says:=sagt: “Mum!=“Mama! It=Es is=ist my=meine mum!”=Mama!”" },
+        { "text": "He=Er runs=rennt to=zu Mia=Mia and=und Grandma.=Oma. “Come!=“Kommt! Come!”=Kommt!”", "bild": "🏃" },
+        { "text": "They=Sie run=rennen to=zu the=dem park.=Park. There=Da is=ist the=die mum!=Mama!", "bild": "🌳" },
+        { "text": "The=Der TV=Fernseher man=Mann is=ist there=da too.=auch.", "bild": "🎥" },
+        { "text": "The=Der small=kleine dragon=Drache jumps=springt up.=hoch. “Mum!=“Mama! Mum!”=Mama!”", "bild": "💚" },
+        { "text": "The=Die mum=Mama is=ist very=sehr happy.=glücklich. She=Sie laughs=lacht and=und cries.=weint.", "bild": "🥲" },
+        { "text": "She=Sie says:=sagt: “Thank=“Danke you,=euch, Mia=Mia and=und Grandma!”=Oma!”", "bild": "🥰" },
+        { "text": "Now=Jetzt Mia,=Mia, Grandma=Oma and=und the=die dragons=Drachen are=sind on=auf TV!=Fernsehen!", "bild": "📺" },
+        { "text": "Grandma=Oma says:=sagt: “Hello,=“Hallo, everybody!=jeder! I=Ich like=mag dragons!”=Drachen!”", "bild": "😎" },
+        { "text": "Now=Jetzt everybody=jeder knows=kennt Grandma=Oma and=und the=die dragons.=Drachen.", "bild": "🌟" }
+      ]
+    },
+    {
+      "id": "suchen",
+      "zeilen": [
+        { "text": "Mia,=Mia, Tom=Tom and=und the=der dragon=Drache look=schauen for=nach the=der mum.=Mama.", "bild": "🔎" },
+        { "text": "Mia=Mia says:=sagt: “Your=“Deine mum=Mama is=ist big.=groß. We=Wir can=können see=sehen her!”=sie!”", "bild": "🐲" },
+        { "text": "They=Sie look=schauen in=in the=dem park.=Park. No=Keine mum.=Mama." },
+        { "text": "The=Der dragon=Drache says:=sagt: “Mum,=“Mama, where=wo are=bist you?”=du?”" },
+        { "text": "They=Sie look=schauen in=in the=den trees.=Bäumen. No=Keine mum.=Mama.", "bild": "🌳" },
+        { "text": "They=Sie look=schauen under=unter the=den benches.=Bänken.", "bild": "🪑" },
+        { "text": "They=Sie look=schauen in=in the=dem water.=Wasser. Only=Nur a=ein fish!=Fisch!", "bild": "🐟" },
+        { "text": "Tom=Tom asks=fragt the=den fish:=Fisch: “Where=“Wo is=ist the=die mum?”=Mama?”" },
+        { "text": "The=Der dragon=Drache is=ist very=sehr sad.=traurig.", "bild": "😢" },
+        { "text": "Mia=Mia gives=gibt the=dem dragon=Drachen an=einen apple.=Apfel.", "bild": "🍎" },
+        { "text": "Tom=Tom says:=sagt: “Dragon,=“Drache, can=kannst you=du fly?”=fliegen?”" },
+        { "text": "The=Der dragon=Drache says:=sagt: “Yes,=“Ja, I=ich can.=kann. But=Aber not=nicht very=sehr high.”=hoch.”" },
+        { "text": "He=Er flies=fliegt up=hoch and=und looks.=schaut. Then=Dann he=er comes=kommt down.=runter.", "bild": "🐉" },
+        { "text": "He=Er says:=sagt: “I=“Ich see=sehe the=den zoo=Zoo and=und the=die school!”=Schule!”" },
+        { "text": "Mia=Mia says:=sagt: “The=“Der zoo=Zoo or=oder the=die school?”=Schule?”", "bild": "🤔" }
+      ],
+      "wahl": {
+        "frage": "Where=Wo do=tun they=sie look?=schauen?",
+        "optionen": [
+          { "text": "They=Sie look=schauen in=in the=dem zoo.=Zoo.", "ziel": "zoo" },
+          { "text": "They=Sie look=schauen at=an the=der school.=Schule.", "ziel": "schule" }
+        ]
+      }
+    },
+    {
+      "id": "zoo",
+      "zeilen": [
+        { "text": "In=In the=dem zoo=Zoo they=sie see=sehen lions,=Löwen, tigers=Tiger and=und penguins.=Pinguine.", "bild": "🦁" },
+        { "text": "They=Sie see=sehen monkeys,=Affen, giraffes=Giraffen and=und a=einen big=großen elephant.=Elefanten.", "bild": "🐒" },
+        { "text": "But=Aber there=da is=ist no=keine dragon=Drachen mum.=Mama." },
+        { "text": "The=Der dragon=Drache says:=sagt: “Where=“Wo is=ist my=meine mum?”=Mama?”", "bild": "😢" },
+        { "text": "It=Es is=ist very=sehr hot=heiß in=in the=der sun.=Sonne.", "bild": "☀️" },
+        { "text": "Tom=Tom says:=sagt: “It=“Es is=ist very=sehr hot=heiß today!”=heute!”" },
+        { "text": "The=Der small=kleine dragon=Drache is=ist hot=heiß and=und sad.=traurig.", "bild": "🥵" },
+        { "text": "Mia=Mia says:=sagt: “Little=“Kleiner dragon,=Drache, are=bist you=du OK?”=OK?”", "bild": "😟" },
+        { "text": "The=Die penguins=Pinguine look=schauen at=an the=den dragon.=Drachen.", "bild": "🐧" },
+        { "text": "There=Da are=sind six=sechs penguins.=Pinguine. They=Sie are=sind very=sehr cool.=cool.", "bild": "😎" }
+      ],
+      "wahl": {
+        "frage": "What=Was do=tun they=sie do?=tun?",
+        "optionen": [
+          { "text": "Mia=Mia gives=gibt the=dem dragon=Drachen an=ein ice_cream.=Eis.", "ziel": "eis" },
+          { "text": "Tom=Tom asks=fragt the=die penguins.=Pinguine.", "ziel": "pinguine" }
+        ]
+      }
+    },
+    {
+      "id": "eis",
+      "zeilen": [
+        { "text": "Mia=Mia gives=gibt the=dem dragon=Drachen an=ein ice_cream.=Eis.", "bild": "🍦" },
+        { "text": "It=Es is=ist a=ein big=großes banana=Bananen ice_cream.=Eis.", "bild": "🍌" },
+        { "text": "The=Der dragon=Drache eats=isst it.=es. “Cold!=“Kalt! Cold!=Kalt! But=Aber very=sehr good!”=gut!”", "bild": "🥶" },
+        { "text": "He=Er eats=isst one,=eins, two,=zwei, three,=drei, four,=vier, five,=fünf, six=sechs ice_creams!=Eis!" },
+        { "text": "Mia=Mia laughs:=lacht: “Six=“Sechs ice_creams?=Eis? You=Du are=bist an=ein ice_cream=Eis monster!”=Monster!”", "bild": "😂" },
+        { "text": "Then=Dann he=er laughs=lacht very=sehr loud:=laut: “Ha, ha, ha!”", "bild": "😂" },
+        { "text": "The=Das laugh=Lachen is=ist very,=sehr, very=sehr loud.=laut.", "bild": "🔊" },
+        { "text": "Now=Jetzt a=ein very=sehr big=großer dragon=Drache flies=fliegt down!=runter!", "bild": "🐲" },
+        { "text": "It=Es is=ist the=die mum!=Mama! She=Sie says:=sagt: “My=“Mein baby!=Baby! I=Ich hear=höre you!”=dich!”" },
+        { "text": "The=Die penguins=Pinguine look=schauen at=an the=den big=großen dragon.=Drachen.", "bild": "🐧" },
+        { "text": "The=Der small=kleine dragon=Drache says:=sagt: “Mum!=“Mama! Ice_cream=Eis is=ist very=sehr cool!”=cool!”", "bild": "💚" },
+        { "text": "Mum=Mama eats=isst an=ein ice_cream=Eis too.=auch. “Yummy!=“Lecker! So=So cool!”=cool!”", "bild": "🍦" },
+        { "text": "The=Der zoo=Zoo man=Mann says:=sagt: “Two=“Zwei dragons=Drachen in=in my=meinem zoo?”=Zoo?”", "bild": "😮" },
+        { "text": "The=Die dragons=Drachen come=kommen to=zu the=dem zoo=Zoo every=jeden Saturday=Samstag – for=für ice_cream!=Eis!", "bild": "🐉" }
+      ]
+    },
+    {
+      "id": "pinguine",
+      "zeilen": [
+        { "text": "Tom=Tom asks=fragt the=die penguins:=Pinguine: “Where=“Wo is=ist the=die dragon=Drachen mum?”=Mama?”", "bild": "🐧" },
+        { "text": "The=Die penguins=Pinguine look=schauen at=an the=das water.=Wasser." },
+        { "text": "They=Sie say=sagen nothing.=nichts. They=Sie are=sind penguins!=Pinguine!", "bild": "😂" },
+        { "text": "Mia=Mia looks=schaut in=in the=das water=Wasser too.=auch.", "bild": "👀" },
+        { "text": "The=Das water=Wasser is=ist very=sehr cold=kalt and=und blue.=blau.", "bild": "🧊" },
+        { "text": "Look!=Schau! In=In the=dem water=Wasser is=ist a=ein very=sehr big=großer green=grüner dragon!=Drache!", "bild": "🐲" },
+        { "text": "It=Es is=ist the=die mum!=Mama! She=Sie plays=spielt with=mit the=den penguins.=Pinguinen.", "bild": "💦" },
+        { "text": "She=Sie says:=sagt: “It=“Es is=ist very=sehr hot=heiß in=in the=der sun!”=Sonne!”", "bild": "🥵" },
+        { "text": "The=Der small=kleine dragon=Drache jumps=springt into=in the=das water.=Wasser. “Mum!=“Mama! Mum!”=Mama!”", "bild": "💚" },
+        { "text": "The=Die mum=Mama says:=sagt: “Thank=“Danke you!=euch! Come=Kommt in=in the=das water=Wasser too!”=auch!”" },
+        { "text": "Mia=Mia and=und Tom=Tom jump=springen into=in the=das water.=Wasser.", "bild": "🏊" },
+        { "text": "Tom=Tom says:=sagt: “It=“Es is=ist very=sehr cold!”=kalt!”", "bild": "🥶" },
+        { "text": "Now=Jetzt everybody=jeder plays=spielt in=in the=dem water.=Wasser.", "bild": "😄" },
+        { "text": "Mia,=Mia, Tom,=Tom, two=zwei dragons=Drachen and=und six=sechs penguins!=Pinguine!", "bild": "🐧" },
+        { "text": "Now=Jetzt the=die penguins=Pinguine have=haben two=zwei big=große friends.=Freunde.", "bild": "🤝" }
+      ]
+    },
+    {
+      "id": "schule",
+      "zeilen": [
+        { "text": "They=Sie go=gehen to=zu the=der school.=Schule. But=Aber it=es is=ist Saturday.=Samstag.", "bild": "🏫" },
+        { "text": "Mia=Mia says:=sagt: “There=“Da is=ist no=keine school=Schule today.”=heute.”", "bild": "📅" },
+        { "text": "There=Da are=sind no=keine children.=Kinder. It=Es is=ist very=sehr quiet.=leise.", "bild": "🤫" },
+        { "text": "Then=Dann Tom=Tom hears=hört a=ein noise.=Geräusch. Boom!=Bumm!", "bild": "💥" },
+        { "text": "The=Der small=kleine dragon=Drache is=ist scared.=ängstlich.", "bild": "😨" },
+        { "text": "The=Das noise=Geräusch is=ist in=in the=dem classroom.=Klassenzimmer." },
+        { "text": "The=Die door=Tür is=ist closed.=geschlossen.", "bild": "🚪" },
+        { "text": "They=Sie go=gehen to=zu the=der door=Tür very=sehr slowly.=langsam.", "bild": "🐢" },
+        { "text": "The=Der small=kleine dragon=Drache says:=sagt: “Mum?=“Mama? Is=Ist this=dies my=meine mum?”=Mama?”", "bild": "🐉" },
+        { "text": "Tom=Tom says:=sagt: “I=“Ich do=tue not=nicht know.”=wissen.”", "bild": "🤷" }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Tom=Tom do?=tun?",
+        "optionen": [
+          { "text": "Tom=Tom opens=öffnet the=die door=Tür very=sehr fast.=schnell.", "ziel": "tuer" },
+          { "text": "Tom=Tom looks=schaut in=in the=das window.=Fenster.", "ziel": "fenster" }
+        ]
+      }
+    },
+    {
+      "id": "tuer",
+      "zeilen": [
+        { "text": "Tom=Tom opens=öffnet the=die door=Tür very=sehr fast.=schnell.", "bild": "🚪" },
+        { "text": "In=In the=dem classroom=Klassenzimmer is=ist a=ein very,=sehr, very=sehr big=großer dragon!=Drache!", "bild": "🐲" },
+        { "text": "It=Es is=ist the=die mum!=Mama! But=Aber she=sie is=ist scared.=ängstlich.", "bild": "😨" },
+        { "text": "She=Sie is=ist scared=ängstlich of=vor Tom!=Tom!", "bild": "😮" },
+        { "text": "She=Sie is=ist under=unter the=dem desk.=Pult." },
+        { "text": "But=Aber the=das desk=Pult is=ist very=sehr small.=klein. Only=Nur her=ihr head=Kopf is=ist under=unter it!=es!", "bild": "😂" },
+        { "text": "The=Der big=große tail=Schwanz is=ist on=auf the=dem floor.=Boden." },
+        { "text": "Tom=Tom laughs:=lacht: “Hello!=“Hallo! We=Wir have=haben your=dein baby!”=Baby!”" },
+        { "text": "The=Der small=kleine dragon=Drache runs=rennt to=zu his=seiner mum.=Mama. “Mum!”=“Mama!”", "bild": "💚" },
+        { "text": "The=Die mum=Mama is=ist very=sehr happy.=glücklich. She=Sie is=ist not=nicht scared=ängstlich now.=jetzt." },
+        { "text": "She=Sie says:=sagt: “Thank=“Danke you,=euch, Mia=Mia and=und Tom!”=Tom!”", "bild": "🥰" },
+        { "text": "Mia=Mia and=und Tom=Tom sit=sitzen on=auf the=der mum.=Mama. They=Sie fly=fliegen to=zu Tom's=Toms house!=Haus!", "bild": "🐉" },
+        { "text": "They=Sie see=sehen the=den park=Park and=und the=den zoo.=Zoo.", "bild": "🌳" },
+        { "text": "Tom's=Toms dad=Papa looks=schaut out=hinaus of=aus the=dem window.=Fenster.", "bild": "👨" },
+        { "text": "He=Er says:=sagt: “Tom!=“Tom! Is=Ist this=dies a=ein dragon?”=Drache?”" },
+        { "text": "Tom=Tom laughs:=lacht: “Yes,=“Ja, Dad!=Papa! Two=Zwei dragons!”=Drachen!”", "bild": "😄" },
+        { "text": "Tom's=Toms dad=Papa says:=sagt: “Then=“Dann we=wir need=brauchen a=einen big=großen cake!”=Kuchen!”", "bild": "🎂" }
+      ]
+    },
+    {
+      "id": "fenster",
+      "zeilen": [
+        { "text": "Tom=Tom looks=schaut in=in the=das window.=Fenster.", "bild": "🪟" },
+        { "text": "Mia=Mia looks=schaut in=in the=das window=Fenster too.=auch.", "bild": "👀" },
+        { "text": "In=In the=dem classroom=Klassenzimmer is=ist a=ein very,=sehr, very=sehr big=großer dragon.=Drache.", "bild": "🐲" },
+        { "text": "It=Es is=ist the=die mum.=Mama. She=Sie has=hat a=einen pencil!=Bleistift!", "bild": "✏️" },
+        { "text": "She=Sie draws=zeichnet a=ein picture=Bild of=von her=ihrem baby.=Baby.", "bild": "🖼️" },
+        { "text": "The=Der baby=Baby in=in the=dem picture=Bild is=ist very=sehr small.=klein." },
+        { "text": "Under=Unter the=dem picture=Bild she=sie writes:=schreibt: “Where=“Wo is=ist my=mein baby?”=Baby?”" },
+        { "text": "The=Der small=kleine dragon=Drache says:=sagt: “Mum!=“Mama! Here=Hier I=ich am!”=bin!”", "bild": "💚" },
+        { "text": "The=Die mum=Mama opens=öffnet the=das window.=Fenster.", "bild": "🪟" },
+        { "text": "The=Die mum=Mama is=ist very=sehr happy.=glücklich. “Thank=“Danke you,=euch, Mia=Mia and=und Tom!”=Tom!”", "bild": "🥰" },
+        { "text": "Then=Dann the=die two=zwei dragons=Drachen fly=fliegen home.=zuhause.", "bild": "🐉" },
+        { "text": "Mia=Mia and=und Tom=Tom say:=sagen: “Bye,=“Tschüss, little=kleiner dragon!”=Drache!”", "bild": "👋" },
+        { "text": "But=Aber the=das picture=Bild is=ist in=in the=dem classroom.=Klassenzimmer." },
+        { "text": "On=Am Monday=Montag Mrs=Frau Green=Green sees=sieht the=das picture.=Bild.", "bild": "👩‍🏫" },
+        { "text": "She=Sie looks=schaut and=und looks.=schaut.", "bild": "🧐" },
+        { "text": "She=Sie says:=sagt: “Wow!=“Wow! Who=Wer can=kann draw=zeichnen a=einen dragon=Drachen like=wie this?”=dies?”" },
+        { "text": "Mia=Mia and=und Tom=Tom laugh=lachen and=und laugh.=lachen.", "bild": "😄" }
+      ]
+    }
+  ]
+}

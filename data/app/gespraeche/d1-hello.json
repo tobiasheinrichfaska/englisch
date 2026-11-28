@@ -1,0 +1,183 @@
+{
+  "titel": "Hello!=Hallo!",
+  "rollen": { "A": "🐱", "B": "🐶" },
+  "start": "start",
+  "schritte": [
+    {
+      "id": "start",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Hello!=Hallo!", "ziel": "hallo" },
+        { "text": "Good=Guten morning!=Morgen!", "ziel": "morgen" }
+      ]
+    },
+    {
+      "id": "hallo",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Hello!=Hallo! How=Wie are=bist you?=du?", "ziel": "wie" },
+        { "text": "Hi!=Hi! Are=Bist you=du happy?=glücklich?", "ziel": "froh" }
+      ]
+    },
+    {
+      "id": "morgen",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Good=Guten morning!=Morgen! How=Wie are=bist you?=du?", "ziel": "wie" },
+        { "text": "Good=Guten morning!=Morgen! Are=Bist you=du tired?=müde?", "ziel": "muede" }
+      ]
+    },
+    {
+      "id": "wie",
+      "rolle": "A",
+      "optionen": [
+        { "text": "I=Ich am=bin fine,=gut, thank=danke you.=dir. And=Und you?=du?", "ziel": "und" },
+        { "text": "I=Ich am=bin hungry!=hungrig! And=Und you?=du?", "ziel": "hungrig" }
+      ]
+    },
+    {
+      "id": "froh",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yes,=Ja, I=ich am!=bin! And=Und you?=du?", "ziel": "und" },
+        { "text": "No,=Nein, I=ich am=bin not.=nicht. I=Ich am=bin hungry.=hungrig.", "ziel": "hungrig" }
+      ]
+    },
+    {
+      "id": "muede",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yes,=Ja, I=ich am.=bin. And=Und you?=du?", "ziel": "und" },
+        { "text": "No,=Nein, I=ich am=bin not.=nicht. I=Ich am=bin happy!=glücklich!", "ziel": "cool" }
+      ]
+    },
+    {
+      "id": "und",
+      "rolle": "B",
+      "optionen": [
+        { "text": "I=Ich am=bin fine,=gut, thank=danke you.=dir.", "ziel": "name-frage" },
+        { "text": "I=Ich am=bin tired.=müde.", "ziel": "oh-nein" }
+      ]
+    },
+    {
+      "id": "hungrig",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Oh!=Oh! Here=Hier is=ist an=ein apple=Apfel for=für you!=dich!", "ziel": "apfel" },
+        { "text": "I=Ich am=bin not=nicht hungry.=hungrig. I=Ich am=bin tired.=müde.", "ziel": "oh-nein" }
+      ]
+    },
+    {
+      "id": "cool",
+      "rolle": "B",
+      "optionen": [
+        { "text": "So=So cool!=cool! I=Ich am=bin happy=glücklich too!=auch!", "ziel": "name-frage" },
+        { "text": "Oh!=Oh! I=Ich am=bin tired.=müde.", "ziel": "oh-nein" }
+      ]
+    },
+    {
+      "id": "name-frage",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Good!=Gut! What=Was is=ist your=dein name?=Name?", "ziel": "name" },
+        { "text": "My=Mein name=Name is=ist Sam.=Sam. What=Was is=ist your=dein name?=Name?", "ziel": "name-sam" }
+      ]
+    },
+    {
+      "id": "oh-nein",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Oh=Oh no!=nein! Drink=Trink water!=Wasser!", "ziel": "wasser" },
+        { "text": "Oh=Oh no!=nein! What=Was is=ist your=dein name?=Name?", "ziel": "name" }
+      ]
+    },
+    {
+      "id": "apfel",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Thank=Danke you!=dir! What=Was is=ist your=dein name?=Name?", "ziel": "name" },
+        { "text": "Thank=Danke you!=dir! My=Mein name=Name is=ist Sam.=Sam.", "ziel": "name-sam" }
+      ]
+    },
+    {
+      "id": "wasser",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Thank=Danke you!=dir! My=Mein name=Name is=ist Alex.=Alex.", "ziel": "sam" },
+        { "text": "Thank=Danke you!=dir! Goodbye!=Tschüss!" }
+      ]
+    },
+    {
+      "id": "name",
+      "rolle": "B",
+      "optionen": [
+        { "text": "My=Mein name=Name is=ist Alex.=Alex. And=Und your=dein name?=Name?", "ziel": "sam" },
+        { "text": "I=Ich am=bin Alex.=Alex. Goodbye!=Tschüss!", "ziel": "bye-a" }
+      ]
+    },
+    {
+      "id": "name-sam",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Hello,=Hallo, Sam!=Sam! My=Mein name=Name is=ist Alex.=Alex.", "ziel": "alex" },
+        { "text": "I=Ich am=bin Alex.=Alex. Goodbye,=Tschüss, Sam!=Sam!", "ziel": "bye-a" }
+      ]
+    },
+    {
+      "id": "sam",
+      "rolle": "A",
+      "optionen": [
+        { "text": "My=Mein name=Name is=ist Sam.=Sam.", "ziel": "hallo-sam" },
+        { "text": "I=Ich am=bin Sam.=Sam. Goodbye,=Tschüss, Alex!=Alex!", "ziel": "bye-b" }
+      ]
+    },
+    {
+      "id": "alex",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Hello,=Hallo, Alex!=Alex! Goodbye!=Tschüss!", "ziel": "bye-b" },
+        { "text": "So=So cool!=cool! I=Ich like=mag your=deinen name!=Namen!", "ziel": "name-lob" }
+      ]
+    },
+    {
+      "id": "bye-a",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Goodbye,=Tschüss, Alex!=Alex!" },
+        { "text": "Bye,=Tschüss, Alex!=Alex! See=Sehe you!=dich!" }
+      ]
+    },
+    {
+      "id": "hallo-sam",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Hello,=Hallo, Sam!=Sam! Goodbye!=Tschüss!", "ziel": "bye-a" },
+        { "text": "So=So cool!=cool! I=Ich like=mag your=deinen name,=Namen, Sam!=Sam!", "ziel": "danke" }
+      ]
+    },
+    {
+      "id": "bye-b",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Goodbye,=Tschüss, Sam!=Sam!" },
+        { "text": "Bye,=Tschüss, Sam!=Sam! See=Sehe you!=dich!" }
+      ]
+    },
+    {
+      "id": "name-lob",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Thank=Danke you!=dir! Goodbye,=Tschüss, Sam!=Sam!" },
+        { "text": "Thank=Danke you!=dir! I=Ich like=mag your=deinen name=Namen too!=auch!", "ziel": "danke" }
+      ]
+    },
+    {
+      "id": "danke",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Thank=Danke you!=dir! Goodbye,=Tschüss, Alex!=Alex!" },
+        { "text": "Thank=Danke you!=dir! See=Sehe you,=dich, Alex!=Alex!" }
+      ]
+    }
+  ]
+}

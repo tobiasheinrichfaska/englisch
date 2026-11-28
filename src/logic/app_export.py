@@ -1,0 +1,923 @@
+"""Exercise data for the web app (app/). Pure — no file I/O.
+
+Every exercise has **levels**. A level is one card generator with its settings; the exercise's own fields
+are the defaults of its levels, an exercise without `level` is its own single level, and `level` may name a
+shared list in data/app/level.json (plus and minus climb the same ladder).
+
+A level becomes a list of **cards** (one per turn) — or, for a story with choices, scenes of cards joined
+by choices (`art: "geschichte"`; the reader picks between different reactions). The app only shows cards
+and choices, so a new kind of exercise is a new generator here.
+
+Only exercise content leaves here: footers, subtitles, roles and the printed turn numbers never
+reach the app (it is open on the internet; in the app every card is read by one person). Every text read
+aloud (`sprechen`, `sprechenVerdeckt`, `wort`) is decided here — the MP3 files (tools/vorlesen.py, from
+`sprechtexte`) and the playback in the app use the very same strings.
+
+Card shape: {bild?, zeilen: [{tokens: [{en, de, wort?, verdeckt?}], sprechen?, sprechenVerdeckt?, label?,
+gross?, liste?, einesZeigen?, verboten?, knopf?}]}. `verdeckt` "en" hides the English and keeps the German
+(say it in English yourself), "beide" hides the German with it (the result of a sum — 12 under „twelve“
+would give it away; a tense to be said when the German is off), "de" hides the German. While an English word is hidden, „🔊“ reads `sprechenVerdeckt`
+— or nothing until it is uncovered.
+
+Level kinds (`art`, default "lesen"):
+- "lesen": a lesson's story (`quelle`) or a story file (`geschichte`, data/app/geschichten/) — every
+  line a card, in order; a story with choices becomes scenes. `verdecken` "de" / "en" hides a language.
+- "rechnen": `rechenart` plus / minus / mal / geteilt; the tasks from `a`, `b` or `reihen` and the
+  filters in `rechenaufgaben`; the app picks `anzahl` shuffled. Under the words stands the sum in figures.
+- "vokabeln": the words of vocabulary `sets` (data/vocab/); `richtung` "en-de" hides the German,
+  "de-en" the English.
+- "verben": irregular verbs, data/app/<datei>.json; `erste` keeps the first n (most important first);
+  `modus` "eines" (one form shows), "alle" (all three show), "deutsch" (only the German shows).
+- "erklaeren": Tabu (data/app/<datei>.json) in three variants: whole sentences as help
+  (`saetze`), helper words (`hilfen`), and some or all helper words red = forbidden (`verboten`); with
+  neither (`saetze` 0, `hilfen` false) only the word and its picture show — explained freely.
+- "zeitformen": one sentence in past, present and future (decoded); `saetze` [from, to]; `sichtbar`
+  names the tense that shows when the others are to be said; `deutsch` false hides the German.
+- "wortliste" / "satzliste" / "dialog": a list (`liste`) in data/app/<datei>.json of words
+  {en, de, bild}, decoded sentences {text, bild?} or question and answer {frage, antwort, bild?}.
+- "gespraech": a guided conversation (choose how to answer, read it aloud, then the other side gets
+  options again) from data/app/gespraeche/<id>.json: two roles A and B take turns, every
+  step offers 2–3 lines; an option without `ziel` ends the conversation. Exported like a story whose
+  scenes have no cards, only the choice, and the role (`rolle`, pictures in `rollen`).
+- "schreiben": a story written in turns (each person types a description or lets a character say
+  something) — no cards: the characters
+  and, by `hilfen`, sentence starters and a word bank (vocabulary `sets`) from data/app/<datei>.json.
+  What is typed stays on the device and is never read aloud (MP3 only, and typed text has none).
+"""
+
+import re
+
+from src.logic.decode import contains_phrase, english, parse_decoded
+
+ID_ZEICHEN = set("abcdefghijklmnopqrstuvwxyz0123456789-")
+ARTEN = ("lesen", "rechnen", "vokabeln", "verben", "erklaeren", "zeitformen", "wortliste", "satzliste", "dialog",
+         "schreiben", "gespraech")
+VERB = {"lesen": "liest", "rechnen": "rechnet", "vokabeln": "übt", "verben": "übt", "erklaeren": "erklärt",
+        "zeitformen": "liest", "wortliste": "übt", "satzliste": "liest", "dialog": "spricht", "schreiben": "schreibt",
+        "gespraech": "spricht"}
+# Kinds whose content lies in data/app/<datei>.json, and the key of its list there.
+INHALT_LISTE = {"verben": "verben", "erklaeren": "karten", "zeitformen": "saetze"}
+LISTEN_ARTEN = ("wortliste", "satzliste", "dialog")
+# Kinds whose cards come shuffled unless the level says `mischen: false` (stories and tenses keep their order).
+GEMISCHT = {"rechnen", "vokabeln", "verben", "erklaeren", "wortliste", "satzliste", "dialog"}
+ZEITFORMEN = (("past", "Past · Vergangenheit"), ("present", "Present · Gegenwart"), ("future", "Future · Zukunft"))
+VERB_SPALTEN = ("Infinitive", "Simple Past", "Past Participle")
+RICHTUNGEN = ("en-de", "de-en")
+VERBEN_MODI = ("eines", "alle", "deutsch")
+SICHTBAR = ("alle", "past", "present", "future", "wechselnd")
+VERDECKEN = ("en", "de")
+SCHREIB_HILFEN = ("anfaenge", "woerter", "keine")  # sentence starters + words, words only, none
+SCHREIB_ARTEN = ("beschreibung", "rede")  # a description, or a character says something
+MAX_FIGUREN = 12
+ROLLEN = ("A", "B")
+MAX_NAME = 20
+MAX_HILFEN = 12
+MAX_SAETZE = 6
+MAX_LEVEL = 16
+MAX_OPTIONEN = 3
+MAX_ZAHL = 1000  # zahlwort reaches one thousand
+UEBERGANG_SCHRITTE = (1, 10, 100)  # rechenaufgaben counts the crossing one place up from `schritt`
+LEVEL_DATEI = "level"  # data/app/level.json: shared level lists
+
+# Rechenart → English word, the sign under it, and the task (left, right, result) from a and b.
+# Minus and geteilt run plus and mal backwards, so no result is negative or a fraction.
+RECHENARTEN = {
+    "plus": ("plus", "+", lambda a, b: (a, b, a + b)),
+    "minus": ("minus", "−", lambda a, b: (a + b, b, a)),
+    "mal": ("times", "·", lambda a, b: (a, b, a * b)),
+    "geteilt": ("divided by", ":", lambda a, b: (a * b, b, a)),
+}
+
+ANFUEHRUNG = re.compile(r"[“”„\"«»]")
+RAND = re.compile(r"^[\W_]+|[\W_]+$")
+EINER = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+         "fifteen sixteen seventeen eighteen nineteen").split()
+ZEHNER = ("", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety")
+
+
+def satz_text(tokens: list[dict]) -> str:
+    """The sentence to read aloud: the English words without quote marks and lone dashes."""
+    teile = [ANFUEHRUNG.sub("", t["en"]).strip() for t in tokens]
+    return " ".join(t for t in teile if t and t != "–")
+
+
+def sprech_text(tokens: list[dict]) -> str:
+    """What the voice gets for a sentence: `satz_text` with „,“ for „:“ — the card keeps its colon. The voice
+    gives a colon before speech no pause and often an extra sound. Only a colon that ends a word — „at 4:30“
+    keeps its colon, and the guard test catches it."""
+    return re.sub(r":(?= |$)", ",", satz_text(tokens))
+
+
+def wort_text(en: str) -> str | None:
+    """One word without the punctuation around it (“Look, → Look); None for a dash or a lone sign."""
+    return RAND.sub("", en) or None
+
+
+def _bis_99(n: int) -> str:
+    if n < 20:
+        return EINER[n]
+    return ZEHNER[n // 10] if n % 10 == 0 else f"{ZEHNER[n // 10]}-{EINER[n % 10]}"
+
+
+def zahlwort(n: int) -> str:
+    """0–1000 in English words, British style: 21 = twenty-one, 100 = one hundred, 340 = three hundred and
+    forty, 1000 = one thousand. The MP3 names depend on these words."""
+    if not isinstance(n, int) or isinstance(n, bool) or not 0 <= n <= MAX_ZAHL:
+        raise ValueError(f"number outside 0–{MAX_ZAHL}: {n!r}")
+    if n == 1000:
+        return "one thousand"
+    if n >= 100:
+        hunderter, rest = divmod(n, 100)
+        return f"{EINER[hunderter]} hundred" + (f" and {_bis_99(rest)}" if rest else "")
+    return _bis_99(n)
+
+
+# Words the voice says wrong when tapped ALONE: „lives“ alone sounds like the plural of „life“, „live“ like
+# „live music“. The tap plays a respelling instead (`wort` is only the key of the clip; the sentence keeps `en`).
+# In a sentence the voice decides by the words around it: „It lives on a farm.“ lˈɪvz, but „Lions and monkeys
+# live there.“ lˈaɪv, but „… live in it.“ lˈɪv. The phonemizer of en_GB-cori-high gives: lives → lˈaɪvz,
+# livs → lˈɪvz, live → lˈaɪv, liv → lˈɪv. Every sentence with live/lives is pinned in
+# test_every_sentence_with_live_or_lives_was_checked_with_the_voice — check a new one, and all of them
+# again if the voice changes.
+ALLEIN_GESPROCHEN = {"lives": "livs", "live": "liv"}
+
+
+def _token(en: str, de: str, verdeckt: str | None = None) -> dict:
+    token = {"en": en, "de": de}
+    wort = wort_text(en)
+    if wort:
+        token["wort"] = ALLEIN_GESPROCHEN.get(wort.lower(), wort)
+    if verdeckt:
+        token["verdeckt"] = verdeckt
+    return token
+
+
+def _tokens(text: str) -> list[dict]:
+    return [_token(t.en, t.de) for t in parse_decoded(text)]
+
+
+def _verdeckt(tokens: list[dict], verdecken: str | None) -> list[dict]:
+    """Every word hidden in one language; a lone sign (a dash) stays, there is nothing to say."""
+    if not verdecken:
+        return tokens
+    return [dict(t, verdeckt=verdecken) if t.get("wort") else t for t in tokens]
+
+
+def satzzeile(text: str, verdecken: str | None = None, label: str | None = None) -> dict:
+    """A decoded sentence as one row; hidden English leaves nothing to read until it is uncovered."""
+    tokens = _tokens(text)
+    zeile = {"tokens": _verdeckt(tokens, verdecken), "sprechen": sprech_text(tokens)}
+    if label:
+        zeile["label"] = label
+    return zeile
+
+
+def satzkarte(text: str, bild: str | None = None, verdecken: str | None = None) -> dict:
+    karte = {"zeilen": [satzzeile(text, verdecken)]}
+    if bild:
+        karte["bild"] = bild
+    return karte
+
+
+def _lese_karten(story: dict, verdecken: str | None = None) -> list[dict]:
+    return [satzkarte(line["text"], line.get("bild"), verdecken) for line in story["lines"]]
+
+
+def geschichte_daten(story: dict, verdecken: str | None = None) -> dict:
+    """A story file: one scene without a choice is a plain list of cards; otherwise scenes whose last
+    card is followed by a choice (`wahl`: the question and two or three reactions, each leading to a
+    scene) or by the next scene (`weiter`) — or nothing, an ending."""
+    titel = _tokens(story["titel"])
+    szenen = story["szenen"]
+
+    def karten(szene: dict) -> list[dict]:
+        return [satzkarte(z["text"], z.get("bild"), verdecken) for z in szene["zeilen"]]
+
+    if len(szenen) == 1 and "wahl" not in szenen[0] and "weiter" not in szenen[0]:
+        return {"art": "karten", "titel": titel, "karten": karten(szenen[0])}
+    aus = []
+    for szene in szenen:
+        eintrag = {"id": szene["id"], "karten": karten(szene)}
+        if "wahl" in szene:
+            wahl = szene["wahl"]
+            eintrag["wahl"] = {"frage": satzzeile(wahl["frage"]),
+                               "optionen": [{"zeile": satzzeile(o["text"]), "ziel": o["ziel"]} for o in wahl["optionen"]]}
+        if "weiter" in szene:
+            eintrag["weiter"] = szene["weiter"]
+        aus.append(eintrag)
+    return {"art": "geschichte", "titel": titel, "start": story["start"], "szenen": aus}
+
+
+def gespraech_daten(gespraech: dict) -> dict:
+    """A conversation as a story of steps without cards: each step a choice of 2–3 lines for its role; an
+    option without `ziel` ends the conversation with that line."""
+    szenen = []
+    for schritt in gespraech["schritte"]:
+        optionen = [{"zeile": satzzeile(o["text"]), **({"ziel": o["ziel"]} if "ziel" in o else {})}
+                    for o in schritt["optionen"]]
+        szenen.append({"id": schritt["id"], "rolle": schritt["rolle"], "karten": [], "wahl": {"optionen": optionen}})
+    return {"art": "geschichte", "titel": _tokens(gespraech["titel"]), "rollen": dict(gespraech["rollen"]),
+            "start": gespraech["start"], "szenen": szenen}
+
+
+def rechenkarte(rechenart: str, a: int, b: int) -> dict:
+    """„Three times four is ?“ over „3 · 4 = ?“; the answer (the last word, with its number) is uncovered by a tap."""
+    wort, zeichen, aufgabe = RECHENARTEN[rechenart]
+    links, rechts, ergebnis = aufgabe(a, b)
+    erstes = zahlwort(links)
+    tokens = [
+        _token(erstes[0].upper() + erstes[1:], str(links)),
+        _token(wort, zeichen),
+        _token(zahlwort(rechts), str(rechts)),
+        _token("is", "="),
+        _token(zahlwort(ergebnis), str(ergebnis), verdeckt="beide"),
+    ]
+    return {"zeilen": [{"tokens": tokens, "sprechen": sprech_text(tokens), "sprechenVerdeckt": sprech_text(tokens[:4])}]}
+
+
+def rechenaufgaben(stufe: dict) -> list[tuple[int, int]]:
+    """The pairs (a, b) of a level, as plus or mal before minus and geteilt run them backwards: a from its
+    range [from, to], b from its range or the times-table rows `reihen`, both multiples of `schritt`; the
+    plus/mal result between `min` and `max` (at most 1000, the number words end there); `uebergang`
+    true / false keeps only tasks whose last digits at the scale of `schritt` cross the next ten / do not
+    (schritt 1: the ones cross ten; schritt 10: the tens cross the hundred); `auswahl` keeps that many, evenly spread
+    — the same every build, the MP3 list depends on it."""
+    mal = stufe["rechenart"] in ("mal", "geteilt")
+    a_von, a_bis = stufe["a"]
+    bs = stufe["reihen"] if "reihen" in stufe else range(stufe["b"][0], stufe["b"][1] + 1)
+    schritt = stufe.get("schritt", 1)
+    paare = []
+    for a in range(a_von, a_bis + 1):
+        for b in bs:
+            if a % schritt or b % schritt:
+                continue
+            ergebnis = a * b if mal else a + b
+            if not stufe.get("min", 0) <= ergebnis <= min(stufe.get("max", MAX_ZAHL), MAX_ZAHL):
+                continue
+            if "uebergang" in stufe and (a // schritt % 10 + b // schritt % 10 >= 10) != stufe["uebergang"]:
+                continue
+            paare.append((a, b))
+    auswahl = stufe.get("auswahl")
+    if auswahl and len(paare) > auswahl:
+        paare = [paare[i * len(paare) // auswahl] for i in range(auswahl)]
+    return paare
+
+
+def vokabelkarte(item: dict, richtung: str = "en-de") -> dict:
+    """The word big with its picture; en-de: the German under it is uncovered by a tap — de-en: the
+    German shows and the English is said first, then uncovered (and only then heard)."""
+    token = _token(item["en"], item["de"], verdeckt="de" if richtung == "en-de" else "en")
+    return {"bild": item.get("emoji") or item["bild"],
+            "zeilen": [{"tokens": [token], "sprechen": token["wort"], "gross": True}]}
+
+
+def verbkarte(verb: dict, modus: str = "eines") -> dict:
+    """go · went · gone under their column names. „eines“: the app shows one at random, the three
+    („Dreiklang“) can be heard at any time; „alle“: all three show; „deutsch“: only the German meaning
+    shows, the three are said first and heard once uncovered. „was / were“ is read „was, were“; an entry
+    may say how its forms sound (`sprechen`): read – read – read is spoken „read, red, red“."""
+    gesprochen = verb.get("sprechen") or [form.replace(" / ", ", ") for form in verb["formen"]]
+    verdeckt = "en" if modus == "deutsch" else None
+    tokens = [{"en": form, "de": spalte, "wort": wort, **({"verdeckt": verdeckt} if verdeckt else {})}
+              for form, spalte, wort in zip(verb["formen"], VERB_SPALTEN, gesprochen)]
+    dreiklang = ", ".join(gesprochen)
+    zeile = {"label": verb["de"], "tokens": tokens, "sprechen": dreiklang, "knopf": "Alle drei anhören"}
+    if modus == "eines":
+        zeile |= {"einesZeigen": True, "sprechenVerdeckt": dreiklang}
+    return {"zeilen": [zeile]}
+
+
+def verboten_anzahl(verboten, hilfen: int) -> int:
+    """How many helper words are red: a number, „haelfte“ (rounded up) or „alle“."""
+    if verboten == "alle":
+        return hilfen
+    if verboten == "haelfte":
+        return (hilfen + 1) // 2
+    return min(verboten or 0, hilfen)
+
+
+def erklaerkarte(karte: dict, saetze: int = 0, hilfen: bool = True, verboten=0) -> dict:
+    """The word to explain, big — then whole sentences that explain it (`saetze`), and the helper words,
+    each on its own chip; the first ones (the most telling) red and forbidden when `verboten` says so."""
+    ziel = _token(karte["wort"], karte["de"])
+    zeilen = [{"tokens": [ziel], "sprechen": ziel["wort"], "gross": True}]
+    for i, satz in enumerate(karte.get("saetze", [])[:saetze]):
+        zeilen.append(satzzeile(satz, label="So kannst du es erklären" if i == 0 else None))
+    if hilfen:
+        alle = [_token(h["en"], h["de"]) for h in karte["hilfen"]]
+        rot = verboten_anzahl(verboten, len(alle))
+        if rot:
+            zeilen.append({"label": "Verboten – diese Wörter nicht sagen!", "liste": True, "verboten": True,
+                           "tokens": alle[:rot]})
+        if rot < len(alle):
+            zeilen.append({"label": "Hilfswörter", "liste": True, "tokens": alle[rot:]})
+    return {"bild": karte["bild"], "zeilen": zeilen}
+
+
+def zeitformenkarte(satz: dict, sichtbar: str = "alle", deutsch: bool = True, nr: int = 0) -> dict:
+    """One sentence three times: past, present, future — each row decoded and read on its own. With
+    `sichtbar` one tense shows and the English of the others is hidden (said first, then uncovered);
+    „wechselnd“ shows past, present, future in turn from card to card. `deutsch` false hides the German —
+    of the given row (`de`, a tap shows it) and of the rows to be said (`beide`: „?“ and nothing under it, the
+    English sentence of the given row is the prompt)."""
+    gezeigt = ZEITFORMEN[nr % 3][0] if sichtbar == "wechselnd" else sichtbar
+    zeilen = []
+    for key, label in ZEITFORMEN:
+        verdecken = ("en" if deutsch else "beide") if gezeigt != "alle" and key != gezeigt else (None if deutsch else "de")
+        zeilen.append(satzzeile(satz[key], verdecken, label))
+    return {"bild": satz["bild"], "zeilen": zeilen} if satz.get("bild") else {"zeilen": zeilen}
+
+
+def dialogkarte(item: dict, antwort_verdeckt: bool = False) -> dict:
+    """A question and its answer, each decoded on its own row; the answer may be said first."""
+    karte = {"zeilen": [satzzeile(item["frage"], label="Frage"),
+                        satzzeile(item["antwort"], "en" if antwort_verdeckt else None, label="Antwort")]}
+    if item.get("bild"):
+        karte["bild"] = item["bild"]
+    return karte
+
+
+# --- validation ---
+
+def _text(x) -> bool:
+    return isinstance(x, str) and x.strip() != ""
+
+
+def _ganz(x, von: int, bis: int) -> bool:
+    return isinstance(x, int) and not isinstance(x, bool) and von <= x <= bis
+
+
+def _paar(x, von: int, bis: int) -> bool:
+    return isinstance(x, list) and len(x) == 2 and all(_ganz(n, von, bis) for n in x) and x[0] <= x[1]
+
+
+def _dekodiert(text, wo: str) -> list[str]:
+    if not _text(text):
+        return [f"{wo}: needs a decoded text"]
+    try:
+        parse_decoded(text)
+    except ValueError as exc:
+        return [f"{wo}: {exc}"]
+    return []
+
+
+def _validate_inhalt(art: str, wo_liste: str, eintraege: list) -> list[str]:
+    """Each entry of a data/app file, with its place in the list."""
+    errors = []
+    for i, e in enumerate(eintraege, 1):
+        wo = f"{wo_liste}, entry {i}"
+        if not isinstance(e, dict):
+            errors.append(f"{wo}: not an object")
+        elif art == "verben":
+            formen = e.get("formen")
+            sprechen = e.get("sprechen")
+            if not _text(e.get("de")) or not isinstance(formen, list) or len(formen) != 3 \
+                    or not all(_text(f) for f in formen):
+                errors.append(f"{wo}: needs 'de' and three 'formen'")
+            elif sprechen is not None and (not isinstance(sprechen, list) or len(sprechen) != 3
+                                           or not all(_text(x) for x in sprechen)):
+                errors.append(f"{wo}: 'sprechen' gives three texts to read")
+        elif art == "erklaeren":
+            errors += _validate_erklaerkarte(e, wo)
+        elif art == "zeitformen":
+            for key, _ in ZEITFORMEN:
+                errors += _dekodiert(e.get(key), f"{wo} '{key}'")
+        elif art == "wortliste":
+            if not all(_text(e.get(k)) for k in ("en", "de", "bild")):
+                errors.append(f"{wo}: needs 'en', 'de' and 'bild'")
+        elif art == "satzliste":
+            errors += _dekodiert(e.get("text"), f"{wo} 'text'")
+        elif art == "dialog":
+            errors += _dekodiert(e.get("frage"), f"{wo} 'frage'") + _dekodiert(e.get("antwort"), f"{wo} 'antwort'")
+    return errors
+
+
+def _validate_erklaerkarte(e: dict, wo: str) -> list[str]:
+    hilfen = e.get("hilfen")
+    if not all(_text(e.get(k)) for k in ("wort", "de", "bild")):
+        return [f"{wo}: needs 'wort', 'de' and 'bild'"]
+    if not isinstance(hilfen, list) or not 1 <= len(hilfen) <= MAX_HILFEN \
+            or not all(isinstance(h, dict) and _text(h.get("en")) and _text(h.get("de")) for h in hilfen):
+        return [f"{wo}: needs 1–{MAX_HILFEN} 'hilfen' with 'en' and 'de'"]
+    if any(h["en"].strip().lower() == e["wort"].strip().lower() for h in hilfen):
+        return [f"{wo}: a helper word is the word itself ('{e['wort']}')"]
+    saetze = e.get("saetze", [])
+    if not isinstance(saetze, list) or len(saetze) > MAX_SAETZE:
+        return [f"{wo}: 'saetze' lists up to {MAX_SAETZE} decoded sentences"]
+    errors = []
+    for j, satz in enumerate(saetze, 1):
+        fehler = _dekodiert(satz, f"{wo}, sentence {j}")
+        if not fehler and contains_phrase(english(parse_decoded(satz)), e["wort"]):
+            fehler = [f"{wo}, sentence {j}: names the word itself ('{e['wort']}')"]
+        errors += fehler
+    return errors
+
+
+def _validate_geschichte(story, wo: str) -> list[str]:
+    """A story file: decoded title and lines, scenes with simple unique ids, a choice of 2–3 reactions or
+    the next scene; every reference exists, every scene can be reached from `start`, and no way runs in
+    a circle (a story always ends)."""
+    if not isinstance(story, dict):
+        return [f"{wo}: not an object"]
+    errors = _dekodiert(story.get("titel"), f"{wo}, title")
+    szenen = story.get("szenen")
+    if not isinstance(szenen, list) or not szenen:
+        return errors + [f"{wo}: needs a list 'szenen'"]
+    ids: dict[str, dict] = {}
+    for i, szene in enumerate(szenen, 1):
+        sid = szene.get("id") if isinstance(szene, dict) else None
+        if not isinstance(sid, str) or not sid or not set(sid) <= ID_ZEICHEN:
+            errors.append(f"{wo}, scene {i}: 'id' is lowercase a–z, 0–9 or -")
+            continue
+        if sid in ids:
+            errors.append(f"{wo}: scene id '{sid}' is used twice")
+            continue
+        ids[sid] = szene
+        swo = f"{wo}, scene '{sid}'"
+        zeilen = szene.get("zeilen")
+        if not isinstance(zeilen, list) or not zeilen:
+            errors.append(f"{swo}: needs 'zeilen'")
+        else:
+            for j, zeile in enumerate(zeilen, 1):
+                if not isinstance(zeile, dict):
+                    errors.append(f"{swo}, line {j}: not an object")
+                    continue
+                errors += _dekodiert(zeile.get("text"), f"{swo}, line {j}")
+                if "bild" in zeile and not _text(zeile["bild"]):
+                    errors.append(f"{swo}, line {j}: 'bild' is one picture (emoji)")
+        if "wahl" in szene and "weiter" in szene:
+            errors.append(f"{swo}: either 'wahl' or 'weiter', not both")
+        if "wahl" in szene:
+            wahl = szene["wahl"]
+            optionen = wahl.get("optionen") if isinstance(wahl, dict) else None
+            if not isinstance(optionen, list) or not 2 <= len(optionen) <= MAX_OPTIONEN:
+                errors.append(f"{swo}: 'wahl' needs 'frage' and 2–{MAX_OPTIONEN} 'optionen'")
+                continue
+            errors += _dekodiert(wahl.get("frage"), f"{swo}, question")
+            for k, option in enumerate(optionen, 1):
+                if not isinstance(option, dict) or not _text(option.get("ziel")):
+                    errors.append(f"{swo}, option {k}: needs 'text' and 'ziel'")
+                    continue
+                errors += _dekodiert(option.get("text"), f"{swo}, option {k}")
+        if "weiter" in szene and not _text(szene["weiter"]):
+            errors.append(f"{swo}: 'weiter' names a scene")
+    if errors:
+        return errors
+    folgen = {sid: ([o["ziel"] for o in s["wahl"]["optionen"]] if "wahl" in s else
+                    [s["weiter"]] if "weiter" in s else []) for sid, s in ids.items()}
+    for sid, ziele in folgen.items():
+        errors += [f"{wo}, scene '{sid}': unknown scene '{z}'" for z in ziele if z not in ids]
+    if story.get("start") not in ids:
+        errors.append(f"{wo}: 'start' names a scene")
+    if errors:
+        return errors
+    erreicht: set[str] = set()
+
+    def gehe(sid: str, weg: tuple[str, ...]) -> None:
+        if sid in weg:
+            errors.append(f"{wo}: the way {' → '.join([*weg, sid])} runs in a circle")
+            return
+        erreicht.add(sid)
+        for ziel in folgen[sid]:
+            gehe(ziel, (*weg, sid))
+
+    gehe(story["start"], ())
+    errors += [f"{wo}: scene '{sid}' cannot be reached from the start" for sid in ids if sid not in erreicht]
+    if errors:
+        return errors
+    return _validate_enden(folgen, wo)
+
+
+def geschichte_enden(folgen: dict[str, list[str]], sid: str) -> set[str]:
+    """The endings (scenes without a next one) a way from scene `sid` can reach."""
+    ziele = folgen[sid]
+    return {sid} if not ziele else set().union(*(geschichte_enden(folgen, z) for z in ziele))
+
+
+def _validate_enden(folgen: dict[str, list[str]], wo: str) -> list[str]:
+    """Every decision changes the end (every interaction is at least a two-way switch):
+    the endings reachable from the options of one choice never overlap — ways may not run together again
+    into the same ending. With two options per choice a way with n choices ends in one of 2^n endings."""
+    errors = []
+    for sid, ziele in folgen.items():
+        if len(ziele) < 2:
+            continue
+        enden = [geschichte_enden(folgen, z) for z in ziele]
+        for i in range(len(enden)):
+            for j in range(i + 1, len(enden)):
+                gleich = sorted(enden[i] & enden[j])
+                if gleich:
+                    errors.append(f"{wo}, scene '{sid}': options {i + 1} and {j + 1} both lead to the ending "
+                                  f"'{gleich[0]}' — every decision must change the end")
+    return errors
+
+
+def _validate_gespraech(g, wo: str) -> list[str]:
+    """A conversation file: decoded title and lines, roles A and B with a picture, steps with simple unique ids
+    and 2–3 options; the roles take turns along every way (A starts), every target exists, every step is
+    reached, no way runs in a circle and every way ends (an option without `ziel`)."""
+    if not isinstance(g, dict):
+        return [f"{wo}: not an object"]
+    errors = _dekodiert(g.get("titel"), f"{wo}, title")
+    rollen = g.get("rollen")
+    if not isinstance(rollen, dict) or set(rollen) != set(ROLLEN) or not all(_text(v) for v in rollen.values()):
+        errors.append(f"{wo}: 'rollen' gives A and B a picture")
+    schritte = g.get("schritte")
+    if not isinstance(schritte, list) or not schritte:
+        return errors + [f"{wo}: needs a list 'schritte'"]
+    ids: dict[str, dict] = {}
+    for i, schritt in enumerate(schritte, 1):
+        sid = schritt.get("id") if isinstance(schritt, dict) else None
+        if not isinstance(sid, str) or not sid or not set(sid) <= ID_ZEICHEN:
+            errors.append(f"{wo}, step {i}: 'id' is lowercase a–z, 0–9 or -")
+            continue
+        if sid in ids:
+            errors.append(f"{wo}: step id '{sid}' is used twice")
+            continue
+        ids[sid] = schritt
+        swo = f"{wo}, step '{sid}'"
+        if schritt.get("rolle") not in ROLLEN:
+            errors.append(f"{swo}: 'rolle' is A or B")
+        optionen = schritt.get("optionen")
+        if not isinstance(optionen, list) or not 2 <= len(optionen) <= MAX_OPTIONEN:
+            errors.append(f"{swo}: needs 2–{MAX_OPTIONEN} 'optionen'")
+            continue
+        for k, o in enumerate(optionen, 1):
+            if not isinstance(o, dict) or ("ziel" in o and not _text(o["ziel"])):
+                errors.append(f"{swo}, option {k}: needs 'text' and maybe 'ziel'")
+                continue
+            errors += _dekodiert(o.get("text"), f"{swo}, option {k}")
+    if errors:
+        return errors
+    if g.get("start") not in ids:
+        return [f"{wo}: 'start' names a step"]
+    if ids[g["start"]]["rolle"] != "A":
+        errors.append(f"{wo}: the conversation starts with role A")
+    for sid, schritt in ids.items():
+        for o in schritt["optionen"]:
+            ziel = o.get("ziel")
+            if ziel is None:
+                continue
+            if ziel not in ids:
+                errors.append(f"{wo}, step '{sid}': unknown step '{ziel}'")
+            elif ids[ziel]["rolle"] == schritt["rolle"]:
+                errors.append(f"{wo}, step '{sid}': '{ziel}' has the same role — the roles take turns")
+    if errors:
+        return errors
+    erreicht: set[str] = set()
+
+    def gehe(sid: str, weg: tuple[str, ...]) -> None:
+        if sid in weg:
+            errors.append(f"{wo}: the way {' → '.join([*weg, sid])} runs in a circle")
+            return
+        erreicht.add(sid)
+        for o in ids[sid]["optionen"]:
+            if "ziel" in o:
+                gehe(o["ziel"], (*weg, sid))
+
+    gehe(g["start"], ())
+    errors += [f"{wo}: step '{sid}' cannot be reached from the start" for sid in ids if sid not in erreicht]
+    return errors
+
+
+def _validate_anzahl(stufe: dict, wo: str, pflicht: bool, bis: int = 100) -> list[str]:
+    anzahl = stufe.get("anzahl")
+    if anzahl is None and not pflicht:
+        return []
+    if not _ganz(anzahl, 1, bis):
+        return [f"{wo}: 'anzahl' is a whole number 1–{bis}"]
+    return []
+
+
+def _validate_rechnen(stufe: dict, wo: str) -> list[str]:
+    errors = []
+    rechenart = stufe.get("rechenart")
+    if rechenart not in RECHENARTEN:
+        errors.append(f"{wo}: 'rechenart' is one of {', '.join(RECHENARTEN)}")
+    if not _paar(stufe.get("a"), 0, MAX_ZAHL):
+        errors.append(f"{wo}: 'a' is [from, to], whole numbers 0–{MAX_ZAHL}")
+    ab = 1 if rechenart in ("mal", "geteilt") else 0  # nothing is divided by 0
+    if ("b" in stufe) == ("reihen" in stufe):
+        errors.append(f"{wo}: give either 'b' [from, to] or 'reihen'")
+    elif "b" in stufe and not _paar(stufe["b"], ab, MAX_ZAHL):
+        errors.append(f"{wo}: 'b' is [from, to], whole numbers {ab}–{MAX_ZAHL}")
+    elif "reihen" in stufe and not (isinstance(stufe["reihen"], list) and stufe["reihen"]
+                                    and all(_ganz(r, max(ab, 1), 10) for r in stufe["reihen"])
+                                    and len(set(stufe["reihen"])) == len(stufe["reihen"])):
+        errors.append(f"{wo}: 'reihen' lists different times-table rows 1–10")
+    for key, (von, bis) in (("schritt", (1, 500)), ("min", (0, MAX_ZAHL)), ("max", (0, MAX_ZAHL)),
+                            ("auswahl", (1, 100))):
+        if key in stufe and not _ganz(stufe[key], von, bis):
+            errors.append(f"{wo}: '{key}' is a whole number {von}–{bis}")
+    if "uebergang" in stufe and not isinstance(stufe["uebergang"], bool):
+        errors.append(f"{wo}: 'uebergang' is true or false")
+    elif "uebergang" in stufe and _ganz(stufe.get("schritt", 1), 1, 500) and stufe.get("schritt", 1) not in UEBERGANG_SCHRITTE:
+        # with schritt 5, 5 + 5 = 10 would count as „no crossing“
+        errors.append(f"{wo}: 'uebergang' needs 'schritt' 1, 10 or 100")
+    errors += _validate_anzahl(stufe, wo, pflicht=True, bis=50)
+    if not errors and not rechenaufgaben(stufe):
+        errors.append(f"{wo}: no task fits these settings")
+    return errors
+
+
+def _validate_schreiben(stufe: dict, wo: str, vocab: dict, inhalte: dict) -> list[str]:
+    inhalt = inhalte.get(stufe.get("datei"))
+    if not isinstance(inhalt, dict):
+        return [f"{wo}: no file data/app/{stufe.get('datei')}.json"]
+    datei = f"data/app/{stufe['datei']}.json"
+    errors = []
+    if stufe.get("hilfen", "anfaenge") not in SCHREIB_HILFEN:
+        errors.append(f"{wo}: 'hilfen' is one of {', '.join(SCHREIB_HILFEN)}")
+    figuren = inhalt.get("figuren")
+    if not isinstance(figuren, list) or not 1 <= len(figuren) <= MAX_FIGUREN or not all(
+            isinstance(f, dict) and _text(f.get("name")) and len(f["name"]) <= MAX_NAME and _text(f.get("bild"))
+            for f in figuren):
+        errors.append(f"{datei}: 'figuren' lists 1–{MAX_FIGUREN} characters with 'name' (≤ {MAX_NAME}) and 'bild'")
+    elif len({f["name"].lower() for f in figuren}) != len(figuren):
+        errors.append(f"{datei}: a character's name is used twice")
+    anfaenge = inhalt.get("anfaenge")
+    if not isinstance(anfaenge, dict) or not all(isinstance(anfaenge.get(a), list) and anfaenge[a]
+                                                 for a in SCHREIB_ARTEN):
+        errors.append(f"{datei}: 'anfaenge' has the lists {' and '.join(SCHREIB_ARTEN)}")
+    else:
+        for a in SCHREIB_ARTEN:
+            for i, text in enumerate(anfaenge[a], 1):
+                errors += _dekodiert(text, f"{datei} '{a}', entry {i}")
+    sets = stufe.get("sets", [])
+    if not isinstance(sets, list) or any(x not in vocab for x in sets):
+        errors.append(f"{wo}: 'sets' lists known vocabulary sets for the word bank")
+    elif stufe.get("hilfen", "anfaenge") != "keine" and not sets:
+        errors.append(f"{wo}: the word bank needs 'sets'")
+    return errors
+
+
+def _liste(stufe: dict, inhalte: dict, wo: str, key: str) -> tuple[list | None, list[str]]:
+    inhalt = inhalte.get(stufe.get("datei"))
+    if inhalt is None:
+        return None, [f"{wo}: no file data/app/{stufe.get('datei')}.json"]
+    eintraege = inhalt.get(key) if isinstance(inhalt, dict) else None
+    if not isinstance(eintraege, list) or not eintraege:
+        return None, [f"{wo}: data/app/{stufe['datei']}.json needs a list '{key}'"]
+    return eintraege, []
+
+
+def _validate_stufe(stufe: dict, wo: str, docs_by_id: dict, vocab: dict, inhalte: dict,
+                    geschichten: dict) -> list[str]:
+    art = stufe.get("art", "lesen")
+    if art not in ARTEN:
+        return [f"{wo}: 'art' is one of {', '.join(ARTEN)}"]
+    if art == "lesen":
+        if stufe.get("verdecken") not in (None, *VERDECKEN):
+            return [f"{wo}: 'verdecken' is en or de"]
+        if ("quelle" in stufe) == ("geschichte" in stufe):
+            return [f"{wo}: give either 'quelle' (a lesson) or 'geschichte' (a story file)"]
+        if "geschichte" in stufe:
+            story = geschichten.get(stufe["geschichte"])
+            if story is None:
+                return [f"{wo}: no story data/app/geschichten/{stufe['geschichte']}.json"]
+            return _validate_geschichte(story, f"story '{stufe['geschichte']}'")
+        quelle = docs_by_id.get(stufe["quelle"])
+        if quelle is None:
+            return [f"{wo}: unknown source '{stufe['quelle']}'"]
+        if not quelle.get("story"):
+            return [f"{wo}: source '{stufe['quelle']}' has no story"]
+        return []
+    if art == "rechnen":
+        return _validate_rechnen(stufe, wo)
+    if art == "gespraech":
+        g = geschichten.get(stufe.get("gespraech"))
+        if g is None:
+            return [f"{wo}: no conversation data/app/gespraeche/{stufe.get('gespraech')}.json"]
+        return _validate_gespraech(g, f"conversation '{stufe['gespraech']}'")
+    if art == "schreiben":
+        return _validate_schreiben(stufe, wo, vocab, inhalte)
+    errors = _validate_anzahl(stufe, wo, pflicht=False)
+    if "mischen" in stufe and not isinstance(stufe["mischen"], bool):
+        errors.append(f"{wo}: 'mischen' is true or false")
+    if art == "vokabeln":
+        sets = stufe.get("sets")
+        if not isinstance(sets, list) or not sets:
+            return errors + [f"{wo}: 'sets' lists vocabulary sets"]
+        fehlt = [x for x in sets if x not in vocab]
+        if fehlt:
+            return errors + [f"{wo}: unknown vocabulary set(s) {fehlt}"]
+        if stufe.get("richtung", "en-de") not in RICHTUNGEN:
+            errors.append(f"{wo}: 'richtung' is en-de or de-en")
+        return errors
+    key = INHALT_LISTE.get(art) or stufe.get("liste")
+    if art in LISTEN_ARTEN and not _text(key):
+        return errors + [f"{wo}: 'liste' names the list in data/app/{stufe.get('datei')}.json"]
+    eintraege, fehler = _liste(stufe, inhalte, wo, key)
+    if fehler:
+        return errors + fehler
+    errors += _validate_inhalt(art, f"data/app/{stufe['datei']}.json '{key}'", eintraege)
+    if art == "verben":
+        if "erste" in stufe and not _ganz(stufe["erste"], 1, len(eintraege)):
+            errors.append(f"{wo}: 'erste' is a whole number 1–{len(eintraege)}")
+        if stufe.get("modus", "eines") not in VERBEN_MODI:
+            errors.append(f"{wo}: 'modus' is one of {', '.join(VERBEN_MODI)}")
+    elif art == "erklaeren":
+        saetze, verboten = stufe.get("saetze", 0), stufe.get("verboten", 0)
+        hilfen = stufe.get("hilfen", True)
+        if not _ganz(saetze, 0, MAX_SAETZE):
+            errors.append(f"{wo}: 'saetze' is a whole number 0–{MAX_SAETZE}")
+        elif saetze and any(len(e.get("saetze", [])) < saetze for e in eintraege if isinstance(e, dict)):
+            errors.append(f"{wo}: every card needs at least {saetze} 'saetze'")
+        if not isinstance(hilfen, bool):
+            errors.append(f"{wo}: 'hilfen' is true or false")
+        if verboten not in ("haelfte", "alle") and not _ganz(verboten, 0, MAX_HILFEN):
+            errors.append(f"{wo}: 'verboten' is a number, haelfte or alle")
+        elif verboten and hilfen is False:
+            errors.append(f"{wo}: 'verboten' needs the helper words")
+    elif art == "zeitformen":
+        if "saetze" in stufe and not _paar(stufe["saetze"], 1, len(eintraege)):
+            errors.append(f"{wo}: 'saetze' is [from, to] within 1–{len(eintraege)}")
+        if stufe.get("sichtbar", "alle") not in SICHTBAR:
+            errors.append(f"{wo}: 'sichtbar' is one of {', '.join(SICHTBAR)}")
+        if not isinstance(stufe.get("deutsch", True), bool):
+            errors.append(f"{wo}: 'deutsch' is true or false")
+    elif art == "wortliste":
+        if stufe.get("richtung", "en-de") not in RICHTUNGEN:
+            errors.append(f"{wo}: 'richtung' is en-de or de-en")
+    elif art == "satzliste":
+        if stufe.get("verdecken") not in (None, *VERDECKEN):
+            errors.append(f"{wo}: 'verdecken' is en or de")
+    elif art == "dialog":
+        if stufe.get("verdecken") not in (None, "antwort"):
+            errors.append(f"{wo}: 'verdecken' is antwort")
+    return errors
+
+
+def stufen(uebung: dict, inhalte: dict) -> tuple[list[dict], list[str]]:
+    """The levels of an exercise, each with the exercise's own fields as defaults."""
+    name = uebung.get("id")
+    basis = {k: v for k, v in uebung.items() if k not in ("id", "name", "level")}
+    roh = uebung.get("level")
+    if roh is None:
+        return [basis], []
+    if isinstance(roh, str):
+        geteilt = inhalte.get(LEVEL_DATEI)
+        liste = geteilt.get(roh) if isinstance(geteilt, dict) else None
+        if not isinstance(liste, list):
+            return [], [f"app exercise '{name}': no level list '{roh}' in data/app/{LEVEL_DATEI}.json"]
+        roh = liste
+    if not isinstance(roh, list) or not roh or not all(isinstance(s, dict) for s in roh):
+        return [], [f"app exercise '{name}': 'level' is a list of levels or the name of one in "
+                    f"data/app/{LEVEL_DATEI}.json"]
+    if len(roh) > MAX_LEVEL:
+        return [], [f"app exercise '{name}': at most {MAX_LEVEL} levels"]
+    return [{**basis, **s} for s in roh], []
+
+
+def _validate_uebung(uebung: dict, docs_by_id: dict[str, dict], vocab: dict[str, dict], inhalte: dict[str, dict],
+                     geschichten: dict[str, dict]) -> list[str]:
+    name = uebung.get("id")
+    liste, errors = stufen(uebung, inhalte)
+    if errors:
+        return errors
+    if not _text(uebung.get("name")) and not (len(liste) == 1 and liste[0].get("art", "lesen") == "lesen"):
+        return [f"app exercise '{name}': needs 'name'"]
+    for nr, stufe in enumerate(liste, 1):
+        wo = f"app exercise '{name}'" + (f", level {nr}" if len(liste) > 1 else "")
+        # Stories and conversations are named by their title.
+        if len(liste) > 1 and stufe.get("art", "lesen") not in ("lesen", "gespraech") and not _text(stufe.get("name")):
+            errors.append(f"{wo}: needs 'name'")
+        errors += _validate_stufe(stufe, wo, docs_by_id, vocab, inhalte, geschichten)
+    return list(dict.fromkeys(errors))  # levels sharing a file would repeat its faults
+
+
+def validate_menu(menu: dict, docs_by_id: dict[str, dict], vocab: dict[str, dict] | None = None,
+                  inhalte: dict[str, dict] | None = None, geschichten: dict[str, dict] | None = None) -> list[str]:
+    errors = []
+    if not menu.get("titel"):
+        errors.append("app: missing 'titel'")
+    ids = set()
+    bereiche = menu.get("bereiche") or []
+    if not bereiche:
+        errors.append("app: needs at least one 'bereiche' entry")
+    for bereich in bereiche:
+        uebungen = bereich.get("uebungen") or []
+        if not bereich.get("name") or not uebungen:
+            errors.append(f"app area '{bereich.get('id')}': needs 'name' and 'uebungen'")
+        for eintrag in [bereich, *uebungen]:
+            eid = eintrag.get("id", "")
+            if not eid or not set(eid) <= ID_ZEICHEN:
+                errors.append(f"app: id '{eid}' must be lowercase a–z, 0–9 or -")
+            elif eid in ids:
+                errors.append(f"app: id '{eid}' is used twice")
+            ids.add(eid)
+        for uebung in uebungen:
+            errors += _validate_uebung(uebung, docs_by_id, vocab or {}, inhalte or {}, geschichten or {})
+    return errors
+
+
+# --- export ---
+
+def _karten(stufe: dict, vocab: dict, inhalte: dict) -> list[dict]:
+    art = stufe.get("art", "lesen")
+    if art == "rechnen":
+        return [rechenkarte(stufe["rechenart"], a, b) for a, b in rechenaufgaben(stufe)]
+    if art == "vokabeln":
+        richtung = stufe.get("richtung", "en-de")
+        return [vokabelkarte(item, richtung) for set_id in stufe["sets"] for item in vocab[set_id]["items"]]
+    eintraege = inhalte[stufe["datei"]][INHALT_LISTE.get(art) or stufe["liste"]]
+    if art == "verben":
+        return [verbkarte(e, stufe.get("modus", "eines")) for e in eintraege[:stufe.get("erste")]]
+    if art == "erklaeren":
+        return [erklaerkarte(e, stufe.get("saetze", 0), stufe.get("hilfen", True), stufe.get("verboten", 0))
+                for e in eintraege]
+    if art == "zeitformen":
+        von, bis = stufe.get("saetze", [1, len(eintraege)])
+        return [zeitformenkarte(e, stufe.get("sichtbar", "alle"), stufe.get("deutsch", True), nr)
+                for nr, e in enumerate(eintraege[von - 1:bis])]
+    if art == "wortliste":
+        return [vokabelkarte(e, stufe.get("richtung", "en-de")) for e in eintraege]
+    if art == "satzliste":
+        return [satzkarte(e["text"], e.get("bild"), stufe.get("verdecken")) for e in eintraege]
+    return [dialogkarte(e, stufe.get("verdecken") == "antwort") for e in eintraege]
+
+
+def schreib_daten(inhalt: dict, hilfen: str, woerter: list[dict]) -> dict:
+    """The characters; by `hilfen` the sentence starters (decoded, „It is …“) and the word bank, each a word pair."""
+    daten = {"figuren": [{"name": f["name"], "bild": f["bild"]} for f in inhalt["figuren"]]}
+    if hilfen == "anfaenge":
+        daten["anfaenge"] = {a: [_tokens(t) for t in inhalt["anfaenge"][a]] for a in SCHREIB_ARTEN}
+    if hilfen != "keine":
+        gesehen: dict[str, dict] = {}
+        for item in woerter:
+            gesehen.setdefault(item["en"].lower(), {"en": item["en"], "de": item["de"]})
+        daten["woerter"] = list(gesehen.values())
+    return daten
+
+
+def _stufe(stufe: dict, uebung_name: str | None, docs_by_id: dict, vocab: dict, inhalte: dict,
+           geschichten: dict) -> dict:
+    art = stufe.get("art", "lesen")
+    kopf = {"verb": VERB[art]}
+    if art == "gespraech":
+        daten = gespraech_daten(geschichten[stufe["gespraech"]])
+        return {"name": stufe.get("name") or satz_text(daten["titel"]), **kopf, **daten}
+    if art == "schreiben":
+        woerter = [item for set_id in stufe.get("sets", []) for item in vocab[set_id]["items"]]
+        return {"name": stufe.get("name") or uebung_name, **kopf, "art": "schreiben",
+                **schreib_daten(inhalte[stufe["datei"]], stufe.get("hilfen", "anfaenge"), woerter)}
+    if art == "lesen":
+        if "geschichte" in stufe:
+            daten = geschichte_daten(geschichten[stufe["geschichte"]], stufe.get("verdecken"))
+            titel = satz_text(daten["titel"])
+        else:
+            story = docs_by_id[stufe["quelle"]]["story"]
+            daten = {"art": "karten", "titel": _tokens(story["title"]),
+                     "karten": _lese_karten(story, stufe.get("verdecken"))}
+            titel = story["plainTitle"]
+        return {"name": stufe.get("name") or titel, **kopf, **daten}
+    mischen = stufe.get("mischen", art in GEMISCHT)
+    mehr = {"anzahl": stufe["anzahl"]} if mischen and stufe.get("anzahl") else {}
+    return {"name": stufe.get("name") or uebung_name, **kopf, "art": "karten",
+            "karten": _karten(stufe, vocab, inhalte), **mehr, **({"mischen": True} if mischen else {})}
+
+
+def app_daten(menu: dict, docs_by_id: dict[str, dict], vocab: dict[str, dict] | None = None,
+              inhalte: dict[str, dict] | None = None, geschichten: dict[str, dict] | None = None) -> dict:
+    """The app's data; call only after validate_menu returned no errors."""
+    vocab, inhalte, geschichten = vocab or {}, inhalte or {}, geschichten or {}
+
+    def uebung(u: dict) -> dict:
+        level = [_stufe(s, u.get("name"), docs_by_id, vocab, inhalte, geschichten) for s in stufen(u, inhalte)[0]]
+        return {"id": u["id"], "name": u.get("name") or level[0]["name"], "level": level}
+
+    return {
+        "titel": menu["titel"],
+        "bereiche": [{"id": b["id"], "name": b["name"], "uebungen": [uebung(u) for u in b["uebungen"]]}
+                     for b in menu["bereiche"]],
+    }
+
+
+def level_zeilen(level: dict) -> list[dict]:
+    """Every row a level can show: its cards' rows, and in a story every scene's cards, questions and options."""
+    karten = list(level.get("karten", [])) + [k for s in level.get("szenen", []) for k in s["karten"]]
+    zeilen = [z for k in karten for z in k["zeilen"]]
+    for szene in level.get("szenen", []):
+        if "wahl" in szene:
+            frage = [szene["wahl"]["frage"]] if "frage" in szene["wahl"] else []
+            zeilen += [*frage, *(o["zeile"] for o in szene["wahl"]["optionen"])]
+    return zeilen
+
+
+def sprechtexte(daten: dict) -> list[str]:
+    """Every text the app may read aloud, once each, in a stable order — the list for the MP3 files."""
+    texte: dict[str, None] = {}
+    for bereich in daten["bereiche"]:
+        for uebung in bereich["uebungen"]:
+            for level in uebung["level"]:
+                for token in level.get("titel", []):
+                    if token.get("wort"):
+                        texte.setdefault(token["wort"])
+                for zeile in level_zeilen(level):
+                    for key in ("sprechen", "sprechenVerdeckt"):
+                        if zeile.get(key):
+                            texte.setdefault(zeile[key])
+                    for token in zeile["tokens"]:
+                        if token.get("wort"):
+                            texte.setdefault(token["wort"])
+    return list(texte)

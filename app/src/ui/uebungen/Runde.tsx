@@ -1,0 +1,299 @@
+import { KlingtFalsch } from '../meldungen/KlingtFalsch';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  allesAufdecken,
+  aufdecken,
+  etwasVerdeckt,
+  fertigNach,
+  kartenStand,
+  rundenSchritte,
+  schritt,
+  sprecher,
+  waehlen,
+  wortZustand,
+  zeilenText,
+  zufall,
+  type KartenStand,
+} from '../../logic/uebungen/runde';
+import type { Karte, RundenLevel, Token } from '../../logic/uebungen/typen';
+import { anhalten, vorlesen, vorlesenFehler, type VorlesErgebnis } from '../../io/vorlesen';
+import { GespraechVerlauf } from './GespraechVerlauf';
+import { LevelWahl } from './LevelWahl';
+import { Satz } from './Satz';
+import { WahlKarte } from './WahlKarte';
+import { FARBE, hauptknopf, knopf } from './stil';
+
+function meldungZu(ergebnis: VorlesErgebnis, text: string): string | undefined {
+  if (ergebnis === 'mp3') return undefined;
+  if (ergebnis === 'fehlt') return `Für „${text}“ fehlt die Aufnahme.`;
+  return 'Vorlesen hat nicht geklappt. Ist der Ton an? Bitte noch einmal tippen.';
+}
+
+/** A card: picture, rows word by word with „🔊“, „Aufdecken“ while something is hidden. */
+export function KartenAnsicht({
+  karte,
+  stand,
+  onStand,
+  onWort,
+  onAnhoeren,
+}: {
+  karte: Karte;
+  stand: KartenStand;
+  onStand: (neu: KartenStand) => void;
+  onWort: (token: Token) => void;
+  onAnhoeren: (text: string | undefined) => void;
+}) {
+  const mehrereZeilen = karte.zeilen.length > 1;
+  return (
+    <>
+      {karte.bild && (
+        <div aria-hidden="true" style={{ fontSize: 72, lineHeight: 1 }}>
+          {karte.bild}
+        </div>
+      )}
+      {karte.zeilen.map((zeile, z) => {
+        const text = zeilenText(karte, stand, z);
+        return (
+          <div key={z} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {zeile.label && (
+              <span style={{ fontSize: 16, color: zeile.verboten ? FARBE.fehler : FARBE.leise, fontWeight: 700 }}>{zeile.label}</span>
+            )}
+            <Satz
+              tokens={zeile.tokens}
+              zustand={(t) => wortZustand(karte, stand, z, t)}
+              groesse={zeile.gross ? 52 : zeile.liste ? 24 : mehrereZeilen ? 30 : 34}
+              liste={!!zeile.liste}
+              verboten={!!zeile.verboten}
+              onWort={onWort}
+              onAufdecken={(t) => onStand(aufdecken(stand, z, t))}
+            />
+            {text && (
+              <button
+                type="button"
+                style={{ ...knopf, alignSelf: 'flex-start', ...(mehrereZeilen ? { padding: '8px 14px', fontSize: 17 } : {}) }}
+                onClick={() => onAnhoeren(text)}
+              >
+                🔊 {zeile.knopf ?? 'Anhören'}
+              </button>
+            )}
+          </div>
+        );
+      })}
+      {etwasVerdeckt(karte, stand) && (
+        <button type="button" style={{ ...hauptknopf, alignSelf: 'flex-start' }} onClick={() => onStand(allesAufdecken(karte, stand))}>
+          Aufdecken
+        </button>
+      )}
+    </>
+  );
+}
+
+/**
+ * One step after the other, each for the next person (never all together): a card, or in a story a
+ * choice of reactions that steers it. The start page offers the levels; „Weiter“ shows the next step
+ * with who has it; every word and every row can be heard (MP3); hidden words are uncovered one by one
+ * or all at once.
+ */
+export function Runde({
+  level,
+  levelNr,
+  levelNamen,
+  onLevel,
+  namen,
+  seed,
+  onNamen,
+  onNeu,
+}: {
+  level: RundenLevel;
+  levelNr: number;
+  levelNamen: readonly string[];
+  onLevel: (nr: number) => void;
+  namen: readonly string[];
+  seed: number;
+  onNamen: () => void;
+  /** New cards (shuffled levels) for the end of the round. */
+  onNeu: () => void;
+}) {
+  // -1 = the start (levels, title, who begins); schritte.length = the end.
+  const [index, setIndex] = useState(-1);
+  const [wahlen, setWahlen] = useState<readonly number[]>([]);
+  const [staende, setStaende] = useState<ReadonlyMap<number, KartenStand>>(new Map());
+  const [meldung, setMeldung] = useState<string | undefined>(vorlesenFehler());
+  const schritte = useMemo(() => rundenSchritte(level, seed, wahlen), [level, seed, wahlen]);
+  // A conversation grows downwards: every step brings the line with who is on turn and the buttons below it into sight
+  // (other cards start at the top, where the text begins).
+  const dranZeile = useRef<HTMLDivElement>(null);
+  const gespraech = level.art === 'geschichte' && level.rollen !== undefined;
+  useEffect(() => {
+    if (gespraech) dranZeile.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+  }, [gespraech, index, wahlen]);
+  const abspielen = (text: string | undefined) => {
+    if (!text) return;
+    void vorlesen(text).then((r) => setMeldung(meldungZu(r, text)));
+  };
+  const wort = (token: Token) => abspielen(token.wort);
+  const aktuell = schritte[index];
+  const gehe = (ziel: number) => {
+    anhalten();
+    setMeldung(undefined);
+    setIndex(ziel);
+  };
+  const vonVorn = () => {
+    setStaende(new Map());
+    setWahlen([]);
+    gehe(-1);
+  };
+  const mehrLevel = levelNamen.length > 1;
+  const geschichte = level.art === 'geschichte';
+
+  const kopf = (
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+      <span style={{ display: 'flex', gap: 10, alignItems: 'center', color: FARBE.leise, fontSize: 16 }}>
+        {mehrLevel && index >= 0 && (
+          <button type="button" onClick={vonVorn} style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}>
+            Level {levelNr + 1}
+          </button>
+        )}
+        {aktuell && !geschichte ? `${index + 1} von ${schritte.length}` : ''}
+      </span>
+      <button type="button" onClick={onNamen} style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}>
+        Namen ändern
+      </button>
+    </div>
+  );
+  const hinweis = meldung && (
+    <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
+      {meldung}
+    </p>
+  );
+
+  if (!aktuell) {
+    const ende = index >= 0;
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
+        {kopf}
+        {ende ? (
+          <h2 style={{ margin: 0, fontSize: 34 }}>Geschafft! 🎉</h2>
+        ) : (
+          <>
+            <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />
+            {level.titel && (
+              <Satz
+                tokens={level.titel}
+                zustand={() => ({ enVerdeckt: false, deVerdeckt: false })}
+                groesse={36}
+                onWort={wort}
+                onAufdecken={() => undefined}
+              />
+            )}
+          </>
+        )}
+        <p style={{ margin: 0, fontSize: 22 }}>
+          {ende ? 'Alle sind drangekommen.' : <>Es fängt an: <strong>{namen[0]}</strong></>}
+        </p>
+        {hinweis}
+        <KlingtFalsch />
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          {ende ? (
+            <>
+              {levelNr < levelNamen.length - 1 && (
+                <button type="button" style={hauptknopf} onClick={() => onLevel(levelNr + 1)}>
+                  Nächstes Level ▶
+                </button>
+              )}
+              <button
+                type="button"
+                style={levelNr < levelNamen.length - 1 ? knopf : hauptknopf}
+                onClick={() => {
+                  if (level.art === 'karten' && level.mischen) onNeu();
+                  vonVorn();
+                }}
+              >
+                {level.art === 'karten' && level.mischen ? 'Neue Karten ▶' : 'Noch einmal ▶'}
+              </button>
+            </>
+          ) : (
+            <button type="button" style={hauptknopf} onClick={() => gehe(0)}>
+              Los ▶
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  const offeneWahl = aktuell.art === 'wahl' && aktuell.gewaehlt === undefined;
+  const fertig = fertigNach(schritte, index);
+  const stand = aktuell.art === 'karte' ? (staende.get(index) ?? kartenStand(aktuell.karte, zufall(seed + index))) : undefined;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
+      {kopf}
+      {level.art === 'geschichte' && level.rollen && (
+        <GespraechVerlauf schritte={schritte} bis={index} rollen={level.rollen} onWort={wort} />
+      )}
+      {aktuell.art === 'wahl' && aktuell.rolle && level.art === 'geschichte' && level.rollen && (
+        <span style={{ fontSize: 22, fontWeight: 700 }}>
+          {level.rollen[aktuell.rolle]} Was sagst du? Wähle einen Satz und lies ihn vor.
+        </span>
+      )}
+      {aktuell.art === 'karte' && stand ? (
+        <KartenAnsicht
+          karte={aktuell.karte}
+          stand={stand}
+          onStand={(neu) => setStaende(new Map(staende).set(index, neu))}
+          onWort={wort}
+          onAnhoeren={abspielen}
+        />
+      ) : aktuell.art === 'wahl' ? (
+        <WahlKarte
+          wahl={aktuell.wahl}
+          gewaehlt={aktuell.gewaehlt}
+          onWaehlen={(option) => {
+            // A new choice changes the way on: the cards after it start afresh.
+            setStaende(new Map([...staende].filter(([i]) => i <= index)));
+            setWahlen(waehlen(schritte, wahlen, index, option));
+          }}
+          onWort={wort}
+          onAnhoeren={abspielen}
+        />
+      ) : null}
+      {hinweis}
+      <KlingtFalsch />
+      {/* Who is on turn stands at the bottom, next to the buttons (in a conversation a name at
+          the top would go out of sight as the bubbles grow). */}
+      <div ref={dranZeile} style={{ display: 'flex', flexDirection: 'column', gap: 18, scrollMarginBottom: 16 }}>
+        <div
+          role="status"
+          style={{
+            alignSelf: 'flex-start',
+            background: FARBE.gruenHell,
+            color: FARBE.gruen,
+            borderRadius: 999,
+            padding: '8px 18px',
+            fontSize: 24,
+          }}
+        >
+          Jetzt {aktuell.art === 'wahl' && !aktuell.rolle ? 'wählt' : level.verb}: <strong>{sprecher(namen, index)}</strong>
+        </div>
+        <div style={{ display: 'flex', gap: 10, justifyContent: 'space-between' }}>
+          <button
+            type="button"
+            style={{ ...knopf, opacity: index === 0 ? 0.4 : 1 }}
+            disabled={index === 0}
+            onClick={() => gehe(schritt(index, schritte.length, -1))}
+          >
+            ◀ Zurück
+          </button>
+          <button
+            type="button"
+            style={{ ...hauptknopf, opacity: offeneWahl ? 0.4 : 1 }}
+            disabled={offeneWahl}
+            onClick={() => gehe(fertig ? schritte.length : schritt(index, schritte.length, 1))}
+          >
+            {offeneWahl ? 'Erst wählen' : fertig ? 'Fertig ✓' : `Weiter: ${sprecher(namen, index + 1) ?? ''} ▶`}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

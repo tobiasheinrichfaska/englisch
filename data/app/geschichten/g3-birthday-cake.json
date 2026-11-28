@@ -1,0 +1,49 @@
+{
+  "titel": "A=Ein Cake=Kuchen for=für Tom=Tom",
+  "start": "kuchen",
+  "szenen": [
+    {
+      "id": "kuchen",
+      "zeilen": [
+        { "text": "It=Es is=ist Saturday=Samstag morning.=Morgen.", "bild": "☀️" },
+        { "text": "Today=Heute is=ist Tom's=Toms birthday.=Geburtstag. He=Er is=ist thirteen.=dreizehn.", "bild": "🎂" },
+        { "text": "Mia=Mia says:=sagt: “I=“Ich can=kann make=machen a=einen cake!”=Kuchen!”", "bild": "💡" },
+        { "text": "But=Aber Mia=Mia has=hat no=keine chocolate.=Schokolade.", "bild": "🍫" },
+        { "text": "She=Sie has=hat milk=Milch and=und six=sechs bananas.=Bananen.", "bild": "🥛" },
+        { "text": "She=Sie has=hat three=drei eggs=Eier too.=auch.", "bild": "🥚" },
+        { "text": "Bananas?=Bananen? Yes!=Ja! Tom=Tom likes=mag bananas.=Bananen." },
+        { "text": "Mia's=Mias dad=Papa says:=sagt: “I=“Ich can=kann help=helfen you!”=dir!”", "bild": "👨" },
+        { "text": "Mia=Mia and=und Dad=Papa make=machen the=den cake.=Kuchen.", "bild": "🥣" },
+        { "text": "Mia=Mia has=hat the=die bananas.=Bananen. Dad=Papa has=hat the=die eggs.=Eier.", "bild": "🍌" },
+        { "text": "They=Sie sing=singen and=und laugh=lachen in=in the=der kitchen.=Küche.", "bild": "🎶" },
+        { "text": "Now=Jetzt the=der cake=Kuchen is=ist in=in the=dem oven.=Ofen." },
+        { "text": "Mia=Mia and=und Dad=Papa wait=warten for=für forty=vierzig minutes.=Minuten.", "bild": "⏰" },
+        { "text": "The=Der cake=Kuchen is=ist very=sehr big.=groß. Yummy!=Lecker!", "bild": "🎂" },
+        { "text": "Dad=Papa says:=sagt: “It=“Es is=ist a=ein super=super cake,=Kuchen, Mia!”=Mia!”", "bild": "👍" },
+        { "text": "Then=Dann Mia=Mia runs=rennt to=zu Tom=Tom with=mit the=dem cake.=Kuchen.", "bild": "🏃" },
+        { "text": "Mia=Mia runs=rennt and=und runs.=rennt." },
+        { "text": "Ding-dong! Tom=Tom opens=öffnet the=die door.=Tür.", "bild": "🚪" },
+        { "text": "Mia=Mia sings:=singt: “Happy=“Fröhlichen birthday,=Geburtstag, Tom!”=Tom!”", "bild": "🎉" },
+        { "text": "Tom's=Toms mum=Mama sings=singt too.=auch.", "bild": "🎶" },
+        { "text": "Tom=Tom says:=sagt: “Wow!=“Wow! Is=Ist it=es chocolate?”=Schokolade?”", "bild": "😮" },
+        { "text": "“No,=“Nein, it=es is=ist a=ein banana=Bananen cake!”=Kuchen!” says=sagt Mia.=Mia.", "bild": "🍌" },
+        { "text": "Tom=Tom is=ist very=sehr happy.=glücklich. “I=“Ich like=mag bananas!”=Bananen!”" },
+        { "text": "They=Sie put=stellen the=den cake=Kuchen on=auf the=den table.=Tisch.", "bild": "🍽️" },
+        { "text": "But=Aber then=dann Tom's=Toms cat=Katze jumps=springt on=auf the=den table.=Tisch.", "bild": "🐈" },
+        { "text": "The=Die cat=Katze sees=sieht the=den cake.=Kuchen. She=Sie is=ist hungry.=hungrig." },
+        { "text": "Her=Ihre nose=Nase is=ist in=in the=dem cake!=Kuchen!", "bild": "😹" },
+        { "text": "Tom=Tom says:=sagt: “No,=“Nein, Kitty!=Kitty! This=Dies is=ist my=mein cake!”=Kuchen!”", "bild": "🙅" },
+        { "text": "Mia=Mia laughs:=lacht: “Kitty=“Kitty likes=mag bananas=Bananen too!”=auch!”", "bild": "😂" },
+        { "text": "Tom's=Toms mum=Mama has=hat a=einen fish=Fisch for=für the=die cat.=Katze.", "bild": "🐟" },
+        { "text": "The=Die cat=Katze eats=isst the=den fish.=Fisch." },
+        { "text": "Now=Jetzt the=die cat=Katze is=ist happy=glücklich too.=auch." },
+        { "text": "Mia=Mia and=und Tom=Tom eat=essen the=den cake.=Kuchen. It=Es is=ist very=sehr good!=gut!", "bild": "🍰" },
+        { "text": "Tom=Tom eats=isst and=und eats.=isst.", "bild": "😋" },
+        { "text": "And=Und Kitty?=Kitty? She=Sie sleeps=schläft on=auf the=dem table.=Tisch.", "bild": "😴" },
+        { "text": "Then=Dann Tom=Tom opens=öffnet his=seine presents.=Geschenke.", "bild": "🎁" },
+        { "text": "Mia's=Mias present=Geschenk is=ist a=ein photo=Foto of=von Mia=Mia and=und Tom.=Tom.", "bild": "📸" },
+        { "text": "Tom=Tom says:=sagt: “This=“Dies is=ist a=ein very=sehr good=guter birthday!”=Geburtstag!”", "bild": "😊" }
+      ]
+    }
+  ]
+}

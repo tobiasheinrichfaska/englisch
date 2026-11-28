@@ -1,0 +1,131 @@
+{
+  "id": "feelings",
+  "file": "How-are-you",
+  "title": "englisch – How are you? (I am · you are)",
+  "footer": "englisch · How are you? · I am · you are · he / she / it is",
+  "sections": [
+    "story",
+    "cards"
+  ],
+  "story": {
+    "title": "How=Wie are=bist you?=du?",
+    "plainTitle": "How are you?",
+    "subtitle": "Gefühle · I am · you are · he / she / it is · we / they are · Die blaue Zeile ist die Wort-für-Wort-Übersetzung.",
+    "linesPerPage": 10,
+    "roles": {
+      "N": {
+        "name": "Narrator",
+        "color": "grey"
+      },
+      "A": {
+        "name": "All",
+        "color": "green"
+      }
+    },
+    "chorusRoles": [
+      "A"
+    ],
+    "lines": [
+      {
+        "role": "N",
+        "bild": "😊",
+        "text": "I=Ich am=bin happy.=glücklich."
+      },
+      {
+        "role": "N",
+        "bild": "😢",
+        "text": "You=Du are=bist sad.=traurig."
+      },
+      {
+        "role": "N",
+        "bild": "😴",
+        "text": "He=Er is=ist tired.=müde."
+      },
+      {
+        "role": "N",
+        "bild": "😋",
+        "text": "She=Sie is=ist hungry.=hungrig."
+      },
+      {
+        "role": "N",
+        "bild": "🥶",
+        "text": "It=Es is=ist cold.=kalt."
+      },
+      {
+        "role": "N",
+        "bild": "😠",
+        "text": "We=Wir are=sind angry.=wütend."
+      },
+      {
+        "role": "N",
+        "bild": "😨",
+        "text": "They=Sie are=sind scared.=ängstlich."
+      },
+      {
+        "role": "N",
+        "bild": "🥱",
+        "text": "You=Ihr are=seid bored.=gelangweilt."
+      },
+      {
+        "role": "A",
+        "bild": "😊",
+        "text": "We=Wir are=sind happy!=glücklich!"
+      },
+      {
+        "role": "N",
+        "bild": "😊",
+        "text": "I=Ich am=bin not=nicht sad.=traurig. I=Ich am=bin happy!=glücklich!"
+      },
+      {
+        "role": "N",
+        "bild": "😴",
+        "text": "He=Er is=ist not=nicht hungry.=hungrig. He=Er is=ist tired.=müde."
+      },
+      {
+        "role": "N",
+        "bild": "❓",
+        "text": "Are=Bist you=du happy?=glücklich?"
+      },
+      {
+        "role": "N",
+        "bild": "😊",
+        "text": "Yes,=Ja, I=ich am!=bin!"
+      },
+      {
+        "role": "N",
+        "bild": "❓",
+        "text": "Is=Ist she=sie sad?=traurig?"
+      },
+      {
+        "role": "N",
+        "bild": "😋",
+        "text": "No,=Nein, she=sie is=ist not.=nicht. She=Sie is=ist hungry.=hungrig."
+      },
+      {
+        "role": "N",
+        "bild": "❓",
+        "text": "Are=Sind they=sie tired?=müde?"
+      },
+      {
+        "role": "N",
+        "bild": "😴",
+        "text": "Yes,=Ja, they=sie are.=sind."
+      },
+      {
+        "role": "N",
+        "bild": "👋",
+        "text": "How=Wie are=bist you?=du?"
+      },
+      {
+        "role": "N",
+        "bild": "🙂",
+        "text": "I=Ich am=bin fine,=gut, thank=danke you!=dir!"
+      },
+      {
+        "role": "A",
+        "bild": "👋",
+        "text": "Thank=Danke you!=dir! Goodbye!=Tschüss!"
+      }
+    ]
+  }
+}

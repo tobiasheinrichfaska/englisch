@@ -1,0 +1,985 @@
+// Browser checks of the built app (app/dist) — every exercise with its levels (a story with a choice,
+// red Tabu words, German → English), MP3 playback, stored names and levels, and the serverless
+// connection test, in Chromium and WebKit at iPad size. Playwright is a dev dependency of this app,
+// so the GitHub check runs it too; its browsers come
+// from `npx playwright install chromium webkit`. Exit code 1 if any check fails.
+//   npm run build && node tests/e2e/pruefen.mjs [chromium|webkit]
+// Note: Playwright's WebKit reports no network requests for media (so sound is checked
+// through play()/ended in the page) and its screenshots inject a stylesheet the page's CSP refuses
+// (so console errors are not counted while a screenshot is taken — this script takes none).
+import { readFile } from 'node:fs/promises';
+import http from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import playwright from 'playwright';
+
+const SEITE = new URL('../../dist/index.html', import.meta.url).href;
+const DIST = fileURLToPath(new URL('../../dist/', import.meta.url));
+const TYPEN = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.mp3': 'audio/mpeg' };
+
+/**
+ * The connection checks open the app over http://127.0.0.1 — a secure context like the hosted https page — not
+ * file://: WebKit refuses a certificate read back from IndexedDB on an opaque file:// origin („Certificate does
+ * not have a valid origin“), so a reloaded iPad could not keep its identity there; online it can.
+ */
+function dienen() {
+  const server = http.createServer(async (req, res) => {
+    const name = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname).replace(/^\/+/, '') || 'index.html';
+    const datei = path.join(DIST, name);
+    try {
+      if (!datei.startsWith(DIST)) throw new Error('außerhalb');
+      const inhalt = await readFile(datei);
+      res.writeHead(200, { 'Content-Type': TYPEN[path.extname(datei)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
+      res.end(inhalt);
+    } catch {
+      res.writeHead(404).end();
+    }
+  });
+  return new Promise((fertig) => server.listen(0, '127.0.0.1', () => fertig({ server, seite: `http://127.0.0.1:${server.address().port}/index.html` })));
+}
+const netz = await dienen();
+const NETZ_SEITE = netz.seite;
+const nurEine = process.argv[2];
+const engines = ['chromium', 'webkit'].filter((e) => !nurEine || e === nurEine);
+let fehlgeschlagen = 0;
+
+// WebKit opened from file:// refuses the manifest across the null origin (harmless, online the
+// manifest comes from the same origin) — the only console error allowed, and only on file://.
+const ERLAUBT_LOKAL = /Origin null is not allowed by Access-Control-Allow-Origin/;
+
+/** Why a run stopped: the first line and, for a timeout, what it was waiting for. */
+function abbruch(e) {
+  const zeilen = String(e).split('\n');
+  const worauf = zeilen.find((z) => z.includes('waiting for'))?.trim() ?? '';
+  return `${zeilen[0].slice(0, 120)}${worauf ? ` | ${worauf.slice(0, 140)}` : ''}`;
+}
+
+async function seiteMitTon(context) {
+  const page = await context.newPage();
+  const fehler = [];
+  page.on('console', (m) => {
+    if (m.type() !== 'error') return;
+    if (SEITE.startsWith('file:') && ERLAUBT_LOKAL.test(m.text())) return;
+    fehler.push(m.text().slice(0, 160));
+  });
+  page.on('pageerror', (e) => fehler.push(String(e).slice(0, 160)));
+  await page.addInitScript(() => {
+    window.__ton = [];
+    // When a clip started to sound (Date.now()): „🔊 Für alle“ starts it on several devices at once.
+    window.__beginn = [];
+    const play = HTMLMediaElement.prototype.play;
+    // The page plays all clips with one element (io/vorlesen.ts): listen once per element.
+    const gesehen = new WeakSet();
+    HTMLMediaElement.prototype.play = function () {
+      if (!gesehen.has(this)) {
+        gesehen.add(this);
+        this.addEventListener('ended', () => window.__ton.push('ended'));
+        this.addEventListener('error', () => window.__ton.push(`error ${this.error ? this.error.code : '?'}`));
+        this.addEventListener('playing', () => {
+          if (!this.muted) window.__beginn.push(Date.now());
+        });
+      }
+      // Muted = the page unlocking its sound on the first tap (io/vorlesen.ts), not a clip.
+      if (this.muted) return play.call(this);
+      window.__ton.push('play');
+      const versuch = play.call(this);
+      // A refused play() (no audio device, autoplay rule) shows in the failed check instead of a 12-s wait.
+      if (versuch && versuch.catch) versuch.catch((e) => window.__ton.push(`abgelehnt ${e && e.name ? e.name : e}`));
+      return versuch;
+    };
+  });
+  return { page, fehler };
+}
+
+async function uebungen(engine, pruefe) {
+  const browser = await playwright[engine].launch();
+  const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
+  const { page, fehler } = await seiteMitTon(context);
+  // Wait for what must show, not only a fixed time: on a slow run 700–800 ms can be too short and the next
+  // click hangs.
+  const rad = () => page.getByRole('button', { name: 'Per QR aufnehmen' });
+  const oeffne = async (stueck) => {
+    const g = page.getByRole('button', { name: stueck });
+    await g.focus();
+    await g.press('Enter');
+    await rad().waitFor({ state: 'detached', timeout: 10000 }).catch(() => undefined);
+    await page.waitForTimeout(800);
+  };
+  const zurueck = async () => {
+    await page.getByRole('button', { name: /Zurück/ }).last().click();
+    await rad().waitFor({ timeout: 10000 }).catch(() => undefined);
+    await page.waitForTimeout(700);
+  };
+  // Waits until the clip has ended (a sentence can take several seconds) or failed.
+  const ton = async (klick) => {
+    await page.evaluate(() => (window.__ton = []));
+    await klick();
+    await page
+      .waitForFunction(() => window.__ton.some((t) => t === 'ended' || /^(error|abgelehnt)/.test(t)), null, { timeout: 12000 })
+      .catch(() => undefined);
+    return page.evaluate(() => window.__ton.join(','));
+  };
+  const anhoeren = (name = '🔊 Anhören', n = 0) => ton(() => page.getByRole('button', { name }).nth(n).click());
+  // A sound check passes on „play,ended“; a failed one names what came instead.
+  const tonPruefen = (titel, wert) =>
+    pruefe(titel, wert === 'play,ended', wert === 'play,ended' ? '' : `erhalten: ${wert || 'nichts'}`);
+
+  await page.goto(SEITE);
+  await page.waitForTimeout(600);
+  // On the GitHub check, WebKit on Windows Server plays no MP3 without the Media Foundation
+  // feature — this line names that reason. With it („probably“) the runner still never finished a clip (no audio
+  // device): the GitHub check runs WebKit on Linux (.github/workflows/tests.yml, job `webkit`).
+  const mp3 = await page.evaluate(() => new Audio().canPlayType('audio/mpeg'));
+  console.log(`  (MP3 in ${engine}: canPlayType = „${mp3}“${mp3 ? '' : ' – kann hier kein MP3 abspielen; unter Windows Server fehlt dann die Media Foundation'})`);
+  pruefe('Rad: vier Bereiche', (await page.getByRole('button', { name: /^(Lesen|Sprechen|Rechnen|Vokabeln)$/ }).count()) === 4);
+  pruefe('Rad: „QR aufnehmen“ sichtbar', await page.getByRole('button', { name: 'Per QR aufnehmen' }).isVisible());
+
+  const level = async (n) => {
+    await page.getByRole('button', { name: new RegExp(`^Level ${n}:`) }).click();
+    await page.waitForTimeout(200);
+  };
+  const los = async () => {
+    try {
+      await page.getByRole('button', { name: 'Los ▶' }).click({ timeout: 15000 });
+    } catch (e) {
+      // What the page showed instead (test names only) — into the project's gitignored .tmp/.
+      await page.screenshot({ path: fileURLToPath(new URL(`../../../.tmp/e2e-los-${engine}.png`, import.meta.url)) }).catch(() => undefined);
+      throw e;
+    }
+  };
+
+  await oeffne('Geschichten · Lesen');
+  pruefe('Ohne Namen: „Wer macht mit?“', await page.getByText('Wer macht mit?').isVisible());
+  for (const name of ['Max', 'Moritz']) {
+    await page.getByLabel('Name').fill(name);
+    await page.getByRole('button', { name: 'Dazu' }).click();
+  }
+  await page.getByLabel('Name').fill('max');
+  await page.getByRole('button', { name: 'Dazu' }).click();
+  pruefe('Doppelter Name abgelehnt', await page.getByText('„max“ ist schon dabei.').isVisible());
+  await page.getByRole('button', { name: /Los geht's mit 2 Personen/ }).click();
+  pruefe('Geschichten: acht Level, Level 1 = Zoo', (await page.getByRole('group', { name: 'Level wählen' }).getByRole('button').count()) === 8
+    && (await page.getByText('Level 1: A Day at the Zoo').isVisible()));
+  await los();
+  pruefe('Zoo: Max liest zuerst', (await page.getByRole('status').filter({ hasText: 'liest' }).filter({ hasText: 'Max' }).count()) > 0);
+  tonPruefen('Zoo: Wort antippen spielt MP3', await ton(() => page.getByRole('button', { name: /^hot/ }).first().click()));
+  tonPruefen('Zoo: Satz anhören spielt MP3', await anhoeren());
+  // „Klingt falsch?“: after a clip it can be reported; the report names text, clip and place.
+  await page.getByRole('button', { name: /^Aussprache von/ }).click();
+  const gemeldet = await page.evaluate(() => JSON.parse(localStorage.getItem('englisch-meldungen') ?? '[]'));
+  pruefe('Klingt falsch?: gemeldet mit Text, Datei und Ort', (await page.getByText(/Gemeldet ✓/).isVisible())
+    && gemeldet.length === 1 && /^[0-9a-f]{40}\.mp3$/.test(gemeldet[0]?.datei ?? '') && gemeldet[0]?.wo === 'Geschichten · Level 1',
+  JSON.stringify(gemeldet));
+  await page.getByRole('button', { name: /Weiter: Moritz/ }).click();
+  pruefe('Zoo: dann Moritz', (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0);
+  // Level 4: the readers steer the story — a choice waits for an answer, then the story goes on.
+  await page.getByRole('button', { name: 'Level 1' }).click();
+  await level(4);
+  await los();
+  let gewaehlt = false;
+  let gesperrt = false;
+  for (let i = 0; i < 60 && !(await page.getByText('Geschafft! 🎉').isVisible()); i += 1) {
+    const wahl = page.getByRole('button', { name: /^A wählen$/ });
+    if (await wahl.count()) {
+      gesperrt ||= await page.getByRole('button', { name: 'Erst wählen' }).isDisabled();
+      if (!gewaehlt) tonPruefen('Geschichte: Antwort anhören', await anhoeren('🔊 Anhören', 0));
+      await wahl.click();
+      gewaehlt = true;
+    }
+    await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).click();
+  }
+  pruefe('Geschichte: Weiter erst nach der Wahl', gesperrt);
+  pruefe('Geschichte mit Wahl bis zum Ende', gewaehlt && (await page.getByText('Geschafft! 🎉').isVisible()));
+  pruefe('Ende: „Nächstes Level ▶“', await page.getByRole('button', { name: 'Nächstes Level ▶' }).isVisible());
+  await zurueck();
+
+  await page.reload();
+  await page.waitForTimeout(700);
+  await oeffne('Zeitformen · Lesen');
+  pruefe('Namen bleiben nach dem Neuladen', (await page.getByText('Wer macht mit?').count()) === 0);
+  await los();
+  pruefe('Zeitformen: drei Zeilen', (await page.getByText(/^(Past|Present|Future) · /).count()) === 3);
+  tonPruefen('Zeitformen: Zeile anhören', await anhoeren('🔊 Anhören', 2));
+  await page.getByRole('button', { name: 'Level 1' }).click();
+  await level(4);
+  await los();
+  pruefe('Zeitformen Level 4: Past und Future selbst sagen', (await page.getByLabel(/verdeckt/).count()) > 3
+    && (await page.getByRole('button', { name: '🔊 Anhören' }).count()) === 1);
+  await zurueck();
+
+  await oeffne('Schreiben · Lesen');
+  await level(1);
+  await page.getByRole('group', { name: 'Figuren' }).getByRole('button', { name: /Rex/ }).click();
+  await los();
+  pruefe('Schreiben: Max schreibt zuerst', (await page.getByRole('status').filter({ hasText: 'schreibt' }).filter({ hasText: 'Max' }).count()) > 0);
+  await page.getByRole('button', { name: /^It is …/ }).click();
+  await page.getByLabel('Text auf Englisch').pressSequentially('a sunny day.');
+  await page.getByRole('button', { name: /^Fertig ✓ – weiter: Moritz/ }).click();
+  pruefe('Schreiben: Satzanfang eingefügt, dann Moritz', (await page.getByText('It is a sunny day.').isVisible())
+    && (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0);
+  await page.getByRole('button', { name: '💬 Jemand sagt etwas' }).click();
+  await page.getByRole('button', { name: /^Fertig ✓/ }).click();
+  pruefe('Schreiben: leer geht nicht', await page.getByText('Bitte zuerst etwas auf Englisch schreiben.').isVisible());
+  await page.getByLabel('Text auf Englisch').pressSequentially('Woof!');
+  await page.getByRole('button', { name: /^Fertig ✓/ }).click();
+  pruefe('Schreiben: wörtliche Rede braucht eine Figur', await page.getByText('Wer sagt das? Bitte eine Figur antippen.').isVisible());
+  await page.getByRole('group', { name: 'Wer sagt es?' }).getByRole('button', { name: /Rex/ }).click();
+  await page.getByRole('button', { name: /^Hello!/ }).click();
+  await page.getByRole('button', { name: /^Fertig ✓/ }).click();
+  pruefe('Schreiben: Rex sagt etwas', await page.getByText('“Woof! Hello!”').isVisible());
+  await page.reload();
+  await page.waitForTimeout(700);
+  await oeffne('Schreiben · Lesen');
+  pruefe('Schreiben: Geschichte bleibt auf dem Gerät', await page.getByText('Eure Geschichte hat schon 2 Teile.').isVisible());
+  await zurueck();
+
+  await oeffne('Gefühle · Sprechen');
+  await level(2);
+  await los();
+  pruefe('Gefühle: Bild und Satz', await page.getByText('😊').first().isVisible());
+  await zurueck();
+
+  // Gespräche: choose a line, read it, then the other role answers — a bubble per line.
+  await oeffne('Gespräche · Sprechen');
+  await level(1);
+  await los();
+  pruefe('Gespräch: Jetzt spricht, Sätze zum Sagen', (await page.getByRole('status').filter({ hasText: 'spricht' }).count()) > 0
+    && (await page.getByRole('button', { name: /^A sagen$/ }).isVisible()));
+  tonPruefen('Gespräch: Satz anhören', await anhoeren('🔊 Anhören', 0));
+  let verlauf = false;
+  let dranSichtbar = true;
+  for (let i = 0; i < 15 && !(await page.getByText('Geschafft! 🎉').isVisible()); i += 1) {
+    await page.getByRole('button', { name: /^A sagen$/ }).click();
+    await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).click();
+    verlauf ||= await page.getByLabel('Gespräch bisher').isVisible();
+    // The next step or the end must show before the loop looks again (else a slow run can hang here).
+    await page.getByRole('button', { name: /^A sagen$/ }).or(page.getByText('Geschafft! 🎉')).first().waitFor({ timeout: 10000 });
+    // Who speaks stands at the bottom and comes into sight on every step, also as the bubbles grow.
+    if (!(await page.getByText('Geschafft! 🎉').isVisible())) {
+      dranSichtbar &&= await page
+        .waitForFunction(() => {
+          const zeile = [...document.querySelectorAll('[role=status]')].find((e) => /^Jetzt /.test(e.textContent ?? ''));
+          const weiter = [...document.querySelectorAll('button')].find((e) => /^(Weiter: .* ▶|Fertig ✓|Erst wählen)$/.test(e.textContent ?? ''));
+          const sichtbar = (e) => {
+            const r = e?.getBoundingClientRect();
+            return r !== undefined && r.top >= 0 && r.bottom <= window.innerHeight + 0.5;
+          };
+          return sichtbar(zeile) && sichtbar(weiter);
+        }, undefined, { timeout: 3000 })
+        .then(() => true, () => false);
+    }
+  }
+  pruefe('Gespräch: Sprechblasen und Ende', verlauf && (await page.getByText('Geschafft! 🎉').isVisible()));
+  pruefe('Gespräch: wer dran ist, steht unten über „Weiter“ – beide immer zu sehen', dranSichtbar);
+  await zurueck();
+
+  await oeffne('Erklären · Sprechen');
+  await level(1);
+  await los();
+  pruefe('Erklären Level 1: ganze Sätze', await page.getByText('So kannst du es erklären').isVisible());
+  pruefe('Erklären: Jetzt erklärt', (await page.getByRole('status').filter({ hasText: 'erklärt' }).count()) > 0);
+  await page.getByRole('button', { name: 'Level 1' }).click();
+  await level(6);
+  await los();
+  pruefe('Erklären Level 6: alle Wörter rot verboten', await page.getByText('Verboten – diese Wörter nicht sagen!').isVisible()
+    && (await page.getByText('Hilfswörter').count()) === 0);
+  await zurueck();
+  await oeffne('Erklären · Sprechen');
+  pruefe('Level bleibt gemerkt', (await page.getByRole('button', { name: /^Level 6:/ }).getAttribute('aria-pressed')) === 'true');
+  await zurueck();
+
+  for (const [stueck, zeichen] of [['Plus · Rechnen', '+'], ['Minus · Rechnen', '−'], ['Mal · Rechnen', '·'], ['Geteilt · Rechnen', ':']]) {
+    await oeffne(stueck);
+    await los();
+    const unten = await page.locator('span[lang="de"]').allTextContents();
+    pruefe(`${stueck.split(' ')[0]}: Rechnung mit „${zeichen}“, Ergebnis verdeckt`, unten.includes(zeichen) && (await page.getByLabel(/verdeckt/).count()) === 1);
+    tonPruefen(`${stueck.split(' ')[0]}: Frage anhören`, await anhoeren());
+    await page.getByRole('button', { name: 'Aufdecken', exact: true }).click();
+    pruefe(`${stueck.split(' ')[0]}: aufgedeckt`, (await page.getByLabel(/verdeckt/).count()) === 0);
+    await zurueck();
+  }
+  await oeffne('Plus · Rechnen');
+  await level(7);
+  await los();
+  const zahlen = (await page.locator('span[lang="de"]').allTextContents()).filter((t) => /^\d+$/.test(t)).map(Number);
+  pruefe('Plus Level 7: Zahlen über 10', zahlen.some((z) => z > 10), zahlen.join(' '));
+  tonPruefen('Plus Level 7: Frage anhören', await anhoeren());
+  await zurueck();
+
+  await oeffne('Basiswortschatz · Vokabeln');
+  await level(1);
+  await los();
+  tonPruefen('Basis: Anhören trotz verdecktem Deutsch', await anhoeren());
+  await page.getByLabel('Deutsch aufdecken').click();
+  pruefe('Basis: Deutsch aufgedeckt', (await page.getByLabel('Deutsch aufdecken').count()) === 0);
+  await page.getByRole('button', { name: 'Level 1' }).click();
+  await level(3);
+  await los();
+  pruefe('Basis Level 3: Englisch verdeckt, noch nichts zu hören', (await page.getByLabel(/verdeckt/).count()) === 1
+    && (await page.getByRole('button', { name: '🔊 Anhören' }).count()) === 0);
+  await page.getByRole('button', { name: 'Aufdecken', exact: true }).click();
+  tonPruefen('Basis Level 3: aufgedeckt und anhören', await anhoeren());
+  await zurueck();
+
+  await oeffne('Unregelmäßige · Vokabeln');
+  await level(2);
+  await los();
+  pruefe('Verben: eine Form sichtbar', (await page.getByLabel(/verdeckt/).count()) === 2);
+  tonPruefen('Verben: alle drei anhören', await anhoeren('🔊 Alle drei anhören'));
+  await zurueck();
+  // The reports on „Gemeldete Aussprachen“, as one text to copy.
+  await page.getByRole('button', { name: 'Per QR aufnehmen' }).click();
+  await page.getByRole('button', { name: '⚑ Gemeldete Aussprachen' }).click();
+  const kopie = await page.locator('#meldungen-text').inputValue();
+  pruefe('Gemeldete Aussprachen: Liste und Text zum Kopieren', kopie.startsWith('Gemeldete Aussprachen – englisch (1)\n„')
+    && kopie.includes('Geschichten · Level 1 · dieses Gerät'), kopie);
+
+  pruefe('Übungen: keine Fehler in der Konsole', fehler.length === 0, fehler.join(' | '));
+  await browser.close();
+}
+
+/**
+ * Before the page's own scripts: every RTCPeerConnection the app makes is kept in `window.__verbindungen`, so a
+ * check can end one from outside, as iPadOS does with a page it suspends (the app itself is unchanged).
+ */
+function verbindungenMerken() {
+  const Echt = window.RTCPeerConnection;
+  if (typeof Echt !== 'function') return;
+  const alle = [];
+  window.__verbindungen = alle;
+  window.RTCPeerConnection = class extends Echt {
+    constructor(...args) {
+      super(...args);
+      alle.push(this);
+    }
+  };
+}
+
+async function verbindung(engine, pruefe) {
+  const browser = await playwright[engine].launch();
+  // With the sound hook (seiteMitTon): „🔊 Für alle“ is checked on every device of the lesson; and every peer
+  // connection kept, so a check can end one from outside (verbindungenMerken).
+  // `uhrVorgehen`: this device's clock runs that many ms ahead (with one clock for all pages
+  // a wrong clock offset in „🔊 Für alle“ could not show).
+  const neu = async (uhrVorgehen = 0) => {
+    const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
+    await context.addInitScript(verbindungenMerken);
+    if (uhrVorgehen) {
+      await context.addInitScript((ms) => {
+        const echt = Date.now;
+        Date.now = () => echt() + ms;
+      }, uhrVorgehen);
+    }
+    return (await seiteMitTon(context)).page;
+  };
+  const gastgeber = await neu();
+  await gastgeber.goto(NETZ_SEITE);
+  await gastgeber.waitForTimeout(500);
+  const box = await gastgeber.getByRole('button', { name: 'Per QR aufnehmen' }).boundingBox();
+  await gastgeber.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await gastgeber.getByRole('button', { name: 'Einladen (Lehrergerät)' }).click();
+  if (!(await gastgeber.evaluate(() => typeof RTCPeerConnection === 'function'))) {
+    // Playwright's WebKit on Windows has no WebRTC (Safari on the iPad has): the page must say so.
+    await gastgeber.getByRole('alert').waitFor({ timeout: 5000 }).catch(() => undefined);
+    const meldung = (await gastgeber.getByRole('alert').allTextContents()).join(' ');
+    pruefe('Ohne WebRTC: verständliche Meldung statt Absturz', meldung.includes('WebRTC fehlt'), meldung.slice(0, 80));
+    await browser.close();
+    return;
+  }
+  // Headless there is no camera: the page says so and takes the answer as text (the camera path: MT-30–33).
+  await gastgeber.getByRole('img', { name: 'Einladung' }).waitFor({ timeout: 10000 });
+  const link = await gastgeber.getByTestId('einladung-link').inputValue();
+  pruefe('Einladung: kompakter Code', link.length < 200, `${link.length} Zeichen`);
+  const ipad = await neu();
+  await namenAufDemGeraet(ipad, ['Mia', 'Lea']);
+  await ipad.goto(link);
+  // The camera app opens the host's code as a link; one tap then joins and turns the camera on
+  // (headless there is none: the answer comes all the same, with a hint).
+  await ipad.getByRole('button', { name: 'Beitreten ▶' }).waitFor({ timeout: 10000 });
+  pruefe('Einladungs-Link: erst „Beitreten ▶“, noch keine Antwort', !(await ipad.getByRole('img', { name: 'Antwort' }).isVisible()));
+  await ipad.getByRole('button', { name: 'Beitreten ▶' }).click();
+  await ipad.getByRole('img', { name: 'Antwort' }).waitFor({ timeout: 10000 });
+  pruefe('Nach „Beitreten ▶“ die Antwort', true, (await ipad.getByTestId('ohne-kamera').isVisible()) ? 'ohne Kamera, mit Hinweis' : 'mit Kamera');
+  const antwort = await ipad.getByTestId('antwort-text').inputValue();
+  pruefe('Antwort: kompakter Code', antwort.length < 130, `${antwort.length} Zeichen`);
+  await gastgeber.getByTestId('antwort-eingabe').fill(antwort);
+  await gastgeber.getByRole('button', { name: 'Verbinden' }).click();
+  try {
+    await gastgeber.getByText(/Verbunden mit iPad 1 ✓/).waitFor({ timeout: 20000 });
+    await ipad.getByText(/Verbunden mit Lehrergerät ✓/).waitFor({ timeout: 20000 });
+    await ipad.getByText('Dieses Gerät heißt jetzt „iPad 1“.').waitFor({ timeout: 5000 });
+    await gastgeber.getByRole('button', { name: 'Ping senden' }).click();
+    await gastgeber.getByText(/Antwort auf Ping 1 nach \d+ ms/).waitFor({ timeout: 5000 });
+    pruefe('Verbindung ohne Server: verbunden, Name vom Lehrergerät, Ping zurück', true, (await gastgeber.getByTestId('netz-log').textContent()) ?? '');
+    await gastgeber.getByText('Einladung für das 2. iPad').waitFor({ timeout: 10000 });
+    pruefe('Gleich die nächste Einladung', true);
+  } catch (e) {
+    const meldung = await gastgeber.getByRole('alert').allTextContents();
+    pruefe('Verbindung ohne Server: verbunden, Name vom Lehrergerät, Ping zurück', false, meldung.join(' ') || String(e).slice(0, 120));
+    await browser.close();
+    return;
+  }
+  try {
+    await gemeinsameRunde(gastgeber, ipad, neu, pruefe);
+  } catch (e) {
+    pruefe('Gemeinsame Runde ohne Abbruch', false, abbruch(e));
+  }
+  await browser.close();
+}
+
+/**
+ * A lesson on three devices (the teacher's device holds
+ * the one record of who sits where, chooses children or whole iPads for a task, the turns alternate between
+ * the iPads, „Vorgelesen ✓“ shows the text everywhere). Each iPad brings its stored names — „Mia“ twice —,
+ * the teacher's device renames the second, unticks Lea and starts a story with „Erst zuhören“; then a story
+ * with a choice for iPad 2 only, while iPad 1 works on as normal.
+ */
+/** iPad 2's clock runs ahead (see `neu`). */
+const IPAD2_UHR_VOR_MS = 3000;
+
+async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
+  const link2 = await gastgeber.getByTestId('einladung-link').inputValue();
+  const ipad2 = await neu(IPAD2_UHR_VOR_MS);
+  await namenAufDemGeraet(ipad2, ['Tom', 'Mia']);
+  await einladungOeffnen(ipad2, link2);
+  await gastgeber.getByTestId('antwort-eingabe').fill(await ipad2.getByTestId('antwort-text').inputValue());
+  await gastgeber.getByRole('button', { name: 'Verbinden' }).click();
+  await ipad2.getByText('Dieses Gerät heißt jetzt „iPad 2“.').waitFor({ timeout: 20000 });
+  pruefe('Zweites iPad verbunden (iPad 2)', await gastgeber.getByText(/Verbunden mit iPad 2 ✓/).isVisible());
+
+  const doppelt = gastgeber.getByLabel('Name von Mia (iPad 2)', { exact: true });
+  await doppelt.waitFor({ timeout: 5000 });
+  pruefe('Die iPads bringen ihre Namen mit: Mia, Lea an iPad 1 – Tom und „Mia (iPad 2)“ an iPad 2',
+    (await gastgeber.getByLabel('Gerät von Lea', { exact: true }).inputValue()) === 'ipad-1'
+    && (await gastgeber.getByLabel('Gerät von Tom', { exact: true }).inputValue()) === 'ipad-2'
+    && (await gastgeber.getByLabel('Gerät von Mia', { exact: true }).inputValue()) === 'ipad-1');
+  await doppelt.fill('Ben');
+  await doppelt.press('Enter');
+  await ipad2.getByText('Tom, Ben', { exact: true }).waitFor({ timeout: 5000 });
+  const gespeichert = await ipad2.evaluate(() => localStorage.getItem('englisch-namen'));
+  pruefe('Das Lehrergerät benennt um: iPad 2 zeigt und speichert Tom, Ben', gespeichert === JSON.stringify(['Tom', 'Ben']), gespeichert ?? 'nichts');
+
+  await gastgeber.getByLabel('Lea macht mit', { exact: true }).uncheck();
+  await gastgeber.getByLabel('Übung', { exact: true }).selectOption({ label: 'Lesen › Geschichten' });
+  pruefe('„Erst zuhören“ beim Lesen voreingestellt', await gastgeber.getByLabel(/Erst zuhören/).isChecked());
+  const reihe = (await gastgeber.getByTestId('reihe').textContent()) ?? '';
+  pruefe('Reihenfolge abwechselnd je Gerät, ohne Lea: Mia → Tom → Ben', reihe.includes('Mia → Tom → Ben'), reihe);
+  await gastgeber.getByRole('button', { name: /^Für 3 Kinder starten ▶$/ }).click();
+  await ipad1.getByText('Du bist dran, Mia!').waitFor({ timeout: 5000 });
+  const satz = ipad1.getByRole('button', { name: /^hot/ }).first();
+  pruefe('Leser: Karte zu sehen, MP3 zum Anhören, „Vorgelesen ✓“', (await satz.isVisible())
+    && (await ipad1.getByRole('button', { name: '🔊 Anhören' }).count()) === 1
+    && (await ipad1.getByRole('button', { name: 'Vorgelesen ✓', exact: true }).isVisible()));
+  await ipad2.getByText('Hör zu – Mia liest vor').waitFor({ timeout: 5000 });
+  pruefe('Zuhörer: nur „Hör zu – Mia liest vor“, kein Text, kein Ton, kein „Aufdecken“',
+    (await ipad2.getByRole('button', { name: /^hot/ }).count()) === 0
+    && (await ipad2.getByRole('button', { name: '🔊 Anhören' }).count()) === 0
+    && (await ipad2.getByRole('button', { name: /Aufdecken/ }).count()) === 0);
+  pruefe('Leser kommt erst nach „Vorgelesen ✓“ weiter', await ipad1.getByRole('button', { name: 'Erst „Vorgelesen ✓“' }).isDisabled());
+  await ipad1.getByRole('button', { name: 'Vorgelesen ✓', exact: true }).click();
+  const offen = await ipad2.getByRole('button', { name: /^hot/ }).first().waitFor({ timeout: 5000 }).then(() => true, () => false);
+  pruefe('Nach „Vorgelesen ✓“ zeigen alle den Text – ohne Aufdecken',
+    offen && (await ipad2.getByRole('button', { name: '🔊 Anhören' }).count()) === 1);
+  await ipad1.getByRole('button', { name: 'Weiter ▶' }).click();
+  await ipad2.getByText('Du bist dran, Tom!').waitFor({ timeout: 5000 });
+  // The host sends the new turn to both iPads; iPad 2 may show it before iPad 1 — so wait for it on
+  // iPad 1 too.
+  pruefe('Dann ist Tom dran – Mia hört zu',
+    await ipad1.getByText('Hör zu – Tom liest vor').waitFor({ timeout: 5000 }).then(() => true, () => false));
+  // The teacher's device shares the reader's view and may tap „Vorgelesen ✓“ itself.
+  await gastgeber.getByText('Tom liest').waitFor({ timeout: 5000 });
+  pruefe('Lehrergerät sieht die Karte des Vorlesers, mit „🔊 Anhören“ und „Vorgelesen ✓“',
+    (await gastgeber.getByRole('button', { name: '🔊 Anhören' }).count()) === 1
+    && (await gastgeber.getByRole('button', { name: 'Vorgelesen ✓', exact: true }).isVisible())
+    && (await gastgeber.getByText(/Hör zu – /).count()) === 0);
+  await gastgeber.getByRole('button', { name: 'Vorgelesen ✓', exact: true }).click();
+  pruefe('„Vorgelesen ✓“ am Lehrergerät zeigt den Text auch beim Zuhörer',
+    await ipad1.getByRole('button', { name: '🔊 Anhören' }).waitFor({ timeout: 5000 }).then(() => true, () => false));
+  // Synchronous playback: „🔊 Für alle“ on the teacher's
+  // device starts the clip on both iPads of the task and on itself at one moment (logic/stunde/uhr.ts).
+  for (const s of [gastgeber, ipad1, ipad2]) await s.evaluate(() => (window.__beginn = []));
+  await gastgeber.getByLabel(/Für alle/).check();
+  await gastgeber.getByRole('button', { name: '🔊 Anhören' }).click();
+  const beginn = (s) => s.waitForFunction(() => window.__beginn.length > 0, null, { timeout: 8000 })
+    .then(() => s.evaluate(() => window.__beginn[0]), () => undefined);
+  // iPad 2 counts in its own clock, 3 s ahead: it must have started at the same moment all the same.
+  const zeiten = [await beginn(gastgeber), await beginn(ipad1), (await beginn(ipad2)) - IPAD2_UHR_VOR_MS];
+  const spanne = zeiten.every(Number.isFinite) ? Math.max(...zeiten) - Math.min(...zeiten) : Infinity;
+  pruefe('„🔊 Für alle“: der Satz beginnt am Lehrergerät und auf beiden iPads gleichzeitig (< 300 ms) – auch mit einer Uhr, die 3 s vorgeht', spanne < 300,
+    zeiten.every(Number.isFinite) ? `Abstand ${spanne} ms` : `gestartet: ${zeiten.map((z) => (Number.isFinite(z) ? 'ja' : 'nein')).join(', ')}`);
+  await gastgeber.getByLabel(/Für alle/).uncheck();
+  // A wrong pronunciation can be reported to the teacher's device.
+  await ipad1.getByRole('button', { name: /^Aussprache von/ }).click();
+  pruefe('„Klingt falsch?“ am iPad kommt beim Lehrergerät an – unter „iPad 1“, mit der Übung der Aufgabe', await gastgeber
+    .waitForFunction(() => JSON.parse(localStorage.getItem('englisch-meldungen') ?? '[]')
+      .some((m) => m.von === 'iPad 1' && m.wo.startsWith('Geschichten · Level ')), null, { timeout: 5000 })
+    .then(() => true, () => false));
+  await gastgeber.getByRole('button', { name: 'Weiter ▶' }).click();
+  await ipad2.getByText('Du bist dran, Ben!').waitFor({ timeout: 5000 });
+  await gastgeber.getByRole('button', { name: 'Weiter ▶' }).click();
+  pruefe('Abwechselnd je Gerät: Mia (iPad 1), Tom (iPad 2), Ben (iPad 2), dann wieder Mia',
+    await ipad1.getByText('Du bist dran, Mia!').waitFor({ timeout: 5000 }).then(() => true, () => false));
+
+  await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
+  await gastgeber.getByLabel('Level', { exact: true }).waitFor({ timeout: 5000 });
+  await gastgeber.getByLabel('iPad 1 macht mit', { exact: true }).uncheck();
+  await gastgeber.getByLabel('Übung', { exact: true }).selectOption({ label: 'Lesen › Geschichten' });
+  await gastgeber.getByLabel('Level', { exact: true }).selectOption({ index: 3 });
+  await gastgeber.getByLabel(/Erst zuhören/).uncheck();
+  await gastgeber.getByRole('button', { name: /^Für 2 Kinder starten ▶$/ }).click();
+  await ipad2.getByText('Du bist dran, Tom!').waitFor({ timeout: 5000 });
+  pruefe('Aufgabe nur für iPad 2: iPad 1 arbeitet normal weiter',
+    (await ipad1.getByText(/Du bist dran|liest$/).count()) === 0 && (await ipad1.getByText('Dieses Gerät heißt jetzt „iPad 1“.').isVisible()));
+  for (let i = 0; i < 20 && (await gastgeber.getByRole('button', { name: /^A wählen$/ }).count()) === 0; i += 1) {
+    await gastgeber.getByRole('button', { name: /^(Weiter ▶|Fertig ✓)$/ }).click();
+    await gastgeber.waitForTimeout(150);
+  }
+  await ipad2.getByRole('button', { name: /^A wählen$/ }).waitFor({ timeout: 5000 });
+  pruefe('Wahl: das iPad des Kindes, das dran ist, und das Lehrergerät können wählen',
+    (await gastgeber.getByRole('button', { name: /^A wählen$/ }).count()) === 1);
+  await ipad2.getByRole('button', { name: /^A wählen$/ }).click();
+  await gastgeber.getByRole('button', { name: 'A gewählt ✓' }).waitFor({ timeout: 5000 });
+  pruefe('Wahl erscheint auf allen Geräten der Aufgabe', true);
+  for (let i = 0; i < 30 && (await gastgeber.getByRole('heading', { name: 'Geschafft! 🎉' }).count()) === 0; i += 1) {
+    await gastgeber.getByRole('button', { name: /^(Weiter ▶|Fertig ✓)$/ }).click();
+    await gastgeber.waitForTimeout(150);
+  }
+  await ipad2.getByRole('button', { name: 'Zurück zu den Übungen' }).click();
+  pruefe('Nach „Geschafft!“: iPad 2 geht zurück und arbeitet normal weiter',
+    await ipad2.getByText('Dieses Gerät heißt jetzt „iPad 2“.').waitFor({ timeout: 5000 }).then(() => true, () => false));
+  await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
+  await gastgeber.getByLabel('iPad 1 macht mit', { exact: true }).check();
+  pruefe('Aufgabe beendet: das Lehrergerät teilt wieder zu', await gastgeber.getByLabel('Level', { exact: true }).isVisible());
+  await paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe);
+  await wiederverbinden(gastgeber, ipad1, ipad2, pruefe);
+  await neuLaden(gastgeber, ipad1, ipad2, pruefe);
+}
+
+/** The app's newest peer connection on this page is connected — and it is not the one before `seit`. */
+const neuVerbunden = (seite, seit, timeout = 20000) =>
+  seite
+    .waitForFunction(
+      (n) => window.__verbindungen.length > n && window.__verbindungen.at(-1).connectionState === 'connected',
+      seit,
+      { timeout },
+    )
+    .then(() => true, () => false);
+
+/**
+ * Back without the two codes after a lost connection: (a) iPad 1's connection ends as when iPadOS suspends
+ * the page — it is back by itself; (b) iPad 2 reloads — back without a scan; (c) the teacher's device reloads —
+ * the iPads' stored places are dead, they say so within seconds, the teacher's „Einladen“ shows „iPad 1 wieder
+ * aufnehmen“ and each iPad opens its code (as the camera app does) and is back without showing an answer.
+ */
+async function wiederverbinden(gastgeber, ipad1, ipad2, pruefe) {
+  const zustimmen = (d) => void d.accept().catch(() => undefined);
+  for (const seite of [gastgeber, ipad1, ipad2]) seite.on('dialog', zustimmen);
+  const rueckweg = (seite) => seite.evaluate(() => localStorage.getItem('englisch-stunde-rueckweg'));
+  const geraetVon = (kind) => gastgeber.getByLabel(`Gerät von ${kind}`, { exact: true }).inputValue();
+
+  // (a) The connection drops: the test closes iPad 1's peer connection; the page notices on its own events or,
+  // as after a suspended page, when it is visible again.
+  const wegVorher = await rueckweg(ipad1);
+  pruefe('Verbunden heißt: das iPad hat seinen Rückweg (Platz vom Lehrergerät)', wegVorher !== null);
+  const zahl1 = await ipad1.evaluate(() => window.__verbindungen.length);
+  await ipad1.evaluate(() => {
+    for (const pc of window.__verbindungen) pc.close();
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  const zurueck1 = await neuVerbunden(ipad1, zahl1);
+  const gemeldet1 = zurueck1 && (await gastgeber.getByText(/Verbunden mit iPad 1 ✓/).waitFor({ timeout: 10000 }).then(() => true, () => false));
+  pruefe('Verbindung weg: iPad 1 ist von selbst zurück, ohne Code',
+    gemeldet1
+    && (await ipad1.getByText('Dieses Gerät heißt jetzt „iPad 1“.').waitFor({ timeout: 5000 }).then(() => true, () => false))
+    && (await ipad1.getByRole('img', { name: 'Antwort' }).count()) === 0);
+  pruefe('… derselbe Platz: kein iPad 3, Mia und Lea sitzen weiter an iPad 1',
+    (await gastgeber.getByText(/iPad 3/).count()) === 0 && (await geraetVon('Mia')) === 'ipad-1' && (await geraetVon('Lea')) === 'ipad-1');
+  const wegNeu = await ipad1.waitForFunction((alt) => {
+    const jetzt = localStorage.getItem('englisch-stunde-rueckweg');
+    return jetzt !== null && jetzt !== alt;
+  }, wegVorher, { timeout: 10000 }).then(() => true, () => false);
+  pruefe('… und gleich einen neuen Rückweg (ein Platz gilt nur einmal)', wegNeu);
+
+  // (b) iPad 2 reloads: it takes its stored place by itself — „Wieder in die Stunde?“ at most for a moment.
+  pruefe('iPad 2 hat seinen Rückweg', (await rueckweg(ipad2)) !== null);
+  await ipad2.reload();
+  const zurueck2 = await neuVerbunden(ipad2, 0);
+  const gemeldet2 = zurueck2 && (await gastgeber.getByText(/Verbunden mit iPad 2 ✓/).waitFor({ timeout: 10000 }).then(() => true, () => false));
+  const frei2 = await ipad2.getByRole('heading', { name: 'Wieder in die Stunde?' }).waitFor({ state: 'detached', timeout: 10000 }).then(() => true, () => false);
+  pruefe('iPad 2 lädt neu: ohne Scan wieder in der Stunde (die Räder, kein „Wieder in die Stunde?“)',
+    gemeldet2 && frei2 && (await ipad2.getByRole('button', { name: 'Per QR aufnehmen' }).count()) === 1);
+  pruefe('… wieder „iPad 2“, Tom und Ben sitzen weiter dort, kein iPad 3',
+    (await ipad2.evaluate(() => JSON.parse(localStorage.getItem('englisch-stunde-geraet') ?? '{}').name)) === 'iPad 2'
+    && (await geraetVon('Tom')) === 'ipad-2' && (await geraetVon('Ben')) === 'ipad-2'
+    && (await gastgeber.getByText(/iPad 3/).count()) === 0);
+
+  // (b2) The host renames a child while iPad 2 is away: coming back, the host's state is right — the iPad's stored
+  // names must not bring the old name back and unseat the renamed child (regression).
+  await ipad2.waitForFunction(() => localStorage.getItem('englisch-stunde-rueckweg') !== null, null, { timeout: 10000 });
+  const adresse2 = ipad2.url();
+  await ipad2.goto('about:blank');
+  const benennen = async (alt, neu) => {
+    const feld = gastgeber.getByLabel(`Name von ${alt}`, { exact: true });
+    await feld.fill(neu);
+    await feld.press('Enter');
+    await gastgeber.getByLabel(`Name von ${neu}`, { exact: true }).waitFor({ timeout: 5000 });
+  };
+  await benennen('Ben', 'Benno');
+  await ipad2.goto(adresse2);
+  const uebernommen = (await neuVerbunden(ipad2, 0))
+    && (await ipad2.waitForFunction(() => (localStorage.getItem('englisch-namen') ?? '').includes('Benno'), null, { timeout: 10000 }).then(() => true, () => false));
+  await gastgeber.waitForTimeout(1000);
+  pruefe('Umbenannt, während iPad 2 weg war: es kommt mit dem neuen Namen zurück, der alte entsteht nicht neu',
+    uebernommen && (await geraetVon('Benno')) === 'ipad-2' && (await gastgeber.getByLabel('Name von Ben', { exact: true }).count()) === 0);
+  if (uebernommen) await benennen('Benno', 'Ben');
+
+  // (c) The teacher's device reloads: the places the iPads keep are gone with its page.
+  const vorher1 = await ipad1.evaluate(() => window.__verbindungen.length);
+  await gastgeber.reload();
+  const beginn = Date.now();
+  // It really tries (a new peer connection on iPad 1) before it says „Wieder beitreten“ (the
+  // button alone shows whenever the iPad is out, tried or not).
+  const versucht = await ipad1.waitForFunction((n) => window.__verbindungen.length > n, vorher1, { timeout: 20000 }).then(() => true, () => false);
+  const gemerkt = await ipad1.getByRole('button', { name: 'Wieder beitreten' }).waitFor({ timeout: 20000 }).then(() => true, () => false);
+  pruefe('Lehrergerät neu geladen: iPad 1 versucht es von selbst, sagt dann „Wieder beitreten“', versucht && gemerkt, `${Math.round((Date.now() - beginn) / 1000)} s`);
+  await ipad2.getByRole('heading', { name: 'Wieder in die Stunde?' }).waitFor({ timeout: 10000 });
+  const schritte = await ipad2.getByRole('button', { name: 'Code scannen' }).waitFor({ timeout: 15000 }).then(() => true, () => false);
+  pruefe('… iPad 2: „Wieder in die Stunde?“ mit „Code scannen“ und dem Hinweis auf „iPad 2 wieder aufnehmen“',
+    schritte && (await ipad2.getByText('„iPad 2 wieder aufnehmen“', { exact: false }).count()) > 0);
+  await gastgeber.waitForTimeout(500);
+  const nabe = await gastgeber.getByRole('button', { name: 'Per QR aufnehmen' }).boundingBox();
+  await gastgeber.mouse.click(nabe.x + nabe.width / 2, nabe.y + nabe.height / 2);
+  const links = {};
+  for (const [id, name] of [['ipad-1', 'iPad 1'], ['ipad-2', 'iPad 2']]) {
+    const feld = gastgeber.getByTestId(`wieder-link-${id}`);
+    const da = await feld.waitFor({ state: 'attached', timeout: 15000 }).then(() => true, () => false);
+    pruefe(`Lehrergerät: „${name} wieder aufnehmen“ als Code`, da && (await gastgeber.getByRole('img', { name: `${name} wieder aufnehmen` }).count()) === 1);
+    if (da) links[id] = await feld.inputValue();
+  }
+  if (!links['ipad-1'] || !links['ipad-2']) return;
+  // A code for the other iPad says so at once — before any network, so that iPad's place stays unspent.
+  await ipad1.goto('about:blank');
+  await ipad1.goto(links['ipad-2']);
+  const fremd = await ipad1.getByText('Dieser Code ist für ein anderes iPad', { exact: false }).waitFor({ timeout: 10000 }).then(() => true, () => false);
+  pruefe('Der Code von iPad 2 auf iPad 1: „Dieser Code ist für ein anderes iPad …“, keine Verbindung',
+    fremd && (await ipad1.evaluate(() => window.__verbindungen.length)) === 0);
+  for (const [ipad, id, name] of [[ipad1, 'ipad-1', 'iPad 1'], [ipad2, 'ipad-2', 'iPad 2']]) {
+    await ipad.goto('about:blank');
+    await ipad.goto(links[id]); // as the camera app opens it: no tap, no answer
+    const zurueck = await neuVerbunden(ipad, 0);
+    pruefe(`${name} öffnet seinen Code: wieder verbunden, ohne Antwort-Code`,
+      zurueck
+      && (await gastgeber.getByText(new RegExp(`Verbunden mit ${name} ✓`)).waitFor({ timeout: 10000 }).then(() => true, () => false))
+      && (await ipad.getByText(`Dieses Gerät heißt jetzt „${name}“.`).waitFor({ timeout: 5000 }).then(() => true, () => false))
+      && (await ipad.getByTestId('antwort-text').count()) === 0);
+  }
+  pruefe('Nach dem Neuladen des Lehrergeräts: jedes iPad auf seinem Platz, kein iPad 3',
+    (await geraetVon('Mia')) === 'ipad-1' && (await geraetVon('Tom')) === 'ipad-2' && (await gastgeber.getByText(/iPad 3/).count()) === 0);
+  for (const seite of [gastgeber, ipad1, ipad2]) seite.off('dialog', zustimmen);
+}
+
+/** Whether the line „Jetzt liest: Mia“ at the bottom of a shared round is inside the screen, without scrolling. */
+const werDranImBild = (seite) =>
+  seite.getByTestId('wer-dran').evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return { imBild: r.top >= 0 && r.bottom <= window.innerHeight, text: el.textContent ?? '', hoch: document.querySelector('main')?.scrollHeight ?? 0 };
+  });
+
+/**
+ * Two tasks side by side — a story on iPad 1, a conversation on
+ * iPad 2 — with the name of who is dran always at the bottom; then the teacher moves a child up in the order and gives a
+ * card to another child; then a task in which the children grab the text („Ich lese!“). Before: Mia and Lea at
+ * iPad 1, Tom and Ben at iPad 2, the host on „Aufgabe zuteilen“ with every child ticked.
+ */
+async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
+  // Task 1 for iPad 1: a story, without „Erst zuhören“.
+  await gastgeber.getByLabel('iPad 2 macht mit', { exact: true }).uncheck();
+  await gastgeber.getByLabel('Übung', { exact: true }).selectOption({ label: 'Lesen › Geschichten' });
+  await gastgeber.getByLabel(/Erst zuhören/).uncheck();
+  await gastgeber.getByRole('button', { name: /^Für 2 Kinder starten ▶$/ }).click();
+  await ipad1.getByText('Du bist dran, Mia!').waitFor({ timeout: 5000 });
+  // Task 2 for iPad 2, from the running round: a conversation.
+  await gastgeber.getByRole('button', { name: '＋ Weitere Aufgabe' }).click();
+  await gastgeber.getByText('macht Aufgabe 1').waitFor({ timeout: 5000 });
+  pruefe('Weitere Aufgabe: iPad 1 „macht Aufgabe 1“, seine Kinder nicht wählbar',
+    await gastgeber.getByLabel('Mia macht mit', { exact: true }).isDisabled());
+  await gastgeber.getByLabel('Übung', { exact: true }).selectOption({ label: 'Sprechen › Gespräche' });
+  await gastgeber.getByRole('button', { name: /^Für 2 Kinder starten ▶$/ }).click();
+  await ipad2.getByText('Du bist dran, Tom!').waitFor({ timeout: 5000 });
+  const reiter = gastgeber.getByRole('group', { name: 'Aufgaben' });
+  pruefe('Zwei Aufgaben parallel: iPad 1 liest die Geschichte, iPad 2 spricht das Gespräch, zwei Reiter am Lehrergerät',
+    (await ipad1.getByText('Du bist dran, Mia!').isVisible())
+    && (await reiter.getByRole('button', { name: 'Aufgabe 1: Geschichten · iPad 1' }).isVisible())
+    && (await reiter.getByRole('button', { name: 'Aufgabe 2: Gespräche · iPad 2' }).getAttribute('aria-pressed')) === 'true'
+    && (await gastgeber.getByText('Tom spricht').isVisible()));
+  // A few lines of the conversation on a lower screen (a phone, an iPad held across): the bubbles grow past the
+  // bottom, the name of who is dran stays there, in sight.
+  for (const seite of [ipad2, gastgeber]) await seite.setViewportSize({ width: 820, height: 640 });
+  for (let i = 0; i < 5 && (await ipad2.getByRole('button', { name: /^A sagen$/ }).count()) > 0; i += 1) {
+    await ipad2.getByRole('button', { name: /^A sagen$/ }).click();
+    await ipad2.getByRole('button', { name: /^(Weiter ▶|Fertig ✓)$/ }).click();
+    await ipad2.getByRole('button', { name: /^A sagen$/ }).or(ipad2.getByText('Geschafft! 🎉')).first().waitFor({ timeout: 5000 });
+  }
+  const unten = await werDranImBild(ipad2);
+  const untenHost = await werDranImBild(gastgeber);
+  pruefe('Gespräch: „Jetzt spricht: …“ steht unten im Bild, auch wenn die Seite länger ist – auf dem iPad und am Lehrergerät',
+    unten.imBild && unten.hoch > 640 && /^Jetzt spricht: (Tom|Ben)/.test(unten.text) && untenHost.imBild && untenHost.text.startsWith('Jetzt spricht:'),
+    `iPad: „${unten.text}“, Seite ${unten.hoch} px auf 640 px`);
+  for (const seite of [ipad2, gastgeber]) await seite.setViewportSize({ width: 820, height: 1180 });
+  // The host turns task 1 from its tab; task 2 stays where it is.
+  await reiter.getByRole('button', { name: 'Aufgabe 1: Geschichten · iPad 1' }).click();
+  await gastgeber.getByText('Mia liest').waitFor({ timeout: 5000 });
+  await gastgeber.getByRole('button', { name: 'Weiter ▶' }).click();
+  await ipad1.getByText('Du bist dran, Lea!').waitFor({ timeout: 5000 });
+  pruefe('Lehrergerät blättert Aufgabe 1 – Aufgabe 2 bleibt, wo sie war', (await ipad2.getByText(/Du bist dran, (Tom|Ben)!/).count()) === 1);
+  // „Aufgabe beenden“ ends only the task in view.
+  await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
+  await ipad1.getByText('Dieses Gerät heißt jetzt „iPad 1“.').waitFor({ timeout: 5000 });
+  pruefe('Aufgabe 1 beendet: iPad 1 arbeitet normal weiter, Aufgabe 2 läuft auf iPad 2',
+    (await ipad2.getByText(/Du bist dran, (Tom|Ben)!/).count()) === 1
+    && (await reiter.getByRole('button').filter({ hasText: /^Aufgabe \d/ }).count()) === 1);
+  await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
+  await gastgeber.getByLabel('Level', { exact: true }).waitFor({ timeout: 5000 });
+  await ipad2.getByText('Dieses Gerät heißt jetzt „iPad 2“.').waitFor({ timeout: 5000 });
+
+  // Order and giving a card: Mia (iPad 1), Tom (iPad 2), Lea (iPad 1), Ben (iPad 2).
+  await gastgeber.getByLabel('Übung', { exact: true }).selectOption({ label: 'Lesen › Geschichten' });
+  await gastgeber.getByLabel(/Erst zuhören/).uncheck();
+  await gastgeber.getByRole('button', { name: /^Für 4 Kinder starten ▶$/ }).click();
+  await ipad1.getByText('Du bist dran, Mia!').waitFor({ timeout: 5000 });
+  const reihe = async () => (await gastgeber.getByTestId('reihe').textContent()) ?? '';
+  const vorher = await reihe();
+  await gastgeber.getByRole('button', { name: 'Ben früher', exact: true }).click();
+  await gastgeber.getByTestId('reihe').filter({ hasText: /Tom.*Ben.*Lea/ }).waitFor({ timeout: 5000 });
+  await gastgeber.getByRole('button', { name: 'Ben früher', exact: true }).click();
+  await gastgeber.getByTestId('reihe').filter({ hasText: /^Ben.*Tom.*Lea.*Mia/ }).waitFor({ timeout: 5000 });
+  pruefe('Reihenfolge: zweimal „Ben ↑“ – Mia liest weiter, Ben ist als Nächster dran',
+    (await ipad1.getByText('Du bist dran, Mia!').isVisible()) && vorher.startsWith('Tom'), `${vorher} → ${await reihe()}`);
+  await gastgeber.getByRole('button', { name: 'Weiter ▶' }).click();
+  pruefe('Nach „Weiter“: Ben (iPad 2) ist dran',
+    await ipad2.getByText('Du bist dran, Ben!').waitFor({ timeout: 5000 }).then(() => true, () => false));
+  // Card 2 (Ben's) to Lea, at the bottom of the teacher's device: „Jetzt liest: [Lea ▾]“.
+  await gastgeber.getByLabel('Wer liest Karte 2', { exact: true }).selectOption({ label: 'Lea (iPad 1)' });
+  const lea = await ipad1.getByText('Du bist dran, Lea!').waitFor({ timeout: 5000 }).then(() => true, () => false);
+  // The host sends the new state to both iPads; iPad 2 may show it a little after iPad 1 — so wait for it
+  // there too.
+  const hoert = await ipad2.getByText('Lea liest').waitFor({ timeout: 5000 }).then(() => true, () => false);
+  const leaUnten = await ipad2.getByTestId('wer-dran').filter({ hasText: /^Jetzt liest: Lea \(iPad 1\)$/ })
+    .waitFor({ timeout: 5000 }).then(() => true, () => false);
+  pruefe('Karte an ein anderes Kind gegeben: Lea liest jetzt, iPad 2 hört zu',
+    lea && hoert && leaUnten && (await werDranImBild(ipad2)).text === 'Jetzt liest: Lea (iPad 1)');
+  // A later card: card 3 to Mia.
+  await gastgeber.getByLabel('Wer liest Karte 3', { exact: true }).selectOption({ label: 'Mia (iPad 1)' });
+  await gastgeber.getByLabel('Wer liest Karte 3', { exact: true }).filter({ has: gastgeber.locator('option:checked', { hasText: 'Mia (iPad 1)' }) }).waitFor({ timeout: 5000 });
+  await ipad1.getByRole('button', { name: 'Weiter ▶' }).click();
+  pruefe('Eine spätere Karte vergeben: Karte 3 liest Mia',
+    await ipad1.getByText('Du bist dran, Mia!').waitFor({ timeout: 5000 }).then(() => true, () => false));
+  await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
+  await gastgeber.getByLabel('Level', { exact: true }).waitFor({ timeout: 5000 });
+
+  // „Schnappen“ with „Erst zuhören“ (preset for reading): both iPads see the text and offer „Ich lese!“.
+  await gastgeber.getByLabel('Übung', { exact: true }).selectOption({ label: 'Lesen › Geschichten' });
+  await gastgeber.getByLabel(/^Schnappen/).check();
+  await gastgeber.getByRole('button', { name: /^Für 4 Kinder starten ▶$/ }).click();
+  await ipad2.getByRole('button', { name: 'Ich lese! (Tom)' }).waitFor({ timeout: 5000 });
+  pruefe('Schnappen: alle sehen den Text, jedes Kind hat „Ich lese!“, unten „Noch offen“',
+    (await ipad1.getByRole('button', { name: /^hot/ }).count()) > 0 && (await ipad2.getByRole('button', { name: /^hot/ }).count()) > 0
+    && (await ipad1.getByRole('button', { name: 'Ich lese! (Mia)' }).isVisible()) && (await ipad1.getByRole('button', { name: 'Ich lese! (Lea)' }).isVisible())
+    && (await werDranImBild(ipad1)).text.startsWith('Noch offen'));
+  await ipad2.getByRole('button', { name: 'Ich lese! (Tom)' }).click();
+  await ipad2.getByText('Du bist dran, Tom!').waitFor({ timeout: 5000 });
+  pruefe('Tom schnappt: iPad 2 liest vor, iPad 1 hört zu, das Lehrergerät sieht Tom',
+    (await ipad1.getByText('Hör zu – Tom liest vor').waitFor({ timeout: 5000 }).then(() => true, () => false))
+    && (await ipad1.getByRole('button', { name: /^Ich lese!/ }).count()) === 0
+    && (await gastgeber.getByText('Tom liest').isVisible()));
+  await ipad2.getByRole('button', { name: 'Vorgelesen ✓', exact: true }).click();
+  await ipad2.getByRole('button', { name: 'Weiter ▶' }).click();
+  await ipad2.getByRole('button', { name: 'Ich lese! (Ben)' }).waitFor({ timeout: 5000 });
+  pruefe('Nächste Karte: Tom wartet, bis alle dran waren – Ben, Mia, Lea dürfen schnappen',
+    (await ipad2.getByRole('button', { name: 'Ich lese! (Tom)' }).count()) === 0
+    && (await ipad2.getByText('Tom war in dieser Runde schon dran – erst die anderen.').isVisible())
+    && (await ipad1.getByRole('button', { name: 'Ich lese! (Mia)' }).isVisible()));
+  await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
+  await gastgeber.getByLabel('Level', { exact: true }).waitFor({ timeout: 5000 });
+  await ipad1.getByText('Dieses Gerät heißt jetzt „iPad 1“.').waitFor({ timeout: 5000 });
+}
+
+/** An iPad opens the host's invitation link as the camera app does and taps „Beitreten ▶“. */
+async function einladungOeffnen(seite, link) {
+  await seite.goto(link);
+  await seite.getByRole('button', { name: 'Beitreten ▶' }).click();
+  await seite.getByRole('img', { name: 'Antwort' }).waitFor({ timeout: 10000 });
+}
+
+/** Names stored on an iPad before it joins, as „Wer macht mit?“ leaves them. */
+async function namenAufDemGeraet(seite, namen) {
+  await seite.goto(NETZ_SEITE);
+  await seite.evaluate((n) => localStorage.setItem('englisch-namen', JSON.stringify(n)), namen);
+  await seite.goto('about:blank');
+}
+
+/** The host's next invitation, answered by `ipad` (a page that opens the link — as after a reload). */
+async function wiederAufnehmen(gastgeber, ipad) {
+  await gastgeber.getByRole('button', { name: 'iPad aufnehmen' }).click();
+  await gastgeber.getByRole('img', { name: 'Einladung' }).waitFor({ timeout: 10000 });
+  const link = await gastgeber.getByTestId('einladung-link').inputValue();
+  // A fresh page, as the camera app opens it: only the #fragment differs, so a plain goto would not load anew.
+  await ipad.goto('about:blank');
+  await einladungOeffnen(ipad, link);
+  await gastgeber.getByTestId('antwort-eingabe').fill(await ipad.getByTestId('antwort-text').inputValue());
+  await gastgeber.getByRole('button', { name: 'Verbinden' }).click();
+}
+
+/**
+ * Reloading must not lose the lesson: an
+ * iPad that reloads mid-exercise asks „Wieder in die Stunde?“, joins with the host's next invitation and is
+ * „iPad 2“ again with Tom still at it; a host that reloads keeps exercise, card and children and takes the
+ * iPads on again; „Stunde beenden“ makes every device forget the lesson.
+ */
+async function neuLaden(gastgeber, ipad1, ipad2, pruefe) {
+  const nachfragen = [];
+  for (const seite of [gastgeber, ipad1, ipad2]) {
+    seite.on('dialog', (d) => {
+      nachfragen.push(d.type());
+      void d.accept();
+    });
+  }
+  await gastgeber.getByLabel('Übung', { exact: true }).selectOption({ label: 'Lesen › Geschichten' });
+  await gastgeber.getByLabel(/Erst zuhören/).uncheck();
+  // „iPad 1 macht mit“ ticked Lea again: Mia (iPad 1), Tom (iPad 2), Lea (iPad 1), Ben (iPad 2).
+  await gastgeber.getByRole('button', { name: /^Für 4 Kinder starten ▶$/ }).click();
+  await ipad1.getByText('Du bist dran, Mia!').waitFor({ timeout: 5000 });
+  await gastgeber.getByRole('button', { name: 'Weiter ▶' }).click();
+  await ipad2.getByText('Du bist dran, Tom!').waitFor({ timeout: 5000 });
+
+  // The way with the two codes stays for an iPad without a way back (else it would come back by itself).
+  await ipad2.evaluate(() => localStorage.removeItem('englisch-stunde-rueckweg'));
+  await ipad2.reload();
+  await ipad2.getByRole('heading', { name: 'Wieder in die Stunde?' }).waitFor({ timeout: 10000 });
+  pruefe('iPad neu geladen: „Wieder in die Stunde?“ als „iPad 2“', await ipad2.getByText('Dieses iPad war eben „iPad 2“ in der Stunde.', { exact: false }).isVisible());
+  pruefe('Vor dem Neuladen fragt die Seite nach', nachfragen.includes('beforeunload'), nachfragen.join(',') || 'keine Nachfrage');
+  const getrennt = await gastgeber.getByText(/Getrennt: iPad 2/).waitFor({ timeout: 15000 }).then(() => true, () => false);
+  pruefe('Lehrergerät: „Getrennt: iPad 2“, Tom bleibt dran', getrennt && (await gastgeber.getByText('Tom liest').isVisible()));
+
+  await wiederAufnehmen(gastgeber, ipad2);
+  await ipad2.getByText('Du bist dran, Tom!').waitFor({ timeout: 20000 });
+  pruefe('iPad tritt wieder bei: wieder „iPad 2“, Tom ist gleich wieder dran',
+    (await ipad2.getByText(/· iPad 2$/).isVisible()) && (await gastgeber.getByText(/Verbunden mit iPad 2 ✓/).isVisible()));
+  const dritte = await gastgeber.getByText('Einladung für das 3. iPad').waitFor({ timeout: 10000 }).then(() => true, () => false);
+  pruefe('Kein drittes iPad, Tom sitzt noch an iPad 2',
+    dritte && (await gastgeber.getByText(/iPad 3/).count()) === 0
+    && (await gastgeber.getByLabel('Gerät von Tom', { exact: true }).inputValue()) === 'ipad-2');
+  await gastgeber.getByRole('button', { name: '← Zurück zum Rad' }).click();
+  await gastgeber.getByRole('button', { name: 'iPad aufnehmen' }).waitFor({ timeout: 5000 });
+
+  await gastgeber.reload();
+  await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().waitFor({ timeout: 10000 });
+  pruefe('Lehrergerät neu geladen: die Übung läuft weiter, Tom ist dran', await gastgeber.getByText('Tom liest').isVisible());
+  await ipad1.getByRole('button', { name: 'Wieder beitreten' }).waitFor({ timeout: 15000 });
+  pruefe('iPad merkt, dass das Lehrergerät weg ist: „Wieder beitreten“', true);
+  await wiederAufnehmen(gastgeber, ipad1);
+  await ipad1.getByText('Tom liest').waitFor({ timeout: 20000 });
+  pruefe('Nach dem Neuladen des Lehrergeräts: wieder „iPad 1“, Mia sitzt noch dort',
+    (await ipad1.getByText(/· iPad 1$/).isVisible())
+    && (await gastgeber.getByLabel('Gerät von Mia', { exact: true }).inputValue()) === 'ipad-1'
+    && (await gastgeber.getByText(/iPad 3/).count()) === 0);
+
+  await gastgeber.getByRole('button', { name: 'Stunde beenden' }).click();
+  await gastgeber.getByRole('button', { name: 'Ja, Stunde beenden' }).click();
+  await ipad1.getByText('Das Lehrergerät hat die Stunde beendet.').waitFor({ timeout: 5000 });
+  await gastgeber.getByRole('button', { name: 'Einladen (Lehrergerät)' }).waitFor({ timeout: 5000 });
+  await ipad1.goto(NETZ_SEITE);
+  await gastgeber.reload();
+  await gastgeber.waitForTimeout(500);
+  pruefe('„Stunde beenden“: nichts bleibt gespeichert – kein „Wieder in die Stunde?“, keine Übung nach dem Neuladen',
+    (await ipad1.getByRole('heading', { name: 'Wieder in die Stunde?' }).count()) === 0
+    && (await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).count()) === 0
+    && (await gastgeber.getByRole('button', { name: 'Per QR aufnehmen' }).count()) === 1);
+}
+
+/**
+ * The invitation as sound: the teacher's device plays it in a loop, an iPad listens with its
+ * microphone instead of the camera. There is no microphone here: the iPad's getUserMedia gets a stream that
+ * plays exactly the samples the teacher's page started — both sides of the app run unchanged. The air in
+ * between (speaker, room, microphone) is checked only by hand (MT-76).
+ */
+async function tonBeitritt(engine, pruefe) {
+  const browser = await playwright[engine].launch({ args: engine === 'chromium' ? ['--autoplay-policy=no-user-gesture-required'] : [] });
+  const neu = async () => (await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true })).newPage();
+  const gastgeber = await neu();
+  await gastgeber.addInitScript(() => {
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      if (this.loop && this.buffer) window.__ton = { rate: this.buffer.sampleRate, samples: Array.from(this.buffer.getChannelData(0)) };
+      return start.apply(this, args);
+    };
+  });
+  await gastgeber.goto(NETZ_SEITE);
+  await gastgeber.waitForTimeout(500);
+  const box = await gastgeber.getByRole('button', { name: 'Per QR aufnehmen' }).boundingBox();
+  await gastgeber.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await gastgeber.getByRole('button', { name: 'Einladen (Lehrergerät)' }).click();
+  if (!(await gastgeber.evaluate(() => typeof RTCPeerConnection === 'function'))) {
+    await browser.close(); // no WebRTC here (WebKit on Windows): nothing to join
+    return;
+  }
+  await gastgeber.getByRole('button', { name: '🔊 Einladung als Ton senden' }).click({ timeout: 15000 });
+  await gastgeber.waitForFunction(() => window.__ton, null, { timeout: 10000 });
+  const ton = await gastgeber.evaluate(() => window.__ton);
+
+  const ipad = await neu();
+  await ipad.addInitScript(({ rate, samples }) => {
+    navigator.mediaDevices.getUserMedia = async (wunsch) => {
+      if (!wunsch.audio) throw new DOMException('no camera here', 'NotFoundError');
+      const ctx = new AudioContext();
+      await ctx.resume();
+      const buffer = ctx.createBuffer(1, samples.length, rate);
+      buffer.getChannelData(0).set(samples);
+      const quelle = ctx.createBufferSource();
+      quelle.buffer = buffer;
+      quelle.loop = true;
+      const ziel = ctx.createMediaStreamDestination();
+      quelle.connect(ziel);
+      quelle.start(0, 1.3); // listening starts somewhere in the loop
+      window.__mikrofon = ziel.stream;
+      return ziel.stream;
+    };
+  }, ton);
+  await ipad.goto(NETZ_SEITE);
+  await ipad.waitForTimeout(500);
+  const nabe = await ipad.getByRole('button', { name: 'Per QR aufnehmen' }).boundingBox();
+  await ipad.mouse.click(nabe.x + nabe.width / 2, nabe.y + nabe.height / 2);
+  await ipad.getByRole('button', { name: 'Beitreten (iPad)' }).click();
+  await ipad.getByRole('button', { name: '🎤 Mit dem Mikrofon hören' }).click({ timeout: 10000 });
+  const beginn = Date.now();
+  const gehoert = await ipad.getByRole('img', { name: 'Antwort' }).waitFor({ timeout: 30000 }).then(() => true, () => false);
+  pruefe('Ton: das iPad hört die Einladung vom Lehrergerät und zeigt seine Antwort', gehoert, `${Math.round((Date.now() - beginn) / 100) / 10} s`);
+  if (gehoert) {
+    await gastgeber.getByTestId('antwort-eingabe').fill(await ipad.getByTestId('antwort-text').inputValue());
+    await gastgeber.getByRole('button', { name: 'Verbinden' }).click();
+    const verbunden = await gastgeber.getByText(/Verbunden mit iPad 1 ✓/).waitFor({ timeout: 20000 }).then(() => true, () => false);
+    pruefe('Ton: verbunden', verbunden);
+    pruefe('Ton: danach ist das Mikrofon aus', await ipad.evaluate(() => window.__mikrofon.getTracks().every((t) => t.readyState === 'ended')));
+  }
+  await browser.close();
+}
+
+for (const engine of engines) {
+  const zeilen = [];
+  const pruefe = (titel, ok, info = '') => {
+    if (!ok) fehlgeschlagen += 1;
+    zeilen.push(`${ok ? '✓' : '✗'} ${titel}${info ? ` – ${info}` : ''}`);
+  };
+  try {
+    await uebungen(engine, pruefe);
+    await verbindung(engine, pruefe);
+    await tonBeitritt(engine, pruefe);
+  } catch (e) {
+    pruefe('Lauf ohne Abbruch', false, abbruch(e));
+  }
+  console.log(`== ${engine}\n${zeilen.join('\n')}`);
+}
+netz.server.close();
+console.log(fehlgeschlagen === 0 ? 'ALLE PRÜFUNGEN BESTANDEN' : `${fehlgeschlagen} PRÜFUNG(EN) FEHLGESCHLAGEN`);
+process.exit(fehlgeschlagen === 0 ? 0 : 1);
+export const pfad = fileURLToPath(import.meta.url);

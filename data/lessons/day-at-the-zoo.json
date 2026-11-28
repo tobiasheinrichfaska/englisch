@@ -1,0 +1,145 @@
+{
+  "id": "day-at-the-zoo",
+  "file": "A-Day-at-the-Zoo",
+  "title": "englisch – A Day at the Zoo",
+  "footer": "englisch · Startwortschatz A–Z · A Day at the Zoo",
+  "vocab": "START",
+  "sections": [
+    "abc_blank",
+    "abc_list",
+    "story",
+    "cards"
+  ],
+  "abcTitle": "OUR START WORDS – A TO Z",
+  "abcSubtitle": "30 Wörter von A bis Z. Ein Wort, das du noch nicht kennst? Mach einen Punkt daneben.",
+  "abcBlank": {
+    "title": "MY ABC LIST",
+    "topic": "English words I know",
+    "subtitle": "Schreib zu jedem Buchstaben ein englisches Wort, das dir einfällt. Ein Buchstabe bleibt leer? Kein Problem – weiter zum nächsten."
+  },
+  "story": {
+    "title": "A=Ein Day=Tag at=an the=dem Zoo=Zoo",
+    "plainTitle": "A Day at the Zoo",
+    "subtitle": "Lesetext · mit Mia und Tom · Die blaue Zeile ist die Wort-für-Wort-Übersetzung.",
+    "linesPerPage": 9,
+    "roles": {
+      "N": {
+        "name": "Narrator",
+        "color": "grey"
+      },
+      "A": {
+        "name": "All",
+        "color": "green"
+      }
+    },
+    "chorusRoles": [
+      "A"
+    ],
+    "lines": [
+      {
+        "role": "N",
+        "text": "It=Es is=ist a=ein hot=heißer day.=Tag. The=Die sun=Sonne is=ist very=sehr hot.=heiß."
+      },
+      {
+        "role": "N",
+        "text": "Mia=Mia and=und Tom=Tom go=gehen to=zu the=dem zoo.=Zoo."
+      },
+      {
+        "role": "A",
+        "text": "Hello,=Hallo, zoo!=Zoo!"
+      },
+      {
+        "role": "N",
+        "text": "First=Zuerst they=sie see=sehen a=ein zebra.=Zebra."
+      },
+      {
+        "role": "N",
+        "text": "Tom=Tom takes=nimmt a=ein photo.=Foto. Mia=Mia makes=macht a=ein video.=Video."
+      },
+      {
+        "role": "N",
+        "text": "Then=Dann they=sie see=sehen a=einen lion.=Löwen. He=Er is=ist the=der king=König of=von the=dem zoo.=Zoo."
+      },
+      {
+        "role": "N",
+        "text": "The=Der tiger=Tiger sleeps=schläft in=in the=der sun.=Sonne."
+      },
+      {
+        "role": "N",
+        "text": "The=Das kangaroo=Känguru jumps:=springt:"
+      },
+      {
+        "role": "A",
+        "text": "Jump,=Spring, jump,=spring, jump!=spring!"
+      },
+      {
+        "role": "N",
+        "text": "The=Die giraffe=Giraffe eats=isst an=einen apple=Apfel – up=oben in=in the=dem tree.=Baum."
+      },
+      {
+        "role": "N",
+        "text": "The=Der elephant=Elefant has=hat a=eine very=sehr big=große nose.=Nase."
+      },
+      {
+        "role": "N",
+        "text": "The=Der elephant=Elefant drinks=trinkt water.=Wasser. Splash!=Platsch!"
+      },
+      {
+        "role": "N",
+        "text": "Now=Jetzt Tom=Tom is=ist wet.=nass. Mia=Mia laughs:=lacht: “Now=“Jetzt you=du are=bist cool,=cool, Tom!”=Tom!”"
+      },
+      {
+        "role": "N",
+        "text": "Six=Sechs penguins=Pinguine swim=schwimmen in=in the=dem water.=Wasser. They=Sie eat=essen fish.=Fisch."
+      },
+      {
+        "role": "N",
+        "text": "One=Ein penguin=Pinguin is=ist very=sehr big.=groß. She=Sie is=ist the=die queen!=Königin!"
+      },
+      {
+        "role": "N",
+        "text": "Now=Jetzt Mia=Mia and=und Tom=Tom are=sind hungry.=hungrig."
+      },
+      {
+        "role": "N",
+        "text": "Mia=Mia has=hat a=eine banana=Banane and=und an=einen orange=Orange juice.=Saft."
+      },
+      {
+        "role": "N",
+        "text": "Tom=Tom has=hat an=ein ice_cream.=Eis. Yummy!=Lecker!"
+      },
+      {
+        "role": "N",
+        "text": "But=Aber then=dann a=ein monkey=Affe runs=rennt to=zu Tom.=Tom."
+      },
+      {
+        "role": "N",
+        "text": "The=Der monkey=Affe takes=nimmt the=das ice_cream=Eis and=und runs=rennt up=hoch a=einen tree!=Baum!"
+      },
+      {
+        "role": "N",
+        "text": "Tom=Tom is=ist not=nicht happy.=glücklich. He=Er says:=sagt:"
+      },
+      {
+        "role": "A",
+        "text": "“No,=“Nein, no,=nein, no!=nein! My=Mein ice_cream!”=Eis!”"
+      },
+      {
+        "role": "N",
+        "text": "Up=Oben in=in the=dem tree,=Baum, the=der monkey=Affe eats=isst the=das ice_cream.=Eis."
+      },
+      {
+        "role": "N",
+        "text": "Mia=Mia laughs:=lacht: “Look,=“Schau, Tom!=Tom! I=Ich have=habe a=ein video!”=Video!”"
+      },
+      {
+        "role": "N",
+        "text": "Now=Jetzt Tom=Tom laughs=lacht too.=auch. “Is=“Ist it=es a=ein good=guter day?”=Tag?”"
+      },
+      {
+        "role": "A",
+        "text": "Yes!=Ja! A=Ein very=sehr good=guter day=Tag at=an the=dem zoo!=Zoo!"
+      }
+    ]
+  }
+}

@@ -1,0 +1,257 @@
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { anhalten, ortSetzen, vorlesen, vorlesenFehler } from '../../io/vorlesen';
+import { meldungZu } from '../../logic/stunde/anzeige';
+import { rundenLevel } from '../../logic/stunde/ablauf';
+import { aufgabeName, aufgabeVon, dranBei, geraeteDerAufgabe, istGastgeber, leserBei, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
+import { uebungMitId } from '../../logic/uebungen/menue';
+import { kartenStand, rundenSchritte, zufall, type KartenStand } from '../../logic/uebungen/runde';
+import type { AppDaten, RundenLevel, Token } from '../../logic/uebungen/typen';
+import { KlingtFalsch } from '../meldungen/KlingtFalsch';
+import { KartenAnsicht } from '../uebungen/Runde';
+import { GespraechVerlauf } from '../uebungen/GespraechVerlauf';
+import { WahlKarte } from '../uebungen/WahlKarte';
+import { FARBE, hauptknopf, knopf } from '../uebungen/stil';
+import { Fuss } from './Fuss';
+import { Steuerung } from './Steuerung';
+import { useStunde } from './stunde';
+import { WeitereAufgabe } from './WeitereAufgabe';
+
+const kleinerKnopf: CSSProperties = { ...knopf, padding: '6px 12px', fontSize: 15 };
+
+/**
+ * One step of the shared round as this device shows it. The child whose turn it is sees the card and can
+ * hear it (MP3, with headphones); with „Erst zuhören“ the other devices show only the
+ * picture and „Hör zu – Mia liest vor“ until „Vorgelesen ✓“ — then every device shows the text at once
+ * (no separate uncovering). The teacher's device sees what the reader sees. With „Schnappen“ every device of the
+ * task sees a card nobody has yet (the children see what comes). Hidden words stay on this
+ * device; the step itself, the turns and the choices come from the host.
+ */
+/** „🔊 Für alle“ stays as the teacher left it, from card to card (this page only). */
+let fuerAlleGemerkt = false;
+
+function Schritt({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung; level: RundenLevel; ich: string }) {
+  const { anfragen, fuerAlle } = useStunde();
+  const schritte = useMemo(() => rundenSchritte(level, u.seed, u.wahlen), [level, u.seed, u.wahlen]);
+  const schritt = schritte[u.karte];
+  const platz = dranBei(stand, u.karte, u.aufgabe);
+  const offen = u.modus === 'schnappen' && !leserBei(stand, u.karte, u.aufgabe);
+  const meinZug = platz?.geraet.id === ich;
+  const gastgeber = istGastgeber(stand, ich);
+  const [karte, setKarte] = useState<KartenStand | undefined>(() =>
+    schritt?.art === 'karte' ? kartenStand(schritt.karte, zufall(u.seed + u.karte)) : undefined,
+  );
+  const [meldung, setMeldung] = useState<string | undefined>(vorlesenFehler());
+  // Synchronous playback on all devices: on the teacher's device
+  // every 🔊 can sound on all iPads of the task at once.
+  const [alle, setAlle] = useState(fuerAlleGemerkt);
+  const abspielen = (text: string | undefined) => {
+    if (!text) return;
+    void (gastgeber && alle ? fuerAlle(u.aufgabe, text) : vorlesen(text)).then((r) => setMeldung(meldungZu(r, text)));
+  };
+  const wort = (t: Token) => abspielen(t.wort);
+  if (!schritt) return null;
+  const zuhoeren = u.zuhoeren && !meinZug && !gastgeber && !u.vorgelesen && !offen;
+  const name = platz?.kind.name ?? '…';
+  const bild = schritt.art === 'karte' ? schritt.karte.bild : undefined;
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      {gastgeber && (
+        <label style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 18, alignSelf: 'flex-start' }}>
+          <input
+            type="checkbox"
+            checked={alle}
+            style={{ width: 24, height: 24 }}
+            onChange={(e) => {
+              fuerAlleGemerkt = e.target.checked;
+              setAlle(e.target.checked);
+            }}
+          />
+          🔊 Für alle – jedes 🔊 klingt gleichzeitig auf allen iPads dieser Aufgabe
+        </label>
+      )}
+      {level.art === 'geschichte' && level.rollen && (
+        <GespraechVerlauf schritte={schritte} bis={u.karte} rollen={level.rollen} onWort={wort} />
+      )}
+      {!zuhoeren && schritt.art === 'wahl' && schritt.rolle && level.art === 'geschichte' && level.rollen && meinZug && (
+        <span style={{ fontSize: 22, fontWeight: 700 }}>
+          {level.rollen[schritt.rolle]} Was sagst du? Wähle einen Satz und lies ihn vor.
+        </span>
+      )}
+      {zuhoeren ? (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'flex-start' }}>
+          {bild && (
+            <div aria-hidden="true" style={{ fontSize: 96, lineHeight: 1 }}>
+              {bild}
+            </div>
+          )}
+          <p role="status" style={{ margin: 0, fontSize: 28, fontWeight: 700 }}>
+            Hör zu – {name} liest vor
+          </p>
+        </div>
+      ) : schritt.art === 'karte' && karte ? (
+        <KartenAnsicht karte={schritt.karte} stand={karte} onStand={setKarte} onWort={wort} onAnhoeren={abspielen} />
+      ) : schritt.art === 'wahl' ? (
+        <WahlKarte
+          wahl={schritt.wahl}
+          gewaehlt={schritt.gewaehlt}
+          waehlbar={meinZug || gastgeber}
+          onWaehlen={(option) => anfragen({ typ: 'waehlen', aufgabe: u.aufgabe, karte: u.karte, option, leser: leserBei(stand, u.karte, u.aufgabe)?.id ?? null })}
+          onWort={wort}
+          onAnhoeren={abspielen}
+        />
+      ) : null}
+      {meldung && (
+        <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
+          {meldung}
+        </p>
+      )}
+      <KlingtFalsch />
+    </div>
+  );
+}
+
+/**
+ * What the devices of a task show while it runs — the iPads of the chosen children show
+ * their own task; the teacher's device steers every task that runs (several groups in parallel), one tab each.
+ * `onFertig`: an iPad leaves the done task and works on as normal.
+ */
+export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDaten; onAufnehmen: () => void; onFertig: () => void }) {
+  const { sitzung, beenden, starten, meldung, verbunden, ansicht, ansehen } = useStunde();
+  const [weitere, setWeitere] = useState(false);
+  const stand = sitzung?.stand;
+  const gastgeber = !!sitzung && !!stand && istGastgeber(stand, sitzung.ich);
+  const u = !sitzung || !stand ? undefined : gastgeber ? (stand.aufgaben.find((a) => a.aufgabe === ansicht) ?? stand.aufgaben[0]) : aufgabeVon(stand, sitzung.ich);
+  // Where a clip is heard, for „Klingt falsch?“ (regression: the shared round never said it).
+  const ort = u ? `${uebungMitId(daten, u.id)?.name ?? u.id} · Level ${u.level + 1}` : '';
+  useEffect(() => ortSetzen(ort), [ort]);
+  // A new card, another task or its end stops a clip still sounding here — also one „🔊 Für alle“ started or set for
+  // a moment just ahead (regression: the iPads read the old card on).
+  useEffect(() => () => anhalten(), [u?.aufgabe, u?.karte]);
+  if (!sitzung || !stand || !u) return null;
+  const ich = sitzung.ich;
+  const level = rundenLevel(daten, u.id, u.level);
+  const uebung = uebungMitId(daten, u.id);
+  const platz = dranBei(stand, u.karte, u.aufgabe);
+  const leser = leserBei(stand, u.karte, u.aufgabe);
+  const meinZug = platz?.geraet.id === ich;
+  const fertig = u.karte >= u.karten;
+  const naechstes = uebung && rundenLevel(daten, u.id, u.level + 1) ? u.level + 1 : undefined;
+  const getrennte = verbunden.filter((v) => v.getrennt).map((v) => v.name);
+  const nochmal = (level: number) => starten(u.id, level, u.zuhoeren, u.reihe, { modus: u.modus, ersetzt: u.aufgabe });
+  const offen = u.modus === 'schnappen' && !leser;
+
+  return (
+    <main
+      style={{ position: 'fixed', inset: 0, overflowY: 'auto', background: '#fff', color: FARBE.text, fontFamily: 'system-ui, sans-serif', padding: '16px 16px 0', boxSizing: 'border-box' }}
+    >
+      <div style={{ maxWidth: 820, margin: '0 auto', minHeight: '100%', display: 'flex', flexDirection: 'column', gap: 18 }}>
+        {gastgeber && (
+          <div role="group" aria-label="Aufgaben" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+            {stand.aufgaben.map((a) => {
+              const ipads = geraeteDerAufgabe(stand, a.aufgabe).map((g) => g.name).join(', ');
+              const gewaehlt = a.aufgabe === u.aufgabe;
+              return (
+                <button
+                  key={a.aufgabe}
+                  type="button"
+                  aria-pressed={gewaehlt}
+                  style={{ ...kleinerKnopf, background: gewaehlt ? FARBE.gruen : FARBE.flaeche, color: gewaehlt ? '#fff' : FARBE.text }}
+                  onClick={() => { anhalten(); ansehen(a.aufgabe); }}
+                >
+                  {aufgabeName(a.aufgabe)}: {uebungMitId(daten, a.id)?.name ?? a.id} · {ipads || 'kein iPad'}
+                </button>
+              );
+            })}
+            <button type="button" style={kleinerKnopf} aria-expanded={weitere} onClick={() => setWeitere(!weitere)}>
+              ＋ Weitere Aufgabe
+            </button>
+          </div>
+        )}
+        {gastgeber && weitere && <WeitereAufgabe daten={daten} onFertig={() => setWeitere(false)} />}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, color: FARBE.leise, fontSize: 16 }}>
+          <span>
+            {uebung?.name ?? u.id} · Level {u.level + 1}
+            {level?.art === 'karten' && !fertig ? ` · ${u.karte + 1} von ${u.karten}` : ''}
+            {u.modus === 'schnappen' ? ' · Schnappen' : ''}
+            {sitzung.rolle === 'geraet' ? ` · ${sitzung.name}` : ''}
+          </span>
+          {gastgeber && (
+            <span style={{ display: 'flex', gap: 8 }}>
+              <button type="button" style={kleinerKnopf} onClick={onAufnehmen}>
+                iPad aufnehmen
+              </button>
+              <button type="button" style={kleinerKnopf} onClick={() => { anhalten(); beenden(u.aufgabe); }}>
+                Aufgabe beenden
+              </button>
+            </span>
+          )}
+        </div>
+        {gastgeber && getrennte.length > 0 && (
+          <p role="status" style={{ margin: 0, fontSize: 17, color: FARBE.fehler }}>
+            Getrennt: {getrennte.join(', ')} – über „iPad aufnehmen“ wieder beitreten lassen (alter Platz); bis dahin „Weiter ▶“ hier.
+          </p>
+        )}
+        {!level ? (
+          <p role="alert" style={{ color: FARBE.fehler, fontSize: 20 }}>
+            Diese Übung gibt es auf diesem Gerät nicht – bitte die Seite neu laden.
+          </p>
+        ) : fertig ? (
+          <>
+            <h2 style={{ margin: 0, fontSize: 34 }}>Geschafft! 🎉</h2>
+            {gastgeber ? (
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                {naechstes !== undefined && (
+                  <button type="button" style={hauptknopf} onClick={() => nochmal(naechstes)}>
+                    Nächstes Level ▶
+                  </button>
+                )}
+                <button type="button" style={knopf} onClick={() => nochmal(u.level)}>
+                  Noch einmal ▶
+                </button>
+                <button type="button" style={knopf} onClick={() => beenden(u.aufgabe)}>
+                  Aufgabe beenden
+                </button>
+              </div>
+            ) : (
+              <button type="button" style={{ ...hauptknopf, alignSelf: 'flex-start' }} onClick={onFertig}>
+                Zurück zu den Übungen
+              </button>
+            )}
+            {meldung && (
+              <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
+                {meldung}
+              </p>
+            )}
+          </>
+        ) : (
+          <>
+            <div
+              role="status"
+              style={{
+                alignSelf: 'flex-start',
+                background: meinZug ? FARBE.gruen : FARBE.gruenHell,
+                color: meinZug ? '#fff' : FARBE.gruen,
+                borderRadius: 999,
+                padding: '10px 20px',
+                fontSize: meinZug ? 30 : 24,
+              }}
+            >
+              {offen
+                ? `Wer ${level.verb}? Schnapp dir den Text!`
+                : platz
+                  ? meinZug
+                    ? `Du bist dran, ${platz.kind.name}!`
+                    : `${platz.kind.name} ${level.verb}`
+                  : 'Niemand sitzt an einem Gerät.'}
+            </div>
+            <Schritt key={`${u.aufgabe}:${u.id}:${u.level}:${u.seed}:${u.karte}:${u.wahlen.join(',')}:${leser?.id ?? ''}`} stand={stand} u={u} level={level} ich={ich} />
+            {gastgeber && <Steuerung stand={stand} u={u} verb={level.verb} />}
+            <div style={{ flex: 1 }} />
+            <Fuss key={`${u.aufgabe}:${u.seed}:${u.karte}:${u.wahlen.join(',')}:${leser?.id ?? ''}`} stand={stand} u={u} level={level} ich={ich} />
+          </>
+        )}
+      </div>
+    </main>
+  );
+}

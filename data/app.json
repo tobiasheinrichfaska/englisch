@@ -1,0 +1,136 @@
+{
+  "titel": "englisch",
+  "bereiche": [
+    {
+      "id": "lesen",
+      "name": "Lesen",
+      "uebungen": [
+        {
+          "id": "geschichten", "name": "Geschichten",
+          "level": [
+            { "quelle": "day-at-the-zoo" },
+            { "geschichte": "g2-picnic" },
+            { "geschichte": "g3-birthday-cake" },
+            { "name": "A Night in the Tent – mit 1 Entscheidung", "geschichte": "g4-night-in-the-tent" },
+            { "name": "Where is Bobo? – mit 2 Entscheidungen", "geschichte": "g5-where-is-bobo" },
+            { "name": "The New Boy – mit 3 Entscheidungen", "geschichte": "g6-the-new-boy" },
+            { "name": "A Robot in the Class – mit 3 Entscheidungen", "geschichte": "g7-robot-in-the-class" },
+            { "name": "A Dragon in the Park – Deutsch verdeckt", "geschichte": "g8-dragon-in-the-park", "verdecken": "de" }
+          ]
+        },
+        {
+          "id": "zeitformen", "name": "Zeitformen", "art": "zeitformen", "datei": "zeitformen",
+          "level": [
+            { "name": "Drei Zeitformen mit Deutsch", "saetze": [1, 8] },
+            { "name": "Neue Sätze", "saetze": [9, 32], "mischen": true, "anzahl": 8 },
+            { "name": "Deutsch verdeckt", "saetze": [1, 32], "deutsch": false, "mischen": true, "anzahl": 8 },
+            { "name": "Present gegeben – Past und Future selbst sagen", "saetze": [1, 32], "sichtbar": "present", "mischen": true, "anzahl": 8 },
+            { "name": "Past gegeben – Present und Future selbst sagen", "saetze": [1, 32], "sichtbar": "past", "mischen": true, "anzahl": 8 },
+            { "name": "Eine Zeitform gegeben – die anderen selbst sagen", "saetze": [1, 32], "sichtbar": "wechselnd", "mischen": true, "anzahl": 8 },
+            { "name": "Fragen in drei Zeitformen", "saetze": [33, 40] },
+            { "name": "Fragen – eine Zeitform gegeben", "saetze": [33, 40], "sichtbar": "wechselnd", "mischen": true, "anzahl": 8 },
+            { "name": "Alle Sätze – eine Zeitform gegeben, ohne Deutsch", "sichtbar": "wechselnd", "deutsch": false, "mischen": true, "anzahl": 10 }
+          ]
+        },
+        {
+          "id": "schreiben", "name": "Schreiben", "art": "schreiben", "datei": "schreiben", "sets": ["START", "SATZ"],
+          "level": [
+            { "name": "Mit Satzanfängen und Wörtern" },
+            { "name": "Mit Wörtern", "hilfen": "woerter" },
+            { "name": "Frei schreiben", "hilfen": "keine" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sprechen",
+      "name": "Sprechen",
+      "uebungen": [
+        {
+          "id": "gefuehle", "name": "Gefühle",
+          "level": [
+            { "name": "Gefühle-Wörter", "art": "wortliste", "datei": "gefuehle", "liste": "woerter", "anzahl": 12 },
+            { "name": "Sätze: I am happy", "quelle": "feelings" },
+            { "name": "Sätze selbst sagen", "quelle": "feelings", "verdecken": "en" },
+            { "name": "Fragen und Antworten", "art": "dialog", "datei": "gefuehle", "liste": "fragen" },
+            { "name": "Antwort selbst sagen", "art": "dialog", "datei": "gefuehle", "liste": "fragen", "verdecken": "antwort" },
+            { "name": "Warum? – because", "art": "satzliste", "datei": "gefuehle", "liste": "weil" },
+            { "name": "Why? – Fragen und Antworten", "art": "dialog", "datei": "gefuehle", "liste": "warum" },
+            { "name": "Why? – Antwort selbst sagen", "art": "dialog", "datei": "gefuehle", "liste": "warum", "verdecken": "antwort" },
+            { "name": "because-Sätze selbst sagen", "art": "satzliste", "datei": "gefuehle", "liste": "weil", "verdecken": "en" }
+          ]
+        },
+        {
+          "id": "gespraeche", "name": "Gespräche", "art": "gespraech",
+          "level": [
+            { "gespraech": "d1-hello" },
+            { "gespraech": "d2-likes" },
+            { "gespraech": "d3-school" },
+            { "gespraech": "d4-cafe" },
+            { "gespraech": "d5-plans" },
+            { "gespraech": "d6-weekend" },
+            { "gespraech": "d7-market" },
+            { "gespraech": "d8-town" }
+          ]
+        },
+        {
+          "id": "erklaeren", "name": "Erklären", "art": "erklaeren", "datei": "erklaeren", "anzahl": 12,
+          "level": [
+            { "name": "Ganze Sätze als Hilfe", "saetze": 4, "hilfen": false },
+            { "name": "Zwei Sätze und Hilfswörter", "saetze": 2 },
+            { "name": "Nur Hilfswörter" },
+            { "name": "Zwei Wörter verboten", "verboten": 2 },
+            { "name": "Die Hälfte verboten", "verboten": "haelfte" },
+            { "name": "Alle Wörter verboten", "verboten": "alle" },
+            { "name": "Ohne Hilfe – frei erklären", "hilfen": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rechnen",
+      "name": "Rechnen",
+      "uebungen": [
+        { "id": "plus", "name": "Plus", "art": "rechnen", "rechenart": "plus", "anzahl": 10, "level": "plus-minus" },
+        { "id": "minus", "name": "Minus", "art": "rechnen", "rechenart": "minus", "anzahl": 10, "level": "plus-minus" },
+        { "id": "einmaleins", "name": "Mal", "art": "rechnen", "rechenart": "mal", "anzahl": 10, "level": "mal-geteilt" },
+        { "id": "geteilt", "name": "Geteilt", "art": "rechnen", "rechenart": "geteilt", "anzahl": 10, "level": "mal-geteilt" }
+      ]
+    },
+    {
+      "id": "vokabeln",
+      "name": "Vokabeln",
+      "uebungen": [
+        {
+          "id": "basis", "name": "Basiswortschatz", "art": "vokabeln", "anzahl": 15,
+          "level": [
+            { "name": "Start-Wörter: Englisch → Deutsch", "sets": ["START"] },
+            { "name": "Satz-Wörter: Englisch → Deutsch", "sets": ["SATZ"] },
+            { "name": "Start-Wörter: Deutsch → Englisch", "sets": ["START"], "richtung": "de-en" },
+            { "name": "Satz-Wörter: Deutsch → Englisch", "sets": ["SATZ"], "richtung": "de-en" },
+            { "name": "Schule: Englisch → Deutsch", "sets": ["SCHULE"] },
+            { "name": "Schule: Deutsch → Englisch", "sets": ["SCHULE"], "richtung": "de-en" },
+            { "name": "Zuhause: Englisch → Deutsch", "sets": ["ZUHAUSE"] },
+            { "name": "Zuhause: Deutsch → Englisch", "sets": ["ZUHAUSE"], "richtung": "de-en" },
+            { "name": "Start, Satz, Schule, Zuhause: Deutsch → Englisch", "sets": ["START", "SATZ", "SCHULE", "ZUHAUSE"], "richtung": "de-en", "anzahl": 20 },
+            { "name": "Essen: Englisch → Deutsch", "sets": ["ESSEN"] },
+            { "name": "Essen: Deutsch → Englisch", "sets": ["ESSEN"], "richtung": "de-en" },
+            { "name": "Freizeit: Englisch → Deutsch", "sets": ["FREIZEIT"] },
+            { "name": "Freizeit: Deutsch → Englisch", "sets": ["FREIZEIT"], "richtung": "de-en" },
+            { "name": "Alle 200 Wörter: Deutsch → Englisch", "sets": ["START", "SATZ", "SCHULE", "ZUHAUSE", "ESSEN", "FREIZEIT"], "richtung": "de-en", "anzahl": 20 }
+          ]
+        },
+        {
+          "id": "verben", "name": "Unregelmäßige", "art": "verben", "datei": "verben", "anzahl": 10,
+          "level": [
+            { "name": "Die 10 wichtigsten – alle drei Formen sehen", "erste": 10, "modus": "alle" },
+            { "name": "Die 10 wichtigsten – eine Form gegeben", "erste": 10 },
+            { "name": "25 Verben – eine Form gegeben", "erste": 25, "anzahl": 15 },
+            { "name": "Alle 70 – eine Form gegeben", "anzahl": 15 },
+            { "name": "Alle 70 – nur Deutsch gegeben", "modus": "deutsch", "anzahl": 15 }
+          ]
+        }
+      ]
+    }
+  ]
+}

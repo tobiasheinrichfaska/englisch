@@ -1,0 +1,409 @@
+{
+  "titel": "At=An the=dem weekend=Wochenende",
+  "rollen": { "A": "🐸", "B": "🦉" },
+  "start": "start",
+  "schritte": [
+    {
+      "id": "start",
+      "rolle": "A",
+      "optionen": [
+        { "text": "What=Was do=tust you=du do=tun at=an the=dem weekend?=Wochenende?", "ziel": "wochenende" },
+        { "text": "Do=Tust you=du visit=besuchen your=deine grandma=Oma at=an the=dem weekend?=Wochenende?", "ziel": "oma-frage" }
+      ]
+    },
+    {
+      "id": "wochenende",
+      "rolle": "B",
+      "optionen": [
+        { "text": "I=Ich visit=besuche my=meine grandma.=Oma. She=Sie has=hat a=eine cat.=Katze.", "ziel": "katze" },
+        { "text": "I=Ich play=spiele football=Fußball with=mit my=meinem dad.=Papa.", "ziel": "papa" },
+        { "text": "I=Ich sleep=schlafe and=und watch=schaue TV.=Fernsehen.", "ziel": "schlafen" }
+      ]
+    },
+    {
+      "id": "oma-frage",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes,=Ja, I=ich do.=tue. She=Sie has=hat a=eine cat.=Katze.", "ziel": "katze" },
+        { "text": "No.=Nein. My=Meine grandma=Oma visits=besucht us!=uns!", "ziel": "oma-kommt" }
+      ]
+    },
+    {
+      "id": "katze",
+      "rolle": "A",
+      "optionen": [
+        { "text": "So=So cool!=cool! Is=Ist the=die cat=Katze big?=groß?", "ziel": "katze-gross" },
+        { "text": "Oh=Oh no!=nein! I=Ich do=tue not=nicht like=mögen cats.=Katzen.", "ziel": "keine-katzen" }
+      ]
+    },
+    {
+      "id": "papa",
+      "rolle": "A",
+      "optionen": [
+        { "text": "So=So cool!=cool! Is=Ist your=dein dad=Papa good?=gut?", "ziel": "papa-gut" },
+        { "text": "So=So cool!=cool! Can=Kann I=ich play=spielen too?=auch?", "ziel": "mitspielen" }
+      ]
+    },
+    {
+      "id": "schlafen",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! Me=Mir too!=auch!", "ziel": "auch" },
+        { "text": "Oh=Oh no!=nein! Are=Bist you=du not=nicht bored?=gelangweilt?", "ziel": "bored" }
+      ]
+    },
+    {
+      "id": "oma-kommt",
+      "rolle": "A",
+      "optionen": [
+        { "text": "So=So cool!=cool! Does=Tut she=sie bring=bringen a=einen cake?=Kuchen?", "ziel": "kuchen" },
+        { "text": "Oh!=Oh! Is=Ist she=sie nice?=nett?", "ziel": "nett" }
+      ]
+    },
+    {
+      "id": "katze-gross",
+      "rolle": "B",
+      "optionen": [
+        { "text": "No,=Nein, it=es is=ist small.=klein. And=Und your=dein weekend?=Wochenende?", "ziel": "erzaehlen" },
+        { "text": "Yes!=Ja! It=Es is=ist a=ein tiger!=Tiger!", "ziel": "tiger" }
+      ]
+    },
+    {
+      "id": "keine-katzen",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Oh!=Oh! What=Was do=tust you=du like?=mögen?", "ziel": "mag" },
+        { "text": "OK.=OK. And=Und your=dein weekend?=Wochenende?", "ziel": "erzaehlen" }
+      ]
+    },
+    {
+      "id": "papa-gut",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes,=Ja, he=er is!=ist! And=Und your=dein weekend?=Wochenende?", "ziel": "erzaehlen" },
+        { "text": "No,=Nein, he=er is=ist very=sehr slow!=langsam!", "ziel": "langsam" }
+      ]
+    },
+    {
+      "id": "mitspielen",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes!=Ja! Come=Komm on=am Saturday!=Samstag!", "ziel": "samstag" },
+        { "text": "Sorry,=Entschuldigung, no.=nein. And=Und what=was do=tust you=du do?=tun?", "ziel": "erzaehlen" }
+      ]
+    },
+    {
+      "id": "auch",
+      "rolle": "B",
+      "optionen": [
+        { "text": "So=So cool!=cool! What=Was do=tust you=du do=tun on=am Sunday?=Sonntag?", "ziel": "erzaehlen" },
+        { "text": "Ha=Ha ha!=ha! We=Wir are=sind lazy!=faul!", "ziel": "faul" }
+      ]
+    },
+    {
+      "id": "bored",
+      "rolle": "B",
+      "optionen": [
+        { "text": "No,=Nein, I=ich am=bin happy!=glücklich! And=Und your=dein weekend?=Wochenende?", "ziel": "erzaehlen" },
+        { "text": "Yes,=Ja, I=ich am.=bin. Can=Kann I=ich visit=besuchen you?=dich?", "ziel": "besuch" }
+      ]
+    },
+    {
+      "id": "kuchen",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes!=Ja! A=Einen chocolate=Schokoladen cake!=Kuchen!", "ziel": "schoko-kuchen" },
+        { "text": "No,=Nein, apples.=Äpfel. And=Und your=dein weekend?=Wochenende?", "ziel": "erzaehlen" }
+      ]
+    },
+    {
+      "id": "nett",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes,=Ja, very=sehr nice!=nett! And=Und your=dein weekend?=Wochenende?", "ziel": "erzaehlen" },
+        { "text": "Yes!=Ja! She=Sie plays=spielt football=Fußball with=mit me!=mir!", "ziel": "oma-fussball" }
+      ]
+    },
+    {
+      "id": "erzaehlen",
+      "rolle": "A",
+      "optionen": [
+        { "text": "I=Ich visit=besuche my=meinen grandpa.=Opa. He=Er has=hat a=einen dog.=Hund.", "ziel": "opa-hund" },
+        { "text": "I=Ich go=gehe to=zu the=dem cinema=Kino with=mit my=meinem brother.=Bruder.", "ziel": "kino-bruder" },
+        { "text": "I=Ich do=tue my=meine homework.=Hausaufgaben. Oh=Oh no!=nein!", "ziel": "hausaufgaben" }
+      ]
+    },
+    {
+      "id": "tiger",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! My=Mein dog=Hund is=ist an=ein elephant!=Elefant!", "ziel": "elefant" },
+        { "text": "A=Ein tiger?=Tiger? I=Ich am=bin scared!=ängstlich!", "ziel": "angst" }
+      ]
+    },
+    {
+      "id": "mag",
+      "rolle": "A",
+      "optionen": [
+        { "text": "I=Ich like=mag dogs.=Hunde. My=Mein grandpa=Opa has=hat a=einen dog.=Hund.", "ziel": "opa-hund" },
+        { "text": "I=Ich like=mag fish!=Fisch! Yum!=Lecker!", "ziel": "fisch" }
+      ]
+    },
+    {
+      "id": "langsam",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! My=Mein dad=Papa is=ist slow=langsam too!=auch!", "ziel": "langsam-b" },
+        { "text": "Ha=Ha ha!=ha! Can=Kann I=ich play=spielen too?=auch?", "ziel": "mitspielen" }
+      ]
+    },
+    {
+      "id": "samstag",
+      "rolle": "A",
+      "optionen": [
+        { "text": "So=So cool!=cool! What=Was time?=Zeit?", "ziel": "zeit" },
+        { "text": "Saturday?=Samstag? Sorry,=Entschuldigung, I=ich visit=besuche my=meinen grandpa.=Opa.", "ziel": "sorry" }
+      ]
+    },
+    {
+      "id": "faul",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yes,=Ja, we=wir are!=sind! Lazy=Faul is=ist cool!=cool!", "ziel": "faul-b" },
+        { "text": "No!=Nein! On=Am Sunday=Sonntag I=ich do=tue my=meine homework.=Hausaufgaben.", "ziel": "hausaufgaben" }
+      ]
+    },
+    {
+      "id": "besuch",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yes!=Ja! Come=Komm on=am Saturday!=Samstag!", "ziel": "samstag-b" },
+        { "text": "No,=Nein, sorry.=Entschuldigung. I=Ich visit=besuche my=meinen grandpa.=Opa.", "ziel": "sorry" }
+      ]
+    },
+    {
+      "id": "schoko-kuchen",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yum!=Lecker! Can=Kann I=ich come=kommen too?=auch?", "ziel": "kommen" },
+        { "text": "So=So cool!=cool! I=Ich like=mag chocolate=Schokoladen cake!=Kuchen!", "ziel": "lecker" }
+      ]
+    },
+    {
+      "id": "oma-fussball",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! Cool=Coole grandma!=Oma!", "ziel": "cool-oma" },
+        { "text": "Wow!=Wow! Can=Kann I=ich play=spielen too?=auch?", "ziel": "mitspielen" }
+      ]
+    },
+    {
+      "id": "opa-hund",
+      "rolle": "B",
+      "optionen": [
+        { "text": "So=So cool!=cool! Is=Ist the=der dog=Hund big?=groß?", "ziel": "hund-gross" },
+        { "text": "A=Ein dog?=Hund? Can=Kann I=ich come=kommen too?=auch?", "ziel": "mitkommen" }
+      ]
+    },
+    {
+      "id": "kino-bruder",
+      "rolle": "B",
+      "optionen": [
+        { "text": "So=So cool!=cool! Is=Ist your=dein brother=Bruder nice?=nett?", "ziel": "bruder-nett" },
+        { "text": "So=So cool!=cool! Can=Kann I=ich come=kommen too?=auch?", "ziel": "mitkommen" }
+      ]
+    },
+    {
+      "id": "hausaufgaben",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Oh=Oh no!=nein! Poor=Armer you!=du!", "ziel": "armer" },
+        { "text": "Oh!=Oh! I=Ich can=kann help=helfen you!=dir!", "ziel": "helfen" }
+      ]
+    },
+    {
+      "id": "elefant",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! What=Was do=tust you=du do=tun at=an the=dem weekend?=Wochenende?", "ziel": "erzaehlen" },
+        { "text": "Ha=Ha ha!=ha! Goodbye,=Tschüss, elephant!=Elefant!", "ziel": "tschuess-a" }
+      ]
+    },
+    {
+      "id": "angst",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! No,=Nein, it=es is=ist a=eine cat!=Katze!" },
+        { "text": "Ha=Ha ha!=ha! And=Und your=dein weekend?=Wochenende?", "ziel": "erzaehlen" }
+      ]
+    },
+    {
+      "id": "fisch",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Me=Mir too!=auch! And=Und your=dein weekend?=Wochenende?", "ziel": "erzaehlen" },
+        { "text": "Me=Mir too!=auch! I=Ich like=mag fish_and_chips!=Fisch_und_Pommes!" }
+      ]
+    },
+    {
+      "id": "langsam-b",
+      "rolle": "B",
+      "optionen": [
+        { "text": "OK!=OK! And=Und your=dein weekend?=Wochenende?", "ziel": "erzaehlen" },
+        { "text": "Ha=Ha ha!=ha! Dads=Papas are=sind slow!=langsam!" }
+      ]
+    },
+    {
+      "id": "zeit",
+      "rolle": "B",
+      "optionen": [
+        { "text": "At=An ten.=zehn. See=Sehe you!=dich!", "ziel": "tschuess-a" },
+        { "text": "At=An four.=vier. Bring=Bring a=einen ball!=Ball!", "ziel": "ball" }
+      ]
+    },
+    {
+      "id": "sorry",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Oh=Oh no!=nein! OK,=OK, bye!=tschüss!", "ziel": "tschuess-a" },
+        { "text": "Oh!=Oh! Then=Dann Sunday?=Sonntag?", "ziel": "sonntag" }
+      ]
+    },
+    {
+      "id": "faul-b",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! Let's=Lass_uns sleep=schlafen now!=jetzt!" },
+        { "text": "Yes!=Ja! And=Und your=dein Sunday?=Sonntag?", "ziel": "erzaehlen" }
+      ]
+    },
+    {
+      "id": "samstag-b",
+      "rolle": "B",
+      "optionen": [
+        { "text": "So=So cool!=cool! What=Was time?=Zeit?", "ziel": "zeit-a" },
+        { "text": "So=So cool!=cool! See=Sehe you=dich on=am Saturday!=Samstag!", "ziel": "tschuess-a" }
+      ]
+    },
+    {
+      "id": "kommen",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes!=Ja! Come=Komm on=am Sunday!=Sonntag!", "ziel": "sonntag" },
+        { "text": "No!=Nein! It=Es is=ist my=mein cake!=Kuchen!", "ziel": "mein-kuchen" }
+      ]
+    },
+    {
+      "id": "lecker",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Me=Mir too!=auch! And=Und your=dein weekend?=Wochenende?", "ziel": "erzaehlen" },
+        { "text": "Me=Mir too!=auch! Come=Komm on=am Sunday!=Sonntag!", "ziel": "sonntag" }
+      ]
+    },
+    {
+      "id": "cool-oma",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes!=Ja! And=Und your=dein weekend?=Wochenende?", "ziel": "erzaehlen" },
+        { "text": "Yes!=Ja! She=Sie is=ist cool!=cool!" }
+      ]
+    },
+    {
+      "id": "hund-gross",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yes,=Ja, very=sehr big!=groß! Bye!=Tschüss!", "ziel": "tschuess-b" },
+        { "text": "No,=Nein, it=es is=ist small=klein and=und very=sehr cool.=cool." }
+      ]
+    },
+    {
+      "id": "mitkommen",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yes!=Ja! Come=Komm on=am Saturday!=Samstag!" },
+        { "text": "Yes,=Ja, cool!=cool! See=Sehe you=dich on=am Saturday!=Samstag!" }
+      ]
+    },
+    {
+      "id": "bruder-nett",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yes,=Ja, he=er is!=ist! Goodbye!=Tschüss!", "ziel": "tschuess-b" },
+        { "text": "No!=Nein! He=Er eats=isst my=mein popcorn!=Popcorn!" }
+      ]
+    },
+    {
+      "id": "armer",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yes!=Ja! Can=Kannst you=du help=helfen me?=mir?", "ziel": "hilfe" },
+        { "text": "Thank=Danke you!=dir! Bye!=Tschüss!", "ziel": "tschuess-b" }
+      ]
+    },
+    {
+      "id": "helfen",
+      "rolle": "A",
+      "optionen": [
+        { "text": "So=So cool!=cool! Thank=Danke you!=dir!" },
+        { "text": "Yes,=Ja, please!=bitte! Come=Komm on=am Saturday!=Samstag!" }
+      ]
+    },
+    {
+      "id": "zeit-a",
+      "rolle": "A",
+      "optionen": [
+        { "text": "At=An four.=vier. See=Sehe you!=dich!" },
+        { "text": "At=An ten.=zehn. Bring=Bring a=einen ball!=Ball!" }
+      ]
+    },
+    {
+      "id": "ball",
+      "rolle": "A",
+      "optionen": [
+        { "text": "OK!=OK! See=Sehe you!=dich!" },
+        { "text": "A=Einen ball?=Ball? I=Ich have=habe two!=zwei!" }
+      ]
+    },
+    {
+      "id": "sonntag",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yes!=Ja! Sunday=Sonntag is=ist cool!=cool!" },
+        { "text": "OK!=OK! See=Sehe you=dich on=am Sunday!=Sonntag!" }
+      ]
+    },
+    {
+      "id": "mein-kuchen",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Oh=Oh no!=nein! OK,=OK, bye!=tschüss!" },
+        { "text": "Ha=Ha ha!=ha! OK!=OK!" }
+      ]
+    },
+    {
+      "id": "tschuess-a",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Goodbye!=Tschüss!" },
+        { "text": "Bye!=Tschüss! See=Sehe you!=dich!" }
+      ]
+    },
+    {
+      "id": "hilfe",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes,=Ja, I=ich can!=kann! See=Sehe you=dich on=am Saturday!=Samstag!" },
+        { "text": "Yes!=Ja! Come=Komm on=am Sunday!=Sonntag!" }
+      ]
+    },
+    {
+      "id": "tschuess-b",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Goodbye!=Tschüss!" },
+        { "text": "Bye!=Tschüss! See=Sehe you!=dich!" }
+      ]
+    }
+  ]
+}

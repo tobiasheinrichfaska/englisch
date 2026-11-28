@@ -1,0 +1,76 @@
+// Messages of the connection itself, next to the lesson's (nachrichten.ts): a device that connected first says
+// who it was („anmelden“ — empty for a new iPad, its old place after a reload, wieder.ts); the host greets it
+// with the name and id it gave it and its own id; „Ping senden“ is answered with a „pong“; „ende“ = the host
+// closed the lesson, the device forgets its place. „uhr“/„zeit“ = an iPad learns how far its
+// clock is from the host's (uhr.ts), „spielen“ = the host has a clip played on the iPads of a task at a moment of
+// its clock, „meldung“ = an iPad passes on a „Klingt falsch?“ to the teacher's device; „platz“ = the host's
+// standing place for this iPad as a rejoin code (logic/netz/identitaet.ts): the iPad keeps it and takes it by
+// itself when its connection ends or after a reload. Read strictly.
+import { meldungLesen } from '../meldungen/meldungen';
+import { ausBase64url } from '../netz/einladung';
+import { platzCodeLesen } from '../netz/identitaet';
+import { istKennung } from './stunde';
+
+export type Verbindungsnachricht =
+  | { readonly t: 'ping' | 'pong'; readonly n: number }
+  | { readonly t: 'hallo'; readonly name: string; readonly id: string; readonly gastgeber: string }
+  | { readonly t: 'anmelden'; readonly id?: string; readonly kennung?: string }
+  | { readonly t: 'ende' }
+  | { readonly t: 'uhr'; readonly a: number }
+  | { readonly t: 'zeit'; readonly a: number; readonly b: number }
+  | { readonly t: 'spielen'; readonly text: string; readonly um: number }
+  | { readonly t: 'meldung'; readonly text: string; readonly datei: string; readonly wo: string }
+  | { readonly t: 'platz'; readonly kennung: string; readonly code: string };
+
+const NAME = /^iPad \d{1,2}$/;
+/** A rejoin code as base64url: far more than one with four candidates needs (about 200). */
+export const MAX_PLATZ_CODE = 400;
+
+/** A rejoin code from a „platz“ message or the device's store: base64url of a compact „wieder“ code, nothing else. */
+export const istPlatzCode = (x: unknown): x is string => {
+  if (typeof x !== 'string' || x.length === 0 || x.length > MAX_PLATZ_CODE) return false;
+  const bytes = ausBase64url(x);
+  return bytes !== undefined && platzCodeLesen(bytes) !== undefined;
+};
+
+export function verbindungLesen(text: string): Verbindungsnachricht | undefined {
+  if (text.length > 1200) return undefined;
+  let x: unknown;
+  try {
+    x = JSON.parse(text);
+  } catch {
+    return undefined;
+  }
+  if (typeof x !== 'object' || x === null || Array.isArray(x)) return undefined;
+  const o = x as Record<string, unknown>;
+  const felder = Object.keys(o).length;
+  if ((o.t === 'ping' || o.t === 'pong') && Number.isSafeInteger(o.n) && felder === 2) {
+    return { t: o.t, n: o.n as number };
+  }
+  if (o.t === 'hallo' && typeof o.name === 'string' && NAME.test(o.name) && istKennung(o.id) && istKennung(o.gastgeber)) {
+    return felder === 4 ? { t: 'hallo', name: o.name, id: o.id, gastgeber: o.gastgeber } : undefined;
+  }
+  if (o.t === 'anmelden') {
+    if (felder === 1) return { t: 'anmelden' };
+    return felder === 3 && istKennung(o.id) && istKennung(o.kennung) ? { t: 'anmelden', id: o.id, kennung: o.kennung } : undefined;
+  }
+  if (o.t === 'platz') {
+    return felder === 3 && istKennung(o.kennung) && istPlatzCode(o.code) ? { t: 'platz', kennung: o.kennung, code: o.code } : undefined;
+  }
+  if (o.t === 'ende' && felder === 1) return { t: 'ende' };
+  const zeitpunkt = (x: unknown): x is number => Number.isSafeInteger(x) && (x as number) >= 0;
+  if (o.t === 'uhr' && felder === 2 && zeitpunkt(o.a)) return { t: 'uhr', a: o.a };
+  if (o.t === 'zeit' && felder === 3 && zeitpunkt(o.a) && zeitpunkt(o.b)) return { t: 'zeit', a: o.a, b: o.b };
+  if (o.t === 'spielen' && felder === 3 && zeitpunkt(o.um) && typeof o.text === 'string') {
+    // The same rules as a report's text (no control characters, at most 300 characters, not blank).
+    const m = meldungLesen({ text: o.text, datei: '', wo: '', von: 'x', zeit: 0, anzahl: 1 });
+    return m ? { t: 'spielen', text: m.text, um: o.um } : undefined;
+  }
+  if (o.t === 'meldung' && felder === 4) {
+    const m = meldungLesen({ text: o.text, datei: o.datei, wo: o.wo, von: 'x', zeit: 0, anzahl: 1 });
+    return m ? { t: 'meldung', text: m.text, datei: m.datei, wo: m.wo } : undefined;
+  }
+  return undefined;
+}
+
+export const verbindungText = (n: Verbindungsnachricht): string => JSON.stringify(n);

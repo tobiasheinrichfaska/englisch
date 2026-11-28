@@ -1,0 +1,295 @@
+{
+  "titel": "Do=Tust you=du like=mögen it?=es?",
+  "rollen": { "A": "🦊", "B": "🐼" },
+  "start": "start",
+  "schritte": [
+    {
+      "id": "start",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Hi!=Hi! How=Wie are=bist you?=du?", "ziel": "wie" },
+        { "text": "Hello!=Hallo! Are=Bist you=du bored?=gelangweilt?", "ziel": "bored" }
+      ]
+    },
+    {
+      "id": "wie",
+      "rolle": "B",
+      "optionen": [
+        { "text": "I=Ich am=bin happy!=glücklich! I=Ich have=habe an=ein ice_cream.=Eis.", "ziel": "eis" },
+        { "text": "I=Ich am=bin bored.=gelangweilt. And=Und you?=du?", "ziel": "und" }
+      ]
+    },
+    {
+      "id": "bored",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes,=Ja, I=ich am.=bin. And=Und you?=du?", "ziel": "und" },
+        { "text": "No,=Nein, I=ich am=bin happy!=glücklich! I=Ich have=habe an=ein ice_cream!=Eis!", "ziel": "eis" }
+      ]
+    },
+    {
+      "id": "eis",
+      "rolle": "A",
+      "optionen": [
+        { "text": "So=So cool!=cool! I=Ich like=mag ice_cream!=Eis!", "ziel": "mag-eis" },
+        { "text": "Yuck!=Igitt! I=Ich do=tue not=nicht like=mögen ice_cream.=Eis.", "ziel": "kein-eis" }
+      ]
+    },
+    {
+      "id": "und",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Me=Mir too!=auch! Do=Tust you=du like=mögen football?=Fußball?", "ziel": "fussball" },
+        { "text": "I=Ich am=bin not=nicht bored.=gelangweilt. Do=Tust you=du like=mögen dogs?=Hunde?", "ziel": "hunde" }
+      ]
+    },
+    {
+      "id": "mag-eis",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Me=Mir too!=auch! Do=Tust you=du like=mögen bananas?=Bananen?", "ziel": "bananen" },
+        { "text": "Here,=Hier, you=du can=kannst have=haben it!=es!", "ziel": "geschenk" }
+      ]
+    },
+    {
+      "id": "kein-eis",
+      "rolle": "B",
+      "optionen": [
+        { "text": "What?=Was? Do=Tust you=du like=mögen bananas?=Bananen?", "ziel": "bananen" },
+        { "text": "OK.=OK. More=Mehr ice_cream=Eis for=für me!=mich!", "ziel": "mehr" }
+      ]
+    },
+    {
+      "id": "fussball",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes,=Ja, I=ich do!=tue! I=Ich play=spiele football=Fußball every=jeden day.=Tag.", "ziel": "jeden-tag" },
+        { "text": "No,=Nein, I=ich do=tue not.=nicht. I=Ich like=mag animals.=Tiere.", "ziel": "tiere" }
+      ]
+    },
+    {
+      "id": "hunde",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes,=Ja, I=ich do!=tue! I=Ich have=habe a=einen dog.=Hund.", "ziel": "hund-a" },
+        { "text": "No,=Nein, I=ich do=tue not.=nicht. I=Ich like=mag cats.=Katzen.", "ziel": "katzen-a" }
+      ]
+    },
+    {
+      "id": "bananen",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yes,=Ja, I=ich do!=tue! Monkeys=Affen like=mögen bananas=Bananen too!=auch!", "ziel": "affen" },
+        { "text": "No,=Nein, I=ich do=tue not.=nicht. I=Ich like=mag apples.=Äpfel.", "ziel": "aepfel" }
+      ]
+    },
+    {
+      "id": "geschenk",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Thank=Danke you!=dir! You=Du are=bist cool!=cool!", "ziel": "du-cool" },
+        { "text": "No,=Nein, thank=danke you.=dir. It=Es is=ist your=dein ice_cream.=Eis.", "ziel": "dein-eis" }
+      ]
+    },
+    {
+      "id": "mehr",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! I=Ich like=mag apples.=Äpfel.", "ziel": "aepfel" },
+        { "text": "Ha=Ha ha!=ha! Goodbye,=Tschüss, ice_cream=Eis monster!=Monster!", "ziel": "tschuess-b" }
+      ]
+    },
+    {
+      "id": "jeden-tag",
+      "rolle": "A",
+      "optionen": [
+        { "text": "So=So cool!=cool! Can=Kann I=ich play=spielen too?=auch?", "ziel": "mitspielen" },
+        { "text": "Wow!=Wow! Can=Können we=wir play=spielen at=an the=der break?=Pause?", "ziel": "pause-b" }
+      ]
+    },
+    {
+      "id": "tiere",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Me=Mir too!=auch! Do=Tust you=du like=mögen dogs?=Hunde?", "ziel": "hunde" },
+        { "text": "So=So cool!=cool! I=Ich like=mag monkeys!=Affen!", "ziel": "affen" }
+      ]
+    },
+    {
+      "id": "hund-a",
+      "rolle": "A",
+      "optionen": [
+        { "text": "So=So cool,=cool, can=kann I=ich see=sehen your=deinen dog?=Hund?", "ziel": "hund-sehen" },
+        { "text": "Me=Mir too!=auch! My=Mein dog=Hund is=ist big.=groß.", "ziel": "hund-gross" }
+      ]
+    },
+    {
+      "id": "katzen-a",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Me=Mir too!=auch! I=Ich have=habe a=eine cat.=Katze.", "ziel": "katze-b" },
+        { "text": "I=Ich do=tue not=nicht like=mögen cats.=Katzen. Goodbye!=Tschüss!", "ziel": "tschuess-b" }
+      ]
+    },
+    {
+      "id": "affen",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! You=Du are=bist a=ein monkey!=Affe!", "ziel": "affe-du" },
+        { "text": "Monkeys=Affen are=sind cool!=cool! Goodbye!=Tschüss!", "ziel": "tschuess-a" }
+      ]
+    },
+    {
+      "id": "aepfel",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Me=Mir too!=auch! Here=Hier is=ist an=ein apple=Apfel for=für you.=dich.", "ziel": "danke-a" },
+        { "text": "I=Ich do=tue not.=nicht. I=Ich like=mag oranges.=Orangen.", "ziel": "orangen" }
+      ]
+    },
+    {
+      "id": "du-cool",
+      "rolle": "B",
+      "optionen": [
+        { "text": "You=Du are=bist cool=cool too!=auch!" },
+        { "text": "I=Ich know!=weiß! Ha=Ha ha!=ha!" }
+      ]
+    },
+    {
+      "id": "dein-eis",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yum,=Lecker, yum!=lecker! Goodbye!=Tschüss!", "ziel": "tschuess-a" },
+        { "text": "Here=Hier is=ist an=ein apple=Apfel for=für you!=dich!", "ziel": "danke-a" }
+      ]
+    },
+    {
+      "id": "mitspielen",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes,=Ja, you=du can!=kannst! Come=Komm with=mit me!=mir!", "ziel": "komm" },
+        { "text": "Yes,=Ja, at=an the=der break!=Pause!", "ziel": "pause-a" }
+      ]
+    },
+    {
+      "id": "pause-b",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes,=Ja, we=wir can!=können! See=Sehe you=dich at=an the=der break!=Pause!" },
+        { "text": "No,=Nein, I=ich am=bin tired.=müde. Goodbye!=Tschüss!", "ziel": "tschuess-a" }
+      ]
+    },
+    {
+      "id": "hund-sehen",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes!=Ja! Here=Hier is=ist a=ein photo.=Foto.", "ziel": "foto" },
+        { "text": "Sorry,=Entschuldigung, no.=nein. It=Es is=ist at=an home.=zuhause." }
+      ]
+    },
+    {
+      "id": "hund-gross",
+      "rolle": "B",
+      "optionen": [
+        { "text": "My=Mein dog=Hund is=ist small.=klein. Goodbye!=Tschüss!", "ziel": "tschuess-a" },
+        { "text": "So=So cool!=cool! My=Mein dog=Hund is=ist big=groß too!=auch!" }
+      ]
+    },
+    {
+      "id": "katze-b",
+      "rolle": "B",
+      "optionen": [
+        { "text": "So=So cool!=cool! Is=Ist it=es big?=groß?", "ziel": "katze-gross" },
+        { "text": "So=So cool!=cool! Goodbye!=Tschüss!", "ziel": "tschuess-a" }
+      ]
+    },
+    {
+      "id": "affe-du",
+      "rolle": "A",
+      "optionen": [
+        { "text": "No!=Nein! You=Du are=bist a=ein monkey!=Affe!", "ziel": "affe-b" },
+        { "text": "Yes,=Ja, I=ich am!=bin! I=Ich like=mag bananas!=Bananen!" }
+      ]
+    },
+    {
+      "id": "danke-a",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Thank=Danke you!=dir! Goodbye!=Tschüss!", "ziel": "tschuess-b" },
+        { "text": "Thank=Danke you!=dir! Do=Tust you=du like=mögen juice?=Saft?", "ziel": "saft" }
+      ]
+    },
+    {
+      "id": "orangen",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Oranges=Orangen are=sind cool=cool too!=auch!" },
+        { "text": "Me=Mir too!=auch! Goodbye!=Tschüss!", "ziel": "tschuess-b" }
+      ]
+    },
+    {
+      "id": "komm",
+      "rolle": "A",
+      "optionen": [
+        { "text": "So=So cool!=cool! Thank=Danke you!=dir!" },
+        { "text": "OK!=OK! I=Ich run!=renne!" }
+      ]
+    },
+    {
+      "id": "pause-a",
+      "rolle": "A",
+      "optionen": [
+        { "text": "So=So cool!=cool! See=Sehe you=dich at=an the=der break!=Pause!" },
+        { "text": "Thank=Danke you!=dir! Goodbye!=Tschüss!", "ziel": "tschuess-b" }
+      ]
+    },
+    {
+      "id": "foto",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Oh,=Oh, it=es is=ist small!=klein! So=So cool!=cool!" },
+        { "text": "Wow!=Wow! It=Es is=ist a=ein big=großer dog!=Hund!" }
+      ]
+    },
+    {
+      "id": "katze-gross",
+      "rolle": "A",
+      "optionen": [
+        { "text": "No,=Nein, it=es is=ist small.=klein." },
+        { "text": "Yes,=Ja, it=es is!=ist! It=Es is=ist a=ein tiger!=Tiger!" }
+      ]
+    },
+    {
+      "id": "affe-b",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! We=Wir are=sind monkeys!=Affen!" },
+        { "text": "OK!=OK! Bye,=Tschüss, monkey!=Affe!" }
+      ]
+    },
+    {
+      "id": "saft",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes,=Ja, I=ich do!=tue! I=Ich like=mag orange=Orangen juice.=Saft." },
+        { "text": "No,=Nein, I=ich like=mag water.=Wasser. Goodbye!=Tschüss!", "ziel": "tschuess-a" }
+      ]
+    },
+    {
+      "id": "tschuess-a",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Goodbye!=Tschüss!" },
+        { "text": "Bye!=Tschüss! See=Sehe you!=dich!" }
+      ]
+    },
+    {
+      "id": "tschuess-b",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Goodbye!=Tschüss!" },
+        { "text": "Bye!=Tschüss! See=Sehe you!=dich!" }
+      ]
+    }
+  ]
+}

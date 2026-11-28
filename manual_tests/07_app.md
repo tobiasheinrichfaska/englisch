@@ -1,0 +1,372 @@
+# 07 — Web-App „englisch“ auf dem iPad
+
+> Geprüft wird die veröffentlichte App (oder die lokal gestartete, siehe `README.md`). Am besten auf dem iPad in
+> Safari; am PC gehen Edge oder Chrome.
+> **Lautstärke am iPad aufdrehen** und **Internet anlassen** — jede Tondatei wird erst beim Tippen geladen.
+> Die Fälle bauen aufeinander auf: MT-21 trägt die Namen **Mia** und **Tom** ein, die späteren Fälle brauchen sie.
+> Jede Übung einzeln: MT-22 – MT-25 und MT-40 – MT-43; Ton und Namen: MT-23, MT-44 – MT-47.
+> Jede Startseite einer Übung zeigt zuerst die Level-Reihe; jeder Fall nennt das Level, das er prüft. Das Gerät
+> merkt sich pro Übung das zuletzt gewählte Level. Level, Tabu in drei Varianten, Geschichten mit Wahl und
+> Schreiben: `09_level.md`.
+
+## MT-20: Start auf den Rädern
+
+**Voraussetzungen:** Die App ist offen. Auf diesem iPad sind noch keine Namen gespeichert (erster Start; sonst in einer Übung „Namen ändern“ antippen und jeden Namen mit ✕ entfernen).
+
+**Schritte:**
+1. Die Startseite ansehen.
+   Danach: Unten ein Rad mit **Lesen**, **Sprechen**, **Rechnen** und **Vokabeln**, darüber ein großes Rad mit den Übungen, dazwischen Zahnräder. Oben links steht „englisch“. Im oberen Rad sitzt ein runder Knopf „QR aufnehmen“ – er gehört zum Verbindungstest (08_netz.md), nicht zu diesem Test. **Nicht offensichtlich:** **Rechnen** ist unten breiter als die anderen Bereiche – es hat oben vier Übungen, die anderen je zwei.
+2. Das untere Rad mit dem Finger ein Stück drehen und loslassen.
+   Danach: Das obere Rad dreht sich in die andere Richtung mit, die Zahnräder auch. Beim Loslassen rastet das Rad so ein, dass genau eine Übung am Berührpunkt der beiden Räder steht.
+3. Unten auf den Bereich **Rechnen** tippen.
+   Danach: Die Räder drehen sich, bis Rechnen am Berührpunkt steht; oben steht dort eine der Übungen **Plus**, **Minus**, **Mal** oder **Geteilt**.
+4. Auf **„Los!“** in der Mitte des unteren Rads tippen.
+   Danach: Die Übung am Berührpunkt öffnet sich. Oben steht der Weg, z. B. „englisch › Rechnen › Minus“, darunter klein die Nachbar-Übungen, z. B. „‹ Plus“ und „Mal ›“. Die Seite fragt „Wer macht mit?“.
+5. Unter dem Weg auf eine Nachbar-Übung tippen (z. B. „Mal ›“).
+   Danach: Diese Übung öffnet sich; der Weg zeigt ihren Namen. **Nicht offensichtlich:** Nach links oder rechts wischen wechselt genauso – aber nur innerhalb eines Bereichs. Bei der ersten bzw. letzten Übung eines Bereichs fehlt der Nachbar auf dieser Seite.
+6. Auf das kleine Rad unten rechts tippen.
+   Danach: Die großen Räder erscheinen wieder.
+7. Unten auf den Bereich **Lesen** tippen.
+   Danach: Lesen steht am Berührpunkt; oben sind **Geschichten**, **Zeitformen** und **Schreiben** zu sehen.
+8. Oben auf **Geschichten** tippen.
+   Danach: Das Feld wächst über den Bildschirm, die Übung **Geschichten** öffnet sich und fragt „Wer macht mit?“.
+
+## MT-21: Wer macht mit?
+
+**Voraussetzungen:** MT-20 ist durchlaufen: **Geschichten** ist offen und zeigt „Wer macht mit?“; es sind noch keine Namen gespeichert.
+
+**Schritte:**
+1. Die Seite ansehen.
+   Danach: Oben klein „Geschichten“, groß „Wer macht mit?“, ein kurzer Hinweis („Jeden Namen eintippen und „Dazu“ antippen …“), ein Feld „Name“ mit dem Knopf „Dazu“. Der grüne Knopf ist blass und heißt „Erst Namen eintragen“.
+2. `Mia` in das Feld „Name“ tippen und auf **„Dazu“** tippen.
+   Danach: „1. Mia“ steht als grünes Kärtchen mit ✕; der grüne Knopf heißt „Los geht's mit 1 Person ▶“.
+3. `Tom` eintippen und auf der Bildschirmtastatur die Eingabetaste tippen.
+   Danach: „2. Tom“ kommt dazu; der Knopf heißt „Los geht's mit 2 Personen ▶“.
+4. `mia` eintippen und auf **„Dazu“** tippen.
+   Danach: Rot: „„mia“ ist schon dabei.“ Die Liste bleibt bei zwei Namen. **Nicht offensichtlich:** Groß- und Kleinschreibung zählen nicht.
+5. Das Feld leeren und auf **„Dazu“** tippen.
+   Danach: Rot: „Bitte einen Namen eintippen.“
+6. Bei „Tom“ auf **✕** tippen.
+   Danach: Tom ist weg; der Knopf heißt „Los geht's mit 1 Person ▶“.
+7. `Tom` eintippen und auf **„Dazu“** tippen.
+   Danach: „2. Tom“ ist wieder da.
+8. Auf **„Los geht's mit 2 Personen ▶“** tippen.
+   Danach: Die Startseite der Runde: die Level-Reihe 1 bis 8 mit „Level 1: A Day at the Zoo“, der Titel „A Day at the Zoo“ mit „Ein Tag an dem Zoo“ darunter, „Es fängt an: **Mia**“, der Knopf „Los ▶“, oben rechts „Namen ändern“. **Nicht offensichtlich:** Die Namen sind jetzt auf diesem iPad gespeichert – die nächste Übung fragt nicht mehr (MT-45).
+
+## MT-22: Geschichte reihum lesen (Geschichten, Level 1: Im Zoo)
+
+**Voraussetzungen:** MT-21 ist durchlaufen: die Startseite von **Geschichten** (Level 1) mit Mia und Tom.
+
+**Schritte:**
+1. Auf **„Los ▶“** tippen.
+   Danach: Oben links der Knopf „Level 1“ und „1 von 26“, oben rechts „Namen ändern“. Grün „Jetzt liest: **Mia**“. Darunter groß der Satz „It is a hot day. The sun is very hot.“, unter jedem Wort klein, blau und schräg das deutsche Wort („Es ist ein heißer Tag. …“), darunter der Knopf „🔊 Anhören“. Ganz unten „◀ Zurück“ (blass) und „Weiter: Tom ▶“. Es gibt keinen Knopf „Aufdecken“ – hier ist nichts verdeckt.
+2. Auf **„Weiter: Tom ▶“** tippen.
+   Danach: „2 von 26“, „Jetzt liest: **Tom**“; der Knopf heißt jetzt „Weiter: Mia ▶“.
+3. Auf **„◀ Zurück“** tippen.
+   Danach: Wieder Karte 1 mit „Jetzt liest: **Mia**“.
+4. Mit „Weiter: … ▶“ bis zur Karte „26 von 26“ tippen.
+   Danach: Die Namen wechseln sich ab (Mia, Tom, Mia …); auf Karte 26 heißt der Knopf „Fertig ✓“. **Nicht offensichtlich:** Jede Zeile, auch ein Ausruf wie „Hello, zoo!“, gehört genau einer Person.
+5. Auf **„Fertig ✓“** tippen.
+   Danach: „Geschafft! 🎉“, „Alle sind drangekommen.“ und die Knöpfe „Nächstes Level ▶“ und „Noch einmal ▶“.
+6. Auf **„Noch einmal ▶“** tippen.
+   Danach: Wieder die Startseite mit „Es fängt an: **Mia**“. **Nicht offensichtlich:** Jede Runde beginnt beim ersten Namen; eine Geschichte kommt immer in derselben Reihenfolge.
+
+## MT-23: Vorlesen (Tondateien)
+
+**Voraussetzungen:** Eine Karte von **Geschichten** (Level 1, Im Zoo) ist offen (MT-22, Schritt 1). Lautstärke aufgedreht, Internet an.
+
+**Schritte:**
+1. Auf **„🔊 Anhören“** tippen.
+   Danach: Eine Frauenstimme (britisches Englisch) liest den ganzen Satz bis zum letzten Laut, etwas langsamer als normal, ohne Anführungszeichen. Kein roter Hinweis. **Nicht offensichtlich:** Beim ersten Tippen kann es einen Moment dauern – die Tondatei wird erst jetzt geladen. Die Stimme ist auf jedem Gerät dieselbe (Aufnahme, die mit der App kommt), nicht die Stimme des iPads.
+2. Auf ein einzelnes englisches Wort tippen, z. B. „hot“.
+   Danach: Nur dieses Wort wird gelesen, ohne Punkt oder Komma.
+3. Auf **„🔊 Anhören“** tippen.
+   Danach: Der Satz beginnt.
+4. Während der Satz noch läuft, auf ein einzelnes Wort tippen.
+   Danach: Der Satz bricht sofort ab, das Wort wird gelesen – es spricht immer nur eine Aufnahme.
+5. Auf **„🔊 Anhören“** tippen.
+   Danach: Der Satz beginnt.
+6. Während der Satz noch läuft, auf **„Weiter: Tom ▶“** tippen.
+   Danach: Das Vorlesen hört auf; die nächste Karte erscheint.
+
+## MT-24: Gefühle (I am · you are …)
+
+**Voraussetzungen:** Mia und Tom sind gespeichert (MT-21). Die Übung **Gefühle** (Bereich Sprechen) ist offen.
+
+**Schritte:**
+1. Die Seite ansehen.
+   Danach: Gleich die Startseite – **kein** „Wer macht mit?“ – mit der Level-Reihe 1 bis 9.
+2. Auf die **2** tippen.
+   Danach: „Level 2: Sätze: I am happy“, der Titel „How are you?“ mit „Wie bist du?“, „Es fängt an: **Mia**“, „Los ▶“.
+3. Auf **„Los ▶“** tippen.
+   Danach: „1 von 20“, „Jetzt liest: **Mia**“, groß das Bild 😊, darunter „I am happy.“ mit „Ich bin glücklich.“ Wort für Wort.
+4. Mit „Weiter: … ▶“ bis zur Karte „12 von 20“ tippen.
+   Danach: Jede Karte hat ihr eigenes Bild (😢, 😴, 😋, 🥶 …). Karte 12 zeigt ❓ und „Are you happy?“.
+5. Auf „Weiter: … ▶“ tippen.
+   Danach: Karte 13 zeigt 😊 und „Yes, I am!“ – die Antwort liest die nächste Person. **Nicht offensichtlich:** Frage und Antwort sind getrennte Karten, also zwei Personen nacheinander.
+
+## MT-25: Rechnen (Plus, Minus, Mal, Geteilt)
+
+**Voraussetzungen:** Mia und Tom sind gespeichert. Die Übung **Plus** (Bereich Rechnen) ist offen.
+
+**Schritte:**
+1. Die Seite ansehen.
+   Danach: Die Startseite: die Level-Reihe 1 bis 10 mit „Level 1: Zahlen 1 bis 5“, „Es fängt an: **Mia**“ und „Los ▶“ (ohne Titel). Ist eine andere Zahl grün, zuerst die **1** antippen.
+2. Auf **„Los ▶“** tippen.
+   Danach: „1 von 10“, „Jetzt rechnet: **Mia**“. Groß eine Aufgabe in englischen Wörtern, z. B. „Three plus four is ?“, darunter blau die Rechnung in Ziffern: „3 + 4 =“. Das Ergebnis ist ein gestrichelter Kasten mit „?“ – auch die Zahl darunter ist verborgen. Knöpfe „🔊 Anhören“ und „Aufdecken“.
+3. Auf **„🔊 Anhören“** tippen.
+   Danach: Die Stimme liest nur die Aufgabe, z. B. „Three plus four is“ – ohne Ergebnis.
+4. Auf das **„?“** tippen.
+   Danach: Das Ergebnis erscheint, z. B. „seven“ mit „7“ darunter; der Knopf „Aufdecken“ verschwindet.
+5. Auf **„🔊 Anhören“** tippen.
+   Danach: Jetzt der ganze Satz, z. B. „Three plus four is seven“.
+6. Mit „Weiter: … ▶“ bis „10 von 10“ tippen.
+   Danach: Zehn verschiedene Aufgaben; die beiden Zahlen vor dem „=“ liegen immer zwischen 1 und 5.
+7. Auf **„Fertig ✓“** tippen.
+   Danach: „Geschafft! 🎉“ und der Knopf „Neue Karten ▶“.
+8. Auf **„Neue Karten ▶“** tippen.
+   Danach: Wieder die Startseite. **Nicht offensichtlich:** Die neue Runde ist neu gemischt – andere Aufgaben oder eine andere Reihenfolge.
+9. Unter dem Weg auf **„Minus ›“** tippen.
+   Danach: Die Startseite von **Minus**.
+10. Auf **„Los ▶“** tippen.
+    Danach: Z. B. „Seven minus four is ?“ über „7 − 4 =“. **Nicht offensichtlich:** Minus-Aufgaben sind umgedrehte Plus-Aufgaben – das Ergebnis ist nie negativ.
+11. Unter dem Weg auf **„Mal ›“** tippen.
+    Danach: Die Startseite von **Mal**.
+12. Auf **„Los ▶“** tippen.
+    Danach: Z. B. „Three times four is ?“ über „3 · 4 =“ – mit Malpunkt, nicht mit ×.
+13. Unter dem Weg auf **„Geteilt ›“** tippen.
+    Danach: Die Startseite von **Geteilt**.
+14. Auf **„Los ▶“** tippen.
+    Danach: Z. B. „Twelve divided by four is ?“ über „12 : 4 =“. **Nicht offensichtlich:** Geteilt-Aufgaben sind umgedrehte Mal-Aufgaben – sie gehen immer ohne Rest auf.
+
+## MT-26: Auf dem iPad installieren („Zum Home-Bildschirm“)
+
+**Voraussetzungen:** Die veröffentlichte App ist erreichbar. iPad mit Internet.
+
+**Schritte:**
+1. Den Link der App in Safari öffnen.
+   Danach: Die Räder erscheinen.
+2. Oben auf das Teilen-Symbol tippen (Quadrat mit Pfeil nach oben).
+   Danach: Das Teilen-Menü geht auf.
+3. „Zum Home-Bildschirm“ antippen (falls nötig im Menü nach unten wischen).
+   Danach: Eine Vorschau zeigt ein grünes Symbol mit weißem „E“ und den Namen „englisch“. Gibt es einen Schalter „Als Web-App öffnen“, ist er eingeschaltet – so lassen.
+4. „Hinzufügen“ antippen.
+   Danach: Auf dem Home-Bildschirm steht das grüne „E“-Symbol mit „englisch“.
+5. Das Symbol antippen.
+   Danach: Die App öffnet sich bildschirmfüllend, **ohne** Safari-Adressleiste, mit den Rädern. **Nicht offensichtlich:** Das iPad speichert die App dabei nicht – sie lädt bei jedem Öffnen frisch aus dem Internet.
+
+## MT-27: Auf Android installieren (Chrome)
+
+**Voraussetzungen:** Die veröffentlichte App ist erreichbar (wie MT-26). Android-Tablet oder -Handy mit Chrome und Internet.
+
+**Schritte:**
+1. Den Link der App in Chrome öffnen und das untere Rad einmal drehen.
+   Danach: Die App läuft wie im Browser am PC.
+2. Rechts oben auf ⋮ tippen.
+   Danach: Im Menü steht „App installieren“ (bei manchen Chrome-Versionen „Zum Startbildschirm hinzufügen“).
+3. Diesen Eintrag antippen.
+   Danach: Ein Fenster zeigt „englisch“ mit dem grünen „E“-Symbol und bietet „Installieren“ an.
+4. „Installieren“ antippen.
+   Danach: „englisch“ steht auf dem Startbildschirm bzw. in der App-Übersicht. Das Symbol ist rund oder abgerundet zugeschnitten, das „E“ bleibt ganz sichtbar.
+5. Das Symbol antippen.
+   Danach: Die App öffnet sich ohne Adressleiste; die Leiste ganz oben ist grün. **Nicht offensichtlich:** Chrome bietet das Installieren manchmal auch von selbst unten am Bildschirm an – das ist dasselbe. Bietet das Fenster in Schritt 3 nur „Verknüpfung erstellen“ oder „Hinzufügen“ statt „Installieren“, bitte die Chrome-Version notieren (⋮ › Einstellungen › Über Chrome).
+
+## MT-28: Nichts Altes ohne Internet
+
+**Voraussetzungen:** Die App ist auf dem Gerät installiert (Symbol „englisch“ auf dem Home- bzw. Startbildschirm).
+
+**Schritte:**
+1. Flugmodus einschalten und WLAN ausschalten.
+   Danach: Das Gerät hat kein Internet.
+2. Das Symbol „englisch“ antippen.
+   Danach: Die App startet **nicht**; das Gerät zeigt seine eigene Meldung, dass keine Verbindung besteht. So gewollt: Die App speichert nichts.
+3. Die App schließen, Flugmodus und WLAN wieder wie vorher einstellen, das Symbol antippen.
+   Danach: Die App ist wieder da, mit den Rädern.
+
+## MT-40: Zeitformen (Lesen)
+
+**Voraussetzungen:** Mia und Tom sind gespeichert (MT-21). Die Übung **Zeitformen** (Bereich Lesen) ist offen.
+
+**Schritte:**
+1. Die Seite ansehen.
+   Danach: Die Startseite ohne Titel: „Level 1: Drei Zeitformen mit Deutsch“, „Es fängt an: **Mia**“ und „Los ▶“. Ist eine andere Zahl grün, zuerst die **1** antippen.
+2. Auf **„Los ▶“** tippen.
+   Danach: „1 von 8“, „Jetzt liest: **Mia**“, groß das Bild ⚽ und drei Zeilen, jede mit kleiner grauer Überschrift: „Past · Vergangenheit“ – „Yesterday I played football.“, „Present · Gegenwart“ – „Today I play football.“, „Future · Zukunft“ – „Tomorrow I will play football.“ Unter jedem Wort steht das deutsche Wort, unter jeder Zeile ein eigener kleiner Knopf „🔊 Anhören“. **Nicht offensichtlich:** Die Übersetzung ist wörtlich, Wort für Wort: „Gestern ich spielte Fußball.“, „Morgen ich werde spielen Fußball.“
+3. Unter der Zeile „Future · Zukunft“ auf **„🔊 Anhören“** tippen.
+   Danach: Nur diese Zeile wird gelesen: „Tomorrow I will play football.“
+4. Mit „Weiter: … ▶“ bis „8 von 8“ tippen.
+   Danach: Jede Karte hat ein Bild (☀️, 🐾, 🦁, 🐒, 🐘, 🍦, 😊) und dieselben drei Überschriften. Die Reihenfolge ist fest, nicht gemischt.
+5. Auf **„Fertig ✓“** tippen.
+   Danach: „Geschafft! 🎉“ mit „Nächstes Level ▶“ und „Noch einmal ▶“ (nicht „Neue Karten“).
+
+## MT-41: Erklären (Sprechen)
+
+**Voraussetzungen:** Mia und Tom sind gespeichert. Die Übung **Erklären** (Bereich Sprechen) ist offen.
+
+**Schritte:**
+1. Auf die **3** tippen.
+   Danach: „Level 3: Nur Hilfswörter“, „Es fängt an: **Mia**“ und „Los ▶“.
+2. Auf **„Los ▶“** tippen.
+   Danach: „1 von 12“, „Jetzt erklärt: **Mia**“. Groß ein Bild (z. B. 🐘), darunter sehr groß das Wort (z. B. „elephant“) mit dem deutschen Wort darunter („Elefant“) und dem Knopf „🔊 Anhören“. Darunter die graue Überschrift „Hilfswörter“ und 9 oder 10 Kärtchen, jedes mit einem englischen Wort und dem deutschen darunter (z. B. „big / groß“, „grey / grau“, „nose / Nase“). Kein Knopf „Aufdecken“. **Nicht offensichtlich:** Nichts ist verdeckt – Wort und Hilfswörter sind sofort zu sehen (umgedrehtes Tabu: die Hilfswörter darf man benutzen).
+3. Auf ein Hilfswort-Kärtchen tippen (z. B. „nose“).
+   Danach: Nur dieses Wort wird gelesen.
+4. Auf **„🔊 Anhören“** tippen.
+   Danach: Nur das große Wort wird gelesen (z. B. „elephant“).
+5. Mit „Weiter: … ▶“ bis „12 von 12“ tippen.
+   Danach: Zwölf von 40 Wörtern (Tiere, Essen, Schule, Zuhause, Wetter …) in gemischter Reihenfolge; das Wort selbst steht nie unter seinen eigenen Hilfswörtern.
+6. Auf **„Fertig ✓“** tippen.
+   Danach: „Geschafft! 🎉“ mit „Nächstes Level ▶“ und „Neue Karten ▶“. Die anderen Tabu-Varianten (ganze Sätze, rote verbotene Wörter): MT-52 in `09_level.md`.
+
+## MT-42: Basiswortschatz (Vokabeln)
+
+**Voraussetzungen:** Mia und Tom sind gespeichert. Die Übung **Basiswortschatz** (Bereich Vokabeln) ist offen.
+
+**Schritte:**
+1. Auf die **1** tippen.
+   Danach: „Level 1: Start-Wörter: Englisch → Deutsch“, „Es fängt an: **Mia**“ und „Los ▶“.
+2. Auf **„Los ▶“** tippen.
+   Danach: „1 von 15“, „Jetzt übt: **Mia**“. Groß ein Bild, darunter sehr groß das englische Wort, darunter ein gestrichelter Kasten „Deutsch?“. Knöpfe „🔊 Anhören“ und „Aufdecken“.
+3. Auf **„🔊 Anhören“** tippen.
+   Danach: Das englische Wort wird gelesen, obwohl das Deutsche noch verdeckt ist.
+4. Auf **„Deutsch?“** tippen.
+   Danach: Das deutsche Wort erscheint (blau, schräg); der Knopf „Aufdecken“ verschwindet.
+5. Auf **„Weiter: Tom ▶“** tippen.
+   Danach: Eine neue Karte mit „Jetzt übt: **Tom**“; das Deutsche ist wieder verdeckt.
+6. Auf **„Aufdecken“** tippen.
+   Danach: Das deutsche Wort erscheint.
+7. Mit „Weiter: … ▶“ bis „15 von 15“ tippen.
+   Danach: 15 verschiedene Startwörter (z. B. apple, zoo, lion). **Nicht offensichtlich:** Die Satzwörter (I, you, am …) kommen in Level 2; abstrakte haben nur ein Zeichen als Bild (🟰 für am, is und are; 🙋 für I und my; 🫵 für you und your).
+8. Auf **„Fertig ✓“** tippen.
+   Danach: „Geschafft! 🎉“ mit „Nächstes Level ▶“ und „Neue Karten ▶“. **Nicht offensichtlich:** Aus den 30 Startwörtern kommen je Runde 15, jede Runde neu gemischt.
+
+## MT-43: Unregelmäßige Verben (Vokabeln)
+
+**Voraussetzungen:** Mia und Tom sind gespeichert. Die Übung **Unregelmäßige** (Bereich Vokabeln) ist offen.
+
+**Schritte:**
+1. Auf die **4** tippen.
+   Danach: „Level 4: Alle 70 – eine Form gegeben“, „Es fängt an: **Mia**“ und „Los ▶“.
+2. Auf **„Los ▶“** tippen.
+   Danach: „1 von 15“, „Jetzt übt: **Mia**“. Klein und grau die deutsche Bedeutung (z. B. „gehen“), darunter drei Plätze nebeneinander: **eine** englische Form ist zu sehen (z. B. „went“) mit ihrem Spaltennamen darunter („Simple Past“); die beiden anderen sind gestrichelte „?“, unter denen trotzdem ihre Spaltennamen stehen („Infinitive“, „Past Participle“). Knöpfe „🔊 Alle drei anhören“ und „Aufdecken“. **Nicht offensichtlich:** Welche der drei Formen zu sehen ist, entscheidet der Zufall – bei jeder Karte neu.
+3. Auf **„🔊 Alle drei anhören“** tippen.
+   Danach: Alle drei Formen nacheinander, z. B. „go, went, gone“ – obwohl zwei noch verdeckt sind.
+4. Auf ein **„?“** tippen.
+   Danach: Diese Form erscheint, ihr Spaltenname bleibt darunter; die dritte Form bleibt verdeckt.
+5. Auf eine sichtbare Form tippen.
+   Danach: Nur diese Form wird gelesen.
+6. Auf **„Aufdecken“** tippen.
+   Danach: Alle drei Formen sind zu sehen; der Knopf „Aufdecken“ verschwindet.
+7. Mit „Weiter: … ▶“ weitertippen (am Rundenende „Neue Karten ▶“, dann „Los ▶“), bis die Karte **lesen** erscheint.
+   Danach: Über den drei Plätzen steht „lesen“; die sichtbare Form heißt „read“.
+8. Auf **„🔊 Alle drei anhören“** tippen.
+   Danach: „read, red, red“. **Nicht offensichtlich:** Geschrieben wird dreimal „read“, gesprochen werden Vergangenheit und Partizip wie „red“.
+9. Auf **„Aufdecken“** tippen.
+   Danach: Dreimal „read“.
+10. Auf das mittlere „read“ (darunter „Simple Past“) tippen.
+    Danach: Gesprochen wird „red“.
+11. Weitertippen (wenn nötig mit einer neuen Runde), bis die Karte **sein** erscheint.
+    Danach: Die drei Formen heißen „be“, „was / were“ und „been“ (eine davon sichtbar).
+12. Auf **„🔊 Alle drei anhören“** tippen.
+    Danach: „be, was, were, been“ – Wort für Wort mit einer kurzen Pause (MT-47).
+
+## MT-44: Hinweis, wenn der Ton nicht startet
+
+**Voraussetzungen:** Mia und Tom sind gespeichert. Eine Karte von **Basiswortschatz** ist offen, deren Wort in dieser Sitzung noch nicht vorgelesen wurde. Internet ist bis jetzt an.
+
+**Schritte:**
+1. Im Kontrollzentrum den Flugmodus einschalten und das WLAN ausschalten.
+   Danach: Die Seite bleibt, wie sie ist.
+2. Auf das große englische Wort tippen.
+   Danach: Kein Ton; spätestens nach etwa 4 Sekunden steht rot: „Vorlesen hat nicht geklappt. Ist der Ton an? Bitte noch einmal tippen.“ **Nicht offensichtlich:** Die Seite selbst geht ohne Internet weiter (aufdecken, weiterblättern) – nur die Tondateien kommen aus dem Netz. Wurde dieses Wort vorher schon einmal vorgelesen, kann es trotzdem klingen (der Browser hat die Datei noch); dann mit „Weiter: … ▶“ eine neue Karte nehmen und dort tippen.
+3. Flugmodus ausschalten, WLAN einschalten und warten, bis das iPad wieder verbunden ist.
+   Danach: Das WLAN-Symbol ist wieder da.
+4. Noch einmal auf das Wort tippen.
+   Danach: Das Wort wird gelesen; danach ist der rote Hinweis weg.
+
+## MT-46: Jede Aufnahme klingt bis zum Ende
+
+**Voraussetzungen:** Mia und Tom sind gespeichert (MT-21). Lautstärke aufgedreht, am besten mit Kopfhörern.
+
+**Schritte:**
+1. **Geschichten**, Level 1 (A Day at the Zoo) öffnen, auf **„Los ▶“** tippen und mit **„Weiter: … ▶“** bis zur letzten Karte blättern.
+   Danach: „26 von 26“, die Karte „Yes! A very good day at the zoo!“; der Knopf heißt „Fertig ✓“.
+2. Auf **„🔊 Anhören“** tippen.
+   Danach: „zoo“ am Ende klingt ganz aus – das lange „u“ wird leiser und bricht nicht ab, danach ist kurz Ruhe. **Nicht offensichtlich:** Ein abgeschnittenes „zoo“ hört mitten im „u“ plötzlich auf – das wäre ein Fehler.
+3. Drei einzelne Wörter antippen, die auf einen leisen Laut enden (z. B. „penguins“, „bus“ oder „cats“ – was auf den Karten steht).
+   Danach: Das „s“ am Ende ist zu hören.
+4. **Rechnen › Mal** öffnen, eine Aufgabe aufdecken und auf **„🔊“** tippen.
+   Danach: Die Zahl am Ende ist vollständig zu hören (z. B. „eighteen“ mit „-teen“).
+
+## MT-45: Namen bleiben auf dem Gerät
+
+**Voraussetzungen:** Mia und Tom sind gespeichert (MT-21). Die Räder sind zu sehen.
+
+**Schritte:**
+1. Die Seite neu laden (in Safari auf den runden Pfeil in der Adresszeile tippen).
+   Danach: Die Räder erscheinen wie beim Start.
+2. Unten auf den Bereich **Lesen** tippen.
+   Danach: Lesen steht am Berührpunkt; oben sind **Geschichten**, **Zeitformen** und **Schreiben** zu sehen.
+3. Oben auf **Geschichten** tippen.
+   Danach: Gleich die Startseite mit „Es fängt an: **Mia**“ – **kein** „Wer macht mit?“.
+4. Oben rechts auf **„Namen ändern“** tippen.
+   Danach: „Wer macht mit?“ mit „1. Mia“ und „2. Tom“ schon in der Liste.
+5. `Ben` eintippen und auf **„Dazu“** tippen.
+   Danach: „3. Ben“ kommt dazu; der Knopf heißt „Los geht's mit 3 Personen ▶“. **Nicht offensichtlich:** Steht oben rechts klein „Namen werden auf diesem Gerät nicht gespeichert“, kann dieser Browser nichts speichern – dann gelten die Namen nur, solange die Seite offen ist.
+6. Auf **„Los geht's mit 3 Personen ▶“** tippen.
+   Danach: Die Startseite mit „Es fängt an: **Mia**“.
+7. Auf **„Los ▶“** tippen.
+   Danach: „Jetzt liest: **Mia**“, der Knopf heißt „Weiter: Tom ▶“.
+8. Auf **„Weiter: Tom ▶“** tippen.
+   Danach: „Jetzt liest: **Tom**“, der Knopf heißt „Weiter: Ben ▶“.
+9. Auf **„Weiter: Ben ▶“** tippen.
+   Danach: „Jetzt liest: **Ben**“, der Knopf heißt „Weiter: Mia ▶“.
+10. Die Seite neu laden.
+    Danach: Die Räder.
+11. Unten auf den Bereich **Vokabeln** tippen.
+    Danach: Vokabeln steht am Berührpunkt; oben sind **Basiswortschatz** und **Unregelmäßige** zu sehen.
+12. Oben auf **Basiswortschatz** tippen.
+    Danach: Gleich die Startseite mit „Es fängt an: **Mia**“.
+13. Oben rechts auf **„Namen ändern“** tippen.
+    Danach: Die Liste zeigt Mia, Tom und Ben.
+14. Bei allen drei Namen auf **✕** tippen.
+    Danach: Die Liste ist leer; der grüne Knopf ist blass und heißt „Erst Namen eintragen“. **Nicht offensichtlich:** Damit sind auch die gespeicherten Namen gelöscht – jede Übung fragt wieder „Wer macht mit?“. Die Namen liegen nur auf diesem iPad in diesem Browser; nichts geht an den Server, ein anderes iPad hat seine eigene Liste.
+
+## MT-47: Schwierige Aufnahmen klingen klar
+
+**Voraussetzungen:** Mia und Tom sind gespeichert (MT-21). Lautstärke aufgedreht, am besten mit Kopfhörern.
+
+**Schritte:**
+1. **Vokabeln › Unregelmäßige**, Level 1, **„Los ▶“**, dann auf **„🔊 Alle drei anhören“** tippen.
+   Danach: Drei Formen, jede für sich klar, mit einer kurzen Pause dazwischen (z. B. „go – went – gone“). **Nicht offensichtlich:** Jede Form wird einzeln gesprochen; in einem Zug gesprochen (ohne Lücke, undeutlich) wäre ein Fehler.
+2. Weitertippen, bis **kommen** erscheint, und wieder auf **„🔊 Alle drei anhören“** tippen.
+   Danach: „come – came – come“, drei getrennte Wörter. **Nicht offensichtlich:** „sagen“ („say – said – said“) kommt erst ab Level 3 vor.
+3. **Sprechen › Gespräche**, Level 2: als A „Hi! How are you?“ sagen, als B „I am happy! I have an ice cream.“, dann als A **„So cool! I like ice cream!“** wählen und auf **„🔊“** tippen.
+   Danach: „So cool“ mit hörbarem „k“. **Nicht offensichtlich:** Ein „Cool!“ allein spricht die Stimme wie „Ooh!“ – deshalb heißt es überall „So cool!“.
+4. **Lesen › Geschichten**, Level 4 („A Night in the Tent“), **„Los ▶“**, einmal **„Weiter“** und auf der zweiten Karte (⛺) **„🔊“** tippen.
+   Danach: „Mia and Tom are in a tent. The tent is in the garden.“ – „garden“ ist deutlich zu hören und geht nicht im Satz unter.
+5. Bis zum Ende blättern (eine Wahl treffen), auf der letzten Karte **„🔊“** tippen.
+   Danach: „This is the end.“ ist klar zu verstehen.
+6. **Lesen › Geschichten**, Level 3 („A Cake for Tom“), bis zu einer Karte mit **„Mia says:“** blättern und **„🔊“** tippen.
+   Danach: Nach „says“ eine kleine Pause, dann der Satz – kein „says a …“. **Nicht offensichtlich:** Auf der Karte steht weiter der Doppelpunkt; gesprochen wird er wie ein Komma.
+7. **Rechnen › Plus**, Level 1, eine Karte aufdecken und **„🔊“** tippen; mehrere Karten.
+   Danach: Die Aufgabe in einem Fluss, keine Pause von ein, zwei Sekunden mitten im Satz.
+8. **Vokabeln › Basiswortschatz**, Level 1, auf einzelne Wörter tippen, z. B. „monkey“ oder „photo“; in Level 2 auch „it“ und „is“.
+   Danach: Das Wort einmal und klar, nicht verwaschen. **Nicht offensichtlich:** „it“ ist so laut wie die anderen Wörter (nicht nur geflüstert), „is“ klingt betont wie „iz“.
+
+## MT-48: „Klingt falsch?“ melden und als Text kopieren
+
+**Voraussetzungen:** Mia und Tom sind gespeichert (MT-21). Ton an.
+
+**Schritte:**
+1. **Rechnen › Minus**, Level 1 öffnen, auf **„Los ▶“** tippen, eine Aufgabe mit „five“ suchen (z. B. „Five minus three is“) und auf **„🔊“** tippen.
+   Danach: „Five“ klingt wie „faiv“, nicht wie „fief“; zwischen „Five“ und „minus“ eine ganz kurze Pause. **Nicht offensichtlich:** Diese Sätze werden in zwei Teilen gesprochen, weil die Stimme „five“ vor „minus“ sonst zu „feef“ macht.
+2. Unter der Karte auf **„⚑ Klingt falsch?“** tippen.
+   Danach: „Gemeldet ✓ – danke! Sie steht unter „⚑ Gemeldete Aussprachen“.“ **Nicht offensichtlich:** Der Knopf steht nur etwa 20 Sekunden nach einem Clip da.
+3. Zum Rad zurück, oben in der Mitte **„QR aufnehmen“** und dort **„⚑ Gemeldete Aussprachen“** tippen.
+   Danach: Die Meldung steht in der Liste („„Five minus three is“ · Rechnen › … · dieses Gerät · Uhrzeit“), darunter ein Textfeld.
+4. Auf **„Text kopieren“** tippen und den Text z. B. in Notizen einfügen.
+   Danach: Die erste Zeile heißt „Gemeldete Aussprachen – englisch (1)“, darunter eine Zeile je Meldung mit Datei.
+5. **„Liste leeren“** tippen und bestätigen.
+   Danach: „Noch keine Meldung.“
+6. **Geschichten**, Level 2 (A Picnic in the Park) öffnen und durchblättern.
+   Danach: Die Geschichte hat 40 Karten, darunter z. B. „They sit under a big tree.“ und am Ende Lea mit ihrem Hund.

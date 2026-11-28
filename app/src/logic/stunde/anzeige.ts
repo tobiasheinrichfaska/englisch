@@ -1,0 +1,29 @@
+import type { Kind, LaufendeUebung, Stand } from './stunde';
+import { geraetVon, kinderDerAufgabe } from './stunde';
+
+/** What a click on a clip reports: undefined = it played, else the hint under the card. */
+export function meldungZu(ergebnis: 'mp3' | 'fehlt' | 'fehler', text: string): string | undefined {
+  if (ergebnis === 'mp3') return undefined;
+  if (ergebnis === 'fehlt') return `Für „${text}“ fehlt die Aufnahme.`;
+  return 'Vorlesen hat nicht geklappt. Ist der Ton an? Bitte noch einmal tippen.';
+}
+
+/** The join page's step: an iPad that is back by itself needs the camera, or an old error, no longer. */
+export const phaseNach = <P extends string>(phase: P, inStunde: boolean): P | 'verbunden' =>
+  inStunde && (phase === 'scannen' || phase === 'hoeren' || phase === 'fehler') ? 'verbunden' : phase;
+
+/** „Mia (iPad 1)“ — a child with the device it sits at. */
+export function mitGeraet(stand: Stand, kind: Kind): string {
+  const g = geraetVon(stand, kind.id);
+  return `${kind.name} (${g ? g.name : 'kein Gerät'})`;
+}
+
+/** „Ich lese!“ in the first person of the level's verb (liest, rechnet, übt, erklärt, spricht). */
+const ICH: Readonly<Record<string, string>> = { liest: 'Ich lese!', rechnet: 'Ich rechne!', übt: 'Ich übe!', erklärt: 'Ich erkläre!', spricht: 'Ich spreche!' };
+export const ichTue = (verb: string) => (Object.hasOwn(ICH, verb) ? (ICH[verb] as string) : 'Ich bin dran!');
+
+/** Who reads card `karte` by the order alone — as if nobody had been given it by hand. */
+export function naechster(stand: Stand, u: LaufendeUebung, karte: number): Kind | undefined {
+  const reihe = kinderDerAufgabe(stand, u.aufgabe);
+  return reihe.length > 0 ? reihe[karte % reihe.length] : undefined;
+}

@@ -1,0 +1,1 @@
+# Clip names once in app/public/vorlesen/ and removed since: never use one again (tools/vorlesen.py).

@@ -1,0 +1,4 @@
+# The generator (build.py, src/) uses only the standard library; this pins the test runner and the MP3 encoder
+# that tests/test_vorlesen.py checks (LAME keeps the end of the sound).
+pytest==9.1.1
+lameenc==1.9.0

@@ -1,0 +1,87 @@
+// Writing a story in turns: each child in turn types either a description or what a character says.
+// The story lives only on this
+// device (io/geschichte.ts) and is never read aloud — there is no MP3 for typed text, and no device voice
+// ever speaks.
+
+export const MAX_TEXT = 200;
+export const MAX_EINTRAEGE = 80;
+
+export type Eintrag =
+  | { readonly art: 'beschreibung'; readonly text: string; readonly von: string }
+  | { readonly art: 'rede'; readonly figur: string; readonly text: string; readonly von: string };
+
+export type EintragErgebnis = { readonly ok: true; readonly eintrag: Eintrag } | { readonly ok: false; readonly fehler: string };
+
+const sauber = (text: string) => text.replace(/\s+/g, ' ').trim();
+
+/** A line typed in: trimmed, not empty, not too long; speech needs one of the story's characters. */
+export function eintragPruefen(
+  art: Eintrag['art'],
+  eingabe: string,
+  von: string,
+  figur: string | undefined,
+  figuren: readonly string[],
+): EintragErgebnis {
+  const text = sauber(eingabe);
+  if (text === '') return { ok: false, fehler: 'Bitte zuerst etwas auf Englisch schreiben.' };
+  if ([...text].length > MAX_TEXT) return { ok: false, fehler: `Höchstens ${MAX_TEXT} Zeichen – lieber zwei kurze Sätze.` };
+  if (art === 'beschreibung') return { ok: true, eintrag: { art, text, von } };
+  if (!figur || !figuren.includes(figur)) return { ok: false, fehler: 'Wer sagt das? Bitte eine Figur antippen.' };
+  return { ok: true, eintrag: { art, figur, text, von } };
+}
+
+/** The story with one more line (never more than MAX_EINTRAEGE: the oldest stay, the new one is refused). */
+export function anhaengen(geschichte: readonly Eintrag[], eintrag: Eintrag): readonly Eintrag[] {
+  return geschichte.length >= MAX_EINTRAEGE ? geschichte : [...geschichte, eintrag];
+}
+
+/** The line taken into the story, or why not: a full story keeps what was typed and says so. */
+export function uebernehmen(
+  geschichte: readonly Eintrag[],
+  eintrag: Eintrag,
+): { readonly ok: true; readonly eintraege: readonly Eintrag[] } | { readonly ok: false; readonly fehler: string } {
+  if (geschichte.length >= MAX_EINTRAEGE) {
+    return { ok: false, fehler: `Die Geschichte ist voll (${MAX_EINTRAEGE} Teile). Bitte „Geschichte beenden“.` };
+  }
+  return { ok: true, eintraege: anhaengen(geschichte, eintrag) };
+}
+
+/**
+ * A starter or a word tapped into the text: „It is …“ adds „It is “ — only what stands before the „…“, so
+ * „Where is …?“ adds „Where is “ and the child types the rest with its question mark (regression:
+ * it added „Where is ? “); a word gets a space before it if needed.
+ */
+export function einfuegen(text: string, stueck: string): string {
+  const luecke = stueck.indexOf('…');
+  const teil = (luecke >= 0 ? stueck.slice(0, luecke) : stueck).trim();
+  if (teil === '') return text;
+  const davor = text === '' || /\s$/.test(text) ? text : `${text} `;
+  return `${davor}${teil}${luecke >= 0 ? ' ' : ''}`;
+}
+
+/** How a line reads in the story: speech with the character's name and quotes. */
+export function zeileAlsText(eintrag: Eintrag): string {
+  return eintrag.art === 'rede' ? `${eintrag.figur}: “${eintrag.text}”` : eintrag.text;
+}
+
+export interface Gespeichert {
+  readonly figuren: readonly string[];
+  readonly eintraege: readonly Eintrag[];
+}
+
+/** A stored story, read with the typing rules: unknown characters and broken lines drop out. */
+export function geschichteLesen(gespeichert: unknown, bekannt: readonly string[]): Gespeichert {
+  if (typeof gespeichert !== 'object' || gespeichert === null) return { figuren: [], eintraege: [] };
+  const roh = gespeichert as Record<string, unknown>;
+  const figuren = Array.isArray(roh.figuren) ? bekannt.filter((f) => (roh.figuren as unknown[]).includes(f)) : [];
+  const eintraege: Eintrag[] = [];
+  for (const e of Array.isArray(roh.eintraege) ? roh.eintraege : []) {
+    if (typeof e !== 'object' || e === null || eintraege.length >= MAX_EINTRAEGE) continue;
+    const x = e as Record<string, unknown>;
+    if ((x.art !== 'beschreibung' && x.art !== 'rede') || typeof x.text !== 'string' || typeof x.von !== 'string') continue;
+    // A character taken out of the story later keeps what it said: lines are checked against all characters.
+    const r = eintragPruefen(x.art, x.text, x.von, typeof x.figur === 'string' ? x.figur : undefined, bekannt);
+    if (r.ok) eintraege.push(r.eintrag);
+  }
+  return { figuren, eintraege };
+}

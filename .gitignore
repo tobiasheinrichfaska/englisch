@@ -1,0 +1,40 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+*.swp
+.vscode/
+.idea/
+
+# Local working files
+*.tmp
+*.bak
+/dist/
+.tmp/
+
+# Raw material of your own may contain personal data — never commit.
+/import/
+
+# Windows Sandbox configs are machine-specific
+*.wsb
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Web app (app/): dependencies, build output, local upload settings
+/app/node_modules/
+/app/dist/
+/app/deploy/
+.env
+.env.*
+
+# Data and log files do not belong in this repository
+*.xlsx
+*.csv
+*.db
+*.sqlite*
+*.log
+/build/

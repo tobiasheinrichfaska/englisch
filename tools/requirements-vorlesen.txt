@@ -1,0 +1,5 @@
+# The Piper venv in .tmp/piper/venv for tools/vorlesen.py (CLAUDE.md „Piper einrichten“); install with
+#   <venv python> -m pip install --only-binary=:all: -r tools/requirements-vorlesen.txt
+piper-tts==1.8.0
+onnxruntime==1.31.1
+lameenc==1.9.0

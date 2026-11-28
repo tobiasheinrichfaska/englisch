@@ -1,0 +1,315 @@
+{
+  "titel": "In=In town=Stadt",
+  "rollen": { "A": "🐧", "B": "🦒" },
+  "start": "start",
+  "schritte": [
+    {
+      "id": "start",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Hello!=Hallo! Where=Wo is=ist the=der station?=Bahnhof?", "ziel": "bahnhof" },
+        { "text": "Hello!=Hallo! Where=Wo is=ist the=das swimming_pool?=Schwimmbad? I=Ich like=mag water!=Wasser!", "ziel": "schwimmbad" },
+        { "text": "Hi!=Hi! Can=Kannst you=du help=helfen me?=mir? Where=Wo is=ist the=die library?=Bücherei?", "ziel": "buecherei" }
+      ]
+    },
+    {
+      "id": "bahnhof",
+      "rolle": "B",
+      "optionen": [
+        { "text": "The=Der station?=Bahnhof? Go=Geh straight_on=geradeaus and=und then=dann left.=links.", "ziel": "links" },
+        { "text": "I=Ich am=bin very=sehr big.=groß. I=Ich can=kann see=sehen it!=es! It=Es is=ist near=nahe the=dem park.=Park.", "ziel": "sehen" },
+        { "text": "Sorry,=Entschuldigung, I=ich do=tue not=nicht know.=wissen. Look=Schau at=an the=die map!=Landkarte!", "ziel": "karte" }
+      ]
+    },
+    {
+      "id": "schwimmbad",
+      "rolle": "B",
+      "optionen": [
+        { "text": "The=Das swimming_pool=Schwimmbad is=ist next_to=neben the=dem park.=Park. Go=Geh right.=rechts.", "ziel": "rechts" },
+        { "text": "Water?=Wasser? Are=Bist you=du a=ein penguin?=Pinguin?", "ziel": "pinguin" },
+        { "text": "It=Es is=ist near=nahe the=dem zoo.=Zoo. Go=Geh straight_on.=geradeaus.", "ziel": "zoo" }
+      ]
+    },
+    {
+      "id": "buecherei",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes!=Ja! Go=Geh left.=links. The=Die library=Bücherei is=ist next_to=neben the=der school.=Schule.", "ziel": "schule" },
+        { "text": "The=Die library?=Bücherei? Do=Tust you=du like=mögen books?=Bücher?", "ziel": "buecher" }
+      ]
+    },
+    {
+      "id": "links",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Straight_on=Geradeaus and=und then=dann left.=links. Is=Ist it=es far?=weit?", "ziel": "weit" },
+        { "text": "Left?=Links? Is=Ist this=dies left=links or=oder right?=rechts?", "ziel": "links-rechts" }
+      ]
+    },
+    {
+      "id": "sehen",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Wow!=Wow! And=Und where=wo is=ist the=der park?=Park?", "ziel": "park" },
+        { "text": "So=So cool!=cool! I=Ich am=bin small.=klein. Is=Ist it=es far?=weit?", "ziel": "weit" }
+      ]
+    },
+    {
+      "id": "karte",
+      "rolle": "A",
+      "optionen": [
+        { "text": "The=Die map?=Landkarte? Oh,=Oh, yes!=ja! The=Der station=Bahnhof is=ist next_to=neben the=dem shop.=Laden.", "ziel": "laden" },
+        { "text": "Hmm.=Hmm. The=Die map=Landkarte is=ist very=sehr small!=klein!", "ziel": "kleine-karte" }
+      ]
+    },
+    {
+      "id": "rechts",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Next_to=Neben the=dem park?=Park? Is=Ist it=es far?=weit?", "ziel": "weit" },
+        { "text": "Right?=Rechts? Thank=Danke you!=dir! Do=Tust you=du swim=schwimmen too?=auch?", "ziel": "auch-schwimmen" }
+      ]
+    },
+    {
+      "id": "pinguin",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yes,=Ja, I=ich am!=bin! Penguins=Pinguine like=mögen water!=Wasser!", "ziel": "wasser" },
+        { "text": "Yes!=Ja! And=Und I=ich am=bin hungry.=hungrig. Where=Wo is=ist the=der fish=Fisch shop?=Laden?", "ziel": "fischladen" }
+      ]
+    },
+    {
+      "id": "zoo",
+      "rolle": "A",
+      "optionen": [
+        { "text": "The=Der zoo?=Zoo? So=So cool!=cool! My=Meine family=Familie is=ist in=in the=dem zoo!=Zoo!", "ziel": "familie" },
+        { "text": "The=Der zoo?=Zoo? Is=Ist it=es far?=weit?", "ziel": "weit" }
+      ]
+    },
+    {
+      "id": "schule",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Next_to=Neben the=der school?=Schule? Is=Ist it=es far?=weit?", "ziel": "weit" },
+        { "text": "Next_to=Neben the=der school?=Schule? Oh=Oh no!=nein! I=Ich do=tue not=nicht like=mögen school!=Schule!", "ziel": "keine-schule" }
+      ]
+    },
+    {
+      "id": "buecher",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yes!=Ja! I=Ich like=mag books=Bücher with=mit animals.=Tieren.", "ziel": "tierbuecher" },
+        { "text": "No.=Nein. I=Ich like=mag the=die computers=Computer in=in the=der library.=Bücherei.", "ziel": "computer" }
+      ]
+    },
+    {
+      "id": "weit",
+      "rolle": "B",
+      "optionen": [
+        { "text": "No,=Nein, it=es is=ist very=sehr near.=nah.", "ziel": "danke-a" },
+        { "text": "Yes,=Ja, it=es is=ist far.=weit. Can=Kannst you=du run?=rennen?", "ziel": "rennen" }
+      ]
+    },
+    {
+      "id": "links-rechts",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! This=Dies is=ist left.=links. And=Und this=dies is=ist right.=rechts.", "ziel": "danke-a" },
+        { "text": "Hmm.=Hmm. I=Ich do=tue not=nicht know!=wissen! Come=Komm with=mit me.=mir.", "ziel": "mitkommen" }
+      ]
+    },
+    {
+      "id": "park",
+      "rolle": "B",
+      "optionen": [
+        { "text": "The=Der park=Park is=ist next_to=neben the=dem zoo.=Zoo.", "ziel": "zoo" },
+        { "text": "Go=Geh straight_on.=geradeaus. The=Der park=Park is=ist next_to=neben the=dem station.=Bahnhof.", "ziel": "danke-a" }
+      ]
+    },
+    {
+      "id": "laden",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes!=Ja! And=Und the=der shop=Laden is=ist near=nahe the=dem park.=Park. Go=Geh right.=rechts.", "ziel": "danke-a" },
+        { "text": "The=Der shop?=Laden? So=So cool!=cool! I=Ich am=bin hungry!=hungrig! Come=Komm with=mit me!=mir!", "ziel": "mitkommen" }
+      ]
+    },
+    {
+      "id": "kleine-karte",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! I=Ich am=bin big.=groß. I=Ich can=kann see=sehen the=den station.=Bahnhof. Go=Geh straight_on!=geradeaus!", "ziel": "danke-a" },
+        { "text": "Yes,=Ja, it=es is.=ist. Come=Komm with=mit me.=mir.", "ziel": "mitkommen" }
+      ]
+    },
+    {
+      "id": "auch-schwimmen",
+      "rolle": "B",
+      "optionen": [
+        { "text": "No!=Nein! I=Ich am=bin a=eine giraffe.=Giraffe. I=Ich am=bin too=zu big!=groß!", "ziel": "zu-gross" },
+        { "text": "Yes!=Ja! Can=Kann I=ich come=kommen too?=auch?", "ziel": "mitschwimmen" }
+      ]
+    },
+    {
+      "id": "wasser",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Then=Dann go=geh right.=rechts. The=Das swimming_pool=Schwimmbad is=ist next_to=neben the=dem park.=Park.", "ziel": "danke-a" },
+        { "text": "Ha=Ha ha!=ha! Are=Bist you=du from=aus the=dem zoo?=Zoo?", "ziel": "aus-zoo" }
+      ]
+    },
+    {
+      "id": "fischladen",
+      "rolle": "B",
+      "optionen": [
+        { "text": "The=Der fish=Fisch shop=Laden is=ist next_to=neben the=dem station.=Bahnhof. Go=Geh left.=links.", "ziel": "danke-a" },
+        { "text": "Fish?=Fisch? I=Ich like=mag fish=Fisch too!=auch! Come=Komm with=mit me!=mir!", "ziel": "mitkommen" }
+      ]
+    },
+    {
+      "id": "familie",
+      "rolle": "B",
+      "optionen": [
+        { "text": "So=So cool!=cool! Then=Dann say=sag hello=hallo to=zu your=deiner family!=Familie!", "ziel": "danke-a" },
+        { "text": "Your=Deine family?=Familie? Come=Komm with=mit me.=mir. I=Ich like=mag the=den zoo!=Zoo!", "ziel": "mitkommen" }
+      ]
+    },
+    {
+      "id": "keine-schule",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! But=Aber the=die library=Bücherei is=ist cool!=cool!", "ziel": "danke-a" },
+        { "text": "Ha=Ha ha!=ha! I=Ich like=mag school!=Schule! My=Mein teacher=Lehrer is=ist nice.=nett.", "ziel": "danke-a" }
+      ]
+    },
+    {
+      "id": "tierbuecher",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Me=Mir too!=auch! Come=Komm with=mit me.=mir. The=Die library=Bücherei is=ist near.=nah.", "ziel": "mitkommen" },
+        { "text": "So=So cool!=cool! Go=Geh straight_on.=geradeaus. The=Die library=Bücherei is=ist next_to=neben the=dem park.=Park.", "ziel": "danke-a" }
+      ]
+    },
+    {
+      "id": "computer",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! Me=Mir too!=auch! Go=Geh straight_on=geradeaus and=und then=dann right.=rechts.", "ziel": "danke-a" },
+        { "text": "So=So cool!=cool! Come=Komm with=mit me.=mir. Let's=Lass_uns play=spielen a=ein game!=Spiel!", "ziel": "mitkommen" }
+      ]
+    },
+    {
+      "id": "danke-a",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Thank=Danke you!=dir! Goodbye!=Tschüss!", "ziel": "tschuess" },
+        { "text": "Thank=Danke you!=dir! You=Du are=bist very=sehr nice!=nett!", "ziel": "gern" },
+        { "text": "Thanks!=Danke! Have=Hab a=einen nice=schönen day!=Tag!", "ziel": "schoenen-tag" }
+      ]
+    },
+    {
+      "id": "rennen",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Run?=Rennen? No!=Nein! Penguins=Pinguine do=tun not=nicht run.=rennen. Penguins=Pinguine swim!=schwimmen!", "ziel": "schwimmen" },
+        { "text": "Yes,=Ja, I=ich can!=kann! Thank=Danke you!=dir! Bye!=Tschüss!", "ziel": "tschuess" }
+      ]
+    },
+    {
+      "id": "mitkommen",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Thank=Danke you!=dir! You=Du are=bist very=sehr nice!=nett!", "ziel": "gern" },
+        { "text": "So=So cool!=cool! You=Du are=bist big=groß and=und I=ich am=bin small.=klein. Let's=Lass_uns go!=gehen!", "ziel": "los" }
+      ]
+    },
+    {
+      "id": "aus-zoo",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yes!=Ja! The=Der zoo=Zoo is=ist my=mein home.=Zuhause. Where=Wo is=ist it?=es?", "ziel": "zoo-weg" },
+        { "text": "Psst!=Pst! Yes.=Ja. The=Das swimming_pool=Schwimmbad is=ist cool!=cool!", "ziel": "psst" }
+      ]
+    },
+    {
+      "id": "zu-gross",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! OK.=OK. Thank=Danke you!=dir! Goodbye!=Tschüss!", "ziel": "tschuess" },
+        { "text": "Ha=Ha ha!=ha! Then=Dann come=komm and=und see=sieh me!=mich!", "ziel": "besuch" }
+      ]
+    },
+    {
+      "id": "mitschwimmen",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yes!=Ja! Come=Komm with=mit me!=mir!", "ziel": "los" },
+        { "text": "Ha=Ha ha!=ha! A=Eine giraffe=Giraffe in=in the=dem swimming_pool?=Schwimmbad? So=So cool!=cool!", "ziel": "los" }
+      ]
+    },
+    {
+      "id": "schwimmen",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! OK,=OK, come=komm with=mit me.=mir.", "ziel": "mitkommen" },
+        { "text": "Ha=Ha ha!=ha! Sorry!=Entschuldigung! Then=Dann go=geh slowly!=langsam!", "ziel": "danke-a" }
+      ]
+    },
+    {
+      "id": "zoo-weg",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Go=Geh straight_on=geradeaus and=und then=dann right.=rechts. It=Es is=ist next_to=neben the=dem park.=Park.", "ziel": "danke-a" },
+        { "text": "Ha=Ha ha!=ha! Come=Komm with=mit me.=mir. I=Ich am=bin from=aus the=dem zoo=Zoo too!=auch!", "ziel": "mitkommen" }
+      ]
+    },
+    {
+      "id": "psst",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! OK.=OK. Go=Geh right.=rechts. It=Es is=ist next_to=neben the=dem park.=Park.", "ziel": "danke-a" },
+        { "text": "Psst!=Pst! I=Ich am=bin from=aus the=dem zoo=Zoo too!=auch! Come=Komm with=mit me.=mir.", "ziel": "mitkommen" }
+      ]
+    },
+    {
+      "id": "tschuess",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Goodbye!=Tschüss! Have=Hab a=einen nice=schönen day!=Tag!" },
+        { "text": "Bye!=Tschüss! See=Sehe you!=dich!" }
+      ]
+    },
+    {
+      "id": "gern",
+      "rolle": "B",
+      "optionen": [
+        { "text": "You=Du are=bist welcome!=willkommen!" },
+        { "text": "Thank=Danke you!=dir! You=Du are=bist nice=nett too!=auch!" }
+      ]
+    },
+    {
+      "id": "schoenen-tag",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Thank=Danke you!=dir! You=Du too!=auch!" },
+        { "text": "Thanks!=Danke! Goodbye!=Tschüss!" }
+      ]
+    },
+    {
+      "id": "los",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes!=Ja! Let's=Lass_uns go!=gehen!" },
+        { "text": "Ha=Ha ha!=ha! Yes,=Ja, this=dies is=ist cool!=cool!" }
+      ]
+    },
+    {
+      "id": "besuch",
+      "rolle": "B",
+      "optionen": [
+        { "text": "So=So cool!=cool! See=Sehe you=dich at=an the=dem swimming_pool!=Schwimmbad!" },
+        { "text": "Yes!=Ja! Thank=Danke you!=dir! Have=Hab a=einen nice=schönen day!=Tag!" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+import type { CSSProperties } from 'react';
+import { mitGeraet } from '../../logic/stunde/anzeige';
+import { naechsteReihe, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
+import { FARBE, knopf } from '../uebungen/stil';
+import { LeserWahl } from './LeserWahl';
+import { useStunde } from './stunde';
+
+/** On the teacher's device: the readers of this many cards after the current one can be changed. */
+const NAECHSTE_KARTEN = 3;
+
+const kleinerKnopf: CSSProperties = { ...knopf, padding: '6px 12px', fontSize: 15 };
+
+
+/**
+ * On the teacher's device, to adjust the children's order and give single cards to another
+ * child: „Reihum“ the order from the
+ * next card on with ↑/↓ — who read stays as it was —, and who reads the next cards.
+ */
+export function Steuerung({ stand, u, verb }: { stand: Stand; u: LaufendeUebung; verb: string }) {
+  const { anfragen } = useStunde();
+  const reihe = naechsteReihe(stand, u.aufgabe);
+  const schieben = (i: number, richtung: -1 | 1) => {
+    const neu = reihe.map((k) => k.id);
+    const j = i + richtung;
+    const a = neu[i];
+    const b = neu[j];
+    if (a === undefined || b === undefined) return;
+    neu[i] = b;
+    neu[j] = a;
+    anfragen({ typ: 'reihe', aufgabe: u.aufgabe, reihe: neu });
+  };
+  const naechste = Array.from({ length: Math.max(0, Math.min(NAECHSTE_KARTEN, u.karten - u.karte - 1)) }, (_, i) => u.karte + 1 + i);
+  if (reihe.length === 0 && naechste.length === 0) return null;
+  return (
+    <section aria-label="Reihenfolge und nächste Karten" style={{ display: 'flex', gap: 18, flexWrap: 'wrap', border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 12 }}>
+      {reihe.length > 1 && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: '1 1 260px' }}>
+          <h3 style={{ margin: 0, fontSize: 18 }}>Reihenfolge ab der nächsten Karte</h3>
+          <ol data-testid="reihe" style={{ margin: 0, paddingLeft: 24, display: 'flex', flexDirection: 'column', gap: 4 }}>
+            {reihe.map((k, i) => (
+              <li key={k.id} style={{ fontSize: 18 }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                  {mitGeraet(stand, k)}
+                  <button type="button" style={{ ...kleinerKnopf, opacity: i === 0 ? 0.4 : 1 }} disabled={i === 0} aria-label={`${k.name} früher`} onClick={() => schieben(i, -1)}>
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    style={{ ...kleinerKnopf, opacity: i === reihe.length - 1 ? 0.4 : 1 }}
+                    disabled={i === reihe.length - 1}
+                    aria-label={`${k.name} später`}
+                    onClick={() => schieben(i, 1)}
+                  >
+                    ↓
+                  </button>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+      {naechste.length > 0 && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: '1 1 260px' }}>
+          <h3 style={{ margin: 0, fontSize: 18 }}>Nächste Karten</h3>
+          {naechste.map((k) => (
+            <label key={k} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 17 }}>
+              Karte {k + 1}:
+              <LeserWahl stand={stand} u={u} karte={k} verb={verb} />
+            </label>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}

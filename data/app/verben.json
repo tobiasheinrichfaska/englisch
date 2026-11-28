@@ -1,0 +1,569 @@
+{
+  "verben": [
+    {
+      "de": "sein",
+      "formen": [
+        "be",
+        "was / were",
+        "been"
+      ]
+    },
+    {
+      "de": "haben",
+      "formen": [
+        "have",
+        "had",
+        "had"
+      ]
+    },
+    {
+      "de": "tun",
+      "formen": [
+        "do",
+        "did",
+        "done"
+      ]
+    },
+    {
+      "de": "gehen",
+      "formen": [
+        "go",
+        "went",
+        "gone"
+      ]
+    },
+    {
+      "de": "kommen",
+      "formen": [
+        "come",
+        "came",
+        "come"
+      ]
+    },
+    {
+      "de": "sehen",
+      "formen": [
+        "see",
+        "saw",
+        "seen"
+      ]
+    },
+    {
+      "de": "bekommen",
+      "formen": [
+        "get",
+        "got",
+        "got"
+      ]
+    },
+    {
+      "de": "machen",
+      "formen": [
+        "make",
+        "made",
+        "made"
+      ]
+    },
+    {
+      "de": "nehmen",
+      "formen": [
+        "take",
+        "took",
+        "taken"
+      ]
+    },
+    {
+      "de": "geben",
+      "formen": [
+        "give",
+        "gave",
+        "given"
+      ]
+    },
+    {
+      "de": "sagen",
+      "formen": [
+        "say",
+        "said",
+        "said"
+      ]
+    },
+    {
+      "de": "erzählen",
+      "formen": [
+        "tell",
+        "told",
+        "told"
+      ]
+    },
+    {
+      "de": "wissen, kennen",
+      "formen": [
+        "know",
+        "knew",
+        "known"
+      ]
+    },
+    {
+      "de": "denken",
+      "formen": [
+        "think",
+        "thought",
+        "thought"
+      ]
+    },
+    {
+      "de": "essen",
+      "formen": [
+        "eat",
+        "ate",
+        "eaten"
+      ]
+    },
+    {
+      "de": "trinken",
+      "formen": [
+        "drink",
+        "drank",
+        "drunk"
+      ]
+    },
+    {
+      "de": "rennen",
+      "formen": [
+        "run",
+        "ran",
+        "run"
+      ]
+    },
+    {
+      "de": "schwimmen",
+      "formen": [
+        "swim",
+        "swam",
+        "swum"
+      ]
+    },
+    {
+      "de": "kaufen",
+      "formen": [
+        "buy",
+        "bought",
+        "bought"
+      ]
+    },
+    {
+      "de": "finden",
+      "formen": [
+        "find",
+        "found",
+        "found"
+      ]
+    },
+    {
+      "de": "schreiben",
+      "formen": [
+        "write",
+        "wrote",
+        "written"
+      ]
+    },
+    {
+      "de": "lesen",
+      "formen": [
+        "read",
+        "read",
+        "read"
+      ],
+      "sprechen": [
+        "read",
+        "red",
+        "red"
+      ]
+    },
+    {
+      "de": "singen",
+      "formen": [
+        "sing",
+        "sang",
+        "sung"
+      ]
+    },
+    {
+      "de": "sitzen",
+      "formen": [
+        "sit",
+        "sat",
+        "sat"
+      ]
+    },
+    {
+      "de": "stehen",
+      "formen": [
+        "stand",
+        "stood",
+        "stood"
+      ]
+    },
+    {
+      "de": "schlafen",
+      "formen": [
+        "sleep",
+        "slept",
+        "slept"
+      ]
+    },
+    {
+      "de": "treffen",
+      "formen": [
+        "meet",
+        "met",
+        "met"
+      ]
+    },
+    {
+      "de": "verlassen",
+      "formen": [
+        "leave",
+        "left",
+        "left"
+      ]
+    },
+    {
+      "de": "bringen",
+      "formen": [
+        "bring",
+        "brought",
+        "brought"
+      ]
+    },
+    {
+      "de": "legen, stellen",
+      "formen": [
+        "put",
+        "put",
+        "put"
+      ]
+    },
+    {
+      "de": "fühlen",
+      "formen": [
+        "feel",
+        "felt",
+        "felt"
+      ]
+    },
+    {
+      "de": "hören",
+      "formen": [
+        "hear",
+        "heard",
+        "heard"
+      ]
+    },
+    {
+      "de": "gewinnen",
+      "formen": [
+        "win",
+        "won",
+        "won"
+      ]
+    },
+    {
+      "de": "verlieren",
+      "formen": [
+        "lose",
+        "lost",
+        "lost"
+      ]
+    },
+    {
+      "de": "fallen",
+      "formen": [
+        "fall",
+        "fell",
+        "fallen"
+      ]
+    },
+    {
+      "de": "fliegen",
+      "formen": [
+        "fly",
+        "flew",
+        "flown"
+      ]
+    },
+    {
+      "de": "reiten, fahren",
+      "formen": [
+        "ride",
+        "rode",
+        "ridden"
+      ]
+    },
+    {
+      "de": "werfen",
+      "formen": [
+        "throw",
+        "threw",
+        "thrown"
+      ]
+    },
+    {
+      "de": "fangen",
+      "formen": [
+        "catch",
+        "caught",
+        "caught"
+      ]
+    },
+    {
+      "de": "sprechen",
+      "formen": [
+        "speak",
+        "spoke",
+        "spoken"
+      ]
+    },
+    {
+      "de": "verstehen",
+      "formen": [
+        "understand",
+        "understood",
+        "understood"
+      ]
+    },
+    {
+      "de": "vergessen",
+      "formen": [
+        "forget",
+        "forgot",
+        "forgotten"
+      ]
+    },
+    {
+      "de": "beginnen",
+      "formen": [
+        "begin",
+        "began",
+        "begun"
+      ]
+    },
+    {
+      "de": "werden",
+      "formen": [
+        "become",
+        "became",
+        "become"
+      ]
+    },
+    {
+      "de": "behalten",
+      "formen": [
+        "keep",
+        "kept",
+        "kept"
+      ]
+    },
+    {
+      "de": "halten",
+      "formen": [
+        "hold",
+        "held",
+        "held"
+      ]
+    },
+    {
+      "de": "lassen",
+      "formen": [
+        "let",
+        "let",
+        "let"
+      ]
+    },
+    {
+      "de": "bezahlen",
+      "formen": [
+        "pay",
+        "paid",
+        "paid"
+      ]
+    },
+    {
+      "de": "schicken",
+      "formen": [
+        "send",
+        "sent",
+        "sent"
+      ]
+    },
+    {
+      "de": "verkaufen",
+      "formen": [
+        "sell",
+        "sold",
+        "sold"
+      ]
+    },
+    {
+      "de": "unterrichten",
+      "formen": [
+        "teach",
+        "taught",
+        "taught"
+      ]
+    },
+    {
+      "de": "tragen",
+      "formen": [
+        "wear",
+        "wore",
+        "worn"
+      ]
+    },
+    {
+      "de": "brechen",
+      "formen": [
+        "break",
+        "broke",
+        "broken"
+      ]
+    },
+    {
+      "de": "wählen",
+      "formen": [
+        "choose",
+        "chose",
+        "chosen"
+      ]
+    },
+    {
+      "de": "schneiden",
+      "formen": [
+        "cut",
+        "cut",
+        "cut"
+      ]
+    },
+    {
+      "de": "bauen",
+      "formen": [
+        "build",
+        "built",
+        "built"
+      ]
+    },
+    {
+      "de": "zeichnen",
+      "formen": [
+        "draw",
+        "drew",
+        "drawn"
+      ]
+    },
+    {
+      "de": "Auto fahren",
+      "formen": [
+        "drive",
+        "drove",
+        "driven"
+      ]
+    },
+    {
+      "de": "zeigen",
+      "formen": [
+        "show",
+        "showed",
+        "shown"
+      ]
+    },
+    {
+      "de": "wachsen",
+      "formen": [
+        "grow",
+        "grew",
+        "grown"
+      ]
+    },
+    {
+      "de": "aufwachen, wecken",
+      "formen": [
+        "wake",
+        "woke",
+        "woken"
+      ]
+    },
+    {
+      "de": "verstecken",
+      "formen": [
+        "hide",
+        "hid",
+        "hidden"
+      ]
+    },
+    {
+      "de": "wehtun, verletzen",
+      "formen": [
+        "hurt",
+        "hurt",
+        "hurt"
+      ]
+    },
+    {
+      "de": "ausgeben, verbringen",
+      "formen": [
+        "spend",
+        "spent",
+        "spent"
+      ]
+    },
+    {
+      "de": "bedeuten, meinen",
+      "formen": [
+        "mean",
+        "meant",
+        "meant"
+      ]
+    },
+    {
+      "de": "schlagen",
+      "formen": [
+        "hit",
+        "hit",
+        "hit"
+      ]
+    },
+    {
+      "de": "kämpfen, streiten",
+      "formen": [
+        "fight",
+        "fought",
+        "fought"
+      ]
+    },
+    {
+      "de": "schließen, zumachen",
+      "formen": [
+        "shut",
+        "shut",
+        "shut"
+      ]
+    },
+    {
+      "de": "klingeln, anrufen",
+      "formen": [
+        "ring",
+        "rang",
+        "rung"
+      ]
+    },
+    {
+      "de": "stehlen",
+      "formen": [
+        "steal",
+        "stole",
+        "stolen"
+      ]
+    }
+  ]
+}

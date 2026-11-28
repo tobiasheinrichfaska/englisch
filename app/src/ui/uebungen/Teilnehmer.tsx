@@ -1,0 +1,118 @@
+import { useState } from 'react';
+import { nameEntfernen, nameHinzufuegen } from '../../logic/uebungen/runde';
+import { FARBE, hauptknopf, knopf } from './stil';
+
+/**
+ * „Wer macht mit?“ — shown while no names are stored on the device and from „Namen ändern“ (the names stay, not typed again for every exercise); several people at one iPad each
+ * get their own turns.
+ */
+export function Teilnehmer({
+  uebung,
+  namen,
+  onNamen,
+  onLos,
+  hinweis,
+}: {
+  uebung: string;
+  namen: readonly string[];
+  onNamen: (namen: readonly string[]) => void;
+  onLos: () => void;
+  hinweis?: string | undefined;
+}) {
+  const [eingabe, setEingabe] = useState('');
+  const [fehler, setFehler] = useState<string>();
+  const dazu = () => {
+    const r = nameHinzufuegen(namen, eingabe);
+    if (r.ok) {
+      onNamen(r.namen);
+      setEingabe('');
+      setFehler(undefined);
+    } else {
+      setFehler(r.fehler);
+    }
+  };
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, color: FARBE.text }}>
+      <div>
+        <p style={{ margin: 0, color: FARBE.leise, fontSize: 16 }}>{uebung}</p>
+        <h2 style={{ margin: '4px 0 0', fontSize: 30 }}>Wer macht mit?</h2>
+        <p style={{ margin: '6px 0 0', fontSize: 16, color: FARBE.leise }}>
+          Jeden Namen eintippen und „Dazu“ antippen. Sitzen mehrere Kinder an einem iPad, alle
+          eintragen – jedes Kind bekommt eigene Einsätze. Ein Vorname reicht.
+        </p>
+      </div>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          dazu();
+        }}
+        style={{ display: 'flex', gap: 8 }}
+      >
+        <input
+          value={eingabe}
+          onChange={(e) => setEingabe(e.target.value)}
+          aria-label="Name"
+          placeholder="Name"
+          autoComplete="off"
+          autoCapitalize="words"
+          enterKeyHint="done"
+          style={{
+            flex: 1,
+            minWidth: 0,
+            fontSize: 22,
+            padding: '12px 14px',
+            borderRadius: 12,
+            border: `2px solid ${FARBE.rand}`,
+          }}
+        />
+        <button type="submit" style={knopf}>
+          Dazu
+        </button>
+      </form>
+      {(fehler ?? hinweis) && (
+        <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
+          {fehler ?? hinweis}
+        </p>
+      )}
+      {namen.length > 0 && (
+        <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          {namen.map((name, i) => (
+            <li
+              key={name}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                background: FARBE.gruenHell,
+                borderRadius: 999,
+                padding: '6px 6px 6px 14px',
+                fontSize: 20,
+                fontWeight: 600,
+              }}
+            >
+              <span style={{ color: FARBE.leise, fontSize: 15 }}>{i + 1}.</span> {name}
+              <button
+                type="button"
+                aria-label={`${name} entfernen`}
+                onClick={() => onNamen(nameEntfernen(namen, i))}
+                style={{ ...knopf, padding: '2px 10px', fontSize: 18, background: 'transparent' }}
+              >
+                ✕
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
+      <button
+        type="button"
+        disabled={namen.length === 0}
+        onClick={onLos}
+        style={{ ...hauptknopf, opacity: namen.length === 0 ? 0.4 : 1, alignSelf: 'flex-start' }}
+      >
+        {namen.length === 0
+          ? 'Erst Namen eintragen'
+          : `Los geht's mit ${namen.length === 1 ? '1 Person' : `${namen.length} Personen`} ▶`}
+      </button>
+    </div>
+  );
+}

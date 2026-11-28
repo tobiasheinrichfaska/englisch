@@ -1,0 +1,310 @@
+import { useState } from 'react';
+import { geschichteLaden, geschichteSpeichern } from '../../io/geschichte';
+import { uebernehmen, eintragPruefen, einfuegen, type Eintrag, type Gespeichert } from '../../logic/schreiben/geschichte';
+import { sprecher } from '../../logic/uebungen/runde';
+import type { SchreibLevel, Token } from '../../logic/uebungen/typen';
+import { LevelWahl } from '../uebungen/LevelWahl';
+import { FARBE, hauptknopf, knopf } from '../uebungen/stil';
+
+const klein = { ...knopf, padding: '8px 14px', fontSize: 17 };
+const englisch = (tokens: readonly Token[]) => tokens.map((t) => t.en).join(' ');
+
+/** A tap inserts the English into the text; the German stands small under it. */
+function Chip({ tokens, onTippen }: { tokens: readonly Token[]; onTippen: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onTippen}
+      style={{
+        border: `2px solid ${FARBE.rand}`,
+        borderRadius: 12,
+        padding: '6px 12px',
+        background: '#fff',
+        display: 'inline-flex',
+        flexDirection: 'column',
+        alignItems: 'flex-start',
+        cursor: 'pointer',
+        color: FARBE.text,
+        touchAction: 'manipulation',
+      }}
+    >
+      <span lang="en" style={{ fontSize: 20, fontWeight: 800 }}>
+        {englisch(tokens)}
+      </span>
+      <span lang="de" style={{ fontSize: 14, color: FARBE.deutsch, fontStyle: 'italic' }}>
+        {tokens.map((t) => t.de).join(' ')}
+      </span>
+    </button>
+  );
+}
+
+function Erzaehlung({ eintraege, figuren }: { eintraege: readonly Eintrag[]; figuren: SchreibLevel['figuren'] }) {
+  const bild = (name: string) => figuren.find((f) => f.name === name)?.bild ?? '💬';
+  return (
+    <div lang="en" style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 22, lineHeight: 1.35 }}>
+      {eintraege.map((e, i) =>
+        e.art === 'rede' ? (
+          <p key={i} style={{ margin: 0, background: FARBE.gruenHell, borderRadius: 14, padding: '8px 14px', alignSelf: 'flex-start' }}>
+            <span aria-hidden="true">{bild(e.figur)} </span>
+            <strong>{e.figur}:</strong> “{e.text}”
+          </p>
+        ) : (
+          <p key={i} style={{ margin: 0 }}>
+            {e.text}
+          </p>
+        ),
+      )}
+    </div>
+  );
+}
+
+/**
+ * „Geschichten schreiben“: in turns, each child types a description or lets a
+ * character say something; the level decides the help (sentence starters and words, words, none).
+ * The story stays on this device; typed text is never read aloud.
+ */
+export function SchreibRunde({
+  level,
+  levelNr,
+  levelNamen,
+  onLevel,
+  namen,
+  onNamen,
+}: {
+  level: SchreibLevel;
+  levelNr: number;
+  levelNamen: readonly string[];
+  onLevel: (nr: number) => void;
+  namen: readonly string[];
+  onNamen: () => void;
+}) {
+  const alleFiguren = level.figuren.map((f) => f.name);
+  const [stand, setStand] = useState<Gespeichert>(() => geschichteLaden(alleFiguren));
+  const [phase, setPhase] = useState<'start' | 'schreiben' | 'ende'>('start');
+  const [art, setArt] = useState<Eintrag['art']>('beschreibung');
+  const [figur, setFigur] = useState<string>();
+  const [text, setText] = useState('');
+  const [fehler, setFehler] = useState<string>();
+  const [loeschen, setLoeschen] = useState(false);
+  const [alleZeigen, setAlleZeigen] = useState(false);
+  const [nichtGespeichert, setNichtGespeichert] = useState(false);
+  const speichern = (neu: Gespeichert) => {
+    setStand(neu);
+    setNichtGespeichert(!geschichteSpeichern(neu));
+  };
+  const figuren = stand.figuren.length > 0 ? stand.figuren : alleFiguren;
+  const wer = sprecher(namen, stand.eintraege.length) ?? '';
+  const danach = sprecher(namen, stand.eintraege.length + 1) ?? '';
+
+  /** An old „Die Geschichte ist voll“ must not follow into another step. */
+  const zuPhase = (neu: typeof phase) => {
+    setFehler(undefined);
+    setPhase(neu);
+  };
+  const kopf = (
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+      <span>
+        {phase !== 'start' && levelNamen.length > 1 && (
+          <button type="button" onClick={() => zuPhase('start')} style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}>
+            Level {levelNr + 1}
+          </button>
+        )}
+      </span>
+      <button type="button" onClick={onNamen} style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}>
+        Namen ändern
+      </button>
+    </div>
+  );
+  const hinweis = (fehler || nichtGespeichert) && (
+    <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
+      {fehler ?? 'Die Geschichte wird auf diesem Gerät nicht gespeichert.'}
+    </p>
+  );
+  const neuAnfangen = () => {
+    speichern({ figuren: stand.figuren, eintraege: [] });
+    setLoeschen(false);
+    setFehler(undefined);
+  };
+  const neuKnopf = loeschen ? (
+    <>
+      <button type="button" style={{ ...knopf, background: FARBE.fehlerHell, color: FARBE.fehler }} onClick={neuAnfangen}>
+        Ja, Geschichte löschen
+      </button>
+      <button type="button" style={knopf} onClick={() => setLoeschen(false)}>
+        Nein
+      </button>
+    </>
+  ) : (
+    <button type="button" style={knopf} onClick={() => setLoeschen(true)}>
+      Neue Geschichte
+    </button>
+  );
+
+  if (phase !== 'schreiben') {
+    const ende = phase === 'ende';
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
+        {kopf}
+        {ende ? <h2 style={{ margin: 0, fontSize: 34 }}>Unsere Geschichte 🎉</h2> : <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />}
+        {!ende && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <span style={{ fontSize: 18, fontWeight: 700 }}>Wer kommt in der Geschichte vor?</span>
+            <div role="group" aria-label="Figuren" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              {level.figuren.map((f) => {
+                const dabei = stand.figuren.includes(f.name);
+                return (
+                  <button
+                    key={f.name}
+                    type="button"
+                    aria-pressed={dabei}
+                    onClick={() =>
+                      speichern({
+                        ...stand,
+                        figuren: dabei ? stand.figuren.filter((n) => n !== f.name) : alleFiguren.filter((n) => n === f.name || stand.figuren.includes(n)),
+                      })
+                    }
+                    style={{ ...klein, ...(dabei ? { background: FARBE.gruen, color: '#fff' } : {}) }}
+                  >
+                    {f.bild} {f.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+        {stand.eintraege.length > 0 && (ende || alleZeigen) && <Erzaehlung eintraege={stand.eintraege} figuren={level.figuren} />}
+        {!ende && stand.eintraege.length > 0 && (
+          <p style={{ margin: 0, fontSize: 20 }}>
+            Eure Geschichte hat schon {stand.eintraege.length} {stand.eintraege.length === 1 ? 'Teil' : 'Teile'}.{' '}
+            <button type="button" style={klein} onClick={() => setAlleZeigen(!alleZeigen)}>
+              {alleZeigen ? 'Verbergen' : 'Lesen'}
+            </button>
+          </p>
+        )}
+        <p style={{ margin: 0, fontSize: 22 }}>
+          Jetzt schreibt: <strong>{wer}</strong>
+        </p>
+        {hinweis}
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <button type="button" style={hauptknopf} onClick={() => zuPhase('schreiben')}>
+            {stand.eintraege.length > 0 ? 'Weiterschreiben ▶' : 'Los ▶'}
+          </button>
+          {stand.eintraege.length > 0 && neuKnopf}
+        </div>
+      </div>
+    );
+  }
+
+  const fertig = () => {
+    const r = eintragPruefen(art, text, wer, figur, figuren);
+    if (!r.ok) {
+      setFehler(r.fehler);
+      return;
+    }
+    const neu = uebernehmen(stand.eintraege, r.eintrag);
+    if (!neu.ok) {
+      setFehler(neu.fehler);
+      return;
+    }
+    speichern({ ...stand, eintraege: neu.eintraege });
+    setText('');
+    setFigur(undefined);
+    setArt('beschreibung');
+    setFehler(undefined);
+  };
+  const letzte = alleZeigen ? stand.eintraege : stand.eintraege.slice(-4);
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, color: FARBE.text }}>
+      {kopf}
+      <div role="status" style={{ alignSelf: 'flex-start', background: FARBE.gruenHell, color: FARBE.gruen, borderRadius: 999, padding: '8px 18px', fontSize: 24 }}>
+        Jetzt schreibt: <strong>{wer}</strong>
+      </div>
+      {stand.eintraege.length > 0 && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 12 }}>
+          {stand.eintraege.length > 4 && (
+            <button type="button" style={{ ...klein, alignSelf: 'flex-start' }} onClick={() => setAlleZeigen(!alleZeigen)}>
+              {alleZeigen ? 'Nur das Ende zeigen' : `Ganze Geschichte (${stand.eintraege.length})`}
+            </button>
+          )}
+          <Erzaehlung eintraege={letzte} figuren={level.figuren} />
+        </div>
+      )}
+      <div role="group" aria-label="Was schreibst du?" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+        {(
+          [
+            ['beschreibung', '📝 Erzählen'],
+            ['rede', '💬 Jemand sagt etwas'],
+          ] as const
+        ).map(([wert, beschriftung]) => (
+          <button key={wert} type="button" aria-pressed={art === wert} onClick={() => setArt(wert)} style={art === wert ? hauptknopf : knopf}>
+            {beschriftung}
+          </button>
+        ))}
+      </div>
+      {art === 'rede' && (
+        <div role="group" aria-label="Wer sagt es?" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+          <span style={{ fontSize: 17, color: FARBE.leise }}>Wer sagt es?</span>
+          {level.figuren
+            .filter((f) => figuren.includes(f.name))
+            .map((f) => (
+              <button
+                key={f.name}
+                type="button"
+                aria-pressed={figur === f.name}
+                onClick={() => setFigur(f.name)}
+                style={{ ...klein, ...(figur === f.name ? { background: FARBE.gruen, color: '#fff' } : {}) }}
+              >
+                {f.bild} {f.name}
+              </button>
+            ))}
+        </div>
+      )}
+      {level.anfaenge && (
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {level.anfaenge[art].map((anfang, i) => (
+            <Chip key={i} tokens={anfang} onTippen={() => setText(einfuegen(text, englisch(anfang)))} />
+          ))}
+        </div>
+      )}
+      <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 18 }}>
+        {art === 'rede' ? `${figur ?? 'Die Figur'} sagt (auf Englisch):` : 'Auf Englisch weitererzählen:'}
+        <textarea
+          lang="en"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          rows={3}
+          autoCapitalize="sentences"
+          aria-label="Text auf Englisch"
+          style={{ fontSize: 22, padding: 10, borderRadius: 10, border: `2px solid ${FARBE.rand}`, fontFamily: 'inherit' }}
+        />
+      </label>
+      {hinweis}
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+        <button type="button" style={hauptknopf} onClick={fertig}>
+          Fertig ✓ – weiter: {danach} ▶
+        </button>
+        {stand.eintraege.length > 0 && (
+          <button type="button" style={knopf} onClick={() => {
+              setFehler(undefined);
+              speichern({ ...stand, eintraege: stand.eintraege.slice(0, -1) });
+            }}>
+            ↩ Letzten Teil zurücknehmen
+          </button>
+        )}
+        <button type="button" style={knopf} onClick={() => zuPhase('ende')}>
+          Geschichte beenden
+        </button>
+      </div>
+      {level.woerter && (
+        <details>
+          <summary style={{ cursor: 'pointer', fontSize: 18, color: FARBE.leise }}>Wörter zum Einfügen</summary>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
+            {level.woerter.map((w, i) => (
+              <Chip key={i} tokens={[w]} onTippen={() => setText(einfuegen(text, w.en))} />
+            ))}
+          </div>
+        </details>
+      )}
+    </div>
+  );
+}

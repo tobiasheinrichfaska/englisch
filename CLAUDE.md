@@ -1,0 +1,86 @@
+# CLAUDE.md — englisch
+
+## Overview
+
+Web app „englisch“ with English exercises, plus a small Python generator for its data and
+printable sheets. One HTML file (React 19, Vite singlefile, strict CSP), UI German, exercises English.
+Several iPads can share a round without a server (WebRTC, joined by QR code or sound). Names stay on the
+devices.
+
+## Branches and releases (binding)
+
+| Branch | What it is | Published to |
+|---|---|---|
+| `main` | the released app | live (automatically after a merge) |
+| `test` | the state being tried out | test area (automatically after a merge) |
+| `feature/…`, `fix/…` | work | nowhere |
+
+1. Start every change on a **new branch from `test`**. Never commit or push to `test` or `main` directly.
+2. Open a pull request **into `test`**. It is merged only with green checks; then the test area updates.
+3. The maintainer tries it in the test area (devices, sound, camera — `manual_tests/`).
+4. Only after the maintainer's approval a pull request **`test` → `main`** is opened. **Only the maintainer
+   merges into `main`** — a session never does, even with green checks.
+5. After a release `main` and `test` hold the same state; a fix goes the same way.
+
+Automatic publishing is not set up yet (Known Limitations).
+
+## Rules
+
+- **Public repository.** No real names, no personal data, no addresses, no names of private projects, no
+  textbook material (copyright), no credentials.
+- Product text German; code comments and commit messages English (identifiers are German).
+- Data and logic stay apart from the UI (`app/src/logic/` is UI-free and unit-tested).
+- Every fixed bug gets a test that failed before the fix.
+- A new or changed text that is read aloud needs its MP3 (`python build.py`, then `python tools/vorlesen.py`,
+  then the tests); commit them together.
+- Run the whole suite before a pull request: `python -m pytest`, `python build.py` (no changes left),
+  `npm --prefix app run lint`, `npm --prefix app test`, `npm --prefix app run pruefen`.
+
+## Piper einrichten
+
+Once per machine or session, everything in `.tmp/piper/` (gitignored, about 325 MB). Linux:
+`python3 -m venv .tmp/piper/venv`, then
+`.tmp/piper/venv/bin/python -m pip install --only-binary=:all: -r tools/requirements-vorlesen.txt`.
+Windows: `py -3.13 -m venv .tmp\piper\venv`, then the same with `.tmp\piper\venv\Scripts\python.exe`.
+Voice from `https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_GB/cori/high/` into
+`.tmp/piper/stimme/`: `en_GB-cori-high.onnx` (md5 `3474a80133d9a03e6870d2ac42c18806`),
+`en_GB-cori-high.onnx.json` (md5 `0f7d42e77a99193006aa34a34442f5e0`), `MODEL_CARD`
+(md5 `12db31ecedf1d6458a215d3012339a20`). The voice is public domain. Use another voice only after reading
+its MODEL_CARD (some need a credit, some are non-commercial).
+
+## Project Directory
+
+| File/Folder | Purpose |
+|---|---|
+| `build.py` | Validates the data, writes `stunden/` (printable pages) and `app/src/daten/` |
+| `src/logic/`, `src/render/` | Generator rules (pure) and HTML rendering |
+| `data/app.json`, `data/app/` | Exercises, levels and their contents |
+| `data/vocab/`, `data/lessons/` | Word lists and two reading texts |
+| `stunden/` | Generated printable pages |
+| `tools/` | MP3 generation (Piper + LAME), PDF printing (Windows, Edge) |
+| `tests/` | pytest for generator and tools |
+| `app/src/logic/` | Exercises, shared round, navigation, network codes, sound modem (pure) |
+| `app/src/io/` | Storage, WebRTC, camera, microphone, audio |
+| `app/src/ui/` | React |
+| `app/public/vorlesen/` | One MP3 per text read aloud |
+| `app/tests/` | vitest and the browser checks (`tests/e2e/pruefen.mjs`) |
+| `manual_tests/` | Instructions for a human tester |
+
+## Data model
+
+No server data. The exercise data come from `data/` through `build.py`; the lesson state of a shared round
+lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-model.html` is not written yet.
+
+## Known Limitations
+
+- Automatic publishing (live and test) and the branch protection are not set up yet.
+- `docs/data-model.html` and `docs/` in general are missing.
+- The hosting must send `Permissions-Policy: camera=(self), microphone=(self)` for camera and microphone.
+- Joining by sound is untried on real devices; the answer of a joining iPad is still a QR code for the
+  teacher's camera.
+- One invitation admits one iPad; several join one after the other.
+- The browser checks in WebKit on Windows hang now and then; run them again.
+
+## Development server
+
+Port 5178 (`npm --prefix app run dev`); ask before starting a server.

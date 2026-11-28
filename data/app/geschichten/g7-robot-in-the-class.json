@@ -1,0 +1,336 @@
+{
+  "titel": "A=Ein Robot=Roboter in=in the=der Class=Klasse",
+  "start": "robo",
+  "szenen": [
+    {
+      "id": "robo",
+      "zeilen": [
+        { "text": "It=Es is=ist Monday=Montag morning.=Morgen. Mia,=Mia, Tom,=Tom, Lea=Lea and=und Ben=Ben are=sind at=an school.=Schule.", "bild": "🏫" },
+        { "text": "Mrs=Frau Green=Green comes=kommt into=in the=das classroom=Klassenzimmer with=mit a=einer big=großen box.=Kiste.", "bild": "📦" },
+        { "text": "The=Die class=Klasse looks=schaut at=an the=die box.=Kiste. What=Was is=ist in=in it?=es?", "bild": "👀" },
+        { "text": "In=In the=der box=Kiste is=ist a=ein robot.=Roboter. His=Sein name=Name is=ist Robo.=Robo.", "bild": "🤖" },
+        { "text": "Robo=Robo is=ist small=klein and=und white.=weiß." },
+        { "text": "He=Er has=hat two=zwei big=große blue=blaue eyes.=Augen." },
+        { "text": "On=Auf his=seinem head=Kopf is=ist a=ein green=grünes light=Licht and=und a=ein red=roter button.=Knopf.", "bild": "🔴" },
+        { "text": "Mrs=Frau Green=Green says:=sagt: “Robo=“Robo can=kann talk,=reden, read,=lesen, write=schreiben and=und sing.”=singen.”", "bild": "👩‍🏫" },
+        { "text": "Robo=Robo says:=sagt: “Beep!=“Piep! Hello,=Hallo, class!=Klasse! I=Ich like=mag school!”=Schule!”", "bild": "👋" },
+        { "text": "Lea=Lea says:=sagt: “Robo,=“Robo, you=du are=bist very=sehr cool!”=cool!”", "bild": "😎" },
+        { "text": "Then=Dann Mrs=Frau Green's=Greens phone=Handy rings.=klingelt.", "bild": "📱" },
+        { "text": "She=Sie says:=sagt: “Robo,=“Robo, please=bitte help=hilf the=der class!”=Klasse!”" },
+        { "text": "Robo=Robo says:=sagt: “Beep,=“Piep, yes,=ja, Mrs=Frau Green!”=Green!”" },
+        { "text": "Then=Dann she=sie goes=geht out=hinaus for=für ten=zehn minutes.=Minuten.", "bild": "🚪" },
+        { "text": "Robo=Robo jumps=springt on=auf Mrs=Frau Green's=Greens desk.=Pult." },
+        { "text": "Robo=Robo says:=sagt: “Beep!=“Piep! Now=Jetzt I=ich am=bin the=der teacher!”=Lehrer!”", "bild": "🤖" },
+        { "text": "Robo=Robo says:=sagt: “Beep,=“Piep, please=bitte open=öffnet your=eure books!”=Bücher!”", "bild": "📖" },
+        { "text": "The=Die class=Klasse laughs.=lacht. But=Aber Tom=Tom looks=schaut at=an his=seine homework.=Hausaufgaben.", "bild": "📓" },
+        { "text": "Oh=Oh no!=nein! His=Seine maths=Mathe homework=Hausaufgaben is=ist not=nicht done!=gemacht!", "bild": "😬" },
+        { "text": "Tom=Tom says:=sagt: “Mrs=“Frau Green=Green comes=kommt in=in ten=zehn minutes!”=Minuten!”", "bild": "⏰" }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Tom=Tom say?=sagen?",
+        "optionen": [
+          { "text": "“Robo,=“Robo, can=kannst you=du do=machen my=meine homework?”=Hausaufgaben?”", "ziel": "hausaufgaben" },
+          { "text": "“Robo,=“Robo, can=kannst you=du play=spielen music=Musik for=für us?”=uns?”", "ziel": "musik" }
+        ]
+      }
+    },
+    {
+      "id": "hausaufgaben",
+      "zeilen": [
+        { "text": "Robo=Robo says:=sagt: “Beep!=“Piep! Yes!=Ja! I=Ich love=liebe homework!”=Hausaufgaben!”", "bild": "🤖" },
+        { "text": "Tom=Tom gives=gibt Robo=Robo his=sein maths=Mathe exercise_book.=Heft.", "bild": "📓" },
+        { "text": "Robo=Robo looks=schaut at=an the=die homework.=Hausaufgaben.", "bild": "👀" },
+        { "text": "Robo=Robo writes=schreibt very=sehr fast.=schnell. Beep,=Piep, beep,=piep, beep!=piep!", "bild": "✍️" },
+        { "text": "In=In one=einer minute=Minute the=die homework=Hausaufgaben is=ist done.=gemacht." },
+        { "text": "Tom=Tom looks=schaut at=an the=die homework.=Hausaufgaben. It=Es is=ist very=sehr good!=gut!", "bild": "✅" },
+        { "text": "Tom=Tom says:=sagt: “Wow!=“Wow! Thank=Danke you,=dir, Robo!”=Robo!”", "bild": "😃" },
+        { "text": "Now=Jetzt everybody=jeder gives=gibt Robo=Robo an=ein exercise_book.=Heft.", "bild": "📚" },
+        { "text": "Now=Jetzt there=da are=sind nine=neun exercise_books=Hefte on=auf the=dem desk.=Pult." },
+        { "text": "Robo=Robo writes=schreibt and=und writes.=schreibt. Now=Jetzt his=sein head=Kopf is=ist very=sehr hot.=heiß.", "bild": "🥵" },
+        { "text": "Robo=Robo says:=sagt: “Beep,=“Piep, beep,=piep, I=ich am=bin very=sehr hot!”=heiß!”" },
+        { "text": "His=Sein light=Licht is=ist not=nicht green=grün now.=jetzt. It=Es is=ist red!=rot!", "bild": "🚨" },
+        { "text": "Mia=Mia says:=sagt: “Oh=“Oh no!=nein! Robo=Robo is=ist too=zu hot!”=heiß!”", "bild": "😟" },
+        { "text": "Lea=Lea says:=sagt: “What=“Was can=können we=wir do?”=tun?”", "bild": "🤔" }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Mia=Mia do?=tun?",
+        "optionen": [
+          { "text": "Mia=Mia opens=öffnet the=das window.=Fenster.", "ziel": "fenster" },
+          { "text": "Mia=Mia gives=gibt Robo=Robo cold=kaltes water.=Wasser.", "ziel": "wasser" }
+        ]
+      }
+    },
+    {
+      "id": "fenster",
+      "zeilen": [
+        { "text": "Mia=Mia opens=öffnet the=das window.=Fenster. Now=Jetzt it=es is=ist cold=kalt in=in the=dem classroom.=Klassenzimmer.", "bild": "🪟" },
+        { "text": "The=Der wind=Wind comes=kommt into=in the=das classroom.=Klassenzimmer.", "bild": "🌬️" },
+        { "text": "Robo=Robo is=ist not=nicht hot=heiß now.=jetzt. His=Sein light=Licht is=ist green=grün again.=wieder.", "bild": "🟢" },
+        { "text": "Robo=Robo says:=sagt: “Beep!=“Piep! So=So cool!=cool! Thank=Danke you,=dir, Mia!”=Mia!”", "bild": "😎" },
+        { "text": "Ben=Ben says:=sagt: “It=“Es is=ist very=sehr cold=kalt now!”=jetzt!”", "bild": "🥶" },
+        { "text": "Then=Dann the=die door=Tür opens.=öffnet. Mrs=Frau Green=Green is=ist here!=hier!", "bild": "🚪" },
+        { "text": "The=Die class=Klasse is=ist very=sehr quiet.=still.", "bild": "🤫" },
+        { "text": "She=Sie sees=sieht nine=neun exercise_books=Hefte on=auf the=dem desk.=Pult.", "bild": "📚" },
+        { "text": "She=Sie looks=schaut at=an the=die exercise_books.=Hefte. Then=Dann she=sie looks=schaut at=an Robo.=Robo.", "bild": "👀" },
+        { "text": "Mrs=Frau Green=Green says:=sagt: “Robo!=“Robo! What=Was is=ist this?”=dies?”", "bild": "😮" },
+        { "text": "Robo=Robo looks=schaut at=an Tom.=Tom." }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Robo=Robo say?=sagen?",
+        "optionen": [
+          { "text": "“Beep!=“Piep! I=Ich do=mache the=die homework=Hausaufgaben for=für the=die class!”=Klasse!”", "ziel": "ehrlich" },
+          { "text": "“Beep!=“Piep! This=Dies is=ist my=meine homework!”=Hausaufgaben!”", "ziel": "schueler" }
+        ]
+      }
+    },
+    {
+      "id": "ehrlich",
+      "zeilen": [
+        { "text": "Mrs=Frau Green=Green looks=schaut at=an the=die homework.=Hausaufgaben. It=Es is=ist very=sehr good.=gut.", "bild": "👩‍🏫" },
+        { "text": "Then=Dann she=sie says:=sagt: “Homework=“Hausaufgaben is=ist for=für you,=euch, not=nicht for=für Robo!”=Robo!”" },
+        { "text": "Tom=Tom says:=sagt: “Sorry,=“Entschuldigung, Mrs=Frau Green.=Green. It=Es is=ist my=meine idea.”=Idee.”", "bild": "🙋" },
+        { "text": "The=Die class=Klasse is=ist red.=rot. “Sorry,=“Entschuldigung, Mrs=Frau Green!”=Green!”", "bild": "😳" },
+        { "text": "Mrs=Frau Green=Green laughs:=lacht: “OK.=“OK. But=Aber now=jetzt Robo=Robo has=hat homework=Hausaufgaben too!”=auch!”", "bild": "😄" },
+        { "text": "Robo=Robo says:=sagt: “Beep,=“Piep, what=was is=ist my=meine homework?”=Hausaufgaben?”", "bild": "🤖" },
+        { "text": "“Robo,=“Robo, please=bitte sing=sing a=ein song=Lied for=für the=die class!”=Klasse!”" },
+        { "text": "Robo=Robo sings:=singt: “Beep,=“Piep, beep,=piep, la, la, beep!”=piep!”", "bild": "🎤" },
+        { "text": "His=Sein light=Licht is=ist green,=grün, red,=rot, green,=grün, red.=rot.", "bild": "🚨" },
+        { "text": "The=Das song=Lied is=ist very=sehr loud.=laut. Everybody=Jeder laughs.=lacht.", "bild": "🔊" },
+        { "text": "Then=Dann the=die class=Klasse sings=singt too:=auch: “Beep,=“Piep, beep,=piep, la, la!”", "bild": "🎶" },
+        { "text": "Mrs=Frau Green=Green sings=singt too.=auch." },
+        { "text": "Mrs=Frau Green=Green laughs:=lacht: “This=“Dies is=ist my=meine best=beste class!”=Klasse!”", "bild": "😂" },
+        { "text": "And=Und every=jeden Monday=Montag Robo=Robo sings=singt with=mit the=der class.=Klasse.", "bild": "🎶" }
+      ]
+    },
+    {
+      "id": "schueler",
+      "zeilen": [
+        { "text": "Mrs=Frau Green=Green laughs:=lacht: “Your=“Deine homework?=Hausaufgaben? Then=Dann you=du are=bist a=ein pupil=Schüler now!”=jetzt!”", "bild": "😄" },
+        { "text": "Robo=Robo is=ist very=sehr happy.=glücklich. “Beep!=“Piep! I=Ich am=bin a=ein pupil!”=Schüler!”", "bild": "🤖" },
+        { "text": "Mrs=Frau Green=Green gives=gibt Robo=Robo an=ein exercise_book.=Heft.", "bild": "📓" },
+        { "text": "Now=Jetzt Robo=Robo sits=sitzt with=mit Tom=Tom and=und Mia.=Mia.", "bild": "🪑" },
+        { "text": "He=Er has=hat a=ein pencil_case,=Mäppchen, a=eine bag=Tasche and=und a=ein ruler.=Lineal.", "bild": "🎒" },
+        { "text": "Robo=Robo writes=schreibt his=seinen name=Namen on=auf his=seine bag.=Tasche.", "bild": "✍️" },
+        { "text": "In=In the=der break=Pause Robo=Robo plays=spielt football=Fußball with=mit the=der class.=Klasse.", "bild": "⚽" },
+        { "text": "He=Er is=ist in=im goal.=Tor. He=Er catches=fängt every=jeden ball!=Ball!", "bild": "🥅" },
+        { "text": "Lea=Lea kicks=schießt the=den ball.=Ball. Robo=Robo catches=fängt it.=es." },
+        { "text": "Tom=Tom says:=sagt: “Robo,=“Robo, you=du are=bist a=ein super=super goalkeeper!”=Torwart!”" },
+        { "text": "Robo=Robo says:=sagt: “Beep,=“Piep, I=ich love=liebe football!”=Fußball!”", "bild": "😃" },
+        { "text": "But=Aber every=jeden day=Tag Robo=Robo has=hat homework=Hausaufgaben too.=auch.", "bild": "📓" },
+        { "text": "Robo=Robo says:=sagt: “Beep!=“Piep! Homework=Hausaufgaben is=ist not=nicht cool!”=cool!”", "bild": "😩" },
+        { "text": "Tom=Tom laughs:=lacht: “Now=“Jetzt you=du are=bist a=ein real=echter pupil,=Schüler, Robo!”=Robo!”", "bild": "😂" }
+      ]
+    },
+    {
+      "id": "wasser",
+      "zeilen": [
+        { "text": "Mia=Mia gives=gibt Robo=Robo cold=kaltes water.=Wasser. Robo=Robo drinks=trinkt it.=es.", "bild": "💧" },
+        { "text": "The=Das water=Wasser is=ist very=sehr cold.=kalt.", "bild": "🧊" },
+        { "text": "Now=Jetzt Robo=Robo is=ist not=nicht hot.=heiß. But=Aber his=sein light=Licht is=ist blue!=blau!", "bild": "🔵" },
+        { "text": "Ben=Ben says:=sagt: “Is=“Ist a=ein blue=blaues light=Licht OK?”=OK?”", "bild": "🤔" },
+        { "text": "Robo=Robo says:=sagt: “Beep,=“Piep, beep,=piep, beep!”=piep!”", "bild": "🤖" },
+        { "text": "Tom=Tom laughs:=lacht: “Robo=“Robo only=nur says=sagt beep!”=piep!”", "bild": "😂" },
+        { "text": "Mia=Mia says:=sagt: “Robo,=“Robo, what=was is=ist your=dein name?”=Name?”" },
+        { "text": "Robo=Robo says:=sagt: “Beep,=“Piep, beep,=piep, beep!”=piep!”", "bild": "🤖" },
+        { "text": "Lea=Lea says:=sagt: “Robo,=“Robo, please=bitte speak=sprich English!”=Englisch!”" },
+        { "text": "Robo=Robo says:=sagt: “Beep?=“Piep? Beep,=Piep, beep!”=piep!”", "bild": "🤷" },
+        { "text": "Oh=Oh no!=nein! Now=Jetzt Robo=Robo does=tut not=nicht speak=sprechen English!=Englisch!", "bild": "😮" },
+        { "text": "Lea=Lea has=hat an=eine idea.=Idee.", "bild": "💡" }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Lea=Lea do?=tun?",
+        "optionen": [
+          { "text": "Lea=Lea presses=drückt the=den red=roten button.=Knopf.", "ziel": "katze" },
+          { "text": "Lea=Lea gives=gibt Robo=Robo her=ihr English=Englisch book.=Buch.", "ziel": "englisch" }
+        ]
+      }
+    },
+    {
+      "id": "katze",
+      "zeilen": [
+        { "text": "Lea=Lea presses=drückt the=den red=roten button.=Knopf. Beep!=Piep!", "bild": "🔴" },
+        { "text": "Now=Jetzt Robo's=Robos light=Licht is=ist orange.=orange.", "bild": "🟠" },
+        { "text": "Robo=Robo says:=sagt: “Meow!=“Miau! Meow!”=Miau!”", "bild": "🐱" },
+        { "text": "He=Er sits=sitzt on=auf the=dem floor=Boden like=wie a=eine cat.=Katze.", "bild": "🐈" },
+        { "text": "Ben=Ben laughs:=lacht: “Robo=“Robo is=ist a=eine cat=Katze now!”=jetzt!”", "bild": "😹" },
+        { "text": "Robo=Robo jumps=springt on=auf the=das desk.=Pult. He=Er looks=schaut for=nach fish.=Fisch.", "bild": "🐟" },
+        { "text": "Tom=Tom says:=sagt: “Robo,=“Robo, there=da is=ist no=kein fish=Fisch here!”=hier!”", "bild": "😂" },
+        { "text": "Robo=Robo plays=spielt with=mit Mia's=Mias pencil.=Bleistift.", "bild": "✏️" },
+        { "text": "Then=Dann the=die door=Tür opens.=öffnet. Mrs=Frau Green=Green is=ist here.=hier.", "bild": "🚪" },
+        { "text": "She=Sie looks=schaut at=an the=den robot=Roboter on=auf the=dem desk.=Pult.", "bild": "👀" },
+        { "text": "Robo=Robo says:=sagt: “Meow!”=“Miau!” Mrs=Frau Green=Green says:=sagt: “Robo?=“Robo? Is=Ist this=dies Robo?”=Robo?”", "bild": "😮" },
+        { "text": "Lea=Lea presses=drückt the=den button=Knopf again.=wieder. Now=Jetzt the=das light=Licht is=ist green.=grün.", "bild": "🟢" },
+        { "text": "Robo=Robo says:=sagt: “Beep!=“Piep! Hello,=Hallo, Mrs=Frau Green!=Green! I=Ich am=bin Robo!”=Robo!”", "bild": "🤖" },
+        { "text": "Mrs=Frau Green=Green laughs:=lacht: “Hello,=“Hallo, Robo!=Robo! Hello,=Hallo, cat!”=Katze!”", "bild": "😄" },
+        { "text": "Now=Jetzt Robo=Robo is=ist a=eine cat=Katze every=jeden Friday.=Freitag.", "bild": "🐱" }
+      ]
+    },
+    {
+      "id": "englisch",
+      "zeilen": [
+        { "text": "Lea=Lea gives=gibt Robo=Robo her=ihr English=Englisch book.=Buch.", "bild": "📖" },
+        { "text": "She=Sie says:=sagt: “Look,=“Schau, Robo!=Robo! This=Dies is=ist an=ein apple.=Apfel. Apple!”=Apfel!”", "bild": "🍎" },
+        { "text": "Robo=Robo says:=sagt: “Beep!=“Piep! Apple!”=Apfel!”" },
+        { "text": "Then=Dann Ben=Ben says:=sagt: “This=“Dies is=ist an=ein elephant.=Elefant. Elephant!”=Elefant!”", "bild": "🐘" },
+        { "text": "Robo=Robo says:=sagt: “Beep!=“Piep! Elephant!”=Elefant!”" },
+        { "text": "Mia=Mia says:=sagt: “This=“Dies is=ist a=eine banana,=Banane, Robo.”=Robo.”", "bild": "🍌" },
+        { "text": "Robo=Robo says:=sagt: “This=“Dies is=ist a=eine banana!”=Banane!”" },
+        { "text": "Now=Jetzt the=die class=Klasse is=ist the=der teacher.=Lehrer. Robo=Robo repeats=wiederholt and=und repeats.=wiederholt.", "bild": "🧑‍🏫" },
+        { "text": "Tiger,=Tiger, lion,=Löwe, pencil,=Bleistift, ruler,=Lineal, ice_cream…=Eis…", "bild": "🐯" },
+        { "text": "Robo=Robo repeats=wiederholt every=jedes word.=Wort.", "bild": "✅" },
+        { "text": "Then=Dann Mrs=Frau Green=Green is=ist here=hier again.=wieder.", "bild": "🚪" },
+        { "text": "The=Die class=Klasse is=ist very=sehr quiet.=still.", "bild": "🤫" },
+        { "text": "Robo=Robo says:=sagt: “Beep!=“Piep! Hello,=Hallo, Mrs=Frau Green!=Green! I=Ich can=kann speak=sprechen English!”=Englisch!”", "bild": "🤖" },
+        { "text": "“The=“Die class=Klasse is=ist my=mein teacher!”=Lehrer!”" },
+        { "text": "Mrs=Frau Green=Green laughs:=lacht: “Super,=“Super, class!=Klasse! You=Ihr are=seid super=super teachers!”=Lehrer!”", "bild": "🏆" },
+        { "text": "Robo=Robo says:=sagt: “Beep,=“Piep, I=ich love=liebe English!”=Englisch!”", "bild": "❤️" }
+      ]
+    },
+    {
+      "id": "musik",
+      "zeilen": [
+        { "text": "Robo=Robo says:=sagt: “Beep!=“Piep! Yes!=Ja! I=Ich love=liebe music!”=Musik!”", "bild": "🎵" },
+        { "text": "His=Sein light=Licht is=ist pink=rosa and=und blue.=blau.", "bild": "🌈" },
+        { "text": "Robo=Robo plays=spielt music.=Musik. Boom,=Bumm, boom,=bumm, boom!=bumm!", "bild": "🔊" },
+        { "text": "Mia=Mia says:=sagt: “Robo,=“Robo, this=diese music=Musik is=ist super!”=super!”", "bild": "🎧" },
+        { "text": "The=Die music=Musik is=ist very=sehr loud.=laut. Everybody=Jeder dances.=tanzt.", "bild": "💃" },
+        { "text": "Lea=Lea says:=sagt: “I=“Ich like=mag this=dieses song!”=Lied!”", "bild": "🎶" },
+        { "text": "Robo=Robo dances=tanzt too.=auch. He=Er dances=tanzt on=auf the=dem desk!=Pult!", "bild": "🕺" },
+        { "text": "Robo=Robo jumps=springt from=von desk=Pult to=zu desk.=Pult." },
+        { "text": "Tom=Tom dances=tanzt like=wie a=ein monkey.=Affe. Mia=Mia dances=tanzt like=wie a=ein penguin.=Pinguin.", "bild": "🐒" },
+        { "text": "Tom=Tom says:=sagt: “Mia,=“Mia, you=du are=bist a=ein super=super penguin!”=Pinguin!”", "bild": "🐧" },
+        { "text": "Lea=Lea and=und Ben=Ben dance=tanzen like=wie robots.=Roboter. “Beep!=“Piep! Beep!”=Piep!”", "bild": "🤖" },
+        { "text": "Now=Jetzt everybody=jeder dances=tanzt like=wie a=ein robot.=Roboter." }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Ben=Ben do?=tun?",
+        "optionen": [
+          { "text": "Ben=Ben makes=macht a=ein video=Video of=von the=der class.=Klasse.", "ziel": "video" },
+          { "text": "Ben=Ben presses=drückt Robo's=Robos red=roten button.=Knopf.", "ziel": "fliegen" }
+        ]
+      }
+    },
+    {
+      "id": "video",
+      "zeilen": [
+        { "text": "Ben=Ben takes=nimmt his=sein phone.=Handy. He=Er makes=macht a=ein video.=Video.", "bild": "📱" },
+        { "text": "Ben=Ben says:=sagt: “Dance,=“Tanz, Robo,=Robo, dance!”=tanz!”", "bild": "💃" },
+        { "text": "Robo=Robo dances=tanzt very=sehr fast.=schnell. He=Er jumps=springt up=hoch and=und down.=runter.", "bild": "🤖" },
+        { "text": "Ben=Ben laughs:=lacht: “This=“Dies is=ist a=ein super=super video!”=Video!”", "bild": "😂" },
+        { "text": "Then=Dann the=die door=Tür opens.=öffnet. It=Es is=ist Mrs=Frau Green!=Green!", "bild": "🚪" },
+        { "text": "Robo=Robo does=tut not=nicht see=sehen her.=sie.", "bild": "🙈" },
+        { "text": "The=Die class=Klasse stands=steht very=sehr still.=still. But=Aber the=die music=Musik is=ist very=sehr loud!=laut!", "bild": "🤫" },
+        { "text": "Mrs=Frau Green=Green looks=schaut at=an the=die class.=Klasse. Then=Dann she=sie looks=schaut at=an Robo.=Robo.", "bild": "👀" },
+        { "text": "Now=Jetzt Robo=Robo stands=steht very=sehr still=still too.=auch.", "bild": "🤖" },
+        { "text": "Ben's=Bens phone=Handy is=ist in=in his=seiner hand.=Hand.", "bild": "📱" }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Mrs=Frau Green=Green do?=tun?",
+        "optionen": [
+          { "text": "Mrs=Frau Green=Green dances=tanzt too.=auch.", "ziel": "tanzen" },
+          { "text": "Mrs=Frau Green=Green says:=sagt: “Robo,=“Robo, now=jetzt we=wir have=haben maths!”=Mathe!”", "ziel": "mathe" }
+        ]
+      }
+    },
+    {
+      "id": "tanzen",
+      "zeilen": [
+        { "text": "Mrs=Frau Green=Green laughs=lacht and=und dances=tanzt too.=auch.", "bild": "💃" },
+        { "text": "Tom=Tom says:=sagt: “Mrs=“Frau Green=Green can=kann dance!”=tanzen!”", "bild": "😮" },
+        { "text": "She=Sie dances=tanzt like=wie a=eine big=große giraffe.=Giraffe.", "bild": "🦒" },
+        { "text": "Then=Dann she=sie dances=tanzt like=wie a=ein kangaroo.=Känguru.", "bild": "🦘" },
+        { "text": "Robo=Robo says:=sagt: “Beep!=“Piep! Super=Super dancing,=Tanzen, Mrs=Frau Green!”=Green!”" },
+        { "text": "Everybody=Jeder dances=tanzt with=mit Mrs=Frau Green.=Green.", "bild": "🎶" },
+        { "text": "Ben=Ben has=hat it=es all=alles on=auf video.=Video.", "bild": "📱" },
+        { "text": "Mrs=Frau Green=Green says:=sagt: “Ben!=“Ben! No=Kein video,=Video, please!”=bitte!”", "bild": "🙈" },
+        { "text": "But=Aber she=sie laughs.=lacht. “OK.=“OK. Only=Nur for=für the=die class!”=Klasse!”" },
+        { "text": "Ben=Ben says:=sagt: “OK,=“OK, Mrs=Frau Green.=Green. Only=Nur for=für the=die class.”=Klasse.”", "bild": "🤝" },
+        { "text": "Now=Jetzt every=jeder Monday=Montag is=ist dance=Tanz day=Tag in=in the=der class.=Klasse.", "bild": "🎉" },
+        { "text": "And=Und Robo=Robo is=ist the=der dance=Tanz teacher!=Lehrer!", "bild": "🕺" },
+        { "text": "Robo=Robo says:=sagt: “Beep,=“Piep, one,=eins, two,=zwei, three,=drei, dance!”=tanzt!”", "bild": "🎶" }
+      ]
+    },
+    {
+      "id": "mathe",
+      "zeilen": [
+        { "text": "Robo=Robo says:=sagt: “Beep!=“Piep! Maths?=Mathe? Yes!=Ja! Maths=Mathe with=mit music!”=Musik!”", "bild": "🔢" },
+        { "text": "Mrs=Frau Green=Green sits=sitzt and=und looks.=schaut.", "bild": "👀" },
+        { "text": "Robo=Robo plays=spielt music=Musik and=und says:=sagt: “Two=“Zwei and=und three?”=drei?”", "bild": "🎶" },
+        { "text": "The=Die class=Klasse jumps:=springt: one,=eins, two,=zwei, three,=drei, four,=vier, five!=fünf!", "bild": "🤸" },
+        { "text": "Robo=Robo counts=zählt with=mit the=der class.=Klasse." },
+        { "text": "Robo=Robo says:=sagt: “Beep!=“Piep! Yes!=Ja! It=Es is=ist five!”=fünf!”" },
+        { "text": "Then=Dann Robo=Robo says:=sagt: “Ten=“Zehn and=und ten?”=zehn?”" },
+        { "text": "Lea=Lea says:=sagt: “It=“Es is=ist twenty!”=zwanzig!”" },
+        { "text": "Tom=Tom says:=sagt: “Oh=“Oh no!=nein! Twenty=Zwanzig jumps!”=Sprünge!”", "bild": "😅" },
+        { "text": "The=Die class=Klasse jumps=springt and=und jumps.=springt. Mrs=Frau Green=Green jumps=springt too!=auch!", "bild": "🦘" },
+        { "text": "Robo=Robo counts:=zählt: “Eighteen,=“Achtzehn, nineteen,=neunzehn, twenty!”=zwanzig!”", "bild": "🔢" },
+        { "text": "Now=Jetzt everybody=jeder is=ist very=sehr tired.=müde. But=Aber everybody=jeder is=ist happy.=glücklich.", "bild": "😊" },
+        { "text": "Mrs=Frau Green=Green laughs:=lacht: “Maths=“Mathe with=mit Robo=Robo is=ist cool!”=cool!”", "bild": "😎" },
+        { "text": "Robo=Robo says:=sagt: “Beep,=“Piep, now=jetzt ten=zehn and=und ten=zehn again?”=wieder?”", "bild": "🤖" },
+        { "text": "The=Die class=Klasse laughs:=lacht: “No,=“Nein, thank=danke you,=dir, Robo!”=Robo!”", "bild": "😂" }
+      ]
+    },
+    {
+      "id": "fliegen",
+      "zeilen": [
+        { "text": "Ben=Ben presses=drückt the=den red=roten button.=Knopf. Now=Jetzt it=es is=ist very=sehr quiet.=leise.", "bild": "🔴" },
+        { "text": "Robo's=Robos light=Licht is=ist white=weiß now.=jetzt.", "bild": "⚪" },
+        { "text": "Then=Dann Robo=Robo flies=fliegt up,=hoch, up,=hoch, up!=hoch!", "bild": "🚀" },
+        { "text": "He=Er flies=fliegt over=über the=die desks.=Pulte." },
+        { "text": "Mia=Mia says:=sagt: “Wow!=“Wow! Robo=Robo can=kann fly!”=fliegen!”", "bild": "😮" },
+        { "text": "Robo=Robo says:=sagt: “Beep,=“Piep, I=ich am=bin a=ein bird!”=Vogel!”", "bild": "🐦" },
+        { "text": "Robo=Robo flies=fliegt to=zu the=dem window.=Fenster." },
+        { "text": "The=Das window=Fenster is=ist open.=offen. And=Und Robo=Robo flies=fliegt out!=hinaus!", "bild": "🪟" },
+        { "text": "Mia=Mia and=und Tom=Tom look=schauen out=hinaus of=aus the=dem window.=Fenster.", "bild": "👀" },
+        { "text": "Robo=Robo is=ist in=in the=dem school_garden.=Schulgarten.", "bild": "🌳" },
+        { "text": "Tom=Tom says:=sagt: “Oh=“Oh no!=nein! Mrs=Frau Green=Green comes=kommt in=in five=fünf minutes!”=Minuten!”", "bild": "⏰" }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Mia=Mia do?=tun?",
+        "optionen": [
+          { "text": "Mia=Mia says:=sagt: “Robo,=“Robo, please=bitte come=komm here!”=hierher!”", "ziel": "vogel" },
+          { "text": "Mia=Mia and=und Tom=Tom run=rennen into=in the=den school_garden.=Schulgarten.", "ziel": "pause" }
+        ]
+      }
+    },
+    {
+      "id": "vogel",
+      "zeilen": [
+        { "text": "Mia=Mia says:=sagt: “Robo,=“Robo, please=bitte come=komm here!”=hierher!”" },
+        { "text": "She=Sie says=sagt it=es again=wieder and=und again.=wieder.", "bild": "📣" },
+        { "text": "Robo=Robo flies=fliegt in=herein again.=wieder. He=Er sits=sitzt on=auf Mia's=Mias desk.=Pult.", "bild": "🤖" },
+        { "text": "Mia=Mia says:=sagt: “Thank=“Danke you,=dir, Robo!”=Robo!”" },
+        { "text": "Look!=Schau! On=Auf Robo's=Robos head=Kopf is=ist a=ein small=kleiner bird.=Vogel.", "bild": "🐦" },
+        { "text": "The=Der bird=Vogel sings:=singt: “Tweet,=“Piep, tweet!”=piep!”" },
+        { "text": "The=Der bird=Vogel is=ist small=klein and=und yellow.=gelb." },
+        { "text": "Robo=Robo sings=singt too:=auch: “Beep,=“Piep, beep!”=piep!”", "bild": "🎶" },
+        { "text": "Tom=Tom laughs:=lacht: “Now=“Jetzt Robo=Robo has=hat a=einen friend!”=Freund!”", "bild": "😂" },
+        { "text": "Then=Dann Mrs=Frau Green=Green comes=kommt in.=herein. She=Sie sees=sieht Robo=Robo and=und the=den bird.=Vogel.", "bild": "👩‍🏫" },
+        { "text": "She=Sie laughs:=lacht: “Robo!=“Robo! What=Was is=ist on=auf your=deinem head?”=Kopf?”" },
+        { "text": "Robo=Robo says:=sagt: “Beep!=“Piep! This=Dies is=ist my=mein bird.=Vogel. His=Sein name=Name is=ist Tweet!”", "bild": "🐤" },
+        { "text": "Mrs=Frau Green=Green says:=sagt: “Tweet,=“Tweet, you=du can=kannst stay=bleiben with=mit us!”=uns!”", "bild": "😊" },
+        { "text": "Now=Jetzt Tweet=Tweet comes=kommt to=zu school=Schule every=jeden day.=Tag.", "bild": "🏫" },
+        { "text": "He=Er sits=sitzt on=auf Robo's=Robos head=Kopf and=und sings=singt with=mit the=der class.=Klasse.", "bild": "😄" }
+      ]
+    },
+    {
+      "id": "pause",
+      "zeilen": [
+        { "text": "Mia=Mia and=und Tom=Tom run=rennen into=in the=den school_garden.=Schulgarten.", "bild": "🏃" },
+        { "text": "They=Sie look=schauen for=nach Robo.=Robo.", "bild": "🔎" },
+        { "text": "Where=Wo is=ist Robo?=Robo? There!=Da! He=Er is=ist at=an the=der school_bell!=Schulklingel!", "bild": "🔔" },
+        { "text": "Robo=Robo presses=drückt a=einen button.=Knopf. Ring, ring, ring!" },
+        { "text": "The=Die bell=Klingel is=ist very=sehr loud.=laut.", "bild": "🔊" },
+        { "text": "Now=Jetzt it=es is=ist break=Pause for=für every=jede class=Klasse in=in the=der school!=Schule!", "bild": "🎉" },
+        { "text": "Every=Jedes child=Kind runs=rennt out=hinaus and=und plays.=spielt.", "bild": "⚽" },
+        { "text": "Tom=Tom and=und Mia=Mia play=spielen football=Fußball with=mit Robo.=Robo." },
+        { "text": "Mrs=Frau Green=Green comes=kommt too.=auch. She=Sie says:=sagt: “Robo!=“Robo! Now=Jetzt we=wir have=haben maths,=Mathe, not=nicht break!”=Pause!”", "bild": "👩‍🏫" },
+        { "text": "Robo=Robo says:=sagt: “Beep!=“Piep! Sorry!=Entschuldigung! But=Aber look=schau at=an the=die children!”=Kinder!”" },
+        { "text": "All=Alle the=die children=Kinder play=spielen and=und laugh=lachen in=in the=der sun.=Sonne.", "bild": "☀️" },
+        { "text": "Mrs=Frau Green=Green looks=schaut at=an the=die children.=Kinder.", "bild": "👀" },
+        { "text": "Mrs=Frau Green=Green laughs=lacht too.=auch. “OK,=“OK, Robo.=Robo. Ten=Zehn minutes!”=Minuten!”", "bild": "😄" },
+        { "text": "Robo=Robo says:=sagt: “Beep,=“Piep, thank=danke you,=Ihnen, Mrs=Frau Green!”=Green!”", "bild": "🤖" }
+      ]
+    }
+  ]
+}

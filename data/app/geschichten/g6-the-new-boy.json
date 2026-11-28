@@ -1,0 +1,312 @@
+{
+  "titel": "The=Der New=Neue Boy=Junge",
+  "start": "neu",
+  "szenen": [
+    {
+      "id": "neu",
+      "zeilen": [
+        { "text": "It=Es is=ist Monday=Montag morning.=Morgen. Mia=Mia and=und Tom=Tom are=sind at=an school.=Schule.", "bild": "🏫" },
+        { "text": "There=Da is=ist a=ein new=neuer boy=Junge in=in the=der class.=Klasse.", "bild": "👦" },
+        { "text": "He=Er has=hat a=eine blue=blaue cap=Mütze and=und a=eine big=große bag.=Tasche.", "bild": "🧢" },
+        { "text": "Mrs=Frau Green=Green says:=sagt: “This=“Dies is=ist Oliver.=Oliver. He=Er is=ist from=aus London.”=London.”", "bild": "👩‍🏫" },
+        { "text": "Oliver=Oliver says:=sagt: “Hello,=“Hallo, I=ich am=bin Oliver.”=Oliver.”", "bild": "👋" },
+        { "text": "Oliver=Oliver speaks=spricht English.=Englisch. He=Er does=tut not=nicht speak=sprechen German.=Deutsch.", "bild": "🗣️" },
+        { "text": "Oliver=Oliver sits=sitzt with=mit Mia=Mia and=und Tom.=Tom." },
+        { "text": "In=In the=der break,=Pause, Oliver=Oliver sits=sitzt on=auf a=einer bench.=Bank. He=Er is=ist alone.=allein.", "bild": "🪑" },
+        { "text": "Oliver=Oliver looks=schaut very=sehr sad.=traurig.", "bild": "😢" },
+        { "text": "Tom=Tom says:=sagt: “We=“Wir can=können speak=sprechen English=Englisch with=mit him!”=ihm!”", "bild": "💬" },
+        { "text": "Mia=Mia and=und Tom=Tom go=gehen to=zu the=der bench.=Bank." }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Mia=Mia say?=sagen?",
+        "optionen": [
+          { "text": "“Oliver,=“Oliver, can=kannst you=du play=spielen football?”=Fußball?”", "ziel": "fussball" },
+          { "text": "“Oliver,=“Oliver, here=hier is=ist a=ein biscuit=Keks for=für you!”=dich!”", "ziel": "kekse" }
+        ]
+      }
+    },
+    {
+      "id": "fussball",
+      "zeilen": [
+        { "text": "Oliver=Oliver smiles.=lächelt. “Yes,=“Ja, I=ich can!=kann! I=Ich am=bin a=ein goalkeeper!”=Torwart!”", "bild": "😃" },
+        { "text": "Mia,=Mia, Tom=Tom and=und Oliver=Oliver go=gehen to=zu the=dem goal.=Tor.", "bild": "🥅" },
+        { "text": "Tom=Tom kicks=schießt the=den ball.=Ball. Oliver=Oliver jumps=springt and=und catches=fängt it.=es.", "bild": "⚽" },
+        { "text": "Tom=Tom kicks=schießt again.=wieder. Oliver=Oliver catches=fängt the=den ball=Ball again.=wieder." },
+        { "text": "Mia=Mia kicks=schießt the=den ball=Ball too.=auch. Oliver=Oliver catches=fängt it.=es." },
+        { "text": "Tom=Tom laughs:=lacht: “You=“Du are=bist a=ein super=super goalkeeper!”=Torwart!”" },
+        { "text": "Oliver=Oliver laughs:=lacht: “I=“Ich love=liebe football!”=Fußball!”", "bild": "😄" },
+        { "text": "Then=Dann Tom=Tom kicks=schießt the=den ball=Ball very=sehr high.=hoch." },
+        { "text": "Oliver=Oliver jumps=springt very=sehr high.=hoch. But=Aber his=seine cap=Mütze flies=fliegt away!=weg!", "bild": "🧢" },
+        { "text": "Now=Jetzt the=die cap=Mütze is=ist up=oben in=in a=einem tree.=Baum.", "bild": "🌳" },
+        { "text": "The=Der tree=Baum is=ist very=sehr big.=groß." },
+        { "text": "Oliver=Oliver says:=sagt: “Oh no!=nein! My=Meine cap!=Mütze! It=Es is=ist from=von my=meiner grandma!”=Oma!”", "bild": "😟" },
+        { "text": "Oliver=Oliver is=ist very=sehr sad.=traurig.", "bild": "😢" }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Tom=Tom do?=tun?",
+        "optionen": [
+          { "text": "Tom=Tom kicks=schießt the=den ball=Ball at=an the=die cap.=Mütze.", "ziel": "schuss" },
+          { "text": "Tom=Tom asks=fragt the=den caretaker=Hausmeister for=nach a=einer ladder.=Leiter.", "ziel": "leiter" }
+        ]
+      }
+    },
+    {
+      "id": "schuss",
+      "zeilen": [
+        { "text": "Tom=Tom says:=sagt: “Oliver,=“Oliver, I=ich can=kann help=helfen you!”=dir!”", "bild": "💪" },
+        { "text": "Tom=Tom kicks=schießt the=den ball.=Ball. It=Es flies=fliegt up,=hoch, up,=hoch, up!=hoch!", "bild": "⚽" },
+        { "text": "The=Der ball=Ball hits=trifft the=die cap.=Mütze. The=Die cap=Mütze falls=fällt down.=runter." },
+        { "text": "Oliver=Oliver jumps=springt and=und catches=fängt it.=es. Super!=Super!", "bild": "🧢" },
+        { "text": "Oliver=Oliver says:=sagt: “Thank=“Danke you,=dir, Tom!”=Tom!”" },
+        { "text": "He=Er puts=setzt the=die cap=Mütze on=auf his=seinen head.=Kopf.", "bild": "🧢" },
+        { "text": "But=Aber now=jetzt the=der ball=Ball is=ist in=in the=dem tree!=Baum!", "bild": "😮" },
+        { "text": "Tom=Tom says:=sagt: “Now=“Jetzt my=mein ball=Ball is=ist up=oben there!”=da!”" }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Oliver=Oliver do?=tun?",
+        "optionen": [
+          { "text": "Oliver=Oliver asks=fragt the=den sports=Sport teacher=Lehrer for=um help.=Hilfe.", "ziel": "trainer" },
+          { "text": "Oliver=Oliver kicks=schießt his=seinen shoe=Schuh at=an the=den ball.=Ball.", "ziel": "schuh" }
+        ]
+      }
+    },
+    {
+      "id": "trainer",
+      "zeilen": [
+        { "text": "Oliver=Oliver asks=fragt the=den sports=Sport teacher=Lehrer for=um help.=Hilfe.", "bild": "🙋" },
+        { "text": "The=Der sports=Sport teacher,=Lehrer, Mr=Herr White,=White, is=ist very=sehr tall.=groß.", "bild": "🧍" },
+        { "text": "He=Er jumps=springt and=und takes=nimmt the=den ball.=Ball." },
+        { "text": "He=Er gives=gibt Tom=Tom the=den ball.=Ball.", "bild": "⚽" },
+        { "text": "Tom=Tom says:=sagt: “Mr=“Herr White,=White, Oliver=Oliver is=ist a=ein super=super goalkeeper!”=Torwart!”" },
+        { "text": "Mr=Herr White=White says:=sagt: “Super!=“Super! Can=Kannst you=du play=spielen in=in our=unserem team?”=Team?”", "bild": "📣" },
+        { "text": "Oliver=Oliver smiles.=lächelt. “Yes,=“Ja, please!”=bitte!”" },
+        { "text": "Every=Jeden day=Tag Oliver=Oliver plays=spielt with=mit the=dem team.=Team.", "bild": "⚽" },
+        { "text": "On=Am Saturday=Samstag the=das team=Team plays=spielt a=ein big=großes match.=Spiel.", "bild": "🏟️" },
+        { "text": "Mia=Mia and=und Tom=Tom sit=sitzen with=mit Oliver's=Olivers grandma.=Oma.", "bild": "👵" },
+        { "text": "Oliver=Oliver is=ist in=im goal.=Tor. He=Er catches=fängt every=jeden ball!=Ball!", "bild": "🥅" },
+        { "text": "Mia=Mia and=und Tom=Tom shout:=rufen: “Oliver!=“Oliver! Oliver!”=Oliver!”" },
+        { "text": "The=Das team=Team wins!=gewinnt! Oliver=Oliver is=ist very=sehr happy.=glücklich.", "bild": "🏆" },
+        { "text": "Grandma=Oma says:=sagt: “Oliver,=“Oliver, you=du are=bist my=mein hero!”=Held!”", "bild": "🥰" },
+        { "text": "Oliver=Oliver says:=sagt: “I=“Ich love=liebe my=mein new=neues team!”=Team!”", "bild": "😃" }
+      ]
+    },
+    {
+      "id": "schuh",
+      "zeilen": [
+        { "text": "Oliver=Oliver kicks=schießt his=seinen shoe=Schuh at=an the=den ball.=Ball." },
+        { "text": "The=Der shoe=Schuh flies=fliegt up=hoch and=und hits=trifft the=den ball.=Ball.", "bild": "👟" },
+        { "text": "The=Der ball=Ball falls=fällt down.=runter. Tom=Tom catches=fängt it.=es." },
+        { "text": "But=Aber now=jetzt the=der shoe=Schuh is=ist in=in the=dem tree!=Baum!", "bild": "😂" },
+        { "text": "Tom=Tom laughs:=lacht: “Oliver,=“Oliver, your=dein shoe=Schuh is=ist in=in the=dem tree!”=Baum!”" },
+        { "text": "Then=Dann the=die bell=Klingel rings.=klingelt. Oliver=Oliver has=hat only=nur one=einen shoe.=Schuh.", "bild": "🔔" },
+        { "text": "He=Er hops=hüpft into=in the=das classroom=Klassenzimmer like=wie a=ein kangaroo!=Känguru!", "bild": "🦘" },
+        { "text": "Mia=Mia and=und Tom=Tom jump=springen too.=auch." },
+        { "text": "Mrs=Frau Green=Green says:=sagt: “Oliver!=“Oliver! Where=Wo is=ist your=dein shoe?”=Schuh?”", "bild": "👩‍🏫" },
+        { "text": "Oliver=Oliver says:=sagt: “It=“Es is=ist in=in a=einem tree!”=Baum!”" },
+        { "text": "The=Die class=Klasse laughs.=lacht. Mrs=Frau Green=Green laughs=lacht too.=auch." },
+        { "text": "Oliver=Oliver laughs=lacht too:=auch: “I=“Ich like=mag this=diese school!”=Schule!”", "bild": "😄" },
+        { "text": "After=Nach school=Schule the=der caretaker,=Hausmeister, Mr=Herr Brown, comes=kommt with=mit a=einer ladder.=Leiter.", "bild": "🪜" },
+        { "text": "He=Er climbs=klettert up=hoch and=und takes=nimmt the=den shoe.=Schuh.", "bild": "👟" },
+        { "text": "Oliver=Oliver says:=sagt: “Thank=“Danke you,=Ihnen, Mr=Herr Brown!”=Brown!”", "bild": "😊" }
+      ]
+    },
+    {
+      "id": "leiter",
+      "zeilen": [
+        { "text": "Tom=Tom runs=rennt to=zu the=dem caretaker,=Hausmeister, Mr=Herr Brown.", "bild": "🏃" },
+        { "text": "Tom=Tom asks=fragt the=den caretaker=Hausmeister for=nach a=einer ladder.=Leiter." },
+        { "text": "Mr=Herr Brown comes=kommt with=mit a=einer big=großen ladder.=Leiter.", "bild": "🪜" },
+        { "text": "He=Er climbs=klettert up.=hoch. But=Aber look!=schau!" },
+        { "text": "Mia,=Mia, Tom=Tom and=und Oliver=Oliver look=schauen up.=hoch.", "bild": "👀" },
+        { "text": "A=Ein small=kleiner bird=Vogel sits=sitzt in=in Oliver's=Olivers cap!=Mütze!", "bild": "🐦" },
+        { "text": "The=Der bird=Vogel sings.=singt. It=Es likes=mag the=die cap!=Mütze!" },
+        { "text": "Oliver=Oliver says:=sagt: “Oh,=“Oh, the=der bird=Vogel is=ist very=sehr small!”=klein!”", "bild": "🥰" }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Oliver=Oliver say?=sagen?",
+        "optionen": [
+          { "text": "“The=“Der bird=Vogel can=kann have=haben my=meine cap!”=Mütze!”", "ziel": "nest" },
+          { "text": "“Mr=“Herr Brown,=Brown, my=meine cap,=Mütze, please!”=bitte!”", "ziel": "drachen" }
+        ]
+      }
+    },
+    {
+      "id": "nest",
+      "zeilen": [
+        { "text": "Mr=Herr Brown laughs=lacht and=und climbs=klettert down.=runter." },
+        { "text": "Mr=Herr Brown says:=sagt: “Oliver,=“Oliver, you=du are=bist very=sehr nice!”=nett!”", "bild": "👍" },
+        { "text": "Now=Jetzt the=die cap=Mütze is=ist a=ein nest.=Nest.", "bild": "🌳" },
+        { "text": "The=Der bird=Vogel sits=sitzt in=in the=der cap=Mütze every=jeden day.=Tag.", "bild": "🐦" },
+        { "text": "One=Eines day=Tages there=da are=sind three=drei eggs=Eier in=in the=der cap.=Mütze.", "bild": "🥚" },
+        { "text": "Then=Dann three=drei baby=Baby birds=Vögel sing:=singen: “Tweet,=“Piep, tweet!”=piep!”", "bild": "🐣" },
+        { "text": "The=Die baby=Baby birds=Vögel are=sind very=sehr hungry.=hungrig." },
+        { "text": "Mia=Mia says:=sagt: “They=“Sie are=sind very=sehr small=klein and=und very=sehr loud!”=laut!”", "bild": "😄" },
+        { "text": "Every=Jeden day=Tag Mia,=Mia, Tom=Tom and=und Oliver=Oliver look=schauen at=an the=die birds.=Vögel." },
+        { "text": "Oliver's=Olivers grandma=Oma hears=hört the=die story.=Geschichte. She=Sie laughs.=lacht.", "bild": "👵" },
+        { "text": "She=Sie makes=macht a=eine new=neue cap=Mütze for=für Oliver.=Oliver.", "bild": "🧶" },
+        { "text": "The=Die new=neue cap=Mütze is=ist blue=blau and=und green.=grün.", "bild": "🧢" },
+        { "text": "On=Auf the=der new=neuen cap=Mütze is=ist a=ein small=kleiner bird!=Vogel!" },
+        { "text": "Oliver=Oliver laughs:=lacht: “Now=“Jetzt I=ich have=habe a=eine bird=Vogel cap!”=Mütze!”", "bild": "😄" },
+        { "text": "Oliver=Oliver comes=kommt to=zu school=Schule in=in his=seiner bird=Vogel cap.=Mütze.", "bild": "🏫" }
+      ]
+    },
+    {
+      "id": "drachen",
+      "zeilen": [
+        { "text": "Mr=Herr Brown says:=sagt: “Sorry,=“Entschuldigung, bird!”=Vogel!” The=Der bird=Vogel flies=fliegt away.=weg.", "bild": "🐦" },
+        { "text": "The=Der bird=Vogel sits=sitzt in=in a=einem small=kleinen tree.=Baum.", "bild": "🌿" },
+        { "text": "Mr=Herr Brown takes=nimmt the=die cap.=Mütze. He=Er throws=wirft it=es down.=runter.", "bild": "🧢" },
+        { "text": "Oliver=Oliver jumps=springt and=und catches=fängt it.=es. Super=Super goalkeeper!=Torwart!" },
+        { "text": "Oliver=Oliver says:=sagt: “Thank=“Danke you,=Ihnen, Mr=Herr Brown!”=Brown!”", "bild": "😊" },
+        { "text": "Then=Dann Mr=Herr Brown sees=sieht an=einen old=alten kite=Drachen in=in the=dem tree.=Baum.", "bild": "🪁" },
+        { "text": "He=Er gives=gibt Oliver=Oliver the=den kite.=Drachen. “For=“Für you!”=dich!”" },
+        { "text": "The=Der kite=Drachen is=ist red=rot and=und yellow.=gelb." },
+        { "text": "After=Nach school=Schule Mia,=Mia, Tom=Tom and=und Oliver=Oliver go=gehen to=zu the=dem park.=Park.", "bild": "🌳" },
+        { "text": "Oliver=Oliver runs=rennt with=mit the=dem kite.=Drachen.", "bild": "🏃" },
+        { "text": "It=Es is=ist very=sehr windy.=windig. The=Der kite=Drachen flies=fliegt very=sehr high!=hoch!", "bild": "🌬️" },
+        { "text": "Now=Jetzt the=der kite=Drachen is=ist very=sehr small=klein in=in the=dem sky.=Himmel.", "bild": "🪁" },
+        { "text": "Oliver=Oliver laughs:=lacht: “Look!=“Schau! It=Es flies=fliegt to=nach London!”" },
+        { "text": "Mia=Mia and=und Tom=Tom laugh=lachen too.=auch. What=Was a=ein day!=Tag!" }
+      ]
+    },
+    {
+      "id": "kekse",
+      "zeilen": [
+        { "text": "Mia=Mia gives=gibt Oliver=Oliver a=einen biscuit.=Keks." },
+        { "text": "Oliver=Oliver takes=nimmt the=den biscuit.=Keks. “Thank=“Danke you!”=dir!”", "bild": "🍪" },
+        { "text": "Oliver=Oliver says:=sagt: “It=“Es is=ist very=sehr good!”=gut!”", "bild": "😋" },
+        { "text": "Then=Dann he=er opens=öffnet his=seine bag.=Tasche. He=Er has=hat English=englische biscuits=Kekse too.=auch.", "bild": "🎒" },
+        { "text": "Tom=Tom looks=schaut at=an the=die biscuits.=Kekse." },
+        { "text": "Tom=Tom eats=isst four=vier English=englische biscuits!=Kekse!", "bild": "😋" },
+        { "text": "One,=Eins, two,=zwei, three,=drei, four=vier biscuits!=Kekse!" },
+        { "text": "Mia=Mia laughs:=lacht: “Tom,=“Tom, you=du are=bist a=ein biscuit=Keks monster!”=Monster!”" },
+        { "text": "But=Aber Oliver=Oliver says:=sagt: “Oh no!=nein! The=Die biscuits=Kekse are=sind for=für my=meine grandma!”=Oma!”", "bild": "😟" },
+        { "text": "“It=“Es is=ist her=ihr birthday=Geburtstag today!”=heute!” says=sagt Oliver.=Oliver.", "bild": "🎂" },
+        { "text": "Tom=Tom is=ist red.=rot. “Sorry,=“Entschuldigung, Oliver!”=Oliver!”" },
+        { "text": "Oliver=Oliver says:=sagt: “It=“Es is=ist OK,=OK, Tom.”=Tom.”", "bild": "🙂" }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Mia=Mia say?=sagen?",
+        "optionen": [
+          { "text": "“We=“Wir can=können make=machen new=neue biscuits!”=Kekse!”", "ziel": "backen" },
+          { "text": "“We=“Wir can=können sing=singen for=für your=deine grandma!”=Oma!”", "ziel": "singen" }
+        ]
+      }
+    },
+    {
+      "id": "backen",
+      "zeilen": [
+        { "text": "After=Nach school=Schule they=sie go=gehen to=zu Tom's=Toms house.=Haus.", "bild": "🏠" },
+        { "text": "Tom's=Toms mum=Mama is=ist in=in the=der kitchen.=Küche.", "bild": "👩" },
+        { "text": "Tom's=Toms mum=Mama says:=sagt: “Biscuits?=“Kekse? Yes!=Ja! I=Ich can=kann help=helfen you!”=euch!”" },
+        { "text": "They=Sie have=haben milk,=Milch, eggs=Eier and=und chocolate.=Schokolade.", "bild": "🥛" },
+        { "text": "They=Sie make=machen biscuits=Kekse in=in the=der kitchen.=Küche.", "bild": "🍳" },
+        { "text": "Mia=Mia and=und Oliver=Oliver make=machen star=Stern biscuits.=Kekse.", "bild": "⭐" },
+        { "text": "And=Und Tom?=Tom? Tom=Tom does=tut not=nicht eat=essen a=einen biscuit!=Keks!", "bild": "😇" },
+        { "text": "Tom's=Toms mum=Mama laughs:=lacht: “Tom,=“Tom, you=du are=bist a=ein good=guter boy!”=Junge!”", "bild": "😄" }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Tom=Tom make?=machen?",
+        "optionen": [
+          { "text": "Tom=Tom makes=macht heart=Herz biscuits.=Kekse.", "ziel": "herzen" },
+          { "text": "Tom=Tom makes=macht football=Fußball biscuits.=Kekse.", "ziel": "fussballkekse" }
+        ]
+      }
+    },
+    {
+      "id": "herzen",
+      "zeilen": [
+        { "text": "The=Die heart=Herz biscuits=Kekse are=sind red=rot and=und very=sehr nice.=schön.", "bild": "❤️" },
+        { "text": "Tom=Tom puts=legt the=die biscuits=Kekse in=in a=eine box.=Kiste.", "bild": "📦" },
+        { "text": "Then=Dann they=sie go=gehen to=zu Oliver's=Olivers house.=Haus.", "bild": "🏡" },
+        { "text": "Grandma=Oma opens=öffnet the=die door.=Tür." },
+        { "text": "She=Sie is=ist small=klein and=und very=sehr nice.=nett.", "bild": "👵" },
+        { "text": "Mia=Mia and=und Tom=Tom say:=sagen: “Happy=“Fröhlichen birthday!”=Geburtstag!”", "bild": "🎉" },
+        { "text": "Tom=Tom gives=gibt Grandma=Oma the=die biscuits.=Kekse." },
+        { "text": "Grandma=Oma opens=öffnet the=die box=Kiste and=und laughs.=lacht.", "bild": "📦" },
+        { "text": "She=Sie says:=sagt: “I=“Ich love=liebe heart=Herz biscuits!”=Kekse!”", "bild": "❤️" },
+        { "text": "Grandma=Oma is=ist very=sehr happy.=glücklich. She=Sie makes=macht tea=Tee for=für everybody.=jeden.", "bild": "☕" },
+        { "text": "Oliver=Oliver says:=sagt: “Thank=“Danke you,=euch, Mia=Mia and=und Tom!”=Tom!”", "bild": "🤗" },
+        { "text": "Tom=Tom says:=sagt: “Sorry,=“Entschuldigung, Grandma.=Oma. I=Ich am=bin the=das biscuit=Keks monster.”=Monster.”" },
+        { "text": "Grandma=Oma laughs:=lacht: “Then=“Dann you=du are=bist a=ein very=sehr nice=nettes monster!”=Monster!”", "bild": "😂" },
+        { "text": "Now=Jetzt everybody=jeder eats=isst heart=Herz biscuits=Kekse with=mit tea.=Tee.", "bild": "🍪" }
+      ]
+    },
+    {
+      "id": "fussballkekse",
+      "zeilen": [
+        { "text": "Every=Jeder biscuit=Keks is=ist a=ein small=kleiner football.=Fußball.", "bild": "⚽" },
+        { "text": "The=Die biscuits=Kekse are=sind black=schwarz and=und white.=weiß." },
+        { "text": "Then=Dann they=sie go=gehen to=zu Oliver's=Olivers house.=Haus." },
+        { "text": "Grandma=Oma is=ist in=in the=dem garden.=Garten.", "bild": "👵" },
+        { "text": "She=Sie has=hat a=einen ball.=Ball." },
+        { "text": "Tom=Tom says:=sagt: “Happy=“Fröhlichen birthday!=Geburtstag! Here=Hier are=sind football=Fußball biscuits!”=Kekse!”", "bild": "🎉" },
+        { "text": "Grandma=Oma laughs:=lacht: “Football?=“Fußball? I=Ich love=liebe football!”=Fußball!”" },
+        { "text": "Mia=Mia says:=sagt: “Grandma,=“Oma, can=kannst you=du play=spielen football?”=Fußball?”" },
+        { "text": "Then=Dann Grandma=Oma stands=steht in=in a=einem small=kleinen goal.=Tor.", "bild": "🥅" },
+        { "text": "Tom=Tom kicks.=schießt. Mia=Mia kicks.=schießt. Oliver=Oliver kicks.=schießt." },
+        { "text": "Grandma=Oma catches=fängt every=jeden ball!=Ball!", "bild": "🙌" },
+        { "text": "Tom=Tom says:=sagt: “Grandma,=“Oma, you=du are=bist very=sehr good!”=gut!”", "bild": "😮" },
+        { "text": "Oliver=Oliver laughs:=lacht: “My=“Meine grandma=Oma is=ist a=eine super=super goalkeeper!”=Torwartin!”" },
+        { "text": "Now=Jetzt they=sie eat=essen football=Fußball biscuits=Kekse in=in the=dem garden.=Garten.", "bild": "🍪" },
+        { "text": "Grandma=Oma says:=sagt: “Football=“Fußball biscuits=Kekse are=sind the=die best!”=besten!”", "bild": "😋" }
+      ]
+    },
+    {
+      "id": "singen",
+      "zeilen": [
+        { "text": "In=In the=der English=Englisch lesson=Stunde Mia=Mia has=hat an=eine idea.=Idee.", "bild": "💡" },
+        { "text": "Mia=Mia asks=fragt Mrs=Frau Green:=Green: “Can=“Kann the=die class=Klasse sing=singen for=für Oliver's=Olivers grandma?”=Oma?”", "bild": "🙋" },
+        { "text": "Mrs=Frau Green=Green laughs:=lacht: “Yes!=“Ja! Super!”=Super!”" },
+        { "text": "Oliver=Oliver is=ist very=sehr happy.=glücklich.", "bild": "😊" },
+        { "text": "The=Die class=Klasse sings=singt “Happy=“Fröhlichen birthday”=Geburtstag” again=wieder and=und again.=wieder.", "bild": "🎶" },
+        { "text": "The=Das song=Lied is=ist very=sehr nice.=schön." },
+        { "text": "Tom=Tom sings=singt very=sehr loud.=laut. Oliver=Oliver laughs.=lacht." },
+        { "text": "Mrs=Frau Green=Green says:=sagt: “Tom,=“Tom, not=nicht so=so loud,=laut, please!”=bitte!”", "bild": "🙉" }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Mrs=Frau Green=Green say?=sagen?",
+        "optionen": [
+          { "text": "“We=“Wir can=können make=machen a=ein video!”=Video!”", "ziel": "video" },
+          { "text": "“We=“Wir can=können sing=singen at=an Oliver's=Olivers house!”=Haus!”", "ziel": "konzert" }
+        ]
+      }
+    },
+    {
+      "id": "video",
+      "zeilen": [
+        { "text": "Mrs=Frau Green=Green takes=nimmt her=ihr phone.=Handy. She=Sie makes=macht a=ein video.=Video.", "bild": "📱" },
+        { "text": "The=Die class=Klasse sings:=singt: “Happy=“Fröhlichen birthday,=Geburtstag, Grandma!”=Oma!”" },
+        { "text": "Tom=Tom sings=singt very=sehr loud=laut again.=wieder.", "bild": "🎤" },
+        { "text": "Oliver=Oliver sends=schickt the=das video=Video to=zu his=seiner grandma.=Oma.", "bild": "📲" },
+        { "text": "Grandma=Oma sees=sieht the=das video.=Video. She=Sie laughs=lacht and=und cries.=weint.", "bild": "🥲" },
+        { "text": "On=Am Friday=Freitag Grandma=Oma comes=kommt to=zu the=der school.=Schule.", "bild": "🏫" },
+        { "text": "She=Sie comes=kommt into=in the=das classroom.=Klassenzimmer.", "bild": "🚪" },
+        { "text": "She=Sie has=hat a=eine very=sehr big=große box.=Kiste.", "bild": "📦" },
+        { "text": "In=In the=der box=Kiste are=sind English=englische biscuits=Kekse for=für everybody!=jeden!" },
+        { "text": "Grandma=Oma says:=sagt: “Thank=“Danke you=euch for=für the=das song!”=Lied!”" },
+        { "text": "She=Sie says:=sagt: “And=“Und who=wer is=ist the=der loud=laute boy?”=Junge?”", "bild": "😂" },
+        { "text": "Tom=Tom says:=sagt: “I=“Ich am=bin the=der loud=laute boy!”=Junge!”", "bild": "😳" },
+        { "text": "Tom=Tom eats=isst five=fünf biscuits.=Kekse. Everybody=Jeder laughs.=lacht." }
+      ]
+    },
+    {
+      "id": "konzert",
+      "zeilen": [
+        { "text": "After=Nach school=Schule the=die class=Klasse goes=geht to=zu Oliver's=Olivers house.=Haus." },
+        { "text": "Mrs=Frau Green=Green comes=kommt too.=auch." },
+        { "text": "They=Sie have=haben a=einen big=großen cake=Kuchen for=für Grandma.=Oma.", "bild": "🎂" },
+        { "text": "Oliver=Oliver rings=klingelt the=die bell.=Klingel. Grandma=Oma opens=öffnet the=die door.=Tür.", "bild": "🚪" },
+        { "text": "Grandma=Oma says:=sagt: “Oliver,=“Oliver, who=wer are=sind your=deine friends?”=Freunde?”", "bild": "😮" },
+        { "text": "Then=Dann the=die class=Klasse sings=singt very=sehr loud:=laut: “Happy=“Fröhlichen birthday!”=Geburtstag!”", "bild": "🎶" },
+        { "text": "The=Die neighbours=Nachbarn come=kommen out.=heraus. They=Sie sing=singen too!=auch!", "bild": "🏘️" },
+        { "text": "A=Ein dog=Hund sings=singt too:=auch: “Woof!=“Wuff! Woof!”=Wuff!”", "bild": "🐶" },
+        { "text": "Tom=Tom laughs:=lacht: “The=“Der dog=Hund sings=singt with=mit us!”=uns!”", "bild": "😂" },
+        { "text": "Grandma=Oma laughs=lacht and=und laughs.=lacht." },
+        { "text": "She=Sie says:=sagt: “This=“Dies is=ist my=mein best=bester birthday!”=Geburtstag!”", "bild": "🎂" },
+        { "text": "Then=Dann everybody=jeder eats=isst cake=Kuchen in=in the=dem garden.=Garten.", "bild": "🍰" },
+        { "text": "Oliver=Oliver says:=sagt: “I=“Ich have=habe a=eine super=super class!”=Klasse!”", "bild": "😃" }
+      ]
+    }
+  ]
+}

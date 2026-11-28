@@ -1,0 +1,265 @@
+{
+  "titel": "After=Nach school=Schule",
+  "rollen": { "A": "🐯", "B": "🐨" },
+  "start": "start",
+  "schritte": [
+    {
+      "id": "start",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Hi!=Hi! What=Was do=tust you=du do=tun after=nach school?=Schule?", "ziel": "nachher" },
+        { "text": "Do=Tust you=du want=wollen to=zu play=spielen football?=Fußball?", "ziel": "fussball" },
+        { "text": "Let's=Lass_uns go=gehen to=zu the=dem zoo!=Zoo!", "ziel": "zoo" }
+      ]
+    },
+    {
+      "id": "nachher",
+      "rolle": "B",
+      "optionen": [
+        { "text": "I=Ich do=tue my=meine homework.=Hausaufgaben. And=Und you?=du?", "ziel": "hausaufgaben" },
+        { "text": "Nothing.=Nichts. I=Ich am=bin bored.=gelangweilt.", "ziel": "bored" }
+      ]
+    },
+    {
+      "id": "fussball",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes!=Ja! Where=Wo and=und when?=wann?", "ziel": "wo-wann" },
+        { "text": "No.=Nein. Can=Können we=wir go=gehen to=zu the=dem cinema?=Kino?", "ziel": "kino" }
+      ]
+    },
+    {
+      "id": "zoo",
+      "rolle": "B",
+      "optionen": [
+        { "text": "So=So cool!=cool! When?=Wann?", "ziel": "wann" },
+        { "text": "The=Der zoo?=Zoo? No,=Nein, it=es is=ist cold.=kalt.", "ziel": "kalt" }
+      ]
+    },
+    {
+      "id": "hausaufgaben",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Me=Mir too!=auch! And=Und then=dann football?=Fußball?", "ziel": "dann" },
+        { "text": "I=Ich go=gehe to=zu the=dem park.=Park. Come=Komm with=mit me!=mir!", "ziel": "park" }
+      ]
+    },
+    {
+      "id": "bored",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Let's=Lass_uns go=gehen to=zu the=dem zoo!=Zoo!", "ziel": "zoo" },
+        { "text": "Do=Tust you=du want=wollen to=zu play=spielen football?=Fußball?", "ziel": "fussball" }
+      ]
+    },
+    {
+      "id": "wo-wann",
+      "rolle": "A",
+      "optionen": [
+        { "text": "In=In the=dem park,=Park, at=an four.=vier.", "ziel": "zeit" },
+        { "text": "At=An school,=Schule, now!=jetzt!", "ziel": "jetzt" }
+      ]
+    },
+    {
+      "id": "wann",
+      "rolle": "A",
+      "optionen": [
+        { "text": "At=An four?=vier?", "ziel": "zeit" },
+        { "text": "Now!=Jetzt! My=Meine mum=Mama has=hat a=ein car.=Auto.", "ziel": "jetzt" }
+      ]
+    },
+    {
+      "id": "kino",
+      "rolle": "A",
+      "optionen": [
+        { "text": "OK!=OK! At=An four?=vier?", "ziel": "zeit" },
+        { "text": "The=Das cinema?=Kino? I=Ich have=habe no=kein money.=Geld.", "ziel": "geld" }
+      ]
+    },
+    {
+      "id": "kalt",
+      "rolle": "A",
+      "optionen": [
+        { "text": "OK.=OK. Let's=Lass_uns go=gehen to=zu the=dem cinema!=Kino!", "ziel": "kino-b" },
+        { "text": "It=Es is=ist not=nicht cold!=kalt! Look,=Schau, the=die sun!=Sonne!", "ziel": "sonne" }
+      ]
+    },
+    {
+      "id": "dann",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes!=Ja! Where=Wo and=und when?=wann?", "ziel": "wo-wann" },
+        { "text": "No,=Nein, I=ich am=bin tired.=müde. Sorry!=Entschuldigung!", "ziel": "schade" }
+      ]
+    },
+    {
+      "id": "park",
+      "rolle": "B",
+      "optionen": [
+        { "text": "So=So cool!=cool! When?=Wann?", "ziel": "wann" },
+        { "text": "Sorry,=Entschuldigung, I=ich have=habe homework.=Hausaufgaben.", "ziel": "schade" }
+      ]
+    },
+    {
+      "id": "zeit",
+      "rolle": "B",
+      "optionen": [
+        { "text": "OK!=OK! See=Sehe you=dich at=an four!=vier!", "ziel": "bis-dann" },
+        { "text": "Four?=Vier? Sorry,=Entschuldigung, at=an five?=fünf?", "ziel": "fuenf" },
+        { "text": "Sorry,=Entschuldigung, I=ich visit=besuche my=meine grandma.=Oma.", "ziel": "schade" }
+      ]
+    },
+    {
+      "id": "jetzt",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Now?=Jetzt? OK,=OK, let's=lass_uns go!=gehen!", "ziel": "los" },
+        { "text": "Now?=Jetzt? No,=Nein, I=ich am=bin hungry.=hungrig.", "ziel": "hunger" }
+      ]
+    },
+    {
+      "id": "geld",
+      "rolle": "B",
+      "optionen": [
+        { "text": "No=Kein problem!=Problem! My=Mein dad=Papa has=hat money.=Geld.", "ziel": "papa" },
+        { "text": "Oh!=Oh! Then=Dann football=Fußball in=in the=dem park?=Park?", "ziel": "vorschlag" }
+      ]
+    },
+    {
+      "id": "kino-b",
+      "rolle": "B",
+      "optionen": [
+        { "text": "So=So cool!=cool! When?=Wann?", "ziel": "wann" },
+        { "text": "So=So cool!=cool! Let's=Lass_uns go=gehen now!=jetzt!", "ziel": "los" }
+      ]
+    },
+    {
+      "id": "sonne",
+      "rolle": "B",
+      "optionen": [
+        { "text": "OK,=OK, OK!=OK! When?=Wann?", "ziel": "wann" },
+        { "text": "Ha=Ha ha!=ha! OK,=OK, let's=lass_uns go!=gehen!", "ziel": "los" }
+      ]
+    },
+    {
+      "id": "bis-dann",
+      "rolle": "A",
+      "optionen": [
+        { "text": "See=Sehe you!=dich! Bye!=Tschüss!", "ziel": "tschuess" },
+        { "text": "So=So cool!=cool! Bring=Bring a=einen ball!=Ball!", "ziel": "ball" }
+      ]
+    },
+    {
+      "id": "fuenf",
+      "rolle": "A",
+      "optionen": [
+        { "text": "OK,=OK, at=an five.=fünf. See=Sehe you!=dich!", "ziel": "tschuess" },
+        { "text": "OK,=OK, at=an five.=fünf. And=Und then=dann pizza?=Pizza?", "ziel": "pizza" }
+      ]
+    },
+    {
+      "id": "schade",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Oh=Oh no!=nein! OK,=OK, bye!=tschüss!", "ziel": "tschuess" },
+        { "text": "OK.=OK. Can=Können we=wir play=spielen tomorrow?=morgen?", "ziel": "morgen" }
+      ]
+    },
+    {
+      "id": "los",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yes!=Ja! Let's=Lass_uns run!=rennen!", "ziel": "rennen" },
+        { "text": "Wait!=Warte! Where=Wo is=ist my=meine bag?=Tasche?", "ziel": "tasche" }
+      ]
+    },
+    {
+      "id": "hunger",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Me=Mir too!=auch! Let's=Lass_uns eat=essen ice_cream!=Eis!", "ziel": "eis" },
+        { "text": "Here,=Hier, a=eine banana!=Banane! Now=Jetzt let's=lass_uns go!=gehen!", "ziel": "banane" }
+      ]
+    },
+    {
+      "id": "papa",
+      "rolle": "A",
+      "optionen": [
+        { "text": "So=So cool!=cool! At=An four?=vier?", "ziel": "zeit" },
+        { "text": "So=So cool!=cool! Let's=Lass_uns go=gehen now!=jetzt!", "ziel": "jetzt" }
+      ]
+    },
+    {
+      "id": "vorschlag",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yes!=Ja! At=An four?=vier?", "ziel": "zeit" },
+        { "text": "Yes!=Ja! Let's=Lass_uns go=gehen now!=jetzt!", "ziel": "jetzt" }
+      ]
+    },
+    {
+      "id": "tschuess",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Bye!=Tschüss!" },
+        { "text": "See=Sehe you!=dich!" }
+      ]
+    },
+    {
+      "id": "ball",
+      "rolle": "B",
+      "optionen": [
+        { "text": "OK!=OK! See=Sehe you!=dich!" },
+        { "text": "A=Einen ball?=Ball? I=Ich have=habe two!=zwei!" }
+      ]
+    },
+    {
+      "id": "pizza",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes!=Ja! I=Ich like=mag pizza!=Pizza!" },
+        { "text": "Pizza?=Pizza? No,=Nein, ice_cream!=Eis!" }
+      ]
+    },
+    {
+      "id": "morgen",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes!=Ja! See=Sehe you=dich tomorrow!=morgen!" },
+        { "text": "Tomorrow?=Morgen? Yes,=Ja, at=an four!=vier!" }
+      ]
+    },
+    {
+      "id": "rennen",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! I=Ich am=bin first!=Erster!" },
+        { "text": "Wait=Warte for=auf me!=mich!" }
+      ]
+    },
+    {
+      "id": "tasche",
+      "rolle": "B",
+      "optionen": [
+        { "text": "It=Es is=ist on=auf your=deinem chair!=Stuhl!" },
+        { "text": "Here=Hier you=du are!=bist!" }
+      ]
+    },
+    {
+      "id": "eis",
+      "rolle": "B",
+      "optionen": [
+        { "text": "So=So cool!=cool! I=Ich like=mag ice_cream!=Eis!" },
+        { "text": "Yes!=Ja! And=Und then=dann football!=Fußball!" }
+      ]
+    },
+    {
+      "id": "banane",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Thank=Danke you!=dir! OK,=OK, let's=lass_uns go!=gehen!" },
+        { "text": "Yum!=Lecker! You=Du are=bist cool!=cool!" }
+      ]
+    }
+  ]
+}

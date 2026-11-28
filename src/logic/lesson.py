@@ -1,0 +1,153 @@
+"""Lesson data rules: validation and helpers. Pure — no HTML, no file I/O."""
+
+from src.logic.abc import validate_abc
+from src.logic.decode import contains_phrase, english, parse_decoded
+
+# Section name -> lesson key it needs.
+SECTION_REQUIREMENTS = {
+    "story": "story",
+    "cards": "story",
+    "abc_list": "vocab",
+    "abc_blank": "abcBlank",
+}
+
+# What the renderer of a section reads beyond that: section -> (lesson key, fields it needs).
+SECTION_FIELDS = {
+    "abc_blank": ("abcBlank", ("title", "topic", "subtitle")),
+}
+
+
+def duplicate_errors(docs: list[dict]) -> list[str]:
+    """`id` and `file` must be unique: a second `file` would overwrite the first sheet."""
+    errors = []
+    for key in ("id", "file"):
+        seen = set()
+        for doc in docs:
+            value = doc.get(key)
+            if value and value in seen:
+                errors.append(f"two documents share the {key} '{value}'")
+            seen.add(value)
+    return errors
+
+
+def _missing_fields(lesson: dict) -> list[str]:
+    errors = []
+    for section, (key, fields) in SECTION_FIELDS.items():
+        value = lesson.get(key)
+        if section in lesson.get("sections", []) and isinstance(value, dict):
+            errors += [f"{key}: needs '{k}'" for k in fields if value.get(k) is None]
+    return errors
+
+
+def resolve_vocab(doc: dict, store: dict[str, dict]) -> dict:
+    """Replace a vocab reference ("START" or a list of ids) by the items of those sets.
+
+    Each item is copied and tagged with its set's `label` and `color`.
+    Raises KeyError for an unknown set id.
+    """
+    ref = doc.get("vocab")
+    if ref is None or (isinstance(ref, list) and all(isinstance(x, dict) for x in ref)):
+        return doc
+    ids = [ref] if isinstance(ref, str) else ref
+    items = []
+    for set_id in ids:
+        vocab_set = store[set_id]
+        items += [dict(item, set=vocab_set["label"], setColor=vocab_set["color"]) for item in vocab_set["items"]]
+    return dict(doc, vocab=items, source=doc.get("source") or " + ".join(store[i]["source"] for i in ids))
+
+
+def turn_labels(story: dict) -> list[int | None]:
+    """Turn-taking numbering: each non-chorus line gets the next turn number,
+    chorus lines (read by everyone) get None. Without `chorusRoles` the story has no turns."""
+    if "chorusRoles" not in story:
+        return [None] * len(story["lines"])
+    chorus = set(story["chorusRoles"])
+    labels, turn = [], 0
+    for line in story["lines"]:
+        if line["role"] in chorus:
+            labels.append(None)
+        else:
+            turn += 1
+            labels.append(turn)
+    return labels
+
+
+def story_english(story: dict) -> str:
+    return " ".join(english(parse_decoded(line["text"])) for line in story["lines"])
+
+
+def chunk(items: list, size: int) -> list[list]:
+    if size < 1:
+        raise ValueError("chunk size must be >= 1")
+    return [items[i : i + size] for i in range(0, len(items), size)]
+
+
+def validate_lesson(lesson: dict) -> list[str]:
+    """Return human-readable problems; an empty list means the lesson is buildable."""
+    errors = []
+    for key in ("id", "file", "title", "sections", "footer"):
+        if not lesson.get(key):
+            errors.append(f"missing '{key}'")
+
+    for section in lesson.get("sections", []):
+        if section not in SECTION_REQUIREMENTS:
+            errors.append(f"unknown section '{section}'")
+            continue
+        needed = SECTION_REQUIREMENTS[section]
+        if needed and not lesson.get(needed):
+            errors.append(f"section '{section}' needs '{needed}'")
+    errors += _missing_fields(lesson)
+
+    story = lesson.get("story")
+    if story:
+        story_errors = _validate_story(story)
+        errors += story_errors
+        if not story_errors:
+            text = story_english(story)
+            for item in _vocab_items(lesson):
+                for phrase in item.get("find", []):
+                    if not contains_phrase(text, phrase):
+                        errors.append(f"vocab '{item['en']}': '{phrase}' not in story")
+
+    if isinstance(lesson.get("vocab"), str):
+        errors.append(f"vocab: unresolved reference '{lesson['vocab']}'")
+    for i, item in enumerate(lesson.get("vocab", []) if isinstance(lesson.get("vocab"), list) else [], 1):
+        if not isinstance(item, dict):
+            errors.append(f"vocab {i}: unresolved reference '{item}'")
+        elif not all(item.get(k) for k in ("emoji", "en", "de")):
+            errors.append(f"vocab {i}: needs 'emoji', 'en' and 'de'")
+
+    if "abc_list" in lesson.get("sections", []):
+        errors += validate_abc(_vocab_items(lesson))
+    return errors
+
+
+def _vocab_items(lesson: dict) -> list[dict]:
+    vocab = lesson.get("vocab")
+    return [v for v in vocab if isinstance(v, dict)] if isinstance(vocab, list) else []
+
+
+def _validate_story(story: dict) -> list[str]:
+    errors = []
+    roles = story.get("roles", {})
+    for key in ("title", "plainTitle", "subtitle", "lines"):
+        if not story.get(key):
+            errors.append(f"story: missing '{key}'")
+    for name, role in roles.items():
+        errors += [f"story: role '{name}' needs '{k}'" for k in ("color", "name") if not role.get(k)]
+    per_page = story.get("linesPerPage", 10)
+    if not isinstance(per_page, int) or per_page < 1:
+        errors.append("story: linesPerPage must be a whole number, at least 1")
+    unknown_chorus = [r for r in story.get("chorusRoles", []) if r not in roles]
+    if unknown_chorus:
+        errors.append(f"story: chorusRoles not in roles {unknown_chorus}")
+    for i, line in enumerate(story.get("lines", []), 1):
+        if line.get("role") not in roles:
+            errors.append(f"story line {i}: unknown role '{line.get('role')}'")
+        try:
+            parse_decoded(line.get("text", ""))
+        except ValueError as exc:
+            errors.append(f"story line {i}: {exc}")
+        if not line.get("text", "").strip():
+            errors.append(f"story line {i}: empty text")
+    return errors

@@ -1,0 +1,185 @@
+import { describe, expect, it } from 'vitest';
+import { hostNachrichtLesen } from '../../../src/logic/stunde/nachrichten';
+import {
+  geraetDazu,
+  karteVergeben,
+  kindNeu,
+  reiheAendern,
+  schnappen,
+  stundeNeu,
+  uebungStarten,
+  weiter,
+  type Ergebnis,
+  type Stand,
+} from '../../../src/logic/stunde/stunde';
+import { verbindungLesen, verbindungText } from '../../../src/logic/stunde/verbindung';
+import {
+  MAX_ALTER_MS,
+  MAX_IPADS,
+  anmeldung,
+  ausweisLesen,
+  namenSenden,
+  sicherungLesen,
+  sicherungText,
+  wiederkehrer,
+  type Ausweis,
+} from '../../../src/logic/stunde/wieder';
+
+describe('names stored on an iPad (regression)', () => {
+  it('go to the teacher only into a lesson the iPad was not part of — coming back, the host is right', () => {
+    const vorher = { kennung: 'stunde-1', ich: 'ipad-1' };
+    expect(namenSenden(undefined, 'stunde-1', 'ipad-1')).toBe(true);
+    expect(namenSenden(vorher, 'stunde-1', 'ipad-1')).toBe(false);
+    expect(namenSenden(vorher, 'stunde-2', 'ipad-1')).toBe(true);
+    expect(namenSenden(vorher, 'stunde-1', 'ipad-2')).toBe(true);
+  });
+});
+
+function ok(r: Ergebnis): Stand {
+  if (!r.ok) throw new Error(r.fehler);
+  return r.stand;
+}
+
+const JETZT = 1_800_000_000_000;
+
+/** Host + iPad 1 (Mia) + iPad 2 (Tom), a story running at card 2. */
+function stunde(): Stand {
+  let s = ok(stundeNeu({ id: 'haupt', name: 'Lehrergerät' }, 's1abc'));
+  s = ok(geraetDazu(s, { id: 'ipad-1', name: 'iPad 1' }));
+  s = ok(geraetDazu(s, { id: 'ipad-2', name: 'iPad 2' }));
+  s = ok(kindNeu(s, 'Mia', 'ipad-1'));
+  s = ok(kindNeu(s, 'Tom', 'ipad-2'));
+  s = ok(uebungStarten(s, 'zoo', 26, 7, { kinder: ['k1', 'k2'] }));
+  return ok(weiter(ok(weiter(s, 'haupt')), 'haupt'));
+}
+
+const AUSWEIS: Ausweis = { kennung: 's1abc', ich: 'ipad-2', name: 'iPad 2', gastgeber: 'haupt', zeit: JETZT - 1000 };
+
+describe('Ausweis eines iPads (its place in a lesson, kept for a reload)', () => {
+  it('reads back exactly what was stored', () => {
+    expect(ausweisLesen(JSON.parse(JSON.stringify(AUSWEIS)), JETZT)).toEqual(AUSWEIS);
+  });
+
+  it('is gone after six hours, and one from the future does not count', () => {
+    expect(ausweisLesen({ ...AUSWEIS, zeit: JETZT - MAX_ALTER_MS }, JETZT)).toEqual({ ...AUSWEIS, zeit: JETZT - MAX_ALTER_MS });
+    expect(ausweisLesen({ ...AUSWEIS, zeit: JETZT - MAX_ALTER_MS - 1 }, JETZT)).toBeUndefined();
+    expect(ausweisLesen({ ...AUSWEIS, zeit: JETZT + 1 }, JETZT)).toBeUndefined();
+  });
+
+  it('refuses anything else: missing or extra fields, bad ids, a name the host never gives', () => {
+    for (const x of [
+      undefined,
+      null,
+      'iPad 2',
+      [AUSWEIS],
+      { ...AUSWEIS, extra: 1 },
+      { kennung: 's1abc', ich: 'ipad-2', name: 'iPad 2', gastgeber: 'haupt' },
+      { ...AUSWEIS, ich: '../ipad' },
+      { ...AUSWEIS, kennung: '' },
+      { ...AUSWEIS, gastgeber: 'haupt gerät' },
+      { ...AUSWEIS, name: 'Mias iPad' },
+      { ...AUSWEIS, name: 'iPad 100' },
+      { ...AUSWEIS, zeit: '1800000000000' },
+      { ...AUSWEIS, zeit: Number.NaN },
+    ]) {
+      expect(ausweisLesen(x, JETZT)).toBeUndefined();
+    }
+  });
+});
+
+describe('Anmelden: the first message of an iPad on a new connection', () => {
+  it('a new iPad says nothing about itself, a known one its id and the lesson — no name, the host gives that', () => {
+    expect(anmeldung(undefined)).toEqual({ t: 'anmelden' });
+    expect(anmeldung(AUSWEIS)).toEqual({ t: 'anmelden', id: 'ipad-2', kennung: 's1abc' });
+    expect(verbindungLesen(verbindungText(anmeldung(AUSWEIS)))).toEqual(anmeldung(AUSWEIS));
+  });
+});
+
+describe('Wiederkehrer: which place a joining iPad gets', () => {
+  it('its old device of the same lesson — name included', () => {
+    expect(wiederkehrer(stunde(), { id: 'ipad-2', kennung: 's1abc' })).toEqual({ id: 'ipad-2', name: 'iPad 2' });
+  });
+
+  it('a new place when it comes without a claim, from another lesson, or names no device of this one', () => {
+    const s = stunde();
+    expect(wiederkehrer(s, {})).toBeUndefined();
+    expect(wiederkehrer(s, { id: 'ipad-2' })).toBeUndefined();
+    expect(wiederkehrer(s, { id: 'ipad-2', kennung: 'anders' })).toBeUndefined();
+    expect(wiederkehrer(s, { id: 'ipad-7', kennung: 's1abc' })).toBeUndefined();
+  });
+
+  it('never the host’s place', () => {
+    expect(wiederkehrer(stunde(), { id: 'haupt', kennung: 's1abc' })).toBeUndefined();
+  });
+
+  it('the children keep their seats: a returning device changes nothing in the lesson', () => {
+    const s = stunde();
+    const g = wiederkehrer(s, { id: 'ipad-2', kennung: 's1abc' });
+    expect(g).toBeDefined();
+    if (g) expect(ok(geraetDazu(s, g))).toBe(s);
+    expect(s.sitzt).toEqual({ k1: 'ipad-1', k2: 'ipad-2' });
+  });
+});
+
+describe('Sicherung des Lehrergeräts (its lesson, kept for a reload)', () => {
+  it('reads back the whole state — running exercise, card, seats — and the count of iPads', () => {
+    const s = stunde();
+    const gelesen = sicherungLesen(JSON.parse(sicherungText({ stand: s, zaehler: 2, zeit: JETZT })), JETZT);
+    expect(gelesen).toEqual({ stand: s, zaehler: 2, zeit: JETZT });
+    expect(gelesen?.stand.aufgaben[0]?.karte).toBe(2);
+  });
+
+  it('is gone after six hours', () => {
+    const s = stunde();
+    expect(sicherungLesen(JSON.parse(sicherungText({ stand: s, zaehler: 2, zeit: JETZT - MAX_ALTER_MS - 1 })), JETZT)).toBeUndefined();
+  });
+
+  it('keeps every rule a device checks — a broken state is no lesson', () => {
+    const s = stunde();
+    const roh = JSON.parse(sicherungText({ stand: s, zaehler: 2, zeit: JETZT })) as { stand: Record<string, unknown> };
+    expect(sicherungLesen({ ...roh, stand: { ...roh.stand, sitzt: { k1: 'ipad-9' } } }, JETZT)).toBeUndefined();
+    expect(sicherungLesen({ ...roh, stand: { ...roh.stand, version: 0 } }, JETZT)).toBeUndefined();
+    expect(sicherungLesen({ ...roh, extra: 1 }, JETZT)).toBeUndefined();
+    expect(sicherungLesen(undefined, JETZT)).toBeUndefined();
+    expect(sicherungLesen('kaputt', JETZT)).toBeUndefined();
+    // A state is checked exactly as a device would check it from the host.
+    expect(hostNachrichtLesen(JSON.stringify({ typ: 'stand', stand: roh.stand })).ok).toBe(true);
+  });
+
+  it('several tasks side by side come back whole — a new order, a grab, cards given', () => {
+    let s = ok(stundeNeu({ id: 'haupt', name: 'Lehrergerät' }, 's2xyz'));
+    for (const n of [1, 2, 3]) s = ok(geraetDazu(s, { id: `ipad-${n}`, name: `iPad ${n}` }));
+    for (const [name, g] of [['Mia', 1], ['Tom', 2], ['Ida', 3], ['Ben', 1], ['Lea', 2]] as const) s = ok(kindNeu(s, name, `ipad-${g}`));
+    s = ok(uebungStarten(s, 'zoo', 26, 7, { kinder: ['k1', 'k4'] })); // a1: iPad 1, „Reihum“
+    s = ok(uebungStarten(s, 'geschichten', 12, 8, { kinder: ['k2', 'k5'], modus: 'schnappen', zuhoeren: true, level: 3 })); // a2: iPad 2
+    s = ok(uebungStarten(s, 'plus', 10, 9, { kinder: ['k3'] })); // a3: iPad 3
+    s = ok(reiheAendern(ok(weiter(ok(weiter(s, 'haupt', 0, undefined, 'a1')), 'haupt', 1, undefined, 'a1')), ['k1', 'k4'], 'a1')); // Mia next, not Ben
+    s = ok(schnappen(s, 'ipad-2', 'k5', 0, 'a2'));
+    s = ok(karteVergeben(s, 4, 'k3', 'a3'));
+    expect(s.aufgaben.map((u) => u.aufgabe)).toEqual(['a1', 'a2', 'a3']);
+    const gelesen = sicherungLesen(JSON.parse(sicherungText({ stand: s, zaehler: 3, zeit: JETZT })), JETZT);
+    expect(gelesen).toEqual({ stand: s, zaehler: 3, zeit: JETZT });
+    expect(gelesen?.stand.aufgaben.map((u) => [u.aufgabe, u.karte, u.modus, u.vergeben])).toEqual([
+      ['a1', 2, 'reihum', { 0: 'k1', 1: 'k4', 2: 'k1' }],
+      ['a2', 0, 'schnappen', { 0: 'k5' }],
+      ['a3', 0, 'reihum', { 4: 'k3' }],
+    ]);
+    // One rule of the tasks broken (Tom of a2 at iPad 3, which does a3): no lesson.
+    const roh = JSON.parse(sicherungText({ stand: s, zaehler: 3, zeit: JETZT })) as { stand: { sitzt: Record<string, string> } };
+    expect(sicherungLesen({ ...roh, stand: { ...roh.stand, sitzt: { ...roh.stand.sitzt, k2: 'ipad-3' } } }, JETZT)).toBeUndefined();
+    // A lesson stored in the old format (one task, `uebung`) is no lesson either: the host starts anew.
+    const alt = { ...roh.stand, uebung: null } as Record<string, unknown>;
+    delete alt.aufgaben;
+    expect(sicherungLesen({ ...roh, stand: alt }, JETZT)).toBeUndefined();
+  });
+
+  it('the count never falls below the iPads it named and stays within „iPad 99“', () => {
+    const s = stunde();
+    const mit = (zaehler: unknown) => sicherungLesen({ stand: JSON.parse(sicherungText({ stand: s, zaehler: 2, zeit: JETZT })).stand, zaehler, zeit: JETZT }, JETZT);
+    expect(mit(1)).toBeUndefined();
+    expect(mit(2)?.zaehler).toBe(2);
+    expect(mit(MAX_IPADS)?.zaehler).toBe(MAX_IPADS);
+    expect(mit(MAX_IPADS + 1)).toBeUndefined();
+    expect(mit(2.5)).toBeUndefined();
+  });
+});

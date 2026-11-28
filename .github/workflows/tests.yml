@@ -1,0 +1,108 @@
+# Every push to main or test and every pull request: the generator must reproduce the committed files
+# exactly (stunden/, app/src/daten/), the MP3 list must belong to the current texts (a new text without
+# its MP3 fails `npm test`), lint, unit tests, build and browser checks. WebKit runs on Linux: the
+# Windows Server runner never finishes an MP3 (no audio device), and its WebKit has no WebRTC.
+name: Tests
+
+on:
+  push:
+    branches: [main, test]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruefen:
+    name: Generator, pytest, Lint, vitest, Build, Browserprüfung Chromium (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # the history (trees only): every clip name git ever removed must be on the used-up list (pytest)
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: pytest
+        run: |
+          python -m pip install --quiet -r requirements-dev.txt
+          python -m pytest
+      - name: Generator (python build.py) schreibt nur, was schon committet ist
+        run: |
+          python build.py
+          git status --porcelain
+          test -z "$(git status --porcelain)"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+        working-directory: app
+      - run: npm run lint
+        working-directory: app
+      - run: npm test
+        working-directory: app
+      - name: Chromium für die Browserprüfung
+        run: npx playwright install chromium
+        working-directory: app
+      - name: Build + Browserprüfung (Chromium in iPad-Größe)
+        run: |
+          npm run build
+          node tests/e2e/pruefen.mjs chromium
+        working-directory: app
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browserpruefung-chromium
+          path: .tmp/e2e-*.png
+          retention-days: 14
+          if-no-files-found: ignore
+
+  # WebKit's WebRTC offers only mDNS candidates (<uuid>.local); avahi + libnss-mdns resolve them, then the
+  # three-device and reload checks run in WebKit too.
+  webkit:
+    name: Browserprüfung WebKit (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+        working-directory: app
+      - name: WebKit für die Browserprüfung (mit Systempaketen)
+        run: npx playwright install --with-deps webkit
+        working-directory: app
+      - name: mDNS für WebKits WebRTC (avahi)
+        run: |
+          sudo apt-get install -y -q avahi-daemon libnss-mdns
+          sudo systemctl restart avahi-daemon
+          grep '^hosts' /etc/nsswitch.conf
+          getent hosts "$(hostname).local" || echo "$(hostname).local löst (noch) nicht auf"
+      - name: Build + Browserprüfung (WebKit in iPad-Größe)
+        run: |
+          npm run build
+          node tests/e2e/pruefen.mjs webkit
+        working-directory: app
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browserpruefung-webkit
+          path: .tmp/e2e-*.png
+          retention-days: 14
+          if-no-files-found: ignore

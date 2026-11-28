@@ -1,0 +1,46 @@
+{
+  "figuren": [
+    { "name": "Mia", "bild": "👧" },
+    { "name": "Tom", "bild": "👦" },
+    { "name": "Rex", "bild": "🐶" },
+    { "name": "Lulu", "bild": "🐱" },
+    { "name": "Robo", "bild": "🤖" },
+    { "name": "Draco", "bild": "🐉" },
+    { "name": "Grandma", "bild": "👵" },
+    { "name": "The King", "bild": "🤴" },
+    { "name": "The Queen", "bild": "👸" },
+    { "name": "Boo", "bild": "👻" },
+    { "name": "Blip", "bild": "👽" },
+    { "name": "Captain Cool", "bild": "🦸" }
+  ],
+  "anfaenge": {
+    "beschreibung": [
+      "It=Es is=ist …",
+      "There=Da is=ist …",
+      "Mia=Mia is=ist …",
+      "They=Sie go=gehen to=zu …",
+      "Then=Dann …",
+      "Suddenly=Plötzlich …",
+      "The=Der dog=Hund can=kann …",
+      "In=In the=dem park=Park …",
+      "One=Eines day=Tages …",
+      "At=An night=Nacht …",
+      "The=Der next=nächste day=Tag …",
+      "In=In the=dem end=Ende …"
+    ],
+    "rede": [
+      "Hello!=Hallo!",
+      "Look!=Schau!",
+      "I=Ich am=bin …",
+      "I=Ich can=kann …",
+      "I=Ich like=mag …",
+      "Where=Wo is=ist …?",
+      "What=Was is=ist this?=das?",
+      "Help!=Hilfe!",
+      "Can=Kannst you=du help=helfen me?=mir?",
+      "I=Ich have=habe …",
+      "Let's=Lass_uns …",
+      "Oh=Oh no!=nein!"
+    ]
+  }
+}

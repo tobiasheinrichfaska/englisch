@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <!-- Installable: iPad (Safari „Zum Home-Bildschirm“) and Android (Chrome „App installieren“) -->
+    <meta name="theme-color" content="#1a7f37" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="englisch" />
+    <!-- manifest.json, not .webmanifest: the web server knows its type (and sends nosniff) -->
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <!-- Empty data: icon so browsers never request /favicon.ico -->
+    <link rel="icon" href="data:," />
+    <title>englisch</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Diese App braucht JavaScript.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

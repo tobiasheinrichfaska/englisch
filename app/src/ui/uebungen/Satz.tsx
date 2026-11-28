@@ -1,0 +1,126 @@
+import type { Token } from '../../logic/uebungen/typen';
+import type { WortZustand } from '../../logic/uebungen/runde';
+import { FARBE } from './stil';
+
+/**
+ * A row word by word: the English word big and tappable (it is read aloud), under it its German word
+ * — or its part of the sum. A hidden word shows „?“ and is uncovered by a tap; so is hidden German.
+ * As a list (`liste`) every word stands on its own chip; forbidden words (Tabu) on red chips.
+ */
+export function Satz({
+  tokens,
+  zustand,
+  groesse = 34,
+  liste = false,
+  verboten = false,
+  onWort,
+  onAufdecken,
+}: {
+  tokens: readonly Token[];
+  zustand: (t: number) => WortZustand;
+  groesse?: number;
+  liste?: boolean;
+  verboten?: boolean;
+  onWort: (token: Token) => void;
+  onAufdecken: (t: number) => void;
+}) {
+  return (
+    <div
+      lang="en"
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        columnGap: liste ? 10 : '0.35em',
+        rowGap: liste ? 10 : 10,
+        alignItems: 'flex-start',
+      }}
+    >
+      {tokens.map((token, t) => {
+        const { enVerdeckt, deVerdeckt } = zustand(t);
+        const rahmen = liste
+          ? {
+              border: `2px solid ${verboten ? FARBE.fehler : FARBE.rand}`,
+              borderRadius: 12,
+              padding: '6px 12px',
+              background: verboten ? FARBE.fehlerHell : '#fff',
+            }
+          : { border: 'none', padding: '2px 0', background: 'none' };
+        return (
+          <button
+            key={t}
+            type="button"
+            aria-label={enVerdeckt ? 'verdeckt – antippen zum Aufdecken' : undefined}
+            onClick={() => (enVerdeckt ? onAufdecken(t) : onWort(token))}
+            style={{
+              ...rahmen,
+              display: 'inline-flex',
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+              cursor: 'pointer',
+              color: FARBE.text,
+              WebkitTapHighlightColor: 'transparent',
+              touchAction: 'manipulation',
+            }}
+          >
+            {enVerdeckt ? (
+              <span
+                style={{
+                  fontSize: groesse,
+                  fontWeight: 800,
+                  lineHeight: 1.1,
+                  color: FARBE.leise,
+                  border: `2px dashed ${FARBE.rand}`,
+                  borderRadius: 10,
+                  padding: '0 14px',
+                }}
+              >
+                ?
+              </span>
+            ) : (
+              <span style={{ fontSize: groesse, fontWeight: 800, lineHeight: 1.1, color: verboten ? FARBE.fehler : undefined }}>
+                {token.en}
+              </span>
+            )}
+            {deVerdeckt ? (
+              <span
+                role="button"
+                aria-label="Deutsch aufdecken"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onAufdecken(t);
+                }}
+                style={{
+                  fontSize: Math.max(15, groesse * 0.5),
+                  color: FARBE.leise,
+                  border: `1px dashed ${FARBE.rand}`,
+                  borderRadius: 8,
+                  padding: '0 10px',
+                  marginTop: 4,
+                }}
+              >
+                Deutsch?
+              </span>
+            ) : (
+              <span
+                lang="de"
+                style={{
+                  fontSize: Math.max(15, groesse * 0.5),
+                  color: FARBE.deutsch,
+                  fontStyle: 'italic',
+                  marginTop: 2,
+                  whiteSpace: 'nowrap',
+                  // A hidden result hides its number too (12 under „twelve“, `beide`; also a tense to be said
+                  // without German); English to be said keeps its German under the „?“ (Apfel → apple), so
+                  // does a verb column (Simple Past …).
+                  visibility: enVerdeckt && token.verdeckt === 'beide' ? 'hidden' : 'visible',
+                }}
+              >
+                {token.de}
+              </span>
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+}

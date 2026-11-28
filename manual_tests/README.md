@@ -1,0 +1,32 @@
+# Manuelle Tests — englisch
+
+Anleitungen für eine Person **ohne Entwicklerkenntnisse**, um die Web-App „englisch“ von Hand zu prüfen: das, was
+sich nur am Bildschirm und am Gerät feststellen lässt (Anzeige, Ton, Kamera, Mikrofon, mehrere Geräte).
+
+## Umgebung
+
+- iPad (Safari), Android-Tablet oder -Handy (Chrome) oder ein Desktop-Browser (**Edge** oder **Chrome**)
+- Ton an; Internet an (die Tondateien werden erst beim Tippen geladen)
+- Für `08_netz.md`: ein Lehrergerät (Laptop oder Handy) und ein bis vier iPads im selben WLAN
+
+## App starten
+
+Am einfachsten die veröffentlichte App im Browser öffnen.
+
+Lokal (im Projektordner, Node.js ab Version 22):
+
+1. Einmalig die Abhängigkeiten installieren: `npm --prefix app ci`
+2. `npm --prefix app run build`
+3. `npm --prefix app run preview`
+4. Im Browser desselben Rechners `http://localhost:5178` öffnen.
+
+Die lokale Vorschau ist nur auf diesem Rechner erreichbar. Fälle mit iPad oder Android-Gerät (Installieren, Kamera,
+Mikrofon, mehrere Geräte) brauchen die veröffentlichte App über `https`.
+
+## Testdateien
+
+| Datei | Bereich |
+|---|---|
+| [07_app.md](07_app.md) | Web-App: Räder, „Wer macht mit?“, Geschichten reihum, Vorlesen per Tondatei, Gefühle, Rechnen (MT-20 – MT-25); installieren auf iPad und Android, nichts Altes ohne Internet (MT-26 – MT-28); Zeitformen, Erklären, Basiswortschatz, Unregelmäßige Verben, Hinweis ohne Ton, gespeicherte Namen, Aufnahmen, „Klingt falsch?“ (MT-40 – MT-48) |
+| [08_netz.md](08_netz.md) | Stunde auf mehreren Geräten: verbinden, Kinder zuteilen, Aufgaben, Reihenfolge, Schnappen, „🔊 Für alle“, neu laden und wieder beitreten, Beitreten mit dem Mikrofon (MT-30 – MT-39, MT-59 – MT-76) |
+| [09_level.md](09_level.md) | Level wählen und gemerkt, Rechnen wird schwerer, Tabu-Varianten, Geschichte mit Wahl, Deutsch → Englisch, Geschichten schreiben, Zeitformen selbst sagen, Gespräche, die Level am Ende der Übungen (MT-50 – MT-58) |

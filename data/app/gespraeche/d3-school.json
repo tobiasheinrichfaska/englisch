@@ -1,0 +1,233 @@
+{
+  "titel": "Can=Kann I=ich have=haben a=einen pencil?=Bleistift?",
+  "rollen": { "A": "🐰", "B": "🐻" },
+  "start": "start",
+  "schritte": [
+    {
+      "id": "start",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Can=Kann I=ich have=haben a=einen pencil,=Bleistift, please?=bitte?", "ziel": "frage" },
+        { "text": "Oh=Oh no!=nein! Where=Wo is=ist my=mein rubber?=Radiergummi?", "ziel": "wo" }
+      ]
+    },
+    {
+      "id": "frage",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes.=Ja. Here=Hier you=du are.=bist.", "ziel": "danke" },
+        { "text": "Sorry,=Entschuldigung, no.=nein. I=Ich need=brauche it.=es.", "ziel": "brauche" },
+        { "text": "A=Einen pencil?=Bleistift? You=Du have=hast a=einen pencil!=Bleistift!", "ziel": "hast-du" }
+      ]
+    },
+    {
+      "id": "wo",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Is=Ist it=es in=in your=deinem pencil_case?=Mäppchen?", "ziel": "maeppchen" },
+        { "text": "Look!=Schau! It=Es is=ist under=unter your=deinem chair.=Stuhl.", "ziel": "stuhl" },
+        { "text": "Here,=Hier, you=du can=kannst have=haben my=meinen rubber.=Radiergummi.", "ziel": "danke" }
+      ]
+    },
+    {
+      "id": "danke",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Thank=Danke you!=dir!", "ziel": "bitte" },
+        { "text": "Thank=Danke you!=dir! Can=Kann I=ich have=haben a=ein ruler=Lineal too?=auch?", "ziel": "noch" }
+      ]
+    },
+    {
+      "id": "brauche",
+      "rolle": "A",
+      "optionen": [
+        { "text": "OK.=OK. Can=Kann I=ich have=haben a=einen pen?=Kuli?", "ziel": "noch" },
+        { "text": "Oh=Oh no!=nein! I=Ich have=habe no=keinen pencil!=Bleistift!", "ziel": "keiner" }
+      ]
+    },
+    {
+      "id": "hast-du",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Oh,=Oh, yes!=ja! Sorry!=Entschuldigung!", "ziel": "lachen" },
+        { "text": "No,=Nein, this=dies is=ist a=ein pen!=Kuli!", "ziel": "kuli" }
+      ]
+    },
+    {
+      "id": "maeppchen",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yes,=Ja, it=es is!=ist! Thank=Danke you!=dir!", "ziel": "bitte" },
+        { "text": "No,=Nein, it=es is=ist not.=nicht. Can=Kann I=ich have=haben your=deinen rubber?=Radiergummi?", "ziel": "noch" }
+      ]
+    },
+    {
+      "id": "stuhl",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Oh,=Oh, yes!=ja! Thank=Danke you!=dir!", "ziel": "bitte" },
+        { "text": "No,=Nein, it=es is=ist not.=nicht. It=Es is=ist a=eine banana!=Banane!", "ziel": "banane" }
+      ]
+    },
+    {
+      "id": "bitte",
+      "rolle": "B",
+      "optionen": [
+        { "text": "You=Du are=bist welcome!=willkommen! Can=Kann I=ich have=haben your=dein ruler?=Lineal?", "ziel": "b-fragt" },
+        { "text": "Psst!=Pst! The=Die teacher=Lehrerin is=ist here!=hier!", "ziel": "lehrerin" }
+      ]
+    },
+    {
+      "id": "noch",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Yes.=Ja. Here=Hier you=du are.=bist.", "ziel": "danke2" },
+        { "text": "No!=Nein! Psst,=Pst, the=die teacher=Lehrerin is=ist here!=hier!", "ziel": "lehrerin" }
+      ]
+    },
+    {
+      "id": "keiner",
+      "rolle": "B",
+      "optionen": [
+        { "text": "OK,=OK, OK!=OK! Here=Hier you=du are.=bist.", "ziel": "danke2" },
+        { "text": "Oh=Oh no!=nein! Psst,=Pst, the=die teacher=Lehrerin is=ist here!=hier!", "ziel": "lehrerin" }
+      ]
+    },
+    {
+      "id": "lachen",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! Can=Kann I=ich have=haben it?=es?", "ziel": "b-fragt" },
+        { "text": "Ha=Ha ha!=ha! Psst,=Pst, the=die teacher=Lehrerin is=ist here!=hier!", "ziel": "lehrerin" }
+      ]
+    },
+    {
+      "id": "kuli",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Oh,=Oh, sorry!=Entschuldigung! Here=Hier you=du are.=bist.", "ziel": "danke2" },
+        { "text": "So=So cool!=cool! Can=Kann I=ich have=haben it?=es?", "ziel": "b-fragt" }
+      ]
+    },
+    {
+      "id": "banane",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! Can=Kann I=ich have=haben it?=es?", "ziel": "b-fragt" },
+        { "text": "Yuck!=Igitt! Here,=Hier, you=du can=kannst have=haben my=meinen rubber.=Radiergummi.", "ziel": "danke2" }
+      ]
+    },
+    {
+      "id": "b-fragt",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yes.=Ja. Here=Hier you=du are.=bist.", "ziel": "danke-b" },
+        { "text": "No!=Nein! It=Es is=ist mine!=meins!", "ziel": "meins" }
+      ]
+    },
+    {
+      "id": "lehrerin",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Oh=Oh no!=nein! Where=Wo is=ist my=mein book?=Buch?", "ziel": "buch" },
+        { "text": "OK.=OK. Psst!=Pst!", "ziel": "leise" }
+      ]
+    },
+    {
+      "id": "danke2",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Thank=Danke you!=dir!", "ziel": "willkommen" },
+        { "text": "Thank=Danke you!=dir! You=Du are=bist cool!=cool!", "ziel": "cool-b" }
+      ]
+    },
+    {
+      "id": "danke-b",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Thank=Danke you!=dir!", "ziel": "willkommen-a" },
+        { "text": "Thank=Danke you!=dir! You=Du are=bist cool!=cool!", "ziel": "cool-a" }
+      ]
+    },
+    {
+      "id": "meins",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Please!=Bitte! Please,=Bitte, please!=bitte!", "ziel": "bitte-bitte" },
+        { "text": "OK.=OK. Psst,=Pst, the=die teacher=Lehrerin is=ist here!=hier!", "ziel": "lehrerin" }
+      ]
+    },
+    {
+      "id": "bitte-bitte",
+      "rolle": "A",
+      "optionen": [
+        { "text": "OK,=OK, OK!=OK! Here=Hier you=du are.=bist.", "ziel": "danke-b" },
+        { "text": "No!=Nein! Psst,=Pst, the=die teacher=Lehrerin is=ist here!=hier!", "ziel": "leise" }
+      ]
+    },
+    {
+      "id": "buch",
+      "rolle": "B",
+      "optionen": [
+        { "text": "It=Es is=ist in=in your=deiner bag!=Tasche!", "ziel": "tasche" },
+        { "text": "Here,=Hier, we=wir can=können read=lesen my=mein book.=Buch.", "ziel": "zusammen" }
+      ]
+    },
+    {
+      "id": "leise",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Psst!=Pst!" },
+        { "text": "Good=Guten morning,=Morgen, teacher!=Lehrerin!" }
+      ]
+    },
+    {
+      "id": "tasche",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Yes!=Ja! Thank=Danke you!=dir!", "ziel": "willkommen" },
+        { "text": "Oh,=Oh, yes!=ja! Psst!=Pst!" }
+      ]
+    },
+    {
+      "id": "zusammen",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Thank=Danke you!=dir! You=Du are=bist cool!=cool!", "ziel": "cool-b" },
+        { "text": "Thank=Danke you!=dir!", "ziel": "willkommen" }
+      ]
+    },
+    {
+      "id": "willkommen",
+      "rolle": "B",
+      "optionen": [
+        { "text": "You=Du are=bist welcome!=willkommen!" },
+        { "text": "No=Kein problem!=Problem!" }
+      ]
+    },
+    {
+      "id": "cool-b",
+      "rolle": "B",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! You=Du are=bist cool=cool too!=auch!" },
+        { "text": "Yes,=Ja, I=ich am!=bin!" }
+      ]
+    },
+    {
+      "id": "willkommen-a",
+      "rolle": "A",
+      "optionen": [
+        { "text": "You=Du are=bist welcome!=willkommen!" },
+        { "text": "No=Kein problem!=Problem!" }
+      ]
+    },
+    {
+      "id": "cool-a",
+      "rolle": "A",
+      "optionen": [
+        { "text": "Ha=Ha ha!=ha! You=Du are=bist cool=cool too!=auch!" },
+        { "text": "Yes,=Ja, I=ich am!=bin!" }
+      ]
+    }
+  ]
+}

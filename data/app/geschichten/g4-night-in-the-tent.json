@@ -1,0 +1,95 @@
+{
+  "titel": "A=Eine Night=Nacht in=in the=dem Tent=Zelt",
+  "start": "nacht",
+  "szenen": [
+    {
+      "id": "nacht",
+      "zeilen": [
+        { "text": "It=Es is=ist Saturday.=Samstag. Mia=Mia and=und Tom=Tom are=sind at=an Grandpa's=Opas house.=Haus.", "bild": "🏡" },
+        { "text": "It=Es is=ist night.=Nacht. The=Der moon=Mond is=ist big.=groß.", "bild": "🌙" },
+        { "text": "Mia=Mia and=und Tom=Tom are=sind in=in a=einem tent.=Zelt. The=Das tent=Zelt is=ist in=in the=dem garden.=Garten.", "bild": "⛺" },
+        { "text": "The=Das tent=Zelt is=ist small=klein and=und green.=grün." },
+        { "text": "They=Sie have=haben a=eine torch=Taschenlampe and=und six=sechs biscuits.=Kekse.", "bild": "🔦" },
+        { "text": "Tom=Tom says:=sagt: “I=“Ich am=bin very=sehr hungry!”=hungrig!”", "bild": "😋" },
+        { "text": "Tom=Tom eats=isst three=drei biscuits.=Kekse. Mia=Mia eats=isst three=drei biscuits.=Kekse.", "bild": "🍪" },
+        { "text": "Now=Jetzt there=da are=sind no=keine biscuits.=Kekse." },
+        { "text": "Mia=Mia reads=liest a=ein book.=Buch. Tom=Tom looks=schaut at=an the=den moon.=Mond.", "bild": "📖" },
+        { "text": "Then=Dann they=sie hear=hören a=ein noise.=Geräusch. Crunch,=Knack, crunch!=knack!", "bild": "👂" },
+        { "text": "Mia=Mia says:=sagt: “Tom!=“Tom! What=Was is=ist this?”=dies?”", "bild": "😮" },
+        { "text": "Tom=Tom says:=sagt: “I=“Ich do=tue not=nicht know.”=wissen.”", "bild": "🤷" },
+        { "text": "Tom=Tom is=ist scared.=ängstlich. Mia=Mia is=ist scared=ängstlich too.=auch." },
+        { "text": "The=Das noise=Geräusch is=ist in=in the=dem garden.=Garten." },
+        { "text": "Then=Dann they=sie hear=hören the=das noise=Geräusch again.=wieder.", "bild": "👂" }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Tom=Tom do?=tun?",
+        "optionen": [
+          { "text": "Tom=Tom takes=nimmt the=die torch=Taschenlampe and=und looks.=schaut.", "ziel": "lampe" },
+          { "text": "Tom=Tom sings=singt a=ein very=sehr loud=lautes song.=Lied.", "ziel": "lied" }
+        ]
+      }
+    },
+    {
+      "id": "lampe",
+      "zeilen": [
+        { "text": "Tom=Tom opens=öffnet the=das tent=Zelt and=und looks.=schaut.", "bild": "🔦" },
+        { "text": "Mia=Mia looks=schaut too.=auch." },
+        { "text": "They=Sie look=schauen under=unter the=dem apple=Apfel tree.=Baum.", "bild": "🌳" },
+        { "text": "Look!=Schau! A=Ein small=kleiner hedgehog!=Igel!", "bild": "🦔" },
+        { "text": "It=Es is=ist very=sehr small=klein and=und brown.=braun." },
+        { "text": "The=Der hedgehog=Igel eats=isst an=einen apple.=Apfel. Crunch,=Knack, crunch!=knack!", "bild": "🍎" },
+        { "text": "Tom=Tom says:=sagt: “The=“Der hedgehog=Igel is=ist hungry!”=hungrig!”" },
+        { "text": "Mia=Mia laughs:=lacht: “It=“Es is=ist a=ein hedgehog!”=Igel!”" },
+        { "text": "Tom=Tom laughs=lacht too.=auch. “It=“Es is=ist not=nicht a=ein monster!”=Monster!”", "bild": "😂" },
+        { "text": "Tom=Tom gives=gibt the=dem hedgehog=Igel water.=Wasser.", "bild": "💧" },
+        { "text": "The=Der hedgehog=Igel drinks=trinkt and=und drinks.=trinkt." },
+        { "text": "Mia=Mia says:=sagt: “Tom,=“Tom, look=schau at=an the=den apple=Apfel tree!”=Baum!”", "bild": "👀" },
+        { "text": "Then=Dann three=drei baby=Baby hedgehogs=Igel come=kommen too!=auch!" },
+        { "text": "Mia=Mia says:=sagt: “It=“Es is=ist a=eine hedgehog=Igel family!”=Familie!”", "bild": "👪" },
+        { "text": "One,=Eins, two,=zwei, three,=drei, four=vier hedgehogs!=Igel!" },
+        { "text": "Mia=Mia takes=nimmt a=ein photo=Foto of=von the=der hedgehog=Igel family.=Familie.", "bild": "📸" },
+        { "text": "Mia=Mia says:=sagt: “This=“Dies photo=Foto is=ist for=für Grandpa!”=Opa!”", "bild": "👴" },
+        { "text": "Now=Jetzt Mia=Mia and=und Tom=Tom are=sind not=nicht scared.=ängstlich." },
+        { "text": "They=Sie are=sind very=sehr tired=müde now.=jetzt.", "bild": "🥱" },
+        { "text": "They=Sie sleep=schlafen in=in the=dem tent.=Zelt. The=Die hedgehogs=Igel sleep=schlafen in=in the=dem garden.=Garten.", "bild": "😴" },
+        { "text": "In=In the=dem morning=Morgen Mia=Mia shows=zeigt Grandpa=Opa the=das photo.=Foto.", "bild": "📸" },
+        { "text": "Grandpa=Opa laughs:=lacht: “A=“Eine hedgehog=Igel family=Familie in=in my=meinem garden!”=Garten!”", "bild": "😄" },
+        { "text": "And=Und every=jede night=Nacht the=die hedgehog=Igel family=Familie comes=kommt again.=wieder.", "bild": "🌙" },
+        { "text": "Grandpa=Opa gives=gibt them=ihnen water=Wasser and=und apples.=Äpfel.", "bild": "🍎" },
+        { "text": "Tom=Tom says:=sagt: “Good=“Gute night,=Nacht, hedgehogs!”=Igel!”" },
+        { "text": "This=Dies is=ist the=das end.=Ende." }
+      ]
+    },
+    {
+      "id": "lied",
+      "zeilen": [
+        { "text": "Tom=Tom sings=singt very=sehr loud:=laut: “La, la, la!”", "bild": "🎤" },
+        { "text": "But=Aber the=das song=Lied is=ist not=nicht very=sehr good.=gut.", "bild": "🙉" },
+        { "text": "Now=Jetzt a=ein dog=Hund sings=singt too:=auch: “Woof!=“Wuff! Woof!”=Wuff!”", "bild": "🐶" },
+        { "text": "Mia=Mia says:=sagt: “Tom,=“Tom, the=der dog=Hund likes=mag your=dein song!”=Lied!”", "bild": "😂" },
+        { "text": "Mia=Mia laughs=lacht and=und sings=singt too.=auch." },
+        { "text": "Mia,=Mia, Tom=Tom and=und the=der dog=Hund sing=singen very=sehr loud.=laut.", "bild": "🎶" },
+        { "text": "Now=Jetzt there=da is=ist a=ein light=Licht in=in the=dem house.=Haus.", "bild": "💡" },
+        { "text": "Grandpa=Opa looks=schaut out=hinaus of=aus the=dem window.=Fenster.", "bild": "👴" },
+        { "text": "He=Er laughs:=lacht: “Hello,=“Hallo, singers!=Sänger! Is=Ist this=dies a=ein concert?”=Konzert?”" },
+        { "text": "Mia=Mia says:=sagt: “Grandpa,=“Opa, we=wir hear=hören a=ein noise!”=Geräusch!”", "bild": "👂" },
+        { "text": "Then=Dann he=er says:=sagt: “Come=“Kommt into=in the=das house,=Haus, please!”=bitte!”", "bild": "🏠" },
+        { "text": "Grandpa=Opa makes=macht hot=heiße chocolate=Schokolade for=für Mia=Mia and=und Tom.=Tom.", "bild": "☕" },
+        { "text": "Tom=Tom drinks=trinkt and=und drinks.=trinkt. It=Es is=ist very=sehr good!=gut!", "bild": "😋" },
+        { "text": "They=Sie sit=sitzen on=auf the=dem sofa=Sofa in=in the=dem living_room.=Wohnzimmer.", "bild": "🛋️" },
+        { "text": "The=Der dog=Hund sits=sitzt on=auf the=dem sofa=Sofa too.=auch.", "bild": "🐶" },
+        { "text": "Grandpa=Opa reads=liest a=eine story.=Geschichte. Mia=Mia and=und Tom=Tom sleep.=schlafen.", "bild": "😴" },
+        { "text": "Grandpa=Opa says:=sagt: “Good=“Gute night,=Nacht, singers!”=Sänger!”", "bild": "🌙" },
+        { "text": "Now=Jetzt it=es is=ist morning.=Morgen. Mia=Mia and=und Tom=Tom look=schauen in=in the=das tent.=Zelt." },
+        { "text": "Look!=Schau! A=Ein small=kleiner hedgehog=Igel sleeps=schläft in=in the=dem tent!=Zelt!", "bild": "🦔" },
+        { "text": "It=Es sleeps=schläft on=auf Mia's=Mias book.=Buch.", "bild": "📖" },
+        { "text": "Tom=Tom laughs:=lacht: “A=“Ein hedgehog!=Igel! You=Du are=bist the=das noise!”=Geräusch!”" },
+        { "text": "Mia=Mia gives=gibt the=dem hedgehog=Igel an=einen apple.=Apfel.", "bild": "🍎" },
+        { "text": "The=Der hedgehog=Igel is=ist very=sehr happy.=glücklich." },
+        { "text": "Mia=Mia says:=sagt: “Now=“Jetzt it=es is=ist your=dein tent,=Zelt, hedgehog!”=Igel!”" },
+        { "text": "Grandpa=Opa laughs:=lacht: “Then=“Dann you=ihr sleep=schlaft in=in the=dem house!”=Haus!”", "bild": "😄" },
+        { "text": "This=Dies is=ist the=das end.=Ende." }
+      ]
+    }
+  ]
+}

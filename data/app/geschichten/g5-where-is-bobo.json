@@ -1,0 +1,149 @@
+{
+  "titel": "Where=Wo is=ist Bobo?=Bobo?",
+  "start": "klasse",
+  "szenen": [
+    {
+      "id": "klasse",
+      "zeilen": [
+        { "text": "It=Es is=ist Monday.=Montag. Mia=Mia and=und Tom=Tom are=sind at=an school.=Schule.", "bild": "🏫" },
+        { "text": "The=Das classroom=Klassenzimmer is=ist very=sehr quiet.=still.", "bild": "🤫" },
+        { "text": "The=Die class=Klasse has=hat a=einen hamster.=Hamster. His=Sein name=Name is=ist Bobo.=Bobo.", "bild": "🐹" },
+        { "text": "Bobo=Bobo is=ist small=klein and=und very=sehr fast.=schnell." },
+        { "text": "He=Er likes=mag carrots=Karotten and=und biscuits.=Kekse.", "bild": "🍪" },
+        { "text": "Mia=Mia has=hat a=eine carrot=Karotte for=für Bobo.=Bobo.", "bild": "🥕" },
+        { "text": "Mia=Mia goes=geht to=zu the=dem cage.=Käfig." },
+        { "text": "But=Aber the=der cage=Käfig is=ist open!=offen! Where=Wo is=ist Bobo?=Bobo?", "bild": "😮" },
+        { "text": "There=Da is=ist no=kein hamster=Hamster in=in the=dem cage.=Käfig." },
+        { "text": "Tom=Tom says:=sagt: “Oh=“Oh no!=nein! The=Die teacher=Lehrerin comes=kommt in=in five=fünf minutes!”=Minuten!”", "bild": "⏰" },
+        { "text": "Mia=Mia says:=sagt: “We=“Wir can=können find=finden Bobo!”=Bobo!”", "bild": "💪" },
+        { "text": "Mia=Mia and=und Tom=Tom look=schauen for=nach Bobo.=Bobo.", "bild": "🔎" }
+      ],
+      "wahl": {
+        "frage": "Where=Wo does=tut Mia=Mia look?=schauen?",
+        "optionen": [
+          { "text": "Mia=Mia looks=schaut under=unter the=dem desk.=Pult.", "ziel": "pult" },
+          { "text": "Mia=Mia looks=schaut in=in Tom's=Toms bag.=Tasche.", "ziel": "tasche" }
+        ]
+      }
+    },
+    {
+      "id": "pult",
+      "zeilen": [
+        { "text": "Under=Unter the=dem desk=Pult is=ist a=eine very=sehr old=alte banana.=Banane.", "bild": "🍌" },
+        { "text": "Mia=Mia says:=sagt: “Tom,=“Tom, is=ist this=dies your=deine banana?”=Banane?”", "bild": "🤢" },
+        { "text": "Tom=Tom says:=sagt: “Yes,=“Ja, it=es is=ist my=meine banana!”=Banane!”", "bild": "😳" },
+        { "text": "But=Aber there=da is=ist no=kein hamster.=Hamster." },
+        { "text": "Mia=Mia looks=schaut under=unter the=dem table=Tisch too.=auch." },
+        { "text": "Then=Dann Tom=Tom hears=hört a=ein noise.=Geräusch. Scratch,=Kratz, scratch!=kratz!", "bild": "👂" },
+        { "text": "The=Das noise=Geräusch is=ist in=in the=dem cupboard.=Schrank.", "bild": "🚪" },
+        { "text": "Mia=Mia and=und Tom=Tom go=gehen to=zu the=dem cupboard.=Schrank." },
+        { "text": "Mia=Mia says:=sagt: “Psst!=“Pst! It=Es is=ist Bobo!”=Bobo!”", "bild": "🤫" },
+        { "text": "Tom=Tom says:=sagt: “Bobo,=“Bobo, come=komm out,=heraus, please!”=bitte!”", "bild": "🙏" }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Tom=Tom do?=tun?",
+        "optionen": [
+          { "text": "Tom=Tom opens=öffnet the=den cupboard=Schrank very=sehr fast.=schnell.", "ziel": "schrank" },
+          { "text": "Tom=Tom puts=legt Mia's=Mias carrot=Karotte on=auf the=den floor.=Boden.", "ziel": "karotte" }
+        ]
+      }
+    },
+    {
+      "id": "schrank",
+      "zeilen": [
+        { "text": "Tom=Tom opens=öffnet the=den cupboard.=Schrank. Boom!=Bumm!", "bild": "💥" },
+        { "text": "Ten=Zehn books=Bücher fall=fallen on=auf the=den floor.=Boden.", "bild": "📚" },
+        { "text": "The=Die books=Bücher are=sind on=auf the=dem floor=Boden and=und on=auf Tom.=Tom.", "bild": "😵" },
+        { "text": "Bobo=Bobo sits=sitzt on=auf the=den books.=Büchern.", "bild": "🐹" },
+        { "text": "He=Er has=hat a=einen biscuit.=Keks. He=Er is=ist very=sehr happy.=glücklich.", "bild": "🍪" },
+        { "text": "It=Es is=ist the=der teacher's=Lehrerin biscuit!=Keks!" },
+        { "text": "Mia=Mia laughs:=lacht: “Bobo!=“Bobo! This=Dies biscuit=Keks is=ist not=nicht your=dein biscuit!”=Keks!”", "bild": "😂" },
+        { "text": "Bobo=Bobo eats=isst the=den biscuit=Keks very=sehr fast.=schnell.", "bild": "😋" },
+        { "text": "Now=Jetzt the=die teacher=Lehrerin is=ist here.=hier. She=Sie sees=sieht the=die books.=Bücher.", "bild": "👩‍🏫" },
+        { "text": "Mrs=Frau Green=Green says:=sagt: “Tom,=“Tom, what=was is=ist this?”=dies?”", "bild": "😮" },
+        { "text": "Tom=Tom says:=sagt: “Sorry,=“Entschuldigung, Mrs=Frau Green!=Green! Look=Schau at=an Bobo!”=Bobo!”" },
+        { "text": "She=Sie sees=sieht Bobo=Bobo too.=auch. And=Und she=sie laughs!=lacht!", "bild": "😄" },
+        { "text": "Mrs=Frau Green=Green says:=sagt: “OK,=“OK, Bobo.=Bobo. The=Der biscuit=Keks is=ist for=für you!”=dich!”", "bild": "🍪" },
+        { "text": "Now=Jetzt Bobo=Bobo sleeps=schläft in=in his=seinem cage.=Käfig.", "bild": "😴" }
+      ]
+    },
+    {
+      "id": "karotte",
+      "zeilen": [
+        { "text": "Tom=Tom puts=legt Mia's=Mias carrot=Karotte on=auf the=den floor.=Boden.", "bild": "🥕" },
+        { "text": "Mia=Mia opens=öffnet the=den cupboard=Schrank very=sehr slowly.=langsam.", "bild": "🚪" },
+        { "text": "Mia=Mia and=und Tom=Tom sit=sitzen on=auf the=dem floor.=Boden." },
+        { "text": "Now=Jetzt they=sie are=sind very=sehr quiet.=still. One,=Eins, two,=zwei, three!=drei!", "bild": "🤫" },
+        { "text": "Bobo=Bobo comes=kommt out.=heraus. He=Er sees=sieht the=die carrot.=Karotte.", "bild": "🐹" },
+        { "text": "His=Seine nose=Nase goes=geht up=hoch and=und down.=runter.", "bild": "👃" },
+        { "text": "Bobo=Bobo eats=isst and=und eats.=isst. Crunch,=Knack, crunch!=knack!", "bild": "🥕" },
+        { "text": "Tom=Tom says:=sagt: “He=“Er likes=mag your=deine carrot!”=Karotte!”", "bild": "😄" },
+        { "text": "Mia=Mia takes=nimmt Bobo=Bobo and=und puts=setzt him=ihn in=in the=den cage.=Käfig.", "bild": "🤲" },
+        { "text": "Mia=Mia closes=schließt the=den cage.=Käfig. Now=Jetzt it=es is=ist not=nicht open.=offen.", "bild": "🔒" },
+        { "text": "Now=Jetzt the=die teacher=Lehrerin is=ist here.=hier. “Good=“Guten morning!”=Morgen!”", "bild": "👩‍🏫" },
+        { "text": "Mia=Mia and=und Tom=Tom say:=sagen: “Good=“Guten morning,=Morgen, Mrs=Frau Green!”=Green!”" },
+        { "text": "She=Sie says:=sagt: “Is=“Ist Bobo=Bobo OK?”=OK?”" },
+        { "text": "Mia=Mia and=und Tom=Tom say:=sagen: “Yes!=“Ja! He=Er is=ist very=sehr happy!”=glücklich!”", "bild": "😊" },
+        { "text": "Mrs=Frau Green=Green says:=sagt: “Thank=“Danke you,=euch, Mia=Mia and=und Tom!”=Tom!”", "bild": "👏" }
+      ]
+    },
+    {
+      "id": "tasche",
+      "zeilen": [
+        { "text": "Mia=Mia opens=öffnet Tom's=Toms bag.=Tasche." },
+        { "text": "There=Da are=sind books=Bücher and=und a=ein football=Fußball in=in Tom's=Toms bag.=Tasche.", "bild": "🎒" },
+        { "text": "And=Und there=da is=ist a=ein very=sehr old=altes sandwich.=Sandwich.", "bild": "🥪" },
+        { "text": "Bobo=Bobo is=ist not=nicht in=in the=der bag.=Tasche." },
+        { "text": "Mia=Mia says:=sagt: “Tom!=“Tom! This=Dies sandwich=Sandwich is=ist very=sehr old!”=alt!”", "bild": "🤢" },
+        { "text": "Tom=Tom is=ist red.=rot. “Sorry!=“Entschuldigung! But=Aber where=wo is=ist Bobo?”=Bobo?”", "bild": "😳" },
+        { "text": "Mia=Mia and=und Tom=Tom look=schauen and=und look.=schauen.", "bild": "🔎" },
+        { "text": "Then=Dann they=sie see=sehen Bobo.=Bobo. Bobo=Bobo runs=rennt to=zu the=der door!=Tür!", "bild": "🐹" },
+        { "text": "Mia=Mia says:=sagt: “Tom,=“Tom, Bobo=Bobo is=ist very=sehr fast!”=schnell!”", "bild": "😱" },
+        { "text": "The=Die door=Tür opens.=öffnet. It=Es is=ist the=die teacher,=Lehrerin, Mrs=Frau Green!=Green!", "bild": "🚪" }
+      ],
+      "wahl": {
+        "frage": "What=Was does=tut Mia=Mia say?=sagen?",
+        "optionen": [
+          { "text": "“Please=“Bitte stand=stehen very=sehr still,=still, Mrs=Frau Green!”=Green!”", "ziel": "still" },
+          { "text": "“Mrs=“Frau Green,=Green, we=wir have=haben a=einen new=neuen student!”=Schüler!”", "ziel": "schueler" }
+        ]
+      }
+    },
+    {
+      "id": "still",
+      "zeilen": [
+        { "text": "Mrs=Frau Green=Green stands=steht very=sehr still.=still.", "bild": "🧍" },
+        { "text": "She=Sie says:=sagt: “What=“Was is=ist this,=dies, Mia?”=Mia?”", "bild": "😮" },
+        { "text": "Bobo=Bobo runs=rennt to=zu her=ihrem shoe.=Schuh.", "bild": "🐹" },
+        { "text": "Bobo=Bobo sits=sitzt on=auf her=ihrem shoe.=Schuh. He=Er looks=schaut up.=hoch.", "bild": "🐹" },
+        { "text": "Tom=Tom takes=nimmt his=seine cap.=Mütze. He=Er is=ist very=sehr brave.=mutig.", "bild": "🧢" },
+        { "text": "Tom=Tom goes=geht to=zu Mrs=Frau Green=Green very=sehr slowly.=langsam.", "bild": "🐢" },
+        { "text": "One,=Eins, two,=zwei, three=drei – Tom=Tom has=hat Bobo=Bobo in=in his=seiner cap!=Mütze!", "bild": "🙌" },
+        { "text": "Mrs=Frau Green=Green says:=sagt: “Well=“Gut done,=gemacht, Tom!=Tom! You=Du are=bist a=ein hero!”=Held!”", "bild": "👏" },
+        { "text": "Mrs=Frau Green=Green laughs:=lacht: “Bobo,=“Bobo, you=du are=bist very=sehr fast!”=schnell!”", "bild": "😄" },
+        { "text": "Now=Jetzt Bobo=Bobo is=ist in=in his=seinem cage.=Käfig. He=Er eats=isst Mia's=Mias carrot.=Karotte.", "bild": "🥕" },
+        { "text": "Mrs=Frau Green=Green says:=sagt: “Now=“Jetzt we=wir close=schließen the=den cage!”=Käfig!”", "bild": "🔒" },
+        { "text": "Mia=Mia and=und Tom=Tom are=sind very=sehr happy.=glücklich.", "bild": "😊" },
+        { "text": "Bobo=Bobo is=ist very=sehr happy=glücklich too.=auch.", "bild": "🐹" }
+      ]
+    },
+    {
+      "id": "schueler",
+      "zeilen": [
+        { "text": "Mrs=Frau Green=Green says:=sagt: “A=“Ein new=neuer student?=Schüler? Where?”=Wo?”", "bild": "❓" },
+        { "text": "Mia=Mia says:=sagt: “Look=“Schau at=an your=deinen shoe!”=Schuh!”", "bild": "👟" },
+        { "text": "Bobo=Bobo sits=sitzt on=auf her=ihrem shoe.=Schuh. He=Er looks=schaut up.=hoch.", "bild": "🐹" },
+        { "text": "He=Er is=ist small=klein and=und very=sehr quiet.=still." },
+        { "text": "Mrs=Frau Green=Green laughs:=lacht: “Hello,=“Hallo, Bobo!=Bobo! Can=Kannst you=du speak=sprechen English?”=Englisch?”", "bild": "😂" },
+        { "text": "Bobo=Bobo says=sagt nothing.=nichts. He=Er is=ist a=ein hamster!=Hamster!" },
+        { "text": "Tom=Tom says:=sagt: “He=“Er can=kann speak=sprechen hamster!”=Hamster!”", "bild": "😂" },
+        { "text": "Mrs=Frau Green=Green puts=setzt Bobo=Bobo on=auf Tom's=Toms desk.=Pult.", "bild": "🪑" },
+        { "text": "Bobo=Bobo looks=schaut at=an Tom's=Toms book.=Buch.", "bild": "📖" },
+        { "text": "She=Sie laughs:=lacht: “OK,=“OK, Bobo=Bobo can=kann sit=sitzen with=mit Tom!”=Tom!”", "bild": "😄" },
+        { "text": "Tom=Tom says:=sagt: “Bobo,=“Bobo, you=du are=bist my=mein new=neuer friend!”=Freund!”", "bild": "🤝" },
+        { "text": "The=Die class=Klasse laughs.=lacht. Bobo=Bobo is=ist a=ein good=guter student.=Schüler.", "bild": "🎓" },
+        { "text": "Mia=Mia gives=gibt Bobo=Bobo her=ihre carrot.=Karotte. What=Was a=ein day!=Tag!", "bild": "🥕" }
+      ]
+    }
+  ]
+}
