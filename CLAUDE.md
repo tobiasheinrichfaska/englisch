@@ -100,6 +100,18 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
 - One invitation admits one iPad; several join one after the other.
 - The browser checks in WebKit on Windows hang now and then; run them again.
 
+## Open points (2026-11-29)
+
+- `test` holds the fixes of the first audit round (pull request #5) and is published to the test area; `main`
+  (live) does not have them yet. A maintainer tries the test area first, then `test` → `main`.
+- A second audit round is still open: so far no round ended without findings. It should look hardest at what
+  round 1 changed (sound reading in `logic/ton/modem.ts`, microphone loss, join page buttons, held places,
+  reader order, publishing re-runs, licence notices).
+- Not tried on real devices: sound join (MT-76 and following).
+- To decide: after a task, „Zurück zu den Übungen“ on an iPad shows the join page it came from, not the
+  wheels. Round 1 reported it; it was left because the browser check holds this behaviour on purpose.
+- The place renewal has no limit on the number of held places (each lives at most 10 minutes).
+
 ## Development server
 
 Port 5178 (`npm --prefix app run dev`); ask before starting a server.
