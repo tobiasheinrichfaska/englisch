@@ -2,6 +2,7 @@ import { MAX_NAME, nameHinzufuegen } from '../uebungen/runde';
 import { AM_LEHRERGERAET, type Ergebnis, FALSCHE_ZEICHEN, type Geraet, type Kind, MAX_GERAETE, type Name, type Stand, UNBEKANNTES_GERAET, UNBEKANNTES_KIND, UNSICHTBAR, aufgabeName, gleicherName, istKennung, ja, nein, normal } from './typen';
 import { aufgabeDesKindes, aufgabeVon, geraetMitId, geraetVon, istGastgeber, kindMitId, kinderAn } from './abfragen';
 import { geaendert, sitzOhne } from './aenderung';
+import { aufgabeOhne } from './aufgaben';
 
 export function geraeteName(andere: readonly Geraet[], eingabe: string): Name {
   const name = normal(eingabe);
@@ -44,6 +45,11 @@ export function stundeNeu(gastgeber: Geraet, kennung: string): Ergebnis {
   });
 }
 
+/** Why no further device fits into the lesson, if so — asked before an iPad is taken on. */
+export function keinPlatz(stand: Stand): string | undefined {
+  return stand.geraete.length >= MAX_GERAETE ? `Mehr als ${MAX_GERAETE} Geräte gehen nicht.` : undefined;
+}
+
 /** A device joins („hallo“). The same device again keeps its place; only a new name changes the state. */
 export function geraetDazu(stand: Stand, geraet: Geraet): Ergebnis {
   if (!istKennung(geraet.id)) return nein('Ungültige Gerätekennung.');
@@ -56,7 +62,8 @@ export function geraetDazu(stand: Stand, geraet: Geraet): Ergebnis {
     const umbenannt = (x: Geraet): Geraet => (x.id === geraet.id ? { id: x.id, name: g.name } : x);
     return ja(geaendert(stand, { geraete: [umbenannt(erstes), ...andere.map(umbenannt)] }));
   }
-  if (stand.geraete.length >= MAX_GERAETE) return nein(`Mehr als ${MAX_GERAETE} Geräte gehen nicht.`);
+  const voll = keinPlatz(stand);
+  if (voll) return nein(voll);
   return ja(geaendert(stand, { geraete: [...stand.geraete, { id: geraet.id, name: g.name }] }));
 }
 
@@ -134,13 +141,14 @@ export function kindVerlaesst(stand: Stand, kindId: string): Ergebnis {
   return ja(geaendert(stand, { sitzt: sitzOhne(stand.sitzt, (k) => k === kindId) }));
 }
 
-/** The host takes a child out of the lesson; it also drops out of a running task's order. */
+/** The host takes a child out of the lesson; it also drops out of a running task's order (`aufgabeOhne`). */
 export function kindWeg(stand: Stand, kindId: string): Ergebnis {
   if (!kindMitId(stand, kindId)) return nein(UNBEKANNTES_KIND);
   return ja(
     geaendert(stand, {
       kinder: stand.kinder.filter((k) => k.id !== kindId),
       sitzt: sitzOhne(stand.sitzt, (k) => k === kindId),
+      aufgaben: stand.aufgaben.map((u) => aufgabeOhne(stand, u, kindId)),
     }),
   );
 }

@@ -1038,3 +1038,28 @@ def test_tabu_without_any_help_shows_only_word_and_picture():
     assert validate_menu(menu, DOCS, VOCAB, {"probe": {"karten": [KARTE]}}) == []
     karte = erklaerkarte(KARTE, saetze=0, hilfen=False)
     assert karte["bild"] == KARTE["bild"] and len(karte["zeilen"]) == 1 and karte["zeilen"][0]["gross"] is True
+
+
+@pytest.mark.parametrize("key", ["emoji", "en", "de"])
+@pytest.mark.parametrize("value", [None, "", " "], ids=["missing", "empty", "blank"])
+def test_incomplete_word_of_a_set_only_the_app_uses_is_reported(key, value):
+    """The build stopped with a bare KeyError, or an empty German word made a card without German."""
+    vocab = copy.deepcopy(VOCAB)
+    if value is None:
+        del vocab["ESSEN"]["items"][1][key]
+    else:
+        vocab["ESSEN"]["items"][1][key] = value
+    assert validate_menu(MENU, DOCS, vocab, INHALTE, GESCHICHTEN) == [
+        "vocabulary set 'ESSEN', entry 2: needs 'emoji', 'en' and 'de'"]
+
+
+@pytest.mark.parametrize("items", [None, [], "bread"], ids=["missing", "empty", "text"])
+def test_a_set_without_a_word_list_is_reported(items):
+    vocab = {**VOCAB, "ESSEN": {**VOCAB["ESSEN"], "items": items}}
+    assert validate_menu(MENU, DOCS, vocab, INHALTE, GESCHICHTEN) == ["vocabulary set 'ESSEN': needs a list 'items'"]
+
+
+def test_a_word_that_is_not_an_object_is_reported():
+    vocab = {**VOCAB, "ESSEN": {**VOCAB["ESSEN"], "items": ["bread"]}}
+    assert validate_menu(MENU, DOCS, vocab, INHALTE, GESCHICHTEN) == [
+        "vocabulary set 'ESSEN', entry 1: needs 'emoji', 'en' and 'de'"]

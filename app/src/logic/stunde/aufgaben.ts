@@ -139,6 +139,8 @@ export function waehlen(stand: Stand, vonGeraet: string, beiKarte: number, optio
   if (!schritte || schritt?.art !== 'wahl') return nein('Hier gibt es nichts zu wählen.');
   if (!ganzeZahl(option, 0, schritt.optionen - 1)) return nein('Diese Antwort gibt es nicht.');
   const vorher = schritte.slice(0, u.karte).filter((x) => x.art === 'wahl').length;
+  // the same answer again is no new way on
+  if (u.wahlen[vorher] === option) return ja(stand);
   const wahlen = [...u.wahlen.slice(0, vorher), option];
   const danach = ablauf(u.id, u.level, u.seed, wahlen);
   if (!danach || !ganzeZahl(danach.length, 1, MAX_KARTEN) || wahlen.length > MAX_WAHLEN) return nein('Die Geschichte geht so nicht weiter.');
@@ -188,12 +190,46 @@ export function reiheAendern(stand: Stand, neu: readonly string[], aufgabe?: str
   // Card k reads reihe[k mod n]: the next card (karte + 1) gets the first of `neu`.
   const reihe = jetzt.map((_, i) => neu[(((i - u.karte - 1) % n) + n) % n] as string);
   if (reihe.every((id, i) => id === jetzt[i])) return ja(stand);
+  return ja(mitAufgabe(stand, { ...u, reihe, vergeben: gelesenFest(u, jetzt, u.karte) }));
+}
+
+/** `vergeben` with the readers by the order `jetzt` written down for the cards up to `bis` (RUECKBLICK back). */
+function gelesenFest(u: LaufendeUebung, jetzt: readonly string[], bis: number): Record<string, string> {
   const vergeben: Record<string, string> = { ...u.vergeben };
-  for (let k = Math.max(0, u.karte - RUECKBLICK); k <= u.karte; k += 1) {
-    const id = jetzt[k % n];
+  for (let k = Math.max(0, u.karte - RUECKBLICK); k <= Math.min(bis, u.karten - 1); k += 1) {
+    const id = jetzt[k % jetzt.length];
     if (!Object.hasOwn(vergeben, String(k)) && id) vergeben[String(k)] = id;
   }
-  return ja(mitAufgabe(stand, { ...u, reihe, vergeben }));
+  return vergeben;
+}
+
+/**
+ * „Reihum“: task `u` without child `kindId`, who is about to be taken out of the lesson. Whoever reads the
+ * current card keeps it and the cards before stay with who read them; then the order goes on from there. Is it
+ * the reader who leaves, the next in the order takes the card over and reads it anew.
+ */
+export function aufgabeOhne(stand: Stand, u: LaufendeUebung, kindId: string): LaufendeUebung {
+  const jetzt = aktuelleReihe(stand, u).map((k) => k.id);
+  if (u.modus !== 'reihum' || !jetzt.includes(kindId)) return u;
+  const n = jetzt.length;
+  const rest = jetzt.filter((id) => id !== kindId);
+  const leser = leserIn(stand, u, u.karte)?.id;
+  const vorgelesen = u.vorgelesen && leser !== kindId;
+  // The last child of the order: no turns left, and `reihe` stays as it is (an empty one no device accepts).
+  if (rest.length === 0) return { ...u, vorgelesen };
+  // Cards before, and the current one when its reader stays; nothing is written down for the child who leaves.
+  const bleibt = leser !== undefined && leser !== kindId;
+  const vergeben = Object.fromEntries(
+    Object.entries(gelesenFest(u, jetzt, bleibt ? u.karte : u.karte - 1)).filter(([, id]) => id !== kindId),
+  );
+  // A card given by hand does not move the order: it goes on with the card after it.
+  const fest = festerLeser(u, u.karte);
+  const ab = fest !== undefined && fest !== kindId ? u.karte + 1 : u.karte;
+  const erster = jetzt[ab % n] === kindId ? jetzt[(ab + 1) % n] : jetzt[ab % n];
+  const start = rest.indexOf(erster as string);
+  // Card k reads reihe[k mod rest.length]; children no longer in the lesson stay named at the end.
+  const reihe = rest.map((_, i) => rest[(((start + i - ab) % rest.length) + rest.length) % rest.length] as string);
+  return { ...u, reihe: [...reihe, ...u.reihe.filter((id) => !rest.includes(id))], vergeben, vorgelesen };
 }
 
 /**

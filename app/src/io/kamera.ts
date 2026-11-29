@@ -14,10 +14,11 @@ export interface Scanner {
 export function kameraFehler(e: unknown): string {
   const name = e instanceof DOMException ? e.name : '';
   if (name === 'NotAllowedError' || name === 'SecurityError') {
-    return 'Die Kamera ist hier nicht erlaubt (Browser-Frage abgelehnt oder auf dieser Seite gesperrt). Die Antwort kann als Text eingefügt werden.';
+    return 'Die Kamera ist hier nicht erlaubt (Browser-Frage abgelehnt oder auf dieser Seite gesperrt).';
   }
+  // Before NotFoundError: that is also what we throw ourselves when the browser offers no camera at all.
+  if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) return 'Dieser Browser gibt hier keine Kamera frei (nur über https).';
   if (name === 'NotFoundError' || name === 'OverconstrainedError') return 'Dieses Gerät hat keine Kamera gefunden.';
-  if (typeof navigator === 'undefined' || !navigator.mediaDevices) return 'Dieser Browser gibt hier keine Kamera frei (nur über https).';
   return `Die Kamera ließ sich nicht starten (${name || String(e)}).`;
 }
 

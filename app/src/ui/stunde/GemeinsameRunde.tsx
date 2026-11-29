@@ -117,7 +117,7 @@ function Schritt({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung; le
  * `onFertig`: an iPad leaves the done task and works on as normal.
  */
 export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDaten; onAufnehmen: () => void; onFertig: () => void }) {
-  const { sitzung, beenden, starten, meldung, verbunden, ansicht, ansehen } = useStunde();
+  const { sitzung, beenden, beendenGesperrt, starten, meldung, verbunden, ansicht, ansehen } = useStunde();
   const [weitere, setWeitere] = useState(false);
   const stand = sitzung?.stand;
   const gastgeber = !!sitzung && !!stand && istGastgeber(stand, sitzung.ich);
@@ -181,7 +181,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
               <button type="button" style={kleinerKnopf} onClick={onAufnehmen}>
                 iPad aufnehmen
               </button>
-              <button type="button" style={kleinerKnopf} onClick={() => { anhalten(); beenden(u.aufgabe); }}>
+              <button type="button" disabled={beendenGesperrt} style={{ ...kleinerKnopf, opacity: beendenGesperrt ? 0.5 : 1 }} onClick={() => { anhalten(); beenden(u.aufgabe); }}>
                 Aufgabe beenden
               </button>
             </span>
@@ -209,7 +209,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
                 <button type="button" style={knopf} onClick={() => nochmal(u.level)}>
                   Noch einmal ▶
                 </button>
-                <button type="button" style={knopf} onClick={() => beenden(u.aufgabe)}>
+                <button type="button" disabled={beendenGesperrt} style={{ ...knopf, opacity: beendenGesperrt ? 0.5 : 1 }} onClick={() => beenden(u.aufgabe)}>
                   Aufgabe beenden
                 </button>
               </div>

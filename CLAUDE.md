@@ -27,6 +27,7 @@ Publishing is part of the workflow `.github/workflows/tests.yml`: after all chec
 storage zone (environment `test` or `live`: secrets `BUNNY_STORAGE_PASSWORT` and `BUNNY_ADRESSE`, variable
 `BUNNY_ZONE`; job runs no dependencies). Only changed files go up, `sw.js` and then `index.html` last,
 nothing is deleted, and the result is read back. To publish again: run the workflow by hand on that branch.
+A re-run of an old workflow run refuses to publish when the branch has moved on since.
 The test area has no login.
 
 ## Rules
@@ -36,8 +37,8 @@ The test area has no login.
 - Product text German; code comments and commit messages English (identifiers are German).
 - Data and logic stay apart from the UI (`app/src/logic/` is UI-free and unit-tested).
 - Every fixed bug gets a test that failed before the fix.
-- A new or changed text that is read aloud needs its MP3 (`python build.py`, then `python tools/vorlesen.py`,
-  then the tests); commit them together.
+- A new or changed text that is read aloud needs its MP3 (`python build.py`, then `tools/vorlesen.py` with the
+  Python of the Piper venv, see „Piper einrichten“, then the tests); commit them together.
 - Run the whole suite before a pull request: `python -m pytest`, `python build.py` (no changes left),
   `npm --prefix app run lint`, `npm --prefix app test`, `npm --prefix app run pruefen`.
 
@@ -53,6 +54,10 @@ Voice from `https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_GB/co
 (md5 `12db31ecedf1d6458a215d3012339a20`). The voice is public domain. Use another voice only after reading
 its MODEL_CARD (some need a credit, some are non-commercial).
 
+Make the MP3 files with the venv's Python (any other lacks Piper): Linux
+`.tmp/piper/venv/bin/python -I tools/vorlesen.py`, Windows
+`.tmp\piper\venv\Scripts\python.exe -I tools\vorlesen.py`.
+
 ## Project Directory
 
 | File/Folder | Purpose |
@@ -66,11 +71,17 @@ its MODEL_CARD (some need a credit, some are non-commercial).
 | `tests/` | pytest for generator and tools |
 | `app/src/logic/` | Exercises, shared round, navigation, network codes, sound modem (pure) |
 | `app/src/io/` | Storage, WebRTC, camera, microphone, audio |
-| `app/src/build/`, `app/scripts/` | Build steps (CSP), icons, publishing (`veroeffentlichen.ts`) |
+| `app/src/build/`, `app/scripts/` | Build steps (CSP, licence notices), icons, publishing (`veroeffentlichen.ts`) |
 | `app/src/ui/` | React |
 | `app/public/vorlesen/` | One MP3 per text read aloud |
 | `app/tests/` | vitest and the browser checks (`tests/e2e/pruefen.mjs`) |
 | `manual_tests/` | Instructions for a human tester |
+
+## Licence notices
+
+The build appends the licence texts of the app's dependencies (and theirs) to `index.html` as one HTML comment
+(`app/src/build/lizenzen.ts`, called in `app/vite.config.ts`). It fails when a package has no licence text;
+for a package that ships no `LICENSE` file the text is kept in `lizenzen.ts`.
 
 ## Data model
 

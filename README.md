@@ -24,7 +24,9 @@ Inhalte ändern:
 
 ```bash
 python build.py                 # prüfen und erzeugen
-python tools/vorlesen.py        # MP3 für neue Texte (Piper einrichten: siehe CLAUDE.md)
+# MP3 für neue Texte, mit dem Python aus dem Piper-venv (einrichten: siehe CLAUDE.md)
+.tmp/piper/venv/bin/python -I tools/vorlesen.py                # Linux
+# .tmp\piper\venv\Scripts\python.exe -I tools\vorlesen.py      # Windows (PowerShell)
 npm --prefix app test
 ```
 

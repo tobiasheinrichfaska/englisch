@@ -98,13 +98,15 @@ def validate_lesson(lesson: dict) -> list[str]:
             errors.append(f"section '{section}' needs '{needed}'")
     errors += _missing_fields(lesson)
 
+    # Entries without an English word are reported below; the checks that read it skip them.
+    worded = [item for item in _vocab_items(lesson) if isinstance(item.get("en"), str) and item["en"]]
     story = lesson.get("story")
     if story:
         story_errors = _validate_story(story)
         errors += story_errors
         if not story_errors:
             text = story_english(story)
-            for item in _vocab_items(lesson):
+            for item in worded:
                 for phrase in item.get("find", []):
                     if not contains_phrase(text, phrase):
                         errors.append(f"vocab '{item['en']}': '{phrase}' not in story")
@@ -118,7 +120,7 @@ def validate_lesson(lesson: dict) -> list[str]:
             errors.append(f"vocab {i}: needs 'emoji', 'en' and 'de'")
 
     if "abc_list" in lesson.get("sections", []):
-        errors += validate_abc(_vocab_items(lesson))
+        errors += validate_abc(worded)
     return errors
 
 
@@ -138,6 +140,11 @@ def _validate_story(story: dict) -> list[str]:
     per_page = story.get("linesPerPage", 10)
     if not isinstance(per_page, int) or per_page < 1:
         errors.append("story: linesPerPage must be a whole number, at least 1")
+    if story.get("title"):
+        try:
+            parse_decoded(story["title"])
+        except ValueError as exc:
+            errors.append(f"story title: {exc}")
     unknown_chorus = [r for r in story.get("chorusRoles", []) if r not in roles]
     if unknown_chorus:
         errors.append(f"story: chorusRoles not in roles {unknown_chorus}")

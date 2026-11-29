@@ -8,6 +8,12 @@ export function meldungZu(ergebnis: 'mp3' | 'fehlt' | 'fehler', text: string): s
   return 'Vorlesen hat nicht geklappt. Ist der Ton an? Bitte noch einmal tippen.';
 }
 
+/**
+ * After „Aufgabe beenden“ the button rests this long: the next running task moves into the same place, and a
+ * second quick tap must not end it too.
+ */
+export const BEENDEN_SPERRE_MS = 800;
+
 /** The join page's step: an iPad that is back by itself needs the camera, or an old error, no longer. */
 export const phaseNach = <P extends string>(phase: P, inStunde: boolean): P | 'verbunden' =>
   inStunde && (phase === 'scannen' || phase === 'hoeren' || phase === 'fehler') ? 'verbunden' : phase;

@@ -379,6 +379,24 @@ describe('Karte vergeben (the teacher gives a card to another child)', () => {
     s = ok(anwenden(s, { typ: 'waehlen', aufgabe: 'a1', karte: 1, option: 1 }, H.id, geschichte));
     expect(an(s, 'a1').vergeben).toEqual({ 1: kid(s0, 'Mia') });
   });
+
+  it('regression: tapping the chosen answer again keeps the later answers and readers', () => {
+    const geschichte = (_id: string, _level: number, _seed: number, wahlen: readonly number[]) => [
+      { art: 'wahl' as const, optionen: 2, ...(wahlen[0] !== undefined ? { gewaehlt: wahlen[0] } : {}) },
+      { art: 'wahl' as const, optionen: 2, ...(wahlen[1] !== undefined ? { gewaehlt: wahlen[1] } : {}) },
+      { art: 'karte' as const },
+    ];
+    const s0 = beispiel();
+    let s = ok(uebungStarten(s0, 'geschichten', 2, 1, { kinder: ids(s0, 'Mia', 'Tom') }));
+    s = ok(anwenden(s, { typ: 'waehlen', aufgabe: 'a1', karte: 0, option: 0 }, H.id, geschichte));
+    s = ok(weiter(s, H.id));
+    s = ok(anwenden(s, { typ: 'waehlen', aufgabe: 'a1', karte: 1, option: 1 }, H.id, geschichte));
+    s = ok(karteVergeben(s, 2, kid(s0, 'Mia')));
+    s = ok(zurueck(s, H.id));
+    s = ok(anwenden(s, { typ: 'waehlen', aufgabe: 'a1', karte: 0, option: 0 }, H.id, geschichte));
+    expect(an(s, 'a1').wahlen).toEqual([0, 1]);
+    expect(an(s, 'a1').vergeben).toEqual({ 2: kid(s0, 'Mia') });
+  });
 });
 
 describe('a child taken out while it holds a card (regression)', () => {
@@ -397,6 +415,54 @@ describe('a child taken out while it holds a card (regression)', () => {
     const tom = ok(schnappen(schnapp(), B.id, kid(s0, 'Tom'), 0));
     const u = ok(kindWeg(tom, kid(s0, 'Tom')));
     expect(namen(schnappenDarf(u))).toEqual(['Mia', 'Ben']);
+  });
+});
+
+describe('Reihum: a child taken out in the middle of a card (regression)', () => {
+  const s0 = beispiel();
+  const k = (name: string) => kid(s0, name);
+  // Mia → Tom → Ben with „Erst zuhören“: card 1 is Tom's and read out.
+  const mitten = (): Stand => {
+    const s = ok(uebungStarten(s0, 'zoo', 26, 7, { kinder: ids(s0, 'Mia', 'Tom', 'Ben'), zuhoeren: true }));
+    return ok(vorgelesen(ok(weiter(s, H.id, 0)), H.id));
+  };
+  const leser = (s: Stand, ...karten: number[]) => karten.map((n) => leserBei(s, n)?.name);
+
+  it('another child: the reader keeps the card, its successor follows', () => {
+    for (const [weg, rest] of [['Mia', ['Tom', 'Ben', 'Tom']], ['Ben', ['Tom', 'Mia', 'Tom']]] as const) {
+      const t = ok(kindWeg(mitten(), k(weg)));
+      expect(leser(t, 1, 2, 3)).toEqual(rest);
+      expect(an(t, 'a1').vorgelesen).toBe(true);
+    }
+  });
+
+  it('cards before stay with who read them', () => {
+    let s = mitten();
+    for (const karte of [1, 2]) s = ok(weiter(s, H.id, karte)); // card 3: Mia again
+    expect(leser(ok(kindWeg(s, k('Tom'))), 0, 2, 3)).toEqual(['Mia', 'Ben', 'Mia']);
+    expect(leser(ok(kindWeg(mitten(), k('Ben'))), 0)).toEqual(['Mia']);
+  });
+
+  it('the reader itself: its successor takes over and reads anew', () => {
+    const t = ok(kindWeg(mitten(), k('Tom')));
+    expect(leser(t, 0, 1, 2, 3)).toEqual(['Mia', 'Ben', 'Mia', 'Ben']);
+    expect(an(t, 'a1').vorgelesen).toBe(false);
+    expect(hostNachrichtLesen(standText(t)).ok).toBe(true);
+  });
+
+  it('a card given by hand: nobody is skipped when the child whose place it took leaves', () => {
+    const t = ok(kindWeg(ok(karteVergeben(mitten(), 1, k('Mia'))), k('Tom')));
+    expect(leser(t, 1, 2, 3)).toEqual(['Mia', 'Ben', 'Mia']);
+  });
+
+  it('all of them taken out: the order is never empty, every device takes the state', () => {
+    let s = mitten();
+    for (const name of ['Tom', 'Mia', 'Ben']) {
+      s = ok(kindWeg(s, k(name)));
+      expect(hostNachrichtLesen(standText(s)).ok).toBe(true);
+    }
+    expect(an(s, 'a1').reihe.length).toBeGreaterThan(0);
+    expect(leserBei(s, 1)).toBeUndefined();
   });
 });
 

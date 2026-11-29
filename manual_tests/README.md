@@ -27,6 +27,6 @@ Mikrofon, mehrere Geräte) brauchen die veröffentlichte App über `https`.
 
 | Datei | Bereich |
 |---|---|
-| [07_app.md](07_app.md) | Web-App: Räder, „Wer macht mit?“, Geschichten reihum, Vorlesen per Tondatei, Gefühle, Rechnen (MT-20 – MT-25); installieren auf iPad und Android, nichts Altes ohne Internet (MT-26 – MT-28); Zeitformen, Erklären, Basiswortschatz, Unregelmäßige Verben, Hinweis ohne Ton, gespeicherte Namen, Aufnahmen, „Klingt falsch?“ (MT-40 – MT-48) |
-| [08_netz.md](08_netz.md) | Stunde auf mehreren Geräten: verbinden, Kinder zuteilen, Aufgaben, Reihenfolge, Schnappen, „🔊 Für alle“, neu laden und wieder beitreten, Beitreten mit dem Mikrofon (MT-30 – MT-39, MT-59 – MT-76) |
+| [07_app.md](07_app.md) | Web-App: Räder, „Wer macht mit?“, Geschichten reihum, Vorlesen per Tondatei, Gefühle, Rechnen (MT-20 – MT-25); installieren auf iPad und Android, nichts Altes ohne Internet (MT-26 – MT-28); Zeitformen, Erklären, Basiswortschatz, Unregelmäßige Verben, Hinweis ohne Ton, gespeicherte Namen, Aufnahmen, „Klingt falsch?“, „Namen ändern“ mitten in der Übung (MT-40 – MT-49) |
+| [08_netz.md](08_netz.md) | Stunde auf mehreren Geräten: verbinden, Kinder zuteilen, Aufgaben, Reihenfolge, Schnappen, „🔊 Für alle“, neu laden und wieder beitreten, Beitreten mit dem Mikrofon, misslungene und zweite Antwort, Einladung an ein Gerät mit eigener Stunde, Kind aus der Reihe nehmen (MT-30 – MT-39, MT-59 – MT-80) |
 | [09_level.md](09_level.md) | Level wählen und gemerkt, Rechnen wird schwerer, Tabu-Varianten, Geschichte mit Wahl, Deutsch → Englisch, Geschichten schreiben, Zeitformen selbst sagen, Gespräche, die Level am Ende der Übungen (MT-50 – MT-58) |
