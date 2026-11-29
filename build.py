@@ -25,9 +25,16 @@ def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def load_vocab_store() -> dict[str, dict]:
-    sets = [load_json(p) for p in sorted((DATA / "vocab").glob("*.json"))]
-    return {s["id"]: s for s in sets}
+def load_vocab_store(ordner: Path = DATA / "vocab") -> dict[str, dict]:
+    """The word lists by their `id`; a second file with the same id is refused, never one silently replaced."""
+    sets, dateien = {}, {}
+    for p in sorted(ordner.glob("*.json")):
+        vocab_set = load_json(p)
+        set_id = vocab_set["id"]
+        if set_id in sets:
+            raise ValueError(f"{dateien[set_id]} and {p.name} both have the id '{set_id}' — rename one of them")
+        sets[set_id], dateien[set_id] = vocab_set, p.name
+    return sets
 
 
 def load_app_inhalte() -> dict[str, dict]:

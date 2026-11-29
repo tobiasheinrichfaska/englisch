@@ -4,7 +4,7 @@
 > Safari; am PC gehen Edge oder Chrome.
 > **Lautstärke am iPad aufdrehen** und **Internet anlassen** — jede Tondatei wird erst beim Tippen geladen.
 > Die Fälle bauen aufeinander auf: MT-21 trägt die Namen **Mia** und **Tom** ein, die späteren Fälle brauchen sie.
-> Jede Übung einzeln: MT-22 – MT-25 und MT-40 – MT-43; Ton und Namen: MT-23, MT-44 – MT-47.
+> Jede Übung einzeln: MT-22 – MT-25 und MT-40 – MT-43; Ton und Namen: MT-23, MT-44 – MT-47, MT-49.
 > Jede Startseite einer Übung zeigt zuerst die Level-Reihe; jeder Fall nennt das Level, das er prüft. Das Gerät
 > merkt sich pro Übung das zuletzt gewählte Level. Level, Tabu in drei Varianten, Geschichten mit Wahl und
 > Schreiben: `09_level.md`.
@@ -15,7 +15,7 @@
 
 **Schritte:**
 1. Die Startseite ansehen.
-   Danach: Unten ein Rad mit **Lesen**, **Sprechen**, **Rechnen** und **Vokabeln**, darüber ein großes Rad mit den Übungen, dazwischen Zahnräder. Oben links steht „englisch“. Im oberen Rad sitzt ein runder Knopf „QR aufnehmen“ – er gehört zum Verbindungstest (08_netz.md), nicht zu diesem Test. **Nicht offensichtlich:** **Rechnen** ist unten breiter als die anderen Bereiche – es hat oben vier Übungen, die anderen je zwei.
+   Danach: Unten ein Rad mit **Lesen**, **Sprechen**, **Rechnen** und **Vokabeln**, darüber ein großes Rad mit den Übungen, dazwischen Zahnräder. Oben links steht „englisch“. Im oberen Rad sitzt ein runder Knopf „QR aufnehmen“ – er gehört zum Verbindungstest (08_netz.md), nicht zu diesem Test. **Nicht offensichtlich:** **Rechnen** ist unten breiter als die anderen Bereiche – es hat oben vier Übungen, Lesen und Sprechen je drei, Vokabeln zwei.
 2. Das untere Rad mit dem Finger ein Stück drehen und loslassen.
    Danach: Das obere Rad dreht sich in die andere Richtung mit, die Zahnräder auch. Beim Loslassen rastet das Rad so ein, dass genau eine Übung am Berührpunkt der beiden Räder steht.
 3. Unten auf den Bereich **Rechnen** tippen.
@@ -331,6 +331,32 @@
 14. Bei allen drei Namen auf **✕** tippen.
     Danach: Die Liste ist leer; der grüne Knopf ist blass und heißt „Erst Namen eintragen“. **Nicht offensichtlich:** Damit sind auch die gespeicherten Namen gelöscht – jede Übung fragt wieder „Wer macht mit?“. Die Namen liegen nur auf diesem iPad in diesem Browser; nichts geht an den Server, ein anderes iPad hat seine eigene Liste.
 
+## MT-49: „Namen ändern“ mitten in der Übung
+
+**Voraussetzungen:** Mia und Tom sind gespeichert (MT-21). In **Schreiben** gibt es noch keine Geschichte (sonst dort „Neue Geschichte“ › „Ja, Geschichte löschen“).
+
+**Schritte:**
+1. **Vokabeln › Basiswortschatz** öffnen, Level 1, **„Los ▶“**, dann **„Aufdecken“** tippen.
+   Danach: Eine Karte mit sichtbarem deutschem Wort. Das englische Wort merken.
+2. Oben rechts **„Namen ändern“** tippen.
+   Danach: „Wer macht mit?“ mit Mia und Tom.
+3. Auf **„Los geht's mit 2 Personen ▶“** tippen.
+   Danach: Dieselbe Karte, das deutsche Wort ist noch aufgedeckt.
+4. **Lesen › Geschichten** öffnen, Level 4, **„Los ▶“**, bis zur Frage weitertippen und **„A wählen“** tippen.
+   Danach: „A gewählt ✓“.
+5. **„Namen ändern“** tippen, dann **„Los geht's mit 2 Personen ▶“**.
+   Danach: Dieselbe Frage, A ist noch gewählt.
+6. **Lesen › Schreiben** öffnen, **„Los ▶“** und `The dog is` in das Textfeld tippen (nicht auf „Fertig ✓“).
+   Danach: Die halbe Zeile steht im Feld.
+7. **„Namen ändern“** tippen, dann **„Los geht's mit 2 Personen ▶“**.
+   Danach: Wieder die Schreibseite, „The dog is“ steht noch im Feld.
+8. Auf **„Fertig ✓ – weiter: Tom ▶“** tippen, dann auf **„Geschichte beenden“**.
+   Danach: „Unsere Geschichte 🎉“ mit der Zeile und dem Knopf **„Neue Geschichte“**.
+9. Auf **„Neue Geschichte“** tippen.
+   Danach: **„Ja, Geschichte löschen“** und „Nein“.
+10. **„Namen ändern“** tippen, dann **„Los geht's mit 2 Personen ▶“**.
+    Danach: Wieder „Unsere Geschichte 🎉“, die Zeile ist noch da, und der Knopf heißt wieder **„Neue Geschichte“**. **Nicht offensichtlich:** Löschen muss man neu verlangen – „Ja, Geschichte löschen“ bleibt nicht scharf stehen.
+
 ## MT-47: Schwierige Aufnahmen klingen klar
 
 **Voraussetzungen:** Mia und Tom sind gespeichert (MT-21). Lautstärke aufgedreht, am besten mit Kopfhörern.
@@ -342,7 +368,7 @@
    Danach: „come – came – come“, drei getrennte Wörter. **Nicht offensichtlich:** „sagen“ („say – said – said“) kommt erst ab Level 3 vor.
 3. **Sprechen › Gespräche**, Level 2: als A „Hi! How are you?“ sagen, als B „I am happy! I have an ice cream.“, dann als A **„So cool! I like ice cream!“** wählen und auf **„🔊“** tippen.
    Danach: „So cool“ mit hörbarem „k“. **Nicht offensichtlich:** Ein „Cool!“ allein spricht die Stimme wie „Ooh!“ – deshalb heißt es überall „So cool!“.
-4. **Lesen › Geschichten**, Level 4 („A Night in the Tent“), **„Los ▶“**, einmal **„Weiter“** und auf der zweiten Karte (⛺) **„🔊“** tippen.
+4. **Lesen › Geschichten**, Level 4 („A Night in the Tent“), **„Los ▶“**, zweimal **„Weiter: … ▶“** und auf der dritten Karte (⛺) **„🔊“** tippen.
    Danach: „Mia and Tom are in a tent. The tent is in the garden.“ – „garden“ ist deutlich zu hören und geht nicht im Satz unter.
 5. Bis zum Ende blättern (eine Wahl treffen), auf der letzten Karte **„🔊“** tippen.
    Danach: „This is the end.“ ist klar zu verstehen.
@@ -363,7 +389,7 @@
 2. Unter der Karte auf **„⚑ Klingt falsch?“** tippen.
    Danach: „Gemeldet ✓ – danke! Sie steht unter „⚑ Gemeldete Aussprachen“.“ **Nicht offensichtlich:** Der Knopf steht nur etwa 20 Sekunden nach einem Clip da.
 3. Zum Rad zurück, oben in der Mitte **„QR aufnehmen“** und dort **„⚑ Gemeldete Aussprachen“** tippen.
-   Danach: Die Meldung steht in der Liste („„Five minus three is“ · Rechnen › … · dieses Gerät · Uhrzeit“), darunter ein Textfeld.
+   Danach: Die Meldung steht in der Liste („„Five minus three is“ · Minus · Level 1 · dieses Gerät · Uhrzeit“), darunter ein Textfeld.
 4. Auf **„Text kopieren“** tippen und den Text z. B. in Notizen einfügen.
    Danach: Die erste Zeile heißt „Gemeldete Aussprachen – englisch (1)“, darunter eine Zeile je Meldung mit Datei.
 5. **„Liste leeren“** tippen und bestätigen.

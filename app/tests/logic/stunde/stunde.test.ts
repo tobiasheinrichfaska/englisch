@@ -601,8 +601,8 @@ describe('Mitten in der Aufgabe (the order is fixed at the start)', () => {
   it('a child taken out of the lesson drops out of the order', () => {
     const s = vor(gestartet(beispiel()), 2); // card 2: Ben
     const t = ok(kindWeg(s, kid(s, 'Tom')));
-    expect(leser(t, 0, 3)).toEqual(['Mia', 'Ben', 'Mia', 'Ben']);
-    expect(dran(t)?.kind.name).toBe('Mia'); // card 2 of the shorter order
+    expect(dran(t)?.kind.name).toBe('Ben'); // who is reading keeps the card
+    expect(leser(t, 0, 3)).toEqual(['Mia', 'Mia', 'Ben', 'Mia']); // card 0 stays Mia's; after Ben its successor
     expect(hostNachrichtLesen(standText(t))).toEqual({ ok: true, nachricht: { typ: 'stand', stand: t } });
   });
 

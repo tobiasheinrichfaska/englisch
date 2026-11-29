@@ -51,8 +51,9 @@ export interface StundeApi {
     kinder: readonly string[],
     mehr?: { readonly modus?: Modus; readonly ersetzt?: string },
   ): boolean;
-  /** The host ends one task; the others run on. */
+  /** The host ends one task; the others run on. Ignored for a moment after one ended (`beendenGesperrt`). */
   beenden(aufgabe: string): void;
+  readonly beendenGesperrt: boolean;
   /** The task the host looks at (its tab) — the first one when this one is not running (any more). */
   readonly ansicht: string | undefined;
   ansehen(aufgabe: string): void;

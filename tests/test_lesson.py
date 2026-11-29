@@ -1,4 +1,5 @@
 import copy
+import json
 
 import pytest
 
@@ -282,3 +283,31 @@ def test_a_page_size_below_one_is_refused():
     doc = _printable()
     doc["story"]["linesPerPage"] = 0
     assert validate_lesson(doc) != []
+
+
+def test_two_vocabulary_files_must_not_share_an_id(tmp_path):
+    """A copied word list with the same `id` silently replaced the first one."""
+    for name in ("ESSEN", "TIERE"):
+        (tmp_path / f"{name}.json").write_text(json.dumps({"id": "ESSEN", "items": []}), encoding="utf-8")
+    with pytest.raises(ValueError, match=r"ESSEN\.json.*TIERE\.json"):
+        load_vocab_store(tmp_path)
+
+
+@pytest.mark.parametrize("section", ["story", "abc_list"])
+def test_a_word_without_english_is_reported_instead_of_crashing(section):
+    """The collected message was lost in a KeyError from the ABC list and the story check."""
+    lesson = minimal_lesson()
+    del lesson["vocab"][0]["en"]
+    if section == "abc_list":
+        lesson["vocab"][0]["find"] = []
+        lesson["sections"].append("abc_list")
+    else:
+        lesson["vocab"][0]["find"] = ["plane"]  # not in the story: its message used the English word
+    assert "vocab 1: needs 'emoji', 'en' and 'de'" in validate_lesson(lesson)
+
+
+def test_story_title_is_checked_as_decoded_text():
+    """`--check` said OK and the rendering then stopped with a ValueError."""
+    lesson = minimal_lesson()
+    lesson["story"]["title"] = "A=Ein you="
+    assert any(e.startswith("story title:") for e in validate_lesson(lesson))

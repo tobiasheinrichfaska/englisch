@@ -313,4 +313,57 @@ describe('Wiederaufnahme: host places', () => {
     platzFuer('a');
     expect(innen.gesendet.get('a')).toBe(neu);
   });
+
+  const machen = async (ms = 0) => {
+    void (w as unknown as { machen(i: string): Promise<void> }).machen('a');
+    await vi.advanceTimersByTimeAsync(ms);
+  };
+
+  /** P1 reached the iPad, then the host makes its place anew twice. */
+  const zweimalErneuern = async (vorDerZweiten: () => void = () => undefined) => {
+    let kommtP1: (k: unknown) => void = () => undefined;
+    const p1 = { ...mkPlatz(), kommt: new Promise<unknown>((ok) => (kommtP1 = ok)) };
+    const p2 = mkPlatz();
+    const p3 = mkPlatz();
+    bereiten.mockResolvedValueOnce(p1).mockResolvedValueOnce(p2).mockResolvedValueOnce(p3);
+    kanal = { senden: vi.fn().mockReturnValue(true) };
+    await machen(); // P1, sent
+    await machen(1000); // P2: the dead channel still takes it
+    vorDerZweiten();
+    await machen(); // P3
+    return { p1, p2, p3, kommtP1 };
+  };
+
+  it('a second renewal keeps every place the iPad may hold, until it is back (regression)', async () => {
+    const { p1, p2, p3 } = await zweimalErneuern();
+    expect(p1.schliessen).not.toHaveBeenCalled();
+    expect(p2.schliessen).not.toHaveBeenCalled();
+    w.angenommen('a', undefined);
+    expect(p1.schliessen).toHaveBeenCalledTimes(1);
+    expect(p2.schliessen).toHaveBeenCalledTimes(1);
+    expect(p3.schliessen).not.toHaveBeenCalled();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('with the channel gone before the second renewal too, each held place keeps its own deadline (regression)', async () => {
+    const { p1, p2 } = await zweimalErneuern(() => (kanal = undefined));
+    expect(p1.schliessen).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(GEHALTEN_MS - 1000); // P1 is held since 1000 ms before P2
+    expect(p1.schliessen).toHaveBeenCalledTimes(1);
+    expect(p2.schliessen).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(p2.schliessen).toHaveBeenCalledTimes(1);
+    w.beenden();
+    expect(p1.schliessen).toHaveBeenCalledTimes(1);
+    expect(p2.schliessen).toHaveBeenCalledTimes(1);
+  });
+
+  it('the iPad comes through the older held place: it stays open, the other held one is closed', async () => {
+    const { p1, p2, kommtP1 } = await zweimalErneuern();
+    kommtP1({ beiEnde: () => undefined });
+    await vi.advanceTimersByTimeAsync(0);
+    w.angenommen('a', undefined); // StundeKontext, from `aufnehmen`
+    expect(p1.schliessen).not.toHaveBeenCalled();
+    expect(p2.schliessen).toHaveBeenCalledTimes(1);
+  });
 });

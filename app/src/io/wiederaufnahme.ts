@@ -89,13 +89,14 @@ export class Wiederaufnahme {
   private readonly machenFehler = new Map<string, number>();
   private readonly machenUhr = new Map<string, number>();
   /**
-   * Host: the place an iPad out of the lesson holds as its way back, kept open when a new place is made for its
+   * Host: the places an iPad out of the lesson may hold as its way back, kept open when a new place is made for its
    * code (regression: the host made every free place anew after it was hidden or opened „Einladen“, and
-   * the iPad's stored place was closed — only a scan helped). The place last sent to each iPad.
+   * the iPad's stored place was closed — only a scan helped). Several, because nothing confirms which one arrived
+   * (regression: a second new place closed the one the iPad had); each with the timer that closes it.
    */
-  private readonly gehalten = new Map<string, Platz>();
+  private readonly gehalten = new Map<string, Map<Platz, number>>();
+  /** Host: the place last sent to each iPad. */
   private readonly gesendet = new Map<string, Platz>();
-  private readonly gehaltenUhr = new Map<string, number>();
   // iPad
   private rueckweg: Rueckweg | undefined;
   /** The number of the newest try or scan: an older one that ends later gives way. */
@@ -208,28 +209,35 @@ export class Wiederaufnahme {
     this.bekannt.clear();
   }
 
+  /** Close every place held for this iPad. */
   private gehaltenWeg(id: string): void {
-    this.gehalten.get(id)?.schliessen();
-    this.gehaltenLoesen(id);
+    for (const platz of [...(this.gehalten.get(id)?.keys() ?? [])]) {
+      this.gehaltenLoesen(id, platz);
+      platz.schliessen();
+    }
   }
 
   private gehaltenSetzen(id: string, platz: Platz): void {
-    this.gehalten.set(id, platz);
-    window.clearTimeout(this.gehaltenUhr.get(id));
-    this.gehaltenUhr.set(
-      id,
+    const plaetze = this.gehalten.get(id) ?? new Map<Platz, number>();
+    this.gehalten.set(id, plaetze);
+    window.clearTimeout(plaetze.get(platz));
+    plaetze.set(
+      platz,
       window.setTimeout(() => {
-        if (this.gehalten.get(id) === platz) this.gehaltenWeg(id);
+        this.gehaltenLoesen(id, platz);
+        platz.schliessen();
       }, GEHALTEN_MS),
     );
   }
 
-  /** Forget the held place without closing it (it became a channel or was spent) and stop its timer. */
-  private gehaltenLoesen(id: string): void {
-    this.gehalten.delete(id);
-    const uhr = this.gehaltenUhr.get(id);
-    if (uhr !== undefined) window.clearTimeout(uhr);
-    this.gehaltenUhr.delete(id);
+  /** Forget a held place without closing it (it became a channel or was spent) and stop its timer. */
+  private gehaltenLoesen(id: string, platz: Platz): void {
+    const plaetze = this.gehalten.get(id);
+    const uhr = plaetze?.get(platz);
+    if (!plaetze || uhr === undefined) return;
+    window.clearTimeout(uhr);
+    plaetze.delete(platz);
+    if (plaetze.size === 0) this.gehalten.delete(id);
   }
 
   /** Host, back online or awake again: its ports may be gone — every free place is made anew. */
@@ -331,14 +339,14 @@ export class Wiederaufnahme {
     this.senden(id);
     if (alt && hielt) {
       // The iPad holds the old place as its way back, and nothing says the new one arrived (a dead channel still
-      // looks open for a few seconds): the old one stays open next to the new one (its code) until the iPad is
-      // back or GEHALTEN_MS have passed; a channel that was not open gets the new place with the next one.
-      if (this.gehalten.get(id) !== alt.platz) this.gehaltenWeg(id);
+      // looks open for a few seconds): the old one stays open next to the new one (its code) and those held before,
+      // until the iPad is back or GEHALTEN_MS have passed; a channel that was not open gets the new place with the
+      // next one.
       this.gehaltenSetzen(id, alt.platz);
     } else alt?.platz.schliessen();
     neu.kommt.then(
       (kanal) => {
-        if (this.gehalten.get(id) === neu) this.gehaltenLoesen(id);
+        this.gehaltenLoesen(id, neu);
         if (this.plaetze.get(id)?.platz === neu) {
           this.plaetze.delete(id);
           this.codesZeigen();
@@ -351,7 +359,7 @@ export class Wiederaufnahme {
         this.v?.aufnehmen(kanal, id);
       },
       () => {
-        if (this.gehalten.get(id) === neu) this.gehaltenLoesen(id);
+        this.gehaltenLoesen(id, neu);
         if (this.plaetze.get(id)?.platz !== neu) return; // replaced or taken out
         this.plaetze.delete(id);
         this.codesZeigen();

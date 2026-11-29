@@ -29,15 +29,15 @@ Einladung in Safari, nicht in einer installierten App – nur dort liegen dann d
 1. Auf dem iPad die **Kamera-App** öffnen, auf den Code des Lehrergeräts halten und den gelben Hinweis antippen.
    Danach: Safari öffnet die App auf der Seite „Beitreten“: „Das Lehrergerät lädt dieses iPad in die Stunde ein.“ und der Knopf **„Beitreten ▶“**. **Nicht offensichtlich:** Es erscheint noch kein Antwort-Code – erst nach dem Tipp.
 2. Auf **„Beitreten ▶“** tippen und die Kamera **erlauben**.
-   Danach: Kurz „Antwort wird vorbereitet …“, dann ein QR-Code und „Diesen Code vor die Kamera des Lehrergeräts halten:“. **Nicht offensichtlich:** Die Kamera läuft nur, bis die Antwort fertig ist (kein Kamerabild) – mit ihrer Freigabe nennt Safari die echte Adresse des iPads im WLAN statt eines Tarnnamens.
+   Danach: Kurz „Antwort wird vorbereitet …“, dann ein QR-Code und „Diesen Code vor die Kamera des Lehrergeräts halten:“, darunter „Warte, bis das Lehrergerät die Antwort gelesen hat …“ und der Knopf **„Noch einmal scannen“** (MT-77). **Nicht offensichtlich:** Die Kamera läuft nur, bis die Antwort fertig ist (kein Kamerabild) – mit ihrer Freigabe nennt Safari die echte Adresse des iPads im WLAN statt eines Tarnnamens.
 3. Den Code des iPads vor die Kamera des Lehrergeräts halten (etwa 30 cm, Bildschirm hell).
    Danach: Auf dem Lehrergerät grün „Verbunden mit **iPad 1** ✓ (direkt im WLAN)“; auf dem iPad „Dieses Gerät heißt jetzt „iPad 1“.“ und „Verbunden mit Lehrergerät ✓“. **Nicht offensichtlich:** Auf dem Lehrergerät steht sofort ein neuer Code – „Einladung für das 2. iPad“.
 4. Auf dem Lehrergerät bei iPad 1 auf **„Ping senden“** tippen.
    Danach: Dort „Antwort auf Ping 1 nach … ms“, auf dem iPad „Ping 1 von Lehrergerät beantwortet“.
 
-**Wichtiges Ergebnis:** Erscheint stattdessen rot „Keine direkte Verbindung möglich – trennt das WLAN die Geräte
-voneinander?“ oder „Die Verbindung kam nicht zustande (20 s)“, lässt das WLAN keine direkten Verbindungen zwischen den
-Geräten zu. Bitte notieren: verbunden ja/nein, Antwortzeit, Lehrergerät (Laptop oder Handy).
+**Wichtiges Ergebnis:** Erscheint stattdessen auf dem Lehrergerät rot „Keine direkte Verbindung möglich – trennt das
+WLAN die Geräte voneinander? Am iPad „Noch einmal scannen“ antippen und den neuen Einladungscode scannen.“ oder „Die Verbindung kam nicht zustande (20 s). Am iPad „Noch einmal scannen“ antippen und den neuen Einladungscode scannen.“, lässt das WLAN keine
+direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nein, Antwortzeit, Lehrergerät (Laptop oder Handy).
 
 ## MT-32: Das nächste iPad, „Beitreten“ in der App und der Weg ohne Kamera
 
@@ -59,9 +59,9 @@ Geräten zu. Bitte notieren: verbunden ja/nein, Antwortzeit, Lehrergerät (Lapto
 
 **Schritte:**
 1. Auf dem Lehrergerät „Antwort als Text einfügen“ aufklappen, `hallo` eintragen und **„Verbinden“** antippen.
-   Danach: Rot „Das ist keine Antwort auf diese Einladung.“ – sonst passiert nichts.
+   Danach: Rot „Das ist keine Antwort auf diese Einladung. Am iPad „Noch einmal scannen“ antippen und den neuen Einladungscode scannen.“ – sonst passiert nichts.
 2. Die Antwort eines iPads einfügen, das schon verbunden ist (seine alte Antwort), und **„Verbinden“** antippen.
-   Danach: Ebenfalls „Das ist keine Antwort auf diese Einladung.“ **Nicht offensichtlich:** Jede Einladung hat ihre eigene Kennung; eine Antwort passt nur zu der Einladung, die sie beantwortet.
+   Danach: Ebenfalls „Das ist keine Antwort auf diese Einladung. Am iPad „Noch einmal scannen“ antippen und den neuen Einladungscode scannen.“ **Nicht offensichtlich:** Jede Einladung hat ihre eigene Kennung; eine Antwort passt nur zu der Einladung, die sie beantwortet.
 
 ## MT-34: Kinder an den Geräten – das Lehrergerät teilt zu
 
@@ -91,7 +91,7 @@ Geräten zu. Bitte notieren: verbunden ja/nein, Antwortzeit, Lehrergerät (Lapto
 2. Unter **„Aufgabe zuteilen“** bei „Übung“ **„Lesen › Geschichten“** wählen.
    Danach: Level „Level 1: A Day at the Zoo“; der Haken bei **„Erst zuhören – die anderen sehen den Text erst nach „Vorgelesen ✓““** ist gesetzt.
 3. Auf **„Für 3 Kinder starten ▶“** tippen.
-   Danach: iPad 1: groß und grün „Du bist dran, Mia!“, die erste Zeile der Geschichte mit Deutsch darunter, „🔊 Anhören“ und **„Vorgelesen ✓“**. iPad 2: das Bild (wenn die Zeile eines hat) und „Hör zu – Mia liest vor“ – **kein** Knopf „Aufdecken“. Das Lehrergerät zeigt dasselbe wie iPad 1 (die Zeile, „🔊 Anhören“, „Vorgelesen ✓“) und darüber „Reihenfolge: Mia (iPad 1) → Tom (iPad 2) → Ben (iPad 2)“.
+   Danach: iPad 1: groß und grün „Du bist dran, Mia!“, die erste Zeile der Geschichte mit Deutsch darunter, „🔊 Anhören“ und **„Vorgelesen ✓“**. iPad 2: das Bild (wenn die Zeile eines hat) und „Hör zu – Mia liest vor“ – **kein** Knopf „Aufdecken“. Das Lehrergerät zeigt dasselbe wie iPad 1 (die Zeile, „🔊 Anhören“, „Vorgelesen ✓“) und unter der Karte den Kasten **„Reihenfolge ab der nächsten Karte“**: „1. Tom (iPad 2)“, „2. Ben (iPad 2)“, „3. Mia (iPad 1)“.
 4. Auf iPad 1 **„🔊 Anhören“** tippen.
    Danach: Die MP3 spielt nur auf iPad 1.
 5. Mia liest laut vor; dann auf iPad 1 **„Vorgelesen ✓“** tippen.
@@ -209,9 +209,9 @@ Geräten zu. Bitte notieren: verbunden ja/nein, Antwortzeit, Lehrergerät (Lapto
    Danach: Ganz unten steht immer **„Jetzt spricht: Ben – du bist dran!“** (bzw. Tom), direkt über „◀ Zurück“ und „Weiter ▶“ – ohne zu scrollen. Auf dem Lehrergerät steht unten „Jetzt spricht:“ mit einer Auswahl. **Nicht offensichtlich:** Die Zeile bleibt auch beim Scrollen unten stehen; oben steht zusätzlich weiter „Du bist dran, Ben!“ bzw. „Ben spricht“.
 5. Auf dem Lehrergerät den Reiter **„Aufgabe 1: Geschichten · iPad 1“** tippen, dann **„Weiter ▶“**.
    Danach: iPad 1 zeigt „Du bist dran, Lea!“; iPad 2 bleibt im Gespräch genau an seiner Stelle.
-6. Auf dem Lehrergerät oben **„Aufgabe beenden“** tippen.
-   Danach: Nur Aufgabe 1 endet: iPad 1 zeigt wieder, was es vorher zeigte; iPad 2 spricht weiter; das Lehrergerät hat nur noch den Reiter „Aufgabe 2“.
-7. Auf dem Lehrergerät noch einmal **„Aufgabe beenden“** tippen.
+6. Auf dem Lehrergerät oben **„Aufgabe beenden“** zweimal schnell hintereinander tippen.
+   Danach: Nur Aufgabe 1 endet: iPad 1 zeigt wieder, was es vorher zeigte; iPad 2 spricht weiter; das Lehrergerät hat nur noch den Reiter „Aufgabe 2“. **Nicht offensichtlich:** „Aufgabe beenden“ ist direkt nach dem ersten Tipp knapp eine Sekunde blass – der zweite Tipp beendet Aufgabe 2 nicht mit.
+7. Warten, bis der Knopf wieder kräftig ist, dann noch einmal **„Aufgabe beenden“** tippen.
    Danach: Das Lehrergerät zeigt wieder „Geräte und Kinder“ und „Aufgabe zuteilen“.
 
 ## MT-62: Reihenfolge während der Aufgabe ändern
@@ -242,6 +242,22 @@ Geräten zu. Bitte notieren: verbunden ja/nein, Antwortzeit, Lehrergerät (Lapto
 3. Auf iPad 1 **„Weiter ▶“** tippen.
    Danach: „Du bist dran, Mia!“. Danach geht es wieder nach der Reihenfolge weiter. **Nicht offensichtlich:** In der Auswahl nimmt „… · nach Reihenfolge“ eine vergebene Karte zurück.
 4. Auf dem Lehrergerät **„Aufgabe beenden“** tippen.
+
+## MT-80: „Reihum“ – ein Kind während der Aufgabe aus der Stunde nehmen
+
+**Voraussetzungen:** Wie MT-62 vor Schritt 1: „Lesen › Geschichten“, „Erst zuhören“ aus, „Reihum“, für alle vier Kinder gestartet. Mia liest die erste Karte, die Reihenfolge ist Mia → Tom → Lea → Ben.
+
+**Schritte:**
+1. Auf dem Lehrergerät **„＋ Weitere Aufgabe“** tippen.
+   Danach: „Geräte und Kinder“ erscheint, bei jedem Kind ein **„✕“**.
+2. Bei **Ben** (er liest gerade nicht) auf **„✕“** tippen.
+   Danach: Ben ist weg. Mia liest dieselbe Karte weiter (iPad 1 „Du bist dran, Mia!“). Im Kasten „Reihenfolge ab der nächsten Karte“ steht „1. Tom (iPad 2) 2. Lea (iPad 1) 3. Mia (iPad 1)“.
+3. Bei **Mia** (sie liest gerade) auf **„✕“** tippen.
+   Danach: Auf derselben Karte ist jetzt das nächste Kind der Reihe dran: iPad 2 „Du bist dran, Tom!“. Im Kasten steht „1. Lea (iPad 1) 2. Tom (iPad 2)“.
+4. **„Weiter ▶“** tippen.
+   Danach: iPad 1 „Du bist dran, Lea!“.
+5. Auf dem Lehrergerät **„Aufgabe beenden“** tippen.
+   Danach: „Geräte und Kinder“ ohne Mia und Ben. Für weitere Fälle beide wieder eintragen („＋ Kind an iPad …“, „Dazu“).
 
 ## MT-64: Schnappen – wer zuerst „Ich lese!“ tippt
 
@@ -288,7 +304,7 @@ Geräten zu. Bitte notieren: verbunden ja/nein, Antwortzeit, Lehrergerät (Lapto
    Danach: Auch iPad 2 spielt mit. **Nicht offensichtlich:** Das prüft, ob ein gewöhnlicher Tipp den Ton auf dem iPad freischaltet (iPadOS) – klingt iPad 2 nicht, bitte melden.
 4. Auf iPad 1 auf **„🔊 Anhören“** tippen und dann auf **„⚑ Klingt falsch?“**.
    Danach: „Gemeldet ✓ – danke! Die Meldung geht ans Lehrergerät.“
-5. Auf dem Lehrergerät **„Einladen“** öffnen (oder zum Rad zurück, „QR aufnehmen“) und **„⚑ Gemeldete Aussprachen“** tippen.
+5. Auf dem Lehrergerät oben **„iPad aufnehmen“** tippen (die Seite „Einladen“) und dort **„⚑ Gemeldete Aussprachen“** tippen.
    Danach: Die Meldung steht dort mit **„iPad 1“**.
 
 ## MT-66: Verbindung bricht ab – das iPad kommt von selbst zurück
@@ -407,17 +423,29 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
 
 ## MT-76: Beitreten mit dem Mikrofon
 
-**Voraussetzungen:** Die veröffentlichte App (https) ist offen, die Seite darf das Mikrofon verwenden; Lehrergerät und iPad im selben WLAN.
+**Voraussetzungen:** Die veröffentlichte App (https) ist offen, die Seite darf das Mikrofon verwenden; Lehrergerät und iPad im selben WLAN. Für die Schritte 5–10 ein iPad, das noch nicht in der Stunde ist.
 
 **Schritte:**
 1. Lehrergerät: **„Einladen (Lehrergerät)“**, dann unter dem Code **„🔊 Einladung als Ton senden“** tippen.
    Danach: Ein sich wiederholendes Zwitschern; Ton laut stellen.
-2. iPad: **„Per QR aufnehmen“** › **„Beitreten (iPad)“** › **„🎤 Mit dem Mikrofon hören“**, das Mikrofon erlauben.
+2. iPad: **„QR aufnehmen“** › **„Beitreten (iPad)“** › **„🎤 Mit dem Mikrofon hören“**, das Mikrofon erlauben.
    Danach: „Gehört: … von … Teilen“, nach etwa 5–15 Sekunden der Antwort-Code. Bitte die Dauer und den Abstand notieren.
 3. Den Antwort-Code vor die Kamera des Lehrergeräts halten.
    Danach: „Verbunden mit iPad … ✓“. **Wichtig:** Klappt es hier nicht, obwohl es mit der Kamera klappt, bitte notieren.
 4. Schritt 2 mit einem zweiten iPad, dabei im Raum sprechen.
    Danach: Auch dieses tritt bei (es darf länger dauern).
+5. Auf dem Lehrergerät **„🔇 Ton aus“** tippen.
+   Danach: Das Zwitschern hört auf.
+6. Auf dem weiteren iPad **„QR aufnehmen“** › **„Beitreten (iPad)“** › **„🎤 Mit dem Mikrofon hören“** tippen.
+   Danach: „Das Mikrofon hört zu. …“ mit „Noch nichts gehört.“ (oder „Ton kommt an – noch keine Einladung erkannt.“).
+7. Auf diesem iPad Siri aufrufen (Seitentaste bzw. obere Taste gedrückt halten), etwa fünf Sekunden warten, Siri wieder schließen.
+   Danach: Eins von beidem: Das iPad hört weiter, **oder** rot „Das Mikrofon liefert nichts mehr – bitte neu starten.“ mit „Noch einmal von vorn“ und „🎤 Mit dem Mikrofon hören“.
+8. Steht die rote Meldung da, am iPad **„🎤 Mit dem Mikrofon hören“** tippen.
+   Danach: Das iPad hört wieder zu (ohne Meldung war nichts zu tun).
+9. Auf dem iPad für etwa zehn Sekunden in eine andere App wechseln und zurückkommen.
+   Danach: Wie in Schritt 7: Das iPad hört weiter oder zeigt die rote Meldung; bei der Meldung wieder **„🎤 Mit dem Mikrofon hören“** tippen.
+10. Auf dem Lehrergerät **„🔊 Einladung als Ton senden“** tippen.
+    Danach: „Gehört: … von … Teilen“, dann der Antwort-Code. **Wichtig:** Zeigt das iPad „Das Mikrofon hört zu“, bleibt aber trotz Ton taub („Noch nichts gehört.“), ist das ein Fehler. Bitte notieren, was bei Siri und beim App-Wechsel passiert ist.
 
 ## MT-74: Eine Aufgabe von „iPad aufnehmen“ aus starten
 
@@ -429,3 +457,64 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
 2. Unter „Aufgabe zuteilen“ für die Kinder von iPad 2 eine Übung wählen und **„Für … Kinder starten“** tippen.
    Danach: Sofort die Ansicht der neuen Aufgabe.
 
+## MT-77: Verbindung kommt nicht zustande – kein Code, kein Ton, „Noch einmal scannen“
+
+**Voraussetzungen:** Auf dem Lehrergerät „Einladen“ (MT-30), Kamera erlaubt; ein iPad, das noch nicht in der Stunde ist. Ton am Lehrergerät laut. Die Schritte 3 und 4 zügig machen (nach 2 Minuten gibt das iPad selbst auf).
+
+**Schritte:**
+1. Auf dem Lehrergerät **„🔊 Einladung als Ton senden“** tippen.
+   Danach: Ein sich wiederholendes Zwitschern.
+2. Auf dem iPad **„QR aufnehmen“** › **„Beitreten (iPad)“** tippen und den Code des Lehrergeräts scannen.
+   Danach: Der Antwort-Code, darunter **„Noch einmal scannen“**.
+3. Auf dem iPad im Kontrollzentrum das WLAN ausschalten.
+   Danach: Der Antwort-Code ist weiter zu sehen.
+4. Die Antwort vor die Kamera des Lehrergeräts halten.
+   Danach: „Verbinde …“. Solange das dasteht, gibt es **keinen** Einladungs-QR-Code (dort „Einladung wird vorbereitet …“) und **kein** Zwitschern.
+5. Warten (bis etwa 20 Sekunden).
+   Danach: Rot der Grund, z. B. „Die Verbindung kam nicht zustande (20 s). Am iPad „Noch einmal scannen“ antippen und den neuen Einladungscode scannen.“ Ein **neuer** Einladungscode erscheint und das Zwitschern beginnt wieder.
+6. Auf dem iPad das WLAN einschalten und warten, bis das WLAN-Symbol da ist.
+   Danach: Das iPad ist wieder im WLAN.
+7. Auf dem iPad **„Noch einmal scannen“** tippen.
+   Danach: „Die Kamera auf den Code des Lehrergeräts halten.“ mit Kamerabild. **Nicht offensichtlich:** Steht dort inzwischen „Das Lehrergerät hat die Antwort nicht eingelesen (2 Minuten) …“, stattdessen **„Noch einmal von vorn“** tippen.
+8. Den neuen Code scannen und die Antwort vor die Kamera des Lehrergeräts halten.
+   Danach: „Verbunden mit iPad … ✓“.
+
+## MT-78: Zweite Antwort, während das Lehrergerät noch verbindet
+
+**Voraussetzungen:** Wie MT-77, aber mit zwei iPads (A und B), die noch nicht in der Stunde sind.
+
+**Schritte:**
+1. Auf iPad A **„QR aufnehmen“** › **„Beitreten (iPad)“** tippen und den Code des Lehrergeräts scannen.
+   Danach: iPad A zeigt seinen Antwort-Code.
+2. Auf iPad B dasselbe mit **demselben** Einladungscode.
+   Danach: iPad B zeigt seinen Antwort-Code.
+3. Auf iPad A das WLAN ausschalten.
+   Danach: Sein Antwort-Code bleibt stehen.
+4. Die Antwort von iPad A vor die Kamera des Lehrergeräts halten.
+   Danach: „Verbinde …“, kein Einladungs-QR-Code.
+5. Solange „Verbinde …“ dasteht, die Antwort von iPad B vor die Kamera halten und dort lassen.
+   Danach: Zuerst passiert nichts. Nach spätestens etwa 20 Sekunden erscheinen ein neuer Einladungscode und rot „Das ist keine Antwort auf diese Einladung. Am iPad „Noch einmal scannen“ antippen und den neuen Einladungscode scannen.“
+6. Auf iPad B **„Noch einmal scannen“** tippen.
+   Danach: Das Kamerabild.
+7. Den neuen Code scannen und die neue Antwort vor die Kamera des Lehrergeräts halten.
+   Danach: „Verbunden mit iPad … ✓“.
+8. Auf iPad A das WLAN wieder einschalten.
+   Danach: Das iPad ist wieder im WLAN.
+
+## MT-79: Ein Gerät mit eigener Stunde öffnet eine Einladung
+
+**Voraussetzungen:** Auf dem Lehrergerät „Einladen“ mit einem Code (MT-30). Ein zweites Gerät (iPad), auf dem gerade keine Stunde läuft.
+
+**Schritte:**
+1. Auf dem zweiten Gerät **„QR aufnehmen“** › **„Einladen (Lehrergerät)“** tippen und die Kamera erlauben.
+   Danach: Es zeigt eine eigene Einladung – es leitet jetzt selbst eine Stunde.
+2. Auf dem zweiten Gerät den Safari-Tab schließen.
+   Danach: Die App ist zu.
+3. Mit der **Kamera-App** des zweiten Geräts den Code des Lehrergeräts scannen und den gelben Hinweis antippen.
+   Danach: Die Seite „Einladen“, darin ein rot umrandeter Kasten „Dieses Gerät leitet selbst eine Stunde und tritt deshalb der Einladung nicht bei. Beim Beenden werden ihre Kinder und Plätze vergessen.“ mit dem Knopf **„Eigene Stunde beenden und beitreten“**. **Nicht offensichtlich:** Von selbst wird die eigene Stunde nie beendet.
+4. Auf **„Eigene Stunde beenden und beitreten“** tippen.
+   Danach: Die Seite „Beitreten“ mit **„Beitreten ▶“**.
+5. Auf **„Beitreten ▶“** tippen.
+   Danach: Der Antwort-Code.
+6. Die Antwort vor die Kamera des Lehrergeräts halten.
+   Danach: „Verbunden mit iPad … ✓“ auf dem Lehrergerät, „Verbunden mit Lehrergerät ✓“ auf dem zweiten Gerät.

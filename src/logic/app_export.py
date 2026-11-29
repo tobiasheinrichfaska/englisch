@@ -786,9 +786,23 @@ def _validate_uebung(uebung: dict, docs_by_id: dict[str, dict], vocab: dict[str,
     return list(dict.fromkeys(errors))  # levels sharing a file would repeat its faults
 
 
+def _validate_vocab(vocab: dict[str, dict]) -> list[str]:
+    """Every word of every set — the app reads sets no lesson uses, so no lesson check sees them."""
+    errors = []
+    for set_id, vocab_set in vocab.items():
+        wo = f"vocabulary set '{set_id}'"
+        items = vocab_set.get("items")
+        if not isinstance(items, list) or not items:
+            errors.append(f"{wo}: needs a list 'items'")
+            continue
+        errors += [f"{wo}, entry {nr}: needs 'emoji', 'en' and 'de'" for nr, item in enumerate(items, 1)
+                   if not (isinstance(item, dict) and all(_text(item.get(k)) for k in ("emoji", "en", "de")))]
+    return errors
+
+
 def validate_menu(menu: dict, docs_by_id: dict[str, dict], vocab: dict[str, dict] | None = None,
                   inhalte: dict[str, dict] | None = None, geschichten: dict[str, dict] | None = None) -> list[str]:
-    errors = []
+    errors = _validate_vocab(vocab or {})
     if not menu.get("titel"):
         errors.append("app: missing 'titel'")
     ids = set()

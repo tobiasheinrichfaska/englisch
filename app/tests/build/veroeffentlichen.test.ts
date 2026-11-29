@@ -1,5 +1,7 @@
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
-import { pruefsumme, veroeffentlichen, type Datei, type Ziel } from '../../src/build/veroeffentlichen.ts';
+import { fileURLToPath } from 'node:url';
+import { pruefeStand, pruefsumme, veroeffentlichen, type Datei, type Ziel } from '../../src/build/veroeffentlichen.ts';
 
 const TON = `vorlesen/${'a'.repeat(40)}.mp3`;
 const SEITE = [
@@ -112,6 +114,55 @@ describe('publishing the built app', () => {
   it('fails when the page does not allow the microphone', async () => {
     const b = bunny({}, { policy: 'camera=(self), microphone=()' });
     await expect(veroeffentlichen(build(), ZIEL, b.umgebung)).rejects.toThrow('microphone nicht frei');
+  });
+});
+
+describe('a re-run of a workflow run', () => {
+  const ALT = 'a'.repeat(40);
+  const NEU = 'b'.repeat(40);
+  const lauf = (versuch: string | undefined) => ({ versuch, commit: ALT, zweig: 'refs/heads/main' });
+  const kopf = (sha: string) => () => `${sha}\trefs/heads/main\n`;
+
+  it('must not publish a commit the branch has moved past', () => {
+    expect(() => pruefeStand(lauf('2'), kopf(NEU))).toThrow('alter Stand');
+  });
+
+  it('may publish again while its commit is still the head of the branch', () => {
+    expect(() => pruefeStand(lauf('2'), kopf(ALT))).not.toThrow();
+  });
+
+  it('refuses when the head or the run data cannot be told', () => {
+    expect(() => pruefeStand(lauf('2'), () => '')).toThrow('nicht ermittelbar');
+    expect(() => pruefeStand({ ...lauf('2'), zweig: '' }, kopf(ALT))).toThrow('nicht ermittelbar');
+    expect(() => pruefeStand({ ...lauf('2'), commit: '' }, kopf(ALT))).toThrow('nicht ermittelbar');
+  });
+
+  it.each(['1', undefined])('a first attempt or a run by hand (attempt %s) asks nobody', (versuch) => {
+    const fragen = () => {
+      throw new Error('gefragt');
+    };
+    expect(() => pruefeStand(lauf(versuch), fragen)).not.toThrow();
+  });
+
+  // The real script, offline: it asks this checkout for a branch that does not exist.
+  it('is checked by the publishing script before anything is uploaded', () => {
+    const ergebnis = spawnSync(process.execPath, ['scripts/veroeffentlichen.ts', 'gibt-es-nicht'], {
+      cwd: fileURLToPath(new URL('../../', import.meta.url)),
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        GITHUB_RUN_ATTEMPT: '2',
+        GITHUB_SHA: ALT,
+        GITHUB_REF: 'refs/heads/gibt-es-nicht',
+        GITHUB_SERVER_URL: fileURLToPath(new URL('../../..', import.meta.url)),
+        GITHUB_REPOSITORY: '.',
+        BUNNY_ZONE: '',
+        BUNNY_ADRESSE: '',
+        BUNNY_STORAGE_PASSWORT: '',
+      },
+    });
+    expect(ergebnis.status).toBe(1);
+    expect(ergebnis.stderr).toContain('Kopf des Zweigs nicht ermittelbar');
   });
 });
 

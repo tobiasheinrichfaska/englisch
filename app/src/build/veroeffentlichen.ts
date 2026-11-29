@@ -50,6 +50,29 @@ export function paketFehler(pfade: readonly string[]): string[] {
   return fehler;
 }
 
+export interface Lauf {
+  /** GITHUB_RUN_ATTEMPT; missing when run by hand outside GitHub. */
+  readonly versuch: string | undefined;
+  readonly commit: string;
+  /** The full ref, e.g. refs/heads/main. */
+  readonly zweig: string;
+}
+
+/**
+ * A re-run of an old workflow run builds its old commit; it must not replace what was published since.
+ * `kopfLesen` returns the output of `git ls-remote` for the branch. A first attempt is not checked: it
+ * would turn red only because a newer push is already waiting behind it.
+ */
+export function pruefeStand(lauf: Lauf, kopfLesen: (zweig: string) => string): void {
+  if (lauf.versuch === undefined || lauf.versuch === '1') return;
+  const zeilen = lauf.zweig === '' ? [] : kopfLesen(lauf.zweig).split('\n');
+  const kopf = zeilen.map((zeile) => zeile.trim().split('\t')).find(([, ref]) => ref === lauf.zweig)?.[0];
+  if (!kopf || lauf.commit === '') throw new Error('Kopf des Zweigs nicht ermittelbar, nicht veröffentlicht');
+  if (kopf !== lauf.commit) {
+    throw new Error('alter Stand, nicht veröffentlicht; den Workflow von Hand auf dem Zweig starten');
+  }
+}
+
 export function zielFehler(ziel: Ziel): string[] {
   const fehler: string[] = [];
   if (!/^[a-z0-9-]+$/.test(ziel.zone)) fehler.push('BUNNY_ZONE fehlt oder ist kein Zonenname');

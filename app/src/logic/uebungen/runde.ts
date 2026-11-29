@@ -200,10 +200,27 @@ export function rundenSchritte(level: RundenLevel, seed: number, wahlen: readonl
   return kartenFuerRunde(level, seed).map((karte) => ({ art: 'karte', karte }));
 }
 
-/** Choosing `option` at the choice that is step `index`: earlier choices stay, later ones are dropped. */
+/**
+ * Choosing `option` at the choice that is step `index`: earlier choices stay, later ones are dropped. The
+ * answer already chosen changes nothing.
+ */
 export function waehlen(schritte: readonly Schritt[], wahlen: readonly number[], index: number, option: number): number[] {
   const vorher = schritte.slice(0, index).filter((s) => s.art === 'wahl').length;
+  if (wahlen[vorher] === option) return [...wahlen];
   return [...wahlen.slice(0, vorher), option];
+}
+
+/** A tap on an answer: another one changes the way on, so the cards after it start afresh. */
+export function nachWahl(
+  schritte: readonly Schritt[],
+  wahlen: readonly number[],
+  staende: ReadonlyMap<number, KartenStand>,
+  index: number,
+  option: number,
+): { readonly wahlen: readonly number[]; readonly staende: ReadonlyMap<number, KartenStand> } {
+  const s = schritte[index];
+  if (s?.art === 'wahl' && s.gewaehlt === option) return { wahlen, staende };
+  return { wahlen: waehlen(schritte, wahlen, index, option), staende: new Map([...staende].filter(([i]) => i <= index)) };
 }
 
 /**

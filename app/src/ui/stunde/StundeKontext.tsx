@@ -22,11 +22,11 @@ import {
   geraetEmpfaengt,
   standText,
 } from '../../logic/stunde/nachrichten';
-import { geraetDazu, geraeteDerAufgabe, geraetWeg, kinderAn, neueAufgabeId, stundeNeu, uebungBeenden, uebungStarten, type Ergebnis } from '../../logic/stunde/stunde';
+import { geraetDazu, geraeteDerAufgabe, geraetWeg, keinPlatz, kinderAn, neueAufgabeId, stundeNeu, uebungBeenden, uebungStarten, type Ergebnis } from '../../logic/stunde/stunde';
 import { verbindungLesen, verbindungText, type Verbindungsnachricht } from '../../logic/stunde/verbindung';
 import { ortszeit, probeDazu, versatz, VORLAUF_MS, type Probe } from '../../logic/stunde/uhr';
 import { anmeldung, MAX_IPADS, namenSenden, wiederkehrer, type Ausweis } from '../../logic/stunde/wieder';
-import { meldungZu } from '../../logic/stunde/anzeige';
+import { BEENDEN_SPERRE_MS, meldungZu } from '../../logic/stunde/anzeige';
 import type { AppDaten } from '../../logic/uebungen/typen';
 import { Kontext, type Sitzung, type StundeApi, type Verbunden } from './stunde';
 import { Wiederaufnahme, WiederKontext, kommtZurueck, type Verbund, type WiederApi } from './wiederaufnahme';
@@ -86,6 +86,9 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
   const zaehler = useRef(start.zaehler);
   const [naechste, setNaechste] = useState(start.zaehler + 1);
   const [ansicht, setAnsicht] = useState<string>();
+  // A task just ended: the ref decides at once, the state greys the button out.
+  const gesperrt = useRef(false);
+  const [beendenGesperrt, setBeendenGesperrt] = useState(false);
   /** An iPad had children from the host in this connection: from then on an empty list is the host's word too. */
   const hatteKinder = useRef(false);
   /** On an iPad: its clock samples against the host's (uhr.ts), for clips the host has played on every iPad. */
@@ -172,6 +175,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
       ausweis: undefined,
       naechste: 1,
       ansicht: undefined,
+      beendenGesperrt: false,
       ansehen(aufgabe) {
         setAnsicht(aufgabe);
       },
@@ -199,8 +203,14 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
             kanal.schliessen(); // its iPad was taken out of the lesson meanwhile
             return undefined;
           }
-          if (!zurueck && zaehler.current >= MAX_IPADS) {
-            setMeldung(`Mehr als ${MAX_IPADS} iPads gehen in einer Stunde nicht – bitte „Stunde beenden“ und neu einladen.`);
+          // Refused before anything is noted: an iPad the lesson has no place for must not count as connected.
+          const voll = zurueck
+            ? undefined
+            : zaehler.current >= MAX_IPADS
+              ? `Mehr als ${MAX_IPADS} iPads gehen in einer Stunde nicht – bitte „Stunde beenden“ und neu einladen.`
+              : keinPlatz(s.stand);
+          if (voll) {
+            setMeldung(voll);
             kanal.schliessen();
             return undefined;
           }
@@ -359,7 +369,13 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
       },
       beenden(aufgabe) {
         const s = sitzungRef.current;
-        if (s?.rolle === 'gastgeber') neuerStand(uebungBeenden(s.stand, aufgabe));
+        if (s?.rolle !== 'gastgeber' || gesperrt.current || !neuerStand(uebungBeenden(s.stand, aufgabe))) return;
+        gesperrt.current = true;
+        setBeendenGesperrt(true);
+        window.setTimeout(() => {
+          gesperrt.current = false;
+          setBeendenGesperrt(false);
+        }, BEENDEN_SPERRE_MS);
       },
       fuerAlle(aufgabe, text) {
         const s = sitzungRef.current;
@@ -428,8 +444,8 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
   useEffect(() => wieder.beobachten(!ausFragment(window.location.hash)), [wieder]);
 
   const wert = useMemo(
-    () => ({ ...api, sitzung, verbunden, meldung, ausweis, naechste, ansicht }),
-    [api, sitzung, verbunden, meldung, ausweis, naechste, ansicht],
+    () => ({ ...api, sitzung, verbunden, meldung, ausweis, naechste, ansicht, beendenGesperrt }),
+    [api, sitzung, verbunden, meldung, ausweis, naechste, ansicht, beendenGesperrt],
   );
   const wiederWert = useMemo(
     (): WiederApi => ({

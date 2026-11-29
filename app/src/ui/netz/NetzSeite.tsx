@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { ausBase64url, ausFragment, base64url, einladungsLink, gleicheId } from '../../logic/netz/einladung';
 import { platzCodeLesen } from '../../logic/netz/identitaet';
+import { KEINE_ANTWORT, einmalLesen, nachFehlschlag, nurAktuell } from '../../logic/netz/beitritt';
 import { qrBild } from '../../logic/netz/qr';
 import { eigeneIdentitaet } from '../../io/identitaet';
 import { kameraFehler, kameraFreigabe, scannerStarten } from '../../io/kamera';
-import { einladungHoeren, einladungsSender, mikrofonFehler, type Sender, type Ton } from '../../io/ton';
+import { MIKROFON_WEG, einladungHoeren, einladungsSender, mikrofonFehler, type Sender, type Ton } from '../../io/ton';
 import { MAX_BYTES } from '../../logic/ton/modem';
 import { anbieten, antworten, beschreibungLesen, beschreibungPacken, neueId, type Kanal } from '../../io/netz';
 import type { AppDaten } from '../../logic/uebungen/typen';
@@ -245,16 +246,18 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
     };
   }, []);
 
-  const antwortEinlesen = async (text: string) => {
+  /** False when the text could not be looked at (no open invitation): the camera may read it again. */
+  const antwortEinlesen = async (text: string): Promise<boolean> => {
     const e = aktuell.current;
-    if (!e || verbindet) return;
+    if (!e || verbindet) return false;
     const bytes = ausBase64url(text.trim());
     const n = bytes ? await beschreibungLesen(bytes) : undefined;
     if (!n || n.art !== 'antwort' || !gleicheId(n.id, e.id)) {
-      setHinweis('Das ist keine Antwort auf diese Einladung.');
-      return;
+      setHinweis(KEINE_ANTWORT);
+      return true;
     }
     aktuell.current = undefined;
+    setEinladung(undefined); // used up: neither shown nor played any more
     setVerbindet(true);
     setHinweis(undefined);
     try {
@@ -262,11 +265,12 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
       stunde.aufnehmen(kanal);
       setEingabe('');
     } catch (err) {
-      setHinweis(meldung(err));
+      setHinweis(nachFehlschlag(meldung(err)));
     } finally {
       setVerbindet(false);
       void neueEinladung(); // the next iPad gets a fresh invitation at once
     }
+    return true;
   };
 
   return (
@@ -333,11 +337,7 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
               breite={360}
               onBereit={() => kameraEntschieden(true)}
               onFehler={(text) => kameraEntschieden(false, text)}
-              onText={(text) => {
-                if (gelesen.current.has(text)) return;
-                gelesen.current.add(text);
-                void antwortEinlesen(text);
-              }}
+              onText={(text) => void einmalLesen(gelesen.current, text, antwortEinlesen)}
             />
             <span style={{ color: FARBE.leise }}>Hier die Antwort des iPads vor die Kamera halten.</span>
           </div>
@@ -413,6 +413,9 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
   const [ohneKamera, setOhneKamera] = useState(false);
   const laeuft = useRef(schonDabei);
   const fehlgeschlagen = useRef<{ text: string; bis: number }>(undefined);
+  /** The running attempt's number and how to give its connection up („Noch einmal scannen“). */
+  const versuch = useRef(0);
+  const aufgeben = useRef<() => void>(undefined);
 
   /** A rejoin code, scanned or from the link: back into the old place — true when it worked. */
   const wiederAnnehmen = async (bytes: Uint8Array, inDerApp: boolean): Promise<boolean> => {
@@ -444,6 +447,7 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
    */
   const annehmen = async (bytes: Uint8Array, freigeben: () => Promise<{ stop(): void }> = kameraFreigabe): Promise<boolean> => {
     let freigabe: { stop(): void } | undefined;
+    const nr = (versuch.current += 1);
     try {
       freigabe = await freigeben();
       setOhneKamera(false);
@@ -464,8 +468,11 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
       freigabe?.stop(); // the address is in the answer now
       setCode(base64url(await beschreibungPacken('antwort', n.id, a.sdp)));
       setFehler(undefined);
+      aufgeben.current = a.abbrechen;
       setPhase('antwort');
-      stunde.beitreten(await a.verbunden());
+      const kanal = await nurAktuell(() => nr === versuch.current, a.verbunden());
+      if (!kanal) return true;
+      stunde.beitreten(kanal);
       // The invitation is used up: a reload must ask „Wieder in die Stunde?“, not answer it again.
       if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search);
       setPhase('verbunden');
@@ -513,6 +520,14 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
     setFehler(undefined);
     setGehoert({ teile: 0, gesamt: 0, laut: 0 });
     setPhase('hoeren');
+    const mikrofonWeg = () => {
+      // Once the invitation is heard, a microphone that goes no longer matters.
+      if (nr !== hoerNr.current || fertig) return;
+      mikrofonAus();
+      laeuft.current = false;
+      setFehler(MIKROFON_WEG);
+      setPhase('fehler');
+    };
     einladungHoeren((stand, laut) => {
       if (nr !== hoerNr.current || fertig) return;
       setGehoert({ teile: stand.teile, gesamt: stand.gesamt, laut });
@@ -523,7 +538,7 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
         setOhneKamera(false);
         return { stop: mikrofonAus };
       });
-    }).then(
+    }, mikrofonWeg).then(
       (t) => {
         if (nr !== hoerNr.current) t.stop();
         else horchen.current = t;
@@ -548,6 +563,12 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
     laeuft.current = false;
     setFehler(undefined);
     setPhase('scannen');
+  };
+  // The host never read the answer, or could not use it: give this one up and scan the new invitation.
+  const nochmalScannen = () => {
+    versuch.current += 1;
+    aufgeben.current?.();
+    nochmal();
   };
 
   return (
@@ -649,6 +670,9 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
           <p role="status" style={{ margin: 0, color: FARBE.leise }}>
             Warte, bis das Lehrergerät die Antwort gelesen hat …
           </p>
+          <button type="button" style={{ ...knopf, alignSelf: 'flex-start' }} onClick={nochmalScannen}>
+            Noch einmal scannen
+          </button>
         </>
       )}
       {getrennt && wieder.verbindet && (
@@ -727,7 +751,7 @@ export function NetzSeite({
   /** „Gemeldete Aussprachen“ (Klingt falsch?) of this device — on the teacher's device also the iPads'. */
   onMeldungen?: () => void;
 }) {
-  const { sitzung, ausweis } = useStunde();
+  const { sitzung, ausweis, stundeBeenden } = useStunde();
   // Back on the page during a lesson: straight to its view, never a second lesson; an iPad with an old
   // place in a lesson straight to joining.
   const [rolle, setRolle] = useState<'wahl' | 'gastgeber' | 'beitreten'>(
@@ -766,6 +790,25 @@ export function NetzSeite({
             </button>
             <button type="button" style={hauptknopf} onClick={() => setRolle('beitreten')}>
               Beitreten (iPad)
+            </button>
+          </div>
+        )}
+        {/* Never by itself: it may be the real lesson, and the link opened on the wrong device. */}
+        {rolle === 'gastgeber' && eingeladen && sitzung?.rolle === 'gastgeber' && (
+          <div role="alert" style={{ display: 'flex', flexDirection: 'column', gap: 8, border: `2px solid ${FARBE.fehler}`, borderRadius: 14, padding: 12 }}>
+            <p style={{ margin: 0, fontSize: 20 }}>
+              Dieses Gerät leitet selbst eine Stunde und tritt deshalb der Einladung nicht bei. Beim Beenden werden ihre Kinder und Plätze
+              vergessen.
+            </p>
+            <button
+              type="button"
+              style={{ ...knopf, alignSelf: 'flex-start' }}
+              onClick={() => {
+                stundeBeenden();
+                setRolle('beitreten');
+              }}
+            >
+              Eigene Stunde beenden und beitreten
             </button>
           </div>
         )}

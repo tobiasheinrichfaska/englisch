@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { geschichteLaden, geschichteSpeichern } from '../../io/geschichte';
 import { uebernehmen, eintragPruefen, einfuegen, type Eintrag, type Gespeichert } from '../../logic/schreiben/geschichte';
+import { zuPhase, type Phase, type SchreibSeite } from '../../logic/schreiben/seite';
 import { sprecher } from '../../logic/uebungen/runde';
 import type { SchreibLevel, Token } from '../../logic/uebungen/typen';
 import { LevelWahl } from '../uebungen/LevelWahl';
@@ -80,12 +81,13 @@ export function SchreibRunde({
 }) {
   const alleFiguren = level.figuren.map((f) => f.name);
   const [stand, setStand] = useState<Gespeichert>(() => geschichteLaden(alleFiguren));
-  const [phase, setPhase] = useState<'start' | 'schreiben' | 'ende'>('start');
+  const [seite, setSeite] = useState<SchreibSeite>({ phase: 'start', loeschen: false });
+  const { phase, fehler, loeschen } = seite;
+  const setFehler = (neu: string | undefined) => setSeite((s) => ({ ...s, fehler: neu }));
+  const setLoeschen = (neu: boolean) => setSeite((s) => ({ ...s, loeschen: neu }));
   const [art, setArt] = useState<Eintrag['art']>('beschreibung');
   const [figur, setFigur] = useState<string>();
   const [text, setText] = useState('');
-  const [fehler, setFehler] = useState<string>();
-  const [loeschen, setLoeschen] = useState(false);
   const [alleZeigen, setAlleZeigen] = useState(false);
   const [nichtGespeichert, setNichtGespeichert] = useState(false);
   const speichern = (neu: Gespeichert) => {
@@ -96,21 +98,24 @@ export function SchreibRunde({
   const wer = sprecher(namen, stand.eintraege.length) ?? '';
   const danach = sprecher(namen, stand.eintraege.length + 1) ?? '';
 
-  /** An old „Die Geschichte ist voll“ must not follow into another step. */
-  const zuPhase = (neu: typeof phase) => {
-    setFehler(undefined);
-    setPhase(neu);
-  };
+  const gehe = (neu?: Phase) => setSeite((s) => zuPhase(s, neu));
   const kopf = (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
       <span>
         {phase !== 'start' && levelNamen.length > 1 && (
-          <button type="button" onClick={() => zuPhase('start')} style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}>
+          <button type="button" onClick={() => gehe('start')} style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}>
             Level {levelNr + 1}
           </button>
         )}
       </span>
-      <button type="button" onClick={onNamen} style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}>
+      <button
+        type="button"
+        onClick={() => {
+          gehe();
+          onNamen();
+        }}
+        style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}
+      >
         Namen ändern
       </button>
     </div>
@@ -186,7 +191,7 @@ export function SchreibRunde({
         </p>
         {hinweis}
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          <button type="button" style={hauptknopf} onClick={() => zuPhase('schreiben')}>
+          <button type="button" style={hauptknopf} onClick={() => gehe('schreiben')}>
             {stand.eintraege.length > 0 ? 'Weiterschreiben ▶' : 'Los ▶'}
           </button>
           {stand.eintraege.length > 0 && neuKnopf}
@@ -291,7 +296,7 @@ export function SchreibRunde({
             ↩ Letzten Teil zurücknehmen
           </button>
         )}
-        <button type="button" style={knopf} onClick={() => zuPhase('ende')}>
+        <button type="button" style={knopf} onClick={() => gehe('ende')}>
           Geschichte beenden
         </button>
       </div>

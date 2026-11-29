@@ -9,7 +9,7 @@ import {
   rundenSchritte,
   schritt,
   sprecher,
-  waehlen,
+  nachWahl,
   wortZustand,
   zeilenText,
   zufall,
@@ -156,7 +156,14 @@ export function Runde({
         )}
         {aktuell && !geschichte ? `${index + 1} von ${schritte.length}` : ''}
       </span>
-      <button type="button" onClick={onNamen} style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}>
+      <button
+        type="button"
+        onClick={() => {
+          anhalten();
+          onNamen();
+        }}
+        style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}
+      >
         Namen ändern
       </button>
     </div>
@@ -249,9 +256,9 @@ export function Runde({
           wahl={aktuell.wahl}
           gewaehlt={aktuell.gewaehlt}
           onWaehlen={(option) => {
-            // A new choice changes the way on: the cards after it start afresh.
-            setStaende(new Map([...staende].filter(([i]) => i <= index)));
-            setWahlen(waehlen(schritte, wahlen, index, option));
+            const neu = nachWahl(schritte, wahlen, staende, index, option);
+            setStaende(neu.staende);
+            setWahlen(neu.wahlen);
           }}
           onWort={wort}
           onAnhoeren={abspielen}
