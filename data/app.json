@@ -142,6 +142,18 @@
             { "name": "Alle 70 – eine Form gegeben", "anzahl": 15 },
             { "name": "Alle 70 – nur Deutsch gegeben", "modus": "deutsch", "anzahl": 15 }
           ]
+        },
+        {
+          "id": "dreistufen", "name": "Wörter in drei Schritten", "art": "dreistufen", "anzahl": 3,
+          "level": [
+            { "name": "Start-Wörter", "sets": ["START"] },
+            { "name": "Satz-Wörter", "sets": ["SATZ"] },
+            { "name": "Schule", "sets": ["SCHULE"] },
+            { "name": "Zuhause", "sets": ["ZUHAUSE"] },
+            { "name": "Essen", "sets": ["ESSEN"] },
+            { "name": "Freizeit", "sets": ["FREIZEIT"] },
+            { "name": "Alle Wörter gemischt", "sets": ["START", "SATZ", "SCHULE", "ZUHAUSE", "ESSEN", "FREIZEIT"], "anzahl": 6 }
+          ]
         }
       ]
     }

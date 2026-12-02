@@ -183671,6 +183671,2468 @@
        "mischen": true
       }
      ]
+    },
+    {
+     "id": "dreistufen",
+     "name": "Wörter in drei Schritten",
+     "level": [
+      {
+       "name": "Start-Wörter",
+       "verb": "übt",
+       "art": "begriffe",
+       "begriffe": [
+        {
+         "en": "apple",
+         "de": "Apfel",
+         "bild": "🍎",
+         "sprechen": "apple"
+        },
+        {
+         "en": "banana",
+         "de": "Banane",
+         "bild": "🍌",
+         "sprechen": "banana"
+        },
+        {
+         "en": "cool",
+         "de": "cool, kühl",
+         "bild": "😎",
+         "sprechen": "cool"
+        },
+        {
+         "en": "drink",
+         "de": "trinken",
+         "bild": "🥤",
+         "sprechen": "drink"
+        },
+        {
+         "en": "elephant",
+         "de": "Elefant",
+         "bild": "🐘",
+         "sprechen": "elephant"
+        },
+        {
+         "en": "fish",
+         "de": "Fisch",
+         "bild": "🐟",
+         "sprechen": "fish"
+        },
+        {
+         "en": "giraffe",
+         "de": "Giraffe",
+         "bild": "🦒",
+         "sprechen": "giraffe"
+        },
+        {
+         "en": "hello",
+         "de": "hallo",
+         "bild": "👋",
+         "sprechen": "hello"
+        },
+        {
+         "en": "hungry",
+         "de": "hungrig",
+         "bild": "😋",
+         "sprechen": "hungry"
+        },
+        {
+         "en": "ice cream",
+         "de": "Eis",
+         "bild": "🍦",
+         "sprechen": "ice cream"
+        },
+        {
+         "en": "juice",
+         "de": "Saft",
+         "bild": "🧃",
+         "sprechen": "juice"
+        },
+        {
+         "en": "kangaroo",
+         "de": "Känguru",
+         "bild": "🦘",
+         "sprechen": "kangaroo"
+        },
+        {
+         "en": "king",
+         "de": "König",
+         "bild": "🤴",
+         "sprechen": "king"
+        },
+        {
+         "en": "lion",
+         "de": "Löwe",
+         "bild": "🦁",
+         "sprechen": "lion"
+        },
+        {
+         "en": "monkey",
+         "de": "Affe",
+         "bild": "🐒",
+         "sprechen": "monkey"
+        },
+        {
+         "en": "no",
+         "de": "nein",
+         "bild": "🙅",
+         "sprechen": "no"
+        },
+        {
+         "en": "orange",
+         "de": "Orange",
+         "bild": "🍊",
+         "sprechen": "orange"
+        },
+        {
+         "en": "penguin",
+         "de": "Pinguin",
+         "bild": "🐧",
+         "sprechen": "penguin"
+        },
+        {
+         "en": "photo",
+         "de": "Foto",
+         "bild": "📸",
+         "sprechen": "photo"
+        },
+        {
+         "en": "queen",
+         "de": "Königin",
+         "bild": "👸",
+         "sprechen": "queen"
+        },
+        {
+         "en": "run",
+         "de": "rennen",
+         "bild": "🏃",
+         "sprechen": "run"
+        },
+        {
+         "en": "sun",
+         "de": "Sonne",
+         "bild": "☀️",
+         "sprechen": "sun"
+        },
+        {
+         "en": "tiger",
+         "de": "Tiger",
+         "bild": "🐯",
+         "sprechen": "tiger"
+        },
+        {
+         "en": "up",
+         "de": "hoch, oben",
+         "bild": "⬆️",
+         "sprechen": "up"
+        },
+        {
+         "en": "video",
+         "de": "Video",
+         "bild": "🎬",
+         "sprechen": "video"
+        },
+        {
+         "en": "water",
+         "de": "Wasser",
+         "bild": "💧",
+         "sprechen": "water"
+        },
+        {
+         "en": "six",
+         "de": "sechs",
+         "bild": "6️⃣",
+         "sprechen": "six"
+        },
+        {
+         "en": "yes",
+         "de": "ja",
+         "bild": "✅",
+         "sprechen": "yes"
+        },
+        {
+         "en": "zebra",
+         "de": "Zebra",
+         "bild": "🦓",
+         "sprechen": "zebra"
+        },
+        {
+         "en": "zoo",
+         "de": "Zoo",
+         "bild": "🐾",
+         "sprechen": "zoo"
+        }
+       ],
+       "anzahl": 3
+      },
+      {
+       "name": "Satz-Wörter",
+       "verb": "übt",
+       "art": "begriffe",
+       "begriffe": [
+        {
+         "en": "a",
+         "de": "ein, eine",
+         "bild": "1️⃣",
+         "sprechen": "a"
+        },
+        {
+         "en": "am",
+         "de": "bin",
+         "bild": "🟰",
+         "sprechen": "am"
+        },
+        {
+         "en": "and",
+         "de": "und",
+         "bild": "➕",
+         "sprechen": "and"
+        },
+        {
+         "en": "are",
+         "de": "bist, sind, seid",
+         "bild": "🟰",
+         "sprechen": "are"
+        },
+        {
+         "en": "big",
+         "de": "groß",
+         "bild": "🐘",
+         "sprechen": "big"
+        },
+        {
+         "en": "can",
+         "de": "kann, können",
+         "bild": "💪",
+         "sprechen": "can"
+        },
+        {
+         "en": "happy",
+         "de": "glücklich, froh",
+         "bild": "😊",
+         "sprechen": "happy"
+        },
+        {
+         "en": "has",
+         "de": "hat",
+         "bild": "🤲",
+         "sprechen": "has"
+        },
+        {
+         "en": "have",
+         "de": "habe, haben",
+         "bild": "🤲",
+         "sprechen": "have"
+        },
+        {
+         "en": "he",
+         "de": "er",
+         "bild": "👦",
+         "sprechen": "he"
+        },
+        {
+         "en": "I",
+         "de": "ich",
+         "bild": "🙋",
+         "sprechen": "I"
+        },
+        {
+         "en": "in",
+         "de": "in",
+         "bild": "📦",
+         "sprechen": "in"
+        },
+        {
+         "en": "is",
+         "de": "ist",
+         "bild": "🟰",
+         "sprechen": "is"
+        },
+        {
+         "en": "it",
+         "de": "es",
+         "bild": "🧸",
+         "sprechen": "it"
+        },
+        {
+         "en": "like",
+         "de": "mag, mögen",
+         "bild": "❤️",
+         "sprechen": "like"
+        },
+        {
+         "en": "my",
+         "de": "mein, meine",
+         "bild": "🙋",
+         "sprechen": "my"
+        },
+        {
+         "en": "not",
+         "de": "nicht",
+         "bild": "❌",
+         "sprechen": "not"
+        },
+        {
+         "en": "on",
+         "de": "auf",
+         "bild": "🔛",
+         "sprechen": "on"
+        },
+        {
+         "en": "play",
+         "de": "spiele, spielen",
+         "bild": "⚽",
+         "sprechen": "play"
+        },
+        {
+         "en": "see",
+         "de": "sehe, sehen",
+         "bild": "👀",
+         "sprechen": "see"
+        },
+        {
+         "en": "she",
+         "de": "sie (eine)",
+         "bild": "👧",
+         "sprechen": "she"
+        },
+        {
+         "en": "small",
+         "de": "klein",
+         "bild": "🐭",
+         "sprechen": "small"
+        },
+        {
+         "en": "the",
+         "de": "der, die, das",
+         "bild": "👆",
+         "sprechen": "the"
+        },
+        {
+         "en": "they",
+         "de": "sie (mehrere)",
+         "bild": "👥",
+         "sprechen": "they"
+        },
+        {
+         "en": "this",
+         "de": "dies, diese",
+         "bild": "👇",
+         "sprechen": "this"
+        },
+        {
+         "en": "we",
+         "de": "wir",
+         "bild": "🫂",
+         "sprechen": "we"
+        },
+        {
+         "en": "what",
+         "de": "was",
+         "bild": "❓",
+         "sprechen": "what"
+        },
+        {
+         "en": "where",
+         "de": "wo",
+         "bild": "📍",
+         "sprechen": "where"
+        },
+        {
+         "en": "you",
+         "de": "du, ihr",
+         "bild": "🫵",
+         "sprechen": "you"
+        },
+        {
+         "en": "your",
+         "de": "dein, deine",
+         "bild": "🫵",
+         "sprechen": "your"
+        }
+       ],
+       "anzahl": 3
+      },
+      {
+       "name": "Schule",
+       "verb": "übt",
+       "art": "begriffe",
+       "begriffe": [
+        {
+         "en": "school",
+         "de": "Schule",
+         "bild": "🏫",
+         "sprechen": "school"
+        },
+        {
+         "en": "teacher",
+         "de": "Lehrer",
+         "bild": "🧑‍🏫",
+         "sprechen": "teacher"
+        },
+        {
+         "en": "book",
+         "de": "Buch",
+         "bild": "📕",
+         "sprechen": "book"
+        },
+        {
+         "en": "exercise book",
+         "de": "Heft",
+         "bild": "📓",
+         "sprechen": "exercise book"
+        },
+        {
+         "en": "pencil",
+         "de": "Bleistift",
+         "bild": "✏️",
+         "sprechen": "pencil"
+        },
+        {
+         "en": "pen",
+         "de": "Kuli",
+         "bild": "🖊️",
+         "sprechen": "pen"
+        },
+        {
+         "en": "ruler",
+         "de": "Lineal",
+         "bild": "📏",
+         "sprechen": "ruler"
+        },
+        {
+         "en": "scissors",
+         "de": "Schere",
+         "bild": "✂️",
+         "sprechen": "scissors"
+        },
+        {
+         "en": "pencil case",
+         "de": "Mäppchen",
+         "bild": "👝",
+         "sprechen": "pencil case"
+        },
+        {
+         "en": "bag",
+         "de": "Tasche",
+         "bild": "🎒",
+         "sprechen": "bag"
+        },
+        {
+         "en": "paper",
+         "de": "Papier",
+         "bild": "📄",
+         "sprechen": "paper"
+        },
+        {
+         "en": "computer",
+         "de": "Computer",
+         "bild": "💻",
+         "sprechen": "computer"
+        },
+        {
+         "en": "headphones",
+         "de": "Kopfhörer",
+         "bild": "🎧",
+         "sprechen": "headphones"
+        },
+        {
+         "en": "map",
+         "de": "Landkarte",
+         "bild": "🗺️",
+         "sprechen": "map"
+        },
+        {
+         "en": "maths",
+         "de": "Mathe",
+         "bild": "🧮",
+         "sprechen": "maths"
+        },
+        {
+         "en": "art",
+         "de": "Kunst",
+         "bild": "🎨",
+         "sprechen": "art"
+        },
+        {
+         "en": "music",
+         "de": "Musik",
+         "bild": "🎵",
+         "sprechen": "music"
+        },
+        {
+         "en": "sport",
+         "de": "Sport",
+         "bild": "🤸",
+         "sprechen": "sport"
+        },
+        {
+         "en": "homework",
+         "de": "Hausaufgaben",
+         "bild": "📝",
+         "sprechen": "homework"
+        },
+        {
+         "en": "bell",
+         "de": "Klingel",
+         "bild": "🔔",
+         "sprechen": "bell"
+        },
+        {
+         "en": "break",
+         "de": "Pause",
+         "bild": "⏸️",
+         "sprechen": "break"
+        },
+        {
+         "en": "clock",
+         "de": "Uhr",
+         "bild": "🕐",
+         "sprechen": "clock"
+        },
+        {
+         "en": "number",
+         "de": "Zahl",
+         "bild": "🔢",
+         "sprechen": "number"
+        },
+        {
+         "en": "letter",
+         "de": "Buchstabe",
+         "bild": "🔤",
+         "sprechen": "letter"
+        },
+        {
+         "en": "game",
+         "de": "Spiel",
+         "bild": "🎲",
+         "sprechen": "game"
+        },
+        {
+         "en": "read",
+         "de": "lesen",
+         "bild": "📖",
+         "sprechen": "read"
+        },
+        {
+         "en": "write",
+         "de": "schreiben",
+         "bild": "✍️",
+         "sprechen": "write"
+        },
+        {
+         "en": "listen",
+         "de": "zuhören",
+         "bild": "👂",
+         "sprechen": "listen"
+        },
+        {
+         "en": "talk",
+         "de": "reden",
+         "bild": "🗣️",
+         "sprechen": "talk"
+        },
+        {
+         "en": "sing",
+         "de": "singen",
+         "bild": "🎤",
+         "sprechen": "sing"
+        },
+        {
+         "en": "English",
+         "de": "Englisch",
+         "bild": "🇬🇧",
+         "sprechen": "English"
+        },
+        {
+         "en": "German",
+         "de": "Deutsch",
+         "bild": "🇩🇪",
+         "sprechen": "German"
+        },
+        {
+         "en": "pupil",
+         "de": "Schüler",
+         "bild": "🧑‍🎓",
+         "sprechen": "pupil"
+        },
+        {
+         "en": "think",
+         "de": "denken",
+         "bild": "🤔",
+         "sprechen": "think"
+        },
+        {
+         "en": "quiet",
+         "de": "leise",
+         "bild": "🤫",
+         "sprechen": "quiet"
+        },
+        {
+         "en": "repeat",
+         "de": "wiederholen",
+         "bild": "🔁",
+         "sprechen": "repeat"
+        },
+        {
+         "en": "draw",
+         "de": "zeichnen",
+         "bild": "🖍️",
+         "sprechen": "draw"
+        },
+        {
+         "en": "bus",
+         "de": "Bus",
+         "bild": "🚌",
+         "sprechen": "bus"
+        },
+        {
+         "en": "bin",
+         "de": "Mülleimer",
+         "bild": "🗑️",
+         "sprechen": "bin"
+        },
+        {
+         "en": "folder",
+         "de": "Ordner",
+         "bild": "📁",
+         "sprechen": "folder"
+        }
+       ],
+       "anzahl": 3
+      },
+      {
+       "name": "Zuhause",
+       "verb": "übt",
+       "art": "begriffe",
+       "begriffe": [
+        {
+         "en": "family",
+         "de": "Familie",
+         "bild": "👪",
+         "sprechen": "family"
+        },
+        {
+         "en": "mum",
+         "de": "Mama",
+         "bild": "👩",
+         "sprechen": "mum"
+        },
+        {
+         "en": "dad",
+         "de": "Papa",
+         "bild": "👨",
+         "sprechen": "dad"
+        },
+        {
+         "en": "sister",
+         "de": "Schwester",
+         "bild": "👭",
+         "sprechen": "sister"
+        },
+        {
+         "en": "brother",
+         "de": "Bruder",
+         "bild": "👬",
+         "sprechen": "brother"
+        },
+        {
+         "en": "baby",
+         "de": "Baby",
+         "bild": "👶",
+         "sprechen": "baby"
+        },
+        {
+         "en": "grandma",
+         "de": "Oma",
+         "bild": "👵",
+         "sprechen": "grandma"
+        },
+        {
+         "en": "grandpa",
+         "de": "Opa",
+         "bild": "👴",
+         "sprechen": "grandpa"
+        },
+        {
+         "en": "dog",
+         "de": "Hund",
+         "bild": "🐶",
+         "sprechen": "dog"
+        },
+        {
+         "en": "cat",
+         "de": "Katze",
+         "bild": "🐱",
+         "sprechen": "cat"
+        },
+        {
+         "en": "rabbit",
+         "de": "Kaninchen",
+         "bild": "🐰",
+         "sprechen": "rabbit"
+        },
+        {
+         "en": "house",
+         "de": "Haus",
+         "bild": "🏠",
+         "sprechen": "house"
+        },
+        {
+         "en": "home",
+         "de": "Zuhause",
+         "bild": "🏡",
+         "sprechen": "home"
+        },
+        {
+         "en": "kitchen",
+         "de": "Küche",
+         "bild": "🍳",
+         "sprechen": "kitchen"
+        },
+        {
+         "en": "bedroom",
+         "de": "Schlafzimmer",
+         "bild": "🛏️",
+         "sprechen": "bedroom"
+        },
+        {
+         "en": "bathroom",
+         "de": "Badezimmer",
+         "bild": "🛁",
+         "sprechen": "bathroom"
+        },
+        {
+         "en": "living room",
+         "de": "Wohnzimmer",
+         "bild": "🛋️",
+         "sprechen": "living room"
+        },
+        {
+         "en": "toilet",
+         "de": "Toilette",
+         "bild": "🚽",
+         "sprechen": "toilet"
+        },
+        {
+         "en": "shower",
+         "de": "Dusche",
+         "bild": "🚿",
+         "sprechen": "shower"
+        },
+        {
+         "en": "door",
+         "de": "Tür",
+         "bild": "🚪",
+         "sprechen": "door"
+        },
+        {
+         "en": "window",
+         "de": "Fenster",
+         "bild": "🪟",
+         "sprechen": "window"
+        },
+        {
+         "en": "chair",
+         "de": "Stuhl",
+         "bild": "🪑",
+         "sprechen": "chair"
+        },
+        {
+         "en": "light",
+         "de": "Licht",
+         "bild": "💡",
+         "sprechen": "light"
+        },
+        {
+         "en": "key",
+         "de": "Schlüssel",
+         "bild": "🔑",
+         "sprechen": "key"
+        },
+        {
+         "en": "picture",
+         "de": "Bild",
+         "bild": "🖼️",
+         "sprechen": "picture"
+        },
+        {
+         "en": "TV",
+         "de": "Fernseher",
+         "bild": "📺",
+         "sprechen": "TV"
+        },
+        {
+         "en": "phone",
+         "de": "Handy",
+         "bild": "📱",
+         "sprechen": "phone"
+        },
+        {
+         "en": "eat",
+         "de": "essen",
+         "bild": "🍽️",
+         "sprechen": "eat"
+        },
+        {
+         "en": "sleep",
+         "de": "schlafen",
+         "bild": "🛌",
+         "sprechen": "sleep"
+        },
+        {
+         "en": "night",
+         "de": "Nacht",
+         "bild": "🌙",
+         "sprechen": "night"
+        },
+        {
+         "en": "child",
+         "de": "Kind",
+         "bild": "🧒",
+         "sprechen": "child"
+        },
+        {
+         "en": "morning",
+         "de": "Morgen",
+         "bild": "🌅",
+         "sprechen": "morning"
+        },
+        {
+         "en": "car",
+         "de": "Auto",
+         "bild": "🚗",
+         "sprechen": "car"
+        },
+        {
+         "en": "cook",
+         "de": "kochen",
+         "bild": "🍲",
+         "sprechen": "cook"
+        },
+        {
+         "en": "clean",
+         "de": "putzen",
+         "bild": "🧹",
+         "sprechen": "clean"
+        },
+        {
+         "en": "spoon",
+         "de": "Löffel",
+         "bild": "🥄",
+         "sprechen": "spoon"
+        },
+        {
+         "en": "toothbrush",
+         "de": "Zahnbürste",
+         "bild": "🪥",
+         "sprechen": "toothbrush"
+        },
+        {
+         "en": "soap",
+         "de": "Seife",
+         "bild": "🧼",
+         "sprechen": "soap"
+        },
+        {
+         "en": "mirror",
+         "de": "Spiegel",
+         "bild": "🪞",
+         "sprechen": "mirror"
+        },
+        {
+         "en": "hamster",
+         "de": "Hamster",
+         "bild": "🐹",
+         "sprechen": "hamster"
+        }
+       ],
+       "anzahl": 3
+      },
+      {
+       "name": "Essen",
+       "verb": "übt",
+       "art": "begriffe",
+       "begriffe": [
+        {
+         "en": "bread",
+         "de": "Brot",
+         "bild": "🍞",
+         "sprechen": "bread"
+        },
+        {
+         "en": "milk",
+         "de": "Milch",
+         "bild": "🥛",
+         "sprechen": "milk"
+        },
+        {
+         "en": "cheese",
+         "de": "Käse",
+         "bild": "🧀",
+         "sprechen": "cheese"
+        },
+        {
+         "en": "egg",
+         "de": "Ei",
+         "bild": "🥚",
+         "sprechen": "egg"
+        },
+        {
+         "en": "pizza",
+         "de": "Pizza",
+         "bild": "🍕",
+         "sprechen": "pizza"
+        },
+        {
+         "en": "pasta",
+         "de": "Nudeln",
+         "bild": "🍝",
+         "sprechen": "pasta"
+        },
+        {
+         "en": "chips",
+         "de": "Pommes",
+         "bild": "🍟",
+         "sprechen": "chips"
+        },
+        {
+         "en": "burger",
+         "de": "Burger",
+         "bild": "🍔",
+         "sprechen": "burger"
+        },
+        {
+         "en": "sandwich",
+         "de": "Sandwich",
+         "bild": "🥪",
+         "sprechen": "sandwich"
+        },
+        {
+         "en": "cake",
+         "de": "Kuchen",
+         "bild": "🍰",
+         "sprechen": "cake"
+        },
+        {
+         "en": "chocolate",
+         "de": "Schokolade",
+         "bild": "🍫",
+         "sprechen": "chocolate"
+        },
+        {
+         "en": "sweets",
+         "de": "Süßigkeiten",
+         "bild": "🍬",
+         "sprechen": "sweets"
+        },
+        {
+         "en": "biscuit",
+         "de": "Keks",
+         "bild": "🍪",
+         "sprechen": "biscuit"
+        },
+        {
+         "en": "tea",
+         "de": "Tee",
+         "bild": "🍵",
+         "sprechen": "tea"
+        },
+        {
+         "en": "coffee",
+         "de": "Kaffee",
+         "bild": "☕",
+         "sprechen": "coffee"
+        },
+        {
+         "en": "salad",
+         "de": "Salat",
+         "bild": "🥗",
+         "sprechen": "salad"
+        },
+        {
+         "en": "tomato",
+         "de": "Tomate",
+         "bild": "🍅",
+         "sprechen": "tomato"
+        },
+        {
+         "en": "potato",
+         "de": "Kartoffel",
+         "bild": "🥔",
+         "sprechen": "potato"
+        },
+        {
+         "en": "carrot",
+         "de": "Karotte",
+         "bild": "🥕",
+         "sprechen": "carrot"
+        },
+        {
+         "en": "rice",
+         "de": "Reis",
+         "bild": "🍚",
+         "sprechen": "rice"
+        },
+        {
+         "en": "chicken",
+         "de": "Hähnchen",
+         "bild": "🍗",
+         "sprechen": "chicken"
+        },
+        {
+         "en": "meat",
+         "de": "Fleisch",
+         "bild": "🥩",
+         "sprechen": "meat"
+        },
+        {
+         "en": "strawberry",
+         "de": "Erdbeere",
+         "bild": "🍓",
+         "sprechen": "strawberry"
+        },
+        {
+         "en": "pear",
+         "de": "Birne",
+         "bild": "🍐",
+         "sprechen": "pear"
+        },
+        {
+         "en": "lemon",
+         "de": "Zitrone",
+         "bild": "🍋",
+         "sprechen": "lemon"
+        },
+        {
+         "en": "grapes",
+         "de": "Weintrauben",
+         "bild": "🍇",
+         "sprechen": "grapes"
+        },
+        {
+         "en": "cherry",
+         "de": "Kirsche",
+         "bild": "🍒",
+         "sprechen": "cherry"
+        },
+        {
+         "en": "honey",
+         "de": "Honig",
+         "bild": "🍯",
+         "sprechen": "honey"
+        },
+        {
+         "en": "butter",
+         "de": "Butter",
+         "bild": "🧈",
+         "sprechen": "butter"
+        },
+        {
+         "en": "salt",
+         "de": "Salz",
+         "bild": "🧂",
+         "sprechen": "salt"
+        }
+       ],
+       "anzahl": 3
+      },
+      {
+       "name": "Freizeit",
+       "verb": "übt",
+       "art": "begriffe",
+       "begriffe": [
+        {
+         "en": "friend",
+         "de": "Freund",
+         "bild": "🧑‍🤝‍🧑",
+         "sprechen": "friend"
+        },
+        {
+         "en": "bike",
+         "de": "Fahrrad",
+         "bild": "🚲",
+         "sprechen": "bike"
+        },
+        {
+         "en": "swim",
+         "de": "schwimmen",
+         "bild": "🏊",
+         "sprechen": "swim"
+        },
+        {
+         "en": "dance",
+         "de": "tanzen",
+         "bild": "💃",
+         "sprechen": "dance"
+        },
+        {
+         "en": "video game",
+         "de": "Videospiel",
+         "bild": "🎮",
+         "sprechen": "video game"
+        },
+        {
+         "en": "party",
+         "de": "Party",
+         "bild": "🎉",
+         "sprechen": "party"
+        },
+        {
+         "en": "birthday",
+         "de": "Geburtstag",
+         "bild": "🎂",
+         "sprechen": "birthday"
+        },
+        {
+         "en": "present",
+         "de": "Geschenk",
+         "bild": "🎁",
+         "sprechen": "present"
+        },
+        {
+         "en": "weather",
+         "de": "Wetter",
+         "bild": "🌦️",
+         "sprechen": "weather"
+        },
+        {
+         "en": "rain",
+         "de": "Regen",
+         "bild": "🌧️",
+         "sprechen": "rain"
+        },
+        {
+         "en": "snow",
+         "de": "Schnee",
+         "bild": "❄️",
+         "sprechen": "snow"
+        },
+        {
+         "en": "hot",
+         "de": "heiß",
+         "bild": "🥵",
+         "sprechen": "hot"
+        },
+        {
+         "en": "cold",
+         "de": "kalt",
+         "bild": "🥶",
+         "sprechen": "cold"
+        },
+        {
+         "en": "cloud",
+         "de": "Wolke",
+         "bild": "☁️",
+         "sprechen": "cloud"
+        },
+        {
+         "en": "wind",
+         "de": "Wind",
+         "bild": "🌬️",
+         "sprechen": "wind"
+        },
+        {
+         "en": "rainbow",
+         "de": "Regenbogen",
+         "bild": "🌈",
+         "sprechen": "rainbow"
+        },
+        {
+         "en": "tree",
+         "de": "Baum",
+         "bild": "🌳",
+         "sprechen": "tree"
+        },
+        {
+         "en": "flower",
+         "de": "Blume",
+         "bild": "🌸",
+         "sprechen": "flower"
+        },
+        {
+         "en": "bird",
+         "de": "Vogel",
+         "bild": "🐦",
+         "sprechen": "bird"
+        },
+        {
+         "en": "horse",
+         "de": "Pferd",
+         "bild": "🐴",
+         "sprechen": "horse"
+        },
+        {
+         "en": "playground",
+         "de": "Spielplatz",
+         "bild": "🛝",
+         "sprechen": "playground"
+        },
+        {
+         "en": "tennis",
+         "de": "Tennis",
+         "bild": "🎾",
+         "sprechen": "tennis"
+        },
+        {
+         "en": "basketball",
+         "de": "Basketball",
+         "bild": "🏀",
+         "sprechen": "basketball"
+        },
+        {
+         "en": "skateboard",
+         "de": "Skateboard",
+         "bild": "🛹",
+         "sprechen": "skateboard"
+        },
+        {
+         "en": "climb",
+         "de": "klettern",
+         "bild": "🧗",
+         "sprechen": "climb"
+        },
+        {
+         "en": "guitar",
+         "de": "Gitarre",
+         "bild": "🎸",
+         "sprechen": "guitar"
+        },
+        {
+         "en": "paint",
+         "de": "malen",
+         "bild": "🖌️",
+         "sprechen": "paint"
+        },
+        {
+         "en": "kite",
+         "de": "Drachen",
+         "bild": "🪁",
+         "sprechen": "kite"
+        },
+        {
+         "en": "tent",
+         "de": "Zelt",
+         "bild": "⛺",
+         "sprechen": "tent"
+        },
+        {
+         "en": "mountain",
+         "de": "Berg",
+         "bild": "⛰️",
+         "sprechen": "mountain"
+        }
+       ],
+       "anzahl": 3
+      },
+      {
+       "name": "Alle Wörter gemischt",
+       "verb": "übt",
+       "art": "begriffe",
+       "begriffe": [
+        {
+         "en": "apple",
+         "de": "Apfel",
+         "bild": "🍎",
+         "sprechen": "apple"
+        },
+        {
+         "en": "banana",
+         "de": "Banane",
+         "bild": "🍌",
+         "sprechen": "banana"
+        },
+        {
+         "en": "cool",
+         "de": "cool, kühl",
+         "bild": "😎",
+         "sprechen": "cool"
+        },
+        {
+         "en": "drink",
+         "de": "trinken",
+         "bild": "🥤",
+         "sprechen": "drink"
+        },
+        {
+         "en": "elephant",
+         "de": "Elefant",
+         "bild": "🐘",
+         "sprechen": "elephant"
+        },
+        {
+         "en": "fish",
+         "de": "Fisch",
+         "bild": "🐟",
+         "sprechen": "fish"
+        },
+        {
+         "en": "giraffe",
+         "de": "Giraffe",
+         "bild": "🦒",
+         "sprechen": "giraffe"
+        },
+        {
+         "en": "hello",
+         "de": "hallo",
+         "bild": "👋",
+         "sprechen": "hello"
+        },
+        {
+         "en": "hungry",
+         "de": "hungrig",
+         "bild": "😋",
+         "sprechen": "hungry"
+        },
+        {
+         "en": "ice cream",
+         "de": "Eis",
+         "bild": "🍦",
+         "sprechen": "ice cream"
+        },
+        {
+         "en": "juice",
+         "de": "Saft",
+         "bild": "🧃",
+         "sprechen": "juice"
+        },
+        {
+         "en": "kangaroo",
+         "de": "Känguru",
+         "bild": "🦘",
+         "sprechen": "kangaroo"
+        },
+        {
+         "en": "king",
+         "de": "König",
+         "bild": "🤴",
+         "sprechen": "king"
+        },
+        {
+         "en": "lion",
+         "de": "Löwe",
+         "bild": "🦁",
+         "sprechen": "lion"
+        },
+        {
+         "en": "monkey",
+         "de": "Affe",
+         "bild": "🐒",
+         "sprechen": "monkey"
+        },
+        {
+         "en": "no",
+         "de": "nein",
+         "bild": "🙅",
+         "sprechen": "no"
+        },
+        {
+         "en": "orange",
+         "de": "Orange",
+         "bild": "🍊",
+         "sprechen": "orange"
+        },
+        {
+         "en": "penguin",
+         "de": "Pinguin",
+         "bild": "🐧",
+         "sprechen": "penguin"
+        },
+        {
+         "en": "photo",
+         "de": "Foto",
+         "bild": "📸",
+         "sprechen": "photo"
+        },
+        {
+         "en": "queen",
+         "de": "Königin",
+         "bild": "👸",
+         "sprechen": "queen"
+        },
+        {
+         "en": "run",
+         "de": "rennen",
+         "bild": "🏃",
+         "sprechen": "run"
+        },
+        {
+         "en": "sun",
+         "de": "Sonne",
+         "bild": "☀️",
+         "sprechen": "sun"
+        },
+        {
+         "en": "tiger",
+         "de": "Tiger",
+         "bild": "🐯",
+         "sprechen": "tiger"
+        },
+        {
+         "en": "up",
+         "de": "hoch, oben",
+         "bild": "⬆️",
+         "sprechen": "up"
+        },
+        {
+         "en": "video",
+         "de": "Video",
+         "bild": "🎬",
+         "sprechen": "video"
+        },
+        {
+         "en": "water",
+         "de": "Wasser",
+         "bild": "💧",
+         "sprechen": "water"
+        },
+        {
+         "en": "six",
+         "de": "sechs",
+         "bild": "6️⃣",
+         "sprechen": "six"
+        },
+        {
+         "en": "yes",
+         "de": "ja",
+         "bild": "✅",
+         "sprechen": "yes"
+        },
+        {
+         "en": "zebra",
+         "de": "Zebra",
+         "bild": "🦓",
+         "sprechen": "zebra"
+        },
+        {
+         "en": "zoo",
+         "de": "Zoo",
+         "bild": "🐾",
+         "sprechen": "zoo"
+        },
+        {
+         "en": "a",
+         "de": "ein, eine",
+         "bild": "1️⃣",
+         "sprechen": "a"
+        },
+        {
+         "en": "am",
+         "de": "bin",
+         "bild": "🟰",
+         "sprechen": "am"
+        },
+        {
+         "en": "and",
+         "de": "und",
+         "bild": "➕",
+         "sprechen": "and"
+        },
+        {
+         "en": "are",
+         "de": "bist, sind, seid",
+         "bild": "🟰",
+         "sprechen": "are"
+        },
+        {
+         "en": "big",
+         "de": "groß",
+         "bild": "🐘",
+         "sprechen": "big"
+        },
+        {
+         "en": "can",
+         "de": "kann, können",
+         "bild": "💪",
+         "sprechen": "can"
+        },
+        {
+         "en": "happy",
+         "de": "glücklich, froh",
+         "bild": "😊",
+         "sprechen": "happy"
+        },
+        {
+         "en": "has",
+         "de": "hat",
+         "bild": "🤲",
+         "sprechen": "has"
+        },
+        {
+         "en": "have",
+         "de": "habe, haben",
+         "bild": "🤲",
+         "sprechen": "have"
+        },
+        {
+         "en": "he",
+         "de": "er",
+         "bild": "👦",
+         "sprechen": "he"
+        },
+        {
+         "en": "I",
+         "de": "ich",
+         "bild": "🙋",
+         "sprechen": "I"
+        },
+        {
+         "en": "in",
+         "de": "in",
+         "bild": "📦",
+         "sprechen": "in"
+        },
+        {
+         "en": "is",
+         "de": "ist",
+         "bild": "🟰",
+         "sprechen": "is"
+        },
+        {
+         "en": "it",
+         "de": "es",
+         "bild": "🧸",
+         "sprechen": "it"
+        },
+        {
+         "en": "like",
+         "de": "mag, mögen",
+         "bild": "❤️",
+         "sprechen": "like"
+        },
+        {
+         "en": "my",
+         "de": "mein, meine",
+         "bild": "🙋",
+         "sprechen": "my"
+        },
+        {
+         "en": "not",
+         "de": "nicht",
+         "bild": "❌",
+         "sprechen": "not"
+        },
+        {
+         "en": "on",
+         "de": "auf",
+         "bild": "🔛",
+         "sprechen": "on"
+        },
+        {
+         "en": "play",
+         "de": "spiele, spielen",
+         "bild": "⚽",
+         "sprechen": "play"
+        },
+        {
+         "en": "see",
+         "de": "sehe, sehen",
+         "bild": "👀",
+         "sprechen": "see"
+        },
+        {
+         "en": "she",
+         "de": "sie (eine)",
+         "bild": "👧",
+         "sprechen": "she"
+        },
+        {
+         "en": "small",
+         "de": "klein",
+         "bild": "🐭",
+         "sprechen": "small"
+        },
+        {
+         "en": "the",
+         "de": "der, die, das",
+         "bild": "👆",
+         "sprechen": "the"
+        },
+        {
+         "en": "they",
+         "de": "sie (mehrere)",
+         "bild": "👥",
+         "sprechen": "they"
+        },
+        {
+         "en": "this",
+         "de": "dies, diese",
+         "bild": "👇",
+         "sprechen": "this"
+        },
+        {
+         "en": "we",
+         "de": "wir",
+         "bild": "🫂",
+         "sprechen": "we"
+        },
+        {
+         "en": "what",
+         "de": "was",
+         "bild": "❓",
+         "sprechen": "what"
+        },
+        {
+         "en": "where",
+         "de": "wo",
+         "bild": "📍",
+         "sprechen": "where"
+        },
+        {
+         "en": "you",
+         "de": "du, ihr",
+         "bild": "🫵",
+         "sprechen": "you"
+        },
+        {
+         "en": "your",
+         "de": "dein, deine",
+         "bild": "🫵",
+         "sprechen": "your"
+        },
+        {
+         "en": "school",
+         "de": "Schule",
+         "bild": "🏫",
+         "sprechen": "school"
+        },
+        {
+         "en": "teacher",
+         "de": "Lehrer",
+         "bild": "🧑‍🏫",
+         "sprechen": "teacher"
+        },
+        {
+         "en": "book",
+         "de": "Buch",
+         "bild": "📕",
+         "sprechen": "book"
+        },
+        {
+         "en": "exercise book",
+         "de": "Heft",
+         "bild": "📓",
+         "sprechen": "exercise book"
+        },
+        {
+         "en": "pencil",
+         "de": "Bleistift",
+         "bild": "✏️",
+         "sprechen": "pencil"
+        },
+        {
+         "en": "pen",
+         "de": "Kuli",
+         "bild": "🖊️",
+         "sprechen": "pen"
+        },
+        {
+         "en": "ruler",
+         "de": "Lineal",
+         "bild": "📏",
+         "sprechen": "ruler"
+        },
+        {
+         "en": "scissors",
+         "de": "Schere",
+         "bild": "✂️",
+         "sprechen": "scissors"
+        },
+        {
+         "en": "pencil case",
+         "de": "Mäppchen",
+         "bild": "👝",
+         "sprechen": "pencil case"
+        },
+        {
+         "en": "bag",
+         "de": "Tasche",
+         "bild": "🎒",
+         "sprechen": "bag"
+        },
+        {
+         "en": "paper",
+         "de": "Papier",
+         "bild": "📄",
+         "sprechen": "paper"
+        },
+        {
+         "en": "computer",
+         "de": "Computer",
+         "bild": "💻",
+         "sprechen": "computer"
+        },
+        {
+         "en": "headphones",
+         "de": "Kopfhörer",
+         "bild": "🎧",
+         "sprechen": "headphones"
+        },
+        {
+         "en": "map",
+         "de": "Landkarte",
+         "bild": "🗺️",
+         "sprechen": "map"
+        },
+        {
+         "en": "maths",
+         "de": "Mathe",
+         "bild": "🧮",
+         "sprechen": "maths"
+        },
+        {
+         "en": "art",
+         "de": "Kunst",
+         "bild": "🎨",
+         "sprechen": "art"
+        },
+        {
+         "en": "music",
+         "de": "Musik",
+         "bild": "🎵",
+         "sprechen": "music"
+        },
+        {
+         "en": "sport",
+         "de": "Sport",
+         "bild": "🤸",
+         "sprechen": "sport"
+        },
+        {
+         "en": "homework",
+         "de": "Hausaufgaben",
+         "bild": "📝",
+         "sprechen": "homework"
+        },
+        {
+         "en": "bell",
+         "de": "Klingel",
+         "bild": "🔔",
+         "sprechen": "bell"
+        },
+        {
+         "en": "break",
+         "de": "Pause",
+         "bild": "⏸️",
+         "sprechen": "break"
+        },
+        {
+         "en": "clock",
+         "de": "Uhr",
+         "bild": "🕐",
+         "sprechen": "clock"
+        },
+        {
+         "en": "number",
+         "de": "Zahl",
+         "bild": "🔢",
+         "sprechen": "number"
+        },
+        {
+         "en": "letter",
+         "de": "Buchstabe",
+         "bild": "🔤",
+         "sprechen": "letter"
+        },
+        {
+         "en": "game",
+         "de": "Spiel",
+         "bild": "🎲",
+         "sprechen": "game"
+        },
+        {
+         "en": "read",
+         "de": "lesen",
+         "bild": "📖",
+         "sprechen": "read"
+        },
+        {
+         "en": "write",
+         "de": "schreiben",
+         "bild": "✍️",
+         "sprechen": "write"
+        },
+        {
+         "en": "listen",
+         "de": "zuhören",
+         "bild": "👂",
+         "sprechen": "listen"
+        },
+        {
+         "en": "talk",
+         "de": "reden",
+         "bild": "🗣️",
+         "sprechen": "talk"
+        },
+        {
+         "en": "sing",
+         "de": "singen",
+         "bild": "🎤",
+         "sprechen": "sing"
+        },
+        {
+         "en": "English",
+         "de": "Englisch",
+         "bild": "🇬🇧",
+         "sprechen": "English"
+        },
+        {
+         "en": "German",
+         "de": "Deutsch",
+         "bild": "🇩🇪",
+         "sprechen": "German"
+        },
+        {
+         "en": "pupil",
+         "de": "Schüler",
+         "bild": "🧑‍🎓",
+         "sprechen": "pupil"
+        },
+        {
+         "en": "think",
+         "de": "denken",
+         "bild": "🤔",
+         "sprechen": "think"
+        },
+        {
+         "en": "quiet",
+         "de": "leise",
+         "bild": "🤫",
+         "sprechen": "quiet"
+        },
+        {
+         "en": "repeat",
+         "de": "wiederholen",
+         "bild": "🔁",
+         "sprechen": "repeat"
+        },
+        {
+         "en": "draw",
+         "de": "zeichnen",
+         "bild": "🖍️",
+         "sprechen": "draw"
+        },
+        {
+         "en": "bus",
+         "de": "Bus",
+         "bild": "🚌",
+         "sprechen": "bus"
+        },
+        {
+         "en": "bin",
+         "de": "Mülleimer",
+         "bild": "🗑️",
+         "sprechen": "bin"
+        },
+        {
+         "en": "folder",
+         "de": "Ordner",
+         "bild": "📁",
+         "sprechen": "folder"
+        },
+        {
+         "en": "family",
+         "de": "Familie",
+         "bild": "👪",
+         "sprechen": "family"
+        },
+        {
+         "en": "mum",
+         "de": "Mama",
+         "bild": "👩",
+         "sprechen": "mum"
+        },
+        {
+         "en": "dad",
+         "de": "Papa",
+         "bild": "👨",
+         "sprechen": "dad"
+        },
+        {
+         "en": "sister",
+         "de": "Schwester",
+         "bild": "👭",
+         "sprechen": "sister"
+        },
+        {
+         "en": "brother",
+         "de": "Bruder",
+         "bild": "👬",
+         "sprechen": "brother"
+        },
+        {
+         "en": "baby",
+         "de": "Baby",
+         "bild": "👶",
+         "sprechen": "baby"
+        },
+        {
+         "en": "grandma",
+         "de": "Oma",
+         "bild": "👵",
+         "sprechen": "grandma"
+        },
+        {
+         "en": "grandpa",
+         "de": "Opa",
+         "bild": "👴",
+         "sprechen": "grandpa"
+        },
+        {
+         "en": "dog",
+         "de": "Hund",
+         "bild": "🐶",
+         "sprechen": "dog"
+        },
+        {
+         "en": "cat",
+         "de": "Katze",
+         "bild": "🐱",
+         "sprechen": "cat"
+        },
+        {
+         "en": "rabbit",
+         "de": "Kaninchen",
+         "bild": "🐰",
+         "sprechen": "rabbit"
+        },
+        {
+         "en": "house",
+         "de": "Haus",
+         "bild": "🏠",
+         "sprechen": "house"
+        },
+        {
+         "en": "home",
+         "de": "Zuhause",
+         "bild": "🏡",
+         "sprechen": "home"
+        },
+        {
+         "en": "kitchen",
+         "de": "Küche",
+         "bild": "🍳",
+         "sprechen": "kitchen"
+        },
+        {
+         "en": "bedroom",
+         "de": "Schlafzimmer",
+         "bild": "🛏️",
+         "sprechen": "bedroom"
+        },
+        {
+         "en": "bathroom",
+         "de": "Badezimmer",
+         "bild": "🛁",
+         "sprechen": "bathroom"
+        },
+        {
+         "en": "living room",
+         "de": "Wohnzimmer",
+         "bild": "🛋️",
+         "sprechen": "living room"
+        },
+        {
+         "en": "toilet",
+         "de": "Toilette",
+         "bild": "🚽",
+         "sprechen": "toilet"
+        },
+        {
+         "en": "shower",
+         "de": "Dusche",
+         "bild": "🚿",
+         "sprechen": "shower"
+        },
+        {
+         "en": "door",
+         "de": "Tür",
+         "bild": "🚪",
+         "sprechen": "door"
+        },
+        {
+         "en": "window",
+         "de": "Fenster",
+         "bild": "🪟",
+         "sprechen": "window"
+        },
+        {
+         "en": "chair",
+         "de": "Stuhl",
+         "bild": "🪑",
+         "sprechen": "chair"
+        },
+        {
+         "en": "light",
+         "de": "Licht",
+         "bild": "💡",
+         "sprechen": "light"
+        },
+        {
+         "en": "key",
+         "de": "Schlüssel",
+         "bild": "🔑",
+         "sprechen": "key"
+        },
+        {
+         "en": "picture",
+         "de": "Bild",
+         "bild": "🖼️",
+         "sprechen": "picture"
+        },
+        {
+         "en": "TV",
+         "de": "Fernseher",
+         "bild": "📺",
+         "sprechen": "TV"
+        },
+        {
+         "en": "phone",
+         "de": "Handy",
+         "bild": "📱",
+         "sprechen": "phone"
+        },
+        {
+         "en": "eat",
+         "de": "essen",
+         "bild": "🍽️",
+         "sprechen": "eat"
+        },
+        {
+         "en": "sleep",
+         "de": "schlafen",
+         "bild": "🛌",
+         "sprechen": "sleep"
+        },
+        {
+         "en": "night",
+         "de": "Nacht",
+         "bild": "🌙",
+         "sprechen": "night"
+        },
+        {
+         "en": "child",
+         "de": "Kind",
+         "bild": "🧒",
+         "sprechen": "child"
+        },
+        {
+         "en": "morning",
+         "de": "Morgen",
+         "bild": "🌅",
+         "sprechen": "morning"
+        },
+        {
+         "en": "car",
+         "de": "Auto",
+         "bild": "🚗",
+         "sprechen": "car"
+        },
+        {
+         "en": "cook",
+         "de": "kochen",
+         "bild": "🍲",
+         "sprechen": "cook"
+        },
+        {
+         "en": "clean",
+         "de": "putzen",
+         "bild": "🧹",
+         "sprechen": "clean"
+        },
+        {
+         "en": "spoon",
+         "de": "Löffel",
+         "bild": "🥄",
+         "sprechen": "spoon"
+        },
+        {
+         "en": "toothbrush",
+         "de": "Zahnbürste",
+         "bild": "🪥",
+         "sprechen": "toothbrush"
+        },
+        {
+         "en": "soap",
+         "de": "Seife",
+         "bild": "🧼",
+         "sprechen": "soap"
+        },
+        {
+         "en": "mirror",
+         "de": "Spiegel",
+         "bild": "🪞",
+         "sprechen": "mirror"
+        },
+        {
+         "en": "hamster",
+         "de": "Hamster",
+         "bild": "🐹",
+         "sprechen": "hamster"
+        },
+        {
+         "en": "bread",
+         "de": "Brot",
+         "bild": "🍞",
+         "sprechen": "bread"
+        },
+        {
+         "en": "milk",
+         "de": "Milch",
+         "bild": "🥛",
+         "sprechen": "milk"
+        },
+        {
+         "en": "cheese",
+         "de": "Käse",
+         "bild": "🧀",
+         "sprechen": "cheese"
+        },
+        {
+         "en": "egg",
+         "de": "Ei",
+         "bild": "🥚",
+         "sprechen": "egg"
+        },
+        {
+         "en": "pizza",
+         "de": "Pizza",
+         "bild": "🍕",
+         "sprechen": "pizza"
+        },
+        {
+         "en": "pasta",
+         "de": "Nudeln",
+         "bild": "🍝",
+         "sprechen": "pasta"
+        },
+        {
+         "en": "chips",
+         "de": "Pommes",
+         "bild": "🍟",
+         "sprechen": "chips"
+        },
+        {
+         "en": "burger",
+         "de": "Burger",
+         "bild": "🍔",
+         "sprechen": "burger"
+        },
+        {
+         "en": "sandwich",
+         "de": "Sandwich",
+         "bild": "🥪",
+         "sprechen": "sandwich"
+        },
+        {
+         "en": "cake",
+         "de": "Kuchen",
+         "bild": "🍰",
+         "sprechen": "cake"
+        },
+        {
+         "en": "chocolate",
+         "de": "Schokolade",
+         "bild": "🍫",
+         "sprechen": "chocolate"
+        },
+        {
+         "en": "sweets",
+         "de": "Süßigkeiten",
+         "bild": "🍬",
+         "sprechen": "sweets"
+        },
+        {
+         "en": "biscuit",
+         "de": "Keks",
+         "bild": "🍪",
+         "sprechen": "biscuit"
+        },
+        {
+         "en": "tea",
+         "de": "Tee",
+         "bild": "🍵",
+         "sprechen": "tea"
+        },
+        {
+         "en": "coffee",
+         "de": "Kaffee",
+         "bild": "☕",
+         "sprechen": "coffee"
+        },
+        {
+         "en": "salad",
+         "de": "Salat",
+         "bild": "🥗",
+         "sprechen": "salad"
+        },
+        {
+         "en": "tomato",
+         "de": "Tomate",
+         "bild": "🍅",
+         "sprechen": "tomato"
+        },
+        {
+         "en": "potato",
+         "de": "Kartoffel",
+         "bild": "🥔",
+         "sprechen": "potato"
+        },
+        {
+         "en": "carrot",
+         "de": "Karotte",
+         "bild": "🥕",
+         "sprechen": "carrot"
+        },
+        {
+         "en": "rice",
+         "de": "Reis",
+         "bild": "🍚",
+         "sprechen": "rice"
+        },
+        {
+         "en": "chicken",
+         "de": "Hähnchen",
+         "bild": "🍗",
+         "sprechen": "chicken"
+        },
+        {
+         "en": "meat",
+         "de": "Fleisch",
+         "bild": "🥩",
+         "sprechen": "meat"
+        },
+        {
+         "en": "strawberry",
+         "de": "Erdbeere",
+         "bild": "🍓",
+         "sprechen": "strawberry"
+        },
+        {
+         "en": "pear",
+         "de": "Birne",
+         "bild": "🍐",
+         "sprechen": "pear"
+        },
+        {
+         "en": "lemon",
+         "de": "Zitrone",
+         "bild": "🍋",
+         "sprechen": "lemon"
+        },
+        {
+         "en": "grapes",
+         "de": "Weintrauben",
+         "bild": "🍇",
+         "sprechen": "grapes"
+        },
+        {
+         "en": "cherry",
+         "de": "Kirsche",
+         "bild": "🍒",
+         "sprechen": "cherry"
+        },
+        {
+         "en": "honey",
+         "de": "Honig",
+         "bild": "🍯",
+         "sprechen": "honey"
+        },
+        {
+         "en": "butter",
+         "de": "Butter",
+         "bild": "🧈",
+         "sprechen": "butter"
+        },
+        {
+         "en": "salt",
+         "de": "Salz",
+         "bild": "🧂",
+         "sprechen": "salt"
+        },
+        {
+         "en": "friend",
+         "de": "Freund",
+         "bild": "🧑‍🤝‍🧑",
+         "sprechen": "friend"
+        },
+        {
+         "en": "bike",
+         "de": "Fahrrad",
+         "bild": "🚲",
+         "sprechen": "bike"
+        },
+        {
+         "en": "swim",
+         "de": "schwimmen",
+         "bild": "🏊",
+         "sprechen": "swim"
+        },
+        {
+         "en": "dance",
+         "de": "tanzen",
+         "bild": "💃",
+         "sprechen": "dance"
+        },
+        {
+         "en": "video game",
+         "de": "Videospiel",
+         "bild": "🎮",
+         "sprechen": "video game"
+        },
+        {
+         "en": "party",
+         "de": "Party",
+         "bild": "🎉",
+         "sprechen": "party"
+        },
+        {
+         "en": "birthday",
+         "de": "Geburtstag",
+         "bild": "🎂",
+         "sprechen": "birthday"
+        },
+        {
+         "en": "present",
+         "de": "Geschenk",
+         "bild": "🎁",
+         "sprechen": "present"
+        },
+        {
+         "en": "weather",
+         "de": "Wetter",
+         "bild": "🌦️",
+         "sprechen": "weather"
+        },
+        {
+         "en": "rain",
+         "de": "Regen",
+         "bild": "🌧️",
+         "sprechen": "rain"
+        },
+        {
+         "en": "snow",
+         "de": "Schnee",
+         "bild": "❄️",
+         "sprechen": "snow"
+        },
+        {
+         "en": "hot",
+         "de": "heiß",
+         "bild": "🥵",
+         "sprechen": "hot"
+        },
+        {
+         "en": "cold",
+         "de": "kalt",
+         "bild": "🥶",
+         "sprechen": "cold"
+        },
+        {
+         "en": "cloud",
+         "de": "Wolke",
+         "bild": "☁️",
+         "sprechen": "cloud"
+        },
+        {
+         "en": "wind",
+         "de": "Wind",
+         "bild": "🌬️",
+         "sprechen": "wind"
+        },
+        {
+         "en": "rainbow",
+         "de": "Regenbogen",
+         "bild": "🌈",
+         "sprechen": "rainbow"
+        },
+        {
+         "en": "tree",
+         "de": "Baum",
+         "bild": "🌳",
+         "sprechen": "tree"
+        },
+        {
+         "en": "flower",
+         "de": "Blume",
+         "bild": "🌸",
+         "sprechen": "flower"
+        },
+        {
+         "en": "bird",
+         "de": "Vogel",
+         "bild": "🐦",
+         "sprechen": "bird"
+        },
+        {
+         "en": "horse",
+         "de": "Pferd",
+         "bild": "🐴",
+         "sprechen": "horse"
+        },
+        {
+         "en": "playground",
+         "de": "Spielplatz",
+         "bild": "🛝",
+         "sprechen": "playground"
+        },
+        {
+         "en": "tennis",
+         "de": "Tennis",
+         "bild": "🎾",
+         "sprechen": "tennis"
+        },
+        {
+         "en": "basketball",
+         "de": "Basketball",
+         "bild": "🏀",
+         "sprechen": "basketball"
+        },
+        {
+         "en": "skateboard",
+         "de": "Skateboard",
+         "bild": "🛹",
+         "sprechen": "skateboard"
+        },
+        {
+         "en": "climb",
+         "de": "klettern",
+         "bild": "🧗",
+         "sprechen": "climb"
+        },
+        {
+         "en": "guitar",
+         "de": "Gitarre",
+         "bild": "🎸",
+         "sprechen": "guitar"
+        },
+        {
+         "en": "paint",
+         "de": "malen",
+         "bild": "🖌️",
+         "sprechen": "paint"
+        },
+        {
+         "en": "kite",
+         "de": "Drachen",
+         "bild": "🪁",
+         "sprechen": "kite"
+        },
+        {
+         "en": "tent",
+         "de": "Zelt",
+         "bild": "⛺",
+         "sprechen": "tent"
+        },
+        {
+         "en": "mountain",
+         "de": "Berg",
+         "bild": "⛰️",
+         "sprechen": "mountain"
+        }
+       ],
+       "anzahl": 6
+      }
+     ]
     }
    ]
   }

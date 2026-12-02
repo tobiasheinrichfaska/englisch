@@ -7,7 +7,7 @@ import pytest
 
 from build import APP_MENU, load_app_inhalte, load_documents, load_geschichten, load_vocab_store
 from src.logic.app_export import (ALLEIN_GESPROCHEN, RECHENARTEN, app_daten, dialogkarte, gespraech_daten, schreib_daten, erklaerkarte, geschichte_daten, level_zeilen,
-                                  preis_sprechen, preisaufgaben, rechenaufgaben, rechenkarte, satz_text, satzzeile, sprech_text, sprechtexte, validate_menu, verbkarte,
+                                  dreistufenwoerter, preis_sprechen, preisaufgaben, rechenaufgaben, rechenkarte, satz_text, satzzeile, sprech_text, sprechtexte, validate_menu, verbkarte,
                                   verboten_anzahl, vokabelkarte, wort_text, zahlwort, zeitformenkarte)
 
 VOCAB = load_vocab_store()
@@ -128,7 +128,7 @@ def test_ids_must_be_simple_and_unique():
 def test_unknown_kind_is_reported():
     assert validate_menu(menu_mit({"id": "x", "name": "X", "art": "quiz"}), DOCS) == [
         "app exercise 'x': 'art' is one of lesen, rechnen, vokabeln, verben, erklaeren, zeitformen, wortliste, "
-        "satzliste, dialog, schreiben, gespraech, preise"]
+        "satzliste, dialog, schreiben, gespraech, preise, dreistufen"]
 
 
 def test_menu_needs_title_and_areas():
@@ -177,7 +177,7 @@ def test_real_exercises_climb_in_gentle_levels():
     # level by number, so the old numbers keep their meaning.
     assert anzahl == {"geschichten": 8, "zeitformen": 9, "schreiben": 3, "gefuehle": 9, "gespraeche": 10, "erklaeren": 7,
                       "plus": 10, "minus": 10, "einmaleins": 8, "geteilt": 8, "basis": 14, "verben": 5,
-                      "preise": 6}
+                      "preise": 6, "dreistufen": 7}
     for level in alle_level(daten()):
         assert level["name"] and level["verb"]
 
@@ -207,6 +207,7 @@ FESTE_LEVEL = {
                "Alle 70 – eine Form gegeben", "Alle 70 – nur Deutsch gegeben"],
     "preise": ["Pfund legen", "Pence legen", "Pfund und Pence legen", "Pfund und Pence antippen", "Welche Zahl ist es?",
                "Preis selbst sagen"],
+    "dreistufen": ["Start-Wörter", "Satz-Wörter", "Schule", "Zuhause", "Essen", "Freizeit", "Alle Wörter gemischt"],
 }
 
 
@@ -348,8 +349,8 @@ def test_real_arithmetic_levels_get_harder_and_stay_whole():
 
 def test_every_card_has_rows_with_word_pairs_and_only_known_hiding():
     for level in alle_level(daten()):
-        if level["art"] == "muenzen":
-            continue  # its „rows“ are only what is said for an amount (checked with the coin levels)
+        if level["art"] in ("muenzen", "begriffe"):
+            continue  # their „rows“ are only what is said (checked with the coin and three-period levels)
         for zeile in level_zeilen(level):
             assert zeile["tokens"] and all(t["en"] and t["de"] for t in zeile["tokens"])
             assert {t.get("verdeckt") for t in zeile["tokens"]} <= {None, "en", "de", "beide"}
@@ -1156,3 +1157,44 @@ def test_real_prices_climb_from_laying_to_saying_and_every_amount_is_paid_with_i
     assert [lv["modus"] for lv in levels] == ["ziehen", "ziehen", "ziehen", "tippen", "zahl", "sagen"]
     assert all(lv["art"] == "muenzen" for lv in levels)
     assert all(a["sprechen"] == preis_sprechen(a["betrag"]) for lv in levels for a in lv["aufgaben"])
+
+
+# --- Wörter in drei Schritten (three-period lesson) ---
+
+def drei_menu(**stufe):
+    return menu_mit({"id": "d", "name": "Drei", "art": "dreistufen", "level": [{"name": "L", "sets": ["START"], **stufe}]})
+
+
+def test_three_period_level_holds_the_words_with_picture_and_what_is_said():
+    level = erste(drei_menu())["level"][0]
+    assert level["art"] == "begriffe" and level["verb"] == "übt" and level["anzahl"] == 3
+    assert len(level["begriffe"]) == len(VOCAB["START"]["items"])
+    erstes = level["begriffe"][0]
+    assert erstes == {"en": "apple", "de": "Apfel", "bild": "🍎", "sprechen": "apple"}
+    assert dreistufenwoerter(["START"], VOCAB) == level["begriffe"]
+
+
+def test_three_period_words_are_said_with_the_same_text_as_the_vocabulary_cards():
+    # No new MP3: what is said here is exactly what the vocabulary exercise already has.
+    gesprochen = {z["sprechen"] for u in daten()["bereiche"] for lv in u["uebungen"] if lv["id"] == "basis"
+                  for l in lv["level"] for k in l["karten"] for z in k["zeilen"]}
+    assert {w["sprechen"] for w in uebung_mit("dreistufen")["level"][-1]["begriffe"]} <= gesprochen
+
+
+@pytest.mark.parametrize("stufe,fehler", [
+    ({"sets": []}, "'sets' lists vocabulary sets"),
+    ({"sets": ["GIBTSNICHT"]}, "unknown vocabulary set"),
+    ({"anzahl": 4}, "'anzahl' is 3, 6, 9"),
+    ({"anzahl": 0}, "'anzahl' is 3, 6, 9"),
+    ({"anzahl": 60}, "'anzahl' is 3, 6, 9"),
+])
+def test_three_period_faults_are_reported(stufe, fehler):
+    meldungen = validate_menu(drei_menu(**stufe), DOCS, VOCAB, INHALTE)
+    assert any(fehler in m for m in meldungen), meldungen
+
+
+def test_three_period_words_need_no_new_clip_and_the_real_levels_follow_the_vocabulary_sets():
+    levels = uebung_mit("dreistufen")["level"]
+    assert [lv["name"] for lv in levels][:6] == ["Start-Wörter", "Satz-Wörter", "Schule", "Zuhause", "Essen", "Freizeit"]
+    assert all(lv["art"] == "begriffe" for lv in levels)
+    assert all("karten" not in lv for lv in levels)

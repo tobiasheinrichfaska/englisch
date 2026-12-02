@@ -451,3 +451,23 @@
     Danach: „Weiter“ ist sofort frei.
 12. Mit zwei Kindern an einem iPad durchspielen.
     Danach: Jedes Kind hat eigene Einsätze, unten steht „Jetzt legt: Mia“.
+
+## MT-DS: Wörter in drei Schritten (ohne Lesen)
+
+**Voraussetzungen:** Mia und Tom sind gespeichert (MT-21). Ton an. Ein echtes iPad.
+
+**Schritte:**
+1. **Vokabeln › Wörter in drei Schritten**, Level 1 („Start-Wörter“), **„Los ▶“** tippen.
+   Danach: Überschrift „1 · Das ist …“, ein großes Bild, **kein** Wort. **Nicht offensichtlich:** Es stehen immer drei Wörter an, jedes dreimal in drei Schritten (neun Schritte).
+2. **„🔊 Anhören“** tippen, dann **„Wort zeigen“**.
+   Danach: Das Wort klingt klar; erst jetzt steht „apple“ und „Apfel“ da.
+3. Dreimal **„Weiter“** (die drei Wörter nacheinander).
+   Danach: „2 · Zeig mir …“. **„Weiter“** gibt es erst nach dem richtigen Bild.
+4. Das Wort anhören, ein **falsches** Bild antippen, dann das richtige.
+   Danach: Das falsche Bild wird blass und ist nicht mehr wählbar („Nicht ganz. Hör noch einmal.“); das richtige zeigt „Richtig! 🎉 apple – Apfel“.
+5. Schritt 3 „Was ist das?“: das Wort laut sagen, dann **„🔊 Zum Vergleich anhören“**.
+   Danach: Das Kind hört sich selbst und das Vorbild; „Weiter“ ist sofort frei.
+6. Mit zwei oder drei Kindern an einem iPad durchspielen.
+   Danach: Jeder Schritt gehört dem nächsten Kind („Jetzt übt: Mia“).
+7. Das letzte Level („Alle Wörter gemischt“).
+   Danach: Sechs Wörter, 18 Schritte, nie zwei Wörter mit gleichem Bild in einer Gruppe.
