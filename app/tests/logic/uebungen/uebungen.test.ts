@@ -37,6 +37,7 @@ import {
   type Karte,
   type KartenLevel,
   type Level,
+  type RundenLevel,
   type Uebung,
 } from '../../../src/logic/uebungen/typen';
 import { gliederung } from '../../../src/logic/navigation/ring';
