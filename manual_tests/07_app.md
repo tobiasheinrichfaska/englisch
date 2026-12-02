@@ -408,6 +408,7 @@
    Danach: Die Zahlen sind gut zu verstehen; „fifty“ klingt nicht wie „fifteen“. **Nicht offensichtlich:** Die Stimme spricht „two pounds fifty“ als Preis, nicht als zwei Zahlen.
 3. Beide Level mit zwei Kindern an einem iPad durchspielen (Rollen wechseln).
    Danach: Jedes Kind hat eigene Einsätze, das große „Jetzt spricht: …“ steht unten.
+
 ## MT-HM: Gespräche im Hörmodus (ein iPad für mehrere Kinder)
 
 **Voraussetzungen:** Mia und Tom sind gespeichert (MT-21). Ton an.
