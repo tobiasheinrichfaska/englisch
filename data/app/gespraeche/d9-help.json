@@ -1,0 +1,171 @@
+{
+  "titel": "Sorry?=Wie_bitte? Slowly,=Langsam, please.=bitte.",
+  "rollen": {
+    "A": "🧑‍💼",
+    "B": "🙋"
+  },
+  "start": "start",
+  "schritte": [
+    {
+      "id": "start",
+      "rolle": "A",
+      "optionen": [
+        {
+          "text": "Hello!=Hallo! Can=Kann I=ich help=helfen you?=dir?",
+          "ziel": "b1"
+        },
+        {
+          "text": "Hi!=Hi! Are=Bist you=du lost?=verloren?",
+          "ziel": "b2"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "rolle": "B",
+      "optionen": [
+        {
+          "text": "Hello!=Hallo! Where=Wo is=ist the=die toilet,=Toilette, please?=bitte?",
+          "ziel": "a1"
+        },
+        {
+          "text": "Sorry?=Wie_bitte? Slowly,=Langsam, please.=bitte.",
+          "ziel": "a2"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "rolle": "A",
+      "optionen": [
+        {
+          "text": "Can=Kann I=ich help=helfen you?=dir?",
+          "ziel": "b3"
+        },
+        {
+          "text": "Hello!=Hallo! How=Wie are=geht you?=es_dir?",
+          "ziel": "b3"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "rolle": "B",
+      "optionen": [
+        {
+          "text": "Where=Wo is=ist the=die toilet,=Toilette, please?=bitte?",
+          "ziel": "a1"
+        },
+        {
+          "text": "Thank=Danke you.=dir. Bye!=Tschüss!"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "rolle": "B",
+      "optionen": [
+        {
+          "text": "Yes.=Ja. Where=Wo is=ist the=der market,=Markt, please?=bitte?",
+          "ziel": "a3"
+        },
+        {
+          "text": "No,=Nein, thank=danke you.=dir. Bye!=Tschüss!",
+          "ziel": "a5"
+        }
+      ]
+    },
+    {
+      "id": "a1",
+      "rolle": "A",
+      "optionen": [
+        {
+          "text": "It=Es is=ist on=auf the=der left.=linken_Seite.",
+          "ziel": "b4"
+        },
+        {
+          "text": "It=Es is=ist over=dort there.=drüben.",
+          "ziel": "b4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "rolle": "A",
+      "optionen": [
+        {
+          "text": "It=Es is=ist near=nahe the=dem park.=Park.",
+          "ziel": "b4"
+        },
+        {
+          "text": "Go=Geh straight=geradeaus and=und turn=bieg right.=rechts_ab.",
+          "ziel": "b5"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "rolle": "B",
+      "optionen": [
+        {
+          "text": "Thank=Danke you!=dir! Bye!=Tschüss!"
+        },
+        {
+          "text": "Sorry?=Wie_bitte? Again,=Nochmal, please.=bitte.",
+          "ziel": "a4"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "rolle": "B",
+      "optionen": [
+        {
+          "text": "Slowly,=Langsam, please.=bitte.",
+          "ziel": "a4"
+        },
+        {
+          "text": "Thank=Danke you!=dir! Bye!=Tschüss!"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "rolle": "A",
+      "optionen": [
+        {
+          "text": "Okay.=Okay. It=Es is=ist over=dort there!=drüben!",
+          "ziel": "b6"
+        },
+        {
+          "text": "Okay.=Okay. Follow=Folge me,=mir, please.=bitte.",
+          "ziel": "b6"
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "rolle": "B",
+      "optionen": [
+        {
+          "text": "Thank=Danke you!=dir! Bye!=Tschüss!"
+        },
+        {
+          "text": "Thank=Danke you=dir very=sehr much!=viel!"
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "rolle": "A",
+      "optionen": [
+        {
+          "text": "Okay.=Okay. Bye!=Tschüss!"
+        },
+        {
+          "text": "Okay.=Okay. Have=Hab a=einen nice=schönen day!=Tag!"
+        }
+      ]
+    }
+  ]
+}

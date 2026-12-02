@@ -70,7 +70,9 @@
             { "gespraech": "d5-plans" },
             { "gespraech": "d6-weekend" },
             { "gespraech": "d7-market" },
-            { "gespraech": "d8-town" }
+            { "gespraech": "d8-town" },
+            { "gespraech": "d9-help" },
+            { "gespraech": "d10-shop" }
           ]
         },
         {
