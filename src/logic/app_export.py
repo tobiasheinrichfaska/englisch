@@ -888,7 +888,9 @@ def _stufe(stufe: dict, uebung_name: str | None, docs_by_id: dict, vocab: dict, 
     mischen = stufe.get("mischen", art in GEMISCHT)
     mehr = {"anzahl": stufe["anzahl"]} if mischen and stufe.get("anzahl") else {}
     return {"name": stufe.get("name") or uebung_name, **kopf, "art": "karten",
-            "karten": _karten(stufe, vocab, inhalte), **mehr, **({"mischen": True} if mischen else {})}
+            "karten": _karten(stufe, vocab, inhalte), **mehr, **({"mischen": True} if mischen else {}),
+            # Tabu: the card names the word to guess, so only the child who explains may see it.
+            **({"geheim": True} if art == "erklaeren" else {})}
 
 
 def app_daten(menu: dict, docs_by_id: dict[str, dict], vocab: dict[str, dict] | None = None,
