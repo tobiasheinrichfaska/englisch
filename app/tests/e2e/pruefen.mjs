@@ -245,7 +245,15 @@ async function uebungen(engine, pruefe) {
   await los();
   pruefe('Gespräch: Jetzt spricht, Sätze zum Sagen', (await page.getByRole('status').filter({ hasText: 'spricht' }).count()) > 0
     && (await page.getByRole('button', { name: /^A sagen$/ }).isVisible()));
-  tonPruefen('Gespräch: Satz anhören', await anhoeren('🔊 Anhören', 0));
+  pruefe('Gespräch: Hörmodus – die Sätze sind verdeckt, „Text zeigen“ deckt auf',
+    (await page.getByRole('button', { name: 'Text zeigen' }).count()) >= 2 && (await page.getByRole('button', { name: '📖 Text zeigen' }).count()) === 1);
+  tonPruefen('Gespräch: Satz anhören', await anhoeren('🔊 A anhören', 0));
+  await page.getByRole('button', { name: '👥 Alle zusammen' }).first().click();
+  pruefe('Gespräch: „Alle zusammen“ sagt, dass alle nachsprechen', await page.getByText('Alle sprechen den Satz jetzt zusammen nach!').isVisible());
+  await page.getByRole('button', { name: '📖 Text zeigen' }).click();
+  pruefe('Gespräch: „📖 Text zeigen“ zeigt die Sätze, „👂 Nur hören“ verdeckt sie wieder',
+    (await page.getByRole('button', { name: 'Text zeigen', exact: true }).count()) === 0 && (await page.getByRole('button', { name: '👂 Nur hören' }).count()) === 1);
+  await page.getByRole('button', { name: '👂 Nur hören' }).click();
   let verlauf = false;
   let dranSichtbar = true;
   for (let i = 0; i < 15 && !(await page.getByText('Geschafft! 🎉').isVisible()); i += 1) {

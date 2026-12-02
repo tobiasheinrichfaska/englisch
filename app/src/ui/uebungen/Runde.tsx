@@ -253,6 +253,8 @@ export function Runde({
         />
       ) : aktuell.art === 'wahl' ? (
         <WahlKarte
+          key={index}
+          nurHoeren={level.art === 'geschichte' && !!level.rollen}
           wahl={aktuell.wahl}
           gewaehlt={aktuell.gewaehlt}
           onWaehlen={(option) => {

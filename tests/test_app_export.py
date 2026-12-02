@@ -618,6 +618,12 @@ def test_real_tabu_in_three_variants_over_the_levels():
     assert all(lv["anzahl"] == 12 and lv["mischen"] is True for lv in levels)
 
 
+def test_tabu_levels_are_secret_so_other_ipads_never_show_the_card():
+    # Regression: in a shared round the other iPads showed the word to guess and the forbidden words.
+    assert all(lv["geheim"] is True for lv in uebung_mit("erklaeren")["level"])
+    assert all("geheim" not in lv for lv in uebung_mit("zeitformen")["level"])
+
+
 # --- tenses ---
 
 SATZ = {"bild": "⚽",

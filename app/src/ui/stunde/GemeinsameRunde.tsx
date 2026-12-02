@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { anhalten, ortSetzen, vorlesen, vorlesenFehler } from '../../io/vorlesen';
-import { meldungZu } from '../../logic/stunde/anzeige';
+import { kartenVerborgen, meldungZu } from '../../logic/stunde/anzeige';
 import { rundenLevel } from '../../logic/stunde/ablauf';
 import { aufgabeName, aufgabeVon, dranBei, geraeteDerAufgabe, istGastgeber, leserBei, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
 import { uebungMitId } from '../../logic/uebungen/menue';
@@ -43,20 +43,24 @@ function Schritt({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung; le
   const [meldung, setMeldung] = useState<string | undefined>(vorlesenFehler());
   // Synchronous playback on all devices: on the teacher's device
   // every 🔊 can sound on all iPads of the task at once.
+  // A secret card (Tabu) is never played on all iPads at once: it would say the word to guess aloud.
+  const geheim = level.art === 'karten' && level.geheim === true;
   const [alle, setAlle] = useState(fuerAlleGemerkt);
   const abspielen = (text: string | undefined) => {
     if (!text) return;
-    void (gastgeber && alle ? fuerAlle(u.aufgabe, text) : vorlesen(text)).then((r) => setMeldung(meldungZu(r, text)));
+    void (gastgeber && alle && !geheim ? fuerAlle(u.aufgabe, text) : vorlesen(text)).then((r) => setMeldung(meldungZu(r, text)));
   };
   const wort = (t: Token) => abspielen(t.wort);
   if (!schritt) return null;
-  const zuhoeren = u.zuhoeren && !meinZug && !gastgeber && !u.vorgelesen && !offen;
+  // Tabu: the guessers' iPads show nothing of the card — no word, no forbidden words, no picture.
+  const verborgen = kartenVerborgen(level, meinZug, gastgeber);
+  const zuhoeren = u.zuhoeren && !meinZug && !gastgeber && !u.vorgelesen && !offen && !verborgen;
   const name = platz?.kind.name ?? '…';
   const bild = schritt.art === 'karte' ? schritt.karte.bild : undefined;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {gastgeber && (
+      {gastgeber && !geheim && (
         <label style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 18, alignSelf: 'flex-start' }}>
           <input
             type="checkbox"
@@ -78,7 +82,11 @@ function Schritt({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung; le
           {level.rollen[schritt.rolle]} Was sagst du? Wähle einen Satz und lies ihn vor.
         </span>
       )}
-      {zuhoeren ? (
+      {verborgen ? (
+        <p role="status" style={{ margin: 0, fontSize: 28, fontWeight: 700 }}>
+          🤫 Rate mit – {name} erklärt. Du siehst die Karte nicht.
+        </p>
+      ) : zuhoeren ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'flex-start' }}>
           {bild && (
             <div aria-hidden="true" style={{ fontSize: 96, lineHeight: 1 }}>
@@ -93,6 +101,8 @@ function Schritt({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung; le
         <KartenAnsicht karte={schritt.karte} stand={karte} onStand={setKarte} onWort={wort} onAnhoeren={abspielen} />
       ) : schritt.art === 'wahl' ? (
         <WahlKarte
+          key={`${u.aufgabe}-${u.karte}`}
+          nurHoeren={level.art === 'geschichte' && !!level.rollen}
           wahl={schritt.wahl}
           gewaehlt={schritt.gewaehlt}
           waehlbar={meinZug || gastgeber}

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import roh from '../../../src/daten/uebungen.json';
 import vorlesenRoh from '../../../src/daten/vorlesen.json';
 import sprechtexte from '../../../src/daten/sprechtexte.json';
+import { kartenVerborgen } from '../../../src/logic/stunde/anzeige';
 import { baumAus, uebungMitId } from '../../../src/logic/uebungen/menue';
 import {
   MAX_NAME,
@@ -36,6 +37,7 @@ import {
   type Karte,
   type KartenLevel,
   type Level,
+  type RundenLevel,
   type Uebung,
 } from '../../../src/logic/uebungen/typen';
 import { gliederung } from '../../../src/logic/navigation/ring';
@@ -389,6 +391,18 @@ describe('Level und Geschichten mit Wahl', () => {
     expect(zeilen[2]?.map((z) => z.label)).toEqual([undefined, 'Hilfswörter']);
     expect(zeilen[3]?.find((z) => z.verboten)?.tokens).toHaveLength(2);
     expect(zeilen[5]?.filter((z) => z.liste).every((z) => z.verboten)).toBe(true);
+  });
+});
+
+describe('Tabu in der gemeinsamen Runde', () => {
+  it('only the explaining child and the teacher see the card; the others never do', () => {
+    const tabu = uebung('erklaeren').level[0] as RundenLevel;
+    expect(tabu.art === 'karten' && tabu.geheim).toBe(true);
+    expect(kartenVerborgen(tabu, false, false)).toBe(true);
+    expect(kartenVerborgen(tabu, true, false)).toBe(false);
+    expect(kartenVerborgen(tabu, false, true)).toBe(false);
+    const gewoehnlich = uebung('zeitformen').level[0] as RundenLevel;
+    expect(kartenVerborgen(gewoehnlich, false, false)).toBe(false);
   });
 });
 

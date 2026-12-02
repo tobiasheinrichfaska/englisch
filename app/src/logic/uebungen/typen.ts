@@ -79,6 +79,8 @@ export interface KartenLevel extends LevelBasis {
   /** Cards per round (none = all); `mischen` = in a shuffled order. */
   readonly anzahl?: number;
   readonly mischen?: boolean;
+  /** Tabu: the card names the word to guess, so only the child who explains sees it (never the other iPads). */
+  readonly geheim?: boolean;
 }
 
 export interface GeschichtsLevel extends LevelBasis {
@@ -264,6 +266,7 @@ function level(x: unknown, wo: string): Level {
     karten: karten(x.karten, ort),
     ...(typeof x.anzahl === 'number' ? { anzahl: x.anzahl } : {}),
     ...(x.mischen === true ? { mischen: true } : {}),
+    ...(x.geheim === true ? { geheim: true } : {}),
   };
 }
 

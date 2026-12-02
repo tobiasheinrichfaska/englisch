@@ -408,3 +408,17 @@
    Danach: Die Zahlen sind gut zu verstehen; „fifty“ klingt nicht wie „fifteen“. **Nicht offensichtlich:** Die Stimme spricht „two pounds fifty“ als Preis, nicht als zwei Zahlen.
 3. Beide Level mit zwei Kindern an einem iPad durchspielen (Rollen wechseln).
    Danach: Jedes Kind hat eigene Einsätze, das große „Jetzt spricht: …“ steht unten.
+## MT-HM: Gespräche im Hörmodus (ein iPad für mehrere Kinder)
+
+**Voraussetzungen:** Mia und Tom sind gespeichert (MT-21). Ton an.
+
+**Schritte:**
+1. **Sprechen › Gespräche**, Level 1 öffnen und auf **„Los ▶“** tippen.
+   Danach: Statt der Sätze stehen bei A, B und C je ein großer Knopf **„🔊 A anhören“** und ein Knopf **„Text zeigen“**; oben **„👂 Nur hören“** ist aktiv, darunter der Hinweis zum gemeinsamen Nachsprechen.
+2. **„🔊 B anhören“** tippen, alle Kinder sprechen den Satz zusammen nach, dann **„B sagen“**.
+   Danach: Der Satz klingt, die Sprechblase zeigt ihn nach der Wahl.
+   Dann **„👥 Alle zusammen“** tippen. Danach: Der Satz klingt, darunter steht „Alle sprechen den Satz jetzt zusammen nach!“ – die Kinder sprechen im Chor.
+3. Bei einer Antwort **„Text zeigen“** tippen, dann oben **„📖 Text zeigen“**.
+   Danach: Erst dieser Satz, dann alle Sätze stehen da. **Nicht offensichtlich:** Beim nächsten Schritt sind die Sätze wieder verdeckt.
+4. Dasselbe als gemeinsame Runde (zwei iPads, Aufgabe „Sprechen › Gespräche“).
+   Danach: Auf dem iPad des Kindes, das dran ist, zeigt sich der Hörmodus; die anderen iPads folgen wie bisher.

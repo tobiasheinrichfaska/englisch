@@ -108662,7 +108662,8 @@
         }
        ],
        "anzahl": 12,
-       "mischen": true
+       "mischen": true,
+       "geheim": true
       },
       {
        "name": "Zwei Sätze und Hilfswörter",
@@ -113781,7 +113782,8 @@
         }
        ],
        "anzahl": 12,
-       "mischen": true
+       "mischen": true,
+       "geheim": true
       },
       {
        "name": "Nur Hilfswörter",
@@ -116645,7 +116647,8 @@
         }
        ],
        "anzahl": 12,
-       "mischen": true
+       "mischen": true,
+       "geheim": true
       },
       {
        "name": "Zwei Wörter verboten",
@@ -119789,7 +119792,8 @@
         }
        ],
        "anzahl": 12,
-       "mischen": true
+       "mischen": true,
+       "geheim": true
       },
       {
        "name": "Die Hälfte verboten",
@@ -122933,7 +122937,8 @@
         }
        ],
        "anzahl": 12,
-       "mischen": true
+       "mischen": true,
+       "geheim": true
       },
       {
        "name": "Alle Wörter verboten",
@@ -125837,7 +125842,8 @@
         }
        ],
        "anzahl": 12,
-       "mischen": true
+       "mischen": true,
+       "geheim": true
       },
       {
        "name": "Ohne Hilfe – frei erklären",
@@ -126486,7 +126492,8 @@
         }
        ],
        "anzahl": 12,
-       "mischen": true
+       "mischen": true,
+       "geheim": true
       }
      ]
     }
