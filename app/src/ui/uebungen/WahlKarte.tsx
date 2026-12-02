@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Token, Wahl } from '../../logic/uebungen/typen';
 import { Satz } from './Satz';
 import { FARBE, hauptknopf, knopf } from './stil';
@@ -16,6 +17,7 @@ export function WahlKarte({
   onWort,
   onAnhoeren,
   waehlbar = true,
+  nurHoeren = false,
 }: {
   wahl: Wahl;
   gewaehlt: number | undefined;
@@ -24,7 +26,14 @@ export function WahlKarte({
   onAnhoeren: (text: string | undefined) => void;
   /** False on the devices that only follow (shared round): the reactions show, choosing is not theirs. */
   waehlbar?: boolean;
+  /**
+   * Listening mode (conversations): the sentences are not shown, only A / B / C with „🔊“ — for children who
+   * read slowly; „Text zeigen“ uncovers one sentence or all of them.
+   */
+  nurHoeren?: boolean;
 }) {
+  const [hoeren, setHoeren] = useState(nurHoeren);
+  const [gezeigt, setGezeigt] = useState<ReadonlySet<number>>(new Set());
   const klein = { ...knopf, padding: '8px 14px', fontSize: 17 };
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -36,8 +45,29 @@ export function WahlKarte({
           </button>
         </>
       )}
+      {nurHoeren && (
+        <>
+          <button
+            type="button"
+            aria-pressed={hoeren}
+            style={{ ...klein, alignSelf: 'flex-start' }}
+            onClick={() => {
+              setHoeren(!hoeren);
+              setGezeigt(new Set());
+            }}
+          >
+            {hoeren ? '📖 Text zeigen' : '👂 Nur hören'}
+          </button>
+          {hoeren && (
+            <p style={{ margin: 0, fontSize: 18, color: FARBE.leise }}>
+              Erst anhören, dann alle zusammen nachsprechen, dann einen Satz wählen.
+            </p>
+          )}
+        </>
+      )}
       {wahl.optionen.map((option, i) => {
         const dieses = gewaehlt === i;
+        const verdeckt = hoeren && !gezeigt.has(i);
         return (
           <div
             key={i}
@@ -55,11 +85,21 @@ export function WahlKarte({
               <span aria-hidden="true" style={{ fontSize: 26, fontWeight: 800, color: FARBE.leise }}>
                 {BUCHSTABE[i] ?? i + 1}
               </span>
-              <Satz tokens={option.zeile.tokens} zustand={offen} groesse={28} onWort={onWort} onAufdecken={() => undefined} />
+              {verdeckt ? (
+                <button
+                  type="button"
+                  style={{ ...knopf, padding: '10px 18px', fontSize: 20 }}
+                  onClick={() => setGezeigt(new Set([...gezeigt, i]))}
+                >
+                  Text zeigen
+                </button>
+              ) : (
+                <Satz tokens={option.zeile.tokens} zustand={offen} groesse={28} onWort={onWort} onAufdecken={() => undefined} />
+              )}
             </div>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <button type="button" style={klein} onClick={() => onAnhoeren(option.zeile.sprechen)}>
-                🔊 Anhören
+              <button type="button" style={verdeckt ? { ...hauptknopf, padding: '12px 22px', fontSize: 22 } : klein} onClick={() => onAnhoeren(option.zeile.sprechen)}>
+                🔊 {verdeckt ? `${BUCHSTABE[i] ?? i + 1} anhören` : 'Anhören'}
               </button>
               {(waehlbar || dieses) && <button
                 type="button"
