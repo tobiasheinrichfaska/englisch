@@ -162850,6 +162850,2828 @@
        "mischen": true
       }
      ]
+    },
+    {
+     "id": "preise",
+     "name": "Zahlen und Preise",
+     "level": [
+      {
+       "name": "Pfund legen",
+       "verb": "legt",
+       "art": "muenzen",
+       "modus": "ziehen",
+       "muenzen": [
+        100,
+        200
+       ],
+       "aufgaben": [
+        {
+         "betrag": 100,
+         "sprechen": "one pound"
+        },
+        {
+         "betrag": 200,
+         "sprechen": "two pounds"
+        },
+        {
+         "betrag": 300,
+         "sprechen": "three pounds"
+        },
+        {
+         "betrag": 400,
+         "sprechen": "four pounds"
+        },
+        {
+         "betrag": 500,
+         "sprechen": "five pounds"
+        },
+        {
+         "betrag": 600,
+         "sprechen": "six pounds"
+        },
+        {
+         "betrag": 700,
+         "sprechen": "seven pounds"
+        },
+        {
+         "betrag": 800,
+         "sprechen": "eight pounds"
+        },
+        {
+         "betrag": 900,
+         "sprechen": "nine pounds"
+        },
+        {
+         "betrag": 1000,
+         "sprechen": "ten pounds"
+        }
+       ],
+       "anzahl": 8
+      },
+      {
+       "name": "Pence legen",
+       "verb": "legt",
+       "art": "muenzen",
+       "modus": "ziehen",
+       "muenzen": [
+        5,
+        10,
+        20,
+        50
+       ],
+       "aufgaben": [
+        {
+         "betrag": 10,
+         "sprechen": "ten pence"
+        },
+        {
+         "betrag": 15,
+         "sprechen": "fifteen pence"
+        },
+        {
+         "betrag": 20,
+         "sprechen": "twenty pence"
+        },
+        {
+         "betrag": 25,
+         "sprechen": "twenty-five pence"
+        },
+        {
+         "betrag": 30,
+         "sprechen": "thirty pence"
+        },
+        {
+         "betrag": 35,
+         "sprechen": "thirty-five pence"
+        },
+        {
+         "betrag": 40,
+         "sprechen": "forty pence"
+        },
+        {
+         "betrag": 45,
+         "sprechen": "forty-five pence"
+        },
+        {
+         "betrag": 50,
+         "sprechen": "fifty pence"
+        },
+        {
+         "betrag": 55,
+         "sprechen": "fifty-five pence"
+        },
+        {
+         "betrag": 60,
+         "sprechen": "sixty pence"
+        },
+        {
+         "betrag": 65,
+         "sprechen": "sixty-five pence"
+        },
+        {
+         "betrag": 70,
+         "sprechen": "seventy pence"
+        },
+        {
+         "betrag": 75,
+         "sprechen": "seventy-five pence"
+        },
+        {
+         "betrag": 80,
+         "sprechen": "eighty pence"
+        },
+        {
+         "betrag": 85,
+         "sprechen": "eighty-five pence"
+        },
+        {
+         "betrag": 90,
+         "sprechen": "ninety pence"
+        },
+        {
+         "betrag": 95,
+         "sprechen": "ninety-five pence"
+        }
+       ],
+       "anzahl": 8
+      },
+      {
+       "name": "Pfund und Pence legen",
+       "verb": "legt",
+       "art": "muenzen",
+       "modus": "ziehen",
+       "muenzen": [
+        5,
+        10,
+        20,
+        50,
+        100,
+        200
+       ],
+       "aufgaben": [
+        {
+         "betrag": 105,
+         "sprechen": "one pound five"
+        },
+        {
+         "betrag": 110,
+         "sprechen": "one pound ten"
+        },
+        {
+         "betrag": 115,
+         "sprechen": "one pound fifteen"
+        },
+        {
+         "betrag": 120,
+         "sprechen": "one pound twenty"
+        },
+        {
+         "betrag": 125,
+         "sprechen": "one pound twenty-five"
+        },
+        {
+         "betrag": 130,
+         "sprechen": "one pound thirty"
+        },
+        {
+         "betrag": 135,
+         "sprechen": "one pound thirty-five"
+        },
+        {
+         "betrag": 140,
+         "sprechen": "one pound forty"
+        },
+        {
+         "betrag": 145,
+         "sprechen": "one pound forty-five"
+        },
+        {
+         "betrag": 150,
+         "sprechen": "one pound fifty"
+        },
+        {
+         "betrag": 155,
+         "sprechen": "one pound fifty-five"
+        },
+        {
+         "betrag": 160,
+         "sprechen": "one pound sixty"
+        },
+        {
+         "betrag": 165,
+         "sprechen": "one pound sixty-five"
+        },
+        {
+         "betrag": 170,
+         "sprechen": "one pound seventy"
+        },
+        {
+         "betrag": 175,
+         "sprechen": "one pound seventy-five"
+        },
+        {
+         "betrag": 180,
+         "sprechen": "one pound eighty"
+        },
+        {
+         "betrag": 185,
+         "sprechen": "one pound eighty-five"
+        },
+        {
+         "betrag": 190,
+         "sprechen": "one pound ninety"
+        },
+        {
+         "betrag": 195,
+         "sprechen": "one pound ninety-five"
+        },
+        {
+         "betrag": 200,
+         "sprechen": "two pounds"
+        },
+        {
+         "betrag": 205,
+         "sprechen": "two pounds five"
+        },
+        {
+         "betrag": 210,
+         "sprechen": "two pounds ten"
+        },
+        {
+         "betrag": 215,
+         "sprechen": "two pounds fifteen"
+        },
+        {
+         "betrag": 220,
+         "sprechen": "two pounds twenty"
+        },
+        {
+         "betrag": 225,
+         "sprechen": "two pounds twenty-five"
+        },
+        {
+         "betrag": 230,
+         "sprechen": "two pounds thirty"
+        },
+        {
+         "betrag": 235,
+         "sprechen": "two pounds thirty-five"
+        },
+        {
+         "betrag": 240,
+         "sprechen": "two pounds forty"
+        },
+        {
+         "betrag": 245,
+         "sprechen": "two pounds forty-five"
+        },
+        {
+         "betrag": 250,
+         "sprechen": "two pounds fifty"
+        },
+        {
+         "betrag": 255,
+         "sprechen": "two pounds fifty-five"
+        },
+        {
+         "betrag": 260,
+         "sprechen": "two pounds sixty"
+        },
+        {
+         "betrag": 265,
+         "sprechen": "two pounds sixty-five"
+        },
+        {
+         "betrag": 270,
+         "sprechen": "two pounds seventy"
+        },
+        {
+         "betrag": 275,
+         "sprechen": "two pounds seventy-five"
+        },
+        {
+         "betrag": 280,
+         "sprechen": "two pounds eighty"
+        },
+        {
+         "betrag": 285,
+         "sprechen": "two pounds eighty-five"
+        },
+        {
+         "betrag": 290,
+         "sprechen": "two pounds ninety"
+        },
+        {
+         "betrag": 295,
+         "sprechen": "two pounds ninety-five"
+        },
+        {
+         "betrag": 300,
+         "sprechen": "three pounds"
+        },
+        {
+         "betrag": 305,
+         "sprechen": "three pounds five"
+        },
+        {
+         "betrag": 310,
+         "sprechen": "three pounds ten"
+        },
+        {
+         "betrag": 315,
+         "sprechen": "three pounds fifteen"
+        },
+        {
+         "betrag": 320,
+         "sprechen": "three pounds twenty"
+        },
+        {
+         "betrag": 325,
+         "sprechen": "three pounds twenty-five"
+        },
+        {
+         "betrag": 330,
+         "sprechen": "three pounds thirty"
+        },
+        {
+         "betrag": 335,
+         "sprechen": "three pounds thirty-five"
+        },
+        {
+         "betrag": 340,
+         "sprechen": "three pounds forty"
+        },
+        {
+         "betrag": 345,
+         "sprechen": "three pounds forty-five"
+        },
+        {
+         "betrag": 350,
+         "sprechen": "three pounds fifty"
+        },
+        {
+         "betrag": 355,
+         "sprechen": "three pounds fifty-five"
+        },
+        {
+         "betrag": 360,
+         "sprechen": "three pounds sixty"
+        },
+        {
+         "betrag": 365,
+         "sprechen": "three pounds sixty-five"
+        },
+        {
+         "betrag": 370,
+         "sprechen": "three pounds seventy"
+        },
+        {
+         "betrag": 375,
+         "sprechen": "three pounds seventy-five"
+        },
+        {
+         "betrag": 380,
+         "sprechen": "three pounds eighty"
+        },
+        {
+         "betrag": 385,
+         "sprechen": "three pounds eighty-five"
+        },
+        {
+         "betrag": 390,
+         "sprechen": "three pounds ninety"
+        },
+        {
+         "betrag": 395,
+         "sprechen": "three pounds ninety-five"
+        },
+        {
+         "betrag": 400,
+         "sprechen": "four pounds"
+        },
+        {
+         "betrag": 405,
+         "sprechen": "four pounds five"
+        },
+        {
+         "betrag": 410,
+         "sprechen": "four pounds ten"
+        },
+        {
+         "betrag": 415,
+         "sprechen": "four pounds fifteen"
+        },
+        {
+         "betrag": 420,
+         "sprechen": "four pounds twenty"
+        },
+        {
+         "betrag": 425,
+         "sprechen": "four pounds twenty-five"
+        },
+        {
+         "betrag": 430,
+         "sprechen": "four pounds thirty"
+        },
+        {
+         "betrag": 435,
+         "sprechen": "four pounds thirty-five"
+        },
+        {
+         "betrag": 440,
+         "sprechen": "four pounds forty"
+        },
+        {
+         "betrag": 445,
+         "sprechen": "four pounds forty-five"
+        },
+        {
+         "betrag": 450,
+         "sprechen": "four pounds fifty"
+        },
+        {
+         "betrag": 455,
+         "sprechen": "four pounds fifty-five"
+        },
+        {
+         "betrag": 460,
+         "sprechen": "four pounds sixty"
+        },
+        {
+         "betrag": 465,
+         "sprechen": "four pounds sixty-five"
+        },
+        {
+         "betrag": 470,
+         "sprechen": "four pounds seventy"
+        },
+        {
+         "betrag": 475,
+         "sprechen": "four pounds seventy-five"
+        },
+        {
+         "betrag": 480,
+         "sprechen": "four pounds eighty"
+        },
+        {
+         "betrag": 485,
+         "sprechen": "four pounds eighty-five"
+        },
+        {
+         "betrag": 490,
+         "sprechen": "four pounds ninety"
+        },
+        {
+         "betrag": 495,
+         "sprechen": "four pounds ninety-five"
+        }
+       ],
+       "anzahl": 8
+      },
+      {
+       "name": "Pfund und Pence antippen",
+       "verb": "legt",
+       "art": "muenzen",
+       "modus": "tippen",
+       "muenzen": [
+        5,
+        10,
+        20,
+        50,
+        100,
+        200
+       ],
+       "aufgaben": [
+        {
+         "betrag": 105,
+         "sprechen": "one pound five"
+        },
+        {
+         "betrag": 110,
+         "sprechen": "one pound ten"
+        },
+        {
+         "betrag": 115,
+         "sprechen": "one pound fifteen"
+        },
+        {
+         "betrag": 120,
+         "sprechen": "one pound twenty"
+        },
+        {
+         "betrag": 125,
+         "sprechen": "one pound twenty-five"
+        },
+        {
+         "betrag": 130,
+         "sprechen": "one pound thirty"
+        },
+        {
+         "betrag": 135,
+         "sprechen": "one pound thirty-five"
+        },
+        {
+         "betrag": 140,
+         "sprechen": "one pound forty"
+        },
+        {
+         "betrag": 145,
+         "sprechen": "one pound forty-five"
+        },
+        {
+         "betrag": 150,
+         "sprechen": "one pound fifty"
+        },
+        {
+         "betrag": 155,
+         "sprechen": "one pound fifty-five"
+        },
+        {
+         "betrag": 160,
+         "sprechen": "one pound sixty"
+        },
+        {
+         "betrag": 165,
+         "sprechen": "one pound sixty-five"
+        },
+        {
+         "betrag": 170,
+         "sprechen": "one pound seventy"
+        },
+        {
+         "betrag": 175,
+         "sprechen": "one pound seventy-five"
+        },
+        {
+         "betrag": 180,
+         "sprechen": "one pound eighty"
+        },
+        {
+         "betrag": 185,
+         "sprechen": "one pound eighty-five"
+        },
+        {
+         "betrag": 190,
+         "sprechen": "one pound ninety"
+        },
+        {
+         "betrag": 195,
+         "sprechen": "one pound ninety-five"
+        },
+        {
+         "betrag": 200,
+         "sprechen": "two pounds"
+        },
+        {
+         "betrag": 205,
+         "sprechen": "two pounds five"
+        },
+        {
+         "betrag": 210,
+         "sprechen": "two pounds ten"
+        },
+        {
+         "betrag": 215,
+         "sprechen": "two pounds fifteen"
+        },
+        {
+         "betrag": 220,
+         "sprechen": "two pounds twenty"
+        },
+        {
+         "betrag": 225,
+         "sprechen": "two pounds twenty-five"
+        },
+        {
+         "betrag": 230,
+         "sprechen": "two pounds thirty"
+        },
+        {
+         "betrag": 235,
+         "sprechen": "two pounds thirty-five"
+        },
+        {
+         "betrag": 240,
+         "sprechen": "two pounds forty"
+        },
+        {
+         "betrag": 245,
+         "sprechen": "two pounds forty-five"
+        },
+        {
+         "betrag": 250,
+         "sprechen": "two pounds fifty"
+        },
+        {
+         "betrag": 255,
+         "sprechen": "two pounds fifty-five"
+        },
+        {
+         "betrag": 260,
+         "sprechen": "two pounds sixty"
+        },
+        {
+         "betrag": 265,
+         "sprechen": "two pounds sixty-five"
+        },
+        {
+         "betrag": 270,
+         "sprechen": "two pounds seventy"
+        },
+        {
+         "betrag": 275,
+         "sprechen": "two pounds seventy-five"
+        },
+        {
+         "betrag": 280,
+         "sprechen": "two pounds eighty"
+        },
+        {
+         "betrag": 285,
+         "sprechen": "two pounds eighty-five"
+        },
+        {
+         "betrag": 290,
+         "sprechen": "two pounds ninety"
+        },
+        {
+         "betrag": 295,
+         "sprechen": "two pounds ninety-five"
+        },
+        {
+         "betrag": 300,
+         "sprechen": "three pounds"
+        },
+        {
+         "betrag": 305,
+         "sprechen": "three pounds five"
+        },
+        {
+         "betrag": 310,
+         "sprechen": "three pounds ten"
+        },
+        {
+         "betrag": 315,
+         "sprechen": "three pounds fifteen"
+        },
+        {
+         "betrag": 320,
+         "sprechen": "three pounds twenty"
+        },
+        {
+         "betrag": 325,
+         "sprechen": "three pounds twenty-five"
+        },
+        {
+         "betrag": 330,
+         "sprechen": "three pounds thirty"
+        },
+        {
+         "betrag": 335,
+         "sprechen": "three pounds thirty-five"
+        },
+        {
+         "betrag": 340,
+         "sprechen": "three pounds forty"
+        },
+        {
+         "betrag": 345,
+         "sprechen": "three pounds forty-five"
+        },
+        {
+         "betrag": 350,
+         "sprechen": "three pounds fifty"
+        },
+        {
+         "betrag": 355,
+         "sprechen": "three pounds fifty-five"
+        },
+        {
+         "betrag": 360,
+         "sprechen": "three pounds sixty"
+        },
+        {
+         "betrag": 365,
+         "sprechen": "three pounds sixty-five"
+        },
+        {
+         "betrag": 370,
+         "sprechen": "three pounds seventy"
+        },
+        {
+         "betrag": 375,
+         "sprechen": "three pounds seventy-five"
+        },
+        {
+         "betrag": 380,
+         "sprechen": "three pounds eighty"
+        },
+        {
+         "betrag": 385,
+         "sprechen": "three pounds eighty-five"
+        },
+        {
+         "betrag": 390,
+         "sprechen": "three pounds ninety"
+        },
+        {
+         "betrag": 395,
+         "sprechen": "three pounds ninety-five"
+        },
+        {
+         "betrag": 400,
+         "sprechen": "four pounds"
+        },
+        {
+         "betrag": 405,
+         "sprechen": "four pounds five"
+        },
+        {
+         "betrag": 410,
+         "sprechen": "four pounds ten"
+        },
+        {
+         "betrag": 415,
+         "sprechen": "four pounds fifteen"
+        },
+        {
+         "betrag": 420,
+         "sprechen": "four pounds twenty"
+        },
+        {
+         "betrag": 425,
+         "sprechen": "four pounds twenty-five"
+        },
+        {
+         "betrag": 430,
+         "sprechen": "four pounds thirty"
+        },
+        {
+         "betrag": 435,
+         "sprechen": "four pounds thirty-five"
+        },
+        {
+         "betrag": 440,
+         "sprechen": "four pounds forty"
+        },
+        {
+         "betrag": 445,
+         "sprechen": "four pounds forty-five"
+        },
+        {
+         "betrag": 450,
+         "sprechen": "four pounds fifty"
+        },
+        {
+         "betrag": 455,
+         "sprechen": "four pounds fifty-five"
+        },
+        {
+         "betrag": 460,
+         "sprechen": "four pounds sixty"
+        },
+        {
+         "betrag": 465,
+         "sprechen": "four pounds sixty-five"
+        },
+        {
+         "betrag": 470,
+         "sprechen": "four pounds seventy"
+        },
+        {
+         "betrag": 475,
+         "sprechen": "four pounds seventy-five"
+        },
+        {
+         "betrag": 480,
+         "sprechen": "four pounds eighty"
+        },
+        {
+         "betrag": 485,
+         "sprechen": "four pounds eighty-five"
+        },
+        {
+         "betrag": 490,
+         "sprechen": "four pounds ninety"
+        },
+        {
+         "betrag": 495,
+         "sprechen": "four pounds ninety-five"
+        },
+        {
+         "betrag": 500,
+         "sprechen": "five pounds"
+        },
+        {
+         "betrag": 505,
+         "sprechen": "five pounds five"
+        },
+        {
+         "betrag": 510,
+         "sprechen": "five pounds ten"
+        },
+        {
+         "betrag": 515,
+         "sprechen": "five pounds fifteen"
+        },
+        {
+         "betrag": 520,
+         "sprechen": "five pounds twenty"
+        },
+        {
+         "betrag": 525,
+         "sprechen": "five pounds twenty-five"
+        },
+        {
+         "betrag": 530,
+         "sprechen": "five pounds thirty"
+        },
+        {
+         "betrag": 535,
+         "sprechen": "five pounds thirty-five"
+        },
+        {
+         "betrag": 540,
+         "sprechen": "five pounds forty"
+        },
+        {
+         "betrag": 545,
+         "sprechen": "five pounds forty-five"
+        },
+        {
+         "betrag": 550,
+         "sprechen": "five pounds fifty"
+        },
+        {
+         "betrag": 555,
+         "sprechen": "five pounds fifty-five"
+        },
+        {
+         "betrag": 560,
+         "sprechen": "five pounds sixty"
+        },
+        {
+         "betrag": 565,
+         "sprechen": "five pounds sixty-five"
+        },
+        {
+         "betrag": 570,
+         "sprechen": "five pounds seventy"
+        },
+        {
+         "betrag": 575,
+         "sprechen": "five pounds seventy-five"
+        },
+        {
+         "betrag": 580,
+         "sprechen": "five pounds eighty"
+        },
+        {
+         "betrag": 585,
+         "sprechen": "five pounds eighty-five"
+        },
+        {
+         "betrag": 590,
+         "sprechen": "five pounds ninety"
+        },
+        {
+         "betrag": 595,
+         "sprechen": "five pounds ninety-five"
+        },
+        {
+         "betrag": 600,
+         "sprechen": "six pounds"
+        },
+        {
+         "betrag": 605,
+         "sprechen": "six pounds five"
+        },
+        {
+         "betrag": 610,
+         "sprechen": "six pounds ten"
+        },
+        {
+         "betrag": 615,
+         "sprechen": "six pounds fifteen"
+        },
+        {
+         "betrag": 620,
+         "sprechen": "six pounds twenty"
+        },
+        {
+         "betrag": 625,
+         "sprechen": "six pounds twenty-five"
+        },
+        {
+         "betrag": 630,
+         "sprechen": "six pounds thirty"
+        },
+        {
+         "betrag": 635,
+         "sprechen": "six pounds thirty-five"
+        },
+        {
+         "betrag": 640,
+         "sprechen": "six pounds forty"
+        },
+        {
+         "betrag": 645,
+         "sprechen": "six pounds forty-five"
+        },
+        {
+         "betrag": 650,
+         "sprechen": "six pounds fifty"
+        },
+        {
+         "betrag": 655,
+         "sprechen": "six pounds fifty-five"
+        },
+        {
+         "betrag": 660,
+         "sprechen": "six pounds sixty"
+        },
+        {
+         "betrag": 665,
+         "sprechen": "six pounds sixty-five"
+        },
+        {
+         "betrag": 670,
+         "sprechen": "six pounds seventy"
+        },
+        {
+         "betrag": 675,
+         "sprechen": "six pounds seventy-five"
+        },
+        {
+         "betrag": 680,
+         "sprechen": "six pounds eighty"
+        },
+        {
+         "betrag": 685,
+         "sprechen": "six pounds eighty-five"
+        },
+        {
+         "betrag": 690,
+         "sprechen": "six pounds ninety"
+        },
+        {
+         "betrag": 695,
+         "sprechen": "six pounds ninety-five"
+        },
+        {
+         "betrag": 700,
+         "sprechen": "seven pounds"
+        },
+        {
+         "betrag": 705,
+         "sprechen": "seven pounds five"
+        },
+        {
+         "betrag": 710,
+         "sprechen": "seven pounds ten"
+        },
+        {
+         "betrag": 715,
+         "sprechen": "seven pounds fifteen"
+        },
+        {
+         "betrag": 720,
+         "sprechen": "seven pounds twenty"
+        },
+        {
+         "betrag": 725,
+         "sprechen": "seven pounds twenty-five"
+        },
+        {
+         "betrag": 730,
+         "sprechen": "seven pounds thirty"
+        },
+        {
+         "betrag": 735,
+         "sprechen": "seven pounds thirty-five"
+        },
+        {
+         "betrag": 740,
+         "sprechen": "seven pounds forty"
+        },
+        {
+         "betrag": 745,
+         "sprechen": "seven pounds forty-five"
+        },
+        {
+         "betrag": 750,
+         "sprechen": "seven pounds fifty"
+        },
+        {
+         "betrag": 755,
+         "sprechen": "seven pounds fifty-five"
+        },
+        {
+         "betrag": 760,
+         "sprechen": "seven pounds sixty"
+        },
+        {
+         "betrag": 765,
+         "sprechen": "seven pounds sixty-five"
+        },
+        {
+         "betrag": 770,
+         "sprechen": "seven pounds seventy"
+        },
+        {
+         "betrag": 775,
+         "sprechen": "seven pounds seventy-five"
+        },
+        {
+         "betrag": 780,
+         "sprechen": "seven pounds eighty"
+        },
+        {
+         "betrag": 785,
+         "sprechen": "seven pounds eighty-five"
+        },
+        {
+         "betrag": 790,
+         "sprechen": "seven pounds ninety"
+        },
+        {
+         "betrag": 795,
+         "sprechen": "seven pounds ninety-five"
+        },
+        {
+         "betrag": 800,
+         "sprechen": "eight pounds"
+        },
+        {
+         "betrag": 805,
+         "sprechen": "eight pounds five"
+        },
+        {
+         "betrag": 810,
+         "sprechen": "eight pounds ten"
+        },
+        {
+         "betrag": 815,
+         "sprechen": "eight pounds fifteen"
+        },
+        {
+         "betrag": 820,
+         "sprechen": "eight pounds twenty"
+        },
+        {
+         "betrag": 825,
+         "sprechen": "eight pounds twenty-five"
+        },
+        {
+         "betrag": 830,
+         "sprechen": "eight pounds thirty"
+        },
+        {
+         "betrag": 835,
+         "sprechen": "eight pounds thirty-five"
+        },
+        {
+         "betrag": 840,
+         "sprechen": "eight pounds forty"
+        },
+        {
+         "betrag": 845,
+         "sprechen": "eight pounds forty-five"
+        },
+        {
+         "betrag": 850,
+         "sprechen": "eight pounds fifty"
+        },
+        {
+         "betrag": 855,
+         "sprechen": "eight pounds fifty-five"
+        },
+        {
+         "betrag": 860,
+         "sprechen": "eight pounds sixty"
+        },
+        {
+         "betrag": 865,
+         "sprechen": "eight pounds sixty-five"
+        },
+        {
+         "betrag": 870,
+         "sprechen": "eight pounds seventy"
+        },
+        {
+         "betrag": 875,
+         "sprechen": "eight pounds seventy-five"
+        },
+        {
+         "betrag": 880,
+         "sprechen": "eight pounds eighty"
+        },
+        {
+         "betrag": 885,
+         "sprechen": "eight pounds eighty-five"
+        },
+        {
+         "betrag": 890,
+         "sprechen": "eight pounds ninety"
+        },
+        {
+         "betrag": 895,
+         "sprechen": "eight pounds ninety-five"
+        },
+        {
+         "betrag": 900,
+         "sprechen": "nine pounds"
+        },
+        {
+         "betrag": 905,
+         "sprechen": "nine pounds five"
+        },
+        {
+         "betrag": 910,
+         "sprechen": "nine pounds ten"
+        },
+        {
+         "betrag": 915,
+         "sprechen": "nine pounds fifteen"
+        },
+        {
+         "betrag": 920,
+         "sprechen": "nine pounds twenty"
+        },
+        {
+         "betrag": 925,
+         "sprechen": "nine pounds twenty-five"
+        },
+        {
+         "betrag": 930,
+         "sprechen": "nine pounds thirty"
+        },
+        {
+         "betrag": 935,
+         "sprechen": "nine pounds thirty-five"
+        },
+        {
+         "betrag": 940,
+         "sprechen": "nine pounds forty"
+        },
+        {
+         "betrag": 945,
+         "sprechen": "nine pounds forty-five"
+        },
+        {
+         "betrag": 950,
+         "sprechen": "nine pounds fifty"
+        },
+        {
+         "betrag": 955,
+         "sprechen": "nine pounds fifty-five"
+        },
+        {
+         "betrag": 960,
+         "sprechen": "nine pounds sixty"
+        },
+        {
+         "betrag": 965,
+         "sprechen": "nine pounds sixty-five"
+        },
+        {
+         "betrag": 970,
+         "sprechen": "nine pounds seventy"
+        },
+        {
+         "betrag": 975,
+         "sprechen": "nine pounds seventy-five"
+        },
+        {
+         "betrag": 980,
+         "sprechen": "nine pounds eighty"
+        },
+        {
+         "betrag": 985,
+         "sprechen": "nine pounds eighty-five"
+        },
+        {
+         "betrag": 990,
+         "sprechen": "nine pounds ninety"
+        },
+        {
+         "betrag": 995,
+         "sprechen": "nine pounds ninety-five"
+        }
+       ],
+       "anzahl": 8
+      },
+      {
+       "name": "Welche Zahl ist es?",
+       "verb": "wählt",
+       "art": "muenzen",
+       "modus": "zahl",
+       "aufgaben": [
+        {
+         "betrag": 5,
+         "sprechen": "five pence"
+        },
+        {
+         "betrag": 10,
+         "sprechen": "ten pence"
+        },
+        {
+         "betrag": 15,
+         "sprechen": "fifteen pence"
+        },
+        {
+         "betrag": 20,
+         "sprechen": "twenty pence"
+        },
+        {
+         "betrag": 25,
+         "sprechen": "twenty-five pence"
+        },
+        {
+         "betrag": 30,
+         "sprechen": "thirty pence"
+        },
+        {
+         "betrag": 35,
+         "sprechen": "thirty-five pence"
+        },
+        {
+         "betrag": 40,
+         "sprechen": "forty pence"
+        },
+        {
+         "betrag": 45,
+         "sprechen": "forty-five pence"
+        },
+        {
+         "betrag": 50,
+         "sprechen": "fifty pence"
+        },
+        {
+         "betrag": 55,
+         "sprechen": "fifty-five pence"
+        },
+        {
+         "betrag": 60,
+         "sprechen": "sixty pence"
+        },
+        {
+         "betrag": 65,
+         "sprechen": "sixty-five pence"
+        },
+        {
+         "betrag": 70,
+         "sprechen": "seventy pence"
+        },
+        {
+         "betrag": 75,
+         "sprechen": "seventy-five pence"
+        },
+        {
+         "betrag": 80,
+         "sprechen": "eighty pence"
+        },
+        {
+         "betrag": 85,
+         "sprechen": "eighty-five pence"
+        },
+        {
+         "betrag": 90,
+         "sprechen": "ninety pence"
+        },
+        {
+         "betrag": 95,
+         "sprechen": "ninety-five pence"
+        },
+        {
+         "betrag": 100,
+         "sprechen": "one pound"
+        },
+        {
+         "betrag": 105,
+         "sprechen": "one pound five"
+        },
+        {
+         "betrag": 110,
+         "sprechen": "one pound ten"
+        },
+        {
+         "betrag": 115,
+         "sprechen": "one pound fifteen"
+        },
+        {
+         "betrag": 120,
+         "sprechen": "one pound twenty"
+        },
+        {
+         "betrag": 125,
+         "sprechen": "one pound twenty-five"
+        },
+        {
+         "betrag": 130,
+         "sprechen": "one pound thirty"
+        },
+        {
+         "betrag": 135,
+         "sprechen": "one pound thirty-five"
+        },
+        {
+         "betrag": 140,
+         "sprechen": "one pound forty"
+        },
+        {
+         "betrag": 145,
+         "sprechen": "one pound forty-five"
+        },
+        {
+         "betrag": 150,
+         "sprechen": "one pound fifty"
+        },
+        {
+         "betrag": 155,
+         "sprechen": "one pound fifty-five"
+        },
+        {
+         "betrag": 160,
+         "sprechen": "one pound sixty"
+        },
+        {
+         "betrag": 165,
+         "sprechen": "one pound sixty-five"
+        },
+        {
+         "betrag": 170,
+         "sprechen": "one pound seventy"
+        },
+        {
+         "betrag": 175,
+         "sprechen": "one pound seventy-five"
+        },
+        {
+         "betrag": 180,
+         "sprechen": "one pound eighty"
+        },
+        {
+         "betrag": 185,
+         "sprechen": "one pound eighty-five"
+        },
+        {
+         "betrag": 190,
+         "sprechen": "one pound ninety"
+        },
+        {
+         "betrag": 195,
+         "sprechen": "one pound ninety-five"
+        },
+        {
+         "betrag": 200,
+         "sprechen": "two pounds"
+        },
+        {
+         "betrag": 205,
+         "sprechen": "two pounds five"
+        },
+        {
+         "betrag": 210,
+         "sprechen": "two pounds ten"
+        },
+        {
+         "betrag": 215,
+         "sprechen": "two pounds fifteen"
+        },
+        {
+         "betrag": 220,
+         "sprechen": "two pounds twenty"
+        },
+        {
+         "betrag": 225,
+         "sprechen": "two pounds twenty-five"
+        },
+        {
+         "betrag": 230,
+         "sprechen": "two pounds thirty"
+        },
+        {
+         "betrag": 235,
+         "sprechen": "two pounds thirty-five"
+        },
+        {
+         "betrag": 240,
+         "sprechen": "two pounds forty"
+        },
+        {
+         "betrag": 245,
+         "sprechen": "two pounds forty-five"
+        },
+        {
+         "betrag": 250,
+         "sprechen": "two pounds fifty"
+        },
+        {
+         "betrag": 255,
+         "sprechen": "two pounds fifty-five"
+        },
+        {
+         "betrag": 260,
+         "sprechen": "two pounds sixty"
+        },
+        {
+         "betrag": 265,
+         "sprechen": "two pounds sixty-five"
+        },
+        {
+         "betrag": 270,
+         "sprechen": "two pounds seventy"
+        },
+        {
+         "betrag": 275,
+         "sprechen": "two pounds seventy-five"
+        },
+        {
+         "betrag": 280,
+         "sprechen": "two pounds eighty"
+        },
+        {
+         "betrag": 285,
+         "sprechen": "two pounds eighty-five"
+        },
+        {
+         "betrag": 290,
+         "sprechen": "two pounds ninety"
+        },
+        {
+         "betrag": 295,
+         "sprechen": "two pounds ninety-five"
+        },
+        {
+         "betrag": 300,
+         "sprechen": "three pounds"
+        },
+        {
+         "betrag": 305,
+         "sprechen": "three pounds five"
+        },
+        {
+         "betrag": 310,
+         "sprechen": "three pounds ten"
+        },
+        {
+         "betrag": 315,
+         "sprechen": "three pounds fifteen"
+        },
+        {
+         "betrag": 320,
+         "sprechen": "three pounds twenty"
+        },
+        {
+         "betrag": 325,
+         "sprechen": "three pounds twenty-five"
+        },
+        {
+         "betrag": 330,
+         "sprechen": "three pounds thirty"
+        },
+        {
+         "betrag": 335,
+         "sprechen": "three pounds thirty-five"
+        },
+        {
+         "betrag": 340,
+         "sprechen": "three pounds forty"
+        },
+        {
+         "betrag": 345,
+         "sprechen": "three pounds forty-five"
+        },
+        {
+         "betrag": 350,
+         "sprechen": "three pounds fifty"
+        },
+        {
+         "betrag": 355,
+         "sprechen": "three pounds fifty-five"
+        },
+        {
+         "betrag": 360,
+         "sprechen": "three pounds sixty"
+        },
+        {
+         "betrag": 365,
+         "sprechen": "three pounds sixty-five"
+        },
+        {
+         "betrag": 370,
+         "sprechen": "three pounds seventy"
+        },
+        {
+         "betrag": 375,
+         "sprechen": "three pounds seventy-five"
+        },
+        {
+         "betrag": 380,
+         "sprechen": "three pounds eighty"
+        },
+        {
+         "betrag": 385,
+         "sprechen": "three pounds eighty-five"
+        },
+        {
+         "betrag": 390,
+         "sprechen": "three pounds ninety"
+        },
+        {
+         "betrag": 395,
+         "sprechen": "three pounds ninety-five"
+        },
+        {
+         "betrag": 400,
+         "sprechen": "four pounds"
+        },
+        {
+         "betrag": 405,
+         "sprechen": "four pounds five"
+        },
+        {
+         "betrag": 410,
+         "sprechen": "four pounds ten"
+        },
+        {
+         "betrag": 415,
+         "sprechen": "four pounds fifteen"
+        },
+        {
+         "betrag": 420,
+         "sprechen": "four pounds twenty"
+        },
+        {
+         "betrag": 425,
+         "sprechen": "four pounds twenty-five"
+        },
+        {
+         "betrag": 430,
+         "sprechen": "four pounds thirty"
+        },
+        {
+         "betrag": 435,
+         "sprechen": "four pounds thirty-five"
+        },
+        {
+         "betrag": 440,
+         "sprechen": "four pounds forty"
+        },
+        {
+         "betrag": 445,
+         "sprechen": "four pounds forty-five"
+        },
+        {
+         "betrag": 450,
+         "sprechen": "four pounds fifty"
+        },
+        {
+         "betrag": 455,
+         "sprechen": "four pounds fifty-five"
+        },
+        {
+         "betrag": 460,
+         "sprechen": "four pounds sixty"
+        },
+        {
+         "betrag": 465,
+         "sprechen": "four pounds sixty-five"
+        },
+        {
+         "betrag": 470,
+         "sprechen": "four pounds seventy"
+        },
+        {
+         "betrag": 475,
+         "sprechen": "four pounds seventy-five"
+        },
+        {
+         "betrag": 480,
+         "sprechen": "four pounds eighty"
+        },
+        {
+         "betrag": 485,
+         "sprechen": "four pounds eighty-five"
+        },
+        {
+         "betrag": 490,
+         "sprechen": "four pounds ninety"
+        },
+        {
+         "betrag": 495,
+         "sprechen": "four pounds ninety-five"
+        },
+        {
+         "betrag": 500,
+         "sprechen": "five pounds"
+        },
+        {
+         "betrag": 505,
+         "sprechen": "five pounds five"
+        },
+        {
+         "betrag": 510,
+         "sprechen": "five pounds ten"
+        },
+        {
+         "betrag": 515,
+         "sprechen": "five pounds fifteen"
+        },
+        {
+         "betrag": 520,
+         "sprechen": "five pounds twenty"
+        },
+        {
+         "betrag": 525,
+         "sprechen": "five pounds twenty-five"
+        },
+        {
+         "betrag": 530,
+         "sprechen": "five pounds thirty"
+        },
+        {
+         "betrag": 535,
+         "sprechen": "five pounds thirty-five"
+        },
+        {
+         "betrag": 540,
+         "sprechen": "five pounds forty"
+        },
+        {
+         "betrag": 545,
+         "sprechen": "five pounds forty-five"
+        },
+        {
+         "betrag": 550,
+         "sprechen": "five pounds fifty"
+        },
+        {
+         "betrag": 555,
+         "sprechen": "five pounds fifty-five"
+        },
+        {
+         "betrag": 560,
+         "sprechen": "five pounds sixty"
+        },
+        {
+         "betrag": 565,
+         "sprechen": "five pounds sixty-five"
+        },
+        {
+         "betrag": 570,
+         "sprechen": "five pounds seventy"
+        },
+        {
+         "betrag": 575,
+         "sprechen": "five pounds seventy-five"
+        },
+        {
+         "betrag": 580,
+         "sprechen": "five pounds eighty"
+        },
+        {
+         "betrag": 585,
+         "sprechen": "five pounds eighty-five"
+        },
+        {
+         "betrag": 590,
+         "sprechen": "five pounds ninety"
+        },
+        {
+         "betrag": 595,
+         "sprechen": "five pounds ninety-five"
+        },
+        {
+         "betrag": 600,
+         "sprechen": "six pounds"
+        },
+        {
+         "betrag": 605,
+         "sprechen": "six pounds five"
+        },
+        {
+         "betrag": 610,
+         "sprechen": "six pounds ten"
+        },
+        {
+         "betrag": 615,
+         "sprechen": "six pounds fifteen"
+        },
+        {
+         "betrag": 620,
+         "sprechen": "six pounds twenty"
+        },
+        {
+         "betrag": 625,
+         "sprechen": "six pounds twenty-five"
+        },
+        {
+         "betrag": 630,
+         "sprechen": "six pounds thirty"
+        },
+        {
+         "betrag": 635,
+         "sprechen": "six pounds thirty-five"
+        },
+        {
+         "betrag": 640,
+         "sprechen": "six pounds forty"
+        },
+        {
+         "betrag": 645,
+         "sprechen": "six pounds forty-five"
+        },
+        {
+         "betrag": 650,
+         "sprechen": "six pounds fifty"
+        },
+        {
+         "betrag": 655,
+         "sprechen": "six pounds fifty-five"
+        },
+        {
+         "betrag": 660,
+         "sprechen": "six pounds sixty"
+        },
+        {
+         "betrag": 665,
+         "sprechen": "six pounds sixty-five"
+        },
+        {
+         "betrag": 670,
+         "sprechen": "six pounds seventy"
+        },
+        {
+         "betrag": 675,
+         "sprechen": "six pounds seventy-five"
+        },
+        {
+         "betrag": 680,
+         "sprechen": "six pounds eighty"
+        },
+        {
+         "betrag": 685,
+         "sprechen": "six pounds eighty-five"
+        },
+        {
+         "betrag": 690,
+         "sprechen": "six pounds ninety"
+        },
+        {
+         "betrag": 695,
+         "sprechen": "six pounds ninety-five"
+        },
+        {
+         "betrag": 700,
+         "sprechen": "seven pounds"
+        },
+        {
+         "betrag": 705,
+         "sprechen": "seven pounds five"
+        },
+        {
+         "betrag": 710,
+         "sprechen": "seven pounds ten"
+        },
+        {
+         "betrag": 715,
+         "sprechen": "seven pounds fifteen"
+        },
+        {
+         "betrag": 720,
+         "sprechen": "seven pounds twenty"
+        },
+        {
+         "betrag": 725,
+         "sprechen": "seven pounds twenty-five"
+        },
+        {
+         "betrag": 730,
+         "sprechen": "seven pounds thirty"
+        },
+        {
+         "betrag": 735,
+         "sprechen": "seven pounds thirty-five"
+        },
+        {
+         "betrag": 740,
+         "sprechen": "seven pounds forty"
+        },
+        {
+         "betrag": 745,
+         "sprechen": "seven pounds forty-five"
+        },
+        {
+         "betrag": 750,
+         "sprechen": "seven pounds fifty"
+        },
+        {
+         "betrag": 755,
+         "sprechen": "seven pounds fifty-five"
+        },
+        {
+         "betrag": 760,
+         "sprechen": "seven pounds sixty"
+        },
+        {
+         "betrag": 765,
+         "sprechen": "seven pounds sixty-five"
+        },
+        {
+         "betrag": 770,
+         "sprechen": "seven pounds seventy"
+        },
+        {
+         "betrag": 775,
+         "sprechen": "seven pounds seventy-five"
+        },
+        {
+         "betrag": 780,
+         "sprechen": "seven pounds eighty"
+        },
+        {
+         "betrag": 785,
+         "sprechen": "seven pounds eighty-five"
+        },
+        {
+         "betrag": 790,
+         "sprechen": "seven pounds ninety"
+        },
+        {
+         "betrag": 795,
+         "sprechen": "seven pounds ninety-five"
+        },
+        {
+         "betrag": 800,
+         "sprechen": "eight pounds"
+        },
+        {
+         "betrag": 805,
+         "sprechen": "eight pounds five"
+        },
+        {
+         "betrag": 810,
+         "sprechen": "eight pounds ten"
+        },
+        {
+         "betrag": 815,
+         "sprechen": "eight pounds fifteen"
+        },
+        {
+         "betrag": 820,
+         "sprechen": "eight pounds twenty"
+        },
+        {
+         "betrag": 825,
+         "sprechen": "eight pounds twenty-five"
+        },
+        {
+         "betrag": 830,
+         "sprechen": "eight pounds thirty"
+        },
+        {
+         "betrag": 835,
+         "sprechen": "eight pounds thirty-five"
+        },
+        {
+         "betrag": 840,
+         "sprechen": "eight pounds forty"
+        },
+        {
+         "betrag": 845,
+         "sprechen": "eight pounds forty-five"
+        },
+        {
+         "betrag": 850,
+         "sprechen": "eight pounds fifty"
+        },
+        {
+         "betrag": 855,
+         "sprechen": "eight pounds fifty-five"
+        },
+        {
+         "betrag": 860,
+         "sprechen": "eight pounds sixty"
+        },
+        {
+         "betrag": 865,
+         "sprechen": "eight pounds sixty-five"
+        },
+        {
+         "betrag": 870,
+         "sprechen": "eight pounds seventy"
+        },
+        {
+         "betrag": 875,
+         "sprechen": "eight pounds seventy-five"
+        },
+        {
+         "betrag": 880,
+         "sprechen": "eight pounds eighty"
+        },
+        {
+         "betrag": 885,
+         "sprechen": "eight pounds eighty-five"
+        },
+        {
+         "betrag": 890,
+         "sprechen": "eight pounds ninety"
+        },
+        {
+         "betrag": 895,
+         "sprechen": "eight pounds ninety-five"
+        },
+        {
+         "betrag": 900,
+         "sprechen": "nine pounds"
+        },
+        {
+         "betrag": 905,
+         "sprechen": "nine pounds five"
+        },
+        {
+         "betrag": 910,
+         "sprechen": "nine pounds ten"
+        },
+        {
+         "betrag": 915,
+         "sprechen": "nine pounds fifteen"
+        },
+        {
+         "betrag": 920,
+         "sprechen": "nine pounds twenty"
+        },
+        {
+         "betrag": 925,
+         "sprechen": "nine pounds twenty-five"
+        },
+        {
+         "betrag": 930,
+         "sprechen": "nine pounds thirty"
+        },
+        {
+         "betrag": 935,
+         "sprechen": "nine pounds thirty-five"
+        },
+        {
+         "betrag": 940,
+         "sprechen": "nine pounds forty"
+        },
+        {
+         "betrag": 945,
+         "sprechen": "nine pounds forty-five"
+        },
+        {
+         "betrag": 950,
+         "sprechen": "nine pounds fifty"
+        },
+        {
+         "betrag": 955,
+         "sprechen": "nine pounds fifty-five"
+        },
+        {
+         "betrag": 960,
+         "sprechen": "nine pounds sixty"
+        },
+        {
+         "betrag": 965,
+         "sprechen": "nine pounds sixty-five"
+        },
+        {
+         "betrag": 970,
+         "sprechen": "nine pounds seventy"
+        },
+        {
+         "betrag": 975,
+         "sprechen": "nine pounds seventy-five"
+        },
+        {
+         "betrag": 980,
+         "sprechen": "nine pounds eighty"
+        },
+        {
+         "betrag": 985,
+         "sprechen": "nine pounds eighty-five"
+        },
+        {
+         "betrag": 990,
+         "sprechen": "nine pounds ninety"
+        },
+        {
+         "betrag": 995,
+         "sprechen": "nine pounds ninety-five"
+        }
+       ],
+       "anzahl": 8
+      },
+      {
+       "name": "Preis selbst sagen",
+       "verb": "sagt",
+       "art": "muenzen",
+       "modus": "sagen",
+       "aufgaben": [
+        {
+         "betrag": 5,
+         "sprechen": "five pence"
+        },
+        {
+         "betrag": 10,
+         "sprechen": "ten pence"
+        },
+        {
+         "betrag": 15,
+         "sprechen": "fifteen pence"
+        },
+        {
+         "betrag": 20,
+         "sprechen": "twenty pence"
+        },
+        {
+         "betrag": 25,
+         "sprechen": "twenty-five pence"
+        },
+        {
+         "betrag": 30,
+         "sprechen": "thirty pence"
+        },
+        {
+         "betrag": 35,
+         "sprechen": "thirty-five pence"
+        },
+        {
+         "betrag": 40,
+         "sprechen": "forty pence"
+        },
+        {
+         "betrag": 45,
+         "sprechen": "forty-five pence"
+        },
+        {
+         "betrag": 50,
+         "sprechen": "fifty pence"
+        },
+        {
+         "betrag": 55,
+         "sprechen": "fifty-five pence"
+        },
+        {
+         "betrag": 60,
+         "sprechen": "sixty pence"
+        },
+        {
+         "betrag": 65,
+         "sprechen": "sixty-five pence"
+        },
+        {
+         "betrag": 70,
+         "sprechen": "seventy pence"
+        },
+        {
+         "betrag": 75,
+         "sprechen": "seventy-five pence"
+        },
+        {
+         "betrag": 80,
+         "sprechen": "eighty pence"
+        },
+        {
+         "betrag": 85,
+         "sprechen": "eighty-five pence"
+        },
+        {
+         "betrag": 90,
+         "sprechen": "ninety pence"
+        },
+        {
+         "betrag": 95,
+         "sprechen": "ninety-five pence"
+        },
+        {
+         "betrag": 100,
+         "sprechen": "one pound"
+        },
+        {
+         "betrag": 105,
+         "sprechen": "one pound five"
+        },
+        {
+         "betrag": 110,
+         "sprechen": "one pound ten"
+        },
+        {
+         "betrag": 115,
+         "sprechen": "one pound fifteen"
+        },
+        {
+         "betrag": 120,
+         "sprechen": "one pound twenty"
+        },
+        {
+         "betrag": 125,
+         "sprechen": "one pound twenty-five"
+        },
+        {
+         "betrag": 130,
+         "sprechen": "one pound thirty"
+        },
+        {
+         "betrag": 135,
+         "sprechen": "one pound thirty-five"
+        },
+        {
+         "betrag": 140,
+         "sprechen": "one pound forty"
+        },
+        {
+         "betrag": 145,
+         "sprechen": "one pound forty-five"
+        },
+        {
+         "betrag": 150,
+         "sprechen": "one pound fifty"
+        },
+        {
+         "betrag": 155,
+         "sprechen": "one pound fifty-five"
+        },
+        {
+         "betrag": 160,
+         "sprechen": "one pound sixty"
+        },
+        {
+         "betrag": 165,
+         "sprechen": "one pound sixty-five"
+        },
+        {
+         "betrag": 170,
+         "sprechen": "one pound seventy"
+        },
+        {
+         "betrag": 175,
+         "sprechen": "one pound seventy-five"
+        },
+        {
+         "betrag": 180,
+         "sprechen": "one pound eighty"
+        },
+        {
+         "betrag": 185,
+         "sprechen": "one pound eighty-five"
+        },
+        {
+         "betrag": 190,
+         "sprechen": "one pound ninety"
+        },
+        {
+         "betrag": 195,
+         "sprechen": "one pound ninety-five"
+        },
+        {
+         "betrag": 200,
+         "sprechen": "two pounds"
+        },
+        {
+         "betrag": 205,
+         "sprechen": "two pounds five"
+        },
+        {
+         "betrag": 210,
+         "sprechen": "two pounds ten"
+        },
+        {
+         "betrag": 215,
+         "sprechen": "two pounds fifteen"
+        },
+        {
+         "betrag": 220,
+         "sprechen": "two pounds twenty"
+        },
+        {
+         "betrag": 225,
+         "sprechen": "two pounds twenty-five"
+        },
+        {
+         "betrag": 230,
+         "sprechen": "two pounds thirty"
+        },
+        {
+         "betrag": 235,
+         "sprechen": "two pounds thirty-five"
+        },
+        {
+         "betrag": 240,
+         "sprechen": "two pounds forty"
+        },
+        {
+         "betrag": 245,
+         "sprechen": "two pounds forty-five"
+        },
+        {
+         "betrag": 250,
+         "sprechen": "two pounds fifty"
+        },
+        {
+         "betrag": 255,
+         "sprechen": "two pounds fifty-five"
+        },
+        {
+         "betrag": 260,
+         "sprechen": "two pounds sixty"
+        },
+        {
+         "betrag": 265,
+         "sprechen": "two pounds sixty-five"
+        },
+        {
+         "betrag": 270,
+         "sprechen": "two pounds seventy"
+        },
+        {
+         "betrag": 275,
+         "sprechen": "two pounds seventy-five"
+        },
+        {
+         "betrag": 280,
+         "sprechen": "two pounds eighty"
+        },
+        {
+         "betrag": 285,
+         "sprechen": "two pounds eighty-five"
+        },
+        {
+         "betrag": 290,
+         "sprechen": "two pounds ninety"
+        },
+        {
+         "betrag": 295,
+         "sprechen": "two pounds ninety-five"
+        },
+        {
+         "betrag": 300,
+         "sprechen": "three pounds"
+        },
+        {
+         "betrag": 305,
+         "sprechen": "three pounds five"
+        },
+        {
+         "betrag": 310,
+         "sprechen": "three pounds ten"
+        },
+        {
+         "betrag": 315,
+         "sprechen": "three pounds fifteen"
+        },
+        {
+         "betrag": 320,
+         "sprechen": "three pounds twenty"
+        },
+        {
+         "betrag": 325,
+         "sprechen": "three pounds twenty-five"
+        },
+        {
+         "betrag": 330,
+         "sprechen": "three pounds thirty"
+        },
+        {
+         "betrag": 335,
+         "sprechen": "three pounds thirty-five"
+        },
+        {
+         "betrag": 340,
+         "sprechen": "three pounds forty"
+        },
+        {
+         "betrag": 345,
+         "sprechen": "three pounds forty-five"
+        },
+        {
+         "betrag": 350,
+         "sprechen": "three pounds fifty"
+        },
+        {
+         "betrag": 355,
+         "sprechen": "three pounds fifty-five"
+        },
+        {
+         "betrag": 360,
+         "sprechen": "three pounds sixty"
+        },
+        {
+         "betrag": 365,
+         "sprechen": "three pounds sixty-five"
+        },
+        {
+         "betrag": 370,
+         "sprechen": "three pounds seventy"
+        },
+        {
+         "betrag": 375,
+         "sprechen": "three pounds seventy-five"
+        },
+        {
+         "betrag": 380,
+         "sprechen": "three pounds eighty"
+        },
+        {
+         "betrag": 385,
+         "sprechen": "three pounds eighty-five"
+        },
+        {
+         "betrag": 390,
+         "sprechen": "three pounds ninety"
+        },
+        {
+         "betrag": 395,
+         "sprechen": "three pounds ninety-five"
+        },
+        {
+         "betrag": 400,
+         "sprechen": "four pounds"
+        },
+        {
+         "betrag": 405,
+         "sprechen": "four pounds five"
+        },
+        {
+         "betrag": 410,
+         "sprechen": "four pounds ten"
+        },
+        {
+         "betrag": 415,
+         "sprechen": "four pounds fifteen"
+        },
+        {
+         "betrag": 420,
+         "sprechen": "four pounds twenty"
+        },
+        {
+         "betrag": 425,
+         "sprechen": "four pounds twenty-five"
+        },
+        {
+         "betrag": 430,
+         "sprechen": "four pounds thirty"
+        },
+        {
+         "betrag": 435,
+         "sprechen": "four pounds thirty-five"
+        },
+        {
+         "betrag": 440,
+         "sprechen": "four pounds forty"
+        },
+        {
+         "betrag": 445,
+         "sprechen": "four pounds forty-five"
+        },
+        {
+         "betrag": 450,
+         "sprechen": "four pounds fifty"
+        },
+        {
+         "betrag": 455,
+         "sprechen": "four pounds fifty-five"
+        },
+        {
+         "betrag": 460,
+         "sprechen": "four pounds sixty"
+        },
+        {
+         "betrag": 465,
+         "sprechen": "four pounds sixty-five"
+        },
+        {
+         "betrag": 470,
+         "sprechen": "four pounds seventy"
+        },
+        {
+         "betrag": 475,
+         "sprechen": "four pounds seventy-five"
+        },
+        {
+         "betrag": 480,
+         "sprechen": "four pounds eighty"
+        },
+        {
+         "betrag": 485,
+         "sprechen": "four pounds eighty-five"
+        },
+        {
+         "betrag": 490,
+         "sprechen": "four pounds ninety"
+        },
+        {
+         "betrag": 495,
+         "sprechen": "four pounds ninety-five"
+        },
+        {
+         "betrag": 500,
+         "sprechen": "five pounds"
+        },
+        {
+         "betrag": 505,
+         "sprechen": "five pounds five"
+        },
+        {
+         "betrag": 510,
+         "sprechen": "five pounds ten"
+        },
+        {
+         "betrag": 515,
+         "sprechen": "five pounds fifteen"
+        },
+        {
+         "betrag": 520,
+         "sprechen": "five pounds twenty"
+        },
+        {
+         "betrag": 525,
+         "sprechen": "five pounds twenty-five"
+        },
+        {
+         "betrag": 530,
+         "sprechen": "five pounds thirty"
+        },
+        {
+         "betrag": 535,
+         "sprechen": "five pounds thirty-five"
+        },
+        {
+         "betrag": 540,
+         "sprechen": "five pounds forty"
+        },
+        {
+         "betrag": 545,
+         "sprechen": "five pounds forty-five"
+        },
+        {
+         "betrag": 550,
+         "sprechen": "five pounds fifty"
+        },
+        {
+         "betrag": 555,
+         "sprechen": "five pounds fifty-five"
+        },
+        {
+         "betrag": 560,
+         "sprechen": "five pounds sixty"
+        },
+        {
+         "betrag": 565,
+         "sprechen": "five pounds sixty-five"
+        },
+        {
+         "betrag": 570,
+         "sprechen": "five pounds seventy"
+        },
+        {
+         "betrag": 575,
+         "sprechen": "five pounds seventy-five"
+        },
+        {
+         "betrag": 580,
+         "sprechen": "five pounds eighty"
+        },
+        {
+         "betrag": 585,
+         "sprechen": "five pounds eighty-five"
+        },
+        {
+         "betrag": 590,
+         "sprechen": "five pounds ninety"
+        },
+        {
+         "betrag": 595,
+         "sprechen": "five pounds ninety-five"
+        },
+        {
+         "betrag": 600,
+         "sprechen": "six pounds"
+        },
+        {
+         "betrag": 605,
+         "sprechen": "six pounds five"
+        },
+        {
+         "betrag": 610,
+         "sprechen": "six pounds ten"
+        },
+        {
+         "betrag": 615,
+         "sprechen": "six pounds fifteen"
+        },
+        {
+         "betrag": 620,
+         "sprechen": "six pounds twenty"
+        },
+        {
+         "betrag": 625,
+         "sprechen": "six pounds twenty-five"
+        },
+        {
+         "betrag": 630,
+         "sprechen": "six pounds thirty"
+        },
+        {
+         "betrag": 635,
+         "sprechen": "six pounds thirty-five"
+        },
+        {
+         "betrag": 640,
+         "sprechen": "six pounds forty"
+        },
+        {
+         "betrag": 645,
+         "sprechen": "six pounds forty-five"
+        },
+        {
+         "betrag": 650,
+         "sprechen": "six pounds fifty"
+        },
+        {
+         "betrag": 655,
+         "sprechen": "six pounds fifty-five"
+        },
+        {
+         "betrag": 660,
+         "sprechen": "six pounds sixty"
+        },
+        {
+         "betrag": 665,
+         "sprechen": "six pounds sixty-five"
+        },
+        {
+         "betrag": 670,
+         "sprechen": "six pounds seventy"
+        },
+        {
+         "betrag": 675,
+         "sprechen": "six pounds seventy-five"
+        },
+        {
+         "betrag": 680,
+         "sprechen": "six pounds eighty"
+        },
+        {
+         "betrag": 685,
+         "sprechen": "six pounds eighty-five"
+        },
+        {
+         "betrag": 690,
+         "sprechen": "six pounds ninety"
+        },
+        {
+         "betrag": 695,
+         "sprechen": "six pounds ninety-five"
+        },
+        {
+         "betrag": 700,
+         "sprechen": "seven pounds"
+        },
+        {
+         "betrag": 705,
+         "sprechen": "seven pounds five"
+        },
+        {
+         "betrag": 710,
+         "sprechen": "seven pounds ten"
+        },
+        {
+         "betrag": 715,
+         "sprechen": "seven pounds fifteen"
+        },
+        {
+         "betrag": 720,
+         "sprechen": "seven pounds twenty"
+        },
+        {
+         "betrag": 725,
+         "sprechen": "seven pounds twenty-five"
+        },
+        {
+         "betrag": 730,
+         "sprechen": "seven pounds thirty"
+        },
+        {
+         "betrag": 735,
+         "sprechen": "seven pounds thirty-five"
+        },
+        {
+         "betrag": 740,
+         "sprechen": "seven pounds forty"
+        },
+        {
+         "betrag": 745,
+         "sprechen": "seven pounds forty-five"
+        },
+        {
+         "betrag": 750,
+         "sprechen": "seven pounds fifty"
+        },
+        {
+         "betrag": 755,
+         "sprechen": "seven pounds fifty-five"
+        },
+        {
+         "betrag": 760,
+         "sprechen": "seven pounds sixty"
+        },
+        {
+         "betrag": 765,
+         "sprechen": "seven pounds sixty-five"
+        },
+        {
+         "betrag": 770,
+         "sprechen": "seven pounds seventy"
+        },
+        {
+         "betrag": 775,
+         "sprechen": "seven pounds seventy-five"
+        },
+        {
+         "betrag": 780,
+         "sprechen": "seven pounds eighty"
+        },
+        {
+         "betrag": 785,
+         "sprechen": "seven pounds eighty-five"
+        },
+        {
+         "betrag": 790,
+         "sprechen": "seven pounds ninety"
+        },
+        {
+         "betrag": 795,
+         "sprechen": "seven pounds ninety-five"
+        },
+        {
+         "betrag": 800,
+         "sprechen": "eight pounds"
+        },
+        {
+         "betrag": 805,
+         "sprechen": "eight pounds five"
+        },
+        {
+         "betrag": 810,
+         "sprechen": "eight pounds ten"
+        },
+        {
+         "betrag": 815,
+         "sprechen": "eight pounds fifteen"
+        },
+        {
+         "betrag": 820,
+         "sprechen": "eight pounds twenty"
+        },
+        {
+         "betrag": 825,
+         "sprechen": "eight pounds twenty-five"
+        },
+        {
+         "betrag": 830,
+         "sprechen": "eight pounds thirty"
+        },
+        {
+         "betrag": 835,
+         "sprechen": "eight pounds thirty-five"
+        },
+        {
+         "betrag": 840,
+         "sprechen": "eight pounds forty"
+        },
+        {
+         "betrag": 845,
+         "sprechen": "eight pounds forty-five"
+        },
+        {
+         "betrag": 850,
+         "sprechen": "eight pounds fifty"
+        },
+        {
+         "betrag": 855,
+         "sprechen": "eight pounds fifty-five"
+        },
+        {
+         "betrag": 860,
+         "sprechen": "eight pounds sixty"
+        },
+        {
+         "betrag": 865,
+         "sprechen": "eight pounds sixty-five"
+        },
+        {
+         "betrag": 870,
+         "sprechen": "eight pounds seventy"
+        },
+        {
+         "betrag": 875,
+         "sprechen": "eight pounds seventy-five"
+        },
+        {
+         "betrag": 880,
+         "sprechen": "eight pounds eighty"
+        },
+        {
+         "betrag": 885,
+         "sprechen": "eight pounds eighty-five"
+        },
+        {
+         "betrag": 890,
+         "sprechen": "eight pounds ninety"
+        },
+        {
+         "betrag": 895,
+         "sprechen": "eight pounds ninety-five"
+        },
+        {
+         "betrag": 900,
+         "sprechen": "nine pounds"
+        },
+        {
+         "betrag": 905,
+         "sprechen": "nine pounds five"
+        },
+        {
+         "betrag": 910,
+         "sprechen": "nine pounds ten"
+        },
+        {
+         "betrag": 915,
+         "sprechen": "nine pounds fifteen"
+        },
+        {
+         "betrag": 920,
+         "sprechen": "nine pounds twenty"
+        },
+        {
+         "betrag": 925,
+         "sprechen": "nine pounds twenty-five"
+        },
+        {
+         "betrag": 930,
+         "sprechen": "nine pounds thirty"
+        },
+        {
+         "betrag": 935,
+         "sprechen": "nine pounds thirty-five"
+        },
+        {
+         "betrag": 940,
+         "sprechen": "nine pounds forty"
+        },
+        {
+         "betrag": 945,
+         "sprechen": "nine pounds forty-five"
+        },
+        {
+         "betrag": 950,
+         "sprechen": "nine pounds fifty"
+        },
+        {
+         "betrag": 955,
+         "sprechen": "nine pounds fifty-five"
+        },
+        {
+         "betrag": 960,
+         "sprechen": "nine pounds sixty"
+        },
+        {
+         "betrag": 965,
+         "sprechen": "nine pounds sixty-five"
+        },
+        {
+         "betrag": 970,
+         "sprechen": "nine pounds seventy"
+        },
+        {
+         "betrag": 975,
+         "sprechen": "nine pounds seventy-five"
+        },
+        {
+         "betrag": 980,
+         "sprechen": "nine pounds eighty"
+        },
+        {
+         "betrag": 985,
+         "sprechen": "nine pounds eighty-five"
+        },
+        {
+         "betrag": 990,
+         "sprechen": "nine pounds ninety"
+        },
+        {
+         "betrag": 995,
+         "sprechen": "nine pounds ninety-five"
+        }
+       ],
+       "anzahl": 8
+      }
+     ]
     }
    ]
   },

@@ -423,3 +423,31 @@
    Danach: Erst dieser Satz, dann alle Sätze stehen da. **Nicht offensichtlich:** Beim nächsten Schritt sind die Sätze wieder verdeckt.
 4. Dasselbe als gemeinsame Runde (zwei iPads, Aufgabe „Sprechen › Gespräche“).
    Danach: Auf dem iPad des Kindes, das dran ist, zeigt sich der Hörmodus; die anderen iPads folgen wie bisher.
+
+## MT-ZP: Zahlen und Preise (Münzen ziehen)
+
+**Voraussetzungen:** Mia und Tom sind gespeichert (MT-21). Ton an, am besten mit Kopfhörern. Ein echtes iPad.
+
+**Schritte:**
+1. **Rechnen › Zahlen und Preise**, Level 1 („Pfund legen“), auf **„Los ▶“** tippen und **„🔊 Betrag anhören“** tippen.
+   Danach: Eine Stimme sagt z. B. „three pounds“. Der Betrag steht **nicht** da. **Nicht offensichtlich:** Oben steht „Hör den Betrag. Zieh Münzen auf das Tablett.“
+2. Eine **£1-Münze** mit dem Finger auf das **Tablett** ziehen.
+   Danach: Die Münze liegt auf dem Tablett, darunter steht „Auf dem Tablett: £1.00“. Beim Ziehen färbt sich das Tablett grün, sobald der Finger darüber ist.
+3. Eine Münze loslassen, **neben** dem Tablett.
+   Danach: Es liegt nichts Neues auf dem Tablett.
+4. Eine Münze nur **kurz antippen**.
+   Danach: Sie wird ebenfalls aufs Tablett gelegt (für Kinder, die nicht ziehen können).
+5. Auf eine Münze **auf dem Tablett** tippen.
+   Danach: Sie wird wieder weggenommen.
+6. Zu wenig legen und **„Prüfen“** tippen, dann zu viel.
+   Danach: „Noch nicht genug. Lege noch mehr.“ und „Das ist zu viel. Nimm eine Münze weg.“ Der Betrag wird dabei **nicht** verraten.
+7. Richtig legen und **„Prüfen“** tippen.
+   Danach: „Richtig! 🎉 £3.00 – three pounds“. **„Weiter“** ist erst jetzt frei.
+8. Level 2 und 3 (Pence, Pfund und Pence): Klingt „fifty pence“ nicht wie „fifteen“, „two pounds fifty“ als ein Preis?
+9. Level 4 („antippen“): Münzen lassen sich nur antippen, nicht ziehen.
+10. Level 5 („Welche Zahl ist es?“): Drei Zahlen, eine falsche antippen.
+    Danach: „Nicht ganz. Hör den Betrag noch einmal.“ Die falsche Zahl ist durchgestrichen und nicht mehr wählbar.
+11. Level 6 („Preis selbst sagen“): Preisschild lesen, laut sagen, dann **„Zum Vergleich anhören“**.
+    Danach: „Weiter“ ist sofort frei.
+12. Mit zwei Kindern an einem iPad durchspielen.
+    Danach: Jedes Kind hat eigene Einsätze, unten steht „Jetzt legt: Mia“.

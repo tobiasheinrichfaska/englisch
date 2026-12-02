@@ -1,0 +1,392 @@
+import { useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import { anhalten, vorlesen, vorlesenFehler } from '../../io/vorlesen';
+import { aufgabenFuerRunde, betragAnzeige, muenzeAnzeige, summe, urteil, zahlOptionen } from '../../logic/muenzen/muenzen';
+import { meldungZu } from '../../logic/stunde/anzeige';
+import { schritt as weiter, sprecher } from '../../logic/uebungen/runde';
+import type { MuenzLevel, PreisAufgabe } from '../../logic/uebungen/typen';
+import { KlingtFalsch } from '../meldungen/KlingtFalsch';
+import { LevelWahl } from './LevelWahl';
+import { FARBE, hauptknopf, knopf } from './stil';
+
+/** How far a finger may move and still count as a tap (px). */
+const TIPP = 10;
+const GROESSE: Readonly<Record<number, number>> = { 5: 56, 10: 64, 20: 62, 50: 72, 100: 78, 200: 86 };
+
+/** A coin: silver for pence, gold for pounds, its face in the middle. */
+function MuenzeBild({ wert, stil }: { wert: number; stil?: CSSProperties }) {
+  const g = GROESSE[wert] ?? 64;
+  const pfund = wert >= 100;
+  return (
+    <span
+      aria-hidden="true"
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: g,
+        height: g,
+        borderRadius: '50%',
+        fontWeight: 800,
+        fontSize: g > 70 ? 24 : 20,
+        color: '#1d232a',
+        background: pfund ? 'radial-gradient(circle at 35% 30%, #f4d36b, #d1a22b)' : 'radial-gradient(circle at 35% 30%, #eef1f4, #b7bec6)',
+        border: `4px solid ${pfund ? '#a47d17' : '#8d96a0'}`,
+        boxShadow: '0 2px 4px rgba(0,0,0,0.25)',
+        userSelect: 'none',
+        WebkitUserSelect: 'none',
+        ...stil,
+      }}
+    >
+      {muenzeAnzeige(wert)}
+    </span>
+  );
+}
+
+const pence = (wert: number) => `${wert >= 100 ? `${wert / 100} Pfund` : `${wert} Pence`}`;
+
+/**
+ * One amount. Heard, never shown first: the child lays it with coins — dragged onto the tray (a short tap also
+ * lays one, for a child who cannot drag) or only tapped — or chooses its number, or sees the price tag and says it.
+ * After „Prüfen“ the written amount appears beside what was said.
+ */
+function Aufgabe({
+  level,
+  aufgabe,
+  seed,
+  onErledigt,
+  abspielen,
+}: {
+  level: MuenzLevel;
+  aufgabe: PreisAufgabe;
+  seed: number;
+  onErledigt: () => void;
+  abspielen: (text: string) => void;
+}) {
+  const [gelegt, setGelegt] = useState<readonly number[]>([]);
+  const [richtig, setRichtig] = useState(false);
+  const [hinweis, setHinweis] = useState<string>();
+  const [falsch, setFalsch] = useState<readonly number[]>([]);
+  const [zug, setZug] = useState<{ wert: number; x: number; y: number; ueber: boolean }>();
+  const start = useRef({ x: 0, y: 0 });
+  const tablett = useRef<HTMLDivElement>(null);
+  const optionen = useMemo(() => zahlOptionen(aufgabe.betrag, seed), [aufgabe.betrag, seed]);
+  const ziehen = level.modus === 'ziehen';
+
+  const ablegen = (wert: number) => {
+    setGelegt((g) => [...g, wert]);
+    setHinweis(undefined);
+  };
+  const imTablett = (x: number, y: number) => {
+    const r = tablett.current?.getBoundingClientRect();
+    return !!r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  };
+  const geschafft = () => {
+    setRichtig(true);
+    setHinweis(undefined);
+    onErledigt();
+  };
+  const pruefen = () => {
+    const u = urteil(summe(gelegt), aufgabe.betrag);
+    if (u === 'richtig') geschafft();
+    else setHinweis(u === 'zuwenig' ? 'Noch nicht genug. Lege noch mehr.' : 'Das ist zu viel. Nimm eine Münze weg.');
+  };
+  const waehle = (zahl: number) => {
+    if (zahl === aufgabe.betrag) geschafft();
+    else {
+      setFalsch((f) => [...f, zahl]);
+      setHinweis('Nicht ganz. Hör den Betrag noch einmal.');
+    }
+  };
+  const ueber = zug?.ueber ?? false;
+
+  const coin = (wert: number) => {
+    const handler = ziehen
+      ? {
+          onPointerDown: (e: PointerEvent<HTMLButtonElement>) => {
+            if (richtig) return;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            start.current = { x: e.clientX, y: e.clientY };
+            setZug({ wert, x: e.clientX, y: e.clientY, ueber: false });
+          },
+          onPointerMove: (e: PointerEvent<HTMLButtonElement>) =>
+            setZug((z) => (z ? { ...z, x: e.clientX, y: e.clientY, ueber: imTablett(e.clientX, e.clientY) } : z)),
+          onPointerUp: (e: PointerEvent<HTMLButtonElement>) => {
+            const weit = Math.hypot(e.clientX - start.current.x, e.clientY - start.current.y) > TIPP;
+            if (zug && (imTablett(e.clientX, e.clientY) || !weit)) ablegen(wert);
+            setZug(undefined);
+          },
+          onPointerCancel: () => setZug(undefined),
+        }
+      : {};
+    return (
+      <button
+        key={wert}
+        type="button"
+        aria-label={`${pence(wert)} Münze`}
+        disabled={richtig}
+        {...handler}
+        // A mouse or touch is handled by the pointer events when dragging; Enter and Space (detail 0) lay one.
+        onClick={(e) => {
+          if (!ziehen || e.detail === 0) ablegen(wert);
+        }}
+        style={{ border: 'none', background: 'none', padding: 4, touchAction: ziehen ? 'none' : 'manipulation', cursor: ziehen ? 'grab' : 'pointer', opacity: richtig ? 0.4 : 1 }}
+      >
+        <MuenzeBild wert={wert} />
+      </button>
+    );
+  };
+
+  const anhoeren = (
+    <button type="button" style={{ ...hauptknopf, alignSelf: 'flex-start', fontSize: 24, padding: '16px 24px' }} onClick={() => abspielen(aufgabe.sprechen)}>
+      🔊 {level.modus === 'sagen' ? 'Zum Vergleich anhören' : 'Betrag anhören'}
+    </button>
+  );
+  const ergebnis = (
+    <p role="status" style={{ margin: 0, fontSize: 26, fontWeight: 700, color: FARBE.gruen }}>
+      Richtig! 🎉 {betragAnzeige(aufgabe.betrag)} – {aufgabe.sprechen}
+    </p>
+  );
+  const rueckmeldung = hinweis && (
+    <p role="status" style={{ margin: 0, fontSize: 22, fontWeight: 700, color: FARBE.fehler }}>
+      {hinweis}
+    </p>
+  );
+
+  if (level.modus === 'sagen') {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <p style={{ margin: 0, fontSize: 22 }}>Sag den Preis laut auf Englisch.</p>
+        <div
+          aria-label="Preisschild"
+          style={{ alignSelf: 'flex-start', border: `4px solid ${FARBE.text}`, borderRadius: 16, padding: '12px 36px', fontSize: 72, fontWeight: 800, background: '#fff8c5' }}
+        >
+          {betragAnzeige(aufgabe.betrag)}
+        </div>
+        {anhoeren}
+      </div>
+    );
+  }
+  if (level.modus === 'zahl') {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <p style={{ margin: 0, fontSize: 22 }}>Hör den Betrag. Welche Zahl ist es?</p>
+        {anhoeren}
+        <div role="group" aria-label="Zahlen zur Wahl" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+          {optionen.map((z) => {
+            const gewaehlt = richtig && z === aufgabe.betrag;
+            return (
+              <button
+                key={z}
+                type="button"
+                disabled={richtig || falsch.includes(z)}
+                style={{
+                  ...knopf,
+                  fontSize: 44,
+                  padding: '16px 28px',
+                  ...(gewaehlt ? { background: FARBE.gruen, color: '#fff' } : {}),
+                  ...(falsch.includes(z) ? { textDecoration: 'line-through', opacity: 0.4 } : {}),
+                }}
+                onClick={() => waehle(z)}
+              >
+                {betragAnzeige(z)}
+              </button>
+            );
+          })}
+        </div>
+        {richtig ? ergebnis : rueckmeldung}
+      </div>
+    );
+  }
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <p style={{ margin: 0, fontSize: 22 }}>
+        Hör den Betrag. {ziehen ? 'Zieh Münzen auf das Tablett.' : 'Tippe die Münzen an, die du brauchst.'}
+      </p>
+      {anhoeren}
+      <div role="group" aria-label="Münzen" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+        {level.muenzen.map(coin)}
+      </div>
+      <div
+        ref={tablett}
+        role="group"
+        aria-label="Tablett"
+        style={{
+          minHeight: 120,
+          border: `4px dashed ${ueber ? FARBE.gruen : FARBE.rand}`,
+          background: ueber ? FARBE.gruenHell : FARBE.flaeche,
+          borderRadius: 18,
+          padding: 12,
+          display: 'flex',
+          gap: 6,
+          flexWrap: 'wrap',
+          alignContent: 'flex-start',
+        }}
+      >
+        {gelegt.length === 0 && <span style={{ color: FARBE.leise, fontSize: 18 }}>Tablett</span>}
+        {gelegt.map((wert, i) => (
+          <button
+            key={i}
+            type="button"
+            aria-label={`${pence(wert)} wieder wegnehmen`}
+            disabled={richtig}
+            onClick={() => setGelegt((g) => g.filter((_, k) => k !== i))}
+            style={{ border: 'none', background: 'none', padding: 2, touchAction: 'manipulation' }}
+          >
+            <MuenzeBild wert={wert} />
+          </button>
+        ))}
+      </div>
+      <p style={{ margin: 0, fontSize: 26, fontWeight: 700 }}>Auf dem Tablett: {betragAnzeige(summe(gelegt))}</p>
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+        <button type="button" style={{ ...hauptknopf, opacity: gelegt.length === 0 || richtig ? 0.4 : 1 }} disabled={gelegt.length === 0 || richtig} onClick={pruefen}>
+          Prüfen
+        </button>
+        <button type="button" style={{ ...knopf, opacity: gelegt.length === 0 || richtig ? 0.4 : 1 }} disabled={gelegt.length === 0 || richtig} onClick={() => setGelegt([])}>
+          Leeren
+        </button>
+      </div>
+      {richtig ? ergebnis : rueckmeldung}
+      {zug && (
+        <div
+          aria-hidden="true"
+          style={{ position: 'fixed', left: zug.x, top: zug.y, transform: 'translate(-50%, -50%)', pointerEvents: 'none', zIndex: 10 }}
+        >
+          <MuenzeBild wert={zug.wert} stil={{ opacity: 0.9, transform: 'scale(1.15)' }} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Zahlen und Preise: one amount after the other, each for the next child (never all together). The start page
+ * offers the levels; „Weiter“ comes once the amount is laid or chosen right (saying it needs no check).
+ */
+export function MuenzRunde({
+  level,
+  levelNr,
+  levelNamen,
+  onLevel,
+  namen,
+  seed,
+  onNamen,
+  onNeu,
+}: {
+  level: MuenzLevel;
+  levelNr: number;
+  levelNamen: readonly string[];
+  onLevel: (nr: number) => void;
+  namen: readonly string[];
+  seed: number;
+  onNamen: () => void;
+  onNeu: () => void;
+}) {
+  // -1 = the start (levels, who begins); aufgaben.length = the end.
+  const [index, setIndex] = useState(-1);
+  const [erledigt, setErledigt] = useState(false);
+  const [meldung, setMeldung] = useState<string | undefined>(vorlesenFehler());
+  const aufgaben = useMemo(() => aufgabenFuerRunde(level, seed), [level, seed]);
+  const aufgabe = aufgaben[index];
+  const abspielen = (text: string) => {
+    void vorlesen(text).then((r) => setMeldung(meldungZu(r, text)));
+  };
+  const gehe = (ziel: number) => {
+    anhalten();
+    setMeldung(undefined);
+    setErledigt(false);
+    setIndex(ziel);
+  };
+  const mehrLevel = levelNamen.length > 1;
+  const kopf = (
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+      <span style={{ display: 'flex', gap: 10, alignItems: 'center', color: FARBE.leise, fontSize: 16 }}>
+        {mehrLevel && index >= 0 && (
+          <button type="button" onClick={() => gehe(-1)} style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}>
+            Level {levelNr + 1}
+          </button>
+        )}
+        {aufgabe ? `${index + 1} von ${aufgaben.length}` : ''}
+      </span>
+      <button
+        type="button"
+        onClick={() => {
+          anhalten();
+          onNamen();
+        }}
+        style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}
+      >
+        Namen ändern
+      </button>
+    </div>
+  );
+  const hinweis = meldung && (
+    <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
+      {meldung}
+    </p>
+  );
+
+  if (!aufgabe) {
+    const ende = index >= 0;
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
+        {kopf}
+        {ende ? <h2 style={{ margin: 0, fontSize: 34 }}>Geschafft! 🎉</h2> : <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />}
+        <p style={{ margin: 0, fontSize: 22 }}>{ende ? 'Alle sind drangekommen.' : <>Es fängt an: <strong>{namen[0]}</strong></>}</p>
+        {hinweis}
+        <KlingtFalsch />
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          {ende ? (
+            <>
+              {levelNr < levelNamen.length - 1 && (
+                <button type="button" style={hauptknopf} onClick={() => onLevel(levelNr + 1)}>
+                  Nächstes Level ▶
+                </button>
+              )}
+              <button
+                type="button"
+                style={levelNr < levelNamen.length - 1 ? knopf : hauptknopf}
+                onClick={() => {
+                  onNeu();
+                  gehe(-1);
+                }}
+              >
+                Neue Beträge ▶
+              </button>
+            </>
+          ) : (
+            <button type="button" style={hauptknopf} onClick={() => gehe(0)}>
+              Los ▶
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  const bereit = erledigt || level.modus === 'sagen';
+  const fertig = index === aufgaben.length - 1;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
+      {kopf}
+      <Aufgabe key={index} level={level} aufgabe={aufgabe} seed={seed + index} onErledigt={() => setErledigt(true)} abspielen={abspielen} />
+      {hinweis}
+      <KlingtFalsch />
+      <div
+        role="status"
+        style={{ alignSelf: 'flex-start', background: FARBE.gruenHell, color: FARBE.gruen, borderRadius: 999, padding: '8px 18px', fontSize: 24 }}
+      >
+        Jetzt {level.verb}: <strong>{sprecher(namen, index)}</strong>
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <button
+          type="button"
+          style={{ ...hauptknopf, opacity: bereit ? 1 : 0.4 }}
+          disabled={!bereit}
+          onClick={() => gehe(fertig ? aufgaben.length : weiter(index, aufgaben.length, 1))}
+        >
+          {!bereit ? 'Erst lösen' : fertig ? 'Fertig ✓' : `Weiter: ${sprecher(namen, index + 1) ?? ''} ▶`}
+        </button>
+      </div>
+    </div>
+  );
+}

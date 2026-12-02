@@ -51,10 +51,10 @@ from src.logic.decode import contains_phrase, english, parse_decoded
 
 ID_ZEICHEN = set("abcdefghijklmnopqrstuvwxyz0123456789-")
 ARTEN = ("lesen", "rechnen", "vokabeln", "verben", "erklaeren", "zeitformen", "wortliste", "satzliste", "dialog",
-         "schreiben", "gespraech")
+         "schreiben", "gespraech", "preise")
 VERB = {"lesen": "liest", "rechnen": "rechnet", "vokabeln": "übt", "verben": "übt", "erklaeren": "erklärt",
         "zeitformen": "liest", "wortliste": "übt", "satzliste": "liest", "dialog": "spricht", "schreiben": "schreibt",
-        "gespraech": "spricht"}
+        "gespraech": "spricht", "preise": "legt"}
 # Kinds whose content lies in data/app/<datei>.json, and the key of its list there.
 INHALT_LISTE = {"verben": "verben", "erklaeren": "karten", "zeitformen": "saetze"}
 LISTEN_ARTEN = ("wortliste", "satzliste", "dialog")
@@ -589,6 +589,56 @@ def _validate_anzahl(stufe: dict, wo: str, pflicht: bool, bis: int = 100) -> lis
     return []
 
 
+PREIS_MUENZEN = (5, 10, 20, 50, 100, 200)  # pence: 5p 10p 20p 50p £1 £2
+PREIS_MODI = ("ziehen", "tippen", "zahl", "sagen")  # lay by dragging, lay by tapping, choose the number, say it
+PREIS_VERB = {"zahl": "wählt", "sagen": "sagt"}
+MAX_PREIS = 2000
+
+
+def preis_sprechen(pence: int) -> str:
+    """An amount as said in a shop: 250 = two pounds fifty, 50 = fifty pence, 105 = one pound five."""
+    pfund, rest = divmod(pence, 100)
+    teile = []
+    if pfund:
+        teile.append(f"{zahlwort(pfund)} {'pound' if pfund == 1 else 'pounds'}")
+    if rest:
+        teile.append(zahlwort(rest) if pfund else f"{zahlwort(rest)} pence")
+    return " ".join(teile)
+
+
+def preisaufgaben(stufe: dict) -> list[dict]:
+    """The amounts of a level, `von` to `bis` in steps of `schritt` pence, each with what is read aloud."""
+    return [{"betrag": b, "sprechen": preis_sprechen(b)} for b in range(stufe["von"], stufe["bis"] + 1, stufe["schritt"])]
+
+
+def _bezahlbar(betrag: int, muenzen: list[int]) -> bool:
+    """Whether the amount is a sum of these coins (any number of each)."""
+    erreichbar = [True] + [False] * betrag
+    for summe in range(1, betrag + 1):
+        erreichbar[summe] = any(summe >= m and erreichbar[summe - m] for m in muenzen)
+    return erreichbar[betrag]
+
+
+def _validate_preise(stufe: dict, wo: str) -> list[str]:
+    errors = _validate_anzahl(stufe, wo, pflicht=False)
+    modus = stufe.get("modus")
+    if modus not in PREIS_MODI:
+        errors.append(f"{wo}: 'modus' is one of {', '.join(PREIS_MODI)}")
+    von, bis, schritt = stufe.get("von"), stufe.get("bis"), stufe.get("schritt")
+    if not (_ganz(von, 5, MAX_PREIS) and _ganz(bis, 5, MAX_PREIS) and _ganz(schritt, 5, MAX_PREIS)
+            and von <= bis and von % 5 == 0 and bis % 5 == 0 and schritt % 5 == 0):
+        return errors + [f"{wo}: 'von', 'bis' and 'schritt' are pence, multiples of 5, 5–{MAX_PREIS}, von <= bis"]
+    if modus in ("ziehen", "tippen"):
+        muenzen = stufe.get("muenzen")
+        if not isinstance(muenzen, list) or not muenzen or not all(m in PREIS_MUENZEN for m in muenzen):
+            return errors + [f"{wo}: 'muenzen' lists coins in pence from {', '.join(map(str, PREIS_MUENZEN))}"]
+        for betrag in range(von, bis + 1, schritt):
+            if not _bezahlbar(betrag, muenzen):
+                errors.append(f"{wo}: {betrag}p cannot be paid with these coins")
+                break
+    return errors
+
+
 def _validate_rechnen(stufe: dict, wo: str) -> list[str]:
     errors = []
     rechenart = stufe.get("rechenart")
@@ -684,6 +734,8 @@ def _validate_stufe(stufe: dict, wo: str, docs_by_id: dict, vocab: dict, inhalte
         return []
     if art == "rechnen":
         return _validate_rechnen(stufe, wo)
+    if art == "preise":
+        return _validate_preise(stufe, wo)
     if art == "gespraech":
         g = geschichten.get(stufe.get("gespraech"))
         if g is None:
@@ -885,6 +937,11 @@ def _stufe(stufe: dict, uebung_name: str | None, docs_by_id: dict, vocab: dict, 
                      "karten": _lese_karten(story, stufe.get("verdecken"))}
             titel = story["plainTitle"]
         return {"name": stufe.get("name") or titel, **kopf, **daten}
+    if art == "preise":
+        return {"name": stufe.get("name") or uebung_name, "verb": PREIS_VERB.get(stufe["modus"], VERB[art]),
+                "art": "muenzen", "modus": stufe["modus"],
+                **({"muenzen": list(stufe["muenzen"])} if stufe["modus"] in ("ziehen", "tippen") else {}),
+                "aufgaben": preisaufgaben(stufe), **({"anzahl": stufe["anzahl"]} if stufe.get("anzahl") else {})}
     mischen = stufe.get("mischen", art in GEMISCHT)
     mehr = {"anzahl": stufe["anzahl"]} if mischen and stufe.get("anzahl") else {}
     return {"name": stufe.get("name") or uebung_name, **kopf, "art": "karten",
@@ -913,6 +970,8 @@ def level_zeilen(level: dict) -> list[dict]:
     """Every row a level can show: its cards' rows, and in a story every scene's cards, questions and options."""
     karten = list(level.get("karten", [])) + [k for s in level.get("szenen", []) for k in s["karten"]]
     zeilen = [z for k in karten for z in k["zeilen"]]
+    # Coin levels (Zahlen und Preise): what is said for an amount, like a row without words.
+    zeilen += [{"tokens": [], "sprechen": a["sprechen"]} for a in level.get("aufgaben", [])]
     for szene in level.get("szenen", []):
         if "wahl" in szene:
             frage = [szene["wahl"]["frage"]] if "frage" in szene["wahl"] else []

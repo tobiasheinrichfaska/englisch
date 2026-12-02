@@ -104,9 +104,29 @@ export interface SchreibLevel extends LevelBasis {
   readonly woerter?: readonly Token[];
 }
 
+/** How an amount is practised: laid with coins by dragging or by tapping, the number chosen, or the price said. */
+export type PreisModus = 'ziehen' | 'tippen' | 'zahl' | 'sagen';
+
+/** An amount in pence and what is read aloud for it („two pounds fifty“). */
+export interface PreisAufgabe {
+  readonly betrag: number;
+  readonly sprechen: string;
+}
+
+/** Zahlen und Preise: amounts to lay with coins (or to choose, or to say); none of it is cards or a story. */
+export interface MuenzLevel extends LevelBasis {
+  readonly art: 'muenzen';
+  readonly modus: PreisModus;
+  /** The coins in pence (5, 10, 20, 50, 100, 200); none for choosing and saying. */
+  readonly muenzen: readonly number[];
+  readonly aufgaben: readonly PreisAufgabe[];
+  /** Amounts per round (none = all), in a shuffled order. */
+  readonly anzahl?: number;
+}
+
 /** A level played as a round of steps (cards, or a story with choices). */
 export type RundenLevel = KartenLevel | GeschichtsLevel;
-export type Level = RundenLevel | SchreibLevel;
+export type Level = RundenLevel | SchreibLevel | MuenzLevel;
 
 export interface Uebung {
   readonly id: string;
@@ -246,6 +266,29 @@ function rollen(x: unknown, ort: string): { rollen?: Record<Rolle, string> } {
   return { rollen: { A: x.A, B: x.B } };
 }
 
+const MODI: readonly PreisModus[] = ['ziehen', 'tippen', 'zahl', 'sagen'];
+
+function muenzLevel(x: Roh, ort: string): Omit<MuenzLevel, 'name' | 'verb' | 'titel'> {
+  const modus = MODI.find((m) => m === x.modus);
+  if (!modus) throw new Error(`${ort}: modus ist ${MODI.join(', ')}`);
+  const muenzen = x.muenzen === undefined ? [] : x.muenzen;
+  if (!Array.isArray(muenzen) || !muenzen.every((m) => typeof m === 'number' && Number.isInteger(m) && m > 0)) {
+    throw new Error(`${ort}: muenzen sind ganze Zahlen (Pence)`);
+  }
+  if ((modus === 'ziehen' || modus === 'tippen') && muenzen.length === 0) throw new Error(`${ort}: ohne Münzen`);
+  if (!Array.isArray(x.aufgaben) || x.aufgaben.length === 0) throw new Error(`${ort}: keine Aufgaben`);
+  const aufgaben = x.aufgaben.map((a, i): PreisAufgabe => {
+    if (!istObjekt(a) || typeof a.betrag !== 'number' || !Number.isInteger(a.betrag) || a.betrag < 1 || !istText(a.sprechen)) {
+      throw new Error(`${ort}, Aufgabe ${i + 1}: betrag oder sprechen fehlt`);
+    }
+    return { betrag: a.betrag, sprechen: a.sprechen };
+  });
+  if (x.anzahl !== undefined && (typeof x.anzahl !== 'number' || !Number.isInteger(x.anzahl) || x.anzahl < 1)) {
+    throw new Error(`${ort}: anzahl ist eine ganze Zahl ab 1`);
+  }
+  return { art: 'muenzen', modus, muenzen, aufgaben, ...(typeof x.anzahl === 'number' ? { anzahl: x.anzahl } : {}) };
+}
+
 function level(x: unknown, wo: string): Level {
   if (!istObjekt(x) || !istText(x.name) || !istText(x.verb)) throw new Error(`${wo}: name oder verb fehlt`);
   const ort = `${wo} „${x.name}“`;
@@ -256,7 +299,8 @@ function level(x: unknown, wo: string): Level {
   };
   if (x.art === 'geschichte') return { ...basis, art: 'geschichte', ...szenen(x.szenen, x.start, ort), ...rollen(x.rollen, ort) };
   if (x.art === 'schreiben') return { ...basis, ...schreiben(x, ort) };
-  if (x.art !== 'karten') throw new Error(`${ort}: art ist karten, geschichte oder schreiben`);
+  if (x.art === 'muenzen') return { ...basis, ...muenzLevel(x, ort) };
+  if (x.art !== 'karten') throw new Error(`${ort}: art ist karten, geschichte, schreiben oder muenzen`);
   if (x.anzahl !== undefined && (typeof x.anzahl !== 'number' || !Number.isInteger(x.anzahl) || x.anzahl < 1)) {
     throw new Error(`${ort}: anzahl ist eine ganze Zahl ab 1`);
   }
@@ -300,6 +344,8 @@ export function datenLesen(x: unknown): AppDaten {
 /** Every row a level can show (cards, and in a story every scene's cards, questions and reactions). */
 export function levelZeilen(l: Level): KartenZeile[] {
   if (l.art === 'schreiben') return []; // typed text is never read aloud
+  // Coin levels say an amount: a row without words, only what is read aloud.
+  if (l.art === 'muenzen') return l.aufgaben.map((a) => ({ tokens: [], sprechen: a.sprechen }));
   if (l.art === 'karten') return l.karten.flatMap((k) => [...k.zeilen]);
   return [...l.szenen.values()].flatMap((s) => [
     ...s.karten.flatMap((k) => [...k.zeilen]),

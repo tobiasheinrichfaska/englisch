@@ -78,10 +78,10 @@ describe('Übungsdaten (from python build.py)', () => {
     expect(daten.bereiche.map((b) => [b.name, b.uebungen.map((u) => u.name)])).toEqual([
       ['Lesen', ['Geschichten', 'Zeitformen', 'Schreiben']],
       ['Sprechen', ['Gefühle', 'Gespräche', 'Erklären']],
-      ['Rechnen', ['Plus', 'Minus', 'Mal', 'Geteilt']],
+      ['Rechnen', ['Plus', 'Minus', 'Mal', 'Geteilt', 'Zahlen und Preise']],
       ['Vokabeln', ['Basiswortschatz', 'Unregelmäßige']],
     ]);
-    expect(daten.bereiche.flatMap((b) => b.uebungen.map((u) => u.level.length))).toEqual([8, 9, 3, 9, 10, 7, 10, 10, 8, 8, 14, 5]);
+    expect(daten.bereiche.flatMap((b) => b.uebungen.map((u) => u.level.length))).toEqual([8, 9, 3, 9, 10, 7, 10, 10, 8, 8, 6, 14, 5]);
     expect(kartenLevel('geschichten').karten).toHaveLength(26);
     expect(level('geschichten').name).toBe('A Day at the Zoo');
     expect(level('geschichten').verb).toBe('liest');
@@ -102,7 +102,7 @@ describe('Übungsdaten (from python build.py)', () => {
     expect(() => datenLesen(mit([{ zeilen: [{ tokens: [{ en: 'Hi', de: 'Hallo', verdeckt: 'alles' }] }] }]))).toThrow(
       'verdeckt ist en, de oder beide',
     );
-    expect(() => datenLesen(mitLevel([{ name: 'L', verb: 'liest', art: 'quiz' }]))).toThrow('art ist karten, geschichte oder schreiben');
+    expect(() => datenLesen(mitLevel([{ name: 'L', verb: 'liest', art: 'quiz' }]))).toThrow('art ist karten, geschichte, schreiben oder muenzen');
     expect(() => datenLesen(mitLevel([{ name: 'L', verb: 'schreibt', art: 'schreiben', figuren: [] }]))).toThrow('keine Figuren');
   });
 
@@ -134,9 +134,9 @@ describe('Übungsdaten (from python build.py)', () => {
     const baum = baumAus(daten);
     expect(baum.name).toBe('englisch');
     const gl = gliederung(baum);
-    expect(gl.gruppen.map((g) => g.anzahl)).toEqual([3, 3, 4, 2]);
+    expect(gl.gruppen.map((g) => g.anzahl)).toEqual([3, 3, 5, 2]);
     expect(gl.seiten.map((s) => s.knoten.seite)).toEqual([
-      'geschichten', 'zeitformen', 'schreiben', 'gefuehle', 'gespraeche', 'erklaeren', 'plus', 'minus', 'einmaleins', 'geteilt', 'basis', 'verben',
+      'geschichten', 'zeitformen', 'schreiben', 'gefuehle', 'gespraeche', 'erklaeren', 'plus', 'minus', 'einmaleins', 'geteilt', 'preise', 'basis', 'verben',
     ]);
   });
 });

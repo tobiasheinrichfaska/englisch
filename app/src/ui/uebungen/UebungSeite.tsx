@@ -4,6 +4,7 @@ import { ortSetzen } from '../../io/vorlesen';
 import { losGehts, namenAendern, namenGeaendert, seiteStart, seitenAnsicht } from '../../logic/uebungen/seite';
 import type { Uebung } from '../../logic/uebungen/typen';
 import { SchreibRunde } from '../schreiben/SchreibRunde';
+import { MuenzRunde } from './MuenzRunde';
 import { Runde } from './Runde';
 import { Teilnehmer } from './Teilnehmer';
 
@@ -63,6 +64,18 @@ export function UebungSeite({
               onLevel={waehleLevel}
               namen={namen}
               onNamen={zuDenNamen}
+            />
+          ) : level.art === 'muenzen' ? (
+            <MuenzRunde
+              key={`${nr}:${seed}`}
+              level={level}
+              levelNr={nr}
+              levelNamen={levelNamen}
+              onLevel={waehleLevel}
+              namen={namen}
+              seed={seed}
+              onNamen={zuDenNamen}
+              onNeu={() => setSeed(neuerSeed())}
             />
           ) : (
             <Runde
