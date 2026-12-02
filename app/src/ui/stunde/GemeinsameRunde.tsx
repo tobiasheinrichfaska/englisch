@@ -101,6 +101,8 @@ function Schritt({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung; le
         <KartenAnsicht karte={schritt.karte} stand={karte} onStand={setKarte} onWort={wort} onAnhoeren={abspielen} />
       ) : schritt.art === 'wahl' ? (
         <WahlKarte
+          key={`${u.aufgabe}-${u.karte}`}
+          nurHoeren={level.art === 'geschichte' && !!level.rollen}
           wahl={schritt.wahl}
           gewaehlt={schritt.gewaehlt}
           waehlbar={meinZug || gastgeber}
