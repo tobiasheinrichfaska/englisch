@@ -34,6 +34,7 @@ export function WahlKarte({
 }) {
   const [hoeren, setHoeren] = useState(nurHoeren);
   const [gezeigt, setGezeigt] = useState<ReadonlySet<number>>(new Set());
+  const [chor, setChor] = useState<number>();
   const klein = { ...knopf, padding: '8px 14px', fontSize: 17 };
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -101,6 +102,18 @@ export function WahlKarte({
               <button type="button" style={verdeckt ? { ...hauptknopf, padding: '12px 22px', fontSize: 22 } : klein} onClick={() => onAnhoeren(option.zeile.sprechen)}>
                 🔊 {verdeckt ? `${BUCHSTABE[i] ?? i + 1} anhören` : 'Anhören'}
               </button>
+              {nurHoeren && (
+                <button
+                  type="button"
+                  style={klein}
+                  onClick={() => {
+                    setChor(i);
+                    onAnhoeren(option.zeile.sprechen);
+                  }}
+                >
+                  👥 Alle zusammen
+                </button>
+              )}
               {(waehlbar || dieses) && <button
                 type="button"
                 disabled={!waehlbar}
@@ -111,6 +124,11 @@ export function WahlKarte({
                 {dieses ? `${BUCHSTABE[i] ?? i + 1} gewählt ✓` : `${BUCHSTABE[i] ?? i + 1} ${wahl.frage ? 'wählen' : 'sagen'}`}
               </button>}
             </div>
+            {chor === i && (
+              <p role="status" style={{ margin: 0, fontSize: 22, fontWeight: 700, color: FARBE.gruen }}>
+                👥 Alle sprechen den Satz jetzt zusammen nach!
+              </p>
+            )}
           </div>
         );
       })}

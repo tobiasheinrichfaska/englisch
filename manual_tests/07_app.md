@@ -406,6 +406,7 @@
    Danach: Statt der Sätze stehen bei A, B und C je ein großer Knopf **„🔊 A anhören“** und ein Knopf **„Text zeigen“**; oben **„👂 Nur hören“** ist aktiv, darunter der Hinweis zum gemeinsamen Nachsprechen.
 2. **„🔊 B anhören“** tippen, alle Kinder sprechen den Satz zusammen nach, dann **„B sagen“**.
    Danach: Der Satz klingt, die Sprechblase zeigt ihn nach der Wahl.
+   Dann **„👥 Alle zusammen“** tippen. Danach: Der Satz klingt, darunter steht „Alle sprechen den Satz jetzt zusammen nach!“ – die Kinder sprechen im Chor.
 3. Bei einer Antwort **„Text zeigen“** tippen, dann oben **„📖 Text zeigen“**.
    Danach: Erst dieser Satz, dann alle Sätze stehen da. **Nicht offensichtlich:** Beim nächsten Schritt sind die Sätze wieder verdeckt.
 4. Dasselbe als gemeinsame Runde (zwei iPads, Aufgabe „Sprechen › Gespräche“).
