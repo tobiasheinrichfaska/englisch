@@ -101646,6 +101646,1888 @@
          }
         }
        ]
+      },
+      {
+       "name": "Sorry? Slowly, please.",
+       "verb": "spricht",
+       "art": "geschichte",
+       "titel": [
+        {
+         "en": "Sorry?",
+         "de": "Wie bitte?",
+         "wort": "Sorry"
+        },
+        {
+         "en": "Slowly,",
+         "de": "Langsam,",
+         "wort": "Slowly"
+        },
+        {
+         "en": "please.",
+         "de": "bitte.",
+         "wort": "please"
+        }
+       ],
+       "rollen": {
+        "A": "🧑‍💼",
+        "B": "🙋"
+       },
+       "start": "start",
+       "szenen": [
+        {
+         "id": "start",
+         "rolle": "A",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Hello!",
+               "de": "Hallo!",
+               "wort": "Hello"
+              },
+              {
+               "en": "Can",
+               "de": "Kann",
+               "wort": "Can"
+              },
+              {
+               "en": "I",
+               "de": "ich",
+               "wort": "I"
+              },
+              {
+               "en": "help",
+               "de": "helfen",
+               "wort": "help"
+              },
+              {
+               "en": "you?",
+               "de": "dir?",
+               "wort": "you"
+              }
+             ],
+             "sprechen": "Hello! Can I help you?"
+            },
+            "ziel": "b1"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Hi!",
+               "de": "Hi!",
+               "wort": "Hi"
+              },
+              {
+               "en": "Are",
+               "de": "Bist",
+               "wort": "Are"
+              },
+              {
+               "en": "you",
+               "de": "du",
+               "wort": "you"
+              },
+              {
+               "en": "lost?",
+               "de": "verloren?",
+               "wort": "lost"
+              }
+             ],
+             "sprechen": "Hi! Are you lost?"
+            },
+            "ziel": "b2"
+           }
+          ]
+         }
+        },
+        {
+         "id": "b1",
+         "rolle": "B",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Hello!",
+               "de": "Hallo!",
+               "wort": "Hello"
+              },
+              {
+               "en": "Where",
+               "de": "Wo",
+               "wort": "Where"
+              },
+              {
+               "en": "is",
+               "de": "ist",
+               "wort": "is"
+              },
+              {
+               "en": "the",
+               "de": "die",
+               "wort": "the"
+              },
+              {
+               "en": "toilet,",
+               "de": "Toilette,",
+               "wort": "toilet"
+              },
+              {
+               "en": "please?",
+               "de": "bitte?",
+               "wort": "please"
+              }
+             ],
+             "sprechen": "Hello! Where is the toilet, please?"
+            },
+            "ziel": "a1"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Sorry?",
+               "de": "Wie bitte?",
+               "wort": "Sorry"
+              },
+              {
+               "en": "Slowly,",
+               "de": "Langsam,",
+               "wort": "Slowly"
+              },
+              {
+               "en": "please.",
+               "de": "bitte.",
+               "wort": "please"
+              }
+             ],
+             "sprechen": "Sorry? Slowly, please."
+            },
+            "ziel": "a2"
+           }
+          ]
+         }
+        },
+        {
+         "id": "a2",
+         "rolle": "A",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Can",
+               "de": "Kann",
+               "wort": "Can"
+              },
+              {
+               "en": "I",
+               "de": "ich",
+               "wort": "I"
+              },
+              {
+               "en": "help",
+               "de": "helfen",
+               "wort": "help"
+              },
+              {
+               "en": "you?",
+               "de": "dir?",
+               "wort": "you"
+              }
+             ],
+             "sprechen": "Can I help you?"
+            },
+            "ziel": "b3"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Hello!",
+               "de": "Hallo!",
+               "wort": "Hello"
+              },
+              {
+               "en": "How",
+               "de": "Wie",
+               "wort": "How"
+              },
+              {
+               "en": "are",
+               "de": "geht",
+               "wort": "are"
+              },
+              {
+               "en": "you?",
+               "de": "es dir?",
+               "wort": "you"
+              }
+             ],
+             "sprechen": "Hello! How are you?"
+            },
+            "ziel": "b3"
+           }
+          ]
+         }
+        },
+        {
+         "id": "b3",
+         "rolle": "B",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Where",
+               "de": "Wo",
+               "wort": "Where"
+              },
+              {
+               "en": "is",
+               "de": "ist",
+               "wort": "is"
+              },
+              {
+               "en": "the",
+               "de": "die",
+               "wort": "the"
+              },
+              {
+               "en": "toilet,",
+               "de": "Toilette,",
+               "wort": "toilet"
+              },
+              {
+               "en": "please?",
+               "de": "bitte?",
+               "wort": "please"
+              }
+             ],
+             "sprechen": "Where is the toilet, please?"
+            },
+            "ziel": "a1"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Thank",
+               "de": "Danke",
+               "wort": "Thank"
+              },
+              {
+               "en": "you.",
+               "de": "dir.",
+               "wort": "you"
+              },
+              {
+               "en": "Bye!",
+               "de": "Tschüss!",
+               "wort": "Bye"
+              }
+             ],
+             "sprechen": "Thank you. Bye!"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "id": "b2",
+         "rolle": "B",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Yes.",
+               "de": "Ja.",
+               "wort": "Yes"
+              },
+              {
+               "en": "Where",
+               "de": "Wo",
+               "wort": "Where"
+              },
+              {
+               "en": "is",
+               "de": "ist",
+               "wort": "is"
+              },
+              {
+               "en": "the",
+               "de": "der",
+               "wort": "the"
+              },
+              {
+               "en": "market,",
+               "de": "Markt,",
+               "wort": "market"
+              },
+              {
+               "en": "please?",
+               "de": "bitte?",
+               "wort": "please"
+              }
+             ],
+             "sprechen": "Yes. Where is the market, please?"
+            },
+            "ziel": "a3"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "No,",
+               "de": "Nein,",
+               "wort": "No"
+              },
+              {
+               "en": "thank",
+               "de": "danke",
+               "wort": "thank"
+              },
+              {
+               "en": "you.",
+               "de": "dir.",
+               "wort": "you"
+              },
+              {
+               "en": "Bye!",
+               "de": "Tschüss!",
+               "wort": "Bye"
+              }
+             ],
+             "sprechen": "No, thank you. Bye!"
+            },
+            "ziel": "a5"
+           }
+          ]
+         }
+        },
+        {
+         "id": "a1",
+         "rolle": "A",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "It",
+               "de": "Es",
+               "wort": "It"
+              },
+              {
+               "en": "is",
+               "de": "ist",
+               "wort": "is"
+              },
+              {
+               "en": "on",
+               "de": "auf",
+               "wort": "on"
+              },
+              {
+               "en": "the",
+               "de": "der",
+               "wort": "the"
+              },
+              {
+               "en": "left.",
+               "de": "linken Seite.",
+               "wort": "left"
+              }
+             ],
+             "sprechen": "It is on the left."
+            },
+            "ziel": "b4"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "It",
+               "de": "Es",
+               "wort": "It"
+              },
+              {
+               "en": "is",
+               "de": "ist",
+               "wort": "is"
+              },
+              {
+               "en": "over",
+               "de": "dort",
+               "wort": "over"
+              },
+              {
+               "en": "there.",
+               "de": "drüben.",
+               "wort": "there"
+              }
+             ],
+             "sprechen": "It is over there."
+            },
+            "ziel": "b4"
+           }
+          ]
+         }
+        },
+        {
+         "id": "a3",
+         "rolle": "A",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "It",
+               "de": "Es",
+               "wort": "It"
+              },
+              {
+               "en": "is",
+               "de": "ist",
+               "wort": "is"
+              },
+              {
+               "en": "near",
+               "de": "nahe",
+               "wort": "near"
+              },
+              {
+               "en": "the",
+               "de": "dem",
+               "wort": "the"
+              },
+              {
+               "en": "park.",
+               "de": "Park.",
+               "wort": "park"
+              }
+             ],
+             "sprechen": "It is near the park."
+            },
+            "ziel": "b4"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Go",
+               "de": "Geh",
+               "wort": "Go"
+              },
+              {
+               "en": "straight",
+               "de": "geradeaus",
+               "wort": "straight"
+              },
+              {
+               "en": "and",
+               "de": "und",
+               "wort": "and"
+              },
+              {
+               "en": "turn",
+               "de": "bieg",
+               "wort": "turn"
+              },
+              {
+               "en": "right.",
+               "de": "rechts ab.",
+               "wort": "right"
+              }
+             ],
+             "sprechen": "Go straight and turn right."
+            },
+            "ziel": "b5"
+           }
+          ]
+         }
+        },
+        {
+         "id": "b4",
+         "rolle": "B",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Thank",
+               "de": "Danke",
+               "wort": "Thank"
+              },
+              {
+               "en": "you!",
+               "de": "dir!",
+               "wort": "you"
+              },
+              {
+               "en": "Bye!",
+               "de": "Tschüss!",
+               "wort": "Bye"
+              }
+             ],
+             "sprechen": "Thank you! Bye!"
+            }
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Sorry?",
+               "de": "Wie bitte?",
+               "wort": "Sorry"
+              },
+              {
+               "en": "Again,",
+               "de": "Nochmal,",
+               "wort": "Again"
+              },
+              {
+               "en": "please.",
+               "de": "bitte.",
+               "wort": "please"
+              }
+             ],
+             "sprechen": "Sorry? Again, please."
+            },
+            "ziel": "a4"
+           }
+          ]
+         }
+        },
+        {
+         "id": "b5",
+         "rolle": "B",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Slowly,",
+               "de": "Langsam,",
+               "wort": "Slowly"
+              },
+              {
+               "en": "please.",
+               "de": "bitte.",
+               "wort": "please"
+              }
+             ],
+             "sprechen": "Slowly, please."
+            },
+            "ziel": "a4"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Thank",
+               "de": "Danke",
+               "wort": "Thank"
+              },
+              {
+               "en": "you!",
+               "de": "dir!",
+               "wort": "you"
+              },
+              {
+               "en": "Bye!",
+               "de": "Tschüss!",
+               "wort": "Bye"
+              }
+             ],
+             "sprechen": "Thank you! Bye!"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "id": "a4",
+         "rolle": "A",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Okay.",
+               "de": "Okay.",
+               "wort": "Okay"
+              },
+              {
+               "en": "It",
+               "de": "Es",
+               "wort": "It"
+              },
+              {
+               "en": "is",
+               "de": "ist",
+               "wort": "is"
+              },
+              {
+               "en": "over",
+               "de": "dort",
+               "wort": "over"
+              },
+              {
+               "en": "there!",
+               "de": "drüben!",
+               "wort": "there"
+              }
+             ],
+             "sprechen": "Okay. It is over there!"
+            },
+            "ziel": "b6"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Okay.",
+               "de": "Okay.",
+               "wort": "Okay"
+              },
+              {
+               "en": "Follow",
+               "de": "Folge",
+               "wort": "Follow"
+              },
+              {
+               "en": "me,",
+               "de": "mir,",
+               "wort": "me"
+              },
+              {
+               "en": "please.",
+               "de": "bitte.",
+               "wort": "please"
+              }
+             ],
+             "sprechen": "Okay. Follow me, please."
+            },
+            "ziel": "b6"
+           }
+          ]
+         }
+        },
+        {
+         "id": "b6",
+         "rolle": "B",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Thank",
+               "de": "Danke",
+               "wort": "Thank"
+              },
+              {
+               "en": "you!",
+               "de": "dir!",
+               "wort": "you"
+              },
+              {
+               "en": "Bye!",
+               "de": "Tschüss!",
+               "wort": "Bye"
+              }
+             ],
+             "sprechen": "Thank you! Bye!"
+            }
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Thank",
+               "de": "Danke",
+               "wort": "Thank"
+              },
+              {
+               "en": "you",
+               "de": "dir",
+               "wort": "you"
+              },
+              {
+               "en": "very",
+               "de": "sehr",
+               "wort": "very"
+              },
+              {
+               "en": "much!",
+               "de": "viel!",
+               "wort": "much"
+              }
+             ],
+             "sprechen": "Thank you very much!"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "id": "a5",
+         "rolle": "A",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Okay.",
+               "de": "Okay.",
+               "wort": "Okay"
+              },
+              {
+               "en": "Bye!",
+               "de": "Tschüss!",
+               "wort": "Bye"
+              }
+             ],
+             "sprechen": "Okay. Bye!"
+            }
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Okay.",
+               "de": "Okay.",
+               "wort": "Okay"
+              },
+              {
+               "en": "Have",
+               "de": "Hab",
+               "wort": "Have"
+              },
+              {
+               "en": "a",
+               "de": "einen",
+               "wort": "a"
+              },
+              {
+               "en": "nice",
+               "de": "schönen",
+               "wort": "nice"
+              },
+              {
+               "en": "day!",
+               "de": "Tag!",
+               "wort": "day"
+              }
+             ],
+             "sprechen": "Okay. Have a nice day!"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "name": "How much is it?",
+       "verb": "spricht",
+       "art": "geschichte",
+       "titel": [
+        {
+         "en": "How",
+         "de": "Wie",
+         "wort": "How"
+        },
+        {
+         "en": "much",
+         "de": "viel",
+         "wort": "much"
+        },
+        {
+         "en": "is",
+         "de": "ist",
+         "wort": "is"
+        },
+        {
+         "en": "it?",
+         "de": "es?",
+         "wort": "it"
+        }
+       ],
+       "rollen": {
+        "A": "🧑‍🍳",
+        "B": "🙋"
+       },
+       "start": "start",
+       "szenen": [
+        {
+         "id": "start",
+         "rolle": "A",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Hello!",
+               "de": "Hallo!",
+               "wort": "Hello"
+              },
+              {
+               "en": "What",
+               "de": "Was",
+               "wort": "What"
+              },
+              {
+               "en": "would",
+               "de": "möchtest",
+               "wort": "would"
+              },
+              {
+               "en": "you",
+               "de": "du",
+               "wort": "you"
+              },
+              {
+               "en": "like?",
+               "de": "gern?",
+               "wort": "like"
+              }
+             ],
+             "sprechen": "Hello! What would you like?"
+            },
+            "ziel": "b1"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Hi!",
+               "de": "Hi!",
+               "wort": "Hi"
+              },
+              {
+               "en": "Can",
+               "de": "Kann",
+               "wort": "Can"
+              },
+              {
+               "en": "I",
+               "de": "ich",
+               "wort": "I"
+              },
+              {
+               "en": "help",
+               "de": "helfen",
+               "wort": "help"
+              },
+              {
+               "en": "you?",
+               "de": "dir?",
+               "wort": "you"
+              }
+             ],
+             "sprechen": "Hi! Can I help you?"
+            },
+            "ziel": "b1"
+           }
+          ]
+         }
+        },
+        {
+         "id": "b1",
+         "rolle": "B",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Can",
+               "de": "Kann",
+               "wort": "Can"
+              },
+              {
+               "en": "I",
+               "de": "ich",
+               "wort": "I"
+              },
+              {
+               "en": "have",
+               "de": "haben",
+               "wort": "have"
+              },
+              {
+               "en": "a",
+               "de": "eine",
+               "wort": "a"
+              },
+              {
+               "en": "pizza,",
+               "de": "Pizza,",
+               "wort": "pizza"
+              },
+              {
+               "en": "please?",
+               "de": "bitte?",
+               "wort": "please"
+              }
+             ],
+             "sprechen": "Can I have a pizza, please?"
+            },
+            "ziel": "a1"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Two",
+               "de": "Zwei",
+               "wort": "Two"
+              },
+              {
+               "en": "sandwiches,",
+               "de": "Sandwiches,",
+               "wort": "sandwiches"
+              },
+              {
+               "en": "please.",
+               "de": "bitte.",
+               "wort": "please"
+              }
+             ],
+             "sprechen": "Two sandwiches, please."
+            },
+            "ziel": "a2"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "How",
+               "de": "Wie",
+               "wort": "How"
+              },
+              {
+               "en": "much",
+               "de": "viel",
+               "wort": "much"
+              },
+              {
+               "en": "is",
+               "de": "ist",
+               "wort": "is"
+              },
+              {
+               "en": "a",
+               "de": "ein",
+               "wort": "a"
+              },
+              {
+               "en": "sandwich?",
+               "de": "Sandwich?",
+               "wort": "sandwich"
+              }
+             ],
+             "sprechen": "How much is a sandwich?"
+            },
+            "ziel": "a3"
+           }
+          ]
+         }
+        },
+        {
+         "id": "a1",
+         "rolle": "A",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Here",
+               "de": "Hier",
+               "wort": "Here"
+              },
+              {
+               "en": "you",
+               "de": "du",
+               "wort": "you"
+              },
+              {
+               "en": "are.",
+               "de": "bist.",
+               "wort": "are"
+              },
+              {
+               "en": "That",
+               "de": "Das",
+               "wort": "That"
+              },
+              {
+               "en": "is",
+               "de": "ist",
+               "wort": "is"
+              },
+              {
+               "en": "four",
+               "de": "vier",
+               "wort": "four"
+              },
+              {
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
+              }
+             ],
+             "sprechen": "Here you are. That is four pounds."
+            },
+            "ziel": "b2"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Sorry,",
+               "de": "Entschuldigung,",
+               "wort": "Sorry"
+              },
+              {
+               "en": "no",
+               "de": "keine",
+               "wort": "no"
+              },
+              {
+               "en": "pizza",
+               "de": "Pizza",
+               "wort": "pizza"
+              },
+              {
+               "en": "today.",
+               "de": "heute.",
+               "wort": "today"
+              },
+              {
+               "en": "Sandwich?",
+               "de": "Sandwich?",
+               "wort": "Sandwich"
+              }
+             ],
+             "sprechen": "Sorry, no pizza today. Sandwich?"
+            },
+            "ziel": "b3"
+           }
+          ]
+         }
+        },
+        {
+         "id": "a2",
+         "rolle": "A",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Okay.",
+               "de": "Okay.",
+               "wort": "Okay"
+              },
+              {
+               "en": "That",
+               "de": "Das",
+               "wort": "That"
+              },
+              {
+               "en": "is",
+               "de": "ist",
+               "wort": "is"
+              },
+              {
+               "en": "five",
+               "de": "fünf",
+               "wort": "five"
+              },
+              {
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
+              }
+             ],
+             "sprechen": "Okay. That is five pounds."
+            },
+            "ziel": "b2"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Okay.",
+               "de": "Okay.",
+               "wort": "Okay"
+              },
+              {
+               "en": "Anything",
+               "de": "Noch",
+               "wort": "Anything"
+              },
+              {
+               "en": "else?",
+               "de": "etwas?",
+               "wort": "else"
+              }
+             ],
+             "sprechen": "Okay. Anything else?"
+            },
+            "ziel": "b4"
+           }
+          ]
+         }
+        },
+        {
+         "id": "a3",
+         "rolle": "A",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "It",
+               "de": "Es",
+               "wort": "It"
+              },
+              {
+               "en": "is",
+               "de": "ist",
+               "wort": "is"
+              },
+              {
+               "en": "two",
+               "de": "zwei",
+               "wort": "two"
+              },
+              {
+               "en": "pounds",
+               "de": "Pfund",
+               "wort": "pounds"
+              },
+              {
+               "en": "fifty.",
+               "de": "fünfzig.",
+               "wort": "fifty"
+              }
+             ],
+             "sprechen": "It is two pounds fifty."
+            },
+            "ziel": "b5"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "One",
+               "de": "Ein",
+               "wort": "One"
+              },
+              {
+               "en": "sandwich",
+               "de": "Sandwich",
+               "wort": "sandwich"
+              },
+              {
+               "en": "is",
+               "de": "ist",
+               "wort": "is"
+              },
+              {
+               "en": "three",
+               "de": "drei",
+               "wort": "three"
+              },
+              {
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
+              }
+             ],
+             "sprechen": "One sandwich is three pounds."
+            },
+            "ziel": "b5"
+           }
+          ]
+         }
+        },
+        {
+         "id": "b2",
+         "rolle": "B",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Here",
+               "de": "Hier",
+               "wort": "Here"
+              },
+              {
+               "en": "you",
+               "de": "du",
+               "wort": "you"
+              },
+              {
+               "en": "are.",
+               "de": "bist.",
+               "wort": "are"
+              },
+              {
+               "en": "Thank",
+               "de": "Danke",
+               "wort": "Thank"
+              },
+              {
+               "en": "you!",
+               "de": "dir!",
+               "wort": "you"
+              }
+             ],
+             "sprechen": "Here you are. Thank you!"
+            }
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Sorry?",
+               "de": "Wie bitte?",
+               "wort": "Sorry"
+              },
+              {
+               "en": "Slowly,",
+               "de": "Langsam,",
+               "wort": "Slowly"
+              },
+              {
+               "en": "please.",
+               "de": "bitte.",
+               "wort": "please"
+              }
+             ],
+             "sprechen": "Sorry? Slowly, please."
+            },
+            "ziel": "a5"
+           }
+          ]
+         }
+        },
+        {
+         "id": "b3",
+         "rolle": "B",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Yes,",
+               "de": "Ja,",
+               "wort": "Yes"
+              },
+              {
+               "en": "one",
+               "de": "ein",
+               "wort": "one"
+              },
+              {
+               "en": "sandwich,",
+               "de": "Sandwich,",
+               "wort": "sandwich"
+              },
+              {
+               "en": "please.",
+               "de": "bitte.",
+               "wort": "please"
+              }
+             ],
+             "sprechen": "Yes, one sandwich, please."
+            },
+            "ziel": "a6"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "No,",
+               "de": "Nein,",
+               "wort": "No"
+              },
+              {
+               "en": "thank",
+               "de": "danke",
+               "wort": "thank"
+              },
+              {
+               "en": "you.",
+               "de": "dir.",
+               "wort": "you"
+              },
+              {
+               "en": "Bye!",
+               "de": "Tschüss!",
+               "wort": "Bye"
+              }
+             ],
+             "sprechen": "No, thank you. Bye!"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "id": "b4",
+         "rolle": "B",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "No,",
+               "de": "Nein,",
+               "wort": "No"
+              },
+              {
+               "en": "thank",
+               "de": "danke",
+               "wort": "thank"
+              },
+              {
+               "en": "you.",
+               "de": "dir.",
+               "wort": "you"
+              },
+              {
+               "en": "How",
+               "de": "Wie",
+               "wort": "How"
+              },
+              {
+               "en": "much?",
+               "de": "viel?",
+               "wort": "much"
+              }
+             ],
+             "sprechen": "No, thank you. How much?"
+            },
+            "ziel": "a7"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Yes,",
+               "de": "Ja,",
+               "wort": "Yes"
+              },
+              {
+               "en": "a",
+               "de": "eine",
+               "wort": "a"
+              },
+              {
+               "en": "cola,",
+               "de": "Cola,",
+               "wort": "cola"
+              },
+              {
+               "en": "please.",
+               "de": "bitte.",
+               "wort": "please"
+              }
+             ],
+             "sprechen": "Yes, a cola, please."
+            },
+            "ziel": "a10"
+           }
+          ]
+         }
+        },
+        {
+         "id": "b5",
+         "rolle": "B",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Okay.",
+               "de": "Okay.",
+               "wort": "Okay"
+              },
+              {
+               "en": "Two",
+               "de": "Zwei",
+               "wort": "Two"
+              },
+              {
+               "en": "sandwiches,",
+               "de": "Sandwiches,",
+               "wort": "sandwiches"
+              },
+              {
+               "en": "please.",
+               "de": "bitte.",
+               "wort": "please"
+              }
+             ],
+             "sprechen": "Okay. Two sandwiches, please."
+            },
+            "ziel": "a2"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Thank",
+               "de": "Danke",
+               "wort": "Thank"
+              },
+              {
+               "en": "you.",
+               "de": "dir.",
+               "wort": "you"
+              },
+              {
+               "en": "Bye!",
+               "de": "Tschüss!",
+               "wort": "Bye"
+              }
+             ],
+             "sprechen": "Thank you. Bye!"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "id": "a5",
+         "rolle": "A",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "That",
+               "de": "Das",
+               "wort": "That"
+              },
+              {
+               "en": "is",
+               "de": "ist",
+               "wort": "is"
+              },
+              {
+               "en": "five",
+               "de": "fünf",
+               "wort": "five"
+              },
+              {
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
+              }
+             ],
+             "sprechen": "That is five pounds."
+            },
+            "ziel": "b8"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Five",
+               "de": "Fünf",
+               "wort": "Five"
+              },
+              {
+               "en": "pounds,",
+               "de": "Pfund,",
+               "wort": "pounds"
+              },
+              {
+               "en": "please.",
+               "de": "bitte.",
+               "wort": "please"
+              }
+             ],
+             "sprechen": "Five pounds, please."
+            },
+            "ziel": "b8"
+           }
+          ]
+         }
+        },
+        {
+         "id": "a6",
+         "rolle": "A",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Okay.",
+               "de": "Okay.",
+               "wort": "Okay"
+              },
+              {
+               "en": "That",
+               "de": "Das",
+               "wort": "That"
+              },
+              {
+               "en": "is",
+               "de": "ist",
+               "wort": "is"
+              },
+              {
+               "en": "three",
+               "de": "drei",
+               "wort": "three"
+              },
+              {
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
+              }
+             ],
+             "sprechen": "Okay. That is three pounds."
+            },
+            "ziel": "b2"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Okay.",
+               "de": "Okay.",
+               "wort": "Okay"
+              },
+              {
+               "en": "Here",
+               "de": "Hier",
+               "wort": "Here"
+              },
+              {
+               "en": "you",
+               "de": "du",
+               "wort": "you"
+              },
+              {
+               "en": "are.",
+               "de": "bist.",
+               "wort": "are"
+              }
+             ],
+             "sprechen": "Okay. Here you are."
+            },
+            "ziel": "b2"
+           }
+          ]
+         }
+        },
+        {
+         "id": "a7",
+         "rolle": "A",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "That",
+               "de": "Das",
+               "wort": "That"
+              },
+              {
+               "en": "is",
+               "de": "ist",
+               "wort": "is"
+              },
+              {
+               "en": "five",
+               "de": "fünf",
+               "wort": "five"
+              },
+              {
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
+              }
+             ],
+             "sprechen": "That is five pounds."
+            },
+            "ziel": "b2"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Five",
+               "de": "Fünf",
+               "wort": "Five"
+              },
+              {
+               "en": "pounds,",
+               "de": "Pfund,",
+               "wort": "pounds"
+              },
+              {
+               "en": "please.",
+               "de": "bitte.",
+               "wort": "please"
+              }
+             ],
+             "sprechen": "Five pounds, please."
+            },
+            "ziel": "b2"
+           }
+          ]
+         }
+        },
+        {
+         "id": "a10",
+         "rolle": "A",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Here",
+               "de": "Hier",
+               "wort": "Here"
+              },
+              {
+               "en": "you",
+               "de": "du",
+               "wort": "you"
+              },
+              {
+               "en": "are.",
+               "de": "bist.",
+               "wort": "are"
+              },
+              {
+               "en": "That",
+               "de": "Das",
+               "wort": "That"
+              },
+              {
+               "en": "is",
+               "de": "ist",
+               "wort": "is"
+              },
+              {
+               "en": "seven",
+               "de": "sieben",
+               "wort": "seven"
+              },
+              {
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
+              }
+             ],
+             "sprechen": "Here you are. That is seven pounds."
+            },
+            "ziel": "b2"
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Sorry,",
+               "de": "Entschuldigung,",
+               "wort": "Sorry"
+              },
+              {
+               "en": "no",
+               "de": "keine",
+               "wort": "no"
+              },
+              {
+               "en": "cola.",
+               "de": "Cola.",
+               "wort": "cola"
+              }
+             ],
+             "sprechen": "Sorry, no cola."
+            },
+            "ziel": "b7"
+           }
+          ]
+         }
+        },
+        {
+         "id": "b7",
+         "rolle": "B",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "No",
+               "de": "Kein",
+               "wort": "No"
+              },
+              {
+               "en": "problem.",
+               "de": "Problem.",
+               "wort": "problem"
+              },
+              {
+               "en": "Thank",
+               "de": "Danke",
+               "wort": "Thank"
+              },
+              {
+               "en": "you!",
+               "de": "dir!",
+               "wort": "you"
+              }
+             ],
+             "sprechen": "No problem. Thank you!"
+            }
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Okay.",
+               "de": "Okay.",
+               "wort": "Okay"
+              },
+              {
+               "en": "Bye!",
+               "de": "Tschüss!",
+               "wort": "Bye"
+              }
+             ],
+             "sprechen": "Okay. Bye!"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "id": "b8",
+         "rolle": "B",
+         "karten": [],
+         "wahl": {
+          "optionen": [
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Here",
+               "de": "Hier",
+               "wort": "Here"
+              },
+              {
+               "en": "you",
+               "de": "du",
+               "wort": "you"
+              },
+              {
+               "en": "are.",
+               "de": "bist.",
+               "wort": "are"
+              },
+              {
+               "en": "Thank",
+               "de": "Danke",
+               "wort": "Thank"
+              },
+              {
+               "en": "you!",
+               "de": "dir!",
+               "wort": "you"
+              }
+             ],
+             "sprechen": "Here you are. Thank you!"
+            }
+           },
+           {
+            "zeile": {
+             "tokens": [
+              {
+               "en": "Okay.",
+               "de": "Okay.",
+               "wort": "Okay"
+              },
+              {
+               "en": "Thank",
+               "de": "Danke",
+               "wort": "Thank"
+              },
+              {
+               "en": "you!",
+               "de": "dir!",
+               "wort": "you"
+              }
+             ],
+             "sprechen": "Okay. Thank you!"
+            }
+           }
+          ]
+         }
+        }
+       ]
       }
      ]
     },

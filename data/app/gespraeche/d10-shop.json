@@ -1,0 +1,217 @@
+{
+  "titel": "How=Wie much=viel is=ist it?=es?",
+  "rollen": {
+    "A": "🧑‍🍳",
+    "B": "🙋"
+  },
+  "start": "start",
+  "schritte": [
+    {
+      "id": "start",
+      "rolle": "A",
+      "optionen": [
+        {
+          "text": "Hello!=Hallo! What=Was would=möchtest you=du like?=gern?",
+          "ziel": "b1"
+        },
+        {
+          "text": "Hi!=Hi! Can=Kann I=ich help=helfen you?=dir?",
+          "ziel": "b1"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "rolle": "B",
+      "optionen": [
+        {
+          "text": "Can=Kann I=ich have=haben a=eine pizza,=Pizza, please?=bitte?",
+          "ziel": "a1"
+        },
+        {
+          "text": "Two=Zwei sandwiches,=Sandwiches, please.=bitte.",
+          "ziel": "a2"
+        },
+        {
+          "text": "How=Wie much=viel is=ist a=ein sandwich?=Sandwich?",
+          "ziel": "a3"
+        }
+      ]
+    },
+    {
+      "id": "a1",
+      "rolle": "A",
+      "optionen": [
+        {
+          "text": "Here=Hier you=du are.=bist. That=Das is=ist four=vier pounds.=Pfund.",
+          "ziel": "b2"
+        },
+        {
+          "text": "Sorry,=Entschuldigung, no=keine pizza=Pizza today.=heute. Sandwich?=Sandwich?",
+          "ziel": "b3"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "rolle": "A",
+      "optionen": [
+        {
+          "text": "Okay.=Okay. That=Das is=ist five=fünf pounds.=Pfund.",
+          "ziel": "b2"
+        },
+        {
+          "text": "Okay.=Okay. Anything=Noch else?=etwas?",
+          "ziel": "b4"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "rolle": "A",
+      "optionen": [
+        {
+          "text": "It=Es is=ist two=zwei pounds=Pfund fifty.=fünfzig.",
+          "ziel": "b5"
+        },
+        {
+          "text": "One=Ein sandwich=Sandwich is=ist three=drei pounds.=Pfund.",
+          "ziel": "b5"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "rolle": "B",
+      "optionen": [
+        {
+          "text": "Here=Hier you=du are.=bist. Thank=Danke you!=dir!"
+        },
+        {
+          "text": "Sorry?=Wie_bitte? Slowly,=Langsam, please.=bitte.",
+          "ziel": "a5"
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "rolle": "B",
+      "optionen": [
+        {
+          "text": "Yes,=Ja, one=ein sandwich,=Sandwich, please.=bitte.",
+          "ziel": "a6"
+        },
+        {
+          "text": "No,=Nein, thank=danke you.=dir. Bye!=Tschüss!"
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "rolle": "B",
+      "optionen": [
+        {
+          "text": "No,=Nein, thank=danke you.=dir. How=Wie much?=viel?",
+          "ziel": "a7"
+        },
+        {
+          "text": "Yes,=Ja, a=eine cola,=Cola, please.=bitte.",
+          "ziel": "a10"
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "rolle": "B",
+      "optionen": [
+        {
+          "text": "Okay.=Okay. Two=Zwei sandwiches,=Sandwiches, please.=bitte.",
+          "ziel": "a2"
+        },
+        {
+          "text": "Thank=Danke you.=dir. Bye!=Tschüss!"
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "rolle": "A",
+      "optionen": [
+        {
+          "text": "That=Das is=ist five=fünf pounds.=Pfund.",
+          "ziel": "b8"
+        },
+        {
+          "text": "Five=Fünf pounds,=Pfund, please.=bitte.",
+          "ziel": "b8"
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "rolle": "A",
+      "optionen": [
+        {
+          "text": "Okay.=Okay. That=Das is=ist three=drei pounds.=Pfund.",
+          "ziel": "b2"
+        },
+        {
+          "text": "Okay.=Okay. Here=Hier you=du are.=bist.",
+          "ziel": "b2"
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "rolle": "A",
+      "optionen": [
+        {
+          "text": "That=Das is=ist five=fünf pounds.=Pfund.",
+          "ziel": "b2"
+        },
+        {
+          "text": "Five=Fünf pounds,=Pfund, please.=bitte.",
+          "ziel": "b2"
+        }
+      ]
+    },
+    {
+      "id": "a10",
+      "rolle": "A",
+      "optionen": [
+        {
+          "text": "Here=Hier you=du are.=bist. That=Das is=ist seven=sieben pounds.=Pfund.",
+          "ziel": "b2"
+        },
+        {
+          "text": "Sorry,=Entschuldigung, no=keine cola.=Cola.",
+          "ziel": "b7"
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "rolle": "B",
+      "optionen": [
+        {
+          "text": "No=Kein problem.=Problem. Thank=Danke you!=dir!"
+        },
+        {
+          "text": "Okay.=Okay. Bye!=Tschüss!"
+        }
+      ]
+    },
+    {
+      "id": "b8",
+      "rolle": "B",
+      "optionen": [
+        {
+          "text": "Here=Hier you=du are.=bist. Thank=Danke you!=dir!"
+        },
+        {
+          "text": "Okay.=Okay. Thank=Danke you!=dir!"
+        }
+      ]
+    }
+  ]
+}

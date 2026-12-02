@@ -175,7 +175,7 @@ def test_real_exercises_climb_in_gentle_levels():
     anzahl = {u["id"]: len(u["level"]) for b in daten()["bereiche"] for u in b["uebungen"]}
     # New levels only at the end — a device remembers its
     # level by number, so the old numbers keep their meaning.
-    assert anzahl == {"geschichten": 8, "zeitformen": 9, "schreiben": 3, "gefuehle": 9, "gespraeche": 8, "erklaeren": 7,
+    assert anzahl == {"geschichten": 8, "zeitformen": 9, "schreiben": 3, "gefuehle": 9, "gespraeche": 10, "erklaeren": 7,
                       "plus": 10, "minus": 10, "einmaleins": 8, "geteilt": 8, "basis": 14, "verben": 5}
     for level in alle_level(daten()):
         assert level["name"] and level["verb"]
@@ -1018,7 +1018,21 @@ def test_real_conversations_two_roles_in_turn_every_way_ends():
                     yield n
 
         alle = list(laengen(level["start"]))
-        assert 6 <= min(alle) and max(alle) <= 10, (level["name"], min(alle), max(alle))
+        # The first eight are full conversations (6–10 lines a way); the practice ones (asking for help,
+        # buying something) have short ways too: a way is at least 3 lines.
+        untere = 6 if levels.index(level) < 8 else 3
+        assert untere <= min(alle) and max(alle) <= 10, (level["name"], min(alle), max(alle))
+
+
+def test_practice_conversations_for_asking_and_ordering_exist_and_use_the_help_sentences():
+    levels = {lv["name"]: lv for lv in uebung_mit("gespraeche")["level"]}
+    assert list(levels)[-2:] == ["Sorry? Slowly, please.", "How much is it?"]
+    # Regression of the aim: every way of the help conversation can ask „Slowly, please.“ and the shop can ask a price.
+    def zeilen(level):
+        return {"".join(t["en"] + " " for t in o["zeile"]["tokens"]).strip()
+                for s in level["szenen"] for o in s["wahl"]["optionen"]}
+    assert any("Slowly" in z for z in zeilen(levels["Sorry? Slowly, please."]))
+    assert any(z.startswith("How much is") for z in zeilen(levels["How much is it?"]))
 
 
 def test_a_story_and_a_conversation_of_the_same_name_are_refused(tmp_path):

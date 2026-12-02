@@ -79,7 +79,7 @@ describe('Übungsdaten (from python build.py)', () => {
       ['Rechnen', ['Plus', 'Minus', 'Mal', 'Geteilt']],
       ['Vokabeln', ['Basiswortschatz', 'Unregelmäßige']],
     ]);
-    expect(daten.bereiche.flatMap((b) => b.uebungen.map((u) => u.level.length))).toEqual([8, 9, 3, 9, 8, 7, 10, 10, 8, 8, 14, 5]);
+    expect(daten.bereiche.flatMap((b) => b.uebungen.map((u) => u.level.length))).toEqual([8, 9, 3, 9, 10, 7, 10, 10, 8, 8, 14, 5]);
     expect(kartenLevel('geschichten').karten).toHaveLength(26);
     expect(level('geschichten').name).toBe('A Day at the Zoo');
     expect(level('geschichten').verb).toBe('liest');
@@ -434,9 +434,9 @@ describe('Gespräche: ein geführter Dialog, das Gegenüber bekommt auch wieder 
     expect(() => datenLesen(mit({ id: 'a', karten: [] }))).toThrow('keine Karten'); // no cards and no choice
   });
 
-  it('the real conversations: eight levels, two roles, the first step is role A', () => {
+  it('the real conversations: ten levels, two roles, the first step is role A', () => {
     const levels = uebung('gespraeche').level;
-    expect(levels).toHaveLength(8);
+    expect(levels).toHaveLength(10);
     for (const l of levels) {
       expect(l.art === 'geschichte' && l.rollen && l.verb).toBe('spricht');
       const erster = l.art === 'geschichte' ? geschichtsSchritte(l, [])[0] : undefined;

@@ -396,3 +396,15 @@
    Danach: „Noch keine Meldung.“
 6. **Geschichten**, Level 2 (A Picnic in the Park) öffnen und durchblättern.
    Danach: Die Geschichte hat 40 Karten, darunter z. B. „They sit under a big tree.“ und am Ende Lea mit ihrem Hund.
+
+## MT-BF: Gespräche „Sorry? Slowly, please.“ und „How much is it?“
+
+**Voraussetzungen:** Mia und Tom sind gespeichert (MT-21). Ton an, Hörmodus (MT-HM) bekannt.
+
+**Schritte:**
+1. **Sprechen › Gespräche**, Level 9 („Sorry? Slowly, please.“) spielen; als Kind B **„Sorry? Slowly, please.“** wählen.
+   Danach: Das Gegenüber (🧑‍💼) wiederholt; jeder Satz hat Ton, auch „Sorry?“ und „Slowly, please.“.
+2. Level 10 („How much is it?“) spielen; Preise wie „two pounds fifty“ anhören.
+   Danach: Die Zahlen sind gut zu verstehen; „fifty“ klingt nicht wie „fifteen“. **Nicht offensichtlich:** Die Stimme spricht „two pounds fifty“ als Preis, nicht als zwei Zahlen.
+3. Beide Level mit zwei Kindern an einem iPad durchspielen (Rollen wechseln).
+   Danach: Jedes Kind hat eigene Einsätze, das große „Jetzt spricht: …“ steht unten.
