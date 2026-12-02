@@ -1,3 +1,4 @@
+import type { RundenLevel } from '../uebungen/typen';
 import type { Kind, LaufendeUebung, Stand } from './stunde';
 import { geraetVon, kinderDerAufgabe } from './stunde';
 
@@ -33,3 +34,11 @@ export function naechster(stand: Stand, u: LaufendeUebung, karte: number): Kind 
   const reihe = kinderDerAufgabe(stand, u.aufgabe);
   return reihe.length > 0 ? reihe[karte % reihe.length] : undefined;
 }
+
+/**
+ * Whether this device must not show the card at all: a secret level (Tabu) shows its card — the word to
+ * guess, the forbidden words, the picture — only to the child whose turn it is and to the teacher's device.
+ * Not even „Vorgelesen ✓“ or „Schnappen“ (a card nobody has yet) may reveal it to the guessers.
+ */
+export const kartenVerborgen = (level: RundenLevel, meinZug: boolean, gastgeber: boolean): boolean =>
+  level.art === 'karten' && level.geheim === true && !meinZug && !gastgeber;
