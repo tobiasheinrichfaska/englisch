@@ -6,6 +6,7 @@ import type { Uebung } from '../../logic/uebungen/typen';
 import { SchreibRunde } from '../schreiben/SchreibRunde';
 import { MuenzRunde } from './MuenzRunde';
 import { Runde } from './Runde';
+import { WortRunde } from './WortRunde';
 import { Teilnehmer } from './Teilnehmer';
 
 const neuerSeed = () => Math.floor(Math.random() * 2 ** 31);
@@ -67,6 +68,18 @@ export function UebungSeite({
             />
           ) : level.art === 'muenzen' ? (
             <MuenzRunde
+              key={`${nr}:${seed}`}
+              level={level}
+              levelNr={nr}
+              levelNamen={levelNamen}
+              onLevel={waehleLevel}
+              namen={namen}
+              seed={seed}
+              onNamen={zuDenNamen}
+              onNeu={() => setSeed(neuerSeed())}
+            />
+          ) : level.art === 'begriffe' ? (
+            <WortRunde
               key={`${nr}:${seed}`}
               level={level}
               levelNr={nr}

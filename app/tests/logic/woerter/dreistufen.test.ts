@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest';
+import roh from '../../../src/daten/uebungen.json';
+import { uebungMitId } from '../../../src/logic/uebungen/menue';
+import { datenLesen, levelZeilen, type BegriffeLevel } from '../../../src/logic/uebungen/typen';
+import { rundenLevel } from '../../../src/logic/stunde/ablauf';
+import { STUFEN_NAMEN, wortGruppen, wortRunde } from '../../../src/logic/woerter/dreistufen';
+
+const daten = datenLesen(roh);
+const levels = uebungMitId(daten, 'dreistufen')?.level ?? [];
+const lv = (nr: number): BegriffeLevel => {
+  const l = levels[nr];
+  if (l?.art !== 'begriffe') throw new Error(`Level ${nr + 1} ist kein Wörter-Level`);
+  return l;
+};
+
+describe('Wörter in drei Schritten', () => {
+  it('takes three words of different pictures and words, shuffled, the same for the same seed', () => {
+    for (let seed = 1; seed < 60; seed++) {
+      const [g] = wortGruppen(lv(0), seed);
+      expect(g).toHaveLength(3);
+      expect(new Set(g?.map((b) => b.bild)).size).toBe(3);
+      expect(new Set(g?.map((b) => b.en)).size).toBe(3);
+    }
+    expect(wortGruppen(lv(0), 5)).toEqual(wortGruppen(lv(0), 5));
+    expect(wortGruppen(lv(0), 5)).not.toEqual(wortGruppen(lv(0), 6));
+  });
+
+  it('gives every group three steps each — see it, find it, say it — every word once per step', () => {
+    const { woerter, schritte } = wortRunde(lv(0), 3);
+    expect(woerter).toHaveLength(3);
+    expect(schritte).toHaveLength(9);
+    for (const stufe of [1, 2, 3] as const) {
+      const dieser = schritte.filter((s) => s.stufe === stufe);
+      expect(dieser.map((s) => s.wort).sort()).toEqual([0, 1, 2]);
+    }
+    expect(schritte.map((s) => s.stufe)).toEqual([1, 1, 1, 2, 2, 2, 3, 3, 3]);
+  });
+
+  it('step 2 offers the three words with the one asked for among them', () => {
+    const { schritte } = wortRunde(lv(0), 11);
+    for (const s of schritte.filter((x) => x.stufe === 2)) {
+      expect([...s.optionen].sort()).toEqual([0, 1, 2]);
+      expect(s.optionen).toContain(s.wort);
+    }
+    for (const s of schritte.filter((x) => x.stufe !== 2)) expect(s.optionen).toEqual([]);
+  });
+
+  it('the all-words level takes two groups: 18 steps over six different words', () => {
+    const { woerter, schritte } = wortRunde(lv(6), 4);
+    expect(woerter).toHaveLength(6);
+    expect(new Set(woerter.map((w) => w.en)).size).toBe(6);
+    expect(schritte).toHaveLength(18);
+  });
+
+  it('is a page of the Vokabeln wheel, says what the vocabulary cards say, and does not run in a shared round', () => {
+    expect(levels.map((l) => l.name)).toEqual(['Start-Wörter', 'Satz-Wörter', 'Schule', 'Zuhause', 'Essen', 'Freizeit', 'Alle Wörter gemischt']);
+    for (const l of levels) {
+      if (l.art !== 'begriffe') throw new Error('kein Wörter-Level');
+      expect(levelZeilen(l).map((z) => z.sprechen)).toEqual(l.begriffe.map((b) => b.sprechen));
+    }
+    expect(rundenLevel(daten, 'dreistufen', 0)).toBeUndefined();
+    expect(STUFEN_NAMEN[2]).toBe('Zeig mir …');
+  });
+});

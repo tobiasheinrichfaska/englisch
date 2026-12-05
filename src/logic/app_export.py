@@ -51,10 +51,10 @@ from src.logic.decode import contains_phrase, english, parse_decoded
 
 ID_ZEICHEN = set("abcdefghijklmnopqrstuvwxyz0123456789-")
 ARTEN = ("lesen", "rechnen", "vokabeln", "verben", "erklaeren", "zeitformen", "wortliste", "satzliste", "dialog",
-         "schreiben", "gespraech", "preise")
+         "schreiben", "gespraech", "preise", "dreistufen")
 VERB = {"lesen": "liest", "rechnen": "rechnet", "vokabeln": "übt", "verben": "übt", "erklaeren": "erklärt",
         "zeitformen": "liest", "wortliste": "übt", "satzliste": "liest", "dialog": "spricht", "schreiben": "schreibt",
-        "gespraech": "spricht", "preise": "legt"}
+        "gespraech": "spricht", "preise": "legt", "dreistufen": "übt"}
 # Kinds whose content lies in data/app/<datei>.json, and the key of its list there.
 INHALT_LISTE = {"verben": "verben", "erklaeren": "karten", "zeitformen": "saetze"}
 LISTEN_ARTEN = ("wortliste", "satzliste", "dialog")
@@ -589,6 +589,36 @@ def _validate_anzahl(stufe: dict, wo: str, pflicht: bool, bis: int = 100) -> lis
     return []
 
 
+def dreistufenwoerter(sets: list[str], vocab: dict) -> list[dict]:
+    """The words of vocabulary sets for the three-period lesson: picture, English, German and what is said
+    (the very text of the vocabulary cards, so the MP3 files are the same)."""
+    woerter = []
+    for set_id in sets:
+        for item in vocab[set_id]["items"]:
+            karte = vokabelkarte(item)
+            woerter.append({"en": item["en"], "de": item["de"], "bild": karte["bild"],
+                            "sprechen": karte["zeilen"][0]["sprechen"]})
+    return woerter
+
+
+def _validate_dreistufen(stufe: dict, wo: str, vocab: dict) -> list[str]:
+    errors = _validate_anzahl(stufe, wo, pflicht=False)
+    sets = stufe.get("sets")
+    if not isinstance(sets, list) or not sets:
+        return errors + [f"{wo}: 'sets' lists vocabulary sets"]
+    fehlt = [x for x in sets if x not in vocab]
+    if fehlt:
+        return errors + [f"{wo}: unknown vocabulary set(s) {fehlt}"]
+    anzahl = stufe.get("anzahl", 3)
+    if not _ganz(anzahl, 3, 30) or anzahl % 3 != 0:
+        errors.append(f"{wo}: 'anzahl' is 3, 6, 9 … 30 (groups of three words)")
+    elif all(isinstance(vocab[x].get("items"), list) and vocab[x]["items"]
+             and all(isinstance(i, dict) for i in vocab[x]["items"]) for x in sets) \
+            and sum(len(vocab[x]["items"]) for x in sets) < anzahl:  # a broken set is reported with the vocabulary
+        errors.append(f"{wo}: the sets have fewer than {anzahl} words")
+    return errors
+
+
 PREIS_MUENZEN = (5, 10, 20, 50, 100, 200)  # pence: 5p 10p 20p 50p £1 £2
 PREIS_MODI = ("ziehen", "tippen", "zahl", "sagen")  # lay by dragging, lay by tapping, choose the number, say it
 PREIS_VERB = {"zahl": "wählt", "sagen": "sagt"}
@@ -736,6 +766,8 @@ def _validate_stufe(stufe: dict, wo: str, docs_by_id: dict, vocab: dict, inhalte
         return _validate_rechnen(stufe, wo)
     if art == "preise":
         return _validate_preise(stufe, wo)
+    if art == "dreistufen":
+        return _validate_dreistufen(stufe, wo, vocab)
     if art == "gespraech":
         g = geschichten.get(stufe.get("gespraech"))
         if g is None:
@@ -937,6 +969,9 @@ def _stufe(stufe: dict, uebung_name: str | None, docs_by_id: dict, vocab: dict, 
                      "karten": _lese_karten(story, stufe.get("verdecken"))}
             titel = story["plainTitle"]
         return {"name": stufe.get("name") or titel, **kopf, **daten}
+    if art == "dreistufen":
+        return {"name": stufe.get("name") or uebung_name, **kopf, "art": "begriffe",
+                "begriffe": dreistufenwoerter(stufe["sets"], vocab), "anzahl": stufe.get("anzahl", 3)}
     if art == "preise":
         return {"name": stufe.get("name") or uebung_name, "verb": PREIS_VERB.get(stufe["modus"], VERB[art]),
                 "art": "muenzen", "modus": stufe["modus"],
@@ -972,6 +1007,7 @@ def level_zeilen(level: dict) -> list[dict]:
     zeilen = [z for k in karten for z in k["zeilen"]]
     # Coin levels (Zahlen und Preise): what is said for an amount, like a row without words.
     zeilen += [{"tokens": [], "sprechen": a["sprechen"]} for a in level.get("aufgaben", [])]
+    zeilen += [{"tokens": [], "sprechen": w["sprechen"]} for w in level.get("begriffe", [])]  # three-period lesson
     for szene in level.get("szenen", []):
         if "wahl" in szene:
             frage = [szene["wahl"]["frage"]] if "frage" in szene["wahl"] else []

@@ -8,7 +8,7 @@ import type { Ablauf, SchrittArt } from './stunde';
 
 export function rundenLevel(daten: AppDaten, uebungId: string, level: number): RundenLevel | undefined {
   const l = uebungMitId(daten, uebungId)?.level[level];
-  return l && l.art !== 'schreiben' && l.art !== 'muenzen' ? l : undefined;
+  return l && l.art !== 'schreiben' && l.art !== 'muenzen' && l.art !== 'begriffe' ? l : undefined;
 }
 
 export function ablaufAus(daten: AppDaten): Ablauf {

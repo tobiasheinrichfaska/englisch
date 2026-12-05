@@ -337,6 +337,31 @@ async function uebungen(engine, pruefe) {
     (await page.getByLabel('Preisschild').isVisible()) && (await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).isEnabled()));
   await zurueck();
 
+  // Wörter in drei Schritten: see and hear, find the picture, say it — nothing has to be read.
+  await oeffne('Wörter in drei Schritten · Vokabeln');
+  await level(1);
+  await los();
+  pruefe('Drei Schritte: Schritt 1 „Das ist …“ mit Bild, ohne Wort', (await page.getByRole('heading', { name: '1 · Das ist …' }).isVisible())
+    && (await page.getByText('Wort zeigen').isVisible()));
+  tonPruefen('Drei Schritte: Wort anhören', await anhoeren('🔊 Anhören', 0));
+  await page.getByRole('button', { name: 'Wort zeigen' }).click();
+  pruefe('Drei Schritte: „Wort zeigen“ zeigt das Wort', await page.getByRole('button', { name: 'Wort verbergen' }).isVisible());
+  const weiter = () => page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ });
+  for (let i = 0; i < 3; i += 1) await weiter().click();
+  pruefe('Drei Schritte: Schritt 2 „Zeig mir …“, erst nach dem richtigen Bild geht es weiter',
+    (await page.getByRole('heading', { name: '2 · Zeig mir …' }).isVisible()) && (await weiter().count()) === 0);
+  for (let i = 0; i < 3; i += 1) {
+    const bilder = page.getByRole('group', { name: 'Bilder zur Wahl' }).getByRole('button', { name: 'Bild', exact: true });
+    for (let k = 0; k < 3 && !(await page.getByText(/^Richtig! 🎉/).isVisible()); k += 1) await bilder.first().click(); // a wrong picture is renamed and drops out
+    pruefe(`Drei Schritte: richtiges Bild ${i + 1} erkannt`, await page.getByText(/^Richtig! 🎉/).isVisible());
+    await weiter().click();
+  }
+  pruefe('Drei Schritte: Schritt 3 „Was ist das?“ mit Vergleichs-Ton', (await page.getByRole('heading', { name: '3 · Was ist das?' }).isVisible())
+    && (await page.getByRole('button', { name: '🔊 Zum Vergleich anhören' }).isVisible()));
+  for (let i = 0; i < 3; i += 1) await weiter().click();
+  pruefe('Drei Schritte: nach neun Schritten Geschafft', await page.getByText('Geschafft! 🎉').isVisible());
+  await zurueck();
+
   await oeffne('Erklären · Sprechen');
   await level(1);
   await los();

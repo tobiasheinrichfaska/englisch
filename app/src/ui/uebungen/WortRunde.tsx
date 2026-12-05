@@ -1,0 +1,246 @@
+import { useMemo, useState } from 'react';
+import { anhalten, vorlesen, vorlesenFehler } from '../../io/vorlesen';
+import { meldungZu } from '../../logic/stunde/anzeige';
+import { schritt as weiter, sprecher } from '../../logic/uebungen/runde';
+import type { Begriff, BegriffeLevel } from '../../logic/uebungen/typen';
+import { STUFEN_NAMEN, wortRunde, type Stufe, type WortSchritt } from '../../logic/woerter/dreistufen';
+import { KlingtFalsch } from '../meldungen/KlingtFalsch';
+import { LevelWahl } from './LevelWahl';
+import { FARBE, hauptknopf, knopf } from './stil';
+
+const stufenAnweisung: Readonly<Record<Stufe, string>> = {
+  1: 'Hör zu und schau das Bild an.',
+  2: 'Hör zu. Welches Bild ist es?',
+  3: 'Was ist das? Sag das Wort laut.',
+};
+
+/** One step. Nothing has to be read: the word is heard, the picture does the work; the word shows only on request. */
+function Schritt({
+  stufe,
+  wort,
+  optionen,
+  abspielen,
+  onErledigt,
+}: {
+  stufe: Stufe;
+  wort: Begriff;
+  optionen: readonly Begriff[];
+  abspielen: (text: string) => void;
+  onErledigt: () => void;
+}) {
+  const [text, setText] = useState(false);
+  const [falsch, setFalsch] = useState<readonly string[]>([]);
+  const [richtig, setRichtig] = useState(false);
+  const hoeren = (
+    <button type="button" style={{ ...hauptknopf, alignSelf: 'flex-start', fontSize: 24, padding: '16px 24px' }} onClick={() => abspielen(wort.sprechen)}>
+      🔊 {stufe === 3 ? 'Zum Vergleich anhören' : 'Anhören'}
+    </button>
+  );
+  const wortZeigen = (
+    <>
+      <button type="button" style={{ ...knopf, alignSelf: 'flex-start', padding: '8px 14px', fontSize: 17 }} aria-pressed={text} onClick={() => setText((t) => !t)}>
+        {text ? 'Wort verbergen' : 'Wort zeigen'}
+      </button>
+      {text && (
+        <p style={{ margin: 0, fontSize: 34, fontWeight: 700 }}>
+          {wort.en} <span style={{ color: FARBE.deutsch, fontSize: 26 }}>{wort.de}</span>
+        </p>
+      )}
+    </>
+  );
+  if (stufe === 2) {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <p style={{ margin: 0, fontSize: 22 }}>{stufenAnweisung[2]}</p>
+        {hoeren}
+        <div role="group" aria-label="Bilder zur Wahl" style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
+          {optionen.map((o) => {
+            const getroffen = richtig && o.en === wort.en;
+            return (
+              <button
+                key={o.en}
+                type="button"
+                aria-label={falsch.includes(o.en) ? 'falsches Bild' : 'Bild'}
+                disabled={richtig || falsch.includes(o.en)}
+                style={{
+                  ...knopf,
+                  fontSize: 96,
+                  lineHeight: 1,
+                  padding: '14px 22px',
+                  ...(getroffen ? { background: FARBE.gruenHell, outline: `4px solid ${FARBE.gruen}` } : {}),
+                  ...(falsch.includes(o.en) ? { opacity: 0.25 } : {}),
+                }}
+                onClick={() => {
+                  if (o.en === wort.en) {
+                    setRichtig(true);
+                    onErledigt();
+                  } else setFalsch((f) => [...f, o.en]);
+                }}
+              >
+                <span aria-hidden="true">{o.bild}</span>
+              </button>
+            );
+          })}
+        </div>
+        {richtig && (
+          <p role="status" style={{ margin: 0, fontSize: 26, fontWeight: 700, color: FARBE.gruen }}>
+            Richtig! 🎉 {wort.en} – {wort.de}
+          </p>
+        )}
+        {!richtig && falsch.length > 0 && (
+          <p role="status" style={{ margin: 0, fontSize: 22, fontWeight: 700, color: FARBE.fehler }}>
+            Nicht ganz. Hör noch einmal.
+          </p>
+        )}
+      </div>
+    );
+  }
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <p style={{ margin: 0, fontSize: 22 }}>{stufenAnweisung[stufe]}</p>
+      <div aria-hidden="true" style={{ fontSize: 140, lineHeight: 1 }}>
+        {wort.bild}
+      </div>
+      {hoeren}
+      {wortZeigen}
+    </div>
+  );
+}
+
+/**
+ * Wörter in drei Schritten: three words at a time, each seen and heard („Das ist …“), found by its picture
+ * („Zeig mir …“), then said by the child („Was ist das?“). One step after the other, each for the next child.
+ */
+export function WortRunde({
+  level,
+  levelNr,
+  levelNamen,
+  onLevel,
+  namen,
+  seed,
+  onNamen,
+  onNeu,
+}: {
+  level: BegriffeLevel;
+  levelNr: number;
+  levelNamen: readonly string[];
+  onLevel: (nr: number) => void;
+  namen: readonly string[];
+  seed: number;
+  onNamen: () => void;
+  onNeu: () => void;
+}) {
+  // -1 = the start (levels, who begins); schritte.length = the end.
+  const [index, setIndex] = useState(-1);
+  const [erledigt, setErledigt] = useState(false);
+  const [meldung, setMeldung] = useState<string | undefined>(vorlesenFehler());
+  const runde = useMemo(() => wortRunde(level, seed), [level, seed]);
+  const aktuell: WortSchritt | undefined = runde.schritte[index];
+  const abspielen = (text: string) => {
+    void vorlesen(text).then((r) => setMeldung(meldungZu(r, text)));
+  };
+  const gehe = (ziel: number) => {
+    anhalten();
+    setMeldung(undefined);
+    setErledigt(false);
+    setIndex(ziel);
+  };
+  const mehrLevel = levelNamen.length > 1;
+  const kopf = (
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+      <span style={{ display: 'flex', gap: 10, alignItems: 'center', color: FARBE.leise, fontSize: 16 }}>
+        {mehrLevel && index >= 0 && (
+          <button type="button" onClick={() => gehe(-1)} style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}>
+            Level {levelNr + 1}
+          </button>
+        )}
+        {aktuell ? `${index + 1} von ${runde.schritte.length}` : ''}
+      </span>
+      <button
+        type="button"
+        onClick={() => {
+          anhalten();
+          onNamen();
+        }}
+        style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}
+      >
+        Namen ändern
+      </button>
+    </div>
+  );
+  const hinweis = meldung && (
+    <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
+      {meldung}
+    </p>
+  );
+
+  if (!aktuell) {
+    const ende = index >= 0;
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
+        {kopf}
+        {ende ? <h2 style={{ margin: 0, fontSize: 34 }}>Geschafft! 🎉</h2> : <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />}
+        <p style={{ margin: 0, fontSize: 22 }}>{ende ? 'Alle sind drangekommen.' : <>Es fängt an: <strong>{namen[0]}</strong></>}</p>
+        {hinweis}
+        <KlingtFalsch />
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          {ende ? (
+            <>
+              {levelNr < levelNamen.length - 1 && (
+                <button type="button" style={hauptknopf} onClick={() => onLevel(levelNr + 1)}>
+                  Nächstes Level ▶
+                </button>
+              )}
+              <button
+                type="button"
+                style={levelNr < levelNamen.length - 1 ? knopf : hauptknopf}
+                onClick={() => {
+                  onNeu();
+                  gehe(-1);
+                }}
+              >
+                Neue Wörter ▶
+              </button>
+            </>
+          ) : (
+            <button type="button" style={hauptknopf} onClick={() => gehe(0)}>
+              Los ▶
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  const wort = runde.woerter[aktuell.wort] as Begriff;
+  const optionen = aktuell.optionen.map((i) => runde.woerter[i] as Begriff);
+  const bereit = erledigt || aktuell.stufe !== 2;
+  const fertig = index === runde.schritte.length - 1;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
+      {kopf}
+      <h2 style={{ margin: 0, fontSize: 30 }}>
+        {aktuell.stufe} · {STUFEN_NAMEN[aktuell.stufe]}
+      </h2>
+      <Schritt key={index} stufe={aktuell.stufe} wort={wort} optionen={optionen} abspielen={abspielen} onErledigt={() => setErledigt(true)} />
+      {hinweis}
+      <KlingtFalsch />
+      <div
+        role="status"
+        style={{ alignSelf: 'flex-start', background: FARBE.gruenHell, color: FARBE.gruen, borderRadius: 999, padding: '8px 18px', fontSize: 24 }}
+      >
+        Jetzt {level.verb}: <strong>{sprecher(namen, index)}</strong>
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <button
+          type="button"
+          style={{ ...hauptknopf, opacity: bereit ? 1 : 0.4 }}
+          disabled={!bereit}
+          onClick={() => gehe(fertig ? runde.schritte.length : weiter(index, runde.schritte.length, 1))}
+        >
+          {!bereit ? 'Erst das Bild wählen' : fertig ? 'Fertig ✓' : `Weiter: ${sprecher(namen, index + 1) ?? ''} ▶`}
+        </button>
+      </div>
+    </div>
+  );
+}
