@@ -281,6 +281,62 @@ async function uebungen(engine, pruefe) {
   pruefe('Gespräch: wer dran ist, steht unten über „Weiter“ – beide immer zu sehen', dranSichtbar);
   await zurueck();
 
+  // Zahlen und Preise: coins are dragged onto the tray (a short tap lays one too), the amount is heard, never shown first.
+  await oeffne('Zahlen und Preise · Rechnen');
+  await level(1);
+  await los();
+  tonPruefen('Preise: Betrag anhören', await anhoeren('🔊 Betrag anhören', 0));
+  const pfund = page.getByRole('button', { name: '1 Pfund Münze' });
+  const tablett = page.getByRole('group', { name: 'Tablett' });
+  const ziehe = async (von, nach) => {
+    const a = await von.boundingBox();
+    const b = await nach.boundingBox();
+    await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 8 });
+    await page.mouse.up();
+  };
+  pruefe('Preise: ohne Münze steht 0 auf dem Tablett', await page.getByText('Auf dem Tablett: 0p').isVisible());
+  await ziehe(pfund, tablett);
+  pruefe('Preise: eine Münze auf das Tablett gezogen', await page.getByText('Auf dem Tablett: £1.00').isVisible());
+  await ziehe(pfund, page.getByText('Preise', { exact: false }).first()); // dropped beside the tray: nothing is laid
+  pruefe('Preise: neben dem Tablett losgelassen legt nichts', await page.getByText('Auf dem Tablett: £1.00').isVisible());
+  await pfund.click();
+  pruefe('Preise: ein kurzes Antippen legt auch eine Münze (wer nicht ziehen kann)', await page.getByText('Auf dem Tablett: £2.00').isVisible());
+  await page.getByRole('button', { name: 'Leeren' }).click();
+  pruefe('Preise: Leeren räumt das Tablett', await page.getByText('Auf dem Tablett: 0p').isVisible());
+  let richtig = false;
+  for (let i = 0; i < 11 && !richtig; i += 1) {
+    await pfund.click();
+    await page.getByRole('button', { name: 'Prüfen' }).click();
+    richtig = await page.getByText(/^Richtig! 🎉/).isVisible();
+  }
+  pruefe('Preise: mit Pfund-Münzen ist der Betrag zu legen, die Zahl erscheint erst nach „Prüfen“', richtig);
+  pruefe('Preise: erst nach „Richtig“ geht es weiter', await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).isEnabled());
+  await zurueck();
+
+  await oeffne('Zahlen und Preise · Rechnen');
+  await page.getByRole('button', { name: 'Level 1' }).click().catch(() => undefined);
+  await level(5);
+  await los();
+  const wahl = page.getByRole('group', { name: 'Zahlen zur Wahl' }).getByRole('button');
+  pruefe('Preise Level 5: drei Zahlen zur Wahl', (await wahl.count()) === 3);
+  let gefunden = false;
+  for (let i = 0; i < 3 && !gefunden; i += 1) {
+    await wahl.nth(i).click();
+    gefunden = await page.getByText(/^Richtig! 🎉/).isVisible();
+  }
+  pruefe('Preise Level 5: die richtige Zahl wird erkannt', gefunden);
+  await zurueck();
+
+  await oeffne('Zahlen und Preise · Rechnen');
+  await page.getByRole('button', { name: 'Level 5' }).click().catch(() => undefined);
+  await level(6);
+  await los();
+  pruefe('Preise Level 6: Preisschild zum Sagen, „Weiter“ gleich frei',
+    (await page.getByLabel('Preisschild').isVisible()) && (await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).isEnabled()));
+  await zurueck();
+
   await oeffne('Erklären · Sprechen');
   await level(1);
   await los();

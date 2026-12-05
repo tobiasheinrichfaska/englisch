@@ -7,7 +7,7 @@ import pytest
 
 from build import APP_MENU, load_app_inhalte, load_documents, load_geschichten, load_vocab_store
 from src.logic.app_export import (ALLEIN_GESPROCHEN, RECHENARTEN, app_daten, dialogkarte, gespraech_daten, schreib_daten, erklaerkarte, geschichte_daten, level_zeilen,
-                                  rechenaufgaben, rechenkarte, satz_text, satzzeile, sprech_text, sprechtexte, validate_menu, verbkarte,
+                                  preis_sprechen, preisaufgaben, rechenaufgaben, rechenkarte, satz_text, satzzeile, sprech_text, sprechtexte, validate_menu, verbkarte,
                                   verboten_anzahl, vokabelkarte, wort_text, zahlwort, zeitformenkarte)
 
 VOCAB = load_vocab_store()
@@ -128,7 +128,7 @@ def test_ids_must_be_simple_and_unique():
 def test_unknown_kind_is_reported():
     assert validate_menu(menu_mit({"id": "x", "name": "X", "art": "quiz"}), DOCS) == [
         "app exercise 'x': 'art' is one of lesen, rechnen, vokabeln, verben, erklaeren, zeitformen, wortliste, "
-        "satzliste, dialog, schreiben, gespraech"]
+        "satzliste, dialog, schreiben, gespraech, preise"]
 
 
 def test_menu_needs_title_and_areas():
@@ -176,7 +176,8 @@ def test_real_exercises_climb_in_gentle_levels():
     # New levels only at the end — a device remembers its
     # level by number, so the old numbers keep their meaning.
     assert anzahl == {"geschichten": 8, "zeitformen": 9, "schreiben": 3, "gefuehle": 9, "gespraeche": 10, "erklaeren": 7,
-                      "plus": 10, "minus": 10, "einmaleins": 8, "geteilt": 8, "basis": 14, "verben": 5}
+                      "plus": 10, "minus": 10, "einmaleins": 8, "geteilt": 8, "basis": 14, "verben": 5,
+                      "preise": 6}
     for level in alle_level(daten()):
         assert level["name"] and level["verb"]
 
@@ -204,6 +205,8 @@ FESTE_LEVEL = {
               "Start, Satz, Schule, Zuhause: Deutsch → Englisch"],
     "verben": ["Die 10 wichtigsten – alle drei Formen sehen", "Die 10 wichtigsten – eine Form gegeben", "25 Verben – eine Form gegeben",
                "Alle 70 – eine Form gegeben", "Alle 70 – nur Deutsch gegeben"],
+    "preise": ["Pfund legen", "Pence legen", "Pfund und Pence legen", "Pfund und Pence antippen", "Welche Zahl ist es?",
+               "Preis selbst sagen"],
 }
 
 
@@ -345,6 +348,8 @@ def test_real_arithmetic_levels_get_harder_and_stay_whole():
 
 def test_every_card_has_rows_with_word_pairs_and_only_known_hiding():
     for level in alle_level(daten()):
+        if level["art"] == "muenzen":
+            continue  # its „rows“ are only what is said for an amount (checked with the coin levels)
         for zeile in level_zeilen(level):
             assert zeile["tokens"] and all(t["en"] and t["de"] for t in zeile["tokens"])
             assert {t.get("verdeckt") for t in zeile["tokens"]} <= {None, "en", "de", "beide"}
@@ -1083,3 +1088,71 @@ def test_a_word_that_is_not_an_object_is_reported():
     vocab = {**VOCAB, "ESSEN": {**VOCAB["ESSEN"], "items": ["bread"]}}
     assert validate_menu(MENU, DOCS, vocab, INHALTE, GESCHICHTEN) == [
         "vocabulary set 'ESSEN', entry 1: needs 'emoji', 'en' and 'de'"]
+
+
+# --- Zahlen und Preise (coins) ---
+
+PREIS = {"modus": "ziehen", "muenzen": [100, 200], "von": 100, "bis": 500, "schritt": 100}
+
+
+@pytest.mark.parametrize("pence,text", [
+    (5, "five pence"), (50, "fifty pence"), (100, "one pound"), (105, "one pound five"), (200, "two pounds"),
+    (250, "two pounds fifty"), (995, "nine pounds ninety-five"), (110, "one pound ten"),
+])
+def test_price_is_spoken_the_british_way(pence, text):
+    assert preis_sprechen(pence) == text
+
+
+def test_price_tasks_run_from_to_in_steps_with_what_is_spoken():
+    assert preisaufgaben(PREIS) == [{"betrag": b, "sprechen": preis_sprechen(b)} for b in (100, 200, 300, 400, 500)]
+
+
+def preis_menu(**stufe):
+    return menu_mit({"id": "p", "name": "Preise", "art": "preise", "anzahl": 3, "level": [{"name": "L", **PREIS, **stufe}]})
+
+
+def preis_level(**stufe):
+    return erste(preis_menu(**stufe))["level"][0]
+
+
+def test_price_level_holds_coins_mode_and_tasks_and_no_cards():
+    level = preis_level()
+    assert level["art"] == "muenzen" and level["verb"] == "legt" and level["modus"] == "ziehen"
+    assert level["muenzen"] == [100, 200] and level["anzahl"] == 3
+    assert [a["betrag"] for a in level["aufgaben"]] == [100, 200, 300, 400, 500]
+    assert "karten" not in level
+
+
+def test_price_modes_without_coins_have_their_own_verbs():
+    assert preis_level(modus="zahl")["verb"] == "wählt" and preis_level(modus="sagen")["verb"] == "sagt"
+
+
+@pytest.mark.parametrize("stufe,fehler", [
+    ({"modus": "werfen"}, "'modus' is one of"),
+    ({"muenzen": [3]}, "'muenzen' lists coins"),
+    ({"muenzen": []}, "'muenzen' lists coins"),
+    ({"von": 3}, "'von', 'bis' and 'schritt'"),
+    ({"von": 600}, "'von', 'bis' and 'schritt'"),
+    ({"schritt": 7}, "'von', 'bis' and 'schritt'"),
+    ({"muenzen": [200], "von": 100}, "cannot be paid with these coins"),
+    ({"muenzen": [5, 10], "von": 110, "bis": 120, "schritt": 5}, ""),
+])
+def test_price_faults_are_reported(stufe, fehler):
+    meldungen = validate_menu(preis_menu(**stufe), DOCS, VOCAB, INHALTE)
+    if fehler:
+        assert any(fehler in m for m in meldungen), meldungen
+    else:
+        assert meldungen == []
+
+
+def test_price_texts_are_read_aloud_so_they_get_their_mp3():
+    texte = sprechtexte(app_daten(preis_menu(), DOCS, VOCAB, INHALTE))
+    assert "two pounds" in texte and "five pounds" in texte
+    assert level_zeilen(preis_level()) == [{"tokens": [], "sprechen": preis_sprechen(b)} for b in (100, 200, 300, 400, 500)]
+
+
+def test_real_prices_climb_from_laying_to_saying_and_every_amount_is_paid_with_its_coins():
+    levels = uebung_mit("preise")["level"]
+    assert [lv["modus"] for lv in levels] == ["ziehen", "ziehen", "ziehen", "tippen", "zahl", "sagen"]
+    assert all(lv["art"] == "muenzen" for lv in levels)
+    assert all(a["sprechen"] == preis_sprechen(a["betrag"]) for lv in levels for a in lv["aufgaben"])

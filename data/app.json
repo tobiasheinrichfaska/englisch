@@ -96,7 +96,18 @@
         { "id": "plus", "name": "Plus", "art": "rechnen", "rechenart": "plus", "anzahl": 10, "level": "plus-minus" },
         { "id": "minus", "name": "Minus", "art": "rechnen", "rechenart": "minus", "anzahl": 10, "level": "plus-minus" },
         { "id": "einmaleins", "name": "Mal", "art": "rechnen", "rechenart": "mal", "anzahl": 10, "level": "mal-geteilt" },
-        { "id": "geteilt", "name": "Geteilt", "art": "rechnen", "rechenart": "geteilt", "anzahl": 10, "level": "mal-geteilt" }
+        { "id": "geteilt", "name": "Geteilt", "art": "rechnen", "rechenart": "geteilt", "anzahl": 10, "level": "mal-geteilt" },
+        {
+          "id": "preise", "name": "Zahlen und Preise", "art": "preise", "anzahl": 8,
+          "level": [
+            { "name": "Pfund legen", "modus": "ziehen", "muenzen": [100, 200], "von": 100, "bis": 1000, "schritt": 100 },
+            { "name": "Pence legen", "modus": "ziehen", "muenzen": [5, 10, 20, 50], "von": 10, "bis": 95, "schritt": 5 },
+            { "name": "Pfund und Pence legen", "modus": "ziehen", "muenzen": [5, 10, 20, 50, 100, 200], "von": 105, "bis": 495, "schritt": 5 },
+            { "name": "Pfund und Pence antippen", "modus": "tippen", "muenzen": [5, 10, 20, 50, 100, 200], "von": 105, "bis": 995, "schritt": 5 },
+            { "name": "Welche Zahl ist es?", "modus": "zahl", "von": 5, "bis": 995, "schritt": 5 },
+            { "name": "Preis selbst sagen", "modus": "sagen", "von": 5, "bis": 995, "schritt": 5 }
+          ]
+        }
       ]
     },
     {
