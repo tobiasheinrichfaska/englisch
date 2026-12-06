@@ -168,7 +168,8 @@ export function freierName(stand: Stand, name: string, geraet: Geraet): string {
  * The names stored on a device (when it joins, and when „Namen ändern“ changes them there): afterwards exactly
  * these children sit at it. A child of that name already at it stays; one without a device sits down there;
  * a name another device has comes as „Mia (iPad 2)“ for the host to rename; the device's other children leave
- * it (they stay in the lesson, without a device). Never at the teacher's device. A name that breaks the rules
+ * it (without a task they leave the lesson, so a renamed child leaves no orphan; one in a task stays, without
+ * a device). Never at the teacher's device. A name that breaks the rules
  * (too long, invisible characters) refuses the whole list.
  */
 export function namenAmGeraet(stand: Stand, geraetId: string, namen: readonly string[]): Ergebnis {
@@ -200,6 +201,14 @@ export function namenAmGeraet(stand: Stand, geraetId: string, namen: readonly st
     if (neu) bleiben.add(neu.id);
   }
   const gehen = kinderAn(s, geraetId).filter((k) => !bleiben.has(k.id));
-  if (gehen.length > 0) s = geaendert(s, { sitzt: sitzOhne(s.sitzt, (k) => gehen.some((x) => x.id === k)) });
+  if (gehen.length > 0) {
+    const weg = (k: string) => gehen.some((x) => x.id === k);
+    // A leaver in no task is dropped (a rename would leave an orphan that fills the cap); one in a task stays.
+    const loeschen = new Set(gehen.filter((k) => !aufgabeDesKindes(s, k.id)).map((k) => k.id));
+    s = geaendert(s, {
+      kinder: s.kinder.filter((k) => !loeschen.has(k.id)),
+      sitzt: sitzOhne(s.sitzt, weg),
+    });
+  }
   return ja(s === stand ? stand : { ...s, version: stand.version + 1 });
 }
