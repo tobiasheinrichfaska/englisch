@@ -25,7 +25,7 @@ import {
 import { geraetDazu, geraeteDerAufgabe, geraetWeg, keinPlatz, kinderAn, neueAufgabeId, stundeNeu, uebungBeenden, uebungStarten, type Ergebnis } from '../../logic/stunde/stunde';
 import { verbindungLesen, verbindungText, type Verbindungsnachricht } from '../../logic/stunde/verbindung';
 import { ortszeit, probeDazu, versatz, VORLAUF_MS, type Probe } from '../../logic/stunde/uhr';
-import { anmeldung, MAX_IPADS, namenSenden, wiederkehrer, type Ausweis } from '../../logic/stunde/wieder';
+import { anmeldung, anspruchPruefen, MAX_IPADS, namenSenden, wiederkehrer, type Ausweis } from '../../logic/stunde/wieder';
 import { BEENDEN_SPERRE_MS, meldungZu } from '../../logic/stunde/anzeige';
 import type { AppDaten } from '../../logic/uebungen/typen';
 import { Kontext, type Sitzung, type StundeApi, type Verbunden } from './stunde';
@@ -198,7 +198,11 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
             kanal.schliessen();
             return undefined;
           }
-          const zurueck = wiederkehrer(s.stand, platzFuer ? { id: platzFuer, kennung: s.stand.kennung } : anspruch);
+          const zurueck = wiederkehrer(s.stand, platzFuer
+              ? { id: platzFuer, kennung: s.stand.kennung }
+              : // A bare claim must come from the iPad the host knows for that id (else it joins as a new iPad).
+                anspruchPruefen(anspruch, anspruch.id ? wieder.identitaet(anspruch.id) : undefined, kanal.gegenueber),
+          );
           if (platzFuer && !zurueck) {
             kanal.schliessen(); // its iPad was taken out of the lesson meanwhile
             return undefined;

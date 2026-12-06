@@ -5,7 +5,7 @@
 // the host also keeps each iPad's identity (logic/netz/identitaet.ts), and an iPad keeps the
 // standing place the host sent it (`Rueckweg`): with it the iPad comes back by itself, without any code.
 // Pure: what is stored is read strictly, old entries are dropped.
-import { identitaetLesen, identitaetText, type Identitaet } from '../netz/identitaet';
+import { gleicheIdentitaet, identitaetLesen, identitaetText, type Identitaet } from '../netz/identitaet';
 import { hostNachrichtLesen, standText } from './nachrichten';
 import { ganzeZahl, istKennung, type Geraet, type Stand } from './stunde';
 import { istPlatzCode, type Verbindungsnachricht } from './verbindung';
@@ -139,4 +139,18 @@ export function wiederkehrer(stand: Stand, anspruch: { readonly id?: string | un
   if (!id || kennung !== stand.kennung) return undefined;
   const [, ...andere] = stand.geraete;
   return andere.find((g) => g.id === id);
+}
+
+/**
+ * A bare claim of a seat (a join by invitation, no standing place) counts only for an iPad that proves to be the
+ * one the host knows for that id: its stored identity is missing (host reloaded, first join) or equals the joining
+ * channel's. Else the claim is dropped and the joiner becomes a new iPad — the real one stays untouched.
+ */
+export function anspruchPruefen<T extends { readonly id?: string | undefined }>(
+  anspruch: T,
+  bekannt: Identitaet | undefined,
+  gegenueber: Identitaet | undefined,
+): T | Record<string, never> {
+  if (!bekannt) return anspruch;
+  return gegenueber && gleicheIdentitaet(bekannt, gegenueber) ? anspruch : {};
 }
