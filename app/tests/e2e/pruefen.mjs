@@ -671,6 +671,10 @@ async function verbindung(engine, pruefe) {
     await gastgeber.getByText(/Verbunden mit iPad 1 ✓/).waitFor({ timeout: 20000 });
     await ipad.getByText(/Verbunden mit Lehrergerät ✓/).waitFor({ timeout: 20000 });
     await ipad.getByText('Dieses Gerät heißt jetzt „iPad 1“.').waitFor({ timeout: 5000 });
+    // Joining uses the invitation up (the #fragment goes) but must keep the page entry's state, else a reload
+    // boots the wheel on that entry and the first system back does nothing.
+    const beigetreten = await ipad.evaluate(() => ({ app: history.state?.app, hash: location.hash }));
+    pruefe('Beitritt per Link: das Fragment ist weg, der Seiteneintrag behält seinen Zustand', beigetreten.hash === '' && beigetreten.app === 'seite', JSON.stringify(beigetreten));
     await gastgeber.getByRole('button', { name: 'Ping senden' }).click();
     await gastgeber.getByText(/Antwort auf Ping 1 nach \d+ ms/).waitFor({ timeout: 5000 });
     pruefe('Verbindung ohne Server: verbunden, Name vom Lehrergerät, Ping zurück', true, (await gastgeber.getByTestId('netz-log').textContent()) ?? '');

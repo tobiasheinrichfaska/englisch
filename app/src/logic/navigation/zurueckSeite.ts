@@ -56,3 +56,31 @@ export function seiteneintragBeimStart(state: unknown, hash: string): 'nichts' |
 export function vorwaertsAufSeitenEintrag(state: unknown, seiteOffen: boolean): 'nichts' | 'zurueck' {
   return !seiteOffen && istSeitenzustand(state) ? 'zurueck' : 'nichts';
 }
+
+/** The part of window the invitation fragment is taken off: the address and the history. */
+export interface Verlaufsfenster {
+  readonly location: { readonly hash: string; readonly pathname: string; readonly search: string };
+  readonly history: { readonly state: unknown; replaceState(state: unknown, unused: string, url: string): void };
+}
+
+/**
+ * Takes a used-up invitation fragment (#s=…) off the address of the current entry. The entry's state stays: it
+ * may be the {app:'seite'} of the open page, and without it a reload or a forward onto the entry would boot at
+ * the wheel above a landing entry (see seiteneintragBeimStart). True when a fragment was there.
+ */
+export function fragmentAbraeumen(fenster: Verlaufsfenster): boolean {
+  if (!fenster.location.hash) return false;
+  fenster.history.replaceState(fenster.history.state, '', fenster.location.pathname + fenster.location.search);
+  return true;
+}
+
+/**
+ * Pushes the entry of a page ({app:'seite'}). An invitation fragment stays on the new entry (a reload of the page
+ * opens it again) but goes off the entry below: a reload of the used-up page steps back onto that one
+ * (seiteneintragBeimStart), and it must not open the invitation a second time.
+ */
+export function seiteneintragAnlegen(fenster: Verlaufsfenster & { readonly history: { pushState(state: unknown, unused: string, url: string): void } }): void {
+  const adresse = fenster.location.pathname + fenster.location.search + fenster.location.hash;
+  fragmentAbraeumen(fenster);
+  fenster.history.pushState({ app: 'seite' }, '', adresse);
+}
