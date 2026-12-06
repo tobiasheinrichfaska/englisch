@@ -1,6 +1,6 @@
 import type { Token } from '../../logic/uebungen/typen';
 import type { WortZustand } from '../../logic/uebungen/runde';
-import { FARBE } from './stil';
+import { FARBE, ZIEL } from './stil';
 
 /**
  * A row word by word: the English word big and tappable (it is read aloud), under it its German word
@@ -30,7 +30,7 @@ export function Satz({
       style={{
         display: 'flex',
         flexWrap: 'wrap',
-        columnGap: liste ? 10 : '0.35em',
+        columnGap: liste ? 10 : 14,
         rowGap: liste ? 10 : 10,
         alignItems: 'flex-start',
       }}
@@ -43,8 +43,10 @@ export function Satz({
               borderRadius: 12,
               padding: '6px 12px',
               background: verboten ? FARBE.fehlerHell : '#fff',
+              minWidth: ZIEL,
+              minHeight: ZIEL,
             }
-          : { border: 'none', padding: '2px 0', background: 'none' };
+          : { border: 'none', padding: '2px 0', background: 'none', minWidth: ZIEL, minHeight: ZIEL };
         return (
           <div key={t} style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
           <button

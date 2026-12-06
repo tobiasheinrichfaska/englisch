@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { levelLaden, levelSpeichern } from '../../io/level';
 import { ortSetzen } from '../../io/vorlesen';
 import { losGehts, namenAendern, namenGeaendert, seiteStart, seitenAnsicht } from '../../logic/uebungen/seite';
@@ -42,6 +42,15 @@ export function UebungSeite({
   if (nachgefuehrt !== seite) setSeite(nachgefuehrt);
   const ansicht = seitenAnsicht(nachgefuehrt, namen.length);
   const levelNamen = uebung.level.map((l) => l.name);
+  // „Los geht's“ closes the names page, which holds the focus: it goes to the round (unless the round took it already).
+  const rundeRef = useRef<HTMLDivElement>(null);
+  const warNamen = useRef(ansicht.namen);
+  useEffect(() => {
+    if (warNamen.current && !ansicht.namen && (!document.activeElement || document.activeElement === document.body)) {
+      rundeRef.current?.focus({ preventScroll: true });
+    }
+    warNamen.current = ansicht.namen;
+  }, [ansicht.namen]);
   const waehleLevel = (neu: number) => {
     setNr(neu);
     levelSpeichern(uebung.id, neu);
@@ -55,7 +64,7 @@ export function UebungSeite({
         <Teilnehmer uebung={uebung.name} namen={namen} onNamen={onNamen} onLos={() => setSeite(losGehts())} hinweis={hinweis} />
       )}
       {ansicht.runde && level && (
-        <div hidden={ansicht.namen}>
+        <div ref={rundeRef} tabIndex={-1} hidden={ansicht.namen} style={{ outline: 'none' }}>
           {level.art === 'schreiben' ? (
             <SchreibRunde
               key={nr}

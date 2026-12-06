@@ -1,5 +1,6 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import type { Knoten } from '../../logic/navigation/baum';
+import { ZIEL } from '../uebungen/stil';
 import { OHNE_KASTEN, flaechen, useDunkel, useWenigBewegung } from './farben';
 
 const ohneRahmen: CSSProperties = {
@@ -9,6 +10,9 @@ const ohneRahmen: CSSProperties = {
   color: 'inherit',
   padding: '6px 4px',
   cursor: 'pointer',
+  // A step of the way is a tap target for a child (iPad): 44 px high, the text centred in it.
+  minHeight: ZIEL,
+  minWidth: ZIEL,
 };
 
 /**
@@ -81,7 +85,7 @@ export function Rahmen({
                   {k.name}
                 </button>
               ) : (
-                <strong style={{ padding: '6px 4px' }}>{k.name}</strong>
+                <strong style={{ padding: '6px 4px', minHeight: ZIEL, display: 'inline-flex', alignItems: 'center' }}>{k.name}</strong>
               )}
             </span>
           ))}

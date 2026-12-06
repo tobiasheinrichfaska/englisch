@@ -3,7 +3,7 @@ import { meldungSpeichern } from '../../io/meldungen';
 import { beimAbspielen, type Gespielt } from '../../io/vorlesen';
 import { EIGENES, gesperrt, type Meldung } from '../../logic/meldungen/meldungen';
 import { Kontext } from '../stunde/stunde';
-import { FARBE, knopf } from '../uebungen/stil';
+import { FARBE, klein } from '../uebungen/stil';
 
 /** How long „Klingt falsch?“ stays after a clip started to sound. */
 const OFFEN_MS = 20000;
@@ -52,7 +52,7 @@ export function KlingtFalsch() {
     <button
       type="button"
       onClick={melden}
-      style={{ ...knopf, alignSelf: 'flex-start', padding: '6px 12px', fontSize: 15, fontWeight: 600, color: FARBE.leise }}
+      style={{ ...klein, alignSelf: 'flex-start', fontSize: 15, fontWeight: 600, color: FARBE.leise }}
       aria-label={`Aussprache von „${zuletzt.text}“ melden`}
     >
       ⚑ Klingt falsch?

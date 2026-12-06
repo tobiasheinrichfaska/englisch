@@ -304,6 +304,8 @@ export function MuenzRunde({
   const aufgaben = useMemo(() => aufgabenFuerRunde(level, seed), [level, seed]);
   const aufgabe = aufgaben[index];
   const endeUeberschrift = useFokusBei<HTMLHeadingElement>(!aufgabe && index >= 0);
+  // The pressed button of the end page (or of the names page) is gone: focus goes to „Los ▶“ of the start page.
+  const losKnopf = useFokusBei<HTMLButtonElement>(!aufgabe && index < 0);
   const abspielen = (text: string) => {
     void vorlesen(text).then((r) => setMeldung(meldungZu(r, text)));
   };
@@ -369,7 +371,7 @@ export function MuenzRunde({
               </button>
             </>
           ) : (
-            <button type="button" style={hauptknopf} onClick={() => gehe(0)}>
+            <button ref={losKnopf} type="button" style={hauptknopf} onClick={() => gehe(0)}>
               Los ▶
             </button>
           )}

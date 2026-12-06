@@ -2,11 +2,12 @@ import { useId, useState } from 'react';
 import { rundenLevel, zuhoerenVoreingestellt } from '../../logic/stunde/ablauf';
 import { ausgewaehlt, reiheFuer, type Modus } from '../../logic/stunde/stunde';
 import type { AppDaten } from '../../logic/uebungen/typen';
-import { FARBE, hauptknopf } from '../uebungen/stil';
+import { FARBE, hauptknopf, ZIEL } from '../uebungen/stil';
 import { useStunde } from './stunde';
 
-const feld = { fontSize: 18, padding: 8, borderRadius: 10, border: `2px solid ${FARBE.rand}`, maxWidth: '100%' };
-const wahl = { display: 'flex', gap: 10, alignItems: 'center', fontSize: 18 } as const;
+const feld = { fontSize: 18, minHeight: ZIEL, padding: 8, borderRadius: 10, border: `2px solid ${FARBE.rand}`, maxWidth: '100%' };
+/** A tick box or radio with its text: the whole label is the tap area, 44 px high. */
+const wahl = { display: 'flex', gap: 10, alignItems: 'center', fontSize: 18, minHeight: ZIEL } as const;
 
 /**
  * The host gives a task to the children ticked in „Geräte und Kinder“: exercise, level and „Erst zuhören“

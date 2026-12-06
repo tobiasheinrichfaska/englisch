@@ -102,6 +102,8 @@ export function SchreibRunde({
   // The pressed button is gone with its page: focus goes to the end heading, and to the safe „Nein“ of the question.
   const endeUeberschrift = useFokusBei<HTMLHeadingElement>(phase === 'ende');
   const neinRef = useRef<HTMLButtonElement>(null);
+  // After „Ja, Geschichte löschen“ the pressed button and „Nein“ are gone: focus goes to the main button („Los ▶“).
+  const losKnopf = useFokusBei<HTMLButtonElement>(phase !== 'schreiben' && stand.eintraege.length === 0);
   useEffect(() => {
     if (loeschen) neinRef.current?.focus({ preventScroll: true });
   }, [loeschen]);
@@ -198,7 +200,7 @@ export function SchreibRunde({
         </p>
         {hinweis}
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          <button type="button" style={hauptknopf} onClick={() => gehe('schreiben')}>
+          <button ref={losKnopf} type="button" style={hauptknopf} onClick={() => gehe('schreiben')}>
             {stand.eintraege.length > 0 ? 'Weiterschreiben ▶' : 'Los ▶'}
           </button>
           {stand.eintraege.length > 0 && neuKnopf}

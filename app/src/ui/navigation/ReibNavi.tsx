@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useZurueckGeste } from './useZurueckGeste';
+import { ZIEL } from '../uebungen/stil';
 import { hintergrundradAn, verhaeltnis, zahnradzug } from '../../logic/navigation/getriebe';
 import { entfalten, sanft } from '../../logic/navigation/rad';
 import {
@@ -557,6 +558,7 @@ function Nachbarn({
         color: k ? f.text : 'transparent',
         fontSize: 14,
         padding: '6px 4px',
+        minHeight: ZIEL,
         textAlign: rechts ? 'right' : 'left',
         flex: 1,
         minWidth: 0,
