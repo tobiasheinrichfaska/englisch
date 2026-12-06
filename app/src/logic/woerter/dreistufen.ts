@@ -37,9 +37,23 @@ function mischen<T>(liste: readonly T[], r: () => number): T[] {
  */
 export function wortGruppen(level: BegriffeLevel, seed: number): Begriff[][] {
   const r = zufall(seed);
-  const rest = mischen(level.begriffe, r);
-  const gruppen: Begriff[][] = [];
   const gruppenZahl = Math.floor((level.anzahl ?? 3) / 3);
+  let beste: Begriff[][] = [];
+  // A greedy pass in one shuffled order can strand the only valid triple (a word taken early may block the others),
+  // so it is tried again in other orders; the first pass is the same as before, so good levels do not change.
+  for (let versuch = 0; versuch < MAX_VERSUCHE; versuch++) {
+    const gruppen = gierig(mischen(level.begriffe, r), gruppenZahl);
+    if (gruppen.length > beste.length) beste = gruppen;
+    if (beste.length >= gruppenZahl) break;
+  }
+  return beste;
+}
+
+const MAX_VERSUCHE = 60;
+
+/** Groups of three that differ in picture and word, taken greedily in the given order (a word that fits no group stays for the next one). */
+function gierig(rest: Begriff[], gruppenZahl: number): Begriff[][] {
+  const gruppen: Begriff[][] = [];
   while (gruppen.length < gruppenZahl) {
     const gruppe: Begriff[] = [];
     for (let i = 0; i < rest.length && gruppe.length < 3; ) {

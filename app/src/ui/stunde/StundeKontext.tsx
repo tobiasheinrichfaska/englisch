@@ -27,6 +27,7 @@ import { geraetDazu, geraeteDerAufgabe, geraetWeg, keinPlatz, kinderAn, neueAufg
 import { verbindungLesen, verbindungText, type Verbindungsnachricht } from '../../logic/stunde/verbindung';
 import { ortszeit, probeDazu, versatz, VORLAUF_MS, type Probe } from '../../logic/stunde/uhr';
 import { ANMELDE_MS, eimerNehmen, eimerNeu } from '../../logic/stunde/drossel';
+import { anAlle, endeSenden, nachholen } from '../../logic/stunde/nachholen';
 import { anmeldung, anspruchPruefen, MAX_IPADS, namenSenden, nachNeustart, wiederkehrer, type Ausweis } from '../../logic/stunde/wieder';
 import { BEENDEN_SPERRE_MS, meldungZu } from '../../logic/stunde/anzeige';
 import type { AppDaten } from '../../logic/uebungen/typen';
@@ -86,6 +87,8 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
   const ausweisRef = useRef<Ausweis | undefined>(start.ausweis);
   const kanaele = useRef(new Map<string, Kanal>());
   const gesendet = useRef(new Map<string, number>());
+  /** iPads whose last send was skipped (full buffer): they get the current state when they next speak (nachholen.ts). */
+  const verpasst = useRef(new Set<string>());
   const zaehler = useRef(start.zaehler);
   const [naechste, setNaechste] = useState(start.zaehler + 1);
   const [ansicht, setAnsicht] = useState<string>();
@@ -130,7 +133,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
     const geraetAendern = (id: string, f: (v: Verbunden) => Verbunden) => setVerbunden((alle) => alle.map((v) => (v.id === id ? f(v) : v)));
     const protokoll = (id: string, zeile: string) => geraetAendern(id, (v) => ({ ...v, log: [zeile, ...v.log].slice(0, 6) }));
     const rundsenden = (text: string) => {
-      for (const k of kanaele.current.values()) k.senden(text);
+      anAlle(kanaele.current, text, verpasst.current);
     };
     /** The host's state changed: keep it and send it to every device. False when it was refused. */
     const neuerStand = (r: Ergebnis): boolean => {
@@ -223,6 +226,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
           }
           if (!zurueck) zaehlerSetzen(zaehler.current + 1);
           const geraet = zurueck ?? { id: `ipad-${zaehler.current}`, name: `iPad ${zaehler.current}` };
+          verpasst.current.delete(geraet.id); // a new connection is caught up below
           const vorher = kanaele.current.get(geraet.id);
           kanaele.current.set(geraet.id, kanal);
           vorher?.schliessen(); // its old connection: only the new one counts (beiEnde below)
@@ -252,6 +256,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
           }
           const eigene = id;
           if (kanaele.current.get(eigene) !== kanal) return; // replaced by a newer connection of the same iPad
+          nachholen(kanal, eigene, verpasst.current, () => (sitzungRef.current?.rolle === 'gastgeber' ? standText(sitzungRef.current.stand) : undefined));
           if (v) {
             if (v.t === 'uhr') kanal.senden(verbindungText({ t: 'zeit', a: v.a, b: Date.now() }));
             // „Klingt falsch?“ on an iPad: kept here under the iPad's name (never the name the iPad gives itself).
@@ -420,6 +425,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
         if (s?.rolle !== 'gastgeber') return;
         const kanal = kanaele.current.get(geraetId);
         kanaele.current.delete(geraetId);
+        verpasst.current.delete(geraetId);
         kanal?.schliessen();
         wieder.entfernen(geraetId);
         setVerbunden((alle) => alle.filter((v) => v.id !== geraetId));
@@ -429,7 +435,8 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
         if (sitzungRef.current?.rolle !== 'gastgeber') return;
         const alle = [...kanaele.current.values()];
         kanaele.current.clear();
-        for (const k of alle) k.senden(verbindungText({ t: 'ende' }));
+        endeSenden(alle, verbindungText({ t: 'ende' }));
+        verpasst.current.clear();
         window.setTimeout(() => alle.forEach((k) => k.schliessen()), ENDE_MS);
         wieder.beenden();
         sicherungVergessen();
