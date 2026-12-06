@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { anhalten } from '../../io/vorlesen';
 import { ichTue, mitGeraet } from '../../logic/stunde/anzeige';
 import { darfBlaettern, dranBei, istGastgeber, kinderAn, kinderDerAufgabe, leserBei, schnappenDarf, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
@@ -10,6 +10,18 @@ import { useStunde } from './stunde';
 
 /** How long „Vorgelesen ✓“ waits for the teacher's device before it says so (instead of seeming to hang). */
 const ANTWORT_MS = 4000;
+
+/**
+ * Which button of the bottom bar was tapped last. The next card re-mounts the bar (its key holds the card), and
+ * „Vorgelesen ✓“ and „Ich lese!“ disappear: the focus would fall to the page. The bar puts it on the same-named
+ * button of the new state, else on a neighbour, else on itself — but only when it really got lost, and only for
+ * a tap of this device (a change made by another device never moves the focus).
+ */
+type FussKnopf = 'zurueck' | 'weiter' | 'vorgelesen' | 'schnappen';
+let zuletztGetippt: { readonly knopf: FussKnopf; readonly bis: number } | undefined;
+const merkeTipp = (knopf: FussKnopf) => {
+  zuletztGetippt = { knopf, bis: Date.now() + 2 * ANTWORT_MS };
+};
 
 
 /**
@@ -49,12 +61,29 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
     }, ANTWORT_MS);
     return () => window.clearTimeout(t);
   }, [gesendet, u.vorgelesen]);
+  const fuss = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const tipp = zuletztGetippt;
+    const aktiv = document.activeElement;
+    if (!tipp || !fuss.current || (aktiv && aktiv !== document.body && document.contains(aktiv))) return;
+    if (tipp.bis < Date.now()) {
+      zuletztGetippt = undefined;
+      return;
+    }
+    const ziel = [tipp.knopf, 'weiter', 'zurueck']
+      .map((k) => fuss.current?.querySelector<HTMLElement>(`button[data-fuss="${k}"]:not(:disabled)`))
+      .find((e) => e) ?? fuss.current;
+    ziel.focus({ preventScroll: true });
+    zuletztGetippt = undefined;
+  }, [u.karte, u.vorgelesen, u.wahlen, leser?.id]);
   const zeile: CSSProperties = { margin: 0, fontSize: 22, fontWeight: 700, color: meinZug ? FARBE.gruen : FARBE.text };
 
   return (
     <div
+      ref={fuss}
+      tabIndex={-1}
       data-testid="fuss"
-      style={{ position: 'sticky', bottom: 0, zIndex: 1, background: '#fff', borderTop: `2px solid ${FARBE.rand}`, padding: '10px 0 16px', display: 'flex', flexDirection: 'column', gap: 10 }}
+      style={{ outline: 'none', position: 'sticky', bottom: 0, zIndex: 1, background: '#fff', borderTop: `2px solid ${FARBE.rand}`, padding: '10px 0 16px', display: 'flex', flexDirection: 'column', gap: 10 }}
     >
       {gastgeber ? (
         <label data-testid="wer-dran" style={{ ...zeile, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
@@ -85,7 +114,9 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
                 type="button"
                 style={{ ...hauptknopf, fontSize: 24, opacity: geschnappt ? 0.5 : 1 }}
                 disabled={geschnappt}
+                data-fuss="schnappen"
                 onClick={() => {
+                  merkeTipp('schnappen');
                   setGeschnappt(true);
                   anfragen({ typ: 'schnappen', aufgabe: u.aufgabe, karte: u.karte, kind: k.id });
                 }}
@@ -106,7 +137,9 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
           type="button"
           style={{ ...hauptknopf, alignSelf: 'flex-start', opacity: gesendet ? 0.5 : 1 }}
           disabled={gesendet}
+          data-fuss="vorgelesen"
           onClick={() => {
+            merkeTipp('vorgelesen');
             setGesendet(true);
             setKeineAntwort(false);
             anfragen({ typ: 'vorgelesen', aufgabe: u.aufgabe, karte: u.karte, leser: leser?.id ?? null });
@@ -126,7 +159,8 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
             type="button"
             style={{ ...knopf, opacity: u.karte === 0 ? 0.4 : 1 }}
             disabled={u.karte === 0}
-            onClick={() => { anhalten(); anfragen({ typ: 'zurueck', aufgabe: u.aufgabe, karte: u.karte, leser: leser?.id ?? null }); }}
+            data-fuss="zurueck"
+            onClick={() => { merkeTipp('zurueck'); anhalten(); anfragen({ typ: 'zurueck', aufgabe: u.aufgabe, karte: u.karte, leser: leser?.id ?? null }); }}
           >
             ◀ Zurück
           </button>
@@ -134,7 +168,8 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
             type="button"
             style={{ ...hauptknopf, opacity: wartet || offeneWahl ? 0.4 : 1 }}
             disabled={wartet || offeneWahl}
-            onClick={() => { anhalten(); anfragen({ typ: 'weiter', aufgabe: u.aufgabe, karte: u.karte, leser: leser?.id ?? null }); }}
+            data-fuss="weiter"
+            onClick={() => { merkeTipp('weiter'); anhalten(); anfragen({ typ: 'weiter', aufgabe: u.aufgabe, karte: u.karte, leser: leser?.id ?? null }); }}
           >
             {offeneWahl ? 'Erst wählen' : wartet ? 'Erst „Vorgelesen ✓“' : u.karte === u.karten - 1 ? 'Fertig ✓' : 'Weiter ▶'}
           </button>
