@@ -674,6 +674,18 @@ def dreistufenwoerter(sets: list[str], vocab: dict) -> list[dict]:
     return woerter
 
 
+def _drei_verschieden(woerter: list[dict]) -> bool:
+    """Whether three of the words differ pairwise in picture and English (the app builds its groups of three so)."""
+    for i, a in enumerate(woerter):
+        for j in range(i + 1, len(woerter)):
+            b = woerter[j]
+            if a["bild"] == b["bild"] or a["en"] == b["en"]:
+                continue
+            if any(c["bild"] not in (a["bild"], b["bild"]) and c["en"] not in (a["en"], b["en"]) for c in woerter[j + 1:]):
+                return True
+    return False
+
+
 def _validate_dreistufen(stufe: dict, wo: str, vocab: dict) -> list[str]:
     errors = _validate_anzahl(stufe, wo, pflicht=False)
     sets = stufe.get("sets")
@@ -689,6 +701,11 @@ def _validate_dreistufen(stufe: dict, wo: str, vocab: dict) -> list[str]:
              and all(isinstance(i, dict) for i in vocab[x]["items"]) for x in sets) \
             and sum(1 for x in sets for i in vocab[x]["items"] if i.get("en", "").lower() not in FUNKTIONSWOERTER) < anzahl:  # a broken set is reported with the vocabulary
         errors.append(f"{wo}: the sets have fewer than {anzahl} words")
+    elif not errors and all(isinstance(vocab[x].get("items"), list) and vocab[x]["items"] for x in sets) \
+            and all(isinstance(i, dict) and _text(i.get("en")) and _text(i.get("de")) and _text(i.get("emoji") or i.get("bild"))
+                    for x in sets for i in vocab[x]["items"]) \
+            and not _drei_verschieden(dreistufenwoerter(sets, vocab)):  # broken words are reported with the vocabulary
+        errors.append(f"{wo}: no three words with different pictures and different words (the lesson would be empty)")
     return errors
 
 

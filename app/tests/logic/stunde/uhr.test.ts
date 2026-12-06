@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MAX_PROBEN, MAX_RUNDE_MS, ortszeit, probeDazu, versatz, type Probe } from '../../../src/logic/stunde/uhr';
+import { MAX_PROBEN, MAX_RUNDE_MS, MAX_WARTEN_MS, ortszeit, probeDazu, versatz, wartezeit, type Probe } from '../../../src/logic/stunde/uhr';
 import { verbindungLesen, verbindungText, type Verbindungsnachricht } from '../../../src/logic/stunde/verbindung';
 
 describe('Für alle: die Uhr des iPads gegen die des Lehrergeräts', () => {
@@ -14,6 +14,16 @@ describe('Für alle: die Uhr des iPads gegen die des Lehrergeräts', () => {
     expect(versatz([])).toBeUndefined();
     expect(ortszeit(10_000, 500)).toBe(9_500);
     expect(ortszeit(10_000, undefined)).toBe(10_000); // no sample yet: the clocks count as equal
+  });
+
+  it('wartezeit: begrenzt auf MAX_WARTEN_MS, nie ein Timer über 2^31 oder NaN (Audit 5)', () => {
+    expect(wartezeit(1800, undefined, 1000)).toBe(800);
+    expect(wartezeit(900, undefined, 1000)).toBe(0);
+    expect(wartezeit(1000 + 2 ** 31 + 5, undefined, 1000)).toBe(MAX_WARTEN_MS);
+    expect(wartezeit(Number.MAX_SAFE_INTEGER, 0, 0)).toBe(MAX_WARTEN_MS);
+    expect(wartezeit(1000, Number.POSITIVE_INFINITY, 0)).toBe(0);
+    expect(wartezeit(Number.NaN, undefined, 0)).toBe(0);
+    expect(wartezeit(5000, -1e9, 0)).toBe(MAX_WARTEN_MS);
   });
 
   it('behält die letzten MAX_PROBEN; eine rückwärts laufende oder zu lange Runde zählt nicht', () => {

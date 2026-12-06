@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { anhalten, vorlesen, vorlesenFehler } from '../../io/vorlesen';
 import { meldungZu } from '../../logic/stunde/anzeige';
 import { schritt as weiter, sprecher } from '../../logic/uebungen/runde';
@@ -54,13 +54,14 @@ function Schritt({
         <p style={{ margin: 0, fontSize: 22 }}>{stufenAnweisung[2]}</p>
         {hoeren}
         <div role="group" aria-label="Bilder zur Wahl" style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
-          {optionen.map((o) => {
+          {optionen.map((o, nr) => {
             const getroffen = richtig && o.en === wort.en;
             return (
               <button
                 key={o.en}
                 type="button"
-                aria-label={falsch.includes(o.en) ? 'falsches Bild' : 'Bild'}
+                // Numbered by position only: a label must not name the word.
+                aria-label={falsch.includes(o.en) ? `Bild ${nr + 1}, falsch` : `Bild ${nr + 1}`}
                 disabled={richtig || falsch.includes(o.en)}
                 style={{
                   ...knopf,
@@ -136,6 +137,11 @@ export function WortRunde({
   const [meldung, setMeldung] = useState<string | undefined>(vorlesenFehler());
   const runde = useMemo(() => wortRunde(level, seed), [level, seed]);
   const aktuell: WortSchritt | undefined = runde.schritte[index];
+  // The pressed „Weiter“ button is gone with its step: focus goes to the new step's heading, not to the page.
+  const ueberschrift = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (index >= 0) ueberschrift.current?.focus({ preventScroll: true });
+  }, [index]);
   const abspielen = (text: string) => {
     void vorlesen(text).then((r) => setMeldung(meldungZu(r, text)));
   };
@@ -150,7 +156,7 @@ export function WortRunde({
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
       <span style={{ display: 'flex', gap: 10, alignItems: 'center', color: FARBE.leise, fontSize: 16 }}>
         {mehrLevel && index >= 0 && (
-          <button type="button" onClick={() => gehe(-1)} style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}>
+          <button type="button" onClick={() => gehe(-1)} style={{ ...knopf, padding: '6px 12px', fontSize: 15, minHeight: 44 }}>
             Level {levelNr + 1}
           </button>
         )}
@@ -162,7 +168,7 @@ export function WortRunde({
           anhalten();
           onNamen();
         }}
-        style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}
+        style={{ ...knopf, padding: '6px 12px', fontSize: 15, minHeight: 44 }}
       >
         Namen ändern
       </button>
@@ -219,7 +225,7 @@ export function WortRunde({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
       {kopf}
-      <h2 style={{ margin: 0, fontSize: 30 }}>
+      <h2 ref={ueberschrift} tabIndex={-1} style={{ margin: 0, fontSize: 30, outline: 'none' }}>
         {aktuell.stufe} · {STUFEN_NAMEN[aktuell.stufe]}
       </h2>
       <Schritt key={index} stufe={aktuell.stufe} wort={wort} optionen={optionen} abspielen={abspielen} onErledigt={() => setErledigt(true)} />

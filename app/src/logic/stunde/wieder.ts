@@ -12,6 +12,13 @@ import { istPlatzCode, type Verbindungsnachricht } from './verbindung';
 
 /** After this long a stored lesson or device place counts as gone (far longer than a lesson). */
 export const MAX_ALTER_MS = 6 * 60 * 60 * 1000;
+/**
+ * The host's version after a reload: the stored one may be older than the last one broadcast (a write that failed),
+ * and an iPad drops a state with a version not above its own. The jump is far above what unsaved changes could add.
+ */
+export const VERSION_SPRUNG = 1000;
+export const nachNeustart = (stand: Stand): Stand => ({ ...stand, version: Math.min(Number.MAX_SAFE_INTEGER, stand.version + VERSION_SPRUNG) });
+
 /** iPads are named „iPad 1“ … „iPad 99“ (verbindung.ts). */
 export const MAX_IPADS = 99;
 

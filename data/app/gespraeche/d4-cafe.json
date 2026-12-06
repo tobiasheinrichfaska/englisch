@@ -225,7 +225,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "Goodbye!=Tschüss!" },
-        { "text": "Bye!=Tschüss! See=Sehe you!=dich!" }
+        { "text": "Bye!=Tschüss! See_you!=Bis_bald!" }
       ]
     },
     {

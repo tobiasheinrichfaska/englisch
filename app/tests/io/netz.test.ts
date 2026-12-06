@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { GETRENNT_MS, keineAntwortText, wachen } from '../../src/io/netz';
+import { GETRENNT_MS, MAX_GEPUFFERT, kanalAus, keineAntwortText, wachen } from '../../src/io/netz';
 
 describe('keineAntwortText: no channel after two minutes (regression)', () => {
   it('does not blame the teacher for not reading the answer when the devices cannot reach each other', () => {
@@ -26,6 +26,25 @@ class Kanal extends EventTarget {
 class Seite extends EventTarget {
   visibilityState: DocumentVisibilityState = 'visible';
 }
+
+describe('kanalAus: backpressure (audit 5)', () => {
+  it('drops a message while the channel holds more than MAX_GEPUFFERT unsent bytes', () => {
+    const sent: string[] = [];
+    const channel = Object.assign(new Kanal(), {
+      bufferedAmount: 0,
+      send: (t: string) => void sent.push(t),
+      close: () => undefined,
+    });
+    const pc = Object.assign(new Verbindung(), { close: () => undefined });
+    const k = kanalAus(channel as unknown as RTCDataChannel, pc as unknown as RTCPeerConnection, 'Test', () => undefined);
+    expect(k.senden('a')).toBe(true);
+    channel.bufferedAmount = MAX_GEPUFFERT + 1;
+    expect(k.senden('b')).toBe(false);
+    channel.bufferedAmount = 0;
+    expect(k.senden('c')).toBe(true);
+    expect(sent).toEqual(['a', 'c']);
+  });
+});
 
 describe('wachen: when a connection counts as ended', () => {
   let pc: Verbindung;

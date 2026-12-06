@@ -39,6 +39,9 @@ export const PLATZ_MS = 8000;
  */
 export const VERBRAUCHT_MS = 12000;
 
+/** A channel with more unsent bytes than this takes no further message (the state is sent whole again anyway). */
+export const MAX_GEPUFFERT = 256 * 1024;
+
 export interface Kanal {
   /** true when the text went into an open channel; false when it was dropped (channel not open). */
   senden(text: string): boolean;
@@ -197,7 +200,7 @@ export function wachen(
   return aus;
 }
 
-function kanalAus(
+export function kanalAus(
   channel: RTCDataChannel,
   pc: RTCPeerConnection,
   weg: string,
@@ -217,6 +220,7 @@ function kanalAus(
     gegenueber,
     senden: (text) => {
       if (channel.readyState !== 'open') return false; // ending: the watcher says so
+      if (channel.bufferedAmount > MAX_GEPUFFERT) return false; // the other side does not keep up: drop, do not pile up
       try {
         channel.send(text);
         return true;

@@ -1243,6 +1243,15 @@ def test_three_period_faults_are_reported(stufe, fehler):
     assert any(fehler in m for m in meldungen), meldungen
 
 
+def test_three_period_level_needs_three_words_of_different_pictures():
+    # Three words but one picture: the lesson would build no group and jump to „Geschafft“.
+    gleich = {"X": {"id": "X", "items": [{"en": w, "de": w, "bild": "🍎"} for w in ("a1", "b2", "c3")]}}
+    menu = menu_mit({"id": "d", "name": "Drei", "art": "dreistufen", "level": [{"name": "L", "sets": ["X"]}]})
+    meldungen = validate_menu(menu, DOCS, {**VOCAB, **gleich}, INHALTE)
+    assert any("no three words with different pictures" in m for m in meldungen), meldungen
+    assert not any("no three words" in m for m in validate_menu(drei_menu(), DOCS, VOCAB, INHALTE))
+
+
 def test_three_period_words_need_no_new_clip_and_the_real_levels_follow_the_vocabulary_sets():
     levels = uebung_mit("dreistufen")["level"]
     assert [lv["name"] for lv in levels][:6] == ["Start-Wörter", "Satz-Wörter", "Schule", "Zuhause", "Essen", "Freizeit"]

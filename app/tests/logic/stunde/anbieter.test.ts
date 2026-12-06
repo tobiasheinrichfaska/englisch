@@ -9,7 +9,8 @@ import { sicherungLaden } from '../../../src/io/stundeSpeicher';
 import { BEENDEN_SPERRE_MS } from '../../../src/logic/stunde/anzeige';
 import { MAX_GERAETE } from '../../../src/logic/stunde/stunde';
 import { verbindungText } from '../../../src/logic/stunde/verbindung';
-import { anmeldung } from '../../../src/logic/stunde/wieder';
+import { ANMELDE_MS } from '../../../src/logic/stunde/drossel';
+import { anmeldung, VERSION_SPRUNG } from '../../../src/logic/stunde/wieder';
 import { datenLesen } from '../../../src/logic/uebungen/typen';
 import { StundeAnbieter } from '../../../src/ui/stunde/StundeKontext';
 import { useStunde, type StundeApi } from '../../../src/ui/stunde/stunde';
@@ -76,6 +77,70 @@ describe('a full lesson (regression)', () => {
     const zuViel = ipad(api);
     expect(zuViel.gesendet).toEqual([]);
     expect(zuViel.zu.geschlossen).toBe(true);
+  });
+});
+
+describe('audit 5: the host under load and after a reload', () => {
+  /** Like ipad(), but the messages the iPad sends stay under the test's control. */
+  function offen(api: StundeApi, anmelden = true) {
+    const gesendet: string[] = [];
+    const zu = { geschlossen: false };
+    let empfangen: (text: string) => void = () => undefined;
+    api.aufnehmen({
+      weg: 'Test',
+      gegenueber: undefined,
+      senden: (text) => gesendet.push(text) > 0,
+      schliessen: () => void (zu.geschlossen = true),
+      beiNachricht: (f) => void (empfangen = f),
+      beiEnde: () => undefined,
+    });
+    if (anmelden) empfangen(verbindungText(anmeldung(undefined)));
+    return { gesendet, zu, empfangen: (t: string) => empfangen(t) };
+  }
+
+  it('a channel that never says „anmelden“ is closed after ANMELDE_MS', () => {
+    const api = anbieter();
+    api.eroeffnen();
+    const stumm = offen(api, false);
+    vi.advanceTimersByTime(ANMELDE_MS - 1);
+    expect(stumm.zu.geschlossen).toBe(false);
+    vi.advanceTimersByTime(1);
+    expect(stumm.zu.geschlossen).toBe(true);
+    const drin = offen(api);
+    vi.advanceTimersByTime(ANMELDE_MS * 2);
+    expect(drin.zu.geschlossen).toBe(false);
+  });
+
+  it('an iPad flooding the host is cut off: the excess changes nothing and is not rebroadcast', () => {
+    const api = anbieter();
+    api.eroeffnen();
+    const a = offen(api);
+    const b = offen(api);
+    api.anfragen({ typ: 'kindNeu', name: 'Mia', geraet: 'ipad-1' });
+    const vorher = b.gesendet.length;
+    for (let i = 0; i < 200; i += 1) a.empfangen(JSON.stringify({ typ: 'kindNeu', name: `K${i}`, geraet: 'ipad-1' }));
+    const kinder = sicherungLaden(Date.now())?.stand.kinder.length ?? 0;
+    expect(kinder).toBeLessThan(40);
+    expect(b.gesendet.length - vorher).toBeLessThan(40);
+  });
+
+  it('a repeated „hallo“ of a known iPad answers only that iPad', () => {
+    const api = anbieter();
+    api.eroeffnen();
+    const a = offen(api);
+    const b = offen(api);
+    const vorher = b.gesendet.length;
+    a.empfangen(JSON.stringify({ typ: 'hallo', name: 'iPad 1' }));
+    expect(b.gesendet.length).toBe(vorher);
+    expect(a.gesendet.at(-1)).toContain('"typ":"stand"');
+  });
+
+  it('after a reload the host version is above the stored one (a failed write must not let iPads ignore new states)', () => {
+    const api = anbieter();
+    api.eroeffnen();
+    const gespeichert = sicherungLaden(Date.now())?.stand.version ?? 0;
+    const neu = anbieter();
+    expect(neu.sitzung?.stand?.version).toBeGreaterThanOrEqual(gespeichert + VERSION_SPRUNG);
   });
 });
 

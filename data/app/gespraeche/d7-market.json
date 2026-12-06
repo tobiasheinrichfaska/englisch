@@ -373,7 +373,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "Thank=Danke you!=dir! You=Du too!=auch!" },
-        { "text": "Thanks!=Danke! See=Sehe you=dich on=am Saturday!=Samstag!" }
+        { "text": "Thanks!=Danke! See_you=Bis_bald on=am Saturday!=Samstag!" }
       ]
     },
     {
@@ -381,7 +381,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "Wow,=Wow, thank=danke you!=dir! You=Du are=bist very=sehr nice!=nett!" },
-        { "text": "So=So cool!=cool! Thank=Danke you!=dir! See=Sehe you=dich on=am Saturday!=Samstag!" }
+        { "text": "So=So cool!=cool! Thank=Danke you!=dir! See_you=Bis_bald on=am Saturday!=Samstag!" }
       ]
     },
     {
@@ -389,7 +389,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "OK!=OK! Here=Hier you=du are.=bist. Thank=Danke you!=dir! Bye!=Tschüss!" },
-        { "text": "Here=Hier you=du are.=bist. See=Sehe you=dich on=am Saturday!=Samstag!" }
+        { "text": "Here=Hier you=du are.=bist. See_you=Bis_bald on=am Saturday!=Samstag!" }
       ]
     }
   ]

@@ -46,8 +46,8 @@ export function Satz({
             }
           : { border: 'none', padding: '2px 0', background: 'none' };
         return (
+          <div key={t} style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
           <button
-            key={t}
             type="button"
             aria-label={enVerdeckt ? 'verdeckt – antippen zum Aufdecken' : undefined}
             onClick={() => (enVerdeckt ? onAufdecken(t) : onWort(token))}
@@ -81,26 +81,7 @@ export function Satz({
                 {token.en}
               </span>
             )}
-            {deVerdeckt ? (
-              <span
-                role="button"
-                aria-label="Deutsch aufdecken"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onAufdecken(t);
-                }}
-                style={{
-                  fontSize: Math.max(15, groesse * 0.5),
-                  color: FARBE.leise,
-                  border: `1px dashed ${FARBE.rand}`,
-                  borderRadius: 8,
-                  padding: '0 10px',
-                  marginTop: 4,
-                }}
-              >
-                Deutsch?
-              </span>
-            ) : (
+            {deVerdeckt ? null : (
               <span
                 lang="de"
                 style={{
@@ -119,6 +100,29 @@ export function Satz({
               </span>
             )}
           </button>
+          {deVerdeckt && (
+            // A sibling button, not inside the word button (buttons must not nest; this one is keyboard reachable).
+            <button
+              type="button"
+              aria-label="Deutsch aufdecken"
+              onClick={() => onAufdecken(t)}
+              style={{
+                fontSize: Math.max(15, groesse * 0.5),
+                color: FARBE.leise,
+                border: `1px dashed ${FARBE.rand}`,
+                borderRadius: 8,
+                background: 'none',
+                padding: '0 10px',
+                minHeight: 44,
+                cursor: 'pointer',
+                WebkitTapHighlightColor: 'transparent',
+                touchAction: 'manipulation',
+              }}
+            >
+              Deutsch?
+            </button>
+          )}
+          </div>
         );
       })}
     </div>

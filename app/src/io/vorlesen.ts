@@ -2,6 +2,7 @@
 // the old one. MP3 only — no voice of the device ever speaks (device voices differ and sound
 // poor): without a file the page says that the recording is missing.
 import roh from '../daten/vorlesen.json';
+import { wartezeit } from '../logic/stunde/uhr';
 import { mp3Fuer } from '../logic/uebungen/sprechen';
 import { vorlesenLesen, type Vorlesen } from '../logic/uebungen/typen';
 
@@ -109,7 +110,7 @@ export function vorlesen(text: string, beginn?: number): Promise<VorlesErgebnis>
   const t = (ton ??= new Audio());
   t.muted = false;
   t.src = pfad;
-  const warten = beginn === undefined ? 0 : Math.max(0, beginn - Date.now());
+  const warten = beginn === undefined ? 0 : wartezeit(beginn, undefined, Date.now());
   return new Promise((fertig) => {
     let start: number | undefined;
     // A clip that never starts must not fail silently (seen with Playwright's WebKit, which loaded

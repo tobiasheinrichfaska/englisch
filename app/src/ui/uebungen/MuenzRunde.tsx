@@ -315,7 +315,7 @@ export function MuenzRunde({
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
       <span style={{ display: 'flex', gap: 10, alignItems: 'center', color: FARBE.leise, fontSize: 16 }}>
         {mehrLevel && index >= 0 && (
-          <button type="button" onClick={() => gehe(-1)} style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}>
+          <button type="button" onClick={() => gehe(-1)} style={{ ...knopf, padding: '6px 12px', fontSize: 15, minHeight: 44 }}>
             Level {levelNr + 1}
           </button>
         )}
@@ -327,7 +327,7 @@ export function MuenzRunde({
           anhalten();
           onNamen();
         }}
-        style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}
+        style={{ ...knopf, padding: '6px 12px', fontSize: 15, minHeight: 44 }}
       >
         Namen ändern
       </button>

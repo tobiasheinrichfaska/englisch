@@ -26,7 +26,8 @@ import {
 import { geraetDazu, geraeteDerAufgabe, geraetWeg, keinPlatz, kinderAn, neueAufgabeId, stundeNeu, uebungBeenden, uebungStarten, type Ergebnis } from '../../logic/stunde/stunde';
 import { verbindungLesen, verbindungText, type Verbindungsnachricht } from '../../logic/stunde/verbindung';
 import { ortszeit, probeDazu, versatz, VORLAUF_MS, type Probe } from '../../logic/stunde/uhr';
-import { anmeldung, anspruchPruefen, MAX_IPADS, namenSenden, wiederkehrer, type Ausweis } from '../../logic/stunde/wieder';
+import { ANMELDE_MS, eimerNehmen, eimerNeu } from '../../logic/stunde/drossel';
+import { anmeldung, anspruchPruefen, MAX_IPADS, namenSenden, nachNeustart, wiederkehrer, type Ausweis } from '../../logic/stunde/wieder';
 import { BEENDEN_SPERRE_MS, meldungZu } from '../../logic/stunde/anzeige';
 import type { AppDaten } from '../../logic/uebungen/typen';
 import { Kontext, type Sitzung, type StundeApi, type Verbunden } from './stunde';
@@ -53,9 +54,10 @@ const zufallsKennung = () => `s${Array.from(crypto.getRandomValues(new Uint8Arra
 function anfang(jetzt: number) {
   const s = sicherungLaden(jetzt);
   if (s) {
-    const [haupt, ...andere] = s.stand.geraete;
+    const stand = nachNeustart(s.stand);
+    const [haupt, ...andere] = stand.geraete;
     return {
-      sitzung: { rolle: 'gastgeber', ich: haupt.id, stand: s.stand } as Sitzung,
+      sitzung: { rolle: 'gastgeber', ich: haupt.id, stand } as Sitzung,
       verbunden: andere.map((g): Verbunden => ({ id: g.id, name: g.name, weg: '', getrennt: true, log: [] })),
       zaehler: s.zaehler,
       ausweis: undefined,
@@ -232,9 +234,19 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
           wieder.angenommen(geraet.id, kanal.gegenueber); // its next standing place, sent over this channel
           return geraet.id;
         };
+        // A channel that never says „anmelden“ is not in `kanaele`, so nothing else would ever close it.
+        const anmeldeFrist = window.setTimeout(() => {
+          if (id === undefined) kanal.schliessen();
+        }, ANMELDE_MS);
+        let eimer = eimerNeu(Date.now());
         kanal.beiNachricht((text) => {
+          // Too many messages from one iPad: the excess is dropped before it is read or stored.
+          const r = eimerNehmen(eimer, Date.now());
+          eimer = r.eimer;
+          if (!r.erlaubt) return;
           const v = verbindungLesen(text);
           if (id === undefined) {
+            window.clearTimeout(anmeldeFrist);
             id = annehmen(v?.t === 'anmelden' ? v : {});
             if (id === undefined || v?.t === 'anmelden') return;
           }
@@ -258,11 +270,13 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
           const antwort = gastgeberEmpfaengt(s.stand, text, eigene, ablauf);
           if (antwort.stand !== s.stand) setzen({ ...s, stand: antwort.stand });
           for (const t of antwort.senden) {
-            if (t.startsWith('{"typ":"stand"')) rundsenden(t);
-            else kanal.senden(t); // a refusal: only for the device that asked
+            // A state goes to all only when it changed; an unchanged one (a repeated „hallo“) only to the asker.
+            if (t.startsWith('{"typ":"stand"') && antwort.stand !== s.stand) rundsenden(t);
+            else kanal.senden(t); // a refusal or a catch-up: only for the device that asked
           }
         });
         kanal.beiEnde(() => {
+          window.clearTimeout(anmeldeFrist);
           if (id === undefined || kanaele.current.get(id) !== kanal) return;
           kanaele.current.delete(id);
           // The device keeps its place and its children stay seated: a reloaded iPad comes back as itself;

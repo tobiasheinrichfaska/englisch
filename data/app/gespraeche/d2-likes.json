@@ -104,7 +104,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "So=So cool!=cool! Can=Kann I=ich play=spielen too?=auch?", "ziel": "mitspielen" },
-        { "text": "Wow!=Wow! Can=Können we=wir play=spielen at=an the=der break?=Pause?", "ziel": "pause-b" }
+        { "text": "Wow!=Wow! Can=Können we=wir play=spielen at=in the=der break?=Pause?", "ziel": "pause-b" }
       ]
     },
     {
@@ -168,14 +168,14 @@
       "rolle": "B",
       "optionen": [
         { "text": "Yes,=Ja, you=du can!=kannst! Come=Komm with=mit me!=mir!", "ziel": "komm" },
-        { "text": "Yes,=Ja, at=an the=der break!=Pause!", "ziel": "pause-a" }
+        { "text": "Yes,=Ja, at=in the=der break!=Pause!", "ziel": "pause-a" }
       ]
     },
     {
       "id": "pause-b",
       "rolle": "B",
       "optionen": [
-        { "text": "Yes,=Ja, we=wir can!=können! See=Sehe you=dich at=an the=der break!=Pause!" },
+        { "text": "Yes,=Ja, we=wir can!=können! See_you=Bis_bald at=in the=der break!=Pause!" },
         { "text": "No,=Nein, I=ich am=bin tired.=müde. Goodbye!=Tschüss!", "ziel": "tschuess-a" }
       ]
     },
@@ -184,7 +184,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "Yes!=Ja! Here=Hier is=ist a=ein photo.=Foto.", "ziel": "foto" },
-        { "text": "Sorry,=Entschuldigung, no.=nein. It=Es is=ist at=an home.=zuhause." }
+        { "text": "Sorry,=Entschuldigung, no.=nein. It=Es is=ist at_home.=zuhause." }
       ]
     },
     {
@@ -239,7 +239,7 @@
       "id": "pause-a",
       "rolle": "A",
       "optionen": [
-        { "text": "So=So cool!=cool! See=Sehe you=dich at=an the=der break!=Pause!" },
+        { "text": "So=So cool!=cool! See_you=Bis_bald at=in the=der break!=Pause!" },
         { "text": "Thank=Danke you!=dir! Goodbye!=Tschüss!", "ziel": "tschuess-b" }
       ]
     },
@@ -280,7 +280,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "Goodbye!=Tschüss!" },
-        { "text": "Bye!=Tschüss! See=Sehe you!=dich!" }
+        { "text": "Bye!=Tschüss! See_you!=Bis_bald!" }
       ]
     },
     {
@@ -288,7 +288,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "Goodbye!=Tschüss!" },
-        { "text": "Bye!=Tschüss! See=Sehe you!=dich!" }
+        { "text": "Bye!=Tschüss! See_you!=Bis_bald!" }
       ]
     }
   ]

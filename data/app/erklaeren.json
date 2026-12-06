@@ -765,7 +765,7 @@
       "bild": "🌙",
       "saetze": [
         "It=Es is=ist in=in the=dem sky.=Himmel.",
-        "You=Du see=siehst it=es at=an night.=Nacht.",
+        "You=Du see=siehst it=es at_night.=nachts.",
         "It=Es is=ist white=weiß and=und round.=rund.",
         "It=Es is=ist not=nicht the=die sun.=Sonne."
       ],
@@ -951,7 +951,7 @@
         "It=Es has=hat two=zwei wings.=Flügel.",
         "It=Es can=kann fly=fliegen in=in the=dem sky.=Himmel.",
         "It=Es lives=lebt in=in a=einem nest.=Nest.",
-        "It=Es sings=singt in=in the=der morning.=Frühe."
+        "It=Es sings=singt in_the_morning.=am_Morgen."
       ],
       "hilfen": [
         { "en": "fly", "de": "fliegen" },

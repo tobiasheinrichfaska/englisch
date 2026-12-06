@@ -369,8 +369,10 @@ async function uebungen(engine, pruefe) {
   for (let i = 0; i < 3; i += 1) await weiter().click();
   pruefe('Drei Schritte: Schritt 2 „Zeig mir …“, erst nach dem richtigen Bild geht es weiter',
     (await page.getByRole('heading', { name: '2 · Zeig mir …' }).isVisible()) && (await weiter().count()) === 0);
+  pruefe('Drei Schritte: Fokus liegt nach dem Schrittwechsel auf der Überschrift',
+    await page.evaluate(() => document.activeElement?.tagName === 'H2'));
   for (let i = 0; i < 3; i += 1) {
-    const bilder = page.getByRole('group', { name: 'Bilder zur Wahl' }).getByRole('button', { name: 'Bild', exact: true });
+    const bilder = page.getByRole('group', { name: 'Bilder zur Wahl' }).getByRole('button', { name: /^Bild \d$/ });
     for (let k = 0; k < 3 && !(await page.getByText(/^Richtig! 🎉/).isVisible()); k += 1) await bilder.first().click(); // a wrong picture is renamed and drops out
     pruefe(`Drei Schritte: richtiges Bild ${i + 1} erkannt`, await page.getByText(/^Richtig! 🎉/).isVisible());
     await weiter().click();
@@ -418,6 +420,8 @@ async function uebungen(engine, pruefe) {
   await level(1);
   await los();
   tonPruefen('Basis: Anhören trotz verdecktem Deutsch', await anhoeren());
+  pruefe('Basis: „Deutsch?“ ist ein eigener Knopf von mindestens 44 px Höhe',
+    await page.getByLabel('Deutsch aufdecken').evaluate((e) => e.tagName === 'BUTTON' && !e.parentElement?.closest('button') && e.getBoundingClientRect().height >= 43.5));
   await page.getByLabel('Deutsch aufdecken').click();
   pruefe('Basis: Deutsch aufgedeckt', (await page.getByLabel('Deutsch aufdecken').count()) === 0);
   await page.getByRole('button', { name: 'Level 1' }).click();
