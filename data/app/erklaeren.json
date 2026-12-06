@@ -921,29 +921,6 @@
       ]
     },
     {
-      "wort": "soccer",
-      "de": "Fußball",
-      "bild": "⚽",
-      "saetze": [
-        "Two=Zwei teams=Mannschaften play=spielen it.=es.",
-        "You=Du kick=trittst a=einen round=runden ball.=Ball.",
-        "A=Ein referee=Schiedsrichter watches=beobachtet the=das game.=Spiel.",
-        "You=Du play=spielst it=es on=auf green=grünem grass.=Gras."
-      ],
-      "hilfen": [
-        { "en": "ball", "de": "Ball" },
-        { "en": "referee", "de": "Schiedsrichter" },
-        { "en": "goal", "de": "Tor" },
-        { "en": "grass", "de": "Gras" },
-        { "en": "team", "de": "Mannschaft" },
-        { "en": "kick", "de": "treten" },
-        { "en": "player", "de": "Spieler" },
-        { "en": "whistle", "de": "Pfeife" },
-        { "en": "match", "de": "Spiel" },
-        { "en": "win", "de": "gewinnen" }
-      ]
-    },
-    {
       "wort": "music",
       "de": "Musik",
       "bild": "🎵",

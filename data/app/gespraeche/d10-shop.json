@@ -75,7 +75,7 @@
           "ziel": "b5"
         },
         {
-          "text": "One=Ein sandwich=Sandwich is=ist three=drei pounds.=Pfund.",
+          "text": "A=Ein sandwich=Sandwich is=ist two=zwei pounds=Pfund fifty.=fünfzig.",
           "ziel": "b5"
         }
       ]
@@ -138,11 +138,11 @@
       "rolle": "A",
       "optionen": [
         {
-          "text": "That=Das is=ist five=fünf pounds.=Pfund.",
+          "text": "Okay.=Okay. Please=Bitte pay=bezahle here.=hier.",
           "ziel": "b8"
         },
         {
-          "text": "Five=Fünf pounds,=Pfund, please.=bitte.",
+          "text": "Sorry.=Entschuldigung. Money,=Geld, please.=bitte.",
           "ziel": "b8"
         }
       ]
@@ -152,7 +152,7 @@
       "rolle": "A",
       "optionen": [
         {
-          "text": "Okay.=Okay. That=Das is=ist three=drei pounds.=Pfund.",
+          "text": "Okay.=Okay. That=Das is=ist two=zwei pounds=Pfund fifty.=fünfzig.",
           "ziel": "b2"
         },
         {

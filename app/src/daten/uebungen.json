@@ -69546,11 +69546,11 @@
         },
         {
          "name": "The King",
-         "bild": "🤴"
+         "bild": "👑"
         },
         {
          "name": "The Queen",
-         "bild": "👸"
+         "bild": "🫅"
         },
         {
          "name": "Boo",
@@ -70219,11 +70219,11 @@
         },
         {
          "name": "The King",
-         "bild": "🤴"
+         "bild": "👑"
         },
         {
          "name": "The Queen",
-         "bild": "👸"
+         "bild": "🫅"
         },
         {
          "name": "Boo",
@@ -70516,11 +70516,11 @@
         },
         {
          "name": "The King",
-         "bild": "🤴"
+         "bild": "👑"
         },
         {
          "name": "The Queen",
-         "bild": "👸"
+         "bild": "🫅"
         },
         {
          "name": "Boo",
@@ -82279,7 +82279,7 @@
              "sprechen": "Oh no! Where is my rubber?"
             },
             "ziel": "wo",
-            "bild": "😮 ❌ ❓ 🧽"
+            "bild": "😮 ❌ ❓ ⌫"
            }
           ]
          }
@@ -82511,7 +82511,7 @@
              "sprechen": "Here, you can have my rubber."
             },
             "ziel": "danke",
-            "bild": "🤲 🧽"
+            "bild": "🤲 ⌫"
            }
           ]
          }
@@ -82839,7 +82839,7 @@
              "sprechen": "No, it is not. Can I have your rubber?"
             },
             "ziel": "noch",
-            "bild": "❌ 🧽"
+            "bild": "❌ ⌫"
            }
           ]
          }
@@ -83448,7 +83448,7 @@
              "sprechen": "Yuck! Here, you can have my rubber."
             },
             "ziel": "danke2",
-            "bild": "🤢 🤲 🧽"
+            "bild": "🤢 🤲 ⌫"
            }
           ]
          }
@@ -93777,9 +93777,9 @@
                "wort": "one"
               },
               {
-               "en": "euro.",
-               "de": "Euro.",
-               "wort": "euro"
+               "en": "pound.",
+               "de": "Pfund.",
+               "wort": "pound"
               },
               {
                "en": "How",
@@ -93812,10 +93812,10 @@
                "wort": "want"
               }
              ],
-             "sprechen": "One apple is one euro. How many apples do you want?"
+             "sprechen": "One apple is one pound. How many apples do you want?"
             },
             "ziel": "menge",
-            "bild": "1️⃣ 🍎 💶 ❓"
+            "bild": "1️⃣ 🍎 💷 ❓"
            },
            {
             "zeile": {
@@ -93846,9 +93846,9 @@
                "wort": "two"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               },
               {
                "en": "The",
@@ -93876,15 +93876,15 @@
                "wort": "one"
               },
               {
-               "en": "euro.",
-               "de": "Euro.",
-               "wort": "euro"
+               "en": "pound.",
+               "de": "Pfund.",
+               "wort": "pound"
               }
              ],
-             "sprechen": "The big apples are two euros. The small apples are one euro."
+             "sprechen": "The big apples are two pounds. The small apples are one pound."
             },
             "ziel": "groesse",
-            "bild": "🔼 🍎 2️⃣ 💶"
+            "bild": "🔼 🍎 2️⃣ 💷"
            }
           ]
          }
@@ -93944,12 +93944,12 @@
                "wort": "three"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "Yes! They are very sweet. Ten strawberries are three euros."
+             "sprechen": "Yes! They are very sweet. Ten strawberries are three pounds."
             },
             "ziel": "erdbeer-kaufen",
             "bild": "✅ 🍬 🔟 🍓"
@@ -94070,12 +94070,12 @@
                "wort": "five"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "Here you are. Ten bananas are five euros."
+             "sprechen": "Here you are. Ten bananas are five pounds."
             },
             "ziel": "zahlen",
             "bild": "🤲 🔟 🍌 5️⃣"
@@ -94108,9 +94108,9 @@
                "wort": "two"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               },
               {
                "en": "It",
@@ -94138,10 +94138,10 @@
                "wort": "fresh"
               }
              ],
-             "sprechen": "It is two euros. It is big and fresh!"
+             "sprechen": "It is two pounds. It is big and fresh!"
             },
             "ziel": "zahlen",
-            "bild": "2️⃣ 💶 🔼 ✨"
+            "bild": "2️⃣ 💷 🔼 ✨"
            },
            {
             "zeile": {
@@ -94152,9 +94152,9 @@
                "wort": "Two"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               },
               {
                "en": "And",
@@ -94182,15 +94182,15 @@
                "wort": "three"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "Two euros. And the cheese is three euros."
+             "sprechen": "Two pounds. And the cheese is three pounds."
             },
             "ziel": "kaese",
-            "bild": "2️⃣ 💶 🧀 3️⃣"
+            "bild": "2️⃣ 💷 🧀 3️⃣"
            }
           ]
          }
@@ -94250,12 +94250,12 @@
                "wort": "two"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "Ha ha! Bread is good too. It is two euros."
+             "sprechen": "Ha ha! Bread is good too. It is two pounds."
             },
             "ziel": "brot-ja",
             "bild": "😂 🍞 👍 2️⃣"
@@ -94367,9 +94367,9 @@
                "wort": "three"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               },
               {
                "en": "A",
@@ -94397,7 +94397,7 @@
                "wort": "two"
               }
              ],
-             "sprechen": "Yes! A big lemonade is three euros. A small lemonade is two."
+             "sprechen": "Yes! A big lemonade is three pounds. A small lemonade is two."
             },
             "ziel": "limo-groesse",
             "bild": "✅ 🔼 🍋 3️⃣"
@@ -94686,9 +94686,9 @@
                "wort": "Three"
               },
               {
-               "en": "euros?",
-               "de": "Euro?",
-               "wort": "euros"
+               "en": "pounds?",
+               "de": "Pfund?",
+               "wort": "pounds"
               },
               {
                "en": "Can",
@@ -94711,10 +94711,10 @@
                "wort": "one"
               }
              ],
-             "sprechen": "Three euros? Can I try one?"
+             "sprechen": "Three pounds? Can I try one?"
             },
             "ziel": "probieren",
-            "bild": "3️⃣ 💶 💪 1️⃣"
+            "bild": "3️⃣ 💷 💪 1️⃣"
            }
           ]
          }
@@ -94979,7 +94979,7 @@
              ],
              "sprechen": "The bread, please. No cheese."
             },
-            "ziel": "zwei-euro",
+            "ziel": "zwei-pfund",
             "bild": "🍞 🙏 ❌ 🧀"
            }
           ]
@@ -95017,7 +95017,7 @@
              ],
              "sprechen": "OK, the bread, please."
             },
-            "ziel": "zwei-euro",
+            "ziel": "zwei-pfund",
             "bild": "👍 🍞 🙏"
            },
            {
@@ -95323,15 +95323,15 @@
                "wort": "six"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "Here you are. That is six euros."
+             "sprechen": "Here you are. That is six pounds."
             },
             "ziel": "zahlen",
-            "bild": "🤲 6️⃣ 💶"
+            "bild": "🤲 6️⃣ 💷"
            },
            {
             "zeile": {
@@ -95357,9 +95357,9 @@
                "wort": "six"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               },
               {
                "en": "Do",
@@ -95392,10 +95392,10 @@
                "wort": "too"
               }
              ],
-             "sprechen": "Six apples are six euros. Do you want a banana too?"
+             "sprechen": "Six apples are six pounds. Do you want a banana too?"
             },
             "ziel": "banane-auch",
-            "bild": "6️⃣ 🍎 💶 🍌"
+            "bild": "6️⃣ 🍎 💷 🍌"
            }
           ]
          }
@@ -95440,15 +95440,15 @@
                "wort": "one"
               },
               {
-               "en": "euro.",
-               "de": "Euro.",
-               "wort": "euro"
+               "en": "pound.",
+               "de": "Pfund.",
+               "wort": "pound"
               }
              ],
-             "sprechen": "Here you are. That is one euro."
+             "sprechen": "Here you are. That is one pound."
             },
             "ziel": "zahlen",
-            "bild": "🤲 1️⃣ 💶"
+            "bild": "🤲 1️⃣ 💷"
            },
            {
             "zeile": {
@@ -95537,15 +95537,15 @@
                "wort": "ten"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "Here you are. That is ten euros."
+             "sprechen": "Here you are. That is ten pounds."
             },
             "ziel": "zahlen",
-            "bild": "🤲 🔟 💶"
+            "bild": "🤲 🔟 💷"
            },
            {
             "zeile": {
@@ -95634,15 +95634,15 @@
                "wort": "four"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "Here you are. That is four euros."
+             "sprechen": "Here you are. That is four pounds."
             },
             "ziel": "zahlen",
-            "bild": "🤲 4️⃣ 💶"
+            "bild": "🤲 4️⃣ 💷"
            },
            {
             "zeile": {
@@ -95673,9 +95673,9 @@
                "wort": "four"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               },
               {
                "en": "They",
@@ -95698,7 +95698,7 @@
                "wort": "sweet"
               }
              ],
-             "sprechen": "Two big apples are four euros. They are very sweet!"
+             "sprechen": "Two big apples are four pounds. They are very sweet!"
             },
             "ziel": "zahlen",
             "bild": "2️⃣ 🔼 🍎 4️⃣"
@@ -95746,15 +95746,15 @@
                "wort": "three"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "Here you are. That is three euros."
+             "sprechen": "Here you are. That is three pounds."
             },
             "ziel": "zahlen",
-            "bild": "🤲 3️⃣ 💶"
+            "bild": "🤲 3️⃣ 💷"
            },
            {
             "zeile": {
@@ -95785,9 +95785,9 @@
                "wort": "three"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               },
               {
                "en": "Here",
@@ -95805,7 +95805,7 @@
                "wort": "are"
               }
              ],
-             "sprechen": "Ten sweet strawberries for three euros. Here you are!"
+             "sprechen": "Ten sweet strawberries for three pounds. Here you are!"
             },
             "ziel": "zahlen",
             "bild": "🔟 🍬 🍓 3️⃣"
@@ -95950,12 +95950,12 @@
                "wort": "three"
               },
               {
-               "en": "euros?",
-               "de": "Euro?",
-               "wort": "euros"
+               "en": "pounds?",
+               "de": "Pfund?",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "Ha ha! OK, one more. And then ten for three euros?"
+             "sprechen": "Ha ha! OK, one more. And then ten for three pounds?"
             },
             "ziel": "ja-zehn",
             "bild": "😂 👍 1️⃣ 🔟"
@@ -95999,9 +95999,9 @@
                "wort": "three"
               },
               {
-               "en": "euros,",
-               "de": "Euro,",
-               "wort": "euros"
+               "en": "pounds,",
+               "de": "Pfund,",
+               "wort": "pounds"
               },
               {
                "en": "please!",
@@ -96009,7 +96009,7 @@
                "wort": "please"
               }
              ],
-             "sprechen": "Ha ha! No! Ten strawberries are three euros, please!"
+             "sprechen": "Ha ha! No! Ten strawberries are three pounds, please!"
             },
             "ziel": "bezahlt",
             "bild": "😂 ❌ 🔟 🍓"
@@ -96057,12 +96057,12 @@
                "wort": "five"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "Ha ha! Ten bananas are five euros."
+             "sprechen": "Ha ha! Ten bananas are five pounds."
             },
             "ziel": "zahlen",
             "bild": "😂 🔟 🍌 5️⃣"
@@ -96116,12 +96116,12 @@
                "wort": "four"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "Ha ha! For a hungry monkey it is four euros."
+             "sprechen": "Ha ha! For a hungry monkey it is four pounds."
             },
             "ziel": "zahlen",
             "bild": "😂 🍽️ 🐒 4️⃣"
@@ -96179,12 +96179,12 @@
                "wort": "five"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "Ha ha! Hello, King! Ten bananas are five euros."
+             "sprechen": "Ha ha! Hello, King! Ten bananas are five pounds."
             },
             "ziel": "zahlen",
             "bild": "😂 👋 👑 🔟"
@@ -96306,9 +96306,9 @@
                "wort": "Five"
               },
               {
-               "en": "euros,",
-               "de": "Euro,",
-               "wort": "euros"
+               "en": "pounds,",
+               "de": "Pfund,",
+               "wort": "pounds"
               },
               {
                "en": "please.",
@@ -96316,7 +96316,7 @@
                "wort": "please"
               }
              ],
-             "sprechen": "Here you are. Two and three is five. Five euros, please."
+             "sprechen": "Here you are. Two and three is five. Five pounds, please."
             },
             "ziel": "zahlen",
             "bild": "🤲 2️⃣ 3️⃣ 5️⃣"
@@ -96355,21 +96355,21 @@
                "wort": "five"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "Here you are. That is five euros."
+             "sprechen": "Here you are. That is five pounds."
             },
             "ziel": "zahlen",
-            "bild": "🤲 5️⃣ 💶"
+            "bild": "🤲 5️⃣ 💷"
            }
           ]
          }
         },
         {
-         "id": "zwei-euro",
+         "id": "zwei-pfund",
          "rolle": "A",
          "karten": [],
          "wahl": {
@@ -96408,15 +96408,15 @@
                "wort": "two"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "Here you are. That is two euros."
+             "sprechen": "Here you are. That is two pounds."
             },
             "ziel": "zahlen",
-            "bild": "🤲 2️⃣ 💶"
+            "bild": "🤲 2️⃣ 💷"
            },
            {
             "zeile": {
@@ -96442,9 +96442,9 @@
                "wort": "Two"
               },
               {
-               "en": "euros,",
-               "de": "Euro,",
-               "wort": "euros"
+               "en": "pounds,",
+               "de": "Pfund,",
+               "wort": "pounds"
               },
               {
                "en": "please.",
@@ -96452,7 +96452,7 @@
                "wort": "please"
               }
              ],
-             "sprechen": "No cheese? OK. Two euros, please."
+             "sprechen": "No cheese? OK. Two pounds, please."
             },
             "ziel": "zahlen",
             "bild": "❌ 🧀 👍 2️⃣"
@@ -96500,15 +96500,15 @@
                "wort": "three"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "Here you are. That is three euros."
+             "sprechen": "Here you are. That is three pounds."
             },
             "ziel": "zahlen",
-            "bild": "🤲 3️⃣ 💶"
+            "bild": "🤲 3️⃣ 💷"
            },
            {
             "zeile": {
@@ -96554,9 +96554,9 @@
                "wort": "Three"
               },
               {
-               "en": "euros,",
-               "de": "Euro,",
-               "wort": "euros"
+               "en": "pounds,",
+               "de": "Pfund,",
+               "wort": "pounds"
               },
               {
                "en": "please.",
@@ -96564,10 +96564,10 @@
                "wort": "please"
               }
              ],
-             "sprechen": "Here you are. It is very big! Three euros, please."
+             "sprechen": "Here you are. It is very big! Three pounds, please."
             },
             "ziel": "zahlen",
-            "bild": "🤲 🔼 3️⃣ 💶"
+            "bild": "🤲 🔼 3️⃣ 💷"
            }
           ]
          }
@@ -96612,15 +96612,15 @@
                "wort": "two"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "Here you are. That is two euros."
+             "sprechen": "Here you are. That is two pounds."
             },
             "ziel": "zahlen",
-            "bild": "🤲 2️⃣ 💶"
+            "bild": "🤲 2️⃣ 💷"
            },
            {
             "zeile": {
@@ -96729,15 +96729,15 @@
                "wort": "one"
               },
               {
-               "en": "euro.",
-               "de": "Euro.",
-               "wort": "euro"
+               "en": "pound.",
+               "de": "Pfund.",
+               "wort": "pound"
               }
              ],
-             "sprechen": "Here you are. Water is one euro."
+             "sprechen": "Here you are. Water is one pound."
             },
             "ziel": "zahlen",
-            "bild": "🤲 💧 1️⃣ 💶"
+            "bild": "🤲 💧 1️⃣ 💷"
            },
            {
             "zeile": {
@@ -96831,15 +96831,15 @@
                "wort": "two"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "Here you are. That is two euros."
+             "sprechen": "Here you are. That is two pounds."
             },
             "ziel": "zahlen",
-            "bild": "🤲 2️⃣ 💶"
+            "bild": "🤲 2️⃣ 💷"
            },
            {
             "zeile": {
@@ -96890,12 +96890,12 @@
                "wort": "three"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "A big juice? Here you are. That is three euros."
+             "sprechen": "A big juice? Here you are. That is three pounds."
             },
             "ziel": "zahlen",
             "bild": "🔼 🧃 🤲 3️⃣"
@@ -97069,12 +97069,12 @@
                "wort": "six"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "No, thank you. Here are six euros."
+             "sprechen": "No, thank you. Here are six pounds."
             },
             "ziel": "danke",
             "bild": "❌ 🙏 🤲 6️⃣"
@@ -97117,12 +97117,12 @@
                "wort": "three"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "Yes, please! Here are three euros."
+             "sprechen": "Yes, please! Here are three pounds."
             },
             "ziel": "danke",
             "bild": "✅ 🙏 🤲 3️⃣"
@@ -97335,9 +97335,9 @@
                "wort": "Ten"
               },
               {
-               "en": "euros,",
-               "de": "Euro,",
-               "wort": "euros"
+               "en": "pounds,",
+               "de": "Pfund,",
+               "wort": "pounds"
               },
               {
                "en": "please.",
@@ -97345,10 +97345,10 @@
                "wort": "please"
               }
              ],
-             "sprechen": "Wow! Here you are. Ten euros, please."
+             "sprechen": "Wow! Here you are. Ten pounds, please."
             },
             "ziel": "bezahlt",
-            "bild": "😮 🤲 🔟 💶"
+            "bild": "😮 🤲 🔟 💷"
            },
            {
             "zeile": {
@@ -97379,9 +97379,9 @@
                "wort": "ten"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               },
               {
                "en": "And",
@@ -97409,10 +97409,10 @@
                "wort": "you"
               }
              ],
-             "sprechen": "Ha ha! That is ten euros. And a banana for you!"
+             "sprechen": "Ha ha! That is ten pounds. And a banana for you!"
             },
             "ziel": "bezahlt",
-            "bild": "😂 🔟 💶 🍌"
+            "bild": "😂 🔟 💷 🍌"
            }
           ]
          }
@@ -97462,15 +97462,15 @@
                "wort": "six"
               },
               {
-               "en": "euros.",
-               "de": "Euro.",
-               "wort": "euros"
+               "en": "pounds.",
+               "de": "Pfund.",
+               "wort": "pounds"
               }
              ],
-             "sprechen": "The banana is free! That is six euros."
+             "sprechen": "The banana is free! That is six pounds."
             },
             "ziel": "bezahlt",
-            "bild": "🍌 🆓 6️⃣ 💶"
+            "bild": "🍌 🆓 6️⃣ 💷"
            },
            {
             "zeile": {
@@ -97481,9 +97481,9 @@
                "wort": "One"
               },
               {
-               "en": "euro.",
-               "de": "Euro.",
-               "wort": "euro"
+               "en": "pound.",
+               "de": "Pfund.",
+               "wort": "pound"
               },
               {
                "en": "Six",
@@ -97516,9 +97516,9 @@
                "wort": "Seven"
               },
               {
-               "en": "euros,",
-               "de": "Euro,",
-               "wort": "euros"
+               "en": "pounds,",
+               "de": "Pfund,",
+               "wort": "pounds"
               },
               {
                "en": "please.",
@@ -97526,10 +97526,10 @@
                "wort": "please"
               }
              ],
-             "sprechen": "One euro. Six and one is seven. Seven euros, please."
+             "sprechen": "One pound. Six and one is seven. Seven pounds, please."
             },
             "ziel": "bezahlt",
-            "bild": "1️⃣ 💶 6️⃣ 7️⃣"
+            "bild": "1️⃣ 💷 6️⃣ 7️⃣"
            }
           ]
          }
@@ -103471,15 +103471,15 @@
              "sprechen": "It is two pounds fifty."
             },
             "ziel": "b5",
-            "bild": "2️⃣ 💷"
+            "bild": "2️⃣ 💷 5️⃣0️⃣"
            },
            {
             "zeile": {
              "tokens": [
               {
-               "en": "One",
+               "en": "A",
                "de": "Ein",
-               "wort": "One"
+               "wort": "A"
               },
               {
                "en": "sandwich",
@@ -103492,20 +103492,25 @@
                "wort": "is"
               },
               {
-               "en": "three",
-               "de": "drei",
-               "wort": "three"
+               "en": "two",
+               "de": "zwei",
+               "wort": "two"
               },
               {
-               "en": "pounds.",
-               "de": "Pfund.",
+               "en": "pounds",
+               "de": "Pfund",
                "wort": "pounds"
+              },
+              {
+               "en": "fifty.",
+               "de": "fünfzig.",
+               "wort": "fifty"
               }
              ],
-             "sprechen": "One sandwich is three pounds."
+             "sprechen": "A sandwich is two pounds fifty."
             },
             "ziel": "b5",
-            "bild": "1️⃣ 🥪 3️⃣ 💷"
+            "bild": "🥪 2️⃣ 💷 5️⃣0️⃣"
            }
           ]
          }
@@ -103785,43 +103790,43 @@
             "zeile": {
              "tokens": [
               {
-               "en": "That",
-               "de": "Das",
-               "wort": "That"
+               "en": "Okay.",
+               "de": "Okay.",
+               "wort": "Okay"
               },
               {
-               "en": "is",
-               "de": "ist",
-               "wort": "is"
+               "en": "Please",
+               "de": "Bitte",
+               "wort": "Please"
               },
               {
-               "en": "five",
-               "de": "fünf",
-               "wort": "five"
+               "en": "pay",
+               "de": "bezahle",
+               "wort": "pay"
               },
               {
-               "en": "pounds.",
-               "de": "Pfund.",
-               "wort": "pounds"
+               "en": "here.",
+               "de": "hier.",
+               "wort": "here"
               }
              ],
-             "sprechen": "That is five pounds."
+             "sprechen": "Okay. Please pay here."
             },
             "ziel": "b8",
-            "bild": "5️⃣ 💷"
+            "bild": "👍 🙏 🤲"
            },
            {
             "zeile": {
              "tokens": [
               {
-               "en": "Five",
-               "de": "Fünf",
-               "wort": "Five"
+               "en": "Sorry.",
+               "de": "Entschuldigung.",
+               "wort": "Sorry"
               },
               {
-               "en": "pounds,",
-               "de": "Pfund,",
-               "wort": "pounds"
+               "en": "Money,",
+               "de": "Geld,",
+               "wort": "Money"
               },
               {
                "en": "please.",
@@ -103829,10 +103834,10 @@
                "wort": "please"
               }
              ],
-             "sprechen": "Five pounds, please."
+             "sprechen": "Sorry. Money, please."
             },
             "ziel": "b8",
-            "bild": "5️⃣ 💷 🙏"
+            "bild": "🙇 💰 🙏"
            }
           ]
          }
@@ -103862,20 +103867,25 @@
                "wort": "is"
               },
               {
-               "en": "three",
-               "de": "drei",
-               "wort": "three"
+               "en": "two",
+               "de": "zwei",
+               "wort": "two"
               },
               {
-               "en": "pounds.",
-               "de": "Pfund.",
+               "en": "pounds",
+               "de": "Pfund",
                "wort": "pounds"
+              },
+              {
+               "en": "fifty.",
+               "de": "fünfzig.",
+               "wort": "fifty"
               }
              ],
-             "sprechen": "Okay. That is three pounds."
+             "sprechen": "Okay. That is two pounds fifty."
             },
             "ziel": "b2",
-            "bild": "👍 3️⃣ 💷"
+            "bild": "👍 2️⃣ 💷 5️⃣0️⃣"
            },
            {
             "zeile": {
@@ -109303,143 +109313,6 @@
             }
            ],
            "sprechen": "You sing songs with your family."
-          }
-         ]
-        },
-        {
-         "bild": "⚽",
-         "zeilen": [
-          {
-           "tokens": [
-            {
-             "en": "soccer",
-             "de": "Fußball",
-             "wort": "soccer"
-            }
-           ],
-           "sprechen": "soccer",
-           "gross": true
-          },
-          {
-           "tokens": [
-            {
-             "en": "Two",
-             "de": "Zwei",
-             "wort": "Two"
-            },
-            {
-             "en": "teams",
-             "de": "Mannschaften",
-             "wort": "teams"
-            },
-            {
-             "en": "play",
-             "de": "spielen",
-             "wort": "play"
-            },
-            {
-             "en": "it.",
-             "de": "es.",
-             "wort": "it"
-            }
-           ],
-           "sprechen": "Two teams play it.",
-           "label": "So kannst du es erklären"
-          },
-          {
-           "tokens": [
-            {
-             "en": "You",
-             "de": "Du",
-             "wort": "You"
-            },
-            {
-             "en": "kick",
-             "de": "trittst",
-             "wort": "kick"
-            },
-            {
-             "en": "a",
-             "de": "einen",
-             "wort": "a"
-            },
-            {
-             "en": "round",
-             "de": "runden",
-             "wort": "round"
-            },
-            {
-             "en": "ball.",
-             "de": "Ball.",
-             "wort": "ball"
-            }
-           ],
-           "sprechen": "You kick a round ball."
-          },
-          {
-           "tokens": [
-            {
-             "en": "A",
-             "de": "Ein",
-             "wort": "A"
-            },
-            {
-             "en": "referee",
-             "de": "Schiedsrichter",
-             "wort": "referee"
-            },
-            {
-             "en": "watches",
-             "de": "beobachtet",
-             "wort": "watches"
-            },
-            {
-             "en": "the",
-             "de": "das",
-             "wort": "the"
-            },
-            {
-             "en": "game.",
-             "de": "Spiel.",
-             "wort": "game"
-            }
-           ],
-           "sprechen": "A referee watches the game."
-          },
-          {
-           "tokens": [
-            {
-             "en": "You",
-             "de": "Du",
-             "wort": "You"
-            },
-            {
-             "en": "play",
-             "de": "spielst",
-             "wort": "play"
-            },
-            {
-             "en": "it",
-             "de": "es",
-             "wort": "it"
-            },
-            {
-             "en": "on",
-             "de": "auf",
-             "wort": "on"
-            },
-            {
-             "en": "green",
-             "de": "grünem",
-             "wort": "green"
-            },
-            {
-             "en": "grass.",
-             "de": "Gras.",
-             "wort": "grass"
-            }
-           ],
-           "sprechen": "You play it on green grass."
           }
          ]
         },
@@ -115511,134 +115384,6 @@
          ]
         },
         {
-         "bild": "⚽",
-         "zeilen": [
-          {
-           "tokens": [
-            {
-             "en": "soccer",
-             "de": "Fußball",
-             "wort": "soccer"
-            }
-           ],
-           "sprechen": "soccer",
-           "gross": true
-          },
-          {
-           "tokens": [
-            {
-             "en": "Two",
-             "de": "Zwei",
-             "wort": "Two"
-            },
-            {
-             "en": "teams",
-             "de": "Mannschaften",
-             "wort": "teams"
-            },
-            {
-             "en": "play",
-             "de": "spielen",
-             "wort": "play"
-            },
-            {
-             "en": "it.",
-             "de": "es.",
-             "wort": "it"
-            }
-           ],
-           "sprechen": "Two teams play it.",
-           "label": "So kannst du es erklären"
-          },
-          {
-           "tokens": [
-            {
-             "en": "You",
-             "de": "Du",
-             "wort": "You"
-            },
-            {
-             "en": "kick",
-             "de": "trittst",
-             "wort": "kick"
-            },
-            {
-             "en": "a",
-             "de": "einen",
-             "wort": "a"
-            },
-            {
-             "en": "round",
-             "de": "runden",
-             "wort": "round"
-            },
-            {
-             "en": "ball.",
-             "de": "Ball.",
-             "wort": "ball"
-            }
-           ],
-           "sprechen": "You kick a round ball."
-          },
-          {
-           "label": "Hilfswörter",
-           "liste": true,
-           "tokens": [
-            {
-             "en": "ball",
-             "de": "Ball",
-             "wort": "ball"
-            },
-            {
-             "en": "referee",
-             "de": "Schiedsrichter",
-             "wort": "referee"
-            },
-            {
-             "en": "goal",
-             "de": "Tor",
-             "wort": "goal"
-            },
-            {
-             "en": "grass",
-             "de": "Gras",
-             "wort": "grass"
-            },
-            {
-             "en": "team",
-             "de": "Mannschaft",
-             "wort": "team"
-            },
-            {
-             "en": "kick",
-             "de": "treten",
-             "wort": "kick"
-            },
-            {
-             "en": "player",
-             "de": "Spieler",
-             "wort": "player"
-            },
-            {
-             "en": "whistle",
-             "de": "Pfeife",
-             "wort": "whistle"
-            },
-            {
-             "en": "match",
-             "de": "Spiel",
-             "wort": "match"
-            },
-            {
-             "en": "win",
-             "de": "gewinnen",
-             "wort": "win"
-            }
-           ]
-          }
-         ]
-        },
-        {
          "bild": "🎵",
          "zeilen": [
           {
@@ -119357,78 +119102,6 @@
          ]
         },
         {
-         "bild": "⚽",
-         "zeilen": [
-          {
-           "tokens": [
-            {
-             "en": "soccer",
-             "de": "Fußball",
-             "wort": "soccer"
-            }
-           ],
-           "sprechen": "soccer",
-           "gross": true
-          },
-          {
-           "label": "Hilfswörter",
-           "liste": true,
-           "tokens": [
-            {
-             "en": "ball",
-             "de": "Ball",
-             "wort": "ball"
-            },
-            {
-             "en": "referee",
-             "de": "Schiedsrichter",
-             "wort": "referee"
-            },
-            {
-             "en": "goal",
-             "de": "Tor",
-             "wort": "goal"
-            },
-            {
-             "en": "grass",
-             "de": "Gras",
-             "wort": "grass"
-            },
-            {
-             "en": "team",
-             "de": "Mannschaft",
-             "wort": "team"
-            },
-            {
-             "en": "kick",
-             "de": "treten",
-             "wort": "kick"
-            },
-            {
-             "en": "player",
-             "de": "Spieler",
-             "wort": "player"
-            },
-            {
-             "en": "whistle",
-             "de": "Pfeife",
-             "wort": "whistle"
-            },
-            {
-             "en": "match",
-             "de": "Spiel",
-             "wort": "match"
-            },
-            {
-             "en": "win",
-             "de": "gewinnen",
-             "wort": "win"
-            }
-           ]
-          }
-         ]
-        },
-        {
          "bild": "🎵",
          "zeilen": [
           {
@@ -123025,85 +122698,6 @@
              "en": "sing",
              "de": "singen",
              "wort": "sing"
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "bild": "⚽",
-         "zeilen": [
-          {
-           "tokens": [
-            {
-             "en": "soccer",
-             "de": "Fußball",
-             "wort": "soccer"
-            }
-           ],
-           "sprechen": "soccer",
-           "gross": true
-          },
-          {
-           "label": "Verboten – diese Wörter nicht sagen!",
-           "liste": true,
-           "verboten": true,
-           "tokens": [
-            {
-             "en": "ball",
-             "de": "Ball",
-             "wort": "ball"
-            },
-            {
-             "en": "referee",
-             "de": "Schiedsrichter",
-             "wort": "referee"
-            }
-           ]
-          },
-          {
-           "label": "Hilfswörter",
-           "liste": true,
-           "tokens": [
-            {
-             "en": "goal",
-             "de": "Tor",
-             "wort": "goal"
-            },
-            {
-             "en": "grass",
-             "de": "Gras",
-             "wort": "grass"
-            },
-            {
-             "en": "team",
-             "de": "Mannschaft",
-             "wort": "team"
-            },
-            {
-             "en": "kick",
-             "de": "treten",
-             "wort": "kick"
-            },
-            {
-             "en": "player",
-             "de": "Spieler",
-             "wort": "player"
-            },
-            {
-             "en": "whistle",
-             "de": "Pfeife",
-             "wort": "whistle"
-            },
-            {
-             "en": "match",
-             "de": "Spiel",
-             "wort": "match"
-            },
-            {
-             "en": "win",
-             "de": "gewinnen",
-             "wort": "win"
             }
            ]
           }
@@ -126754,85 +126348,6 @@
          ]
         },
         {
-         "bild": "⚽",
-         "zeilen": [
-          {
-           "tokens": [
-            {
-             "en": "soccer",
-             "de": "Fußball",
-             "wort": "soccer"
-            }
-           ],
-           "sprechen": "soccer",
-           "gross": true
-          },
-          {
-           "label": "Verboten – diese Wörter nicht sagen!",
-           "liste": true,
-           "verboten": true,
-           "tokens": [
-            {
-             "en": "ball",
-             "de": "Ball",
-             "wort": "ball"
-            },
-            {
-             "en": "referee",
-             "de": "Schiedsrichter",
-             "wort": "referee"
-            },
-            {
-             "en": "goal",
-             "de": "Tor",
-             "wort": "goal"
-            },
-            {
-             "en": "grass",
-             "de": "Gras",
-             "wort": "grass"
-            },
-            {
-             "en": "team",
-             "de": "Mannschaft",
-             "wort": "team"
-            }
-           ]
-          },
-          {
-           "label": "Hilfswörter",
-           "liste": true,
-           "tokens": [
-            {
-             "en": "kick",
-             "de": "treten",
-             "wort": "kick"
-            },
-            {
-             "en": "player",
-             "de": "Spieler",
-             "wort": "player"
-            },
-            {
-             "en": "whistle",
-             "de": "Pfeife",
-             "wort": "whistle"
-            },
-            {
-             "en": "match",
-             "de": "Spiel",
-             "wort": "match"
-            },
-            {
-             "en": "win",
-             "de": "gewinnen",
-             "wort": "win"
-            }
-           ]
-          }
-         ]
-        },
-        {
          "bild": "🎵",
          "zeilen": [
           {
@@ -130237,79 +129752,6 @@
          ]
         },
         {
-         "bild": "⚽",
-         "zeilen": [
-          {
-           "tokens": [
-            {
-             "en": "soccer",
-             "de": "Fußball",
-             "wort": "soccer"
-            }
-           ],
-           "sprechen": "soccer",
-           "gross": true
-          },
-          {
-           "label": "Verboten – diese Wörter nicht sagen!",
-           "liste": true,
-           "verboten": true,
-           "tokens": [
-            {
-             "en": "ball",
-             "de": "Ball",
-             "wort": "ball"
-            },
-            {
-             "en": "referee",
-             "de": "Schiedsrichter",
-             "wort": "referee"
-            },
-            {
-             "en": "goal",
-             "de": "Tor",
-             "wort": "goal"
-            },
-            {
-             "en": "grass",
-             "de": "Gras",
-             "wort": "grass"
-            },
-            {
-             "en": "team",
-             "de": "Mannschaft",
-             "wort": "team"
-            },
-            {
-             "en": "kick",
-             "de": "treten",
-             "wort": "kick"
-            },
-            {
-             "en": "player",
-             "de": "Spieler",
-             "wort": "player"
-            },
-            {
-             "en": "whistle",
-             "de": "Pfeife",
-             "wort": "whistle"
-            },
-            {
-             "en": "match",
-             "de": "Spiel",
-             "wort": "match"
-            },
-            {
-             "en": "win",
-             "de": "gewinnen",
-             "wort": "win"
-            }
-           ]
-          }
-         ]
-        },
-        {
          "bild": "🎵",
          "zeilen": [
           {
@@ -131393,22 +130835,6 @@
             }
            ],
            "sprechen": "Christmas",
-           "gross": true
-          }
-         ]
-        },
-        {
-         "bild": "⚽",
-         "zeilen": [
-          {
-           "tokens": [
-            {
-             "en": "soccer",
-             "de": "Fußball",
-             "wort": "soccer"
-            }
-           ],
-           "sprechen": "soccer",
            "gross": true
           }
          ]
@@ -170912,7 +170338,7 @@
          ]
         },
         {
-         "bild": "🤴",
+         "bild": "👑",
          "zeilen": [
           {
            "tokens": [
@@ -171031,7 +170457,7 @@
          ]
         },
         {
-         "bild": "👸",
+         "bild": "🫅",
          "zeilen": [
           {
            "tokens": [
@@ -171295,7 +170721,7 @@
          ]
         },
         {
-         "bild": "🐘",
+         "bild": "🔼",
          "zeilen": [
           {
            "tokens": [
@@ -171950,7 +171376,7 @@
          ]
         },
         {
-         "bild": "🤴",
+         "bild": "👑",
          "zeilen": [
           {
            "tokens": [
@@ -172069,7 +171495,7 @@
          ]
         },
         {
-         "bild": "👸",
+         "bild": "🫅",
          "zeilen": [
           {
            "tokens": [
@@ -172333,7 +171759,7 @@
          ]
         },
         {
-         "bild": "🐘",
+         "bild": "🔼",
          "zeilen": [
           {
            "tokens": [
@@ -175744,7 +175170,7 @@
          ]
         },
         {
-         "bild": "🤴",
+         "bild": "👑",
          "zeilen": [
           {
            "tokens": [
@@ -175863,7 +175289,7 @@
          ]
         },
         {
-         "bild": "👸",
+         "bild": "🫅",
          "zeilen": [
           {
            "tokens": [
@@ -176118,7 +175544,7 @@
          ]
         },
         {
-         "bild": "🐘",
+         "bild": "🔼",
          "zeilen": [
           {
            "tokens": [
@@ -180209,7 +179635,7 @@
          ]
         },
         {
-         "bild": "🤴",
+         "bild": "👑",
          "zeilen": [
           {
            "tokens": [
@@ -180328,7 +179754,7 @@
          ]
         },
         {
-         "bild": "👸",
+         "bild": "🫅",
          "zeilen": [
           {
            "tokens": [
@@ -180583,7 +180009,7 @@
          ]
         },
         {
-         "bild": "🐘",
+         "bild": "🔼",
          "zeilen": [
           {
            "tokens": [
@@ -188775,7 +188201,7 @@
         {
          "en": "king",
          "de": "König",
-         "bild": "🤴",
+         "bild": "👑",
          "sprechen": "king"
         },
         {
@@ -188817,7 +188243,7 @@
         {
          "en": "queen",
          "de": "Königin",
-         "bild": "👸",
+         "bild": "🫅",
          "sprechen": "queen"
         },
         {
@@ -188891,7 +188317,7 @@
         {
          "en": "big",
          "de": "groß",
-         "bild": "🐘",
+         "bild": "🔼",
          "sprechen": "big"
         },
         {
@@ -189939,7 +189365,7 @@
         {
          "en": "king",
          "de": "König",
-         "bild": "🤴",
+         "bild": "👑",
          "sprechen": "king"
         },
         {
@@ -189981,7 +189407,7 @@
         {
          "en": "queen",
          "de": "Königin",
-         "bild": "👸",
+         "bild": "🫅",
          "sprechen": "queen"
         },
         {
@@ -190047,7 +189473,7 @@
         {
          "en": "big",
          "de": "groß",
-         "bild": "🐘",
+         "bild": "🔼",
          "sprechen": "big"
         },
         {

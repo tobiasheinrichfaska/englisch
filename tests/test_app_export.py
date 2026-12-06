@@ -613,7 +613,7 @@ def test_tabu_faults_are_reported(stufe, karte, fehler):
 def test_real_tabu_in_three_variants_over_the_levels():
     levels = uebung_mit("erklaeren")["level"]
     karten = INHALTE["erklaeren"]["karten"]
-    assert len(karten) == 47 and all(len(k["saetze"]) == 4 for k in karten)
+    assert len(karten) == 46 and all(len(k["saetze"]) == 4 for k in karten)
     assert len({k["wort"].lower() for k in karten}) == len(karten)
     erste_karte = [zeilen_von(lv["karten"][0]) for lv in levels]
     assert [len(z) for z in erste_karte[:1]] == [5]  # the word + four sentences
