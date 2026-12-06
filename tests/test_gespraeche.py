@@ -35,6 +35,19 @@ def test_bring_a_ball_only_after_football():
                     assert "ootball" in davor, f"{name}: {[s for s, _ in weg]}"
 
 
+def test_bring_a_ball_only_when_the_last_plan_is_football():
+    # A cinema or zoo plan that is not dropped again must never lead to "Bring a ball!".
+    for name in ("d5-plans", "d6-weekend"):
+        for weg in pfade(name):
+            plan = None
+            for sid, text in weg:
+                if "Bring=Bring a=einen ball" in text:
+                    assert plan == "football", f"{name}: {[s for s, _ in weg]} (last plan: {plan})"
+                for wort in ("cinema", "zoo", "football"):
+                    if wort in text.lower():
+                        plan = wort
+
+
 def test_help_conversation_thanks_only_after_help_was_given():
     geholfen = {"a1", "a3", "a4", "a5"}
     for weg in pfade("d9-help"):

@@ -210,7 +210,7 @@
       "id": "papa",
       "rolle": "A",
       "optionen": [
-        { "text": "So=So cool!=cool! At=Um four?=vier?", "ziel": "zeit" },
+        { "text": "So=So cool!=cool! At=Um four?=vier?", "ziel": "zeit-b" },
         { "text": "So=So cool!=cool! Let's=Lass_uns go=gehen now!=jetzt!", "ziel": "jetzt" }
       ]
     },

@@ -47,7 +47,11 @@ GENUS_ANTWORT = {"m": {"ihn", "ihm"}, "f": {"sie", "ihr"}, "n": {"es", "ihm"}}
 ERKLAEREN_GENUS = {
     "Banane": "f", "Zoo": "m", "Fußball": "m", "Stuhl": "m", "Baum": "m", "Schnee": "m", "Mond": "m",
     "Kuchen": "m", "Schokolade": "f", "Musik": "f", "Sirene": "f", "Fluss": "m", "Gurke": "f", "Orange": "f",
+    "Wasser": "n", "Eis": "n", "Pferd": "n", "Buch": "n", "Bett": "n", "Fahrrad": "n", "Auto": "n", "Handy": "n",
+    "Ei": "n", "Brot": "n",
 }
+# After a preposition the dative applies: a neuter noun is "ihm", never "es".
+PRAEPOSITION_OBJEKT = re.compile(r"\b(?:in|on|at|to|with|for|from|over|under)=\S+\s+it[.,!?]?=([^\s.,!?]+)")
 # "it" that is not the first word of the sentence (object of a verb or preposition).
 ES_OBJEKT = re.compile(r"\S\s+it[.,!?]?=([^\s.,!?]+)")
 
@@ -61,6 +65,10 @@ def test_erklaeren_object_it_follows_the_referent_gender():
             for m in ES_OBJEKT.finditer(satz):
                 if m.group(1) not in GENUS_ANTWORT[genus]:
                     treffer.append(f"{karte['de']}: {satz}")
+        for satz in karte["saetze"] if genus == "n" else []:
+            for m in PRAEPOSITION_OBJEKT.finditer(satz):
+                if m.group(1) != "ihm":
+                    treffer.append(f"{karte['de']}: {satz}")
     assert not treffer, "\n".join(treffer)
 
 
@@ -73,3 +81,9 @@ def test_story_object_it_glosses():
     assert "in=in it?=es?" not in g7 and "catches=fängt it.=es" not in g7
     g8 = (ordner / "g8-dragon-in-the-park.json").read_text(encoding="utf-8")
     assert "under=unter it!=es!" not in g8
+
+
+def test_story_baby_article_is_neuter():
+    # "the baby" is "das Baby" (singular); "The=Der baby" was a wrong gloss.
+    g8 = (DATA / "app" / "geschichten" / "g8-dragon-in-the-park.json").read_text(encoding="utf-8")
+    assert not re.search(r"\b[Tt]he=D(?:er|ie) baby=Baby\b", g8)
