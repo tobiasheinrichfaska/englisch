@@ -518,3 +518,19 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
    Danach: Der Antwort-Code.
 6. Die Antwort vor die Kamera des Lehrergeräts halten.
    Danach: „Verbunden mit iPad … ✓“ auf dem Lehrergerät, „Verbunden mit Lehrergerät ✓“ auf dem zweiten Gerät.
+
+## MT-81: Geheimes Tabu – nur das erklärende Kind sieht die Karte
+
+**Voraussetzungen:** MT-34. Auf dem Lehrergerät haben alle vier Kinder einen Haken (Mia und Lea auf iPad 1, Tom und Ben auf iPad 2). Ton an.
+
+**Schritte:**
+1. Auf dem Lehrergerät **Sprechen › Erklären**, ein Level wählen und **„Für 4 Kinder starten ▶“** tippen. Auf iPad 1 und iPad 2 nachsehen, welches Kind erklärt.
+   Danach: Auf dem Lehrergerät und auf dem iPad des erklärenden Kindes steht die Karte mit Bild und Wort. **Nicht offensichtlich:** Das Lehrergerät sieht die Karte immer, damit es helfen kann.
+2. Auf einem iPad, auf dem **kein** erklärendes Kind sitzt, die Seite ansehen.
+   Danach: Nur „🤫 Rate mit – … erklärt. Du siehst die Karte nicht.“ – **kein** Wort, **keine** verbotenen Wörter, **kein** Bild, keine Sätze.
+3. Auf dem Lehrergerät das Feld **„🔊 Für alle“** suchen.
+   Danach: Bei Erklären gibt es dieses Feld nicht. **Nicht offensichtlich:** Sonst würde ein 🔊 auf dem Lehrergerät das gesuchte Wort laut auf allen iPads sagen.
+4. Auf dem Lehrergerät bei einem Satz oder Wort der Karte **„🔊 Anhören“** tippen.
+   Danach: Es klingt nur auf dem Lehrergerät, auf den anderen iPads bleibt es still.
+5. Auf dem Lehrergerät **„Weiter ▶“** tippen.
+   Danach: Das nächste Kind erklärt; die Karte ist jetzt auf seinem iPad zu sehen, auf allen anderen verborgen.

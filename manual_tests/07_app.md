@@ -15,11 +15,11 @@
 
 **Schritte:**
 1. Die Startseite ansehen.
-   Danach: Unten ein Rad mit **Lesen**, **Sprechen**, **Rechnen** und **Vokabeln**, darüber ein großes Rad mit den Übungen, dazwischen Zahnräder. Oben links steht „englisch“. Im oberen Rad sitzt ein runder Knopf „QR aufnehmen“ – er gehört zum Verbindungstest (08_netz.md), nicht zu diesem Test. **Nicht offensichtlich:** **Rechnen** ist unten breiter als die anderen Bereiche – es hat oben vier Übungen, Lesen und Sprechen je drei, Vokabeln zwei.
+   Danach: Unten ein Rad mit **Lesen**, **Sprechen**, **Rechnen** und **Vokabeln**, darüber ein großes Rad mit den Übungen, dazwischen Zahnräder. Oben links steht „englisch“. Im oberen Rad sitzt ein runder Knopf „QR aufnehmen“ – er gehört zum Verbindungstest (08_netz.md), nicht zu diesem Test. **Nicht offensichtlich:** **Rechnen** ist unten breiter als die anderen Bereiche – es hat oben fünf Übungen, Lesen und Sprechen je drei, Vokabeln drei.
 2. Das untere Rad mit dem Finger ein Stück drehen und loslassen.
    Danach: Das obere Rad dreht sich in die andere Richtung mit, die Zahnräder auch. Beim Loslassen rastet das Rad so ein, dass genau eine Übung am Berührpunkt der beiden Räder steht.
 3. Unten auf den Bereich **Rechnen** tippen.
-   Danach: Die Räder drehen sich, bis Rechnen am Berührpunkt steht; oben steht dort eine der Übungen **Plus**, **Minus**, **Mal** oder **Geteilt**.
+   Danach: Die Räder drehen sich, bis Rechnen am Berührpunkt steht; oben steht dort eine der Übungen **Plus**, **Minus**, **Mal**, **Geteilt** oder **Zahlen und Preise**.
 4. Auf **„Los!“** in der Mitte des unteren Rads tippen.
    Danach: Die Übung am Berührpunkt öffnet sich. Oben steht der Weg, z. B. „englisch › Rechnen › Minus“, darunter klein die Nachbar-Übungen, z. B. „‹ Plus“ und „Mal ›“. Die Seite fragt „Wer macht mit?“.
 5. Unter dem Weg auf eine Nachbar-Übung tippen (z. B. „Mal ›“).
@@ -415,7 +415,7 @@
 
 **Schritte:**
 1. **Sprechen › Gespräche**, Level 1 öffnen und auf **„Los ▶“** tippen.
-   Danach: Statt der Sätze stehen bei A, B und C je ein großer Knopf **„🔊 A anhören“** und ein Knopf **„Text zeigen“**; oben **„👂 Nur hören“** ist aktiv, darunter der Hinweis zum gemeinsamen Nachsprechen.
+   Danach: Statt der Sätze stehen bei A, B und C je ein großer Knopf **„🔊 A anhören“** und ein Knopf **„Text zeigen“**; oben steht **„📖 Text zeigen“** (der Hörmodus ist aktiv), darunter der Hinweis zum gemeinsamen Nachsprechen.
 2. **„🔊 B anhören“** tippen, alle Kinder sprechen den Satz zusammen nach, dann **„B sagen“**.
    Danach: Der Satz klingt, die Sprechblase zeigt ihn nach der Wahl.
    Dann **„👥 Alle zusammen“** tippen. Danach: Der Satz klingt, darunter steht „Alle sprechen den Satz jetzt zusammen nach!“ – die Kinder sprechen im Chor.
@@ -471,6 +471,8 @@
    Danach: Jeder Schritt gehört dem nächsten Kind („Jetzt übt: Mia“).
 7. Das letzte Level („Alle Wörter gemischt“).
    Danach: Sechs Wörter, 18 Schritte, nie zwei Wörter mit gleichem Bild in einer Gruppe.
+8. **Nur mit VoiceOver:** VoiceOver einschalten, in Schritt 2 („Zeig mir …“) die Bilder nacheinander antippen bzw. mit Wischen ansteuern.
+   Danach: VoiceOver liest „Bild 1“, „Bild 2“, „Bild 3“ (nach einem falschen Tipp „Bild 2, falsch“) – **nicht** das Wort. **Nicht offensichtlich:** Die Bezeichnung nennt nur die Stelle, sonst wäre die Antwort verraten.
 
 ## MT-BA: Bild je Antwort im Gespräch
 
