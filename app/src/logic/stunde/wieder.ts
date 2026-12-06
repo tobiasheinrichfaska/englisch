@@ -139,6 +139,14 @@ export const namenSenden = (vorher: Pick<Ausweis, 'kennung' | 'ich'> | undefined
   vorher?.kennung !== kennung || vorher.ich !== ich;
 
 /**
+ * Whether the host took over the names an iPad sent: it answers all or nothing, so after a state with
+ * names sent, the iPad must sit with some of them. Until then the iPad keeps its stored names and does not
+ * count them as handed over (else a refused list would be deleted at the next reconnect).
+ */
+export const namenUebernommen = (gesendet: readonly string[], hier: readonly string[]): boolean =>
+  gesendet.length === 0 || hier.length > 0;
+
+/**
  * The place an iPad claims when it joins again: its old device of this lesson — if the lesson is the same and
  * the device is still in it (not the host). A connection that still seems to hold it is taken over: after a
  * reload the old one may need many seconds to count as closed. Else (undefined) it is a new iPad.

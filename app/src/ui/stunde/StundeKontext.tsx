@@ -28,7 +28,7 @@ import { verbindungLesen, verbindungText, type Verbindungsnachricht } from '../.
 import { ortszeit, probeDazu, versatz, VORLAUF_MS, type Probe } from '../../logic/stunde/uhr';
 import { ANMELDE_MS, eimerNehmen, eimerNeu } from '../../logic/stunde/drossel';
 import { anAlle, endeSenden, nachholen } from '../../logic/stunde/nachholen';
-import { anmeldung, anspruchPruefen, MAX_IPADS, namenSenden, nachNeustart, wiederkehrer, type Ausweis } from '../../logic/stunde/wieder';
+import { anmeldung, anspruchPruefen, MAX_IPADS, namenSenden, namenUebernommen, nachNeustart, wiederkehrer, type Ausweis } from '../../logic/stunde/wieder';
 import { BEENDEN_SPERRE_MS, meldungZu } from '../../logic/stunde/anzeige';
 import type { AppDaten } from '../../logic/uebungen/typen';
 import { Kontext, type Sitzung, type StundeApi, type Verbunden } from './stunde';
@@ -97,6 +97,8 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
   const [beendenGesperrt, setBeendenGesperrt] = useState(false);
   /** An iPad had children from the host in this connection: from then on an empty list is the host's word too. */
   const hatteKinder = useRef(false);
+  /** Names sent to the host and not yet seen in its state (it may refuse the list): kept, sent again, not in the Ausweis. */
+  const namenAusstehend = useRef<readonly string[] | undefined>(undefined);
   /** On an iPad: its clock samples against the host's (uhr.ts), for clips the host has played on every iPad. */
   const uhr = useRef<readonly Probe[]>([]);
   /** On the host: when each iPad last sent a report — at most one a second counts. */
@@ -328,6 +330,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
             }
             else if (v.t === 'ende') {
               ausweisRef.current = undefined;
+              namenAusstehend.current = undefined;
               ausweisVergessen();
               wieder.vergessen();
               vomGastgeberGetrennt('Das Lehrergerät hat die Stunde beendet.');
@@ -345,23 +348,31 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
             if (erstmals) {
               // Into a lesson it was not part of, the names stored here go to the teacher's device, which seats
               // them (or renames a clash). Read before the host's (still empty) list could overwrite them.
-              const neuHier = namenSenden(erstmals.vorher, e.stand.kennung, s.ich);
+              const neuHier = namenSenden(erstmals.vorher, e.stand.kennung, s.ich) || namenAusstehend.current !== undefined;
               // Coming back, the host's list counts even when it is empty: the teacher took the children off.
               hatteKinder.current = !neuHier;
-              if (neuHier) kanal.senden(anfrageText({ typ: 'namen', namen: namenLaden() }));
+              if (neuHier) {
+                const namen = namenLaden();
+                namenAusstehend.current = namen;
+                kanal.senden(anfrageText({ typ: 'namen', namen }));
+              }
               erstmals = undefined;
             }
             // One record of who sits here: the device keeps exactly the names the host gave
             // it. Before the host answered the names it was sent, an empty list there is no reason to forget them.
             const hier = kinderAn(e.stand, s.ich).map((k) => k.name);
-            if (hier.length > 0 || hatteKinder.current) {
+            // Sent names count as handed over only when the host's state shows them; until then nothing is wiped.
+            const ausstehend = namenAusstehend.current;
+            if (ausstehend && namenUebernommen(ausstehend, hier)) namenAusstehend.current = undefined;
+            const wartet = namenAusstehend.current !== undefined;
+            if (!wartet && (hier.length > 0 || hatteKinder.current)) {
               hatteKinder.current = hier.length > 0 || hatteKinder.current;
               namenSpeichern(hier);
             }
             // Its place in this lesson, for a reload (kept on the device only; the screen shows it after one).
             const a = { kennung: e.stand.kennung, ich: s.ich, name: s.name, gastgeber: s.gastgeber, zeit: Date.now() };
             ausweisRef.current = a;
-            ausweisSpeichern(a);
+            if (!wartet) ausweisSpeichern(a);
           } else if (e.art === 'abgelehnt' || e.art === 'fehler') setMeldung(e.fehler);
         });
         kanal.beiEnde(() => {
