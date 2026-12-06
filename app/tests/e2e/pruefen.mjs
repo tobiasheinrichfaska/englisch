@@ -724,6 +724,7 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   await gastgeber.getByLabel('Übung', { exact: true }).selectOption({ label: 'Lesen › Geschichten' });
   pruefe('„Erst zuhören“ beim Lesen voreingestellt', await gastgeber.getByLabel(/Erst zuhören/).isChecked());
   await bedienbar(pruefe, 'Übung für alle: Kästchen und Auswahlknöpfe haben mindestens 44 px hohe Fläche, Knöpfe mindestens 44 px', gastgeber, 'section[aria-label="Übung für alle"]');
+  await bedienbar(pruefe, 'Lehrergerät, Geräte und Kinder: Namen, Geräte, Kästchen (Fläche) und „aus der Stunde nehmen“ mindestens 44 px hoch, Felder mindestens 16 px', gastgeber, 'section[aria-label="Geräte und Kinder"]');
   const reihe = (await gastgeber.getByTestId('reihe').textContent()) ?? '';
   pruefe('Reihenfolge abwechselnd je Gerät, ohne Lea: Mia → Tom → Ben', reihe.includes('Mia → Tom → Ben'), reihe);
   await gastgeber.getByRole('button', { name: /^Für 3 Kinder starten ▶$/ }).click();
@@ -750,6 +751,8 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
     await ipad1.getByText('Hör zu – Tom liest vor').waitFor({ timeout: 5000 }).then(() => true, () => false));
   // The teacher's device shares the reader's view and may tap „Vorgelesen ✓“ itself.
   await gastgeber.getByText('Tom liest').waitFor({ timeout: 5000 });
+  await gastgeber.getByRole('button', { name: 'iPad aufnehmen' }).waitFor({ timeout: 5000 });
+  await bedienbar(pruefe, 'Lehrergerät in der Aufgabe (Reihenfolge, Leserwahl, Kopfzeile, Geräte und Kinder): alles mindestens 44 px hoch, Felder mindestens 16 px', gastgeber);
   pruefe('Lehrergerät sieht die Karte des Vorlesers, mit „🔊 Anhören“ und „Vorgelesen ✓“',
     (await gastgeber.getByRole('button', { name: '🔊 Anhören' }).count()) === 1
     && (await gastgeber.getByRole('button', { name: 'Vorgelesen ✓', exact: true }).isVisible())

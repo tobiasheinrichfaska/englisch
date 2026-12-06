@@ -1,14 +1,11 @@
-import type { CSSProperties } from 'react';
 import { mitGeraet } from '../../logic/stunde/anzeige';
 import { naechsteReihe, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
-import { FARBE, knopf } from '../uebungen/stil';
+import { FARBE, kopfknopf } from '../uebungen/stil';
 import { LeserWahl } from './LeserWahl';
 import { useStunde } from './stunde';
 
 /** On the teacher's device: the readers of this many cards after the current one can be changed. */
 const NAECHSTE_KARTEN = 3;
-
-const kleinerKnopf: CSSProperties = { ...knopf, padding: '6px 12px', fontSize: 15 };
 
 
 /**
@@ -41,12 +38,12 @@ export function Steuerung({ stand, u, verb }: { stand: Stand; u: LaufendeUebung;
               <li key={k.id} style={{ fontSize: 18 }}>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
                   {mitGeraet(stand, k)}
-                  <button type="button" style={{ ...kleinerKnopf, opacity: i === 0 ? 0.4 : 1 }} disabled={i === 0} aria-label={`${k.name} früher`} onClick={() => schieben(i, -1)}>
+                  <button type="button" style={{ ...kopfknopf, opacity: i === 0 ? 0.4 : 1 }} disabled={i === 0} aria-label={`${k.name} früher`} onClick={() => schieben(i, -1)}>
                     ↑
                   </button>
                   <button
                     type="button"
-                    style={{ ...kleinerKnopf, opacity: i === reihe.length - 1 ? 0.4 : 1 }}
+                    style={{ ...kopfknopf, opacity: i === reihe.length - 1 ? 0.4 : 1 }}
                     disabled={i === reihe.length - 1}
                     aria-label={`${k.name} später`}
                     onClick={() => schieben(i, 1)}
