@@ -496,6 +496,7 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
       const kanal = await nurAktuell(() => nr === versuch.current, a.verbunden());
       if (!kanal) return true;
       stunde.beitreten(kanal);
+      aufgeben.current = undefined; // joined: leaving the page must not close the live connection
       // The invitation is used up: a reload must ask „Wieder in die Stunde?“, not answer it again.
       if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search);
       setPhase('verbunden');
