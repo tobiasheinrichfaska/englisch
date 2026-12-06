@@ -18,7 +18,8 @@ By submitting code you confirm that you have read and accepted these terms.
 ## How to Contribute
 
 - Open an Issue before starting significant work so we can align on scope.
-- Fork the repository, make your changes on a feature branch, then open a Pull Request.
+- Fork the repository, make your changes on a feature branch created from the `test` branch (not `main`), then
+  open a Pull Request into `test`. Releases to `main` are made by the maintainer only.
 - Follow the existing code style and conventions documented in CLAUDE.md.
 - Keep Pull Requests focused — one logical change per PR.
 

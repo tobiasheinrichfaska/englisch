@@ -59,5 +59,5 @@ product, a commercial license is available. Contact: tobias.a.w.heinrich@gmail.c
 See [LICENSE](LICENSE) for the full AGPLv3 text.
 See [LICENSE_COMMERCIAL.md](LICENSE_COMMERCIAL.md) for commercial licensing terms.
 
-Third-party parts of the built app: React and React DOM (MIT), qrcode-generator (MIT), jsQR (Apache-2.0).
+Third-party parts of the built app: React, React DOM and scheduler (MIT), qrcode-generator (MIT), jsQR (Apache-2.0).
 Voice: Piper with the voice `en_GB-cori-high` (public domain).
