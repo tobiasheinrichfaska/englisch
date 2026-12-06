@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ausBase64url, ausFragment, base64url, einladungsLink, gleicheId } from '../../logic/netz/einladung';
 import { platzCodeLesen } from '../../logic/netz/identitaet';
 import { KEINE_ANTWORT, einmalLesen, nachFehlschlag, nurAktuell } from '../../logic/netz/beitritt';
@@ -15,7 +15,10 @@ import { AmGeraet, GeraeteUndKinder } from '../stunde/GeraeteUndKinder';
 import { UebungFuerAlle } from '../stunde/UebungFuerAlle';
 import { useStunde, type Verbunden } from '../stunde/stunde';
 import { useWiederaufnahme } from '../stunde/wiederaufnahme';
-import { FARBE, hauptknopf, knopf } from '../uebungen/stil';
+import { FARBE, hauptknopf, klein, knopf, ZIEL } from '../uebungen/stil';
+
+/** The line of a „details“ opener: a 44 px tap target (24 px line + 2 × 10 px). */
+const summe = (extra: CSSProperties): CSSProperties => ({ cursor: 'pointer', lineHeight: '24px', padding: '10px 0', ...extra });
 
 /** A code that just failed is not read again from the camera this soon (it would fail again every frame). */
 const NICHT_NOCHMAL_MS = 5000;
@@ -44,9 +47,9 @@ function QrAnzeige({ text, beschriftung, breite = 520 }: { text: string; beschri
 function Textfeld({ wert, testid }: { wert: string; testid: string }) {
   return (
     <details>
-      <summary style={{ cursor: 'pointer', color: FARBE.leise }}>Code als Text</summary>
-      <textarea readOnly value={wert} data-testid={testid} rows={3} style={{ width: '100%', fontSize: 12 }} />
-      <button type="button" style={{ ...knopf, padding: '6px 12px', fontSize: 15 }} onClick={() => void navigator.clipboard?.writeText(wert).catch(() => undefined)}>
+      <summary style={summe({ color: FARBE.leise })}>Code als Text</summary>
+      <textarea readOnly value={wert} data-testid={testid} rows={3} style={{ width: '100%', fontSize: 16, boxSizing: 'border-box' }} />
+      <button type="button" style={{ ...klein, fontSize: 15 }} onClick={() => void navigator.clipboard?.writeText(wert).catch(() => undefined)}>
         Kopieren
       </button>
     </details>
@@ -289,7 +292,7 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
         </li>
       </ol>
       <details>
-        <summary style={{ cursor: 'pointer', fontSize: 18 }}>Damit die Verbindung hält</summary>
+        <summary style={summe({ fontSize: 18 })}>Damit die Verbindung hält</summary>
         <ul style={{ margin: '8px 0 0', paddingLeft: 22, fontSize: 16, lineHeight: 1.5 }}>
           <li>
             iPads: „Automatische Sperre“ für die Stunde auf „Nie“ (Einstellungen › Anzeige &amp; Helligkeit); die App nicht verlassen – am
@@ -355,9 +358,9 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
         )}
       </div>
       <details open={kamera === 'aus'}>
-        <summary style={{ cursor: 'pointer', fontSize: 18 }}>Antwort als Text einfügen</summary>
+        <summary style={summe({ fontSize: 18 })}>Antwort als Text einfügen</summary>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
-          <textarea value={eingabe} onChange={(e) => setEingabe(e.target.value)} rows={2} data-testid="antwort-eingabe" aria-label="Antwort des iPads" />
+          <textarea value={eingabe} onChange={(e) => setEingabe(e.target.value)} rows={2} data-testid="antwort-eingabe" aria-label="Antwort des iPads" style={{ fontSize: 16, minHeight: ZIEL }} />
           <button type="button" style={{ ...hauptknopf, alignSelf: 'flex-start' }} onClick={() => void antwortEinlesen(eingabe)}>
             Verbinden
           </button>
@@ -800,11 +803,11 @@ export function NetzSeite({
     >
       <div style={{ maxWidth: 900, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'space-between' }}>
-          <button type="button" style={{ ...knopf, padding: '8px 14px', fontSize: 16 }} onClick={onZurueck}>
+          <button type="button" style={{ ...klein, fontSize: 16 }} onClick={onZurueck}>
             ← Zurück zum Rad
           </button>
           {onMeldungen && (
-            <button type="button" style={{ ...knopf, padding: '8px 14px', fontSize: 16 }} onClick={onMeldungen}>
+            <button type="button" style={{ ...klein, fontSize: 16 }} onClick={onMeldungen}>
               ⚑ Gemeldete Aussprachen
             </button>
           )}

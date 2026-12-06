@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { beiMeldungen, meldungenLaden, meldungenLeeren } from '../../io/meldungen';
 import { kopierStand, meldungenText, zeitText } from '../../logic/meldungen/meldungen';
-import { FARBE, hauptknopf, knopf } from '../uebungen/stil';
+import { FARBE, hauptknopf, klein, knopf } from '../uebungen/stil';
 
 /**
  * „Gemeldete Aussprachen“: every „Klingt falsch?“ of this device — on the teacher's device also those of the
@@ -38,7 +38,7 @@ export function MeldungenSeite({ onZurueck }: { onZurueck: () => void }) {
       }}
     >
       <div style={{ maxWidth: 900, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <button type="button" style={{ ...knopf, alignSelf: 'flex-start', padding: '8px 14px', fontSize: 16 }} onClick={onZurueck}>
+        <button type="button" style={{ ...klein, alignSelf: 'flex-start', fontSize: 16 }} onClick={onZurueck}>
           ← Zurück
         </button>
         <h1 style={{ margin: 0, fontSize: 30 }}>Gemeldete Aussprachen</h1>
@@ -61,7 +61,7 @@ export function MeldungenSeite({ onZurueck }: { onZurueck: () => void }) {
                 </li>
               ))}
             </ul>
-            <textarea id="meldungen-text" readOnly value={text} rows={Math.min(12, liste.length + 2)} style={{ width: '100%', fontSize: 14, boxSizing: 'border-box' }} />
+            <textarea id="meldungen-text" readOnly value={text} rows={Math.min(12, liste.length + 2)} style={{ width: '100%', fontSize: 16, boxSizing: 'border-box' }} />
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
               <button type="button" style={hauptknopf} onClick={() => void kopieren()}>
                 {stand === 'kopiert' ? 'Kopiert ✓' : 'Text kopieren'}

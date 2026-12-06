@@ -137,6 +137,8 @@ export function Runde({
   const wort = (token: Token) => abspielen(token.wort);
   const aktuell = schritte[index];
   const endeUeberschrift = useFokusBei<HTMLHeadingElement>(!aktuell && index >= 0);
+  // The pressed button of the end page (or of the names page) is gone: focus goes to „Los ▶“ of the start page.
+  const losKnopf = useFokusBei<HTMLButtonElement>(!aktuell && index < 0);
   const gehe = (ziel: number) => {
     anhalten();
     setMeldung(undefined);
@@ -222,7 +224,7 @@ export function Runde({
               </button>
             </>
           ) : (
-            <button type="button" style={hauptknopf} onClick={() => gehe(0)}>
+            <button ref={losKnopf} type="button" style={hauptknopf} onClick={() => gehe(0)}>
               Los ▶
             </button>
           )}

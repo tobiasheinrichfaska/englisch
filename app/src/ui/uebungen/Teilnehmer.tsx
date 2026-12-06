@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { nameEntfernen, nameHinzufuegen } from '../../logic/uebungen/runde';
 import { FARBE, ZIEL, hauptknopf, knopf } from './stil';
+import { useFokusBei } from './fokus';
 
 /**
  * „Wer macht mit?“ — shown while no names are stored on the device and from „Namen ändern“ (the names stay, not typed again for every exercise); several people at one iPad each
@@ -19,6 +20,8 @@ export function Teilnehmer({
   onLos: () => void;
   hinweis?: string | undefined;
 }) {
+  // The page replaces the button just pressed („Namen ändern“): focus goes to its heading, not to the page.
+  const ueberschrift = useFokusBei<HTMLHeadingElement>(true);
   const [eingabe, setEingabe] = useState('');
   const [fehler, setFehler] = useState<string>();
   const dazu = () => {
@@ -35,7 +38,7 @@ export function Teilnehmer({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16, color: FARBE.text }}>
       <div>
         <p style={{ margin: 0, color: FARBE.leise, fontSize: 16 }}>{uebung}</p>
-        <h2 style={{ margin: '4px 0 0', fontSize: 30 }}>Wer macht mit?</h2>
+        <h2 ref={ueberschrift} tabIndex={-1} style={{ margin: '4px 0 0', fontSize: 30, outline: 'none' }}>Wer macht mit?</h2>
         <p style={{ margin: '6px 0 0', fontSize: 16, color: FARBE.leise }}>
           Jeden Namen eintippen und „Dazu“ antippen. Sitzen mehrere Kinder an einem iPad, alle
           eintragen – jedes Kind bekommt eigene Einsätze. Ein Vorname reicht.

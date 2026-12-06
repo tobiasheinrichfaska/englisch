@@ -91,6 +91,32 @@ async function seiteMitTon(context) {
   return { page, fehler };
 }
 
+/**
+ * Everything a child taps or types into on the current page, by what is visible: buttons, summaries, selects,
+ * fields — a checkbox or radio counts by its label (the tap area) — must be 44 px high; a field's text must be
+ * at least 16 px (iOS zooms into a smaller one on focus). Returns what falls short, one line each.
+ */
+async function zuKlein(page, wurzel = 'body') {
+  return page.evaluate((wurzel) => {
+    const beschreibe = (e) => `${e.tagName.toLowerCase()}„${(e.getAttribute('aria-label') ?? e.textContent ?? e.value ?? '').trim().slice(0, 30)}“`;
+    const mess = [];
+    for (const e of document.querySelector(wurzel).querySelectorAll('button, summary, select, textarea, input')) {
+      if (!e.getClientRects().length || getComputedStyle(e).visibility === 'hidden') continue;
+      const box = e instanceof HTMLInputElement && (e.type === 'checkbox' || e.type === 'radio') ? (e.closest('label') ?? e) : e;
+      const h = box.getBoundingClientRect().height;
+      if (h < 44) mess.push(`${beschreibe(e)} ${Math.round(h)}px hoch`);
+      if (/^(textarea|select|input)$/i.test(e.tagName) && !/^(checkbox|radio)$/.test(e.type) && parseFloat(getComputedStyle(e).fontSize) < 16) {
+        mess.push(`${beschreibe(e)} Schrift ${getComputedStyle(e).fontSize}`);
+      }
+    }
+    return mess;
+  }, wurzel);
+}
+const bedienbar = async (pruefe, titel, page, wurzel) => {
+  const mess = await zuKlein(page, wurzel);
+  pruefe(titel, mess.length === 0, mess.join(' | '));
+};
+
 async function uebungen(engine, pruefe) {
   const browser = await playwright[engine].launch();
   const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
@@ -175,6 +201,7 @@ async function uebungen(engine, pruefe) {
 
   await oeffne('Geschichten · Lesen');
   pruefe('Ohne Namen: „Wer macht mit?“', await page.getByText('Wer macht mit?').isVisible());
+  await bedienbar(pruefe, 'Namen-Seite mit Weg und „Nebenan“: alles mindestens 44 px hoch, Felder mindestens 16 px', page);
   for (const name of ['Max', 'Moritz']) {
     await page.getByLabel('Name').fill(name);
     await page.getByRole('button', { name: 'Dazu' }).click();
@@ -192,11 +219,26 @@ async function uebungen(engine, pruefe) {
   await ohneUeberlauf('Namen: kein waagerechter Überlauf (768)');
   await page.setViewportSize({ width: 820, height: 1180 });
   await page.getByRole('button', { name: /Los geht's mit 2 Personen/ }).click();
+  await fokusAuf('Namen: nach „Los geht\'s“ liegt der Fokus auf „Los ▶“, nicht auf der Seite', 'BUTTON');
+  await page.getByRole('button', { name: 'Namen ändern' }).click();
+  await fokusAuf('Namen: nach „Namen ändern“ liegt der Fokus auf der Überschrift', 'H2');
+  await page.getByRole('button', { name: /Los geht's mit 2 Personen/ }).click();
+  await fokusAuf('Namen: nach „Los geht\'s“ (zurück in die Runde) liegt der Fokus nicht auf der Seite', 'DIV');
+  await bedienbar(pruefe, 'Startseite einer Runde: alles mindestens 44 px hoch', page);
   await mindestens44('Level-Zahlen sind mindestens 44 px hoch', page.getByRole('group', { name: 'Level wählen' }).getByRole('button'));
   await mindestens44('„Namen ändern“ ist mindestens 44 px hoch', page.getByRole('button', { name: 'Namen ändern' }));
   pruefe('Geschichten: acht Level, Level 1 = Zoo', (await page.getByRole('group', { name: 'Level wählen' }).getByRole('button').count()) === 8
     && (await page.getByText('Level 1: A Day at the Zoo').isVisible()));
   await los();
+  // Word buttons of a row: a short word („a“, „I“) is still a 44 px wide target, and the words are not packed together.
+  const woerter = await page.locator('[lang=en] > div > button').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()));
+  const dicht = woerter.some((a, i) => woerter.some((b, k) => k > i && Math.abs(a.top - b.top) < 4 && b.left - a.right < 8 && a.left - b.right < 8));
+  pruefe('Zoo: Wort-Knöpfe mindestens 44 px breit und hoch, mindestens 8 px Abstand', woerter.length > 3 && woerter.every((r) => r.width >= 44 && r.height >= 44) && !dicht,
+    woerter.map((r) => `${Math.round(r.width)}x${Math.round(r.height)}`).join(', '));
+  for (const breite of [768, 1024, 820]) {
+    await page.setViewportSize({ width: breite, height: breite === 820 ? 1180 : 1024 });
+    await ohneUeberlauf(`Zoo: kein waagerechter Überlauf (${breite})`);
+  }
   pruefe('Zoo: Max liest zuerst', (await page.getByRole('status').filter({ hasText: 'liest' }).filter({ hasText: 'Max' }).count()) > 0);
   tonPruefen('Zoo: Wort antippen spielt MP3', await ton(() => page.getByRole('button', { name: /^hot/ }).first().click()));
   tonPruefen('Zoo: Satz anhören spielt MP3', await anhoeren());
@@ -253,6 +295,8 @@ async function uebungen(engine, pruefe) {
   pruefe('Geschichte mit Wahl bis zum Ende', gewaehlt && (await page.getByText('Geschafft! 🎉').isVisible()));
   pruefe('Ende: „Nächstes Level ▶“', await page.getByRole('button', { name: 'Nächstes Level ▶' }).isVisible());
   await fokusAuf('Ende der Runde: Fokus liegt auf der Überschrift, nicht auf der Seite', 'H2');
+  await page.getByRole('button', { name: 'Nächstes Level ▶' }).click();
+  await fokusAuf('Ende der Runde: nach „Nächstes Level“ liegt der Fokus nicht auf der Seite', 'BUTTON');
   await zurueck();
 
   await page.reload();
@@ -313,6 +357,9 @@ async function uebungen(engine, pruefe) {
   await page.getByRole('button', { name: 'Weiterschreiben ▶' }).click();
   await page.getByRole('button', { name: 'Geschichte beenden' }).click();
   await fokusAuf('Schreiben: Ende – Fokus liegt auf der Überschrift', 'H2');
+  await page.getByRole('button', { name: 'Neue Geschichte' }).click();
+  await page.getByRole('button', { name: 'Ja, Geschichte löschen' }).click();
+  await fokusAuf('Schreiben: nach „Ja, Geschichte löschen“ liegt der Fokus nicht auf der Seite', 'BUTTON');
   await zurueck();
 
   await oeffne('Gefühle · Sprechen');
@@ -374,6 +421,8 @@ async function uebungen(engine, pruefe) {
   await fokusAuf('Gespräch: Ende – Fokus liegt auf der Überschrift', 'H2');
   pruefe('Gespräch: Sprechblasen und Ende', verlauf && (await page.getByText('Geschafft! 🎉').isVisible()));
   pruefe('Gespräch: wer dran ist, steht unten über „Weiter“ – beide immer zu sehen', dranSichtbar);
+  await page.getByRole('button', { name: /^Noch einmal ▶$/ }).click();
+  await fokusAuf('Gespräch: nach „Noch einmal“ liegt der Fokus nicht auf der Seite', 'BUTTON');
   await zurueck();
 
   // Zahlen und Preise: coins are dragged onto the tray (a short tap lays one too), the amount is heard, never shown first.
@@ -444,6 +493,8 @@ async function uebungen(engine, pruefe) {
     await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).click();
   }
   await fokusAuf('Preise: Ende – Fokus liegt auf der Überschrift', 'H2');
+  await page.getByRole('button', { name: /^Neue Beträge ▶$/ }).click();
+  await fokusAuf('Preise: nach „Neue Beträge“ liegt der Fokus nicht auf der Seite', 'BUTTON');
   await zurueck();
 
   // Wörter in drei Schritten: see and hear, find the picture, say it — nothing has to be read.
@@ -533,7 +584,9 @@ async function uebungen(engine, pruefe) {
   await zurueck();
   // The reports on „Gemeldete Aussprachen“, as one text to copy.
   await page.getByRole('button', { name: 'Per QR aufnehmen' }).click();
+  await bedienbar(pruefe, 'Gerät aufnehmen (Auswahl): Knöpfe mindestens 44 px hoch', page);
   await page.getByRole('button', { name: '⚑ Gemeldete Aussprachen' }).click();
+  await bedienbar(pruefe, 'Gemeldete Aussprachen: Knöpfe mindestens 44 px hoch, Textfeld mindestens 16 px', page);
   const kopie = await page.locator('#meldungen-text').inputValue();
   pruefe('Gemeldete Aussprachen: Liste und Text zum Kopieren', kopie.startsWith('Gemeldete Aussprachen – englisch (1)\n„')
     && kopie.includes('Geschichten · Level 1 · dieses Gerät'), kopie);
@@ -594,6 +647,8 @@ async function verbindung(engine, pruefe) {
   await gastgeber.getByRole('img', { name: 'Einladung' }).waitFor({ timeout: 10000 });
   const link = await gastgeber.getByTestId('einladung-link').inputValue();
   pruefe('Einladung: kompakter Code', link.length < 200, `${link.length} Zeichen`);
+  await gastgeber.locator('details').evaluateAll((els) => els.forEach((e) => (e.open = true)));
+  await bedienbar(pruefe, 'Einladen: Knöpfe, Aufklapper und Felder mindestens 44 px hoch, Felder mindestens 16 px', gastgeber);
   const ipad = await neu();
   await namenAufDemGeraet(ipad, ['Mia', 'Lea']);
   await ipad.goto(link);
@@ -603,7 +658,9 @@ async function verbindung(engine, pruefe) {
   pruefe('Einladungs-Link: erst „Beitreten ▶“, noch keine Antwort', !(await ipad.getByRole('img', { name: 'Antwort' }).isVisible()));
   await ipad.getByRole('button', { name: 'Beitreten ▶' }).click();
   await ipad.getByRole('img', { name: 'Antwort' }).waitFor({ timeout: 10000 });
-  pruefe('Nach „Beitreten ▶“ die Antwort', true, (await ipad.getByTestId('ohne-kamera').isVisible()) ? 'ohne Kamera, mit Hinweis' : 'mit Kamera');
+  await ipad.locator('details').evaluateAll((els) => els.forEach((e) => (e.open = true)));
+  await bedienbar(pruefe, 'Beitreten: Knöpfe, Aufklapper und Felder mindestens 44 px hoch, Felder mindestens 16 px', ipad);
+  pruefe('Nach „Beitreten ▶“ die Antwort', true,(await ipad.getByTestId('ohne-kamera').isVisible()) ? 'ohne Kamera, mit Hinweis' : 'mit Kamera');
   const antwort = await ipad.getByTestId('antwort-text').inputValue();
   pruefe('Antwort: kompakter Code', antwort.length < 130, `${antwort.length} Zeichen`);
   await gastgeber.getByTestId('antwort-eingabe').fill(antwort);
@@ -666,6 +723,7 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   await gastgeber.getByLabel('Lea macht mit', { exact: true }).uncheck();
   await gastgeber.getByLabel('Übung', { exact: true }).selectOption({ label: 'Lesen › Geschichten' });
   pruefe('„Erst zuhören“ beim Lesen voreingestellt', await gastgeber.getByLabel(/Erst zuhören/).isChecked());
+  await bedienbar(pruefe, 'Übung für alle: Kästchen und Auswahlknöpfe haben mindestens 44 px hohe Fläche, Knöpfe mindestens 44 px', gastgeber, 'section[aria-label="Übung für alle"]');
   const reihe = (await gastgeber.getByTestId('reihe').textContent()) ?? '';
   pruefe('Reihenfolge abwechselnd je Gerät, ohne Lea: Mia → Tom → Ben', reihe.includes('Mia → Tom → Ben'), reihe);
   await gastgeber.getByRole('button', { name: /^Für 3 Kinder starten ▶$/ }).click();

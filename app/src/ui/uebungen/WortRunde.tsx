@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useFokusBei } from './fokus';
 import { anhalten, vorlesen, vorlesenFehler } from '../../io/vorlesen';
 import { meldungZu } from '../../logic/stunde/anzeige';
 import { schritt as weiter, sprecher } from '../../logic/uebungen/runde';
@@ -140,6 +141,7 @@ export function WortRunde({
   const aktuell: WortSchritt | undefined = runde.schritte[index];
   // The pressed „Weiter“ button is gone with its step: focus goes to the new step's heading, not to the page.
   const ueberschrift = useRef<HTMLHeadingElement>(null);
+  const losKnopf = useFokusBei<HTMLButtonElement>(!aktuell && index < 0); // the start page's „Los ▶“ after the end page or the names page
   useEffect(() => {
     if (index >= 0) ueberschrift.current?.focus({ preventScroll: true });
   }, [index]);
@@ -208,7 +210,7 @@ export function WortRunde({
               </button>
             </>
           ) : (
-            <button type="button" style={hauptknopf} onClick={() => gehe(0)}>
+            <button ref={losKnopf} type="button" style={hauptknopf} onClick={() => gehe(0)}>
               Los ▶
             </button>
           )}
