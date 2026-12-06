@@ -9,6 +9,7 @@ desktop.ini
 
 # Local working files
 *.tmp
+*.teil
 *.bak
 /dist/
 .tmp/
