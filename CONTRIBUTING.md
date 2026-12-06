@@ -20,6 +20,8 @@ By submitting code you confirm that you have read and accepted these terms.
 - Open an Issue before starting significant work so we can align on scope.
 - Fork the repository, make your changes on a feature branch created from the `test` branch (not `main`), then
   open a Pull Request into `test`. Releases to `main` are made by the maintainer only.
+- Set-up: Node.js 22.18 or newer (`engines` in `app/package.json`) and Python 3; install with
+  `npm --prefix app ci`. The checks to run before a Pull Request are listed in CLAUDE.md.
 - Follow the existing code style and conventions documented in CLAUDE.md.
 - Keep Pull Requests focused — one logical change per PR.
 

@@ -500,3 +500,21 @@
    Danach: Nach jedem Neuladen erscheint wieder die Beitreten-Seite. Ein Zurück schließt sie (Räder); nach dem Neuladen waren nicht mehrere Zurück nötig.
 6. Noch einmal Zurück wischen.
    Danach: Die App wird verlassen (die Seite davor erscheint), die Räder kommen nicht noch einmal.
+
+## MT-FR: Fokus bleibt in der Übung (Tastatur und VoiceOver)
+
+**Voraussetzungen:** iPad mit externer Tastatur; für Schritt 4 bis 6 zusätzlich VoiceOver (Einstellungen → Bedienungshilfen). Die veröffentlichte App ist offen.
+
+**Schritte:**
+1. Mit der externen Tastatur in **Geschichten** eine Geschichte öffnen und mit Tab zu **„Los ▶“** gehen, dann Leertaste oder Eingabe drücken.
+   Danach: Der Knopf verschwindet, der Fokus springt auf eine Stelle **innerhalb** der Übung (sichtbarer Fokusrahmen), nicht an den Seitenanfang. Die nächste Tab-Taste geht in der Übung weiter.
+2. Auf der Seite **„Wer macht mit?“** mit Tab zu **„Anna entfernen“** gehen und drücken.
+   Danach: Der Fokus bleibt auf der Namensseite (z. B. beim nächsten Namen oder Eingabefeld), nicht oben auf der Seite.
+3. In **Zahlen** (Zahlen und Preise) eine **falsche** Zahl wählen, sodass der Knopf gesperrt wird.
+   Danach: Der Fokus bleibt in der Aufgabe; Tab erreicht weiter die anderen Antworten.
+4. **Nur mit VoiceOver:** Schritt 1 mit Wischen und Doppeltippen auf **„Los ▶“** wiederholen.
+   Danach: VoiceOver liest als Nächstes ein Element der Übung, **nicht** den Seitenkopf oder die Titelleiste.
+5. **Nur mit VoiceOver:** Schritt 2 wiederholen („Anna entfernen“ doppeltippen).
+   Danach: VoiceOver bleibt auf der Namensseite und springt nicht zum Seitenanfang.
+6. **Nur mit VoiceOver:** Schritt 3 wiederholen (falsche Zahl doppeltippen).
+   Danach: VoiceOver bleibt in der Aufgabe. **Nicht offensichtlich:** Ohne Rettung des Fokus liest VoiceOver nach dem Sperren des Knopfes plötzlich den Seitenanfang.

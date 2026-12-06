@@ -117,7 +117,7 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
   button resets a round); operability (44 px tap targets, 16 px fields, kept focus). `git log
   origin/main..origin/test --oneline` is the full list; this list is not edited for every small fix. A
   maintainer tries the test area first, then `test` → `main`.
-- Hand tests on real iPads before the release: MT-HM, MT-BF, MT-ZP, MT-DS, MT-BA, MT-VG (`manual_tests/07_app.md`; MT-VG: system back gesture, reload and forward on a real iPad).
+- Hand tests on real iPads before the release: MT-HM, MT-BF, MT-ZP, MT-DS, MT-BA, MT-VG, MT-FR (`manual_tests/07_app.md`; MT-VG: system back gesture, reload and forward on a real iPad; MT-FR: focus rescue with an external keyboard and VoiceOver).
 - Not tried on real devices: sound join (MT-76 and following). Open from the audit, waiting for that test:
   `resume()` timeout, 20 s hint and receiver buffer cap in `logic/ton/modem.ts` and `io/ton.ts`.
 - To decide: after a task, „Zurück zu den Übungen“ on an iPad shows the join page it came from, not the
