@@ -972,9 +972,9 @@
       "bild": "🐦",
       "saetze": [
         "It=Es has=hat two=zwei wings.=Flügel.",
-        "It=Es can=kann fly=fliegen in=im the=dem sky.=Himmel.",
+        "It=Es can=kann fly=fliegen in=in the=dem sky.=Himmel.",
         "It=Es lives=lebt in=in a=einem nest.=Nest.",
-        "It=Es sings=singt in=am the=dem morning.=Morgen."
+        "It=Es sings=singt in=in the=der morning.=Frühe."
       ],
       "hilfen": [
         { "en": "fly", "de": "fliegen" },
@@ -997,7 +997,7 @@
         "It=Es makes=macht a=ein loud=lautes sound.=Geräusch.",
         "It=Es has=hat a=ein flashing=blinkendes light.=Licht.",
         "Police=Polizei cars=Autos and=und fire=Feuerwehr engines=Wagen use=benutzen it.=sie.",
-        "You=Du hear=hörst it=sie when=wenn there=es is=ist an=einen emergency.=Notfall."
+        "You=Du hear=hörst it=sie when=wenn there=es is=ist an=ein emergency.=Notfall."
       ],
       "hilfen": [
         { "en": "police", "de": "Polizei" },
@@ -1042,7 +1042,7 @@
       "saetze": [
         "It=Es is=ist a=ein long=langes green=grünes vegetable.=Gemüse.",
         "You=Du eat=isst it=sie in=in a=einem salad.=Salat.",
-        "It=Es has=hat a=viel lot=viel of=von water=Wasser inside.=darin.",
+        "It=Es has=hat a=eine lot=Menge of=von water=Wasser inside.=darin.",
         "It=Es is=ist often=oft on=auf a=einem sandwich.=Sandwich."
       ],
       "hilfen": [

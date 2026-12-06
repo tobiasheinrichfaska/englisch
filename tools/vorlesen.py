@@ -482,7 +482,9 @@ def main(argv: list[str] | None = None) -> int:
     for name in gebraucht:
         ziel = ABLAGE / name
         if not ziel.is_file() or ziel.read_bytes() != (CACHE / name).read_bytes():
-            shutil.copyfile(CACHE / name, ziel)
+            teil = ziel.with_suffix(".teil")  # atomic: a crash never leaves a half-copied clip under its name
+            shutil.copyfile(CACHE / name, teil)
+            teil.replace(ziel)
     weg = [p for p in ABLAGE.glob("*.mp3") if p.name not in gebraucht]
     if weg:  # the list first: a crash between the two must not lose a name whose clip is gone
         teil = VERBRAUCHT.with_suffix(".teil")
