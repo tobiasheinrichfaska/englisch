@@ -975,9 +975,39 @@ def test_a_conversation_is_a_story_of_choices_with_roles():
     assert (level["name"], level["verb"], level["art"], level["rollen"]) == ("Hello!", "spricht", "geschichte", {"A": "👧", "B": "👦"})
     a1, b1, a2 = level["szenen"]
     assert (a1["rolle"], a1["karten"], [o["zeile"]["sprechen"] for o in a1["wahl"]["optionen"]]) == ("A", [], ["Hello!", "Hi!"])
-    assert "frage" not in a1["wahl"] and b1["wahl"]["optionen"][1] == {"zeile": b1["wahl"]["optionen"][1]["zeile"]}
+    assert "frage" not in a1["wahl"] and "ziel" not in b1["wahl"]["optionen"][1]
     assert [o.get("ziel") for o in a2["wahl"]["optionen"]] == [None, None]  # both end the conversation
     assert {"Hello! How are you?", "Bye!", "I am tired."} <= set(sprechtexte({"bereiche": [{"uebungen": [{"level": [level]}]}]}))
+
+
+BILDER = {"hello": "👋", "hi": "👋", "tired": "😴", "bye": "👋", "how": "❓", "you": "🧑"}
+
+
+def test_every_conversation_option_gets_pictures_from_its_words():
+    inhalte = {**INHALTE, "bilder": {**BILDER, "fine": "👍"}}
+    assert validate_menu(gespraech_menu(), DOCS, VOCAB, inhalte, {"d": GESPRAECH}) == []
+    level = erste(gespraech_menu(), geschichten={"d": GESPRAECH}, inhalte=inhalte)["level"][0]
+    bilder = [[o["bild"] for o in s["wahl"]["optionen"]] for s in level["szenen"]]
+    assert bilder[1][0] == "👋 ❓ 🧑"  # in the order the words are said, no repeats
+    assert gespraech_daten(GESPRAECH, BILDER)["szenen"][0]["wahl"]["optionen"][0]["bild"] == "👋"
+
+
+def test_an_option_may_bring_its_own_picture_and_one_without_any_is_refused():
+    inhalte = {**INHALTE, "bilder": BILDER}
+    eigen = gespraech_mit(a2={"optionen": [{"text": "I=Ich am=bin fine.=gut.", "bild": "🙂"}, {"text": "I=Ich am=bin tired.=müde."}]})
+    assert validate_menu(gespraech_menu(), DOCS, VOCAB, inhalte, {"d": eigen}) == []
+    assert gespraech_daten(eigen, BILDER)["szenen"][2]["wahl"]["optionen"][0]["bild"] == "🙂"
+    meldungen = validate_menu(gespraech_menu(), DOCS, VOCAB, inhalte, {"d": GESPRAECH})
+    assert any("step 'a2', option 1: no picture" in m for m in meldungen)
+    schlecht = {**INHALTE, "bilder": {"Hello": "👋"}}
+    assert any("bilder.json maps lowercase English words" in m
+               for m in validate_menu(gespraech_menu(), DOCS, VOCAB, schlecht, {"d": GESPRAECH}))
+
+
+def test_the_real_conversations_have_a_picture_on_every_option():
+    daten = [s for u in uebung_mit("gespraeche")["level"] for s in u["szenen"]]
+    optionen = [o for s in daten for o in s["wahl"]["optionen"]]
+    assert len(optionen) > 600 and all(o.get("bild") for o in optionen)
 
 
 def gespraech_mit(**aenderung):

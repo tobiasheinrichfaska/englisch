@@ -208,13 +208,39 @@ def geschichte_daten(story: dict, verdecken: str | None = None) -> dict:
     return {"art": "geschichte", "titel": titel, "start": story["start"], "szenen": aus}
 
 
-def gespraech_daten(gespraech: dict) -> dict:
+MAX_BILDER = 3
+
+
+def antwort_bild(option: dict, bilder: dict | None) -> str:
+    """The picture of a conversation option: its own `bild`, else the first (up to three, no repeats) pictures of the
+    English words that data/app/bilder.json knows, in the order they are said. Empty when nothing is known."""
+    if _text(option.get("bild")):
+        return option["bild"]
+    if not bilder:
+        return ""
+    gefunden: list[str] = []
+    for t in parse_decoded(option["text"]):
+        for wort in re.findall(r"[a-z']+", t.en.lower()):
+            bild = bilder.get(wort)
+            if bild and bild not in gefunden:
+                gefunden.append(bild)
+    return " ".join(gefunden[:MAX_BILDER])
+
+
+def gespraech_daten(gespraech: dict, bilder: dict | None = None) -> dict:
     """A conversation as a story of steps without cards: each step a choice of 2–3 lines for its role; an
-    option without `ziel` ends the conversation with that line."""
+    option without `ziel` ends the conversation with that line. Each option carries its `bild` (see antwort_bild)
+    so a child who reads slowly can tell the sentences apart by their pictures."""
     szenen = []
     for schritt in gespraech["schritte"]:
-        optionen = [{"zeile": satzzeile(o["text"]), **({"ziel": o["ziel"]} if "ziel" in o else {})}
-                    for o in schritt["optionen"]]
+        optionen = []
+        for o in schritt["optionen"]:
+            eintrag = {"zeile": satzzeile(o["text"])}
+            if "ziel" in o:
+                eintrag["ziel"] = o["ziel"]
+            if bild := antwort_bild(o, bilder):
+                eintrag["bild"] = bild
+            optionen.append(eintrag)
         szenen.append({"id": schritt["id"], "rolle": schritt["rolle"], "karten": [], "wahl": {"optionen": optionen}})
     return {"art": "geschichte", "titel": _tokens(gespraech["titel"]), "rollen": dict(gespraech["rollen"]),
             "start": gespraech["start"], "szenen": szenen}
@@ -512,7 +538,7 @@ def _validate_enden(folgen: dict[str, list[str]], wo: str) -> list[str]:
     return errors
 
 
-def _validate_gespraech(g, wo: str) -> list[str]:
+def _validate_gespraech(g, wo: str, bilder: dict | None = None) -> list[str]:
     """A conversation file: decoded title and lines, roles A and B with a picture, steps with simple unique ids
     and 2–3 options; the roles take turns along every way (A starts), every target exists, every step is
     reached, no way runs in a circle and every way ends (an option without `ziel`)."""
@@ -547,6 +573,16 @@ def _validate_gespraech(g, wo: str) -> list[str]:
                 errors.append(f"{swo}, option {k}: needs 'text' and maybe 'ziel'")
                 continue
             errors += _dekodiert(o.get("text"), f"{swo}, option {k}")
+            if "bild" in o and not _text(o["bild"]):
+                errors.append(f"{swo}, option {k}: 'bild' is a text")
+    if errors:
+        return errors
+    if bilder is not None:
+        for sid, schritt in ids.items():
+            for k, o in enumerate(schritt["optionen"], 1):
+                if not antwort_bild(o, bilder):
+                    errors.append(f"{wo}, step '{sid}', option {k}: no picture — give the option a 'bild' or add its "
+                                  f"words to data/app/bilder.json")
     if errors:
         return errors
     if g.get("start") not in ids:
@@ -772,7 +808,11 @@ def _validate_stufe(stufe: dict, wo: str, docs_by_id: dict, vocab: dict, inhalte
         g = geschichten.get(stufe.get("gespraech"))
         if g is None:
             return [f"{wo}: no conversation data/app/gespraeche/{stufe.get('gespraech')}.json"]
-        return _validate_gespraech(g, f"conversation '{stufe['gespraech']}'")
+        bilder = inhalte.get("bilder")
+        if bilder is not None and not (isinstance(bilder, dict) and all(
+                isinstance(k, str) and k == k.lower() and _text(v) for k, v in bilder.items())):
+            return [f"{wo}: data/app/bilder.json maps lowercase English words to a picture each"]
+        return _validate_gespraech(g, f"conversation '{stufe['gespraech']}'", bilder)
     if art == "schreiben":
         return _validate_schreiben(stufe, wo, vocab, inhalte)
     errors = _validate_anzahl(stufe, wo, pflicht=False)
@@ -953,7 +993,7 @@ def _stufe(stufe: dict, uebung_name: str | None, docs_by_id: dict, vocab: dict, 
     art = stufe.get("art", "lesen")
     kopf = {"verb": VERB[art]}
     if art == "gespraech":
-        daten = gespraech_daten(geschichten[stufe["gespraech"]])
+        daten = gespraech_daten(geschichten[stufe["gespraech"]], inhalte.get("bilder"))
         return {"name": stufe.get("name") or satz_text(daten["titel"]), **kopf, **daten}
     if art == "schreiben":
         woerter = [item for set_id in stufe.get("sets", []) for item in vocab[set_id]["items"]]
