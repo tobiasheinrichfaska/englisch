@@ -19,7 +19,13 @@
 4. Auf **„🔊 Anhören“** tippen.
    Danach: Die Aufgabe ohne Ergebnis wird vorgelesen (z. B. „Thirty-eight plus sixteen is“).
 5. Oben links auf **„Level 7“** tippen.
-   Danach: Wieder die Startseite mit der Level-Reihe; die 7 ist grün.
+   Danach: Wieder die Startseite mit der Level-Reihe; die 7 ist grün. **Nicht offensichtlich:** Auf der ersten Aufgabe fragt der Knopf nicht nach, es ist ja noch nichts geschafft.
+5a. Noch einmal auf **„Los ▶“**, dann **„Weiter: … ▶“** tippen (zweite Aufgabe), dann oben links **„Level 7“**.
+   Danach: Ein Feld „Neu anfangen?“ mit „Dann geht es wieder von vorn los.“ und zwei großen Knöpfen: „Nein, weiter“ (grün, hat den Fokus) und „Ja, neu“. Die Aufgabe dahinter ist unverändert.
+5b. Auf **„Nein, weiter“** tippen (oder mit der Tastatur Escape, oder die Zurück-Geste des Geräts).
+   Danach: Das Feld ist zu, man ist noch bei „2 von 10“ (die Zurück-Geste schließt nur das Feld, die Übung bleibt offen). Mit der Tastatur steht der Fokus wieder auf „Level 7“.
+5c. Wieder auf **„Level 7“**, dann auf **„Ja, neu“** tippen.
+   Danach: Die Startseite mit der Level-Reihe; die Runde fängt wieder von vorn an.
 6. Mit dem kleinen Rad unten rechts zurück zu den Rädern und **Plus** wieder öffnen.
    Danach: Die **7** ist grün. **Nicht offensichtlich:** Das Level gilt nur für dieses Gerät und nur für diese Übung – Minus startet weiter bei seinem eigenen Level.
 7. Auf die **1** tippen.

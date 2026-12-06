@@ -6,6 +6,7 @@ import type { Begriff, BegriffeLevel } from '../../logic/uebungen/typen';
 import { STUFEN_NAMEN, wortRunde, type Stufe, type WortSchritt } from '../../logic/woerter/dreistufen';
 import { KlingtFalsch } from '../meldungen/KlingtFalsch';
 import { LevelWahl } from './LevelWahl';
+import { NeuAnfangen } from './NeuAnfangen';
 import { FARBE, hauptknopf, knopf } from './stil';
 
 const stufenAnweisung: Readonly<Record<Stufe, string>> = {
@@ -156,9 +157,7 @@ export function WortRunde({
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
       <span style={{ display: 'flex', gap: 10, alignItems: 'center', color: FARBE.leise, fontSize: 16 }}>
         {mehrLevel && index >= 0 && (
-          <button type="button" onClick={() => gehe(-1)} style={{ ...knopf, padding: '6px 12px', fontSize: 15, minHeight: 44 }}>
-            Level {levelNr + 1}
-          </button>
+          <NeuAnfangen levelNr={levelNr} index={index} onNeu={() => gehe(-1)} />
         )}
         {aktuell ? `${index + 1} von ${runde.schritte.length}` : ''}
       </span>

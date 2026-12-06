@@ -32,3 +32,11 @@ export function namenGeaendert(stand: SeitenStand, anzahlNamen: number): SeitenS
 export function seitenAnsicht(stand: SeitenStand, anzahlNamen: number): { readonly namen: boolean; readonly runde: boolean } {
   return { namen: stand.aendert || anzahlNamen === 0, runde: stand.begonnen };
 }
+
+/**
+ * Whether a tap on the „Level“ button in a round needs a question first: only when a step beyond the first
+ * was reached (or the child already did something on the first one). On the first step nothing is lost.
+ */
+export function neuAnfangenFragen(index: number, beruehrt = false): boolean {
+  return index > 0 || (index === 0 && beruehrt);
+}
