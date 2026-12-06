@@ -266,7 +266,7 @@
       "id": "tasche",
       "rolle": "B",
       "optionen": [
-        { "text": "It=Es is=ist on=auf your=deinem chair!=Stuhl!" },
+        { "text": "It=Sie is=ist on=auf your=deinem chair!=Stuhl!" },
         { "text": "Here=Hier you=du are!=bist!" }
       ]
     },

@@ -16,7 +16,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "Yes.=Ja. Here=Hier you=du are.=bist.", "ziel": "danke" },
-        { "text": "Sorry,=Entschuldigung, no.=nein. I=Ich need=brauche it.=es.", "ziel": "brauche" },
+        { "text": "Sorry,=Entschuldigung, no.=nein. I=Ich need=brauche it.=ihn.", "ziel": "brauche" },
         { "text": "A=Einen pencil?=Bleistift? You=Du have=hast a=einen pencil!=Bleistift!", "ziel": "hast-du" }
       ]
     },
@@ -24,8 +24,8 @@
       "id": "wo",
       "rolle": "B",
       "optionen": [
-        { "text": "Is=Ist it=es in=in your=deinem pencil_case?=Mäppchen?", "ziel": "maeppchen" },
-        { "text": "Look!=Schau! It=Es is=ist under=unter your=deinem chair.=Stuhl.", "ziel": "stuhl" },
+        { "text": "Is=Ist it=er in=in your=deinem pencil_case?=Mäppchen?", "ziel": "maeppchen" },
+        { "text": "Look!=Schau! It=Er is=ist under=unter your=deinem chair.=Stuhl.", "ziel": "stuhl" },
         { "text": "Here,=Hier, you=du can=kannst have=haben my=meinen rubber.=Radiergummi.", "ziel": "danke" }
       ]
     },
@@ -57,8 +57,8 @@
       "id": "maeppchen",
       "rolle": "A",
       "optionen": [
-        { "text": "Yes,=Ja, it=es is!=ist! Thank=Danke you!=dir!", "ziel": "bitte" },
-        { "text": "No,=Nein, it=es is=ist not.=nicht. Can=Kann I=ich have=haben your=deinen rubber?=Radiergummi?", "ziel": "noch" }
+        { "text": "Yes,=Ja, it=er is!=ist! Thank=Danke you!=dir!", "ziel": "bitte" },
+        { "text": "No,=Nein, it=er is=ist not.=nicht. Can=Kann I=ich have=haben your=deinen rubber?=Radiergummi?", "ziel": "noch" }
       ]
     },
     {
@@ -66,7 +66,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "Oh,=Oh, yes!=ja! Thank=Danke you!=dir!", "ziel": "bitte" },
-        { "text": "No,=Nein, it=es is=ist not.=nicht. It=Es is=ist a=eine banana!=Banane!", "ziel": "banane" }
+        { "text": "No,=Nein, it=er is=ist not.=nicht. It=Es is=ist a=eine banana!=Banane!", "ziel": "banane" }
       ]
     },
     {
@@ -97,7 +97,7 @@
       "id": "lachen",
       "rolle": "B",
       "optionen": [
-        { "text": "Ha=Ha ha!=ha! Can=Kann I=ich have=haben it?=es?", "ziel": "b-fragt" },
+        { "text": "Ha=Ha ha!=ha! Can=Kann I=ich have=haben it?=ihn?", "ziel": "b-fragt" },
         { "text": "Ha=Ha ha!=ha! Psst,=Pst, the=die teacher=Lehrerin is=ist here!=hier!", "ziel": "lehrerin" }
       ]
     },
@@ -106,14 +106,14 @@
       "rolle": "B",
       "optionen": [
         { "text": "Oh,=Oh, sorry!=Entschuldigung! Here=Hier you=du are.=bist.", "ziel": "danke2" },
-        { "text": "So=So cool!=cool! Can=Kann I=ich have=haben it?=es?", "ziel": "b-fragt" }
+        { "text": "So=So cool!=cool! Can=Kann I=ich have=haben it?=ihn?", "ziel": "b-fragt" }
       ]
     },
     {
       "id": "banane",
       "rolle": "B",
       "optionen": [
-        { "text": "Ha=Ha ha!=ha! Can=Kann I=ich have=haben it?=es?", "ziel": "b-fragt" },
+        { "text": "Ha=Ha ha!=ha! Can=Kann I=ich have=haben it?=sie?", "ziel": "b-fragt" },
         { "text": "Yuck!=Igitt! Here,=Hier, you=du can=kannst have=haben my=meinen rubber.=Radiergummi.", "ziel": "danke2" }
       ]
     },

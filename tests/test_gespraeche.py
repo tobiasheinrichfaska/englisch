@@ -55,3 +55,12 @@ def test_help_conversation_thanks_only_after_help_was_given():
         for i, (sid, text) in enumerate(weg):
             if text.startswith("Thank"):
                 assert geholfen & set(ids[:i]), f"{ids}"
+
+
+def test_help_conversation_answers_sorry_slowly_with_an_offer_not_a_greeting():
+    # B asks "Sorry? Slowly, please." and then states a wish (b3); A's reply in between must not be a
+    # greeting or "How are you?" that B then ignores.
+    _, schritte = laden("d9-help")
+    for opt in schritte["a2"]["optionen"]:
+        assert "How=Wie are=geht" not in opt["text"], opt["text"]
+        assert "help=helfen you?" in opt["text"], opt["text"]
