@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Token, Wahl } from '../../logic/uebungen/typen';
 import { Satz } from './Satz';
-import { FARBE, hauptknopf, knopf } from './stil';
+import { FARBE, ZIEL, hauptknopf, klein, knopf } from './stil';
 
 const offen = () => ({ enVerdeckt: false, deVerdeckt: false });
 const BUCHSTABE = ['A', 'B', 'C'];
@@ -40,7 +40,6 @@ export function WahlKarte({
   const [hoeren, setHoeren] = useState(nurHoeren && (hoerenStart ?? true));
   const [gezeigt, setGezeigt] = useState<ReadonlySet<number>>(new Set());
   const [chor, setChor] = useState<number>();
-  const klein = { ...knopf, padding: '8px 14px', fontSize: 17 };
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       {wahl.frage && (
@@ -100,7 +99,7 @@ export function WahlKarte({
               {verdeckt ? (
                 <button
                   type="button"
-                  style={{ ...knopf, padding: '10px 18px', fontSize: 20 }}
+                  style={{ ...knopf, padding: '10px 18px', fontSize: 20, minHeight: ZIEL }}
                   onClick={() => setGezeigt(new Set([...gezeigt, i]))}
                 >
                   Text zeigen
@@ -129,7 +128,7 @@ export function WahlKarte({
                 type="button"
                 disabled={!waehlbar}
                 aria-pressed={dieses}
-                style={dieses ? { ...hauptknopf, padding: '8px 14px', fontSize: 17 } : klein}
+                style={dieses ? { ...hauptknopf, padding: '8px 14px', fontSize: 17, minHeight: ZIEL } : klein}
                 onClick={() => onWaehlen(i)}
               >
                 {dieses ? `${BUCHSTABE[i] ?? i + 1} gewählt ✓` : `${BUCHSTABE[i] ?? i + 1} ${wahl.frage ? 'wählen' : 'sagen'}`}

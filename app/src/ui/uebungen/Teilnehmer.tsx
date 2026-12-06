@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { nameEntfernen, nameHinzufuegen } from '../../logic/uebungen/runde';
-import { FARBE, hauptknopf, knopf } from './stil';
+import { FARBE, ZIEL, hauptknopf, knopf } from './stil';
 
 /**
  * „Wer macht mit?“ — shown while no names are stored on the device and from „Namen ändern“ (the names stay, not typed again for every exercise); several people at one iPad each
@@ -75,17 +75,17 @@ export function Teilnehmer({
         </p>
       )}
       {namen.length > 0 && (
-        <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: 14 }}>
           {namen.map((name, i) => (
             <li
               key={name}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 6,
+                gap: 8,
                 background: FARBE.gruenHell,
                 borderRadius: 999,
-                padding: '6px 6px 6px 14px',
+                padding: '4px 4px 4px 14px',
                 fontSize: 20,
                 fontWeight: 600,
               }}
@@ -95,7 +95,7 @@ export function Teilnehmer({
                 type="button"
                 aria-label={`${name} entfernen`}
                 onClick={() => onNamen(nameEntfernen(namen, i))}
-                style={{ ...knopf, padding: '2px 10px', fontSize: 18, background: 'transparent' }}
+                style={{ ...knopf, minWidth: ZIEL, minHeight: ZIEL, padding: '2px 10px', fontSize: 18, background: 'transparent', borderRadius: 999 }}
               >
                 ✕
               </button>

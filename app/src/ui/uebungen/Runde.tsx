@@ -22,7 +22,8 @@ import { LevelWahl } from './LevelWahl';
 import { NeuAnfangen } from './NeuAnfangen';
 import { Satz } from './Satz';
 import { WahlKarte } from './WahlKarte';
-import { FARBE, hauptknopf, knopf } from './stil';
+import { useFokusBei } from './fokus';
+import { FARBE, hauptknopf, klein, knopf, kopfknopf } from './stil';
 
 function meldungZu(ergebnis: VorlesErgebnis, text: string): string | undefined {
   if (ergebnis === 'mp3') return undefined;
@@ -71,7 +72,7 @@ export function KartenAnsicht({
             {text && (
               <button
                 type="button"
-                style={{ ...knopf, alignSelf: 'flex-start', ...(mehrereZeilen ? { padding: '8px 14px', fontSize: 17 } : {}) }}
+                style={{ ...knopf, alignSelf: 'flex-start', ...(mehrereZeilen ? klein : {}) }}
                 onClick={() => onAnhoeren(text)}
               >
                 🔊 {zeile.knopf ?? 'Anhören'}
@@ -135,6 +136,7 @@ export function Runde({
   };
   const wort = (token: Token) => abspielen(token.wort);
   const aktuell = schritte[index];
+  const endeUeberschrift = useFokusBei<HTMLHeadingElement>(!aktuell && index >= 0);
   const gehe = (ziel: number) => {
     anhalten();
     setMeldung(undefined);
@@ -162,7 +164,7 @@ export function Runde({
           anhalten();
           onNamen();
         }}
-        style={{ ...knopf, padding: '6px 12px', fontSize: 15, minHeight: 44 }}
+        style={kopfknopf}
       >
         Namen ändern
       </button>
@@ -180,7 +182,7 @@ export function Runde({
       <div style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
         {kopf}
         {ende ? (
-          <h2 style={{ margin: 0, fontSize: 34 }}>Geschafft! 🎉</h2>
+          <h2 ref={endeUeberschrift} tabIndex={-1} style={{ margin: 0, fontSize: 34, outline: 'none' }}>Geschafft! 🎉</h2>
         ) : (
           <>
             <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />

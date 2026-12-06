@@ -1,13 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { geschichteLaden, geschichteSpeichern } from '../../io/geschichte';
 import { uebernehmen, eintragPruefen, einfuegen, type Eintrag, type Gespeichert } from '../../logic/schreiben/geschichte';
 import { zuPhase, type Phase, type SchreibSeite } from '../../logic/schreiben/seite';
 import { sprecher } from '../../logic/uebungen/runde';
 import type { SchreibLevel, Token } from '../../logic/uebungen/typen';
 import { LevelWahl } from '../uebungen/LevelWahl';
-import { FARBE, hauptknopf, knopf } from '../uebungen/stil';
+import { useFokusBei } from '../uebungen/fokus';
+import { FARBE, ZIEL, hauptknopf, klein, knopf, kopfknopf } from '../uebungen/stil';
 
-const klein = { ...knopf, padding: '8px 14px', fontSize: 17 };
 const englisch = (tokens: readonly Token[]) => tokens.map((t) => t.en).join(' ');
 
 /** A tap inserts the English into the text; the German stands small under it. */
@@ -20,6 +20,7 @@ function Chip({ tokens, onTippen }: { tokens: readonly Token[]; onTippen: () => 
         border: `2px solid ${FARBE.rand}`,
         borderRadius: 12,
         padding: '6px 12px',
+        minHeight: ZIEL,
         background: '#fff',
         display: 'inline-flex',
         flexDirection: 'column',
@@ -98,12 +99,18 @@ export function SchreibRunde({
   const wer = sprecher(namen, stand.eintraege.length) ?? '';
   const danach = sprecher(namen, stand.eintraege.length + 1) ?? '';
 
+  // The pressed button is gone with its page: focus goes to the end heading, and to the safe „Nein“ of the question.
+  const endeUeberschrift = useFokusBei<HTMLHeadingElement>(phase === 'ende');
+  const neinRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (loeschen) neinRef.current?.focus({ preventScroll: true });
+  }, [loeschen]);
   const gehe = (neu?: Phase) => setSeite((s) => zuPhase(s, neu));
   const kopf = (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
       <span>
         {phase !== 'start' && levelNamen.length > 1 && (
-          <button type="button" onClick={() => gehe('start')} style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}>
+          <button type="button" onClick={() => gehe('start')} style={kopfknopf}>
             Level {levelNr + 1}
           </button>
         )}
@@ -114,7 +121,7 @@ export function SchreibRunde({
           gehe();
           onNamen();
         }}
-        style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}
+        style={kopfknopf}
       >
         Namen ändern
       </button>
@@ -135,7 +142,7 @@ export function SchreibRunde({
       <button type="button" style={{ ...knopf, background: FARBE.fehlerHell, color: FARBE.fehler }} onClick={neuAnfangen}>
         Ja, Geschichte löschen
       </button>
-      <button type="button" style={knopf} onClick={() => setLoeschen(false)}>
+      <button ref={neinRef} type="button" style={knopf} onClick={() => setLoeschen(false)}>
         Nein
       </button>
     </>
@@ -150,7 +157,7 @@ export function SchreibRunde({
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
         {kopf}
-        {ende ? <h2 style={{ margin: 0, fontSize: 34 }}>Unsere Geschichte 🎉</h2> : <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />}
+        {ende ? <h2 ref={endeUeberschrift} tabIndex={-1} style={{ margin: 0, fontSize: 34, outline: 'none' }}>Unsere Geschichte 🎉</h2> : <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />}
         {!ende && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <span style={{ fontSize: 18, fontWeight: 700 }}>Wer kommt in der Geschichte vor?</span>
@@ -302,7 +309,7 @@ export function SchreibRunde({
       </div>
       {level.woerter && (
         <details>
-          <summary style={{ cursor: 'pointer', fontSize: 18, color: FARBE.leise }}>Wörter zum Einfügen</summary>
+          <summary style={{ cursor: 'pointer', fontSize: 18, color: FARBE.leise, lineHeight: '24px', padding: '10px 0' }}>Wörter zum Einfügen</summary>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
             {level.woerter.map((w, i) => (
               <Chip key={i} tokens={[w]} onTippen={() => setText(einfuegen(text, w.en))} />

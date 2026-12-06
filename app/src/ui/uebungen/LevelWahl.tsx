@@ -1,4 +1,4 @@
-import { FARBE, knopf } from './stil';
+import { FARBE, ZIEL, knopf } from './stil';
 
 /** The levels of an exercise as numbered buttons, the chosen one green, its name below. */
 export function LevelWahl({ namen, nr, onLevel }: { namen: readonly string[]; nr: number; onLevel: (nr: number) => void }) {
@@ -17,6 +17,7 @@ export function LevelWahl({ namen, nr, onLevel }: { namen: readonly string[]; nr
             style={{
               ...knopf,
               minWidth: 52,
+              minHeight: ZIEL,
               padding: '10px 14px',
               ...(i === nr ? { background: FARBE.gruen, color: '#fff' } : {}),
             }}
