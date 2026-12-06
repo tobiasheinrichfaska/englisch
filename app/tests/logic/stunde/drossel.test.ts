@@ -21,3 +21,17 @@ describe('Drossel: Eimer pro Verbindung', () => {
     expect(eimerNehmen(e, 0).erlaubt).toBe(false);
   });
 });
+
+describe('Drossel: clock stepped back (audit)', () => {
+  it('refills again after the clock jumped back by minutes', () => {
+    let e = eimerNeu(1_000_000);
+    for (let i = 0; i < EIMER_GROESSE; i += 1) e = eimerNehmen(e, 1_000_000).eimer;
+    let ok = 0;
+    for (let s = 0; s < 60; s += 1) {
+      const r = eimerNehmen(e, 1_000_000 - 300_000 + s * 1000);
+      e = r.eimer;
+      if (r.erlaubt) ok += 1;
+    }
+    expect(ok).toBeGreaterThanOrEqual(59); // only the very first call (no time passed yet) may wait
+  });
+});

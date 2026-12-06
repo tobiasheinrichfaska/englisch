@@ -20,6 +20,7 @@ import {
   anspruchPruefen,
   ausweisLesen,
   namenSenden,
+  namenUebernommen,
   sicherungLesen,
   sicherungText,
   wiederkehrer,
@@ -199,5 +200,13 @@ describe('Sicherung des Lehrergeräts (its lesson, kept for a reload)', () => {
     expect(mit(MAX_IPADS)?.zaehler).toBe(MAX_IPADS);
     expect(mit(MAX_IPADS + 1)).toBeUndefined();
     expect(mit(2.5)).toBeUndefined();
+  });
+});
+
+describe('names handed over to the host (audit)', () => {
+  it('count as handed over only when the host state shows them', () => {
+    expect(namenUebernommen(['Mia', 'Tom'], [])).toBe(false); // refused list: keep the stored names
+    expect(namenUebernommen(['Mia', 'Tom'], ['Mia', 'Tom'])).toBe(true);
+    expect(namenUebernommen([], [])).toBe(true);
   });
 });

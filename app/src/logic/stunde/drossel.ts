@@ -17,7 +17,9 @@ export const eimerNeu = (jetzt: number): Eimer => ({ marken: EIMER_GROESSE, zeit
 export function eimerNehmen(e: Eimer, jetzt: number): { readonly erlaubt: boolean; readonly eimer: Eimer } {
   const dazu = Math.max(0, jetzt - e.zeit) * (EIMER_PRO_SEKUNDE / 1000);
   const marken = Math.min(EIMER_GROESSE, e.marken + dazu);
-  const zeit = Math.max(e.zeit, jetzt);
+  // A clock stepped back restarts the count at `jetzt`: keeping the old future stamp would block every refill.
+  // A clock stepped back restarts the count at `jetzt`: keeping the old future stamp would block every refill.
+  const zeit = jetzt;
   if (marken < 1) return { erlaubt: false, eimer: { marken, zeit } };
   return { erlaubt: true, eimer: { marken: marken - 1, zeit } };
 }
