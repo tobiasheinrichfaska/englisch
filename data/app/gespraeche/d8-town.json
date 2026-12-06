@@ -163,7 +163,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "The=Der fish=Fisch shop=Laden is=ist next_to=neben the=dem station.=Bahnhof. Go=Geh left.=links.", "ziel": "danke-a" },
-        { "text": "Fish?=Fisch? I=Ich like=mag fish=Fisch too!=auch! Come=Komm with=mit me!=mir!", "ziel": "mitkommen" }
+        { "text": "Fish?=Fisch? I=Ich like=mag fish!=Fisch! Come=Komm with=mit me!=mir!", "ziel": "mitkommen" }
       ]
     },
     {
@@ -211,7 +211,7 @@
       "id": "rennen",
       "rolle": "A",
       "optionen": [
-        { "text": "Run?=Rennen? No!=Nein! Penguins=Pinguine do=tun not=nicht run.=rennen. Penguins=Pinguine swim!=schwimmen!", "ziel": "schwimmen" },
+        { "text": "Run?=Rennen? No!=Nein! I=Ich do=tue not=nicht run.=rennen. I=Ich swim!=schwimme!", "ziel": "schwimmen" },
         { "text": "Yes,=Ja, I=ich can!=kann! Thank=Danke you!=dir! Bye!=Tschüss!", "ziel": "tschuess" }
       ]
     },
@@ -220,7 +220,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "Thank=Danke you!=dir! You=Du are=bist very=sehr nice!=nett!", "ziel": "gern" },
-        { "text": "So=So cool!=cool! You=Du are=bist big=groß and=und I=ich am=bin small.=klein. Let's=Lass_uns go!=gehen!", "ziel": "los" }
+        { "text": "So=So cool!=cool! Let's=Lass_uns go!=gehen!", "ziel": "los" }
       ]
     },
     {
@@ -244,7 +244,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "Yes!=Ja! Come=Komm with=mit me!=mir!", "ziel": "los" },
-        { "text": "Ha=Ha ha!=ha! A=Eine giraffe=Giraffe in=in the=dem swimming_pool?=Schwimmbad? So=So cool!=cool!", "ziel": "los" }
+        { "text": "Ha=Ha ha!=ha! You=Du and=und me=ich in=in the=dem swimming_pool?=Schwimmbad? So=So cool!=cool!", "ziel": "los" }
       ]
     },
     {

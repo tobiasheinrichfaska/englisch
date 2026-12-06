@@ -169,7 +169,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "Here=Hier you=du are.=bist. Water=Wasser is=ist free.=gratis.", "ziel": "gratis" },
-        { "text": "A=Ein big=großes or=oder a=ein small=kleines water?=Wasser?", "ziel": "groesse" }
+        { "text": "Water?=Wasser? It=Es is=ist free=gratis today!=heute!", "ziel": "gratis" }
       ]
     },
     {
