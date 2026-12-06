@@ -25,7 +25,7 @@
     {"emoji": "⚽", "en": "play", "de": "spiele, spielen", "find": ["play"]},
     {"emoji": "👀", "en": "see", "de": "sehe, sehen", "find": ["see"]},
     {"emoji": "👧", "en": "she", "de": "sie (eine)", "find": ["she"]},
-    {"emoji": "🐭", "en": "small", "de": "klein", "find": ["small"]},
+    {"emoji": "🐜", "en": "small", "de": "klein", "find": ["small"]},
     {"emoji": "👆", "en": "the", "de": "der, die, das", "find": ["the"]},
     {"emoji": "👥", "en": "they", "de": "sie (mehrere)", "find": ["they"]},
     {"emoji": "👇", "en": "this", "de": "dies, diese", "find": ["this"]},
