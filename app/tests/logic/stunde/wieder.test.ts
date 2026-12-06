@@ -17,6 +17,7 @@ import {
   MAX_ALTER_MS,
   MAX_IPADS,
   anmeldung,
+  anspruchPruefen,
   ausweisLesen,
   namenSenden,
   sicherungLesen,
@@ -118,6 +119,21 @@ describe('Wiederkehrer: which place a joining iPad gets', () => {
     expect(g).toBeDefined();
     if (g) expect(ok(geraetDazu(s, g))).toBe(s);
     expect(s.sitzt).toEqual({ k1: 'ipad-1', k2: 'ipad-2' });
+  });
+});
+
+describe('Wiederkehrer: a bare claim needs the known identity (regression)', () => {
+  const echt = { ufrag: 'u1', pwd: 'p1', fingerabdruck: new Uint8Array([1, 2]) } as never;
+  const fremd = { ufrag: 'u2', pwd: 'p2', fingerabdruck: new Uint8Array([9, 9]) } as never;
+  const anspruch = { id: 'ipad-2', kennung: 's1abc' };
+
+  it('another device claiming ipad-2 becomes a new iPad, not ipad-2', () => {
+    expect(wiederkehrer(stunde(), anspruchPruefen(anspruch, echt, fremd))).toBeUndefined();
+  });
+
+  it('the same identity takes its seat; so does a claim while no identity is known (host reload)', () => {
+    expect(wiederkehrer(stunde(), anspruchPruefen(anspruch, echt, { ...(echt as object) } as never))).toEqual({ id: 'ipad-2', name: 'iPad 2' });
+    expect(wiederkehrer(stunde(), anspruchPruefen(anspruch, undefined, fremd))).toEqual({ id: 'ipad-2', name: 'iPad 2' });
   });
 });
 

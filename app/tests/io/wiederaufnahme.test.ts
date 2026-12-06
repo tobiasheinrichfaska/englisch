@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PLATZ_MS, VERBRAUCHT_MS } from '../../src/io/netz';
 import { EREIGNIS_MIN_MS, GEHALTEN_MS, Wiederaufnahme, kommtZurueck, streuen, type Verbund } from '../../src/io/wiederaufnahme';
-import type { Rueckweg } from '../../src/logic/stunde/wieder';
+import { anspruchPruefen, type Rueckweg } from '../../src/logic/stunde/wieder';
 
 const bereiten = vi.hoisted(() => vi.fn());
 vi.mock('../../src/io/netz', async (orig) => ({ ...(await orig<typeof import('../../src/io/netz')>()), platzBereiten: bereiten }));
@@ -334,36 +334,62 @@ describe('Wiederaufnahme: host places', () => {
     return { p1, p2, p3, kommtP1 };
   };
 
-  it('a second renewal keeps every place the iPad may hold, until it is back (regression)', async () => {
+  it('a second renewal holds only the newest old place per iPad and closes the one held before', async () => {
     const { p1, p2, p3 } = await zweimalErneuern();
-    expect(p1.schliessen).not.toHaveBeenCalled();
+    expect(p1.schliessen).toHaveBeenCalledTimes(1); // replaced when P2 was held
     expect(p2.schliessen).not.toHaveBeenCalled();
     w.angenommen('a', undefined);
-    expect(p1.schliessen).toHaveBeenCalledTimes(1);
     expect(p2.schliessen).toHaveBeenCalledTimes(1);
     expect(p3.schliessen).not.toHaveBeenCalled();
     expect(vi.getTimerCount()).toBe(0);
   });
 
-  it('with the channel gone before the second renewal too, each held place keeps its own deadline (regression)', async () => {
+  it('many renewals leave at most one held place per iPad, the replaced ones closed once, one timer left', async () => {
+    const platzeListe = Array.from({ length: 8 }, () => mkPlatz());
+    for (const p of platzeListe) bereiten.mockResolvedValueOnce(p);
+    kanal = { senden: vi.fn().mockReturnValue(true) };
+    for (let i = 0; i < platzeListe.length; i++) await machen(1000);
+    const innen = w as unknown as { gehalten: Map<string, Map<unknown, number>> };
+    expect(innen.gehalten.get('a')?.size).toBe(1);
+    expect(innen.gehalten.get('a')?.has(platzeListe[6])).toBe(true);
+    for (const p of platzeListe.slice(0, 6)) expect(p.schliessen).toHaveBeenCalledTimes(1);
+    expect(platzeListe[6]?.schliessen).not.toHaveBeenCalled();
+    expect(platzeListe[7]?.schliessen).not.toHaveBeenCalled();
+    expect(vi.getTimerCount()).toBe(1);
+    await vi.advanceTimersByTimeAsync(GEHALTEN_MS);
+    expect(platzeListe[6]?.schliessen).toHaveBeenCalledTimes(1);
+  });
+
+  it('the held place keeps its own deadline when the channel is gone before the next renewal (regression)', async () => {
     const { p1, p2 } = await zweimalErneuern(() => (kanal = undefined));
-    expect(p1.schliessen).not.toHaveBeenCalled();
-    await vi.advanceTimersByTimeAsync(GEHALTEN_MS - 1000); // P1 is held since 1000 ms before P2
-    expect(p1.schliessen).toHaveBeenCalledTimes(1);
+    expect(p1.schliessen).toHaveBeenCalledTimes(1); // replaced by P2
     expect(p2.schliessen).not.toHaveBeenCalled();
-    await vi.advanceTimersByTimeAsync(1000);
+    await vi.advanceTimersByTimeAsync(GEHALTEN_MS);
     expect(p2.schliessen).toHaveBeenCalledTimes(1);
     w.beenden();
     expect(p1.schliessen).toHaveBeenCalledTimes(1);
     expect(p2.schliessen).toHaveBeenCalledTimes(1);
   });
+});
 
-  it('the iPad comes through the older held place: it stays open, the other held one is closed', async () => {
-    const { p1, p2, kommtP1 } = await zweimalErneuern();
-    kommtP1({ beiEnde: () => undefined });
-    await vi.advanceTimersByTimeAsync(0);
-    w.angenommen('a', undefined); // StundeKontext, from `aufnehmen`
-    expect(p1.schliessen).not.toHaveBeenCalled();
-    expect(p2.schliessen).toHaveBeenCalledTimes(1);
+describe('Wiederaufnahme: whose claim counts (regression: seat takeover by a bare claim)', () => {
+  const echt = { ufrag: 'u1', pwd: 'p1', fingerabdruck: new Uint8Array([1, 2]) } as never;
+  const fremd = { ufrag: 'u2', pwd: 'p2', fingerabdruck: new Uint8Array([9, 9]) } as never;
+  const anspruch = { id: 'ipad-2', kennung: 'k1' };
+
+  it('a different identity gets no seat; the same one, an unknown id or no identity yet does', () => {
+    const w = new Wiederaufnahme(new Map([['ipad-2', echt]]), undefined);
+    expect(anspruchPruefen(anspruch, w.identitaet('ipad-2'), fremd)).toEqual({});
+    expect(anspruchPruefen(anspruch, w.identitaet('ipad-2'), undefined)).toEqual({});
+    expect(anspruchPruefen(anspruch, w.identitaet('ipad-2'), { ...(echt as object) } as never)).toBe(anspruch);
+    expect(anspruchPruefen({ id: 'ipad-3', kennung: 'k1' }, w.identitaet('ipad-3'), fremd)).toEqual({ id: 'ipad-3', kennung: 'k1' });
+    expect(anspruchPruefen(anspruch, undefined, undefined)).toBe(anspruch);
+  });
+
+  it('a refused claim does not touch the stored identity of the real iPad', () => {
+    const w = new Wiederaufnahme(new Map([['ipad-2', echt]]), undefined);
+    anspruchPruefen(anspruch, w.identitaet('ipad-2'), fremd);
+    expect(w.identitaet('ipad-2')).toBe(echt);
+    expect(w.identitaeten().get('ipad-2')).toBe(echt);
   });
 });

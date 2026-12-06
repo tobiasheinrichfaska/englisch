@@ -91,8 +91,8 @@ export class Wiederaufnahme {
   /**
    * Host: the places an iPad out of the lesson may hold as its way back, kept open when a new place is made for its
    * code (regression: the host made every free place anew after it was hidden or opened „Einladen“, and
-   * the iPad's stored place was closed — only a scan helped). Several, because nothing confirms which one arrived
-   * (regression: a second new place closed the one the iPad had); each with the timer that closes it.
+   * the iPad's stored place was closed — only a scan helped). At most one per iPad (a flapping network must not
+   * pile up connections): a newer held place replaces the older one; each has the timer that closes it.
    */
   private readonly gehalten = new Map<string, Map<Platz, number>>();
   /** Host: the place last sent to each iPad. */
@@ -170,6 +170,11 @@ export class Wiederaufnahme {
     return new Map(this.bekannt);
   }
 
+  /** Host: the identity kept for this iPad id, if any. */
+  identitaet(id: string): Identitaet | undefined {
+    return this.bekannt.get(id);
+  }
+
   /** Host: an iPad joined (`gegenueber` = the identity in its answer, if any): keep it, then hand it its next place. */
   angenommen(id: string, gegenueber: Identitaet | undefined): void {
     this.gehaltenWeg(id); // it is back: the way back it held is no use any more (it gets a new one below)
@@ -217,7 +222,13 @@ export class Wiederaufnahme {
     }
   }
 
+  /** At most one place is held per iPad: a newly held one replaces (closes) the one held before. */
   private gehaltenSetzen(id: string, platz: Platz): void {
+    for (const alt of [...(this.gehalten.get(id)?.keys() ?? [])]) {
+      if (alt === platz) continue;
+      this.gehaltenLoesen(id, alt);
+      alt.schliessen();
+    }
     const plaetze = this.gehalten.get(id) ?? new Map<Platz, number>();
     this.gehalten.set(id, plaetze);
     window.clearTimeout(plaetze.get(platz));

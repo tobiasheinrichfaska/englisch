@@ -110,7 +110,7 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
 - Not tried on real devices: sound join (MT-76 and following).
 - To decide: after a task, „Zurück zu den Übungen“ on an iPad shows the join page it came from, not the
   wheels. Round 1 reported it; it was left because the browser check holds this behaviour on purpose.
-- The place renewal has no limit on the number of held places (each lives at most 10 minutes).
+- The place renewal holds at most one old place per iPad (it lives at most 10 minutes); a newer one replaces it.
 
 ## Development server
 
