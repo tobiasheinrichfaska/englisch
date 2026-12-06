@@ -33,7 +33,9 @@ The test area has no login.
 ## Rules
 
 - **Public repository.** No real names, no personal data, no addresses, no names of private projects, no
-  textbook material (copyright), no credentials.
+  textbook material (copyright), no credentials. One exception, decided by the maintainer: the owner's name
+  (copyright holder, `app/package.json`, `CONTRIBUTING.md`) and the contact e-mail address for commercial
+  licences (`README.md`, `LICENSE_COMMERCIAL.md`) stay public.
 - Product text German; code comments and commit messages English (identifiers are German).
 - Data and logic stay apart from the UI (`app/src/logic/` is UI-free and unit-tested).
 - Every fixed bug gets a test that failed before the fix.
@@ -123,8 +125,6 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
 - The place renewal holds at most one old place per iPad (it lives at most 10 minutes); a newer one replaces it.
   An iPad whose identity changes at reload becomes a new „iPad N“ and leaves a ghost place.
 - Known and left: a place is removed a moment before the new one arrives (under 1 s).
-- Open question for the maintainer: the owner's e-mail address stands in `README.md` and
-  `LICENSE_COMMERCIAL.md` (contact for commercial licences); remove it if it should not be public.
 
 ## Development server
 
