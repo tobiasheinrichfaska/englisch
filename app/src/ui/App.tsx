@@ -9,7 +9,7 @@ import { namenNachgefuehrt } from '../logic/uebungen/runde';
 import { datenLesen, type AppDaten } from '../logic/uebungen/typen';
 import { MeldungenSeite } from './meldungen/MeldungenSeite';
 import { ReibNavi } from './navigation/ReibNavi';
-import { useZurueckGeste } from './navigation/useZurueckGeste';
+import { uebernahmeEnde, useZurueckGeste } from './navigation/useZurueckGeste';
 import { NetzSeite } from './netz/NetzSeite';
 import { GemeinsameRunde } from './stunde/GemeinsameRunde';
 import { StundeAnbieter } from './stunde/StundeKontext';
@@ -120,6 +120,8 @@ function Uebungen({ daten }: { daten: AppDaten }) {
     if (seite === 'meldungen') setMeldungen(false);
     else netzZu();
   });
+  // After the hook's first effect: a page entry kept over a reload that no page took over goes back.
+  useEffect(uebernahmeEnde, []);
   if (inRunde) {
     return (
       <GemeinsameRunde

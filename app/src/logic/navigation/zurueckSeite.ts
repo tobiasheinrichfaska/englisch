@@ -30,15 +30,29 @@ export function zurueckAuf(seite: Seite): 'schliessen' | 'bleiben' {
   return seite === 'meldungen' || seite === 'netz' ? 'schliessen' : 'bleiben';
 }
 
+/** True for the state a page entry carries ({app:'seite'}, see useZurueckGeste). */
+export function istSeitenzustand(state: unknown): boolean {
+  return typeof state === 'object' && state !== null && (state as { app?: unknown }).app === 'seite';
+}
+
 /**
  * What boot does with the history entry of a page that was open before a reload (state {app:'seite'}): the entry
  * and its state survive the reload, but the app boots at the wheel and has no page to close, so the first system
  * back would do nothing on screen. 'zurueck': step back onto the entry below (the same wheel) so that the next back
- * leaves the app. 'ersetzen': only drop the state — the address holds an invitation fragment that the entry below
- * lacks. 'nichts': an ordinary entry.
+ * leaves the app. 'uebernehmen': the address holds an invitation fragment, so the Netz page opens again at boot;
+ * it takes the entry over instead of pushing another one (else every reload would grow the history by one).
+ * 'nichts': an ordinary entry.
  */
-export function seiteneintragBeimStart(state: unknown, hash: string): 'nichts' | 'ersetzen' | 'zurueck' {
-  const seite = typeof state === 'object' && state !== null && (state as { app?: unknown }).app === 'seite';
-  if (!seite) return 'nichts';
-  return hash ? 'ersetzen' : 'zurueck';
+export function seiteneintragBeimStart(state: unknown, hash: string): 'nichts' | 'uebernehmen' | 'zurueck' {
+  if (!istSeitenzustand(state)) return 'nichts';
+  return hash ? 'uebernehmen' : 'zurueck';
+}
+
+/**
+ * A popstate onto an entry with a page state while no page is open (forward after a back that closed the page):
+ * the entry would show the wheel with a page state, and the next back would do nothing on screen. 'zurueck':
+ * step back onto the entry below at once. 'nichts': anything else.
+ */
+export function vorwaertsAufSeitenEintrag(state: unknown, seiteOffen: boolean): 'nichts' | 'zurueck' {
+  return !seiteOffen && istSeitenzustand(state) ? 'zurueck' : 'nichts';
 }

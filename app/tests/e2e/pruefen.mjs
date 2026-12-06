@@ -1236,6 +1236,45 @@ async function neuladenVerlauf(engine, pruefe) {
   await browser.close();
 }
 
+/**
+ * Reloading on the invitation-link page must not push a new history entry each time, and a forward onto the entry
+ * of a closed page must not leave a page state behind that makes the next back do nothing.
+ */
+async function verlaufErweitert(engine, pruefe) {
+  const browser = await playwright[engine].launch();
+  const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
+  const { page } = await seiteMitTon(context);
+  await page.goto('about:blank');
+  await page.goto(`${NETZ_SEITE}#s=AAAAAAAA`);
+  const zurueck = page.getByRole('button', { name: /Zurück zum Rad/ });
+  await zurueck.waitFor({ timeout: 10000 });
+  const laenge = await page.evaluate(() => history.length);
+  for (let i = 0; i < 3; i += 1) {
+    await page.reload();
+    await zurueck.waitFor({ timeout: 10000 });
+    await page.waitForTimeout(500);
+  }
+  const danach = await page.evaluate(() => history.length);
+  pruefe('Verlauf: dreimal Neuladen auf der Einladungsseite lässt den Verlauf nicht wachsen', danach === laenge, `${laenge} → ${danach}`);
+  await page.goBack({ timeout: 5000 }).catch(() => undefined);
+  const rad = await page.getByRole('button', { name: 'Per QR aufnehmen' }).waitFor({ timeout: 5000 }).then(() => true, () => false);
+  pruefe('Verlauf: nach dem Neuladen schließt ein Zurück die Einladungsseite', rad);
+  await page.goto('about:blank');
+  await page.goto(NETZ_SEITE);
+  await page.getByRole('button', { name: 'Per QR aufnehmen' }).click();
+  await zurueck.waitFor({ timeout: 10000 });
+  await page.goBack();
+  await page.getByRole('button', { name: 'Per QR aufnehmen' }).waitFor({ timeout: 10000 });
+  await page.goForward({ timeout: 5000 }).catch(() => undefined);
+  await page.waitForTimeout(800);
+  const zustand = await page.evaluate(() => history.state);
+  pruefe('Verlauf: nach Zurück und Vorwärts trägt der Eintrag keinen Seitenzustand', zustand === null, JSON.stringify(zustand));
+  await page.goBack({ timeout: 5000 }).catch(() => undefined);
+  await page.waitForTimeout(500);
+  pruefe('Verlauf: nach Zurück und Vorwärts verlässt ein einziges Zurück die App', page.url() === 'about:blank', page.url());
+  await browser.close();
+}
+
 for (const engine of engines) {
   const zeilen = [];
   const pruefe = (titel, ok, info = '') => {
@@ -1248,6 +1287,7 @@ for (const engine of engines) {
     await tonBeitritt(engine, pruefe);
     await einladungVerbraucht(engine, pruefe);
     await neuladenVerlauf(engine, pruefe);
+    await verlaufErweitert(engine, pruefe);
   } catch (e) {
     pruefe('Lauf ohne Abbruch', false, abbruch(e));
   }

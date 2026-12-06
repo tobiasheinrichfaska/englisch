@@ -3,6 +3,7 @@
 // entry in the browser's history; closing it by the app's own „Zurück“ takes that entry away again.
 // A view open inside the page (innereEbenen) closes first.
 import { useEffect, useRef } from 'react';
+import { vorwaertsAufSeitenEintrag } from '../../logic/navigation/zurueckSeite';
 import { innereEbeneSchliessen } from './innereEbenen';
 
 // `history.back()` calls of the hooks whose popstate has not come yet. Several hooks listen (the wheel's and
@@ -17,6 +18,29 @@ function eigenesPopstate(e: Event): boolean {
   eigeneRuecksprunge -= 1;
   verbraucht = e;
   return true;
+}
+
+// Every hook's `eintrag`: a forward onto a page entry is stale only when no hook has a page open.
+const alleEintraege = new Set<{ current: boolean }>();
+let normalisiert: Event | null = null;
+
+// Set at boot when a reload left a page entry whose page opens again at once (an invitation link): the first
+// page takes that entry over instead of pushing a new one.
+let uebernehmen = false;
+
+/** Boot: the entry the reload left is the entry of the page that opens next. */
+export function eintragUebernehmen(): void {
+  uebernehmen = true;
+}
+
+/**
+ * Called once the first page had its chance to open. When none took the entry (the fragment was no invitation),
+ * it holds a stale page state: step back onto the entry below like the boot does without a fragment.
+ */
+export function uebernahmeEnde(): void {
+  if (!uebernehmen) return;
+  uebernehmen = false;
+  eigenZurueck();
 }
 
 function eigenZurueck(): void {
@@ -48,7 +72,9 @@ export function useZurueckGeste(offen: string | null, zurueck: () => unknown): v
   useEffect(() => {
     if (offen && !eintrag.current) {
       eintrag.current = true;
-      if (eigeneRuecksprunge > 0) {
+      if (uebernehmen) {
+        uebernehmen = false; // the entry of the reload is this page's entry
+      } else if (eigeneRuecksprunge > 0) {
         // Another hook is just taking its entry away (the wheel, covered by this page): push after that.
         const spaeter = () => {
           if (eigeneRuecksprunge > 0) return;
@@ -69,7 +95,14 @@ export function useZurueckGeste(offen: string | null, zurueck: () => unknown): v
   useEffect(() => {
     const zurueckGeste = (e: Event) => {
       if (eigenesPopstate(e)) return;
-      if (!eintrag.current) return;
+      if (!eintrag.current) {
+        // Forward onto a page entry after its page was closed: the wheel stays, the entry goes back below.
+        if (normalisiert !== e && vorwaertsAufSeitenEintrag((e as PopStateEvent).state, [...alleEintraege].some((r) => r.current)) === 'zurueck') {
+          normalisiert = e;
+          eigenZurueck();
+        }
+        return;
+      }
       if (innereEbeneSchliessen()) {
         // a view inside the page closed — the page stays, and so does its entry
         history.pushState({ app: 'seite' }, '');
@@ -82,7 +115,11 @@ export function useZurueckGeste(offen: string | null, zurueck: () => unknown): v
       }
     };
     window.addEventListener('popstate', zurueckGeste);
-    return () => window.removeEventListener('popstate', zurueckGeste);
+    alleEintraege.add(eintrag);
+    return () => {
+      window.removeEventListener('popstate', zurueckGeste);
+      alleEintraege.delete(eintrag);
+    };
   }, []);
   // The page is taken away (a task starts, the connection drops): its entry goes too, else the next „back“
   // would do nothing.

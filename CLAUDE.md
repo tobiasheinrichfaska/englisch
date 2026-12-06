@@ -118,7 +118,7 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
   inside the app on full pages (an invitation link is consumed when its page closes, also on the entry below)
   and does nothing in a running round and on the rejoin page; an error boundary with „Neu laden“; emoji limited
   to Unicode 13 or older, enforced by a test denylist.
-- Hand tests on real iPads before the release: MT-HM, MT-BF, MT-ZP, MT-DS, MT-BA (`manual_tests/07_app.md`).
+- Hand tests on real iPads before the release: MT-HM, MT-BF, MT-ZP, MT-DS, MT-BA, MT-VG (`manual_tests/07_app.md`; MT-VG: system back gesture, reload and forward on a real iPad).
 - Not tried on real devices: sound join (MT-76 and following). Open from the audit, waiting for that test:
   `resume()` timeout, 20 s hint and receiver buffer cap in `logic/ton/modem.ts` and `io/ton.ts`.
 - To decide: after a task, „Zurück zu den Übungen“ on an iPad shows the join page it came from, not the
