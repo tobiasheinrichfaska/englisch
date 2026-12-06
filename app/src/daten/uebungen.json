@@ -43315,7 +43315,7 @@
              "tokens": [
               {
                "en": "The",
-               "de": "Der",
+               "de": "Das",
                "wort": "The",
                "verdeckt": "de"
               },
@@ -88667,7 +88667,7 @@
              ],
              "sprechen": "So cool! At four?"
             },
-            "ziel": "zeit",
+            "ziel": "zeit-b",
             "bild": "😎 4️⃣"
            },
            {
@@ -105574,7 +105574,7 @@
             },
             {
              "en": "it.",
-             "de": "es.",
+             "de": "ihm.",
              "wort": "it"
             }
            ],
@@ -106864,7 +106864,7 @@
             },
             {
              "en": "it.",
-             "de": "es.",
+             "de": "ihm.",
              "wort": "it"
             }
            ],
@@ -107648,7 +107648,7 @@
             },
             {
              "en": "it.",
-             "de": "es.",
+             "de": "ihm.",
              "wort": "it"
             }
            ],
@@ -107962,7 +107962,7 @@
             },
             {
              "en": "it.",
-             "de": "es.",
+             "de": "ihm.",
              "wort": "it"
             }
            ],
@@ -113752,7 +113752,7 @@
             },
             {
              "en": "it.",
-             "de": "es.",
+             "de": "ihm.",
              "wort": "it"
             }
            ],

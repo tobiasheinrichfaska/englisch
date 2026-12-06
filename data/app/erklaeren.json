@@ -235,7 +235,7 @@
       "saetze": [
         "You=Du can=kannst drink=trinken it.=es.",
         "It=Es is=ist in=in the=dem sea.=Meer.",
-        "You=Du can=kannst swim=schwimmen in=in it.=es.",
+        "You=Du can=kannst swim=schwimmen in=in it.=ihm.",
         "It=Es is=ist wet.=nass."
       ],
       "hilfen": [
@@ -469,7 +469,7 @@
         "It=Es is=ist in=in your=deinem room.=Zimmer.",
         "It=Es is=ist big=groß and=und soft.=weich.",
         "It=Es has=hat a=ein pillow.=Kissen.",
-        "You=Du sleep=schläfst in=in it.=es."
+        "You=Du sleep=schläfst in=in it.=ihm."
       ],
       "hilfen": [
         { "en": "sleep", "de": "schlafen" },
@@ -627,7 +627,7 @@
       "bild": "🚗",
       "saetze": [
         "It=Es has=hat four=vier wheels.=Räder.",
-        "You=Du sit=sitzt in=in it.=es.",
+        "You=Du sit=sitzt in=in it.=ihm.",
         "Your=Dein dad=Papa can=kann drive=fahren it.=es.",
         "It=Es is=ist in=in the=der garage.=Garage."
       ],
@@ -675,7 +675,7 @@
         "It=Es is=ist small=klein and=und flat.=flach.",
         "It=Es has=hat a=eine camera.=Kamera.",
         "You=Du can=kannst call=anrufen your=deine friends.=Freunde.",
-        "You=Du can=kannst play=spielen games=Spiele on=auf it.=es."
+        "You=Du can=kannst play=spielen games=Spiele on=auf it.=ihm."
       ],
       "hilfen": [
         { "en": "call", "de": "anrufen" },
