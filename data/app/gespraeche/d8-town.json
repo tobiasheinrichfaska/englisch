@@ -276,7 +276,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "Goodbye!=Tschüss! Have=Hab a=einen nice=schönen day!=Tag!" },
-        { "text": "Bye!=Tschüss! See=Sehe you!=dich!" }
+        { "text": "Bye!=Tschüss! See_you!=Bis_bald!" }
       ]
     },
     {
@@ -307,7 +307,7 @@
       "id": "besuch",
       "rolle": "B",
       "optionen": [
-        { "text": "So=So cool!=cool! See=Sehe you=dich at=an the=dem swimming_pool!=Schwimmbad!" },
+        { "text": "So=So cool!=cool! See_you=Bis_bald at=in the=dem swimming_pool!=Schwimmbad!" },
         { "text": "Yes!=Ja! Thank=Danke you!=dir! Have=Hab a=einen nice=schönen day!=Tag!" }
       ]
     }

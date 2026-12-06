@@ -1,2 +1,4 @@
 # Clip names once in app/public/vorlesen/ and removed since: never use one again (tools/vorlesen.py).
+6758750b1e7866dcc68669d9b4e76a673c15cfd3.mp3
+c49dd9492387183e7ae1cf154c33de52881af6d7.mp3
 ee373b33f2b60c40c9de58e5e56fecd7d073f452.mp3

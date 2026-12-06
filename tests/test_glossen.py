@@ -11,6 +11,13 @@ VERBOTEN = [
     (re.compile(r"\b[\w']+=(?:im|am|zum|zur|beim|vom|ins|aufs)\s+the=(?!\w)"), "contracted preposition before the="),
     (re.compile(r"\ba=viel\s+lot="), "a=viel lot= (use a_lot_of=viel)"),
     (re.compile(r"\b(?:is|are)=\S+\s+an?=einen\b"), "an=einen/a=einen after is/are"),
+    # Clock times take "um"; fixed phrases are glossed as one unit (see_you=Bis_bald), not word by word.
+    (re.compile(r"\bat=an\s+(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b", re.I), "clock time glossed an (use um)"),
+    (re.compile(r"\bSee=Sehe\b"), "See=Sehe you=dich (use See_you=Bis_bald)"),
+    (re.compile(r"\bHappy=\W*Fr.hlichen\b"), "Happy=Fröhlichen birthday (use Happy_birthday=Alles_Gute_zum_Geburtstag)"),
+    (re.compile(r"\bAt=An\s+night\b|\bat=an\s+night\b"), "at=an night (use at_night)"),
+    (re.compile(r"\bIn=In\s+the=dem\s+end\b"), "In=In the=dem end (use In_the_end=Am_Ende)"),
+    (re.compile(r"\bin=in\s+the=der\s+morning\b", re.I), "in=in the=der morning (use in_the_morning=am_Morgen)"),
 ]
 
 

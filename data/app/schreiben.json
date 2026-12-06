@@ -24,9 +24,9 @@
       "The=Der dog=Hund can=kann …",
       "In=In the=dem park=Park …",
       "One=Eines day=Tages …",
-      "At=An night=Nacht …",
+      "At_night=Nachts …",
       "The=Der next=nächste day=Tag …",
-      "In=In the=dem end=Ende …"
+      "In_the_end=Am_Ende …"
     ],
     "rede": [
       "Hello!=Hallo!",

@@ -56,7 +56,7 @@
       "id": "wo-wann",
       "rolle": "A",
       "optionen": [
-        { "text": "In=In the=dem park,=Park, at=an four.=vier.", "ziel": "zeit" },
+        { "text": "In=In the=dem park,=Park, at=um four.=vier.", "ziel": "zeit" },
         { "text": "At=An school,=Schule, now!=jetzt!", "ziel": "jetzt" }
       ]
     },
@@ -64,7 +64,7 @@
       "id": "wann",
       "rolle": "A",
       "optionen": [
-        { "text": "At=An four?=vier?", "ziel": "zeit" },
+        { "text": "At=Um four?=vier?", "ziel": "zeit" },
         { "text": "Now!=Jetzt! My=Meine mum=Mama has=hat a=ein car.=Auto.", "ziel": "jetzt" }
       ]
     },
@@ -72,7 +72,7 @@
       "id": "kino",
       "rolle": "A",
       "optionen": [
-        { "text": "OK!=OK! At=An four?=vier?", "ziel": "zeit" },
+        { "text": "OK!=OK! At=Um four?=vier?", "ziel": "zeit" },
         { "text": "The=Das cinema?=Kino? I=Ich have=habe no=kein money.=Geld.", "ziel": "geld" }
       ]
     },
@@ -104,8 +104,8 @@
       "id": "zeit",
       "rolle": "B",
       "optionen": [
-        { "text": "OK!=OK! See=Sehe you=dich at=an four!=vier!", "ziel": "bis-dann" },
-        { "text": "Four?=Vier? Sorry,=Entschuldigung, at=an five?=fünf?", "ziel": "fuenf" },
+        { "text": "OK!=OK! See_you=Bis_bald at=um four!=vier!", "ziel": "bis-dann" },
+        { "text": "Four?=Vier? Sorry,=Entschuldigung, at=um five?=fünf?", "ziel": "fuenf" },
         { "text": "Sorry,=Entschuldigung, I=ich visit=besuche my=meine grandma.=Oma.", "ziel": "schade" }
       ]
     },
@@ -145,7 +145,7 @@
       "id": "bis-dann",
       "rolle": "A",
       "optionen": [
-        { "text": "See=Sehe you!=dich! Bye!=Tschüss!", "ziel": "tschuess" },
+        { "text": "See_you!=Bis_bald! Bye!=Tschüss!", "ziel": "tschuess" },
         { "text": "So=So cool!=cool! Bring=Bring a=einen ball!=Ball!", "ziel": "ball" }
       ]
     },
@@ -153,8 +153,8 @@
       "id": "fuenf",
       "rolle": "A",
       "optionen": [
-        { "text": "OK,=OK, at=an five.=fünf. See=Sehe you!=dich!", "ziel": "tschuess" },
-        { "text": "OK,=OK, at=an five.=fünf. And=Und then=dann pizza?=Pizza?", "ziel": "pizza" }
+        { "text": "OK,=OK, at=um five.=fünf. See_you!=Bis_bald!", "ziel": "tschuess" },
+        { "text": "OK,=OK, at=um five.=fünf. And=Und then=dann pizza?=Pizza?", "ziel": "pizza" }
       ]
     },
     {
@@ -185,7 +185,7 @@
       "id": "papa",
       "rolle": "A",
       "optionen": [
-        { "text": "So=So cool!=cool! At=An four?=vier?", "ziel": "zeit" },
+        { "text": "So=So cool!=cool! At=Um four?=vier?", "ziel": "zeit" },
         { "text": "So=So cool!=cool! Let's=Lass_uns go=gehen now!=jetzt!", "ziel": "jetzt" }
       ]
     },
@@ -193,7 +193,7 @@
       "id": "vorschlag",
       "rolle": "A",
       "optionen": [
-        { "text": "Yes!=Ja! At=An four?=vier?", "ziel": "zeit" },
+        { "text": "Yes!=Ja! At=Um four?=vier?", "ziel": "zeit" },
         { "text": "Yes!=Ja! Let's=Lass_uns go=gehen now!=jetzt!", "ziel": "jetzt" }
       ]
     },
@@ -202,14 +202,14 @@
       "rolle": "B",
       "optionen": [
         { "text": "Bye!=Tschüss!" },
-        { "text": "See=Sehe you!=dich!" }
+        { "text": "See_you!=Bis_bald!" }
       ]
     },
     {
       "id": "ball",
       "rolle": "B",
       "optionen": [
-        { "text": "OK!=OK! See=Sehe you!=dich!" },
+        { "text": "OK!=OK! See_you!=Bis_bald!" },
         { "text": "A=Einen ball?=Ball? I=Ich have=habe two!=zwei!" }
       ]
     },
@@ -225,8 +225,8 @@
       "id": "morgen",
       "rolle": "B",
       "optionen": [
-        { "text": "Yes!=Ja! See=Sehe you=dich tomorrow!=morgen!" },
-        { "text": "Tomorrow?=Morgen? Yes,=Ja, at=an four!=vier!" }
+        { "text": "Yes!=Ja! See_you=Bis tomorrow!=morgen!" },
+        { "text": "Tomorrow?=Morgen? Yes,=Ja, at=um four!=vier!" }
       ]
     },
     {

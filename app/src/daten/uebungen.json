@@ -3732,14 +3732,9 @@
              "wort": "sings"
             },
             {
-             "en": "“Happy",
-             "de": "“Fröhlichen",
-             "wort": "Happy"
-            },
-            {
-             "en": "birthday,",
-             "de": "Geburtstag,",
-             "wort": "birthday"
+             "en": "“Happy birthday,",
+             "de": "“Alles Gute zum Geburtstag,",
+             "wort": "Happy birthday"
             },
             {
              "en": "Tom!”",
@@ -6254,19 +6249,9 @@
             {
              "tokens": [
               {
-               "en": "In",
-               "de": "In",
-               "wort": "In"
-              },
-              {
-               "en": "the",
-               "de": "dem",
-               "wort": "the"
-              },
-              {
-               "en": "morning",
-               "de": "Morgen",
-               "wort": "morning"
+               "en": "In the morning",
+               "de": "Am Morgen",
+               "wort": "In the morning"
               },
               {
                "en": "Mia",
@@ -18465,14 +18450,9 @@
                "wort": "say"
               },
               {
-               "en": "“Happy",
-               "de": "“Fröhlichen",
-               "wort": "Happy"
-              },
-              {
-               "en": "birthday!”",
-               "de": "Geburtstag!”",
-               "wort": "birthday"
+               "en": "“Happy birthday!”",
+               "de": "“Alles Gute zum Geburtstag!”",
+               "wort": "Happy birthday"
               }
              ],
              "sprechen": "Mia and Tom say, Happy birthday!"
@@ -19050,14 +19030,9 @@
                "wort": "says"
               },
               {
-               "en": "“Happy",
-               "de": "“Fröhlichen",
-               "wort": "Happy"
-              },
-              {
-               "en": "birthday!",
-               "de": "Geburtstag!",
-               "wort": "birthday"
+               "en": "“Happy birthday!",
+               "de": "“Alles Gute zum Geburtstag!",
+               "wort": "Happy birthday"
               },
               {
                "en": "Here",
@@ -19675,14 +19650,9 @@
                "wort": "sings"
               },
               {
-               "en": "“Happy",
-               "de": "“Fröhlichen",
-               "wort": "Happy"
-              },
-              {
-               "en": "birthday”",
-               "de": "Geburtstag”",
-               "wort": "birthday"
+               "en": "“Happy birthday”",
+               "de": "“Alles Gute zum Geburtstag”",
+               "wort": "Happy birthday"
               },
               {
                "en": "again",
@@ -20013,14 +19983,9 @@
                "wort": "sings"
               },
               {
-               "en": "“Happy",
-               "de": "“Fröhlichen",
-               "wort": "Happy"
-              },
-              {
-               "en": "birthday,",
-               "de": "Geburtstag,",
-               "wort": "birthday"
+               "en": "“Happy birthday,",
+               "de": "“Alles Gute zum Geburtstag,",
+               "wort": "Happy birthday"
               },
               {
                "en": "Grandma!”",
@@ -20767,14 +20732,9 @@
                "wort": "loud"
               },
               {
-               "en": "“Happy",
-               "de": "“Fröhlichen",
-               "wort": "Happy"
-              },
-              {
-               "en": "birthday!”",
-               "de": "Geburtstag!”",
-               "wort": "birthday"
+               "en": "“Happy birthday!”",
+               "de": "“Alles Gute zum Geburtstag!”",
+               "wort": "Happy birthday"
               }
              ],
              "sprechen": "Then the class sings very loud, Happy birthday!"
@@ -69718,14 +69678,9 @@
          ],
          [
           {
-           "en": "At",
-           "de": "An",
-           "wort": "At"
-          },
-          {
-           "en": "night",
-           "de": "Nacht",
-           "wort": "night"
+           "en": "At night",
+           "de": "Nachts",
+           "wort": "At night"
           },
           {
            "en": "…",
@@ -69755,19 +69710,9 @@
          ],
          [
           {
-           "en": "In",
-           "de": "In",
-           "wort": "In"
-          },
-          {
-           "en": "the",
-           "de": "dem",
-           "wort": "the"
-          },
-          {
-           "en": "end",
-           "de": "Ende",
-           "wort": "end"
+           "en": "In the end",
+           "de": "Am Ende",
+           "wort": "In the end"
           },
           {
            "en": "…",
@@ -78958,14 +78903,9 @@
                "wort": "Alex"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you!",
-               "de": "dich!",
-               "wort": "you"
+               "en": "See you!",
+               "de": "Bis bald!",
+               "wort": "See you"
               }
              ],
              "sprechen": "Bye, Alex! See you!"
@@ -79090,14 +79030,9 @@
                "wort": "Sam"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you!",
-               "de": "dich!",
-               "wort": "you"
+               "en": "See you!",
+               "de": "Bis bald!",
+               "wort": "See you"
               }
              ],
              "sprechen": "Bye, Sam! See you!"
@@ -79236,14 +79171,9 @@
                "wort": "you"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you,",
-               "de": "dich,",
-               "wort": "you"
+               "en": "See you,",
+               "de": "Bis bald,",
+               "wort": "See you"
               },
               {
                "en": "Alex!",
@@ -80406,7 +80336,7 @@
               },
               {
                "en": "at",
-               "de": "an",
+               "de": "in",
                "wort": "at"
               },
               {
@@ -81055,7 +80985,7 @@
               },
               {
                "en": "at",
-               "de": "an",
+               "de": "in",
                "wort": "at"
               },
               {
@@ -81102,18 +81032,13 @@
                "wort": "can"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you",
-               "de": "dich",
-               "wort": "you"
+               "en": "See you",
+               "de": "Bis bald",
+               "wort": "See you"
               },
               {
                "en": "at",
-               "de": "an",
+               "de": "in",
                "wort": "at"
               },
               {
@@ -81232,14 +81157,9 @@
                "wort": "is"
               },
               {
-               "en": "at",
-               "de": "an",
-               "wort": "at"
-              },
-              {
-               "en": "home.",
+               "en": "at home.",
                "de": "zuhause.",
-               "wort": "home"
+               "wort": "at home"
               }
              ],
              "sprechen": "Sorry, no. It is at home."
@@ -81696,18 +81616,13 @@
                "wort": "cool"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you",
-               "de": "dich",
-               "wort": "you"
+               "en": "See you",
+               "de": "Bis bald",
+               "wort": "See you"
               },
               {
                "en": "at",
-               "de": "an",
+               "de": "in",
                "wort": "at"
               },
               {
@@ -82096,14 +82011,9 @@
                "wort": "Bye"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you!",
-               "de": "dich!",
-               "wort": "you"
+               "en": "See you!",
+               "de": "Bis bald!",
+               "wort": "See you"
               }
              ],
              "sprechen": "Bye! See you!"
@@ -82141,14 +82051,9 @@
                "wort": "Bye"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you!",
-               "de": "dich!",
-               "wort": "you"
+               "en": "See you!",
+               "de": "Bis bald!",
+               "wort": "See you"
               }
              ],
              "sprechen": "Bye! See you!"
@@ -86534,14 +86439,9 @@
                "wort": "Bye"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you!",
-               "de": "dich!",
-               "wort": "you"
+               "en": "See you!",
+               "de": "Bis bald!",
+               "wort": "See you"
               }
              ],
              "sprechen": "Bye! See you!"
@@ -87367,7 +87267,7 @@
               },
               {
                "en": "at",
-               "de": "an",
+               "de": "um",
                "wort": "at"
               },
               {
@@ -87419,7 +87319,7 @@
              "tokens": [
               {
                "en": "At",
-               "de": "An",
+               "de": "Um",
                "wort": "At"
               },
               {
@@ -87491,7 +87391,7 @@
               },
               {
                "en": "At",
-               "de": "An",
+               "de": "Um",
                "wort": "At"
               },
               {
@@ -87788,18 +87688,13 @@
                "wort": "OK"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you",
-               "de": "dich",
-               "wort": "you"
+               "en": "See you",
+               "de": "Bis bald",
+               "wort": "See you"
               },
               {
                "en": "at",
-               "de": "an",
+               "de": "um",
                "wort": "at"
               },
               {
@@ -87828,7 +87723,7 @@
               },
               {
                "en": "at",
-               "de": "an",
+               "de": "um",
                "wort": "at"
               },
               {
@@ -88182,14 +88077,9 @@
             "zeile": {
              "tokens": [
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you!",
-               "de": "dich!",
-               "wort": "you"
+               "en": "See you!",
+               "de": "Bis bald!",
+               "wort": "See you"
               },
               {
                "en": "Bye!",
@@ -88255,7 +88145,7 @@
               },
               {
                "en": "at",
-               "de": "an",
+               "de": "um",
                "wort": "at"
               },
               {
@@ -88264,14 +88154,9 @@
                "wort": "five"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you!",
-               "de": "dich!",
-               "wort": "you"
+               "en": "See you!",
+               "de": "Bis bald!",
+               "wort": "See you"
               }
              ],
              "sprechen": "OK, at five. See you!"
@@ -88289,7 +88174,7 @@
               },
               {
                "en": "at",
-               "de": "an",
+               "de": "um",
                "wort": "at"
               },
               {
@@ -88563,7 +88448,7 @@
               },
               {
                "en": "At",
-               "de": "An",
+               "de": "Um",
                "wort": "At"
               },
               {
@@ -88630,7 +88515,7 @@
               },
               {
                "en": "At",
-               "de": "An",
+               "de": "Um",
                "wort": "At"
               },
               {
@@ -88699,14 +88584,9 @@
             "zeile": {
              "tokens": [
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you!",
-               "de": "dich!",
-               "wort": "you"
+               "en": "See you!",
+               "de": "Bis bald!",
+               "wort": "See you"
               }
              ],
              "sprechen": "See you!"
@@ -88731,14 +88611,9 @@
                "wort": "OK"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you!",
-               "de": "dich!",
-               "wort": "you"
+               "en": "See you!",
+               "de": "Bis bald!",
+               "wort": "See you"
               }
              ],
              "sprechen": "OK! See you!"
@@ -88856,14 +88731,9 @@
                "wort": "Yes"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you",
-               "de": "dich",
-               "wort": "you"
+               "en": "See you",
+               "de": "Bis",
+               "wort": "See you"
               },
               {
                "en": "tomorrow!",
@@ -88890,7 +88760,7 @@
               },
               {
                "en": "at",
-               "de": "an",
+               "de": "um",
                "wort": "at"
               },
               {
@@ -91928,7 +91798,7 @@
              "tokens": [
               {
                "en": "At",
-               "de": "An",
+               "de": "Um",
                "wort": "At"
               },
               {
@@ -91937,14 +91807,9 @@
                "wort": "ten"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you!",
-               "de": "dich!",
-               "wort": "you"
+               "en": "See you!",
+               "de": "Bis bald!",
+               "wort": "See you"
               }
              ],
              "sprechen": "At ten. See you!"
@@ -91957,7 +91822,7 @@
              "tokens": [
               {
                "en": "At",
-               "de": "An",
+               "de": "Um",
                "wort": "At"
               },
               {
@@ -92171,14 +92036,9 @@
                "wort": "cool"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you",
-               "de": "dich",
-               "wort": "you"
+               "en": "See you",
+               "de": "Bis bald",
+               "wort": "See you"
               },
               {
                "en": "on",
@@ -92543,14 +92403,9 @@
                "wort": "cool"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you",
-               "de": "dich",
-               "wort": "you"
+               "en": "See you",
+               "de": "Bis bald",
+               "wort": "See you"
               },
               {
                "en": "on",
@@ -92789,7 +92644,7 @@
              "tokens": [
               {
                "en": "At",
-               "de": "An",
+               "de": "Um",
                "wort": "At"
               },
               {
@@ -92798,14 +92653,9 @@
                "wort": "four"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you!",
-               "de": "dich!",
-               "wort": "you"
+               "en": "See you!",
+               "de": "Bis bald!",
+               "wort": "See you"
               }
              ],
              "sprechen": "At four. See you!"
@@ -92817,7 +92667,7 @@
              "tokens": [
               {
                "en": "At",
-               "de": "An",
+               "de": "Um",
                "wort": "At"
               },
               {
@@ -92863,14 +92713,9 @@
                "wort": "OK"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you!",
-               "de": "dich!",
-               "wort": "you"
+               "en": "See you!",
+               "de": "Bis bald!",
+               "wort": "See you"
               }
              ],
              "sprechen": "OK! See you!"
@@ -92956,14 +92801,9 @@
                "wort": "OK"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you",
-               "de": "dich",
-               "wort": "you"
+               "en": "See you",
+               "de": "Bis bald",
+               "wort": "See you"
               },
               {
                "en": "on",
@@ -93071,14 +92911,9 @@
                "wort": "Bye"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you!",
-               "de": "dich!",
-               "wort": "you"
+               "en": "See you!",
+               "de": "Bis bald!",
+               "wort": "See you"
               }
              ],
              "sprechen": "Bye! See you!"
@@ -93113,14 +92948,9 @@
                "wort": "can"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you",
-               "de": "dich",
-               "wort": "you"
+               "en": "See you",
+               "de": "Bis bald",
+               "wort": "See you"
               },
               {
                "en": "on",
@@ -93196,14 +93026,9 @@
                "wort": "Bye"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you!",
-               "de": "dich!",
-               "wort": "you"
+               "en": "See you!",
+               "de": "Bis bald!",
+               "wort": "See you"
               }
              ],
              "sprechen": "Bye! See you!"
@@ -98003,14 +97828,9 @@
                "wort": "Thanks"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you",
-               "de": "dich",
-               "wort": "you"
+               "en": "See you",
+               "de": "Bis bald",
+               "wort": "See you"
               },
               {
                "en": "on",
@@ -98103,14 +97923,9 @@
                "wort": "you"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you",
-               "de": "dich",
-               "wort": "you"
+               "en": "See you",
+               "de": "Bis bald",
+               "wort": "See you"
               },
               {
                "en": "on",
@@ -98198,14 +98013,9 @@
                "wort": "are"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you",
-               "de": "dich",
-               "wort": "you"
+               "en": "See you",
+               "de": "Bis bald",
+               "wort": "See you"
               },
               {
                "en": "on",
@@ -101924,14 +101734,9 @@
                "wort": "Bye"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you!",
-               "de": "dich!",
-               "wort": "you"
+               "en": "See you!",
+               "de": "Bis bald!",
+               "wort": "See you"
               }
              ],
              "sprechen": "Bye! See you!"
@@ -102156,18 +101961,13 @@
                "wort": "cool"
               },
               {
-               "en": "See",
-               "de": "Sehe",
-               "wort": "See"
-              },
-              {
-               "en": "you",
-               "de": "dich",
-               "wort": "you"
+               "en": "See you",
+               "de": "Bis bald",
+               "wort": "See you"
               },
               {
                "en": "at",
-               "de": "an",
+               "de": "in",
                "wort": "at"
               },
               {
@@ -108390,14 +108190,9 @@
              "wort": "it"
             },
             {
-             "en": "at",
-             "de": "an",
-             "wort": "at"
-            },
-            {
-             "en": "night.",
-             "de": "Nacht.",
-             "wort": "night"
+             "en": "at night.",
+             "de": "nachts.",
+             "wort": "at night"
             }
            ],
            "sprechen": "You see it at night."
@@ -109713,19 +109508,9 @@
              "wort": "sings"
             },
             {
-             "en": "in",
-             "de": "in",
-             "wort": "in"
-            },
-            {
-             "en": "the",
-             "de": "der",
-             "wort": "the"
-            },
-            {
-             "en": "morning.",
-             "de": "Frühe.",
-             "wort": "morning"
+             "en": "in the morning.",
+             "de": "am Morgen.",
+             "wort": "in the morning"
             }
            ],
            "sprechen": "It sings in the morning."
@@ -114637,14 +114422,9 @@
              "wort": "it"
             },
             {
-             "en": "at",
-             "de": "an",
-             "wort": "at"
-            },
-            {
-             "en": "night.",
-             "de": "Nacht.",
-             "wort": "night"
+             "en": "at night.",
+             "de": "nachts.",
+             "wort": "at night"
             }
            ],
            "sprechen": "You see it at night."
