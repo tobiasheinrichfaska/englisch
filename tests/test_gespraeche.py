@@ -105,3 +105,104 @@ def test_no_line_contradicts_an_earlier_one_on_the_same_path():
                 if re.search(marker, klar(text)):
                     danach = " ".join(klar(t) for _, t in weg[i + 1:])
                     assert not re.search(verboten, danach), f"{name}: {[s for s, _ in weg]}: {danach!r}"
+
+
+# Topic words (plans, places, food) that a later line may refer back to. Every first mention of one of them on a path
+# (not in the opening line) must be a deliberate new proposal or new fact; each one is reviewed by hand and listed
+# here as (conversation, step id, word). A new first mention fails the test until someone has checked that the line
+# does not presuppose the topic (e.g. "And then football!" on a path without football).
+THEMENWOERTER = set("football ball play cinema zoo park pizza ice_cream cake homework school library station "
+                    "swimming_pool tomorrow money".split())
+NEUE_THEMEN = {
+    ("d10-shop", "a5", "money"),
+    ("d10-shop", "b1", "pizza"),
+    ("d2-likes", "bored", "ice_cream"),
+    ("d2-likes", "fussball", "play"),
+    ("d2-likes", "und", "football"),
+    ("d2-likes", "wie", "ice_cream"),
+    ("d4-cafe", "hilfe", "ice_cream"),
+    ("d4-cafe", "zahlen", "money"),
+    ("d5-plans", "bis-dann", "ball"),
+    ("d5-plans", "bored", "football"),
+    ("d5-plans", "bored", "play"),
+    ("d5-plans", "bored", "zoo"),
+    ("d5-plans", "eis", "pizza"),
+    ("d5-plans", "fuenf", "pizza"),
+    ("d5-plans", "fussball", "cinema"),
+    ("d5-plans", "geld", "park"),
+    ("d5-plans", "hausaufgaben", "football"),
+    ("d5-plans", "hausaufgaben", "park"),
+    ("d5-plans", "hunger", "ice_cream"),
+    ("d5-plans", "kalt", "cinema"),
+    ("d5-plans", "kino", "money"),
+    ("d5-plans", "nachher", "homework"),
+    ("d5-plans", "pizza", "ice_cream"),
+    ("d5-plans", "schade", "tomorrow"),
+    ("d5-plans", "wo-wann", "park"),
+    ("d5-plans", "wo-wann", "school"),
+    ("d6-weekend", "erzaehlen", "cinema"),
+    ("d6-weekend", "erzaehlen", "homework"),
+    ("d6-weekend", "faul", "homework"),
+    ("d6-weekend", "nett", "football"),
+    ("d6-weekend", "oma-fussball", "play"),
+    ("d6-weekend", "oma-kommt", "cake"),
+    ("d6-weekend", "wochenende", "football"),
+    ("d6-weekend", "wochenende", "play"),
+    ("d6-weekend", "zeit", "ball"),
+    ("d7-market", "ja-zehn", "money"),
+    ("d7-market", "zahlen", "money"),
+    ("d8-town", "bahnhof", "park"),
+    ("d8-town", "buecherei", "school"),
+    ("d8-town", "computer", "play"),
+    ("d8-town", "fischladen", "station"),
+    ("d8-town", "laden", "park"),
+    ("d8-town", "park", "zoo"),
+    ("d8-town", "psst", "park"),
+    ("d8-town", "schwimmbad", "park"),
+    ("d8-town", "schwimmbad", "zoo"),
+    ("d8-town", "tierbuecher", "park"),
+    ("d8-town", "wasser", "park"),
+    ("d8-town", "wasser", "zoo"),
+    ("d8-town", "zoo-weg", "park"),
+    ("d9-help", "a3", "park"),
+}
+
+
+def test_topic_words_are_only_referred_to_after_an_earlier_line_introduced_them():
+    for datei in sorted(ORDNER.glob("*.json")):
+        name = datei.stem
+        for weg in pfade(name):
+            davor = set()
+            for i, (sid, text) in enumerate(weg):
+                woerter = set(re.findall(r"[a-z_']+", klar(text).lower()))
+                if i > 0:
+                    for wort in sorted((woerter & THEMENWOERTER) - davor):
+                        assert (name, sid, wort) in NEUE_THEMEN, (
+                            f"{name}: {[s for s, _ in weg]}: {klar(text)!r} mentions {wort!r} that no earlier line has")
+                davor |= woerter
+
+
+def test_the_topic_list_has_no_stale_entries():
+    gebraucht = set()
+    for datei in sorted(ORDNER.glob("*.json")):
+        for weg in pfade(datei.stem):
+            davor = set()
+            for i, (sid, text) in enumerate(weg):
+                woerter = set(re.findall(r"[a-z_']+", klar(text).lower()))
+                if i > 0:
+                    gebraucht |= {(datei.stem, sid, w) for w in (woerter & THEMENWOERTER) - davor}
+                davor |= woerter
+    assert NEUE_THEMEN - gebraucht == set()
+
+
+def test_help_conversation_gender_of_it_matches_the_place_asked_for():
+    # a4 follows a1 (toilet, "Sie") and a3 (market, "Er") through b4/b5: its "It" must not be gendered.
+    for weg in pfade("d9-help"):
+        ort = None
+        for sid, text in weg:
+            for wort, genus in (("toilet", "Sie"), ("market", "Er")):
+                if wort in klar(text).lower() and "Where" in klar(text):
+                    ort = genus
+            for gloss in re.findall(r"\bIt=(Er|Sie|Es)\b", text):
+                if ort is not None:
+                    assert gloss == ort, f"{[s for s, _ in weg]}: {text!r}"

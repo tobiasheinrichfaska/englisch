@@ -187,7 +187,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "Oh=Oh no!=nein! OK,=OK, bye!=tschüss!", "ziel": "tschuess" },
-        { "text": "OK.=OK. Can=Können we=wir play=spielen tomorrow?=morgen?", "ziel": "morgen" }
+        { "text": "OK.=OK. Can=Können we=wir meet=treffen tomorrow?=morgen?", "ziel": "morgen" }
       ]
     },
     {
@@ -275,7 +275,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "So=So cool!=cool! I=Ich like=mag ice_cream!=Eis!" },
-        { "text": "Yes!=Ja! And=Und then=dann football!=Fußball!" }
+        { "text": "Yes!=Ja! And=Und then=dann pizza!=Pizza!" }
       ]
     },
     {
