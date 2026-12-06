@@ -136,10 +136,11 @@ def zahlwort(n: int) -> str:
 # „live music“. The tap plays a respelling instead (`wort` is only the key of the clip; the sentence keeps `en`).
 # In a sentence the voice decides by the words around it: „It lives on a farm.“ lˈɪvz, but „Lions and monkeys
 # live there.“ lˈaɪv, but „… live in it.“ lˈɪv. The phonemizer of en_GB-cori-high gives: lives → lˈaɪvz,
-# livs → lˈɪvz, live → lˈaɪv, liv → lˈɪv. Every sentence with live/lives is pinned in
+# livs → lˈɪvz, live → lˈaɪv, liv → lˈɪv. Alone „use“ is the noun jˈuːs and „close“ the adjective klˈəʊs; the verbs
+# (glossed „benutzen“, „schließen“) are yooz → jˈuːz and cloze → klˈəʊz. Every sentence with live/lives is pinned in
 # test_every_sentence_with_live_or_lives_was_checked_with_the_voice — check a new one, and all of them
 # again if the voice changes.
-ALLEIN_GESPROCHEN = {"lives": "livs", "live": "liv"}
+ALLEIN_GESPROCHEN = {"lives": "livs", "live": "liv", "use": "yooz", "close": "cloze"}
 
 
 def _token(en: str, de: str, verdeckt: str | None = None) -> dict:

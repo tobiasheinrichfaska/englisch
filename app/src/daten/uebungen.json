@@ -11298,7 +11298,7 @@
               {
                "en": "close",
                "de": "schließen",
-               "wort": "close"
+               "wort": "cloze"
               },
               {
                "en": "the",
@@ -109498,9 +109498,14 @@
              "wort": "engines"
             },
             {
+             "en": "can",
+             "de": "können",
+             "wort": "can"
+            },
+            {
              "en": "use",
              "de": "benutzen",
-             "wort": "use"
+             "wort": "yooz"
             },
             {
              "en": "it.",
@@ -109508,7 +109513,7 @@
              "wort": "it"
             }
            ],
-           "sprechen": "Police cars and fire engines use it."
+           "sprechen": "Police cars and fire engines can use it."
           },
           {
            "tokens": [
