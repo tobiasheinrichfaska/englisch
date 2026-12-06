@@ -100,17 +100,23 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
 - One invitation admits one iPad; several join one after the other.
 - The browser checks in WebKit on Windows hang now and then; run them again.
 
-## Open points (2026-11-29)
+## Open points (2026-12-06)
 
-- `test` holds the fixes of the first audit round (pull request #5) and is published to the test area; `main`
-  (live) does not have them yet. A maintainer tries the test area first, then `test` → `main`.
-- A second audit round is still open: so far no round ended without findings. It should look hardest at what
-  round 1 changed (sound reading in `logic/ton/modem.ts`, microphone loss, join page buttons, held places,
-  reader order, publishing re-runs, licence notices).
-- Not tried on real devices: sound join (MT-76 and following).
+- `test` is published to the test area and ahead of `main` (live) by: secret Tabu with terms, listening mode and
+  practice conversations, „Zahlen und Preise“, the three-period vocabulary lesson, a picture per conversation
+  answer, and the fixes of audit rounds 1 to 3 (held places bound to the iPad, glosses and generator
+  validation, storage and clock fixes, join and camera cleanup). A maintainer tries the test area first, then
+  `test` → `main`.
+- Hand tests on real iPads before the release: MT-HM, MT-BF, MT-ZP, MT-DS, MT-BA (`manual_tests/07_app.md`).
+- Not tried on real devices: sound join (MT-76 and following). Open from the audit, waiting for that test:
+  `resume()` timeout, 20 s hint and receiver buffer cap in `logic/ton/modem.ts` and `io/ton.ts`.
 - To decide: after a task, „Zurück zu den Übungen“ on an iPad shows the join page it came from, not the
-  wheels. Round 1 reported it; it was left because the browser check holds this behaviour on purpose.
+  wheels; the browser check holds this behaviour on purpose.
 - The place renewal holds at most one old place per iPad (it lives at most 10 minutes); a newer one replaces it.
+  An iPad whose identity changes at reload becomes a new „iPad N“ and leaves a ghost place.
+- Known and left: a place is removed a moment before the new one arrives (under 1 s).
+- Open question for the maintainer: the owner's e-mail address stands in `README.md` and
+  `LICENSE_COMMERCIAL.md` (contact for commercial licences); remove it if it should not be public.
 
 ## Development server
 
