@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { aufgabeName, aufgabeVon, kinderAn, ohneGeraet, type Kind, type Stand } from '../../logic/stunde/stunde';
-import { FARBE, hauptknopf, knopf } from '../uebungen/stil';
+import { FARBE, ZIEL, hauptknopf, klein } from '../uebungen/stil';
 import { useStunde } from './stunde';
 
-const klein = { ...knopf, padding: '6px 12px', fontSize: 16 };
-const feld = { fontSize: 18, padding: 6, borderRadius: 8, border: `2px solid ${FARBE.rand}`, minWidth: 0 };
+const feld = { fontSize: 18, padding: 6, minHeight: ZIEL, boxSizing: 'border-box' as const, borderRadius: 8, border: `2px solid ${FARBE.rand}`, minWidth: 0 };
+/** The label around a checkbox is the tap area: at least ZIEL high and wide. */
+const kastenFlaeche = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10, minHeight: ZIEL, minWidth: ZIEL };
 const kasten = { width: 24, height: 24 };
 
 /** One child at an iPad on the teacher's device: chosen for the task, its name, where it sits, out. */
@@ -32,14 +33,16 @@ function KindZeile({
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', fontSize: 18 }}>
       {onWahl && (
-        <input
-          type="checkbox"
-          checked={gewaehlt && !gesperrt}
-          disabled={gesperrt}
-          onChange={(e) => onWahl(e.target.checked)}
-          style={kasten}
-          aria-label={`${kind.name} macht mit`}
-        />
+        <label style={kastenFlaeche}>
+          <input
+            type="checkbox"
+            checked={gewaehlt && !gesperrt}
+            disabled={gesperrt}
+            onChange={(e) => onWahl(e.target.checked)}
+            style={kasten}
+            aria-label={`${kind.name} macht mit`}
+          />
+        </label>
       )}
       <input
         value={name}
@@ -108,7 +111,7 @@ export function GeraeteUndKinder({ abgewaehlt, onAbgewaehlt }: { abgewaehlt: Rea
         const eingabe = neu[g.id] ?? '';
         return (
           <div key={g.id} style={{ display: 'flex', flexDirection: 'column', gap: 8, borderTop: `1px solid ${FARBE.rand}`, paddingTop: 10 }}>
-            <label style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 20 }}>
+            <label style={{ ...kastenFlaeche, justifyContent: 'flex-start', flexWrap: 'wrap', fontSize: 20 }}>
               <input
                 type="checkbox"
                 checked={alle}

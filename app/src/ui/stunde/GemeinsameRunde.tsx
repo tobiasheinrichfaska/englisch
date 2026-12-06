@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { anhalten, ortSetzen, vorlesen, vorlesenFehler } from '../../io/vorlesen';
 import { kartenVerborgen, meldungZu } from '../../logic/stunde/anzeige';
 import { rundenLevel } from '../../logic/stunde/ablauf';
@@ -10,13 +10,12 @@ import { KlingtFalsch } from '../meldungen/KlingtFalsch';
 import { KartenAnsicht } from '../uebungen/Runde';
 import { GespraechVerlauf } from '../uebungen/GespraechVerlauf';
 import { WahlKarte } from '../uebungen/WahlKarte';
-import { FARBE, hauptknopf, knopf } from '../uebungen/stil';
+import { FARBE, ZIEL, hauptknopf, knopf, kopfknopf } from '../uebungen/stil';
 import { Fuss } from './Fuss';
 import { Steuerung } from './Steuerung';
 import { useStunde } from './stunde';
 import { WeitereAufgabe } from './WeitereAufgabe';
 
-const kleinerKnopf: CSSProperties = { ...knopf, padding: '6px 12px', fontSize: 15 };
 
 /**
  * One step of the shared round as this device shows it. The child whose turn it is sees the card and can
@@ -76,7 +75,7 @@ function Schritt({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
       {gastgeber && !geheim && (
-        <label style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 18, alignSelf: 'flex-start' }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 18, minHeight: ZIEL, alignSelf: 'flex-start' }}>
           <input
             type="checkbox"
             checked={alle}
@@ -184,20 +183,20 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
                   key={a.aufgabe}
                   type="button"
                   aria-pressed={gewaehlt}
-                  style={{ ...kleinerKnopf, background: gewaehlt ? FARBE.gruen : FARBE.flaeche, color: gewaehlt ? '#fff' : FARBE.text }}
+                  style={{ ...kopfknopf, background: gewaehlt ? FARBE.gruen : FARBE.flaeche, color: gewaehlt ? '#fff' : FARBE.text }}
                   onClick={() => { anhalten(); ansehen(a.aufgabe); }}
                 >
                   {aufgabeName(a.aufgabe)}: {uebungMitId(daten, a.id)?.name ?? a.id} · {ipads || 'kein iPad'}
                 </button>
               );
             })}
-            <button type="button" style={kleinerKnopf} aria-expanded={weitere} onClick={() => setWeitere(!weitere)}>
+            <button type="button" style={kopfknopf} aria-expanded={weitere} onClick={() => setWeitere(!weitere)}>
               ＋ Weitere Aufgabe
             </button>
           </div>
         )}
         {gastgeber && weitere && <WeitereAufgabe daten={daten} onFertig={() => setWeitere(false)} />}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, color: FARBE.leise, fontSize: 16 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', color: FARBE.leise, fontSize: 16 }}>
           <span>
             {uebung?.name ?? u.id} · Level {u.level + 1}
             {level?.art === 'karten' && !fertig ? ` · ${u.karte + 1} von ${u.karten}` : ''}
@@ -205,11 +204,11 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
             {sitzung.rolle === 'geraet' ? ` · ${sitzung.name}` : ''}
           </span>
           {gastgeber && (
-            <span style={{ display: 'flex', gap: 8 }}>
-              <button type="button" style={kleinerKnopf} onClick={onAufnehmen}>
+            <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <button type="button" style={kopfknopf} onClick={onAufnehmen}>
                 iPad aufnehmen
               </button>
-              <button type="button" disabled={beendenGesperrt} style={{ ...kleinerKnopf, opacity: beendenGesperrt ? 0.5 : 1 }} onClick={() => { anhalten(); beenden(u.aufgabe); }}>
+              <button type="button" disabled={beendenGesperrt} style={{ ...kopfknopf, opacity: beendenGesperrt ? 0.5 : 1 }} onClick={() => { anhalten(); beenden(u.aufgabe); }}>
                 Aufgabe beenden
               </button>
             </span>
