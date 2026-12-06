@@ -103,6 +103,11 @@ describe('Übungsdaten (from python build.py)', () => {
       'verdeckt ist en, de oder beide',
     );
     expect(() => datenLesen(mitLevel([{ name: 'L', verb: 'liest', art: 'quiz' }]))).toThrow('art ist karten, geschichte, schreiben, muenzen oder begriffe');
+    const wort = (en: string, bild: string) => ({ en, de: en, bild, sprechen: en });
+    const begriffe = (b: unknown) => mitLevel([{ name: 'L', verb: 'übt', art: 'begriffe', begriffe: b }]);
+    expect(() => datenLesen(begriffe([wort('a', '🍎'), wort('b', '🍎'), wort('c', '🍎')]))).toThrow('keine drei Wörter mit verschiedenen Bildern');
+    expect(() => datenLesen(begriffe([wort('a', '🍎'), wort('b', '🍎'), wort('c', '🍌')]))).toThrow('keine drei Wörter');
+    expect(() => datenLesen(begriffe([wort('a', '🍎'), wort('b', '🍌'), wort('c', '🍇')]))).not.toThrow();
     expect(() => datenLesen(mitLevel([{ name: 'L', verb: 'schreibt', art: 'schreiben', figuren: [] }]))).toThrow('keine Figuren');
   });
 
