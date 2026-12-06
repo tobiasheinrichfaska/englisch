@@ -106031,22 +106031,27 @@
              "wort": "It"
             },
             {
-             "en": "has",
-             "de": "hat",
-             "wort": "has"
+             "en": "is",
+             "de": "ist",
+             "wort": "is"
             },
             {
-             "en": "a",
-             "de": "eine",
-             "wort": "a"
+             "en": "made",
+             "de": "gemacht",
+             "wort": "made"
             },
             {
-             "en": "story.",
-             "de": "Geschichte.",
-             "wort": "story"
+             "en": "of",
+             "de": "aus",
+             "wort": "of"
+            },
+            {
+             "en": "paper.",
+             "de": "Papier.",
+             "wort": "paper"
             }
            ],
-           "sprechen": "It has a story."
+           "sprechen": "It is made of paper."
           },
           {
            "tokens": [
@@ -108659,6 +108664,1065 @@
            "sprechen": "You sing songs with your family."
           }
          ]
+        },
+        {
+         "bild": "⚽",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "soccer",
+             "de": "Fußball",
+             "wort": "soccer"
+            }
+           ],
+           "sprechen": "soccer",
+           "gross": true
+          },
+          {
+           "tokens": [
+            {
+             "en": "Two",
+             "de": "Zwei",
+             "wort": "Two"
+            },
+            {
+             "en": "teams",
+             "de": "Mannschaften",
+             "wort": "teams"
+            },
+            {
+             "en": "play",
+             "de": "spielen",
+             "wort": "play"
+            },
+            {
+             "en": "it.",
+             "de": "es.",
+             "wort": "it"
+            }
+           ],
+           "sprechen": "Two teams play it.",
+           "label": "So kannst du es erklären"
+          },
+          {
+           "tokens": [
+            {
+             "en": "You",
+             "de": "Du",
+             "wort": "You"
+            },
+            {
+             "en": "kick",
+             "de": "trittst",
+             "wort": "kick"
+            },
+            {
+             "en": "a",
+             "de": "einen",
+             "wort": "a"
+            },
+            {
+             "en": "round",
+             "de": "runden",
+             "wort": "round"
+            },
+            {
+             "en": "ball.",
+             "de": "Ball.",
+             "wort": "ball"
+            }
+           ],
+           "sprechen": "You kick a round ball."
+          },
+          {
+           "tokens": [
+            {
+             "en": "A",
+             "de": "Ein",
+             "wort": "A"
+            },
+            {
+             "en": "referee",
+             "de": "Schiedsrichter",
+             "wort": "referee"
+            },
+            {
+             "en": "watches",
+             "de": "beobachtet",
+             "wort": "watches"
+            },
+            {
+             "en": "the",
+             "de": "das",
+             "wort": "the"
+            },
+            {
+             "en": "game.",
+             "de": "Spiel.",
+             "wort": "game"
+            }
+           ],
+           "sprechen": "A referee watches the game."
+          },
+          {
+           "tokens": [
+            {
+             "en": "You",
+             "de": "Du",
+             "wort": "You"
+            },
+            {
+             "en": "play",
+             "de": "spielst",
+             "wort": "play"
+            },
+            {
+             "en": "it",
+             "de": "es",
+             "wort": "it"
+            },
+            {
+             "en": "on",
+             "de": "auf",
+             "wort": "on"
+            },
+            {
+             "en": "green",
+             "de": "grünem",
+             "wort": "green"
+            },
+            {
+             "en": "grass.",
+             "de": "Gras.",
+             "wort": "grass"
+            }
+           ],
+           "sprechen": "You play it on green grass."
+          }
+         ]
+        },
+        {
+         "bild": "🎵",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "music",
+             "de": "Musik",
+             "wort": "music"
+            }
+           ],
+           "sprechen": "music",
+           "gross": true
+          },
+          {
+           "tokens": [
+            {
+             "en": "You",
+             "de": "Du",
+             "wort": "You"
+            },
+            {
+             "en": "hear",
+             "de": "hörst",
+             "wort": "hear"
+            },
+            {
+             "en": "it",
+             "de": "es",
+             "wort": "it"
+            },
+            {
+             "en": "with",
+             "de": "mit",
+             "wort": "with"
+            },
+            {
+             "en": "your",
+             "de": "deinen",
+             "wort": "your"
+            },
+            {
+             "en": "ears.",
+             "de": "Ohren.",
+             "wort": "ears"
+            }
+           ],
+           "sprechen": "You hear it with your ears.",
+           "label": "So kannst du es erklären"
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "can",
+             "de": "kann",
+             "wort": "can"
+            },
+            {
+             "en": "be",
+             "de": "sein",
+             "wort": "be"
+            },
+            {
+             "en": "loud",
+             "de": "laut",
+             "wort": "loud"
+            },
+            {
+             "en": "or",
+             "de": "oder",
+             "wort": "or"
+            },
+            {
+             "en": "quiet.",
+             "de": "leise.",
+             "wort": "quiet"
+            }
+           ],
+           "sprechen": "It can be loud or quiet."
+          },
+          {
+           "tokens": [
+            {
+             "en": "You",
+             "de": "Du",
+             "wort": "You"
+            },
+            {
+             "en": "can",
+             "de": "kannst",
+             "wort": "can"
+            },
+            {
+             "en": "sing",
+             "de": "singen",
+             "wort": "sing"
+            },
+            {
+             "en": "or",
+             "de": "oder",
+             "wort": "or"
+            },
+            {
+             "en": "dance",
+             "de": "tanzen",
+             "wort": "dance"
+            },
+            {
+             "en": "to",
+             "de": "zu",
+             "wort": "to"
+            },
+            {
+             "en": "it.",
+             "de": "ihr.",
+             "wort": "it"
+            }
+           ],
+           "sprechen": "You can sing or dance to it."
+          },
+          {
+           "tokens": [
+            {
+             "en": "A",
+             "de": "Eine",
+             "wort": "A"
+            },
+            {
+             "en": "band",
+             "de": "Band",
+             "wort": "band"
+            },
+            {
+             "en": "makes",
+             "de": "macht",
+             "wort": "makes"
+            },
+            {
+             "en": "it.",
+             "de": "sie.",
+             "wort": "it"
+            }
+           ],
+           "sprechen": "A band makes it."
+          }
+         ]
+        },
+        {
+         "bild": "🐦",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "bird",
+             "de": "Vogel",
+             "wort": "bird"
+            }
+           ],
+           "sprechen": "bird",
+           "gross": true
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "has",
+             "de": "hat",
+             "wort": "has"
+            },
+            {
+             "en": "two",
+             "de": "zwei",
+             "wort": "two"
+            },
+            {
+             "en": "wings.",
+             "de": "Flügel.",
+             "wort": "wings"
+            }
+           ],
+           "sprechen": "It has two wings.",
+           "label": "So kannst du es erklären"
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "can",
+             "de": "kann",
+             "wort": "can"
+            },
+            {
+             "en": "fly",
+             "de": "fliegen",
+             "wort": "fly"
+            },
+            {
+             "en": "in",
+             "de": "im",
+             "wort": "in"
+            },
+            {
+             "en": "the",
+             "de": "dem",
+             "wort": "the"
+            },
+            {
+             "en": "sky.",
+             "de": "Himmel.",
+             "wort": "sky"
+            }
+           ],
+           "sprechen": "It can fly in the sky."
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "lives",
+             "de": "lebt",
+             "wort": "livs"
+            },
+            {
+             "en": "in",
+             "de": "in",
+             "wort": "in"
+            },
+            {
+             "en": "a",
+             "de": "einem",
+             "wort": "a"
+            },
+            {
+             "en": "nest.",
+             "de": "Nest.",
+             "wort": "nest"
+            }
+           ],
+           "sprechen": "It lives in a nest."
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "sings",
+             "de": "singt",
+             "wort": "sings"
+            },
+            {
+             "en": "in",
+             "de": "am",
+             "wort": "in"
+            },
+            {
+             "en": "the",
+             "de": "dem",
+             "wort": "the"
+            },
+            {
+             "en": "morning.",
+             "de": "Morgen.",
+             "wort": "morning"
+            }
+           ],
+           "sprechen": "It sings in the morning."
+          }
+         ]
+        },
+        {
+         "bild": "🚨",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "siren",
+             "de": "Sirene",
+             "wort": "siren"
+            }
+           ],
+           "sprechen": "siren",
+           "gross": true
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "makes",
+             "de": "macht",
+             "wort": "makes"
+            },
+            {
+             "en": "a",
+             "de": "ein",
+             "wort": "a"
+            },
+            {
+             "en": "loud",
+             "de": "lautes",
+             "wort": "loud"
+            },
+            {
+             "en": "sound.",
+             "de": "Geräusch.",
+             "wort": "sound"
+            }
+           ],
+           "sprechen": "It makes a loud sound.",
+           "label": "So kannst du es erklären"
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "has",
+             "de": "hat",
+             "wort": "has"
+            },
+            {
+             "en": "a",
+             "de": "ein",
+             "wort": "a"
+            },
+            {
+             "en": "flashing",
+             "de": "blinkendes",
+             "wort": "flashing"
+            },
+            {
+             "en": "light.",
+             "de": "Licht.",
+             "wort": "light"
+            }
+           ],
+           "sprechen": "It has a flashing light."
+          },
+          {
+           "tokens": [
+            {
+             "en": "Police",
+             "de": "Polizei",
+             "wort": "Police"
+            },
+            {
+             "en": "cars",
+             "de": "Autos",
+             "wort": "cars"
+            },
+            {
+             "en": "and",
+             "de": "und",
+             "wort": "and"
+            },
+            {
+             "en": "fire",
+             "de": "Feuerwehr",
+             "wort": "fire"
+            },
+            {
+             "en": "engines",
+             "de": "Wagen",
+             "wort": "engines"
+            },
+            {
+             "en": "use",
+             "de": "benutzen",
+             "wort": "use"
+            },
+            {
+             "en": "it.",
+             "de": "sie.",
+             "wort": "it"
+            }
+           ],
+           "sprechen": "Police cars and fire engines use it."
+          },
+          {
+           "tokens": [
+            {
+             "en": "You",
+             "de": "Du",
+             "wort": "You"
+            },
+            {
+             "en": "hear",
+             "de": "hörst",
+             "wort": "hear"
+            },
+            {
+             "en": "it",
+             "de": "sie",
+             "wort": "it"
+            },
+            {
+             "en": "when",
+             "de": "wenn",
+             "wort": "when"
+            },
+            {
+             "en": "there",
+             "de": "es",
+             "wort": "there"
+            },
+            {
+             "en": "is",
+             "de": "ist",
+             "wort": "is"
+            },
+            {
+             "en": "an",
+             "de": "einen",
+             "wort": "an"
+            },
+            {
+             "en": "emergency.",
+             "de": "Notfall.",
+             "wort": "emergency"
+            }
+           ],
+           "sprechen": "You hear it when there is an emergency."
+          }
+         ]
+        },
+        {
+         "bild": "🏞️",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "river",
+             "de": "Fluss",
+             "wort": "river"
+            }
+           ],
+           "sprechen": "river",
+           "gross": true
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "is",
+             "de": "ist",
+             "wort": "is"
+            },
+            {
+             "en": "long",
+             "de": "lang",
+             "wort": "long"
+            },
+            {
+             "en": "and",
+             "de": "und",
+             "wort": "and"
+            },
+            {
+             "en": "full",
+             "de": "voll",
+             "wort": "full"
+            },
+            {
+             "en": "of",
+             "de": "von",
+             "wort": "of"
+            },
+            {
+             "en": "water.",
+             "de": "Wasser.",
+             "wort": "water"
+            }
+           ],
+           "sprechen": "It is long and full of water.",
+           "label": "So kannst du es erklären"
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "flows",
+             "de": "fließt",
+             "wort": "flows"
+            },
+            {
+             "en": "into",
+             "de": "in",
+             "wort": "into"
+            },
+            {
+             "en": "the",
+             "de": "das",
+             "wort": "the"
+            },
+            {
+             "en": "sea.",
+             "de": "Meer.",
+             "wort": "sea"
+            }
+           ],
+           "sprechen": "It flows into the sea."
+          },
+          {
+           "tokens": [
+            {
+             "en": "You",
+             "de": "Du",
+             "wort": "You"
+            },
+            {
+             "en": "can",
+             "de": "kannst",
+             "wort": "can"
+            },
+            {
+             "en": "catch",
+             "de": "fangen",
+             "wort": "catch"
+            },
+            {
+             "en": "fish",
+             "de": "Fische",
+             "wort": "fish"
+            },
+            {
+             "en": "in",
+             "de": "in",
+             "wort": "in"
+            },
+            {
+             "en": "it.",
+             "de": "ihm.",
+             "wort": "it"
+            }
+           ],
+           "sprechen": "You can catch fish in it."
+          },
+          {
+           "tokens": [
+            {
+             "en": "A",
+             "de": "Eine",
+             "wort": "A"
+            },
+            {
+             "en": "bridge",
+             "de": "Brücke",
+             "wort": "bridge"
+            },
+            {
+             "en": "goes",
+             "de": "führt",
+             "wort": "goes"
+            },
+            {
+             "en": "over",
+             "de": "über",
+             "wort": "over"
+            },
+            {
+             "en": "it.",
+             "de": "ihn.",
+             "wort": "it"
+            }
+           ],
+           "sprechen": "A bridge goes over it."
+          }
+         ]
+        },
+        {
+         "bild": "🥒",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "cucumber",
+             "de": "Gurke",
+             "wort": "cucumber"
+            }
+           ],
+           "sprechen": "cucumber",
+           "gross": true
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "is",
+             "de": "ist",
+             "wort": "is"
+            },
+            {
+             "en": "a",
+             "de": "ein",
+             "wort": "a"
+            },
+            {
+             "en": "long",
+             "de": "langes",
+             "wort": "long"
+            },
+            {
+             "en": "green",
+             "de": "grünes",
+             "wort": "green"
+            },
+            {
+             "en": "vegetable.",
+             "de": "Gemüse.",
+             "wort": "vegetable"
+            }
+           ],
+           "sprechen": "It is a long green vegetable.",
+           "label": "So kannst du es erklären"
+          },
+          {
+           "tokens": [
+            {
+             "en": "You",
+             "de": "Du",
+             "wort": "You"
+            },
+            {
+             "en": "eat",
+             "de": "isst",
+             "wort": "eat"
+            },
+            {
+             "en": "it",
+             "de": "sie",
+             "wort": "it"
+            },
+            {
+             "en": "in",
+             "de": "in",
+             "wort": "in"
+            },
+            {
+             "en": "a",
+             "de": "einem",
+             "wort": "a"
+            },
+            {
+             "en": "salad.",
+             "de": "Salat.",
+             "wort": "salad"
+            }
+           ],
+           "sprechen": "You eat it in a salad."
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "has",
+             "de": "hat",
+             "wort": "has"
+            },
+            {
+             "en": "a",
+             "de": "viel",
+             "wort": "a"
+            },
+            {
+             "en": "lot",
+             "de": "viel",
+             "wort": "lot"
+            },
+            {
+             "en": "of",
+             "de": "von",
+             "wort": "of"
+            },
+            {
+             "en": "water",
+             "de": "Wasser",
+             "wort": "water"
+            },
+            {
+             "en": "inside.",
+             "de": "darin.",
+             "wort": "inside"
+            }
+           ],
+           "sprechen": "It has a lot of water inside."
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "is",
+             "de": "ist",
+             "wort": "is"
+            },
+            {
+             "en": "often",
+             "de": "oft",
+             "wort": "often"
+            },
+            {
+             "en": "on",
+             "de": "auf",
+             "wort": "on"
+            },
+            {
+             "en": "a",
+             "de": "einem",
+             "wort": "a"
+            },
+            {
+             "en": "sandwich.",
+             "de": "Sandwich.",
+             "wort": "sandwich"
+            }
+           ],
+           "sprechen": "It is often on a sandwich."
+          }
+         ]
+        },
+        {
+         "bild": "🍊",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "orange",
+             "de": "Orange",
+             "wort": "orange"
+            }
+           ],
+           "sprechen": "orange",
+           "gross": true
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "is",
+             "de": "ist",
+             "wort": "is"
+            },
+            {
+             "en": "a",
+             "de": "eine",
+             "wort": "a"
+            },
+            {
+             "en": "round",
+             "de": "runde",
+             "wort": "round"
+            },
+            {
+             "en": "fruit.",
+             "de": "Frucht.",
+             "wort": "fruit"
+            }
+           ],
+           "sprechen": "It is a round fruit.",
+           "label": "So kannst du es erklären"
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "is",
+             "de": "ist",
+             "wort": "is"
+            },
+            {
+             "en": "sweet",
+             "de": "süß",
+             "wort": "sweet"
+            },
+            {
+             "en": "and",
+             "de": "und",
+             "wort": "and"
+            },
+            {
+             "en": "yummy.",
+             "de": "lecker.",
+             "wort": "yummy"
+            }
+           ],
+           "sprechen": "It is sweet and yummy."
+          },
+          {
+           "tokens": [
+            {
+             "en": "You",
+             "de": "Du",
+             "wort": "You"
+            },
+            {
+             "en": "can",
+             "de": "kannst",
+             "wort": "can"
+            },
+            {
+             "en": "make",
+             "de": "machen",
+             "wort": "make"
+            },
+            {
+             "en": "juice",
+             "de": "Saft",
+             "wort": "juice"
+            },
+            {
+             "en": "from",
+             "de": "aus",
+             "wort": "from"
+            },
+            {
+             "en": "it.",
+             "de": "ihr.",
+             "wort": "it"
+            }
+           ],
+           "sprechen": "You can make juice from it."
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "has",
+             "de": "hat",
+             "wort": "has"
+            },
+            {
+             "en": "the",
+             "de": "die",
+             "wort": "the"
+            },
+            {
+             "en": "same",
+             "de": "gleiche",
+             "wort": "same"
+            },
+            {
+             "en": "colour",
+             "de": "Farbe",
+             "wort": "colour"
+            },
+            {
+             "en": "as",
+             "de": "wie",
+             "wort": "as"
+            },
+            {
+             "en": "a",
+             "de": "eine",
+             "wort": "a"
+            },
+            {
+             "en": "carrot.",
+             "de": "Karotte.",
+             "wort": "carrot"
+            }
+           ],
+           "sprechen": "It has the same colour as a carrot."
+          }
+         ]
         }
        ],
        "anzahl": 12,
@@ -109659,6 +110723,11 @@
              "en": "eat",
              "de": "essen",
              "wort": "eat"
+            },
+            {
+             "en": "healthy",
+             "de": "gesund",
+             "wort": "healthy"
             }
            ]
           }
@@ -110171,6 +111240,16 @@
              "en": "big",
              "de": "groß",
              "wort": "big"
+            },
+            {
+             "en": "park",
+             "de": "Park",
+             "wort": "park"
+            },
+            {
+             "en": "sheep",
+             "de": "Schaf",
+             "wort": "sheep"
             }
            ]
           }
@@ -110555,6 +111634,11 @@
              "en": "animal",
              "de": "Tier",
              "wort": "animal"
+            },
+            {
+             "en": "riding",
+             "de": "Reiten",
+             "wort": "riding"
             }
            ]
           }
@@ -111195,6 +112279,11 @@
              "en": "open",
              "de": "öffnen",
              "wort": "open"
+            },
+            {
+             "en": "shelf",
+             "de": "Regal",
+             "wort": "shelf"
             }
            ]
           }
@@ -113779,6 +114868,962 @@
            ]
           }
          ]
+        },
+        {
+         "bild": "⚽",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "soccer",
+             "de": "Fußball",
+             "wort": "soccer"
+            }
+           ],
+           "sprechen": "soccer",
+           "gross": true
+          },
+          {
+           "tokens": [
+            {
+             "en": "Two",
+             "de": "Zwei",
+             "wort": "Two"
+            },
+            {
+             "en": "teams",
+             "de": "Mannschaften",
+             "wort": "teams"
+            },
+            {
+             "en": "play",
+             "de": "spielen",
+             "wort": "play"
+            },
+            {
+             "en": "it.",
+             "de": "es.",
+             "wort": "it"
+            }
+           ],
+           "sprechen": "Two teams play it.",
+           "label": "So kannst du es erklären"
+          },
+          {
+           "tokens": [
+            {
+             "en": "You",
+             "de": "Du",
+             "wort": "You"
+            },
+            {
+             "en": "kick",
+             "de": "trittst",
+             "wort": "kick"
+            },
+            {
+             "en": "a",
+             "de": "einen",
+             "wort": "a"
+            },
+            {
+             "en": "round",
+             "de": "runden",
+             "wort": "round"
+            },
+            {
+             "en": "ball.",
+             "de": "Ball.",
+             "wort": "ball"
+            }
+           ],
+           "sprechen": "You kick a round ball."
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "ball",
+             "de": "Ball",
+             "wort": "ball"
+            },
+            {
+             "en": "referee",
+             "de": "Schiedsrichter",
+             "wort": "referee"
+            },
+            {
+             "en": "goal",
+             "de": "Tor",
+             "wort": "goal"
+            },
+            {
+             "en": "grass",
+             "de": "Gras",
+             "wort": "grass"
+            },
+            {
+             "en": "team",
+             "de": "Mannschaft",
+             "wort": "team"
+            },
+            {
+             "en": "kick",
+             "de": "treten",
+             "wort": "kick"
+            },
+            {
+             "en": "player",
+             "de": "Spieler",
+             "wort": "player"
+            },
+            {
+             "en": "whistle",
+             "de": "Pfeife",
+             "wort": "whistle"
+            },
+            {
+             "en": "match",
+             "de": "Spiel",
+             "wort": "match"
+            },
+            {
+             "en": "win",
+             "de": "gewinnen",
+             "wort": "win"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🎵",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "music",
+             "de": "Musik",
+             "wort": "music"
+            }
+           ],
+           "sprechen": "music",
+           "gross": true
+          },
+          {
+           "tokens": [
+            {
+             "en": "You",
+             "de": "Du",
+             "wort": "You"
+            },
+            {
+             "en": "hear",
+             "de": "hörst",
+             "wort": "hear"
+            },
+            {
+             "en": "it",
+             "de": "es",
+             "wort": "it"
+            },
+            {
+             "en": "with",
+             "de": "mit",
+             "wort": "with"
+            },
+            {
+             "en": "your",
+             "de": "deinen",
+             "wort": "your"
+            },
+            {
+             "en": "ears.",
+             "de": "Ohren.",
+             "wort": "ears"
+            }
+           ],
+           "sprechen": "You hear it with your ears.",
+           "label": "So kannst du es erklären"
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "can",
+             "de": "kann",
+             "wort": "can"
+            },
+            {
+             "en": "be",
+             "de": "sein",
+             "wort": "be"
+            },
+            {
+             "en": "loud",
+             "de": "laut",
+             "wort": "loud"
+            },
+            {
+             "en": "or",
+             "de": "oder",
+             "wort": "or"
+            },
+            {
+             "en": "quiet.",
+             "de": "leise.",
+             "wort": "quiet"
+            }
+           ],
+           "sprechen": "It can be loud or quiet."
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "loud",
+             "de": "laut",
+             "wort": "loud"
+            },
+            {
+             "en": "hear",
+             "de": "hören",
+             "wort": "hear"
+            },
+            {
+             "en": "ear",
+             "de": "Ohr",
+             "wort": "ear"
+            },
+            {
+             "en": "sing",
+             "de": "singen",
+             "wort": "sing"
+            },
+            {
+             "en": "song",
+             "de": "Lied",
+             "wort": "song"
+            },
+            {
+             "en": "guitar",
+             "de": "Gitarre",
+             "wort": "guitar"
+            },
+            {
+             "en": "piano",
+             "de": "Klavier",
+             "wort": "piano"
+            },
+            {
+             "en": "dance",
+             "de": "tanzen",
+             "wort": "dance"
+            },
+            {
+             "en": "radio",
+             "de": "Radio",
+             "wort": "radio"
+            },
+            {
+             "en": "band",
+             "de": "Band",
+             "wort": "band"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🐦",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "bird",
+             "de": "Vogel",
+             "wort": "bird"
+            }
+           ],
+           "sprechen": "bird",
+           "gross": true
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "has",
+             "de": "hat",
+             "wort": "has"
+            },
+            {
+             "en": "two",
+             "de": "zwei",
+             "wort": "two"
+            },
+            {
+             "en": "wings.",
+             "de": "Flügel.",
+             "wort": "wings"
+            }
+           ],
+           "sprechen": "It has two wings.",
+           "label": "So kannst du es erklären"
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "can",
+             "de": "kann",
+             "wort": "can"
+            },
+            {
+             "en": "fly",
+             "de": "fliegen",
+             "wort": "fly"
+            },
+            {
+             "en": "in",
+             "de": "im",
+             "wort": "in"
+            },
+            {
+             "en": "the",
+             "de": "dem",
+             "wort": "the"
+            },
+            {
+             "en": "sky.",
+             "de": "Himmel.",
+             "wort": "sky"
+            }
+           ],
+           "sprechen": "It can fly in the sky."
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "fly",
+             "de": "fliegen",
+             "wort": "fly"
+            },
+            {
+             "en": "wings",
+             "de": "Flügel",
+             "wort": "wings"
+            },
+            {
+             "en": "sky",
+             "de": "Himmel",
+             "wort": "sky"
+            },
+            {
+             "en": "nest",
+             "de": "Nest",
+             "wort": "nest"
+            },
+            {
+             "en": "egg",
+             "de": "Ei",
+             "wort": "egg"
+            },
+            {
+             "en": "feather",
+             "de": "Feder",
+             "wort": "feather"
+            },
+            {
+             "en": "sing",
+             "de": "singen",
+             "wort": "sing"
+            },
+            {
+             "en": "tree",
+             "de": "Baum",
+             "wort": "tree"
+            },
+            {
+             "en": "small",
+             "de": "klein",
+             "wort": "small"
+            },
+            {
+             "en": "beak",
+             "de": "Schnabel",
+             "wort": "beak"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🚨",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "siren",
+             "de": "Sirene",
+             "wort": "siren"
+            }
+           ],
+           "sprechen": "siren",
+           "gross": true
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "makes",
+             "de": "macht",
+             "wort": "makes"
+            },
+            {
+             "en": "a",
+             "de": "ein",
+             "wort": "a"
+            },
+            {
+             "en": "loud",
+             "de": "lautes",
+             "wort": "loud"
+            },
+            {
+             "en": "sound.",
+             "de": "Geräusch.",
+             "wort": "sound"
+            }
+           ],
+           "sprechen": "It makes a loud sound.",
+           "label": "So kannst du es erklären"
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "has",
+             "de": "hat",
+             "wort": "has"
+            },
+            {
+             "en": "a",
+             "de": "ein",
+             "wort": "a"
+            },
+            {
+             "en": "flashing",
+             "de": "blinkendes",
+             "wort": "flashing"
+            },
+            {
+             "en": "light.",
+             "de": "Licht.",
+             "wort": "light"
+            }
+           ],
+           "sprechen": "It has a flashing light."
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "police",
+             "de": "Polizei",
+             "wort": "police"
+            },
+            {
+             "en": "firefighters",
+             "de": "Feuerwehrleute",
+             "wort": "firefighters"
+            },
+            {
+             "en": "sound",
+             "de": "Geräusch",
+             "wort": "sound"
+            },
+            {
+             "en": "light",
+             "de": "Licht",
+             "wort": "light"
+            },
+            {
+             "en": "loud",
+             "de": "laut",
+             "wort": "loud"
+            },
+            {
+             "en": "ambulance",
+             "de": "Krankenwagen",
+             "wort": "ambulance"
+            },
+            {
+             "en": "emergency",
+             "de": "Notfall",
+             "wort": "emergency"
+            },
+            {
+             "en": "blue",
+             "de": "blau",
+             "wort": "blue"
+            },
+            {
+             "en": "fast",
+             "de": "schnell",
+             "wort": "fast"
+            },
+            {
+             "en": "help",
+             "de": "Hilfe",
+             "wort": "help"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🏞️",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "river",
+             "de": "Fluss",
+             "wort": "river"
+            }
+           ],
+           "sprechen": "river",
+           "gross": true
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "is",
+             "de": "ist",
+             "wort": "is"
+            },
+            {
+             "en": "long",
+             "de": "lang",
+             "wort": "long"
+            },
+            {
+             "en": "and",
+             "de": "und",
+             "wort": "and"
+            },
+            {
+             "en": "full",
+             "de": "voll",
+             "wort": "full"
+            },
+            {
+             "en": "of",
+             "de": "von",
+             "wort": "of"
+            },
+            {
+             "en": "water.",
+             "de": "Wasser.",
+             "wort": "water"
+            }
+           ],
+           "sprechen": "It is long and full of water.",
+           "label": "So kannst du es erklären"
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "flows",
+             "de": "fließt",
+             "wort": "flows"
+            },
+            {
+             "en": "into",
+             "de": "in",
+             "wort": "into"
+            },
+            {
+             "en": "the",
+             "de": "das",
+             "wort": "the"
+            },
+            {
+             "en": "sea.",
+             "de": "Meer.",
+             "wort": "sea"
+            }
+           ],
+           "sprechen": "It flows into the sea."
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "water",
+             "de": "Wasser",
+             "wort": "water"
+            },
+            {
+             "en": "bridge",
+             "de": "Brücke",
+             "wort": "bridge"
+            },
+            {
+             "en": "fish",
+             "de": "Fisch",
+             "wort": "fish"
+            },
+            {
+             "en": "sea",
+             "de": "Meer",
+             "wort": "sea"
+            },
+            {
+             "en": "boat",
+             "de": "Boot",
+             "wort": "boat"
+            },
+            {
+             "en": "swim",
+             "de": "schwimmen",
+             "wort": "swim"
+            },
+            {
+             "en": "long",
+             "de": "lang",
+             "wort": "long"
+            },
+            {
+             "en": "shore",
+             "de": "Ufer",
+             "wort": "shore"
+            },
+            {
+             "en": "wet",
+             "de": "nass",
+             "wort": "wet"
+            },
+            {
+             "en": "flow",
+             "de": "fließen",
+             "wort": "flow"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🥒",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "cucumber",
+             "de": "Gurke",
+             "wort": "cucumber"
+            }
+           ],
+           "sprechen": "cucumber",
+           "gross": true
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "is",
+             "de": "ist",
+             "wort": "is"
+            },
+            {
+             "en": "a",
+             "de": "ein",
+             "wort": "a"
+            },
+            {
+             "en": "long",
+             "de": "langes",
+             "wort": "long"
+            },
+            {
+             "en": "green",
+             "de": "grünes",
+             "wort": "green"
+            },
+            {
+             "en": "vegetable.",
+             "de": "Gemüse.",
+             "wort": "vegetable"
+            }
+           ],
+           "sprechen": "It is a long green vegetable.",
+           "label": "So kannst du es erklären"
+          },
+          {
+           "tokens": [
+            {
+             "en": "You",
+             "de": "Du",
+             "wort": "You"
+            },
+            {
+             "en": "eat",
+             "de": "isst",
+             "wort": "eat"
+            },
+            {
+             "en": "it",
+             "de": "sie",
+             "wort": "it"
+            },
+            {
+             "en": "in",
+             "de": "in",
+             "wort": "in"
+            },
+            {
+             "en": "a",
+             "de": "einem",
+             "wort": "a"
+            },
+            {
+             "en": "salad.",
+             "de": "Salat.",
+             "wort": "salad"
+            }
+           ],
+           "sprechen": "You eat it in a salad."
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "green",
+             "de": "grün",
+             "wort": "green"
+            },
+            {
+             "en": "long",
+             "de": "lang",
+             "wort": "long"
+            },
+            {
+             "en": "vegetable",
+             "de": "Gemüse",
+             "wort": "vegetable"
+            },
+            {
+             "en": "salad",
+             "de": "Salat",
+             "wort": "salad"
+            },
+            {
+             "en": "water",
+             "de": "Wasser",
+             "wort": "water"
+            },
+            {
+             "en": "fresh",
+             "de": "frisch",
+             "wort": "fresh"
+            },
+            {
+             "en": "crunchy",
+             "de": "knackig",
+             "wort": "crunchy"
+            },
+            {
+             "en": "sandwich",
+             "de": "Sandwich",
+             "wort": "sandwich"
+            },
+            {
+             "en": "pickle",
+             "de": "Essiggurke",
+             "wort": "pickle"
+            },
+            {
+             "en": "eat",
+             "de": "essen",
+             "wort": "eat"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🍊",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "orange",
+             "de": "Orange",
+             "wort": "orange"
+            }
+           ],
+           "sprechen": "orange",
+           "gross": true
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "is",
+             "de": "ist",
+             "wort": "is"
+            },
+            {
+             "en": "a",
+             "de": "eine",
+             "wort": "a"
+            },
+            {
+             "en": "round",
+             "de": "runde",
+             "wort": "round"
+            },
+            {
+             "en": "fruit.",
+             "de": "Frucht.",
+             "wort": "fruit"
+            }
+           ],
+           "sprechen": "It is a round fruit.",
+           "label": "So kannst du es erklären"
+          },
+          {
+           "tokens": [
+            {
+             "en": "It",
+             "de": "Es",
+             "wort": "It"
+            },
+            {
+             "en": "is",
+             "de": "ist",
+             "wort": "is"
+            },
+            {
+             "en": "sweet",
+             "de": "süß",
+             "wort": "sweet"
+            },
+            {
+             "en": "and",
+             "de": "und",
+             "wort": "and"
+            },
+            {
+             "en": "yummy.",
+             "de": "lecker.",
+             "wort": "yummy"
+            }
+           ],
+           "sprechen": "It is sweet and yummy."
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "sweet",
+             "de": "süß",
+             "wort": "sweet"
+            },
+            {
+             "en": "yummy",
+             "de": "lecker",
+             "wort": "yummy"
+            },
+            {
+             "en": "juice",
+             "de": "Saft",
+             "wort": "juice"
+            },
+            {
+             "en": "round",
+             "de": "rund",
+             "wort": "round"
+            },
+            {
+             "en": "fruit",
+             "de": "Obst",
+             "wort": "fruit"
+            },
+            {
+             "en": "peel",
+             "de": "Schale",
+             "wort": "peel"
+            },
+            {
+             "en": "vitamin",
+             "de": "Vitamin",
+             "wort": "vitamin"
+            },
+            {
+             "en": "carrot",
+             "de": "Karotte",
+             "wort": "carrot"
+            },
+            {
+             "en": "colour",
+             "de": "Farbe",
+             "wort": "colour"
+            },
+            {
+             "en": "breakfast",
+             "de": "Frühstück",
+             "wort": "breakfast"
+            }
+           ]
+          }
+         ]
         }
        ],
        "anzahl": 12,
@@ -114351,6 +116396,11 @@
              "en": "eat",
              "de": "essen",
              "wort": "eat"
+            },
+            {
+             "en": "healthy",
+             "de": "gesund",
+             "wort": "healthy"
             }
            ]
           }
@@ -114629,6 +116679,16 @@
              "en": "big",
              "de": "groß",
              "wort": "big"
+            },
+            {
+             "en": "park",
+             "de": "Park",
+             "wort": "park"
+            },
+            {
+             "en": "sheep",
+             "de": "Schaf",
+             "wort": "sheep"
             }
            ]
           }
@@ -114845,6 +116905,11 @@
              "en": "animal",
              "de": "Tier",
              "wort": "animal"
+            },
+            {
+             "en": "riding",
+             "de": "Reiten",
+             "wort": "riding"
             }
            ]
           }
@@ -115205,6 +117270,11 @@
              "en": "open",
              "de": "öffnen",
              "wort": "open"
+            },
+            {
+             "en": "shelf",
+             "de": "Regal",
+             "wort": "shelf"
             }
            ]
           }
@@ -116640,6 +118710,510 @@
              "en": "sing",
              "de": "singen",
              "wort": "sing"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "⚽",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "soccer",
+             "de": "Fußball",
+             "wort": "soccer"
+            }
+           ],
+           "sprechen": "soccer",
+           "gross": true
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "ball",
+             "de": "Ball",
+             "wort": "ball"
+            },
+            {
+             "en": "referee",
+             "de": "Schiedsrichter",
+             "wort": "referee"
+            },
+            {
+             "en": "goal",
+             "de": "Tor",
+             "wort": "goal"
+            },
+            {
+             "en": "grass",
+             "de": "Gras",
+             "wort": "grass"
+            },
+            {
+             "en": "team",
+             "de": "Mannschaft",
+             "wort": "team"
+            },
+            {
+             "en": "kick",
+             "de": "treten",
+             "wort": "kick"
+            },
+            {
+             "en": "player",
+             "de": "Spieler",
+             "wort": "player"
+            },
+            {
+             "en": "whistle",
+             "de": "Pfeife",
+             "wort": "whistle"
+            },
+            {
+             "en": "match",
+             "de": "Spiel",
+             "wort": "match"
+            },
+            {
+             "en": "win",
+             "de": "gewinnen",
+             "wort": "win"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🎵",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "music",
+             "de": "Musik",
+             "wort": "music"
+            }
+           ],
+           "sprechen": "music",
+           "gross": true
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "loud",
+             "de": "laut",
+             "wort": "loud"
+            },
+            {
+             "en": "hear",
+             "de": "hören",
+             "wort": "hear"
+            },
+            {
+             "en": "ear",
+             "de": "Ohr",
+             "wort": "ear"
+            },
+            {
+             "en": "sing",
+             "de": "singen",
+             "wort": "sing"
+            },
+            {
+             "en": "song",
+             "de": "Lied",
+             "wort": "song"
+            },
+            {
+             "en": "guitar",
+             "de": "Gitarre",
+             "wort": "guitar"
+            },
+            {
+             "en": "piano",
+             "de": "Klavier",
+             "wort": "piano"
+            },
+            {
+             "en": "dance",
+             "de": "tanzen",
+             "wort": "dance"
+            },
+            {
+             "en": "radio",
+             "de": "Radio",
+             "wort": "radio"
+            },
+            {
+             "en": "band",
+             "de": "Band",
+             "wort": "band"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🐦",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "bird",
+             "de": "Vogel",
+             "wort": "bird"
+            }
+           ],
+           "sprechen": "bird",
+           "gross": true
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "fly",
+             "de": "fliegen",
+             "wort": "fly"
+            },
+            {
+             "en": "wings",
+             "de": "Flügel",
+             "wort": "wings"
+            },
+            {
+             "en": "sky",
+             "de": "Himmel",
+             "wort": "sky"
+            },
+            {
+             "en": "nest",
+             "de": "Nest",
+             "wort": "nest"
+            },
+            {
+             "en": "egg",
+             "de": "Ei",
+             "wort": "egg"
+            },
+            {
+             "en": "feather",
+             "de": "Feder",
+             "wort": "feather"
+            },
+            {
+             "en": "sing",
+             "de": "singen",
+             "wort": "sing"
+            },
+            {
+             "en": "tree",
+             "de": "Baum",
+             "wort": "tree"
+            },
+            {
+             "en": "small",
+             "de": "klein",
+             "wort": "small"
+            },
+            {
+             "en": "beak",
+             "de": "Schnabel",
+             "wort": "beak"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🚨",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "siren",
+             "de": "Sirene",
+             "wort": "siren"
+            }
+           ],
+           "sprechen": "siren",
+           "gross": true
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "police",
+             "de": "Polizei",
+             "wort": "police"
+            },
+            {
+             "en": "firefighters",
+             "de": "Feuerwehrleute",
+             "wort": "firefighters"
+            },
+            {
+             "en": "sound",
+             "de": "Geräusch",
+             "wort": "sound"
+            },
+            {
+             "en": "light",
+             "de": "Licht",
+             "wort": "light"
+            },
+            {
+             "en": "loud",
+             "de": "laut",
+             "wort": "loud"
+            },
+            {
+             "en": "ambulance",
+             "de": "Krankenwagen",
+             "wort": "ambulance"
+            },
+            {
+             "en": "emergency",
+             "de": "Notfall",
+             "wort": "emergency"
+            },
+            {
+             "en": "blue",
+             "de": "blau",
+             "wort": "blue"
+            },
+            {
+             "en": "fast",
+             "de": "schnell",
+             "wort": "fast"
+            },
+            {
+             "en": "help",
+             "de": "Hilfe",
+             "wort": "help"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🏞️",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "river",
+             "de": "Fluss",
+             "wort": "river"
+            }
+           ],
+           "sprechen": "river",
+           "gross": true
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "water",
+             "de": "Wasser",
+             "wort": "water"
+            },
+            {
+             "en": "bridge",
+             "de": "Brücke",
+             "wort": "bridge"
+            },
+            {
+             "en": "fish",
+             "de": "Fisch",
+             "wort": "fish"
+            },
+            {
+             "en": "sea",
+             "de": "Meer",
+             "wort": "sea"
+            },
+            {
+             "en": "boat",
+             "de": "Boot",
+             "wort": "boat"
+            },
+            {
+             "en": "swim",
+             "de": "schwimmen",
+             "wort": "swim"
+            },
+            {
+             "en": "long",
+             "de": "lang",
+             "wort": "long"
+            },
+            {
+             "en": "shore",
+             "de": "Ufer",
+             "wort": "shore"
+            },
+            {
+             "en": "wet",
+             "de": "nass",
+             "wort": "wet"
+            },
+            {
+             "en": "flow",
+             "de": "fließen",
+             "wort": "flow"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🥒",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "cucumber",
+             "de": "Gurke",
+             "wort": "cucumber"
+            }
+           ],
+           "sprechen": "cucumber",
+           "gross": true
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "green",
+             "de": "grün",
+             "wort": "green"
+            },
+            {
+             "en": "long",
+             "de": "lang",
+             "wort": "long"
+            },
+            {
+             "en": "vegetable",
+             "de": "Gemüse",
+             "wort": "vegetable"
+            },
+            {
+             "en": "salad",
+             "de": "Salat",
+             "wort": "salad"
+            },
+            {
+             "en": "water",
+             "de": "Wasser",
+             "wort": "water"
+            },
+            {
+             "en": "fresh",
+             "de": "frisch",
+             "wort": "fresh"
+            },
+            {
+             "en": "crunchy",
+             "de": "knackig",
+             "wort": "crunchy"
+            },
+            {
+             "en": "sandwich",
+             "de": "Sandwich",
+             "wort": "sandwich"
+            },
+            {
+             "en": "pickle",
+             "de": "Essiggurke",
+             "wort": "pickle"
+            },
+            {
+             "en": "eat",
+             "de": "essen",
+             "wort": "eat"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🍊",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "orange",
+             "de": "Orange",
+             "wort": "orange"
+            }
+           ],
+           "sprechen": "orange",
+           "gross": true
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "sweet",
+             "de": "süß",
+             "wort": "sweet"
+            },
+            {
+             "en": "yummy",
+             "de": "lecker",
+             "wort": "yummy"
+            },
+            {
+             "en": "juice",
+             "de": "Saft",
+             "wort": "juice"
+            },
+            {
+             "en": "round",
+             "de": "rund",
+             "wort": "round"
+            },
+            {
+             "en": "fruit",
+             "de": "Obst",
+             "wort": "fruit"
+            },
+            {
+             "en": "peel",
+             "de": "Schale",
+             "wort": "peel"
+            },
+            {
+             "en": "vitamin",
+             "de": "Vitamin",
+             "wort": "vitamin"
+            },
+            {
+             "en": "carrot",
+             "de": "Karotte",
+             "wort": "carrot"
+            },
+            {
+             "en": "colour",
+             "de": "Farbe",
+             "wort": "colour"
+            },
+            {
+             "en": "breakfast",
+             "de": "Frühstück",
+             "wort": "breakfast"
             }
            ]
           }
@@ -117272,6 +119846,11 @@
              "en": "eat",
              "de": "essen",
              "wort": "eat"
+            },
+            {
+             "en": "healthy",
+             "de": "gesund",
+             "wort": "healthy"
             }
            ]
           }
@@ -117578,6 +120157,16 @@
              "en": "big",
              "de": "groß",
              "wort": "big"
+            },
+            {
+             "en": "park",
+             "de": "Park",
+             "wort": "park"
+            },
+            {
+             "en": "sheep",
+             "de": "Schaf",
+             "wort": "sheep"
             }
            ]
           }
@@ -117815,6 +120404,11 @@
              "en": "animal",
              "de": "Tier",
              "wort": "animal"
+            },
+            {
+             "en": "riding",
+             "de": "Reiten",
+             "wort": "riding"
             }
            ]
           }
@@ -118210,6 +120804,11 @@
              "en": "open",
              "de": "öffnen",
              "wort": "open"
+            },
+            {
+             "en": "shelf",
+             "de": "Regal",
+             "wort": "shelf"
             }
            ]
           }
@@ -119785,6 +122384,559 @@
              "en": "sing",
              "de": "singen",
              "wort": "sing"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "⚽",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "soccer",
+             "de": "Fußball",
+             "wort": "soccer"
+            }
+           ],
+           "sprechen": "soccer",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "ball",
+             "de": "Ball",
+             "wort": "ball"
+            },
+            {
+             "en": "referee",
+             "de": "Schiedsrichter",
+             "wort": "referee"
+            }
+           ]
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "goal",
+             "de": "Tor",
+             "wort": "goal"
+            },
+            {
+             "en": "grass",
+             "de": "Gras",
+             "wort": "grass"
+            },
+            {
+             "en": "team",
+             "de": "Mannschaft",
+             "wort": "team"
+            },
+            {
+             "en": "kick",
+             "de": "treten",
+             "wort": "kick"
+            },
+            {
+             "en": "player",
+             "de": "Spieler",
+             "wort": "player"
+            },
+            {
+             "en": "whistle",
+             "de": "Pfeife",
+             "wort": "whistle"
+            },
+            {
+             "en": "match",
+             "de": "Spiel",
+             "wort": "match"
+            },
+            {
+             "en": "win",
+             "de": "gewinnen",
+             "wort": "win"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🎵",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "music",
+             "de": "Musik",
+             "wort": "music"
+            }
+           ],
+           "sprechen": "music",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "loud",
+             "de": "laut",
+             "wort": "loud"
+            },
+            {
+             "en": "hear",
+             "de": "hören",
+             "wort": "hear"
+            }
+           ]
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "ear",
+             "de": "Ohr",
+             "wort": "ear"
+            },
+            {
+             "en": "sing",
+             "de": "singen",
+             "wort": "sing"
+            },
+            {
+             "en": "song",
+             "de": "Lied",
+             "wort": "song"
+            },
+            {
+             "en": "guitar",
+             "de": "Gitarre",
+             "wort": "guitar"
+            },
+            {
+             "en": "piano",
+             "de": "Klavier",
+             "wort": "piano"
+            },
+            {
+             "en": "dance",
+             "de": "tanzen",
+             "wort": "dance"
+            },
+            {
+             "en": "radio",
+             "de": "Radio",
+             "wort": "radio"
+            },
+            {
+             "en": "band",
+             "de": "Band",
+             "wort": "band"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🐦",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "bird",
+             "de": "Vogel",
+             "wort": "bird"
+            }
+           ],
+           "sprechen": "bird",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "fly",
+             "de": "fliegen",
+             "wort": "fly"
+            },
+            {
+             "en": "wings",
+             "de": "Flügel",
+             "wort": "wings"
+            }
+           ]
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "sky",
+             "de": "Himmel",
+             "wort": "sky"
+            },
+            {
+             "en": "nest",
+             "de": "Nest",
+             "wort": "nest"
+            },
+            {
+             "en": "egg",
+             "de": "Ei",
+             "wort": "egg"
+            },
+            {
+             "en": "feather",
+             "de": "Feder",
+             "wort": "feather"
+            },
+            {
+             "en": "sing",
+             "de": "singen",
+             "wort": "sing"
+            },
+            {
+             "en": "tree",
+             "de": "Baum",
+             "wort": "tree"
+            },
+            {
+             "en": "small",
+             "de": "klein",
+             "wort": "small"
+            },
+            {
+             "en": "beak",
+             "de": "Schnabel",
+             "wort": "beak"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🚨",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "siren",
+             "de": "Sirene",
+             "wort": "siren"
+            }
+           ],
+           "sprechen": "siren",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "police",
+             "de": "Polizei",
+             "wort": "police"
+            },
+            {
+             "en": "firefighters",
+             "de": "Feuerwehrleute",
+             "wort": "firefighters"
+            }
+           ]
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "sound",
+             "de": "Geräusch",
+             "wort": "sound"
+            },
+            {
+             "en": "light",
+             "de": "Licht",
+             "wort": "light"
+            },
+            {
+             "en": "loud",
+             "de": "laut",
+             "wort": "loud"
+            },
+            {
+             "en": "ambulance",
+             "de": "Krankenwagen",
+             "wort": "ambulance"
+            },
+            {
+             "en": "emergency",
+             "de": "Notfall",
+             "wort": "emergency"
+            },
+            {
+             "en": "blue",
+             "de": "blau",
+             "wort": "blue"
+            },
+            {
+             "en": "fast",
+             "de": "schnell",
+             "wort": "fast"
+            },
+            {
+             "en": "help",
+             "de": "Hilfe",
+             "wort": "help"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🏞️",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "river",
+             "de": "Fluss",
+             "wort": "river"
+            }
+           ],
+           "sprechen": "river",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "water",
+             "de": "Wasser",
+             "wort": "water"
+            },
+            {
+             "en": "bridge",
+             "de": "Brücke",
+             "wort": "bridge"
+            }
+           ]
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "fish",
+             "de": "Fisch",
+             "wort": "fish"
+            },
+            {
+             "en": "sea",
+             "de": "Meer",
+             "wort": "sea"
+            },
+            {
+             "en": "boat",
+             "de": "Boot",
+             "wort": "boat"
+            },
+            {
+             "en": "swim",
+             "de": "schwimmen",
+             "wort": "swim"
+            },
+            {
+             "en": "long",
+             "de": "lang",
+             "wort": "long"
+            },
+            {
+             "en": "shore",
+             "de": "Ufer",
+             "wort": "shore"
+            },
+            {
+             "en": "wet",
+             "de": "nass",
+             "wort": "wet"
+            },
+            {
+             "en": "flow",
+             "de": "fließen",
+             "wort": "flow"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🥒",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "cucumber",
+             "de": "Gurke",
+             "wort": "cucumber"
+            }
+           ],
+           "sprechen": "cucumber",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "green",
+             "de": "grün",
+             "wort": "green"
+            },
+            {
+             "en": "long",
+             "de": "lang",
+             "wort": "long"
+            }
+           ]
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "vegetable",
+             "de": "Gemüse",
+             "wort": "vegetable"
+            },
+            {
+             "en": "salad",
+             "de": "Salat",
+             "wort": "salad"
+            },
+            {
+             "en": "water",
+             "de": "Wasser",
+             "wort": "water"
+            },
+            {
+             "en": "fresh",
+             "de": "frisch",
+             "wort": "fresh"
+            },
+            {
+             "en": "crunchy",
+             "de": "knackig",
+             "wort": "crunchy"
+            },
+            {
+             "en": "sandwich",
+             "de": "Sandwich",
+             "wort": "sandwich"
+            },
+            {
+             "en": "pickle",
+             "de": "Essiggurke",
+             "wort": "pickle"
+            },
+            {
+             "en": "eat",
+             "de": "essen",
+             "wort": "eat"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🍊",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "orange",
+             "de": "Orange",
+             "wort": "orange"
+            }
+           ],
+           "sprechen": "orange",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "sweet",
+             "de": "süß",
+             "wort": "sweet"
+            },
+            {
+             "en": "yummy",
+             "de": "lecker",
+             "wort": "yummy"
+            }
+           ]
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "juice",
+             "de": "Saft",
+             "wort": "juice"
+            },
+            {
+             "en": "round",
+             "de": "rund",
+             "wort": "round"
+            },
+            {
+             "en": "fruit",
+             "de": "Obst",
+             "wort": "fruit"
+            },
+            {
+             "en": "peel",
+             "de": "Schale",
+             "wort": "peel"
+            },
+            {
+             "en": "vitamin",
+             "de": "Vitamin",
+             "wort": "vitamin"
+            },
+            {
+             "en": "carrot",
+             "de": "Karotte",
+             "wort": "carrot"
+            },
+            {
+             "en": "colour",
+             "de": "Farbe",
+             "wort": "colour"
+            },
+            {
+             "en": "breakfast",
+             "de": "Frühstück",
+             "wort": "breakfast"
             }
            ]
           }
@@ -120417,6 +123569,11 @@
              "en": "eat",
              "de": "essen",
              "wort": "eat"
+            },
+            {
+             "en": "healthy",
+             "de": "gesund",
+             "wort": "healthy"
             }
            ]
           }
@@ -120692,6 +123849,11 @@
              "en": "tiger",
              "de": "Tiger",
              "wort": "tiger"
+            },
+            {
+             "en": "see",
+             "de": "sehen",
+             "wort": "see"
             }
            ]
           },
@@ -120699,11 +123861,6 @@
            "label": "Hilfswörter",
            "liste": true,
            "tokens": [
-            {
-             "en": "see",
-             "de": "sehen",
-             "wort": "see"
-            },
             {
              "en": "photo",
              "de": "Foto",
@@ -120723,6 +123880,16 @@
              "en": "big",
              "de": "groß",
              "wort": "big"
+            },
+            {
+             "en": "park",
+             "de": "Park",
+             "wort": "park"
+            },
+            {
+             "en": "sheep",
+             "de": "Schaf",
+             "wort": "sheep"
             }
            ]
           }
@@ -120929,6 +124096,11 @@
              "en": "run",
              "de": "rennen",
              "wort": "run"
+            },
+            {
+             "en": "grass",
+             "de": "Gras",
+             "wort": "grass"
             }
            ]
           },
@@ -120936,11 +124108,6 @@
            "label": "Hilfswörter",
            "liste": true,
            "tokens": [
-            {
-             "en": "grass",
-             "de": "Gras",
-             "wort": "grass"
-            },
             {
              "en": "big",
              "de": "groß",
@@ -120960,6 +124127,11 @@
              "en": "animal",
              "de": "Tier",
              "wort": "animal"
+            },
+            {
+             "en": "riding",
+             "de": "Reiten",
+             "wort": "riding"
             }
            ]
           }
@@ -121324,6 +124496,11 @@
              "en": "words",
              "de": "Wörter",
              "wort": "words"
+            },
+            {
+             "en": "pictures",
+             "de": "Bilder",
+             "wort": "pictures"
             }
            ]
           },
@@ -121331,11 +124508,6 @@
            "label": "Hilfswörter",
            "liste": true,
            "tokens": [
-            {
-             "en": "pictures",
-             "de": "Bilder",
-             "wort": "pictures"
-            },
             {
              "en": "paper",
              "de": "Papier",
@@ -121355,6 +124527,11 @@
              "en": "open",
              "de": "öffnen",
              "wort": "open"
+            },
+            {
+             "en": "shelf",
+             "de": "Regal",
+             "wort": "shelf"
             }
            ]
           }
@@ -122930,6 +126107,559 @@
              "en": "sing",
              "de": "singen",
              "wort": "sing"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "⚽",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "soccer",
+             "de": "Fußball",
+             "wort": "soccer"
+            }
+           ],
+           "sprechen": "soccer",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "ball",
+             "de": "Ball",
+             "wort": "ball"
+            },
+            {
+             "en": "referee",
+             "de": "Schiedsrichter",
+             "wort": "referee"
+            },
+            {
+             "en": "goal",
+             "de": "Tor",
+             "wort": "goal"
+            },
+            {
+             "en": "grass",
+             "de": "Gras",
+             "wort": "grass"
+            },
+            {
+             "en": "team",
+             "de": "Mannschaft",
+             "wort": "team"
+            }
+           ]
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "kick",
+             "de": "treten",
+             "wort": "kick"
+            },
+            {
+             "en": "player",
+             "de": "Spieler",
+             "wort": "player"
+            },
+            {
+             "en": "whistle",
+             "de": "Pfeife",
+             "wort": "whistle"
+            },
+            {
+             "en": "match",
+             "de": "Spiel",
+             "wort": "match"
+            },
+            {
+             "en": "win",
+             "de": "gewinnen",
+             "wort": "win"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🎵",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "music",
+             "de": "Musik",
+             "wort": "music"
+            }
+           ],
+           "sprechen": "music",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "loud",
+             "de": "laut",
+             "wort": "loud"
+            },
+            {
+             "en": "hear",
+             "de": "hören",
+             "wort": "hear"
+            },
+            {
+             "en": "ear",
+             "de": "Ohr",
+             "wort": "ear"
+            },
+            {
+             "en": "sing",
+             "de": "singen",
+             "wort": "sing"
+            },
+            {
+             "en": "song",
+             "de": "Lied",
+             "wort": "song"
+            }
+           ]
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "guitar",
+             "de": "Gitarre",
+             "wort": "guitar"
+            },
+            {
+             "en": "piano",
+             "de": "Klavier",
+             "wort": "piano"
+            },
+            {
+             "en": "dance",
+             "de": "tanzen",
+             "wort": "dance"
+            },
+            {
+             "en": "radio",
+             "de": "Radio",
+             "wort": "radio"
+            },
+            {
+             "en": "band",
+             "de": "Band",
+             "wort": "band"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🐦",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "bird",
+             "de": "Vogel",
+             "wort": "bird"
+            }
+           ],
+           "sprechen": "bird",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "fly",
+             "de": "fliegen",
+             "wort": "fly"
+            },
+            {
+             "en": "wings",
+             "de": "Flügel",
+             "wort": "wings"
+            },
+            {
+             "en": "sky",
+             "de": "Himmel",
+             "wort": "sky"
+            },
+            {
+             "en": "nest",
+             "de": "Nest",
+             "wort": "nest"
+            },
+            {
+             "en": "egg",
+             "de": "Ei",
+             "wort": "egg"
+            }
+           ]
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "feather",
+             "de": "Feder",
+             "wort": "feather"
+            },
+            {
+             "en": "sing",
+             "de": "singen",
+             "wort": "sing"
+            },
+            {
+             "en": "tree",
+             "de": "Baum",
+             "wort": "tree"
+            },
+            {
+             "en": "small",
+             "de": "klein",
+             "wort": "small"
+            },
+            {
+             "en": "beak",
+             "de": "Schnabel",
+             "wort": "beak"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🚨",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "siren",
+             "de": "Sirene",
+             "wort": "siren"
+            }
+           ],
+           "sprechen": "siren",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "police",
+             "de": "Polizei",
+             "wort": "police"
+            },
+            {
+             "en": "firefighters",
+             "de": "Feuerwehrleute",
+             "wort": "firefighters"
+            },
+            {
+             "en": "sound",
+             "de": "Geräusch",
+             "wort": "sound"
+            },
+            {
+             "en": "light",
+             "de": "Licht",
+             "wort": "light"
+            },
+            {
+             "en": "loud",
+             "de": "laut",
+             "wort": "loud"
+            }
+           ]
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "ambulance",
+             "de": "Krankenwagen",
+             "wort": "ambulance"
+            },
+            {
+             "en": "emergency",
+             "de": "Notfall",
+             "wort": "emergency"
+            },
+            {
+             "en": "blue",
+             "de": "blau",
+             "wort": "blue"
+            },
+            {
+             "en": "fast",
+             "de": "schnell",
+             "wort": "fast"
+            },
+            {
+             "en": "help",
+             "de": "Hilfe",
+             "wort": "help"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🏞️",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "river",
+             "de": "Fluss",
+             "wort": "river"
+            }
+           ],
+           "sprechen": "river",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "water",
+             "de": "Wasser",
+             "wort": "water"
+            },
+            {
+             "en": "bridge",
+             "de": "Brücke",
+             "wort": "bridge"
+            },
+            {
+             "en": "fish",
+             "de": "Fisch",
+             "wort": "fish"
+            },
+            {
+             "en": "sea",
+             "de": "Meer",
+             "wort": "sea"
+            },
+            {
+             "en": "boat",
+             "de": "Boot",
+             "wort": "boat"
+            }
+           ]
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "swim",
+             "de": "schwimmen",
+             "wort": "swim"
+            },
+            {
+             "en": "long",
+             "de": "lang",
+             "wort": "long"
+            },
+            {
+             "en": "shore",
+             "de": "Ufer",
+             "wort": "shore"
+            },
+            {
+             "en": "wet",
+             "de": "nass",
+             "wort": "wet"
+            },
+            {
+             "en": "flow",
+             "de": "fließen",
+             "wort": "flow"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🥒",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "cucumber",
+             "de": "Gurke",
+             "wort": "cucumber"
+            }
+           ],
+           "sprechen": "cucumber",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "green",
+             "de": "grün",
+             "wort": "green"
+            },
+            {
+             "en": "long",
+             "de": "lang",
+             "wort": "long"
+            },
+            {
+             "en": "vegetable",
+             "de": "Gemüse",
+             "wort": "vegetable"
+            },
+            {
+             "en": "salad",
+             "de": "Salat",
+             "wort": "salad"
+            },
+            {
+             "en": "water",
+             "de": "Wasser",
+             "wort": "water"
+            }
+           ]
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "fresh",
+             "de": "frisch",
+             "wort": "fresh"
+            },
+            {
+             "en": "crunchy",
+             "de": "knackig",
+             "wort": "crunchy"
+            },
+            {
+             "en": "sandwich",
+             "de": "Sandwich",
+             "wort": "sandwich"
+            },
+            {
+             "en": "pickle",
+             "de": "Essiggurke",
+             "wort": "pickle"
+            },
+            {
+             "en": "eat",
+             "de": "essen",
+             "wort": "eat"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🍊",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "orange",
+             "de": "Orange",
+             "wort": "orange"
+            }
+           ],
+           "sprechen": "orange",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "sweet",
+             "de": "süß",
+             "wort": "sweet"
+            },
+            {
+             "en": "yummy",
+             "de": "lecker",
+             "wort": "yummy"
+            },
+            {
+             "en": "juice",
+             "de": "Saft",
+             "wort": "juice"
+            },
+            {
+             "en": "round",
+             "de": "rund",
+             "wort": "round"
+            },
+            {
+             "en": "fruit",
+             "de": "Obst",
+             "wort": "fruit"
+            }
+           ]
+          },
+          {
+           "label": "Hilfswörter",
+           "liste": true,
+           "tokens": [
+            {
+             "en": "peel",
+             "de": "Schale",
+             "wort": "peel"
+            },
+            {
+             "en": "vitamin",
+             "de": "Vitamin",
+             "wort": "vitamin"
+            },
+            {
+             "en": "carrot",
+             "de": "Karotte",
+             "wort": "carrot"
+            },
+            {
+             "en": "colour",
+             "de": "Farbe",
+             "wort": "colour"
+            },
+            {
+             "en": "breakfast",
+             "de": "Frühstück",
+             "wort": "breakfast"
             }
            ]
           }
@@ -123514,6 +127244,11 @@
              "en": "eat",
              "de": "essen",
              "wort": "eat"
+            },
+            {
+             "en": "healthy",
+             "de": "gesund",
+             "wort": "healthy"
             }
            ]
           }
@@ -123796,6 +127531,16 @@
              "en": "big",
              "de": "groß",
              "wort": "big"
+            },
+            {
+             "en": "park",
+             "de": "Park",
+             "wort": "park"
+            },
+            {
+             "en": "sheep",
+             "de": "Schaf",
+             "wort": "sheep"
             }
            ]
           }
@@ -124015,6 +127760,11 @@
              "en": "animal",
              "de": "Tier",
              "wort": "animal"
+            },
+            {
+             "en": "riding",
+             "de": "Reiten",
+             "wort": "riding"
             }
            ]
           }
@@ -124380,6 +128130,11 @@
              "en": "open",
              "de": "öffnen",
              "wort": "open"
+            },
+            {
+             "en": "shelf",
+             "de": "Regal",
+             "wort": "shelf"
             }
            ]
           }
@@ -125835,6 +129590,517 @@
              "en": "sing",
              "de": "singen",
              "wort": "sing"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "⚽",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "soccer",
+             "de": "Fußball",
+             "wort": "soccer"
+            }
+           ],
+           "sprechen": "soccer",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "ball",
+             "de": "Ball",
+             "wort": "ball"
+            },
+            {
+             "en": "referee",
+             "de": "Schiedsrichter",
+             "wort": "referee"
+            },
+            {
+             "en": "goal",
+             "de": "Tor",
+             "wort": "goal"
+            },
+            {
+             "en": "grass",
+             "de": "Gras",
+             "wort": "grass"
+            },
+            {
+             "en": "team",
+             "de": "Mannschaft",
+             "wort": "team"
+            },
+            {
+             "en": "kick",
+             "de": "treten",
+             "wort": "kick"
+            },
+            {
+             "en": "player",
+             "de": "Spieler",
+             "wort": "player"
+            },
+            {
+             "en": "whistle",
+             "de": "Pfeife",
+             "wort": "whistle"
+            },
+            {
+             "en": "match",
+             "de": "Spiel",
+             "wort": "match"
+            },
+            {
+             "en": "win",
+             "de": "gewinnen",
+             "wort": "win"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🎵",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "music",
+             "de": "Musik",
+             "wort": "music"
+            }
+           ],
+           "sprechen": "music",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "loud",
+             "de": "laut",
+             "wort": "loud"
+            },
+            {
+             "en": "hear",
+             "de": "hören",
+             "wort": "hear"
+            },
+            {
+             "en": "ear",
+             "de": "Ohr",
+             "wort": "ear"
+            },
+            {
+             "en": "sing",
+             "de": "singen",
+             "wort": "sing"
+            },
+            {
+             "en": "song",
+             "de": "Lied",
+             "wort": "song"
+            },
+            {
+             "en": "guitar",
+             "de": "Gitarre",
+             "wort": "guitar"
+            },
+            {
+             "en": "piano",
+             "de": "Klavier",
+             "wort": "piano"
+            },
+            {
+             "en": "dance",
+             "de": "tanzen",
+             "wort": "dance"
+            },
+            {
+             "en": "radio",
+             "de": "Radio",
+             "wort": "radio"
+            },
+            {
+             "en": "band",
+             "de": "Band",
+             "wort": "band"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🐦",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "bird",
+             "de": "Vogel",
+             "wort": "bird"
+            }
+           ],
+           "sprechen": "bird",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "fly",
+             "de": "fliegen",
+             "wort": "fly"
+            },
+            {
+             "en": "wings",
+             "de": "Flügel",
+             "wort": "wings"
+            },
+            {
+             "en": "sky",
+             "de": "Himmel",
+             "wort": "sky"
+            },
+            {
+             "en": "nest",
+             "de": "Nest",
+             "wort": "nest"
+            },
+            {
+             "en": "egg",
+             "de": "Ei",
+             "wort": "egg"
+            },
+            {
+             "en": "feather",
+             "de": "Feder",
+             "wort": "feather"
+            },
+            {
+             "en": "sing",
+             "de": "singen",
+             "wort": "sing"
+            },
+            {
+             "en": "tree",
+             "de": "Baum",
+             "wort": "tree"
+            },
+            {
+             "en": "small",
+             "de": "klein",
+             "wort": "small"
+            },
+            {
+             "en": "beak",
+             "de": "Schnabel",
+             "wort": "beak"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🚨",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "siren",
+             "de": "Sirene",
+             "wort": "siren"
+            }
+           ],
+           "sprechen": "siren",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "police",
+             "de": "Polizei",
+             "wort": "police"
+            },
+            {
+             "en": "firefighters",
+             "de": "Feuerwehrleute",
+             "wort": "firefighters"
+            },
+            {
+             "en": "sound",
+             "de": "Geräusch",
+             "wort": "sound"
+            },
+            {
+             "en": "light",
+             "de": "Licht",
+             "wort": "light"
+            },
+            {
+             "en": "loud",
+             "de": "laut",
+             "wort": "loud"
+            },
+            {
+             "en": "ambulance",
+             "de": "Krankenwagen",
+             "wort": "ambulance"
+            },
+            {
+             "en": "emergency",
+             "de": "Notfall",
+             "wort": "emergency"
+            },
+            {
+             "en": "blue",
+             "de": "blau",
+             "wort": "blue"
+            },
+            {
+             "en": "fast",
+             "de": "schnell",
+             "wort": "fast"
+            },
+            {
+             "en": "help",
+             "de": "Hilfe",
+             "wort": "help"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🏞️",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "river",
+             "de": "Fluss",
+             "wort": "river"
+            }
+           ],
+           "sprechen": "river",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "water",
+             "de": "Wasser",
+             "wort": "water"
+            },
+            {
+             "en": "bridge",
+             "de": "Brücke",
+             "wort": "bridge"
+            },
+            {
+             "en": "fish",
+             "de": "Fisch",
+             "wort": "fish"
+            },
+            {
+             "en": "sea",
+             "de": "Meer",
+             "wort": "sea"
+            },
+            {
+             "en": "boat",
+             "de": "Boot",
+             "wort": "boat"
+            },
+            {
+             "en": "swim",
+             "de": "schwimmen",
+             "wort": "swim"
+            },
+            {
+             "en": "long",
+             "de": "lang",
+             "wort": "long"
+            },
+            {
+             "en": "shore",
+             "de": "Ufer",
+             "wort": "shore"
+            },
+            {
+             "en": "wet",
+             "de": "nass",
+             "wort": "wet"
+            },
+            {
+             "en": "flow",
+             "de": "fließen",
+             "wort": "flow"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🥒",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "cucumber",
+             "de": "Gurke",
+             "wort": "cucumber"
+            }
+           ],
+           "sprechen": "cucumber",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "green",
+             "de": "grün",
+             "wort": "green"
+            },
+            {
+             "en": "long",
+             "de": "lang",
+             "wort": "long"
+            },
+            {
+             "en": "vegetable",
+             "de": "Gemüse",
+             "wort": "vegetable"
+            },
+            {
+             "en": "salad",
+             "de": "Salat",
+             "wort": "salad"
+            },
+            {
+             "en": "water",
+             "de": "Wasser",
+             "wort": "water"
+            },
+            {
+             "en": "fresh",
+             "de": "frisch",
+             "wort": "fresh"
+            },
+            {
+             "en": "crunchy",
+             "de": "knackig",
+             "wort": "crunchy"
+            },
+            {
+             "en": "sandwich",
+             "de": "Sandwich",
+             "wort": "sandwich"
+            },
+            {
+             "en": "pickle",
+             "de": "Essiggurke",
+             "wort": "pickle"
+            },
+            {
+             "en": "eat",
+             "de": "essen",
+             "wort": "eat"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "bild": "🍊",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "orange",
+             "de": "Orange",
+             "wort": "orange"
+            }
+           ],
+           "sprechen": "orange",
+           "gross": true
+          },
+          {
+           "label": "Verboten – diese Wörter nicht sagen!",
+           "liste": true,
+           "verboten": true,
+           "tokens": [
+            {
+             "en": "sweet",
+             "de": "süß",
+             "wort": "sweet"
+            },
+            {
+             "en": "yummy",
+             "de": "lecker",
+             "wort": "yummy"
+            },
+            {
+             "en": "juice",
+             "de": "Saft",
+             "wort": "juice"
+            },
+            {
+             "en": "round",
+             "de": "rund",
+             "wort": "round"
+            },
+            {
+             "en": "fruit",
+             "de": "Obst",
+             "wort": "fruit"
+            },
+            {
+             "en": "peel",
+             "de": "Schale",
+             "wort": "peel"
+            },
+            {
+             "en": "vitamin",
+             "de": "Vitamin",
+             "wort": "vitamin"
+            },
+            {
+             "en": "carrot",
+             "de": "Karotte",
+             "wort": "carrot"
+            },
+            {
+             "en": "colour",
+             "de": "Farbe",
+             "wort": "colour"
+            },
+            {
+             "en": "breakfast",
+             "de": "Frühstück",
+             "wort": "breakfast"
             }
            ]
           }
@@ -126486,6 +130752,118 @@
             }
            ],
            "sprechen": "Christmas",
+           "gross": true
+          }
+         ]
+        },
+        {
+         "bild": "⚽",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "soccer",
+             "de": "Fußball",
+             "wort": "soccer"
+            }
+           ],
+           "sprechen": "soccer",
+           "gross": true
+          }
+         ]
+        },
+        {
+         "bild": "🎵",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "music",
+             "de": "Musik",
+             "wort": "music"
+            }
+           ],
+           "sprechen": "music",
+           "gross": true
+          }
+         ]
+        },
+        {
+         "bild": "🐦",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "bird",
+             "de": "Vogel",
+             "wort": "bird"
+            }
+           ],
+           "sprechen": "bird",
+           "gross": true
+          }
+         ]
+        },
+        {
+         "bild": "🚨",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "siren",
+             "de": "Sirene",
+             "wort": "siren"
+            }
+           ],
+           "sprechen": "siren",
+           "gross": true
+          }
+         ]
+        },
+        {
+         "bild": "🏞️",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "river",
+             "de": "Fluss",
+             "wort": "river"
+            }
+           ],
+           "sprechen": "river",
+           "gross": true
+          }
+         ]
+        },
+        {
+         "bild": "🥒",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "cucumber",
+             "de": "Gurke",
+             "wort": "cucumber"
+            }
+           ],
+           "sprechen": "cucumber",
+           "gross": true
+          }
+         ]
+        },
+        {
+         "bild": "🍊",
+         "zeilen": [
+          {
+           "tokens": [
+            {
+             "en": "orange",
+             "de": "Orange",
+             "wort": "orange"
+            }
+           ],
+           "sprechen": "orange",
            "gross": true
           }
          ]

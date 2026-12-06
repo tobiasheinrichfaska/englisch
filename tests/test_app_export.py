@@ -422,7 +422,7 @@ def test_every_sentence_with_live_or_lives_was_checked_with_the_voice():
     muster = re.compile(r"\b(?:%s)\b" % "|".join(ALLEIN_GESPROCHEN), re.IGNORECASE)
     assert {t for t in sprechtexte(daten()) if muster.search(t)} == {
         "It lives in Africa.", "It lives on the ice.", "It lives in Australia.", "It lives on a farm.",
-        "Lions and monkeys live in it."}
+        "Lions and monkeys live in it.", "It lives in a nest."}
 
 
 def test_sentence_text_drops_quote_marks_and_lone_dashes():
@@ -613,7 +613,7 @@ def test_tabu_faults_are_reported(stufe, karte, fehler):
 def test_real_tabu_in_three_variants_over_the_levels():
     levels = uebung_mit("erklaeren")["level"]
     karten = INHALTE["erklaeren"]["karten"]
-    assert len(karten) == 40 and all(len(k["saetze"]) == 4 for k in karten)
+    assert len(karten) == 47 and all(len(k["saetze"]) == 4 for k in karten)
     assert len({k["wort"].lower() for k in karten}) == len(karten)
     erste_karte = [zeilen_von(lv["karten"][0]) for lv in levels]
     assert [len(z) for z in erste_karte[:1]] == [5]  # the word + four sentences
