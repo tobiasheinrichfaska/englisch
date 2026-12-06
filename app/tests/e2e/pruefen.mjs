@@ -105,6 +105,10 @@ async function zuKlein(page, wurzel = 'body') {
       const box = e instanceof HTMLInputElement && (e.type === 'checkbox' || e.type === 'radio') ? (e.closest('label') ?? e) : e;
       const h = box.getBoundingClientRect().height;
       if (h < 44) mess.push(`${beschreibe(e)} ${Math.round(h)}px hoch`);
+      // Buttons and summaries are tapped with a finger from every side: 44 px wide too (a short word like „it“
+      // must not make a 43 px chip). Fields stretch with their row, so only these count.
+      const w = box.getBoundingClientRect().width;
+      if (/^(button|summary)$/i.test(e.tagName) && w < 44) mess.push(`${beschreibe(e)} ${Math.round(w)}px breit`);
       if (/^(textarea|select|input)$/i.test(e.tagName) && !/^(checkbox|radio)$/.test(e.type) && parseFloat(getComputedStyle(e).fontSize) < 16) {
         mess.push(`${beschreibe(e)} Schrift ${getComputedStyle(e).fontSize}`);
       }
@@ -158,8 +162,8 @@ async function uebungen(engine, pruefe) {
 
   // Every tappable control is at least 44 px high (kids on iPads); all matches of a locator count.
   const mindestens44 = async (titel, locator) => {
-    const hoehen = await locator.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height * 10) / 10));
-    pruefe(titel, hoehen.length > 0 && hoehen.every((h) => h >= 44), `Höhen: ${hoehen.join(', ') || 'kein Element'}`);
+    const masse = await locator.evaluateAll((els) => els.map((e) => [Math.round(e.getBoundingClientRect().height * 10) / 10, Math.round(e.getBoundingClientRect().width * 10) / 10]));
+    pruefe(titel, masse.length > 0 && masse.every(([h, b]) => h >= 44 && b >= 44), `Höhe × Breite: ${masse.map(([h, b]) => `${h}×${b}`).join(', ') || 'kein Element'}`);
   };
   // The focus is on a real element after the pressed button went away, not on the page (body).
   const fokusAuf = async (titel, tag) => {
@@ -224,6 +228,25 @@ async function uebungen(engine, pruefe) {
   await page.setViewportSize({ width: 768, height: 1024 });
   await ohneUeberlauf('Namen: kein waagerechter Überlauf (768)');
   await page.setViewportSize({ width: 820, height: 1180 });
+  // Removing a name with Enter on its „✕“: the pressed button is gone, the focus stays on the page's controls
+  // (a neighbouring „✕“, and on the names page itself when the last name goes), never on body.
+  await page.getByLabel('Name').fill('Zora');
+  await page.getByRole('button', { name: 'Dazu' }).click();
+  const entfernen = async (name) => {
+    const k = page.getByRole('button', { name: `${name} entfernen` });
+    await k.focus();
+    await k.press('Enter');
+    await page.waitForTimeout(300);
+  };
+  await entfernen('Zora');
+  await fokusAuf('Namen: nach „Zora entfernen“ liegt der Fokus auf einem Knopf der Seite, nicht auf body', 'BUTTON');
+  await entfernen('Moritz');
+  await entfernen('Max');
+  await fokusAuf('Namen: nach dem Entfernen des letzten Namens liegt der Fokus auf der Namen-Seite, nicht auf body', 'DIV');
+  for (const name of ['Max', 'Moritz']) {
+    await page.getByLabel('Name').fill(name);
+    await page.getByRole('button', { name: 'Dazu' }).click();
+  }
   await page.getByRole('button', { name: /Los geht's mit 2 Personen/ }).click();
   await fokusAuf('Namen: nach „Los geht\'s“ liegt der Fokus auf „Los ▶“, nicht auf der Seite', 'BUTTON');
   await page.getByRole('button', { name: 'Namen ändern' }).click();
@@ -329,6 +352,8 @@ async function uebungen(engine, pruefe) {
     page.getByRole('button', { name: /^(Namen ändern|Level \d)$/ }));
   await mindestens44('Schreiben: Satzanfang-Chips sind mindestens 44 px hoch', page.getByRole('button', { name: /^(It is …|Hello!)/ }));
   await mindestens44('Schreiben: „Wörter zum Einfügen“ ist mindestens 44 px hoch', page.locator('summary'));
+  await page.locator('summary').click();
+  await bedienbar(pruefe, 'Schreiben: Wörter-Chips (auch kurze wie „it“) und alle Knöpfe der Runde sind mindestens 44 px hoch und breit', page);
   await mindestens44('Schreiben: „Erzählen“ / „Jemand sagt etwas“ sind mindestens 44 px hoch', page.getByRole('group', { name: 'Was schreibst du?' }).getByRole('button'));
   await ohneUeberlauf('Schreiben: kein waagerechter Überlauf (820)');
   await page.setViewportSize({ width: 768, height: 1024 });
@@ -638,6 +663,8 @@ async function uebungen(engine, pruefe) {
   if ((await textZeigen.count()) > 0) {
     await tippe(textZeigen.first());
     await fokusNichtBody('Fokus: „Text zeigen“ wird durch den Satz ersetzt');
+    const aktivT = await page.evaluate(() => document.activeElement?.tagName);
+    pruefe('Fokus: nach „Text zeigen“ liegt der Fokus auf einem Knopf der Karte, nicht auf der ganzen Runde', aktivT === 'BUTTON', `Fokus: ${aktivT}`);
   } else pruefe('Fokus: „Text zeigen“ gefunden', false);
   await tippe(page.getByRole('button', { name: '🔊 Anhören' }).first());
   await page.waitForTimeout(1500);
@@ -660,15 +687,28 @@ async function uebungen(engine, pruefe) {
   await fokusNichtBody('Fokus: „Leeren“ (danach gesperrt)');
   await zurueck();
 
-  await oeffne('Zahlen und Preise · Rechnen');
-  await levelKnopf('Level 1').catch(() => undefined);
-  await level(5);
-  await losTaste();
-  const zahlWahl = page.getByRole('group', { name: 'Zahlen zur Wahl' }).getByRole('button');
-  for (let i = 0; i < 3 && !(await page.getByText(/^Richtig! 🎉/).isVisible()); i += 1) {
-    await tippe(zahlWahl.nth(i));
-    await fokusNichtBody(`Fokus: Zahl ${i + 1} gewählt (eine falsche wird gesperrt)`);
+  // A WRONG choice is disabled; the focus moves on to another still enabled number of the group, not to the whole
+  // round. A round can start with the right number first, so open new rounds until a wrong one was pressed.
+  let falscheGedrueckt = 0;
+  for (let versuch = 0; versuch < 6 && falscheGedrueckt === 0; versuch += 1) {
+    await oeffne('Zahlen und Preise · Rechnen');
+    await levelKnopf('Level 1').catch(() => undefined);
+    await level(5);
+    await losTaste();
+    const zahlWahl = page.getByRole('group', { name: 'Zahlen zur Wahl' }).getByRole('button');
+    for (let i = 0; i < 3 && !(await page.getByText(/^Richtig! 🎉/).isVisible()); i += 1) {
+      await tippe(zahlWahl.nth(i));
+      if (await page.getByText(/^Richtig! 🎉/).isVisible()) break;
+      falscheGedrueckt += 1;
+      const aktivZ = await page.evaluate(() => {
+        const a = document.activeElement;
+        return a instanceof HTMLButtonElement && !a.disabled && !!a.closest('[role="group"][aria-label="Zahlen zur Wahl"]') ? 'in der Gruppe' : `${a?.tagName}`;
+      });
+      pruefe(`Fokus: falsche Zahl ${i + 1} gewählt – der Fokus liegt auf einer anderen wählbaren Zahl`, aktivZ === 'in der Gruppe', `Fokus: ${aktivZ}`);
+    }
+    if (falscheGedrueckt === 0) await zurueck();
   }
+  pruefe('Fokus: mindestens eine falsche Zahl wurde gedrückt', falscheGedrueckt > 0);
   await zurueck();
 
   await oeffne('Wörter in drei Schritten · Vokabeln');

@@ -28,3 +28,14 @@ export function fokusEntscheid(l: FokusLage): FokusEntscheid {
   // The focus is on another element: the page moved it itself (or the person did), so there is nothing to repair.
   return l.aufKnopf ? 'warten' : 'fertig';
 }
+
+/**
+ * Which control of a group takes the focus when the pressed one is gone or disabled. `frei[i]` says whether the
+ * i-th control (document order) can take it; `pos` is where the pressed one sat (-1 when it is gone from the
+ * page). The next free control after it wins, else the nearest free one before it; undefined when none is free.
+ */
+export function naechsteFreie(frei: readonly boolean[], pos: number): number | undefined {
+  for (let i = Math.max(pos + 1, 0); i < frei.length; i++) if (frei[i]) return i;
+  for (let i = Math.min(pos, frei.length) - 1; i >= 0; i--) if (frei[i]) return i;
+  return undefined;
+}

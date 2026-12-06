@@ -35,7 +35,13 @@ export function Teilnehmer({
     }
   };
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, color: FARBE.text }}>
+    <div
+      tabIndex={-1}
+      data-fokus-bereich=""
+      role="group"
+      aria-label="Wer macht mit?"
+      style={{ display: 'flex', flexDirection: 'column', gap: 16, color: FARBE.text, outline: 'none' }}
+    >
       <div>
         <p style={{ margin: 0, color: FARBE.leise, fontSize: 16 }}>{uebung}</p>
         <h2 ref={ueberschrift} tabIndex={-1} style={{ margin: '4px 0 0', fontSize: 30, outline: 'none' }}>Wer macht mit?</h2>
