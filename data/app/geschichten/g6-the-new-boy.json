@@ -39,7 +39,7 @@
         { "text": "Oliver=Oliver jumps=springt very=sehr high.=hoch. But=Aber his=seine cap=Mütze flies=fliegt away!=weg!", "bild": "🧢" },
         { "text": "Now=Jetzt the=die cap=Mütze is=ist up=oben in=in a=einem tree.=Baum.", "bild": "🌳" },
         { "text": "The=Der tree=Baum is=ist very=sehr big.=groß." },
-        { "text": "Oliver=Oliver says:=sagt: “Oh no!=nein! My=Meine cap!=Mütze! It=Es is=ist from=von my=meiner grandma!”=Oma!”", "bild": "😟" },
+        { "text": "Oliver=Oliver says:=sagt: “Oh no!=nein! My=Meine cap!=Mütze! It=Sie is=ist from=von my=meiner grandma!”=Oma!”", "bild": "😟" },
         { "text": "Oliver=Oliver is=ist very=sehr sad.=traurig.", "bild": "😢" }
       ],
       "wahl": {
@@ -54,7 +54,7 @@
       "id": "schuss",
       "zeilen": [
         { "text": "Tom=Tom says:=sagt: “Oliver,=“Oliver, I=ich can=kann help=helfen you!”=dir!”", "bild": "💪" },
-        { "text": "Tom=Tom kicks=schießt the=den ball.=Ball. It=Es flies=fliegt up,=hoch, up,=hoch, up!=hoch!", "bild": "⚽" },
+        { "text": "Tom=Tom kicks=schießt the=den ball.=Ball. It=Er flies=fliegt up,=hoch, up,=hoch, up!=hoch!", "bild": "⚽" },
         { "text": "The=Der ball=Ball hits=trifft the=die cap.=Mütze. The=Die cap=Mütze falls=fällt down.=runter." },
         { "text": "Oliver=Oliver jumps=springt and=und catches=fängt it.=sie. Super!=Super!", "bild": "🧢" },
         { "text": "Oliver=Oliver says:=sagt: “Thank=“Danke you,=dir, Tom!”=Tom!”" },
@@ -102,7 +102,7 @@
         { "text": "He=Er hops=hüpft into=in the=das classroom=Klassenzimmer like=wie a=ein kangaroo!=Känguru!", "bild": "🦘" },
         { "text": "Mia=Mia and=und Tom=Tom jump=springen too.=auch." },
         { "text": "Mrs=Frau Green=Green says:=sagt: “Oliver!=“Oliver! Where=Wo is=ist your=dein shoe?”=Schuh?”", "bild": "👩‍🏫" },
-        { "text": "Oliver=Oliver says:=sagt: “It=“Es is=ist in=in a=einem tree!”=Baum!”" },
+        { "text": "Oliver=Oliver says:=sagt: “It=“Er is=ist in=in a=einem tree!”=Baum!”" },
         { "text": "The=Die class=Klasse laughs.=lacht. Mrs=Frau Green=Green laughs=lacht too.=auch." },
         { "text": "Oliver=Oliver laughs=lacht too:=auch: “I=“Ich like=mag this=diese school!”=Schule!”", "bild": "😄" },
         { "text": "After=Nach school=Schule the=der caretaker,=Hausmeister, Mr=Herr Brown, comes=kommt with=mit a=einer ladder.=Leiter.", "bild": "🪜" },
@@ -119,7 +119,7 @@
         { "text": "He=Er climbs=klettert up.=hoch. But=Aber look!=schau!" },
         { "text": "Mia,=Mia, Tom=Tom and=und Oliver=Oliver look=schauen up.=hoch.", "bild": "👀" },
         { "text": "A=Ein small=kleiner bird=Vogel sits=sitzt in=in Oliver's=Olivers cap!=Mütze!", "bild": "🐦" },
-        { "text": "The=Der bird=Vogel sings.=singt. It=Es likes=mag the=die cap!=Mütze!" },
+        { "text": "The=Der bird=Vogel sings.=singt. It=Er likes=mag the=die cap!=Mütze!" },
         { "text": "Oliver=Oliver says:=sagt: “Oh,=“Oh, the=der bird=Vogel is=ist very=sehr small!”=klein!”", "bild": "🥰" }
       ],
       "wahl": {
@@ -165,7 +165,7 @@
         { "text": "Oliver=Oliver runs=rennt with=mit the=dem kite.=Drachen.", "bild": "🏃" },
         { "text": "It=Es is=ist very=sehr windy.=windig. The=Der kite=Drachen flies=fliegt very=sehr high!=hoch!", "bild": "🌬️" },
         { "text": "Now=Jetzt the=der kite=Drachen is=ist very=sehr small=klein in=in the=dem sky.=Himmel.", "bild": "🪁" },
-        { "text": "Oliver=Oliver laughs:=lacht: “Look!=“Schau! It=Es flies=fliegt to=nach London!”" },
+        { "text": "Oliver=Oliver laughs:=lacht: “Look!=“Schau! It=Er flies=fliegt to=nach London!”" },
         { "text": "Mia=Mia and=und Tom=Tom laugh=lachen too.=auch. What=Was a=ein day!=Tag!" }
       ]
     },
@@ -174,7 +174,7 @@
       "zeilen": [
         { "text": "Mia=Mia gives=gibt Oliver=Oliver a=einen biscuit.=Keks." },
         { "text": "Oliver=Oliver takes=nimmt the=den biscuit.=Keks. “Thank=“Danke you!”=dir!”", "bild": "🍪" },
-        { "text": "Oliver=Oliver says:=sagt: “It=“Es is=ist very=sehr good!”=gut!”", "bild": "😋" },
+        { "text": "Oliver=Oliver says:=sagt: “It=“Er is=ist very=sehr good!”=gut!”", "bild": "😋" },
         { "text": "Then=Dann he=er opens=öffnet his=seine bag.=Tasche. He=Er has=hat English=englische biscuits=Kekse too.=auch.", "bild": "🎒" },
         { "text": "Tom=Tom looks=schaut at=an the=die biscuits.=Kekse." },
         { "text": "Tom=Tom eats=isst four=vier English=englische biscuits!=Kekse!", "bild": "😋" },

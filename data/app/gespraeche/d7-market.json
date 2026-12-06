@@ -180,7 +180,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "Here=Hier you=du are.=bist. That=Das is=ist one=ein pound.=Pfund.", "ziel": "zahlen" },
-        { "text": "One=Ein apple?=Apfel? It=Es is=ist free=gratis for=für you!=dich!", "ziel": "geschenk" }
+        { "text": "One=Ein apple?=Apfel? It=Er is=ist free=gratis for=für you!=dich!", "ziel": "geschenk" }
       ]
     },
     {
@@ -260,7 +260,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "Here=Hier you=du are.=bist. That=Das is=ist three=drei pounds.=Pfund.", "ziel": "zahlen" },
-        { "text": "Here=Hier you=du are.=bist. It=Es is=ist very=sehr big!=groß! Three=Drei pounds,=Pfund, please.=bitte.", "ziel": "zahlen" }
+        { "text": "Here=Hier you=du are.=bist. It=Sie is=ist very=sehr big!=groß! Three=Drei pounds,=Pfund, please.=bitte.", "ziel": "zahlen" }
       ]
     },
     {
@@ -268,7 +268,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "Here=Hier you=du are.=bist. That=Das is=ist two=zwei pounds.=Pfund.", "ziel": "zahlen" },
-        { "text": "Here=Hier you=du are.=bist. Oh,=Oh, it=es is=ist very=sehr small!=klein! It=Es is=ist free.=gratis.", "ziel": "geschenk" }
+        { "text": "Here=Hier you=du are.=bist. Oh,=Oh, it=sie is=ist very=sehr small!=klein! It=Sie is=ist free.=gratis.", "ziel": "geschenk" }
       ]
     },
     {
@@ -299,7 +299,7 @@
       "id": "banane-auch",
       "rolle": "B",
       "optionen": [
-        { "text": "Yes,=Ja, please!=bitte! How=Wie much=viel is=ist it?=es?", "ziel": "banane-preis" },
+        { "text": "Yes,=Ja, please!=bitte! How=Wie much=viel is=ist it?=sie?", "ziel": "banane-preis" },
         { "text": "No,=Nein, thank=danke you.=dir. Here=Hier are=sind six=sechs pounds.=Pfund.", "ziel": "danke" }
       ]
     },
@@ -357,7 +357,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "Yes,=Ja, here=hier you=du are.=bist. Have=Hab a=einen nice=schönen day!=Tag!", "ziel": "schoenen-tag" },
-        { "text": "A=Eine bag?=Tasche? Here=Hier you=du are.=bist. It=Es is=ist free.=gratis.", "ziel": "geschenk" }
+        { "text": "A=Eine bag?=Tasche? Here=Hier you=du are.=bist. It=Sie is=ist free.=gratis.", "ziel": "geschenk" }
       ]
     },
     {

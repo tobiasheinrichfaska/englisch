@@ -43,7 +43,7 @@
           "ziel": "b3"
         },
         {
-          "text": "Hello!=Hallo! How=Wie are=geht you?=es_dir?",
+          "text": "Oh,=Oh, sorry!=Entschuldigung! Slowly.=Langsam. Can=Kann I=ich help=helfen you?=dir?",
           "ziel": "b3"
         }
       ]
@@ -81,11 +81,11 @@
       "rolle": "A",
       "optionen": [
         {
-          "text": "It=Es is=ist on=auf the=der left.=linken_Seite.",
+          "text": "It=Sie is=ist on=auf the=der left.=linken_Seite.",
           "ziel": "b4"
         },
         {
-          "text": "It=Es is=ist over=dort there.=drüben.",
+          "text": "It=Sie is=ist over=dort there.=drüben.",
           "ziel": "b4"
         }
       ]
@@ -95,7 +95,7 @@
       "rolle": "A",
       "optionen": [
         {
-          "text": "It=Es is=ist near=nahe the=dem park.=Park.",
+          "text": "It=Er is=ist near=nahe the=dem park.=Park.",
           "ziel": "b4"
         },
         {

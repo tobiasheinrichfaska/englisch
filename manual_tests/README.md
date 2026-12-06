@@ -13,7 +13,7 @@ sich nur am Bildschirm und am Gerät feststellen lässt (Anzeige, Ton, Kamera, M
 
 Am einfachsten die veröffentlichte App im Browser öffnen.
 
-Lokal (im Projektordner, Node.js ab Version 22):
+Lokal (im Projektordner, Node.js ab Version 22.18):
 
 1. Einmalig die Abhängigkeiten installieren: `npm --prefix app ci`
 2. `npm --prefix app run build`

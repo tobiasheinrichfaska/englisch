@@ -112,6 +112,12 @@ async function zuKlein(page, wurzel = 'body') {
     return mess;
   }, wurzel);
 }
+/** After a tap that removed or re-mounted the pressed button the focus is on a real element of the page, not on body. */
+const fokusNichtAufSeite = async (pruefe, titel, page) => {
+  await page.waitForTimeout(300);
+  const aktiv = await page.evaluate(() => `${document.activeElement?.tagName}|${document.activeElement?.textContent?.slice(0, 40) ?? ''}`);
+  pruefe(titel, !aktiv.startsWith('BODY|') && !aktiv.startsWith('HTML|'), `Fokus: ${aktiv}`);
+};
 const bedienbar = async (pruefe, titel, page, wurzel) => {
   const mess = await zuKlein(page, wurzel);
   pruefe(titel, mess.length === 0, mess.join(' | '));
@@ -675,6 +681,8 @@ async function verbindung(engine, pruefe) {
     // boots the wheel on that entry and the first system back does nothing.
     const beigetreten = await ipad.evaluate(() => ({ app: history.state?.app, hash: location.hash }));
     pruefe('Beitritt per Link: das Fragment ist weg, der Seiteneintrag behält seinen Zustand', beigetreten.hash === '' && beigetreten.app === 'seite', JSON.stringify(beigetreten));
+    await bedienbar(pruefe, 'Verbunden (Lehrergerät): „Ping senden“ mindestens 44 px hoch', gastgeber);
+    await bedienbar(pruefe, 'Verbunden (iPad): „Ping senden“ mindestens 44 px hoch', ipad);
     await gastgeber.getByRole('button', { name: 'Ping senden' }).click();
     await gastgeber.getByText(/Antwort auf Ping 1 nach \d+ ms/).waitFor({ timeout: 5000 });
     pruefe('Verbindung ohne Server: verbunden, Name vom Lehrergerät, Ping zurück', true, (await gastgeber.getByTestId('netz-log').textContent()) ?? '');
@@ -746,11 +754,13 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
     && (await ipad2.getByRole('button', { name: /Aufdecken/ }).count()) === 0);
   pruefe('Leser kommt erst nach „Vorgelesen ✓“ weiter', await ipad1.getByRole('button', { name: 'Erst „Vorgelesen ✓“' }).isDisabled());
   await ipad1.getByRole('button', { name: 'Vorgelesen ✓', exact: true }).click();
+  await fokusNichtAufSeite(pruefe, 'Nach „Vorgelesen ✓“ liegt der Fokus nicht auf der Seite', ipad1);
   const offen = await ipad2.getByRole('button', { name: /^hot/ }).first().waitFor({ timeout: 5000 }).then(() => true, () => false);
   pruefe('Nach „Vorgelesen ✓“ zeigen alle den Text – ohne Aufdecken',
     offen && (await ipad2.getByRole('button', { name: '🔊 Anhören' }).count()) === 1);
   await ipad1.getByRole('button', { name: 'Weiter ▶' }).click();
   await ipad2.getByText('Du bist dran, Tom!').waitFor({ timeout: 5000 });
+  await fokusNichtAufSeite(pruefe, 'Nach „Weiter ▶“ liegt der Fokus nicht auf der Seite', ipad1);
   // The host sends the new turn to both iPads; iPad 2 may show it before iPad 1 — so wait for it on
   // iPad 1 too.
   pruefe('Dann ist Tom dran – Mia hört zu',
@@ -1063,6 +1073,7 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
     && (await werDranImBild(ipad1)).text.startsWith('Noch offen'));
   await ipad2.getByRole('button', { name: 'Ich lese! (Tom)' }).click();
   await ipad2.getByText('Du bist dran, Tom!').waitFor({ timeout: 5000 });
+  await fokusNichtAufSeite(pruefe, 'Nach „Ich lese!“ liegt der Fokus nicht auf der Seite', ipad2);
   pruefe('Tom schnappt: iPad 2 liest vor, iPad 1 hört zu, das Lehrergerät sieht Tom',
     (await ipad1.getByText('Hör zu – Tom liest vor').waitFor({ timeout: 5000 }).then(() => true, () => false))
     && (await ipad1.getByRole('button', { name: /^Ich lese!/ }).count()) === 0
@@ -1070,6 +1081,7 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
   await ipad2.getByRole('button', { name: 'Vorgelesen ✓', exact: true }).click();
   await ipad2.getByRole('button', { name: 'Weiter ▶' }).click();
   await ipad2.getByRole('button', { name: 'Ich lese! (Ben)' }).waitFor({ timeout: 5000 });
+  await fokusNichtAufSeite(pruefe, 'Nach „Weiter ▶“ (Schnappen) liegt der Fokus nicht auf der Seite', ipad2);
   pruefe('Nächste Karte: Tom wartet, bis alle dran waren – Ben, Mia, Lea dürfen schnappen',
     (await ipad2.getByRole('button', { name: 'Ich lese! (Tom)' }).count()) === 0
     && (await ipad2.getByText('Tom war in dieser Runde schon dran – erst die anderen.').isVisible())

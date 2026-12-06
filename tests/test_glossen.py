@@ -87,3 +87,82 @@ def test_story_baby_article_is_neuter():
     # "the baby" is "das Baby" (singular); "The=Der baby" was a wrong gloss.
     g8 = (DATA / "app" / "geschichten" / "g8-dragon-in-the-park.json").read_text(encoding="utf-8")
     assert not re.search(r"\b[Tt]he=D(?:er|ie) baby=Baby\b", g8)
+
+
+# Subject "it" takes the gender of its referent as well: "It=Es is=ist very big" for the elephant is wrong,
+# it is "Er". Only an impersonal "it" (weather, time) and the neuter stay "Es".
+SUBJEKT = {"m": "Er", "f": "Sie", "n": "Es"}
+ERKLAEREN_GENUS_SUBJEKT = {
+    **ERKLAEREN_GENUS,
+    "Elefant": "m", "Giraffe": "f", "Affe": "m", "Löwe": "m", "Pinguin": "m", "Känguru": "n", "Apfel": "m",
+    "Sonne": "f", "Hund": "m", "Katze": "f", "Kaninchen": "n", "Huhn": "n", "Pizza": "f", "Schule": "f",
+    "Geburtstag": "m", "Regen": "m", "Bus": "m", "Zug": "m", "Vogel": "m", "Weihnachten": "n",
+    # a profession is named as a concept ("Es ist ein Beruf"), not as a person
+    "Lehrer": "n", "Arzt": "n",
+}
+SUBJEKT_ES = re.compile(r"(?:^|[.!?]\s+)It=(\w+)\s")
+
+
+def test_erklaeren_subject_it_follows_the_referent_gender():
+    karten = json.loads((DATA / "app" / "erklaeren.json").read_text(encoding="utf-8"))["karten"]
+    unbekannt = [k["de"] for k in karten if k["de"] not in ERKLAEREN_GENUS_SUBJEKT]
+    assert not unbekannt, f"give these cards a gender in ERKLAEREN_GENUS_SUBJEKT: {unbekannt}"
+    treffer = []
+    for karte in karten:
+        soll = SUBJEKT[ERKLAEREN_GENUS_SUBJEKT[karte["de"]]]
+        for satz in karte["saetze"]:
+            for m in SUBJEKT_ES.finditer(satz):
+                if m.group(1) != soll:
+                    treffer.append(f"{karte['de']} (want {soll}): {satz}")
+    assert not treffer, "\n".join(treffer)
+
+
+# Stories: "The dog=Hund ... . It=" in one line, the referent is the noun just named.
+GESCHICHTEN_GENUS = {
+    "dog": "m", "hedgehog": "m", "tree": "m", "ball": "m", "bird": "m", "kite": "m", "cage": "m", "biscuit": "m",
+    "cake": "m", "shoe": "m", "tiger": "m", "cap": "f", "banana": "f", "lemonade": "f", "bag": "f", "cat": "f",
+}
+GENUS_NOMINATIV = {"m": {"Er", "er"}, "f": {"Sie", "sie"}}
+NENNUNG_DANN_IT = re.compile(r"\b[Tt]he=\w+\s+(\w+)=\w+[^.!?]*[.!?]=?\S*\s+[“\"]?[Ii]t=(\w+)\s")
+
+
+def test_story_subject_it_after_a_named_noun_follows_its_gender():
+    treffer = []
+    for path in sorted((DATA / "app" / "geschichten").glob("*.json")):
+        for text in strings(json.loads(path.read_text(encoding="utf-8"))):
+            for m in NENNUNG_DANN_IT.finditer(text):
+                genus = GESCHICHTEN_GENUS.get(m.group(1))
+                if genus and m.group(2) not in GENUS_NOMINATIV[genus]:
+                    treffer.append(f"{path.name}: {text}")
+    assert not treffer, "\n".join(treffer)
+
+
+# Exact old glosses found by the audit that must not come back (the referent is named in the data around them).
+ALTE_GLOSSEN = {
+    "geschichten/g2-picnic.json": ["dog=Hund is=ist small.=klein. It=Es", "\"It=Es is=ist brown", "\"It=Es eats=isst a=eine banana"],
+    "geschichten/g4-night-in-the-tent.json": ["\"It=Es is=ist very=sehr small", "\"It=Es sleeps=schläft"],
+    "geschichten/g5-where-is-bobo.json": ["it=es is=ist my=meine banana", "it=es is=ist not=nicht open"],
+    "geschichten/g6-the-new-boy.json": ["It=Es is=ist from=von my=meiner grandma", "It=Es flies=fliegt", "It=Es likes=mag the=die cap",
+                                         "“It=“Es is=ist in=in a=einem tree"],
+    "gefuehle.json": ["\"It=Es is=ist hungry", "because=weil it=es is=ist hungry.=hungrig.\", \"bild\": \"🐯\""],
+    "gespraeche/d2-likes.json": ["It=Es is=ist at_home", "Is=Ist it=es big?", "Oh,=Oh, it=es is=ist small!", "It=Es is=ist a=ein big=großer dog"],
+    "gespraeche/d3-school.json": ["need=brauche it.=es.", "Is=Ist it=es in=in your=deinem pencil_case", "It=Es is=ist under=unter your=deinem chair"],
+    "gespraeche/d7-market.json": ["It=Es is=ist very=sehr big!=groß! Three", "it=es is=ist very=sehr small!", "One=Ein apple?=Apfel? It=Es"],
+    "gespraeche/d8-town.json": ["see=sehen it!=es!", "Where=Wo is=ist it?=es?", "dann right.=rechts. It=Es is=ist next_to"],
+    "gespraeche/d9-help.json": ["It=Es is=ist on=auf the=der left", "It=Es is=ist over=dort there.", "It=Es is=ist near=nahe the=dem park"],
+}
+
+
+def test_audit_round_4_glosses_stay_fixed():
+    treffer = []
+    for datei, alt in ALTE_GLOSSEN.items():
+        text = (DATA / "app" / datei).read_text(encoding="utf-8")
+        treffer += [f"{datei}: {a!r}" for a in alt if a in text]
+    assert not treffer, "\n".join(treffer)
+
+
+def test_homework_is_plural_in_the_gloss():
+    # "homework" is uncountable in English but "Hausaufgaben" is plural: sind, not ist; Sie, not Es.
+    text = (DATA / "app" / "geschichten" / "g7-robot-in-the-class.json").read_text(encoding="utf-8")
+    assert not re.search(r"[Hh]omework=Hausaufgaben is=ist", text)
+    assert not re.search(r"homework\.=Hausaufgaben\.\s+It=Es", text)

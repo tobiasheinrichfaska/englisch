@@ -23,7 +23,7 @@
         { "text": "Robo=Robo says:=sagt: “Beep!=“Piep! Now=Jetzt I=ich am=bin the=der teacher!”=Lehrer!”", "bild": "🤖" },
         { "text": "Robo=Robo says:=sagt: “Beep,=“Piep, please=bitte open=öffnet your=eure books!”=Bücher!”", "bild": "📖" },
         { "text": "The=Die class=Klasse laughs.=lacht. But=Aber Tom=Tom looks=schaut at=an his=seine homework.=Hausaufgaben.", "bild": "📓" },
-        { "text": "Oh=Oh no!=nein! His=Seine maths=Mathe homework=Hausaufgaben is=ist not=nicht done!=gemacht!", "bild": "😬" },
+        { "text": "Oh=Oh no!=nein! His=Seine maths=Mathe homework=Hausaufgaben is=sind not=nicht done!=gemacht!", "bild": "😬" },
         { "text": "Tom=Tom says:=sagt: “Mrs=“Frau Green=Green comes=kommt in=in ten=zehn minutes!”=Minuten!”", "bild": "⏰" }
       ],
       "wahl": {
@@ -41,8 +41,8 @@
         { "text": "Tom=Tom gives=gibt Robo=Robo his=sein maths=Mathe exercise_book.=Heft.", "bild": "📓" },
         { "text": "Robo=Robo looks=schaut at=an the=die homework.=Hausaufgaben.", "bild": "👀" },
         { "text": "Robo=Robo writes=schreibt very=sehr fast.=schnell. Beep,=Piep, beep,=piep, beep!=piep!", "bild": "✍️" },
-        { "text": "In=In one=einer minute=Minute the=die homework=Hausaufgaben is=ist done.=gemacht." },
-        { "text": "Tom=Tom looks=schaut at=an the=die homework.=Hausaufgaben. It=Es is=ist very=sehr good!=gut!", "bild": "✅" },
+        { "text": "In=In one=einer minute=Minute the=die homework=Hausaufgaben is=sind done.=gemacht." },
+        { "text": "Tom=Tom looks=schaut at=an the=die homework.=Hausaufgaben. It=Sie is=sind very=sehr good!=gut!", "bild": "✅" },
         { "text": "Tom=Tom says:=sagt: “Wow!=“Wow! Thank=Danke you,=dir, Robo!”=Robo!”", "bild": "😃" },
         { "text": "Now=Jetzt everybody=jeder gives=gibt Robo=Robo an=ein exercise_book.=Heft.", "bild": "📚" },
         { "text": "Now=Jetzt there=da are=sind nine=neun exercise_books=Hefte on=auf the=dem desk.=Pult." },
@@ -86,12 +86,12 @@
     {
       "id": "ehrlich",
       "zeilen": [
-        { "text": "Mrs=Frau Green=Green looks=schaut at=an the=die homework.=Hausaufgaben. It=Es is=ist very=sehr good.=gut.", "bild": "👩‍🏫" },
-        { "text": "Then=Dann she=sie says:=sagt: “Homework=“Hausaufgaben is=ist for=für you,=euch, not=nicht for=für Robo!”=Robo!”" },
+        { "text": "Mrs=Frau Green=Green looks=schaut at=an the=die homework.=Hausaufgaben. It=Sie is=sind very=sehr good.=gut.", "bild": "👩‍🏫" },
+        { "text": "Then=Dann she=sie says:=sagt: “Homework=“Hausaufgaben is=sind for=für you,=euch, not=nicht for=für Robo!”=Robo!”" },
         { "text": "Tom=Tom says:=sagt: “Sorry,=“Entschuldigung, Mrs=Frau Green.=Green. It=Es is=ist my=meine idea.”=Idee.”", "bild": "🙋" },
         { "text": "The=Die class=Klasse is=ist red.=rot. “Sorry,=“Entschuldigung, Mrs=Frau Green!”=Green!”", "bild": "😳" },
         { "text": "Mrs=Frau Green=Green laughs:=lacht: “OK.=“OK. But=Aber now=jetzt Robo=Robo has=hat homework=Hausaufgaben too!”=auch!”", "bild": "😄" },
-        { "text": "Robo=Robo says:=sagt: “Beep,=“Piep, what=was is=ist my=meine homework?”=Hausaufgaben?”", "bild": "🤖" },
+        { "text": "Robo=Robo says:=sagt: “Beep,=“Piep, what=was is=sind my=meine homework?”=Hausaufgaben?”", "bild": "🤖" },
         { "text": "“Robo,=“Robo, please=bitte sing=sing a=ein song=Lied for=für the=die class!”=Klasse!”" },
         { "text": "Robo=Robo sings:=singt: “Beep,=“Piep, beep,=piep, la, la, beep!”=piep!”", "bild": "🎤" },
         { "text": "His=Sein light=Licht is=ist green,=grün, red,=rot, green,=grün, red.=rot.", "bild": "🚨" },
@@ -117,7 +117,7 @@
         { "text": "Tom=Tom says:=sagt: “Robo,=“Robo, you=du are=bist a=ein super=super goalkeeper!”=Torwart!”" },
         { "text": "Robo=Robo says:=sagt: “Beep,=“Piep, I=ich love=liebe football!”=Fußball!”", "bild": "😃" },
         { "text": "But=Aber every=jeden day=Tag Robo=Robo has=hat homework=Hausaufgaben too.=auch.", "bild": "📓" },
-        { "text": "Robo=Robo says:=sagt: “Beep!=“Piep! Homework=Hausaufgaben is=ist not=nicht cool!”=cool!”", "bild": "😩" },
+        { "text": "Robo=Robo says:=sagt: “Beep!=“Piep! Homework=Hausaufgaben is=sind not=nicht cool!”=cool!”", "bild": "😩" },
         { "text": "Tom=Tom laughs:=lacht: “Now=“Jetzt you=du are=bist a=ein real=echter pupil,=Schüler, Robo!”=Robo!”", "bild": "😂" }
       ]
     },

@@ -129,14 +129,14 @@ function Verbindung({ v, onEntfernen, wiederLink }: { v: Verbunden; onEntfernen?
               Die Kinder bleiben an {v.name}: tritt es wieder bei (dieselbe Einladung wie für ein neues iPad), hat es seinen alten Platz.
             </p>
           )}
-          <button type="button" style={{ ...knopf, alignSelf: 'flex-start', padding: '8px 14px', fontSize: 17 }} onClick={onEntfernen}>
+          <button type="button" style={{ ...klein, alignSelf: 'flex-start' }} onClick={onEntfernen}>
             {v.name} entfernen
           </button>
         </>
       )}
       <button
         type="button"
-        style={{ ...hauptknopf, alignSelf: 'flex-start', padding: '8px 14px', fontSize: 17 }}
+        style={{ ...klein, background: FARBE.gruen, color: '#fff', alignSelf: 'flex-start' }}
         disabled={v.getrennt}
         onClick={() => ping(v.id)}
       >
