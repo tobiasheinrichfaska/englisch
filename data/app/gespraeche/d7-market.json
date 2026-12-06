@@ -148,7 +148,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "Yes,=Ja, please!=bitte! Ten=Zehn bananas!=Bananen!", "ziel": "affe-a" },
-        { "text": "Yes!=Ja! I=Ich am=bin the=der banana=Bananen king!=König!", "ziel": "koenig" }
+        { "text": "Yes!=Ja! Ten=Zehn bananas!=Bananen! I=Ich am=bin the=der banana=Bananen king!=König!", "ziel": "koenig" }
       ]
     },
     {
@@ -333,7 +333,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "The=Die banana=Banane is=ist free!=gratis! That=Das is=ist six=sechs pounds.=Pfund.", "ziel": "bezahlt" },
-        { "text": "One=Ein pound.=Pfund. Six=Sechs and=und one=eins is=ist seven.=sieben. Seven=Sieben pounds,=Pfund, please.=bitte.", "ziel": "bezahlt" }
+        { "text": "One=Eine banana=Banane is=ist fifty=fünfzig pence.=Pence. Six=Sechs pounds=Pfund fifty,=fünfzig, please.=bitte.", "ziel": "bezahlt" }
       ]
     },
     {

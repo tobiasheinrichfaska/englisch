@@ -57,8 +57,41 @@ def test_market_conversation_uses_pounds_like_the_rest():
 def test_king_queen_big_and_rubber_pictures_are_not_misleading():
     start = {w["en"]: w["emoji"] for w in _json("data/vocab/START.json")["items"]}
     satz = {w["en"]: w["emoji"] for w in _json("data/vocab/SATZ.json")["items"]}
-    assert start["king"] == "👑" and start["queen"] not in ("👸", "🤴")
+    assert start["king"] == "👑" and start["queen"] == "👸"  # the only queen-like emoji up to Unicode 13
     assert satz["big"] != start["elephant"]
     assert INHALTE["bilder"]["rubber"] != "🧽"
     figuren = [f["bild"] for f in _json("data/app/schreiben.json")["figuren"]]
-    assert "🤴" not in figuren and "👸" not in figuren
+    assert "🤴" not in figuren
+
+
+# Emoji of Unicode 14 and later cannot be drawn on iOS 15.3 and older (old iPads); codepoint ranges added since 14.
+NEUE_EMOJI = [(0x1F6DC, 0x1F6DF), (0x1F7F0, 0x1F7F0), (0x1F979, 0x1F979), (0x1F9CC, 0x1F9CC), (0x1FA75, 0x1FA77),
+              (0x1FA7B, 0x1FA7C), (0x1FA87, 0x1FA8F), (0x1FAA9, 0x1FAAF), (0x1FAB7, 0x1FABF), (0x1FAC3, 0x1FACF),
+              (0x1FAD7, 0x1FADF), (0x1FAE0, 0x1FAFF)]
+
+
+def _neue(text):
+    return [c for c in text if any(a <= ord(c) <= b for a, b in NEUE_EMOJI)]
+
+
+def test_no_emoji_newer_than_unicode_13_in_data():
+    funde = [(str(p.relative_to(ROOT)), _neue(p.read_text(encoding="utf-8")))
+             for p in sorted((ROOT / "data").rglob("*")) if p.is_file()]
+    assert [f for f in funde if f[1]] == []
+
+
+def test_denylist_catches_known_new_emoji():
+    assert _neue("🫅🟰🫵🛝🫠") == list("🫅🟰🫵🛝🫠") and _neue("👸⚖️🎠🥲🪙") == []
+
+
+def test_banana_prices_are_consistent_on_every_path():
+    text = (ROOT / "data/app/gespraeche/d7-market.json").read_text(encoding="utf-8")
+    assert "Seven=Sieben pounds" not in text and "fifty=fünfzig pence" in text
+    schritte = {s["id"]: s for s in json.loads(text)["schritte"]}
+    # "Ten bananas are five pounds" is only said after ten bananas were asked for
+    # every way into "koenig" and "affe-a" names the ten bananas (or comes from a step that ordered them)
+    for s in schritte.values():
+        for o in s["optionen"]:
+            if o.get("ziel") in ("koenig", "affe-a") and s["id"] not in ("affe", "bananen-ja"):
+                raise AssertionError(s["id"])
+    assert all("Ten=Zehn bananas" in o["text"] for o in schritte["bananen-ja"]["optionen"])

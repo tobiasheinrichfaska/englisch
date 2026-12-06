@@ -69510,7 +69510,7 @@
         },
         {
          "name": "The Queen",
-         "bild": "🫅"
+         "bild": "👸"
         },
         {
          "name": "Boo",
@@ -70168,7 +70168,7 @@
         },
         {
          "name": "The Queen",
-         "bild": "🫅"
+         "bild": "👸"
         },
         {
          "name": "Boo",
@@ -70465,7 +70465,7 @@
         },
         {
          "name": "The Queen",
-         "bild": "🫅"
+         "bild": "👸"
         },
         {
          "name": "Boo",
@@ -80527,7 +80527,7 @@
              "sprechen": "Me too! My dog is big."
             },
             "ziel": "hund-gross",
-            "bild": "🐶 🔼"
+            "bild": "🐶 🐋"
            }
           ]
          }
@@ -81207,7 +81207,7 @@
              "sprechen": "My dog is small. Goodbye!"
             },
             "ziel": "tschuess-a",
-            "bild": "🐶 🔽 👋"
+            "bild": "🐶 🐜 👋"
            },
            {
             "zeile": {
@@ -81250,7 +81250,7 @@
              ],
              "sprechen": "So cool! My dog is big too!"
             },
-            "bild": "😎 🐶 🔼"
+            "bild": "😎 🐶 🐋"
            }
           ]
          }
@@ -81293,7 +81293,7 @@
              "sprechen": "So cool! Is it big?"
             },
             "ziel": "katze-gross",
-            "bild": "😎 🔼"
+            "bild": "😎 🐋"
            },
            {
             "zeile": {
@@ -81709,7 +81709,7 @@
              ],
              "sprechen": "Oh, it is small! So cool!"
             },
-            "bild": "😮 🔽 😎"
+            "bild": "😮 🐜 😎"
            },
            {
             "zeile": {
@@ -81747,7 +81747,7 @@
              ],
              "sprechen": "Wow! It is a big dog!"
             },
-            "bild": "😮 🔼 🐶"
+            "bild": "😮 🐋 🐶"
            }
           ]
          }
@@ -81784,7 +81784,7 @@
              ],
              "sprechen": "No, it is small."
             },
-            "bild": "❌ 🔽"
+            "bild": "❌ 🐜"
            },
            {
             "zeile": {
@@ -82184,7 +82184,7 @@
              "sprechen": "Oh no! Where is my rubber?"
             },
             "ziel": "wo",
-            "bild": "😮 ❌ ❓ ⌫"
+            "bild": "😮 ❌ ❓ ✏️❌"
            }
           ]
          }
@@ -82416,7 +82416,7 @@
              "sprechen": "Here, you can have my rubber."
             },
             "ziel": "danke",
-            "bild": "🤲 ⌫"
+            "bild": "🤲 ✏️❌"
            }
           ]
          }
@@ -82744,7 +82744,7 @@
              "sprechen": "No, it is not. Can I have your rubber?"
             },
             "ziel": "noch",
-            "bild": "❌ ⌫"
+            "bild": "❌ ✏️❌"
            }
           ]
          }
@@ -83353,7 +83353,7 @@
              "sprechen": "Yuck! Here, you can have my rubber."
             },
             "ziel": "danke2",
-            "bild": "🤢 🤲 ⌫"
+            "bild": "🤢 🤲 ✏️❌"
            }
           ]
          }
@@ -84622,7 +84622,7 @@
              "sprechen": "A big or a small ice cream?"
             },
             "ziel": "groesse",
-            "bild": "🔼 🔽 🍦"
+            "bild": "🐋 🐜 🍦"
            },
            {
             "zeile": {
@@ -84748,7 +84748,7 @@
              "sprechen": "A big or a small juice?"
             },
             "ziel": "groesse",
-            "bild": "🔼 🔽 🧃"
+            "bild": "🐋 🐜 🧃"
            }
           ]
          }
@@ -85042,7 +85042,7 @@
              "sprechen": "Big, please!"
             },
             "ziel": "gross",
-            "bild": "🔼 🙏"
+            "bild": "🐋 🙏"
            },
            {
             "zeile": {
@@ -85061,7 +85061,7 @@
              "sprechen": "Small, please."
             },
             "ziel": "klein",
-            "bild": "🔽 🙏"
+            "bild": "🐜 🙏"
            }
           ]
          }
@@ -85990,7 +85990,7 @@
              "sprechen": "A big or a small water?"
             },
             "ziel": "groesse",
-            "bild": "🔼 🔽 💧"
+            "bild": "🐋 🐜 💧"
            }
           ]
          }
@@ -89438,7 +89438,7 @@
              "sprechen": "So cool! Is the cat big?"
             },
             "ziel": "katze-gross",
-            "bild": "😎 🐱 🔼"
+            "bild": "😎 🐱 🐋"
            },
            {
             "zeile": {
@@ -89781,7 +89781,7 @@
              "sprechen": "No, it is small. And your weekend?"
             },
             "ziel": "erzaehlen",
-            "bild": "❌ 🔽 🎉"
+            "bild": "❌ 🐜 🎉"
            },
            {
             "zeile": {
@@ -91259,7 +91259,7 @@
              "sprechen": "So cool! Is the dog big?"
             },
             "ziel": "hund-gross",
-            "bild": "😎 🐶 🔼"
+            "bild": "😎 🐶 🐋"
            },
            {
             "zeile": {
@@ -92307,7 +92307,7 @@
              "sprechen": "Yes, very big! Bye!"
             },
             "ziel": "tschuess-b",
-            "bild": "✅ 🔼 👋"
+            "bild": "✅ 🐋 👋"
            },
            {
             "zeile": {
@@ -92350,7 +92350,7 @@
              ],
              "sprechen": "No, it is small and very cool."
             },
-            "bild": "❌ 🔽 😎"
+            "bild": "❌ 🐜 😎"
            }
           ]
          }
@@ -93709,7 +93709,7 @@
              "sprechen": "The big apples are two pounds. The small apples are one pound."
             },
             "ziel": "groesse",
-            "bild": "🔼 🍎 2️⃣ 💷"
+            "bild": "🐋 🍎 2️⃣ 💷"
            }
           ]
          }
@@ -93966,7 +93966,7 @@
              "sprechen": "It is two pounds. It is big and fresh!"
             },
             "ziel": "zahlen",
-            "bild": "2️⃣ 💷 🔼 ✨"
+            "bild": "2️⃣ 💷 🐋 ✨"
            },
            {
             "zeile": {
@@ -94225,7 +94225,7 @@
              "sprechen": "Yes! A big lemonade is three pounds. A small lemonade is two."
             },
             "ziel": "limo-groesse",
-            "bild": "✅ 🔼 🍋 3️⃣"
+            "bild": "✅ 🐋 🍋 3️⃣"
            },
            {
             "zeile": {
@@ -94438,7 +94438,7 @@
              "sprechen": "Two big apples, please."
             },
             "ziel": "vier",
-            "bild": "2️⃣ 🔼 🍎 🙏"
+            "bild": "2️⃣ 🐋 🍎 🙏"
            },
            {
             "zeile": {
@@ -94467,7 +94467,7 @@
              "sprechen": "Six small apples, please."
             },
             "ziel": "sechs",
-            "bild": "6️⃣ 🔽 🍎 🙏"
+            "bild": "6️⃣ 🐜 🍎 🙏"
            }
           ]
          }
@@ -94936,6 +94936,16 @@
                "wort": "Yes"
               },
               {
+               "en": "Ten",
+               "de": "Zehn",
+               "wort": "Ten"
+              },
+              {
+               "en": "bananas!",
+               "de": "Bananen!",
+               "wort": "bananas"
+              },
+              {
                "en": "I",
                "de": "Ich",
                "wort": "I"
@@ -94961,10 +94971,10 @@
                "wort": "king"
               }
              ],
-             "sprechen": "Yes! I am the banana king!"
+             "sprechen": "Yes! Ten bananas! I am the banana king!"
             },
             "ziel": "koenig",
-            "bild": "✅ 🍌 👑"
+            "bild": "✅ 🔟 🍌 👑"
            }
           ]
          }
@@ -95022,7 +95032,7 @@
              "sprechen": "A big lemonade, please! I am very thirsty!"
             },
             "ziel": "limo-gross",
-            "bild": "🔼 🍋 🙏 🥤"
+            "bild": "🐋 🍋 🙏 🥤"
            },
            {
             "zeile": {
@@ -95051,7 +95061,7 @@
              "sprechen": "A small lemonade, please."
             },
             "ziel": "limo-klein",
-            "bild": "🔽 🍋 🙏"
+            "bild": "🐜 🍋 🙏"
            }
           ]
          }
@@ -95414,7 +95424,7 @@
              "sprechen": "Ten? Wow! How big is your family?"
             },
             "ziel": "familie",
-            "bild": "🔟 😮 ❓ 🔼"
+            "bild": "🔟 😮 ❓ 🐋"
            }
           ]
          }
@@ -95526,7 +95536,7 @@
              "sprechen": "Two big apples are four pounds. They are very sweet!"
             },
             "ziel": "zahlen",
-            "bild": "2️⃣ 🔼 🍎 4️⃣"
+            "bild": "2️⃣ 🐋 🍎 4️⃣"
            }
           ]
          }
@@ -96392,7 +96402,7 @@
              "sprechen": "Here you are. It is very big! Three pounds, please."
             },
             "ziel": "zahlen",
-            "bild": "🤲 🔼 3️⃣ 💷"
+            "bild": "🤲 🐋 3️⃣ 💷"
            }
           ]
          }
@@ -96509,7 +96519,7 @@
              "sprechen": "Here you are. Oh, it is very small! It is free."
             },
             "ziel": "geschenk",
-            "bild": "🤲 😮 🔽 🆓"
+            "bild": "🤲 😮 🐜 🆓"
            }
           ]
          }
@@ -96723,7 +96733,7 @@
              "sprechen": "A big juice? Here you are. That is three pounds."
             },
             "ziel": "zahlen",
-            "bild": "🔼 🧃 🤲 3️⃣"
+            "bild": "🐋 🧃 🤲 3️⃣"
            }
           ]
          }
@@ -96810,7 +96820,7 @@
              "sprechen": "Very big! And my dog likes apples too!"
             },
             "ziel": "zehn-b",
-            "bild": "🔼 🐶 🍎"
+            "bild": "🐋 🐶 🍎"
            }
           ]
          }
@@ -97302,28 +97312,13 @@
              "tokens": [
               {
                "en": "One",
-               "de": "Ein",
+               "de": "Eine",
                "wort": "One"
               },
               {
-               "en": "pound.",
-               "de": "Pfund.",
-               "wort": "pound"
-              },
-              {
-               "en": "Six",
-               "de": "Sechs",
-               "wort": "Six"
-              },
-              {
-               "en": "and",
-               "de": "und",
-               "wort": "and"
-              },
-              {
-               "en": "one",
-               "de": "eins",
-               "wort": "one"
+               "en": "banana",
+               "de": "Banane",
+               "wort": "banana"
               },
               {
                "en": "is",
@@ -97331,19 +97326,29 @@
                "wort": "is"
               },
               {
-               "en": "seven.",
-               "de": "sieben.",
-               "wort": "seven"
+               "en": "fifty",
+               "de": "fünfzig",
+               "wort": "fifty"
               },
               {
-               "en": "Seven",
-               "de": "Sieben",
-               "wort": "Seven"
+               "en": "pence.",
+               "de": "Pence.",
+               "wort": "pence"
               },
               {
-               "en": "pounds,",
-               "de": "Pfund,",
+               "en": "Six",
+               "de": "Sechs",
+               "wort": "Six"
+              },
+              {
+               "en": "pounds",
+               "de": "Pfund",
                "wort": "pounds"
+              },
+              {
+               "en": "fifty,",
+               "de": "fünfzig,",
+               "wort": "fifty"
               },
               {
                "en": "please.",
@@ -97351,10 +97356,10 @@
                "wort": "please"
               }
              ],
-             "sprechen": "One pound. Six and one is seven. Seven pounds, please."
+             "sprechen": "One banana is fifty pence. Six pounds fifty, please."
             },
             "ziel": "bezahlt",
-            "bild": "1️⃣ 💷 6️⃣ 7️⃣"
+            "bild": "1️⃣ 🍌 5️⃣0️⃣ 🪙"
            }
           ]
          }
@@ -98327,7 +98332,7 @@
              "sprechen": "I am very big. I can see it! It is near the park."
             },
             "ziel": "sehen",
-            "bild": "🔼 👀 📍 🌳"
+            "bild": "🐋 👀 📍 🌳"
            },
            {
             "zeile": {
@@ -98808,7 +98813,7 @@
              "sprechen": "So cool! I am small. Is it far?"
             },
             "ziel": "weit",
-            "bild": "😎 🔽 ↔️"
+            "bild": "😎 🐜 ↔️"
            }
           ]
          }
@@ -98915,7 +98920,7 @@
              "sprechen": "Hmm. The map is very small!"
             },
             "ziel": "kleine-karte",
-            "bild": "🤔 🗺️ 🔽"
+            "bild": "🤔 🗺️ 🐜"
            }
           ]
          }
@@ -99921,7 +99926,7 @@
              "sprechen": "Ha ha! I am big. I can see the station. Go straight on!"
             },
             "ziel": "danke-a",
-            "bild": "😂 🔼 👀 🚉"
+            "bild": "😂 🐋 👀 🚉"
            },
            {
             "zeile": {
@@ -100023,7 +100028,7 @@
              "sprechen": "No! I am a giraffe. I am too big!"
             },
             "ziel": "zu-gross",
-            "bild": "❌ 🦒 🔼"
+            "bild": "❌ 🦒 🐋"
            },
            {
             "zeile": {
@@ -101049,7 +101054,7 @@
              "sprechen": "So cool! You are big and I am small. Let's go!"
             },
             "ziel": "los",
-            "bild": "😎 🔼 🔽 🚶"
+            "bild": "😎 🐋 🐜 🚶"
            }
           ]
          }
@@ -170237,7 +170242,7 @@
          ]
         },
         {
-         "bild": "🫅",
+         "bild": "👸",
          "zeilen": [
           {
            "tokens": [
@@ -170450,7 +170455,7 @@
          ]
         },
         {
-         "bild": "🟰",
+         "bild": "⚖️",
          "zeilen": [
           {
            "tokens": [
@@ -170484,7 +170489,7 @@
          ]
         },
         {
-         "bild": "🟰",
+         "bild": "⚖️",
          "zeilen": [
           {
            "tokens": [
@@ -170501,7 +170506,7 @@
          ]
         },
         {
-         "bild": "🔼",
+         "bild": "🐋",
          "zeilen": [
           {
            "tokens": [
@@ -170637,7 +170642,7 @@
          ]
         },
         {
-         "bild": "🟰",
+         "bild": "⚖️",
          "zeilen": [
           {
            "tokens": [
@@ -170909,7 +170914,7 @@
          ]
         },
         {
-         "bild": "🫵",
+         "bild": "👉",
          "zeilen": [
           {
            "tokens": [
@@ -170926,7 +170931,7 @@
          ]
         },
         {
-         "bild": "🫵",
+         "bild": "👉",
          "zeilen": [
           {
            "tokens": [
@@ -171275,7 +171280,7 @@
          ]
         },
         {
-         "bild": "🫅",
+         "bild": "👸",
          "zeilen": [
           {
            "tokens": [
@@ -171488,7 +171493,7 @@
          ]
         },
         {
-         "bild": "🟰",
+         "bild": "⚖️",
          "zeilen": [
           {
            "tokens": [
@@ -171522,7 +171527,7 @@
          ]
         },
         {
-         "bild": "🟰",
+         "bild": "⚖️",
          "zeilen": [
           {
            "tokens": [
@@ -171539,7 +171544,7 @@
          ]
         },
         {
-         "bild": "🔼",
+         "bild": "🐋",
          "zeilen": [
           {
            "tokens": [
@@ -171675,7 +171680,7 @@
          ]
         },
         {
-         "bild": "🟰",
+         "bild": "⚖️",
          "zeilen": [
           {
            "tokens": [
@@ -171947,7 +171952,7 @@
          ]
         },
         {
-         "bild": "🫵",
+         "bild": "👉",
          "zeilen": [
           {
            "tokens": [
@@ -171964,7 +171969,7 @@
          ]
         },
         {
-         "bild": "🫵",
+         "bild": "👉",
          "zeilen": [
           {
            "tokens": [
@@ -175069,7 +175074,7 @@
          ]
         },
         {
-         "bild": "🫅",
+         "bild": "👸",
          "zeilen": [
           {
            "tokens": [
@@ -175273,7 +175278,7 @@
          ]
         },
         {
-         "bild": "🟰",
+         "bild": "⚖️",
          "zeilen": [
           {
            "tokens": [
@@ -175307,7 +175312,7 @@
          ]
         },
         {
-         "bild": "🟰",
+         "bild": "⚖️",
          "zeilen": [
           {
            "tokens": [
@@ -175324,7 +175329,7 @@
          ]
         },
         {
-         "bild": "🔼",
+         "bild": "🐋",
          "zeilen": [
           {
            "tokens": [
@@ -175460,7 +175465,7 @@
          ]
         },
         {
-         "bild": "🟰",
+         "bild": "⚖️",
          "zeilen": [
           {
            "tokens": [
@@ -175732,7 +175737,7 @@
          ]
         },
         {
-         "bild": "🫵",
+         "bild": "👉",
          "zeilen": [
           {
            "tokens": [
@@ -175749,7 +175754,7 @@
          ]
         },
         {
-         "bild": "🫵",
+         "bild": "👉",
          "zeilen": [
           {
            "tokens": [
@@ -178513,7 +178518,7 @@
          ]
         },
         {
-         "bild": "🛝",
+         "bild": "🎠",
          "zeilen": [
           {
            "tokens": [
@@ -179032,7 +179037,7 @@
          ]
         },
         {
-         "bild": "🛝",
+         "bild": "🎠",
          "zeilen": [
           {
            "tokens": [
@@ -179534,7 +179539,7 @@
          ]
         },
         {
-         "bild": "🫅",
+         "bild": "👸",
          "zeilen": [
           {
            "tokens": [
@@ -179738,7 +179743,7 @@
          ]
         },
         {
-         "bild": "🟰",
+         "bild": "⚖️",
          "zeilen": [
           {
            "tokens": [
@@ -179772,7 +179777,7 @@
          ]
         },
         {
-         "bild": "🟰",
+         "bild": "⚖️",
          "zeilen": [
           {
            "tokens": [
@@ -179789,7 +179794,7 @@
          ]
         },
         {
-         "bild": "🔼",
+         "bild": "🐋",
          "zeilen": [
           {
            "tokens": [
@@ -179925,7 +179930,7 @@
          ]
         },
         {
-         "bild": "🟰",
+         "bild": "⚖️",
          "zeilen": [
           {
            "tokens": [
@@ -180197,7 +180202,7 @@
          ]
         },
         {
-         "bild": "🫵",
+         "bild": "👉",
          "zeilen": [
           {
            "tokens": [
@@ -180214,7 +180219,7 @@
          ]
         },
         {
-         "bild": "🫵",
+         "bild": "👉",
          "zeilen": [
           {
            "tokens": [
@@ -182441,7 +182446,7 @@
          ]
         },
         {
-         "bild": "🛝",
+         "bild": "🎠",
          "zeilen": [
           {
            "tokens": [
@@ -188023,7 +188028,7 @@
         {
          "en": "queen",
          "de": "Königin",
-         "bild": "🫅",
+         "bild": "👸",
          "sprechen": "queen"
         },
         {
@@ -188097,7 +188102,7 @@
         {
          "en": "big",
          "de": "groß",
-         "bild": "🔼",
+         "bild": "🐋",
          "sprechen": "big"
         },
         {
@@ -188181,13 +188186,13 @@
         {
          "en": "you",
          "de": "du, ihr",
-         "bild": "🫵",
+         "bild": "👉",
          "sprechen": "you"
         },
         {
          "en": "your",
          "de": "dein, deine",
-         "bild": "🫵",
+         "bild": "👉",
          "sprechen": "your"
         }
        ],
@@ -189005,7 +189010,7 @@
         {
          "en": "playground",
          "de": "Spielplatz",
-         "bild": "🛝",
+         "bild": "🎠",
          "sprechen": "playground"
         },
         {
@@ -189187,7 +189192,7 @@
         {
          "en": "queen",
          "de": "Königin",
-         "bild": "🫅",
+         "bild": "👸",
          "sprechen": "queen"
         },
         {
@@ -189253,7 +189258,7 @@
         {
          "en": "big",
          "de": "groß",
-         "bild": "🔼",
+         "bild": "🐋",
          "sprechen": "big"
         },
         {
@@ -189337,13 +189342,13 @@
         {
          "en": "you",
          "de": "du, ihr",
-         "bild": "🫵",
+         "bild": "👉",
          "sprechen": "you"
         },
         {
          "en": "your",
          "de": "dein, deine",
-         "bild": "🫵",
+         "bild": "👉",
          "sprechen": "your"
         },
         {
@@ -190129,7 +190134,7 @@
         {
          "en": "playground",
          "de": "Spielplatz",
-         "bild": "🛝",
+         "bild": "🎠",
          "sprechen": "playground"
         },
         {

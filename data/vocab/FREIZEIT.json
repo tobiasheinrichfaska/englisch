@@ -24,7 +24,7 @@
     {"emoji": "🌸", "en": "flower", "de": "Blume", "find": ["flower"]},
     {"emoji": "🐦", "en": "bird", "de": "Vogel", "find": ["bird"]},
     {"emoji": "🐴", "en": "horse", "de": "Pferd", "find": ["horse"]},
-    {"emoji": "🛝", "en": "playground", "de": "Spielplatz", "find": ["playground"]},
+    {"emoji": "🎠", "en": "playground", "de": "Spielplatz", "find": ["playground"]},
     {"emoji": "🎾", "en": "tennis", "de": "Tennis", "find": ["tennis"]},
     {"emoji": "🏀", "en": "basketball", "de": "Basketball", "find": ["basketball"]},
     {"emoji": "🛹", "en": "skateboard", "de": "Skateboard", "find": ["skateboard"]},
