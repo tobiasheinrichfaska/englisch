@@ -114,7 +114,13 @@ export function meldungenText(liste: readonly Meldung[]): string {
 /** After a tap „Klingt falsch?“ is locked this long (repeated taps send one report). */
 export const SPERRE_MS = 1000;
 
+/** True once `abstand` ms have passed since `letzter`; a negative difference (clock set back) counts as passed. */
+export const abstandErreicht = (letzter: number, jetzt: number, abstand: number): boolean => {
+  const d = jetzt - letzter;
+  return d < 0 || d >= abstand;
+};
+
 /** True while the last tap (`letzter`, ms) is less than SPERRE_MS ago. */
 export function gesperrt(letzter: number, jetzt: number): boolean {
-  return jetzt - letzter < SPERRE_MS;
+  return !abstandErreicht(letzter, jetzt, SPERRE_MS);
 }

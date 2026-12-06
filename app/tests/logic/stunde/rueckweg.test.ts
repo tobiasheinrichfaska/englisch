@@ -100,7 +100,7 @@ describe('Rückweg eines iPads (its standing place, kept for a drop or a reload)
   it('reads back exactly what was stored; gone after six hours, none from the future', () => {
     expect(rueckwegLesen(JSON.parse(JSON.stringify(WEG)), JETZT)).toEqual(WEG);
     expect(rueckwegLesen({ ...WEG, zeit: JETZT - MAX_ALTER_MS - 1 }, JETZT)).toBeUndefined();
-    expect(rueckwegLesen({ ...WEG, zeit: JETZT + 1 }, JETZT)).toBeUndefined();
+    expect(rueckwegLesen({ ...WEG, zeit: JETZT + 60 * 60 * 1000 }, JETZT)).toBeUndefined();
   });
 
   it('refuses anything else', () => {

@@ -17,7 +17,10 @@ export function stundeSchuetzen(): () => void {
     wl.request('screen').then(
       (s) => {
         if (aus) void s.release().catch(() => undefined);
-        else sperre = s;
+        else {
+          void sperre?.release().catch(() => undefined); // never leave an earlier lock held
+          sperre = s;
+        }
       },
       () => undefined, // refused (power saving, no permission): the screen may go dark as before
     );

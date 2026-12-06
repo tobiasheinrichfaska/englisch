@@ -12,6 +12,7 @@ import {
   sicherungVergessen,
 } from '../../io/stundeSpeicher';
 import { meldungSpeichern } from '../../io/meldungen';
+import { abstandErreicht } from '../../logic/meldungen/meldungen';
 import { vorlesen } from '../../io/vorlesen';
 import { stundeSchuetzen } from '../../io/wachbleiben';
 import { ablaufAus } from '../../logic/stunde/ablauf';
@@ -240,7 +241,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
             // „Klingt falsch?“ on an iPad: kept here under the iPad's name (never the name the iPad gives itself).
             else if (v.t === 'meldung') {
               const jetzt = Date.now();
-              if (jetzt - (gemeldet.current.get(eigene) ?? 0) >= MELDUNG_ABSTAND_MS) {
+              if (abstandErreicht(gemeldet.current.get(eigene) ?? 0, jetzt, MELDUNG_ABSTAND_MS)) {
                 gemeldet.current.set(eigene, jetzt);
                 meldungSpeichern({ text: v.text, datei: v.datei, wo: v.wo, von: nameVon(eigene), zeit: jetzt });
               }

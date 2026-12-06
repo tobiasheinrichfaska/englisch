@@ -63,7 +63,9 @@ describe('Ausweis eines iPads (its place in a lesson, kept for a reload)', () =>
   it('is gone after six hours, and one from the future does not count', () => {
     expect(ausweisLesen({ ...AUSWEIS, zeit: JETZT - MAX_ALTER_MS }, JETZT)).toEqual({ ...AUSWEIS, zeit: JETZT - MAX_ALTER_MS });
     expect(ausweisLesen({ ...AUSWEIS, zeit: JETZT - MAX_ALTER_MS - 1 }, JETZT)).toBeUndefined();
-    expect(ausweisLesen({ ...AUSWEIS, zeit: JETZT + 1 }, JETZT)).toBeUndefined();
+    // A clock set back a little keeps the entry; far in the future it does not.
+    expect(ausweisLesen({ ...AUSWEIS, zeit: JETZT + 1000 }, JETZT)).toEqual({ ...AUSWEIS, zeit: JETZT + 1000 });
+    expect(ausweisLesen({ ...AUSWEIS, zeit: JETZT + 60 * 60 * 1000 }, JETZT)).toBeUndefined();
   });
 
   it('refuses anything else: missing or extra fields, bad ids, a name the host never gives', () => {
