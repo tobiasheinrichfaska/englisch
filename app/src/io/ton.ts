@@ -13,6 +13,9 @@ export function mikrofonFehler(e: unknown): string {
   // Before NotFoundError: that is also what we throw ourselves when the browser offers no microphone at all.
   if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) return 'Dieser Browser gibt hier kein Mikrofon frei (nur über https).';
   if (name === 'NotFoundError' || name === 'OverconstrainedError') return 'Dieses Gerät hat kein Mikrofon gefunden.';
+  if (name === 'NotReadableError' || name === 'AbortError') {
+    return 'Das Mikrofon wird gerade von einer anderen App benutzt (zum Beispiel bei einem Anruf) oder lässt sich nicht starten.';
+  }
   return `Das Mikrofon ließ sich nicht starten (${name || String(e)}).`;
 }
 
@@ -33,7 +36,7 @@ export interface Sender extends Ton {
 /** Make it in a tap: Safari plays sound only from an audio context a tap has started. */
 export function einladungsSender(): Sender {
   const ctx = new AudioContext();
-  void ctx.resume();
+  void ctx.resume().catch(() => undefined);
   let quelle: AudioBufferSourceNode | undefined;
   return {
     spielen(nachricht) {
@@ -50,7 +53,7 @@ export function einladungsSender(): Sender {
       quelle.start();
     },
     stop() {
-      void ctx.close();
+      void ctx.close().catch(() => undefined);
     },
   };
 }
@@ -87,7 +90,7 @@ export async function einladungHoeren(
     knoten.connect(ctx.destination); // its output stays silent; without a connection it is never called
   } catch (e) {
     for (const spur of stream?.getTracks() ?? []) spur.stop();
-    void ctx.close();
+    void ctx.close().catch(() => undefined);
     throw e;
   }
   const mikrofon = stream;
@@ -121,7 +124,7 @@ export async function einladungHoeren(
       vorbei = true;
       clearTimeout(warten);
       for (const spur of mikrofon.getTracks()) spur.stop();
-      void ctx.close();
+      void ctx.close().catch(() => undefined);
     },
   };
 }

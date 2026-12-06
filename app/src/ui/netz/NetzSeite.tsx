@@ -176,9 +176,12 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
 
   /** The page was left: an invitation still being made is closed again, none is started. */
   const weg = useRef(false);
+  const [einladungFehlt, setEinladungFehlt] = useState(false);
   const neueEinladung = async () => {
     if (weg.current) return;
     setEinladung(undefined);
+    setEinladungFehlt(false);
+    setHinweis(undefined);
     try {
       const angebot = await anbieten();
       const id = neueId();
@@ -191,6 +194,7 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
       setEinladung(aktuell.current);
     } catch (e) {
       setHinweis(meldung(e));
+      setEinladungFehlt(true);
     }
   };
   const gestartet = useRef(false);
@@ -328,7 +332,14 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
               )}
             </>
           ) : (
-            kamera !== 'startet' && <p style={{ margin: 0 }}>Einladung wird vorbereitet …</p>
+            kamera !== 'startet' &&
+            (einladungFehlt ? (
+              <button type="button" style={knopf} onClick={() => void neueEinladung()}>
+                Noch einmal
+              </button>
+            ) : (
+              <p style={{ margin: 0 }}>Einladung wird vorbereitet …</p>
+            ))
           )}
         </div>
         {kamera !== 'aus' && (
@@ -415,6 +426,8 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
   const fehlgeschlagen = useRef<{ text: string; bis: number }>(undefined);
   /** The running attempt's number and how to give its connection up („Noch einmal scannen“). */
   const versuch = useRef(0);
+  /** The camera hold of an answer still being made, so leaving the page can release it. */
+  const freigabeHalten = useRef<{ stop(): void }>(undefined);
   const aufgeben = useRef<() => void>(undefined);
 
   /** A rejoin code, scanned or from the link: back into the old place — true when it worked. */
@@ -450,6 +463,12 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
     const nr = (versuch.current += 1);
     try {
       freigabe = await freigeben();
+      freigabeHalten.current = freigabe;
+      if (nr !== versuch.current) {
+        // The page was left while the camera was being asked for.
+        freigabe.stop();
+        return true;
+      }
       setOhneKamera(false);
     } catch {
       setOhneKamera(true); // the answer still goes out — it works where the WLAN resolves *.local names
@@ -466,6 +485,10 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
       // With this iPad's identity in the answer the host can let it back in later without any code from it.
       const a = await antworten(n.sdp, await eigeneIdentitaet());
       freigabe?.stop(); // the address is in the answer now
+      if (nr !== versuch.current) {
+        a.abbrechen(); // the page was left meanwhile
+        return true;
+      }
       setCode(base64url(await beschreibungPacken('antwort', n.id, a.sdp)));
       setFehler(undefined);
       aufgeben.current = a.abbrechen;
@@ -504,6 +527,10 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
     () => () => {
       hoerNr.current += 1;
       horchen.current?.stop();
+      // A pending answer must not join this iPad later, unseen, nor keep a connection or the camera alive.
+      versuch.current += 1;
+      aufgeben.current?.();
+      freigabeHalten.current?.stop();
     },
     [],
   );

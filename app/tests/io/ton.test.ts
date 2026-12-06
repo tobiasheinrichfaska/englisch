@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { einladungHoeren, mikrofonFehler } from '../../src/io/ton';
+import { einladungHoeren, einladungsSender, mikrofonFehler } from '../../src/io/ton';
 
 class Spur {
   muted = false;
@@ -126,5 +126,30 @@ describe('mikrofonFehler', () => {
 
   it('with mediaDevices a NotFoundError still means no microphone', () => {
     expect(mikrofonFehler(nichtGefunden())).toMatch(/kein Mikrofon gefunden/);
+  });
+
+  it('regression: a microphone another app holds is explained in German, not as a raw error name', () => {
+    for (const name of ['NotReadableError', 'AbortError']) {
+      const text = mikrofonFehler(new DOMException('', name));
+      expect(text).toMatch(/anderen App/);
+      expect(text).not.toMatch(/Error/);
+    }
+  });
+});
+
+describe('audio context calls that reject', () => {
+  it('regression: resume() and close() of the sender leave no unhandled rejection', async () => {
+    const fehler: unknown[] = [];
+    const merken = (e: unknown) => fehler.push(e);
+    process.on('unhandledRejection', merken);
+    vi.spyOn(Kontext.prototype, 'resume').mockRejectedValue(new Error('resume'));
+    vi.spyOn(Kontext.prototype, 'close').mockRejectedValue(new Error('close'));
+    einladungsSender().stop();
+    await vi.advanceTimersByTimeAsync(10);
+    vi.useRealTimers();
+    await new Promise((fertig) => setTimeout(fertig, 20));
+    process.off('unhandledRejection', merken);
+    vi.restoreAllMocks();
+    expect(fehler).toEqual([]);
   });
 });
