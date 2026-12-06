@@ -472,7 +472,7 @@
 7. Das letzte Level („Alle Wörter gemischt“).
    Danach: Sechs Wörter, 18 Schritte, nie zwei Wörter mit gleichem Bild in einer Gruppe.
 
-### MT-BA — Bild je Antwort im Gespräch
+## MT-BA: Bild je Antwort im Gespräch
 
 1. **Gespräche** → ein Level → **„Los“**.
    Danach: Jede Antwort (A, B, C) hat links ein großes Bild (z. B. 👋 bei „Hello“, 🍕 bei „pizza“, 💶 bei „euros“), auch im Modus **„👂 Nur hören“**, wo der Text verdeckt ist.
