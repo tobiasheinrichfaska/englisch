@@ -60,7 +60,7 @@
       "antwort": "Yes,=Ja, he=er is.=ist.",
       "bild":    "😪" },
     { "frage":   "How=Wie is=ist the=der dog?=Hund?",
-      "antwort": "It=Es is=ist hungry.=hungrig.",
+      "antwort": "It=Er is=ist hungry.=hungrig.",
       "bild":    "🐶" },
     { "frage":   "Is=Ist Grandma=Oma worried?=besorgt?",
       "antwort": "Yes,=Ja, she=sie is.=ist.",
@@ -89,7 +89,7 @@
     { "text": "Dad=Papa is=ist worried=besorgt because=weil the=der dog=Hund is=ist not=nicht in=in the=dem garden.=Garten.", "bild": "😟" },
     { "text": "I=Ich am=bin calm=ruhig because=weil I=ich listen=höre to=zu music.=Musik.", "bild": "🎧" },
     { "text": "Tom and=und Ben are=sind excited=aufgeregt because=weil they=sie can=können go=gehen to=zu the=dem zoo=Zoo today.=heute.", "bild": "🦓" },
-    { "text": "The=Der tiger=Tiger is=ist angry=wütend because=weil it=es is=ist hungry.=hungrig.", "bild": "🐯" }
+    { "text": "The=Der tiger=Tiger is=ist angry=wütend because=weil it=er is=ist hungry.=hungrig.", "bild": "🐯" }
   ],
   "warum": [
     { "frage":   "Why=Warum are=bist you=du sad?=traurig?",
