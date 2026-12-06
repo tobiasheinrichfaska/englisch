@@ -419,10 +419,22 @@ def test_every_sentence_with_live_or_lives_was_checked_with_the_voice():
     """In a sentence the voice decides live/lives by the words around it: „Lions and monkeys live there.“ comes out
     /laɪv/. These were checked with the phonemizer of en_GB-cori-high (lˈɪv, lˈɪvz) — a new sentence with live
     or lives: check it the same way, then add it here."""
-    muster = re.compile(r"\b(?:%s)\b" % "|".join(ALLEIN_GESPROCHEN), re.IGNORECASE)
+    muster = re.compile(r"\b(?:live|lives)\b", re.IGNORECASE)
     assert {t for t in sprechtexte(daten()) if muster.search(t)} == {
         "It lives in Africa.", "It lives on the ice.", "It lives in Australia.", "It lives on a farm.",
         "Lions and monkeys live in it.", "It lives in a nest."}
+
+
+def test_every_sentence_with_use_or_close_was_checked_with_the_voice():
+    """Alone „use“ is the noun (jˈuːs) and „close“ the adjective (klˈəʊs); the tap plays the respellings „yooz“
+    (jˈuːz) and „cloze“ (klˈəʊz) instead. In a sentence the voice decides by the words around: „They use it.“
+    jˈuːz, but „Police cars … use it.“ jˈuːs — so the siren card says „can use it“ (jˈuːz). Checked with the
+    phonemizer of en_GB-cori-high; check a new sentence with use or close the same way, then add it here."""
+    assert ALLEIN_GESPROCHEN["use"] == "yooz" and ALLEIN_GESPROCHEN["close"] == "cloze"
+    muster = re.compile(r"\b(?:use|close)\b", re.IGNORECASE)
+    assert {t for t in sprechtexte(daten()) if muster.search(t) and " " in t} == {
+        "Police cars and fire engines can use it.", "Mrs Green says, Now we close the cage!"}
+    assert {"yooz", "cloze"} <= set(sprechtexte(daten()))
 
 
 def test_sentence_text_drops_quote_marks_and_lone_dashes():
