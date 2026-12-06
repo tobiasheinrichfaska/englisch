@@ -179,7 +179,8 @@
         { "en": "juice", "de": "Saft" },
         { "en": "sweet", "de": "süß" },
         { "en": "small", "de": "klein" },
-        { "en": "eat", "de": "essen" }
+        { "en": "eat", "de": "essen" },
+        { "en": "healthy", "de": "gesund" }
       ]
     },
     {
@@ -269,7 +270,9 @@
         { "en": "photo", "de": "Foto" },
         { "en": "family", "de": "Familie" },
         { "en": "go", "de": "gehen" },
-        { "en": "big", "de": "groß" }
+        { "en": "big", "de": "groß" },
+        { "en": "park", "de": "Park" },
+        { "en": "sheep", "de": "Schaf" }
       ]
     },
     {
@@ -338,7 +341,8 @@
         { "en": "big", "de": "groß" },
         { "en": "brown", "de": "braun" },
         { "en": "legs", "de": "Beine" },
-        { "en": "animal", "de": "Tier" }
+        { "en": "animal", "de": "Tier" },
+        { "en": "riding", "de": "Reiten" }
       ]
     },
     {
@@ -440,7 +444,7 @@
       "saetze": [
         "It=Es is=ist in=in your=deiner bag.=Tasche.",
         "It=Es has=hat many=viele pages.=Seiten.",
-        "It=Es has=hat a=eine story.=Geschichte.",
+        "It=Es is=ist made=gemacht of=aus paper.=Papier.",
         "You=Du can=kannst read=lesen it.=es."
       ],
       "hilfen": [
@@ -453,7 +457,8 @@
         { "en": "paper", "de": "Papier" },
         { "en": "school", "de": "Schule" },
         { "en": "bag", "de": "Tasche" },
-        { "en": "open", "de": "öffnen" }
+        { "en": "open", "de": "öffnen" },
+        { "en": "shelf", "de": "Regal" }
       ]
     },
     {
@@ -913,6 +918,167 @@
         { "en": "winter", "de": "Winter" },
         { "en": "family", "de": "Familie" },
         { "en": "sing", "de": "singen" }
+      ]
+    },
+    {
+      "wort": "soccer",
+      "de": "Fußball",
+      "bild": "⚽",
+      "saetze": [
+        "Two=Zwei teams=Mannschaften play=spielen it.=es.",
+        "You=Du kick=trittst a=einen round=runden ball.=Ball.",
+        "A=Ein referee=Schiedsrichter watches=beobachtet the=das game.=Spiel.",
+        "You=Du play=spielst it=es on=auf green=grünem grass.=Gras."
+      ],
+      "hilfen": [
+        { "en": "ball", "de": "Ball" },
+        { "en": "referee", "de": "Schiedsrichter" },
+        { "en": "goal", "de": "Tor" },
+        { "en": "grass", "de": "Gras" },
+        { "en": "team", "de": "Mannschaft" },
+        { "en": "kick", "de": "treten" },
+        { "en": "player", "de": "Spieler" },
+        { "en": "whistle", "de": "Pfeife" },
+        { "en": "match", "de": "Spiel" },
+        { "en": "win", "de": "gewinnen" }
+      ]
+    },
+    {
+      "wort": "music",
+      "de": "Musik",
+      "bild": "🎵",
+      "saetze": [
+        "You=Du hear=hörst it=es with=mit your=deinen ears.=Ohren.",
+        "It=Es can=kann be=sein loud=laut or=oder quiet.=leise.",
+        "You=Du can=kannst sing=singen or=oder dance=tanzen to=zu it.=ihr.",
+        "A=Eine band=Band makes=macht it.=sie."
+      ],
+      "hilfen": [
+        { "en": "loud", "de": "laut" },
+        { "en": "hear", "de": "hören" },
+        { "en": "ear", "de": "Ohr" },
+        { "en": "sing", "de": "singen" },
+        { "en": "song", "de": "Lied" },
+        { "en": "guitar", "de": "Gitarre" },
+        { "en": "piano", "de": "Klavier" },
+        { "en": "dance", "de": "tanzen" },
+        { "en": "radio", "de": "Radio" },
+        { "en": "band", "de": "Band" }
+      ]
+    },
+    {
+      "wort": "bird",
+      "de": "Vogel",
+      "bild": "🐦",
+      "saetze": [
+        "It=Es has=hat two=zwei wings.=Flügel.",
+        "It=Es can=kann fly=fliegen in=im the=dem sky.=Himmel.",
+        "It=Es lives=lebt in=in a=einem nest.=Nest.",
+        "It=Es sings=singt in=am the=dem morning.=Morgen."
+      ],
+      "hilfen": [
+        { "en": "fly", "de": "fliegen" },
+        { "en": "wings", "de": "Flügel" },
+        { "en": "sky", "de": "Himmel" },
+        { "en": "nest", "de": "Nest" },
+        { "en": "egg", "de": "Ei" },
+        { "en": "feather", "de": "Feder" },
+        { "en": "sing", "de": "singen" },
+        { "en": "tree", "de": "Baum" },
+        { "en": "small", "de": "klein" },
+        { "en": "beak", "de": "Schnabel" }
+      ]
+    },
+    {
+      "wort": "siren",
+      "de": "Sirene",
+      "bild": "🚨",
+      "saetze": [
+        "It=Es makes=macht a=ein loud=lautes sound.=Geräusch.",
+        "It=Es has=hat a=ein flashing=blinkendes light.=Licht.",
+        "Police=Polizei cars=Autos and=und fire=Feuerwehr engines=Wagen use=benutzen it.=sie.",
+        "You=Du hear=hörst it=sie when=wenn there=es is=ist an=einen emergency.=Notfall."
+      ],
+      "hilfen": [
+        { "en": "police", "de": "Polizei" },
+        { "en": "firefighters", "de": "Feuerwehrleute" },
+        { "en": "sound", "de": "Geräusch" },
+        { "en": "light", "de": "Licht" },
+        { "en": "loud", "de": "laut" },
+        { "en": "ambulance", "de": "Krankenwagen" },
+        { "en": "emergency", "de": "Notfall" },
+        { "en": "blue", "de": "blau" },
+        { "en": "fast", "de": "schnell" },
+        { "en": "help", "de": "Hilfe" }
+      ]
+    },
+    {
+      "wort": "river",
+      "de": "Fluss",
+      "bild": "🏞️",
+      "saetze": [
+        "It=Es is=ist long=lang and=und full=voll of=von water.=Wasser.",
+        "It=Es flows=fließt into=in the=das sea.=Meer.",
+        "You=Du can=kannst catch=fangen fish=Fische in=in it.=ihm.",
+        "A=Eine bridge=Brücke goes=führt over=über it.=ihn."
+      ],
+      "hilfen": [
+        { "en": "water", "de": "Wasser" },
+        { "en": "bridge", "de": "Brücke" },
+        { "en": "fish", "de": "Fisch" },
+        { "en": "sea", "de": "Meer" },
+        { "en": "boat", "de": "Boot" },
+        { "en": "swim", "de": "schwimmen" },
+        { "en": "long", "de": "lang" },
+        { "en": "shore", "de": "Ufer" },
+        { "en": "wet", "de": "nass" },
+        { "en": "flow", "de": "fließen" }
+      ]
+    },
+    {
+      "wort": "cucumber",
+      "de": "Gurke",
+      "bild": "🥒",
+      "saetze": [
+        "It=Es is=ist a=ein long=langes green=grünes vegetable.=Gemüse.",
+        "You=Du eat=isst it=sie in=in a=einem salad.=Salat.",
+        "It=Es has=hat a=viel lot=viel of=von water=Wasser inside.=darin.",
+        "It=Es is=ist often=oft on=auf a=einem sandwich.=Sandwich."
+      ],
+      "hilfen": [
+        { "en": "green", "de": "grün" },
+        { "en": "long", "de": "lang" },
+        { "en": "vegetable", "de": "Gemüse" },
+        { "en": "salad", "de": "Salat" },
+        { "en": "water", "de": "Wasser" },
+        { "en": "fresh", "de": "frisch" },
+        { "en": "crunchy", "de": "knackig" },
+        { "en": "sandwich", "de": "Sandwich" },
+        { "en": "pickle", "de": "Essiggurke" },
+        { "en": "eat", "de": "essen" }
+      ]
+    },
+    {
+      "wort": "orange",
+      "de": "Orange",
+      "bild": "🍊",
+      "saetze": [
+        "It=Es is=ist a=eine round=runde fruit.=Frucht.",
+        "It=Es is=ist sweet=süß and=und yummy.=lecker.",
+        "You=Du can=kannst make=machen juice=Saft from=aus it.=ihr.",
+        "It=Es has=hat the=die same=gleiche colour=Farbe as=wie a=eine carrot.=Karotte."
+      ],
+      "hilfen": [
+        { "en": "sweet", "de": "süß" },
+        { "en": "yummy", "de": "lecker" },
+        { "en": "juice", "de": "Saft" },
+        { "en": "round", "de": "rund" },
+        { "en": "fruit", "de": "Obst" },
+        { "en": "peel", "de": "Schale" },
+        { "en": "vitamin", "de": "Vitamin" },
+        { "en": "carrot", "de": "Karotte" },
+        { "en": "colour", "de": "Farbe" },
+        { "en": "breakfast", "de": "Frühstück" }
       ]
     }
   ]
