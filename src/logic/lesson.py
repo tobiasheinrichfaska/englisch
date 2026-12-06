@@ -1,5 +1,7 @@
 """Lesson data rules: validation and helpers. Pure — no HTML, no file I/O."""
 
+import re
+
 from src.logic.abc import validate_abc
 from src.logic.decode import contains_phrase, english, parse_decoded
 
@@ -17,6 +19,12 @@ SECTION_FIELDS = {
 }
 
 
+# The colours html_page.py defines as `.c-*` classes.
+ROLE_COLORS = ("green", "blue", "purple", "orange", "grey", "red")
+MAX_LINES_PER_PAGE = 40
+FILE_NAME = re.compile(r"[A-Za-z0-9_-]+")
+
+
 def duplicate_errors(docs: list[dict]) -> list[str]:
     """`id` and `file` must be unique: a second `file` would overwrite the first sheet."""
     errors = []
@@ -24,9 +32,10 @@ def duplicate_errors(docs: list[dict]) -> list[str]:
         seen = set()
         for doc in docs:
             value = doc.get(key)
-            if value and value in seen:
+            folded = value.casefold() if isinstance(value, str) else value
+            if value and folded in seen:  # case-insensitive: 'A.html' and 'a.html' collide on Windows/macOS
                 errors.append(f"two documents share the {key} '{value}'")
-            seen.add(value)
+            seen.add(folded)
     return errors
 
 
@@ -43,7 +52,7 @@ def resolve_vocab(doc: dict, store: dict[str, dict]) -> dict:
     """Replace a vocab reference ("START" or a list of ids) by the items of those sets.
 
     Each item is copied and tagged with its set's `label` and `color`.
-    Raises KeyError for an unknown set id.
+    Raises KeyError for an unknown set id, ValueError for a set that lacks `label`, `color`, `source` or `items`.
     """
     ref = doc.get("vocab")
     if ref is None or (isinstance(ref, list) and all(isinstance(x, dict) for x in ref)):
@@ -52,7 +61,14 @@ def resolve_vocab(doc: dict, store: dict[str, dict]) -> dict:
     items = []
     for set_id in ids:
         vocab_set = store[set_id]
+        missing = [k for k in ("label", "color", "items") if k not in vocab_set]
+        if missing:
+            raise ValueError(f"vocab set '{set_id}' lacks {', '.join(repr(k) for k in missing)}")
         items += [dict(item, set=vocab_set["label"], setColor=vocab_set["color"]) for item in vocab_set["items"]]
+    if not doc.get("source"):
+        no_source = [i for i in ids if "source" not in store[i]]
+        if no_source:
+            raise ValueError(f"vocab set '{no_source[0]}' lacks 'source'")
     return dict(doc, vocab=items, source=doc.get("source") or " + ".join(store[i]["source"] for i in ids))
 
 
@@ -88,6 +104,9 @@ def validate_lesson(lesson: dict) -> list[str]:
     for key in ("id", "file", "title", "sections", "footer"):
         if not lesson.get(key):
             errors.append(f"missing '{key}'")
+    file_name = lesson.get("file")
+    if file_name and not (isinstance(file_name, str) and FILE_NAME.fullmatch(file_name)):
+        errors.append(f"file '{file_name}' may only contain letters, digits, '_' and '-' (it becomes stunden/<file>.html)")
 
     for section in lesson.get("sections", []):
         if section not in SECTION_REQUIREMENTS:
@@ -137,9 +156,11 @@ def _validate_story(story: dict) -> list[str]:
             errors.append(f"story: missing '{key}'")
     for name, role in roles.items():
         errors += [f"story: role '{name}' needs '{k}'" for k in ("color", "name") if not role.get(k)]
+        if role.get("color") and role["color"] not in ROLE_COLORS:
+            errors.append(f"story: role '{name}' has unknown color '{role['color']}' (allowed: {', '.join(ROLE_COLORS)})")
     per_page = story.get("linesPerPage", 10)
-    if not isinstance(per_page, int) or per_page < 1:
-        errors.append("story: linesPerPage must be a whole number, at least 1")
+    if isinstance(per_page, bool) or not isinstance(per_page, int) or not 1 <= per_page <= MAX_LINES_PER_PAGE:
+        errors.append(f"story: linesPerPage must be a whole number from 1 to {MAX_LINES_PER_PAGE}")
     if story.get("title"):
         try:
             parse_decoded(story["title"])

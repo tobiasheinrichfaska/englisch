@@ -311,3 +311,38 @@ def test_story_title_is_checked_as_decoded_text():
     lesson = minimal_lesson()
     lesson["story"]["title"] = "A=Ein you="
     assert any(e.startswith("story title:") for e in validate_lesson(lesson))
+
+
+def test_story_role_color_must_be_one_the_css_defines():
+    lesson = minimal_lesson()
+    lesson["story"]["roles"]["M"]["color"] = "pink"
+    errors = validate_lesson(lesson)
+    assert any("unknown color 'pink'" in e and "green" in e and "red" in e for e in errors)
+
+
+@pytest.mark.parametrize("file", ["../x", "a/b", "a.b", "a b", "ä"])
+def test_lesson_file_must_be_a_plain_name(file):
+    lesson = minimal_lesson()
+    lesson["file"] = file
+    assert any(e.startswith("file ") for e in validate_lesson(lesson))
+
+
+def test_duplicate_files_and_ids_ignore_case():
+    docs = [{"id": "A", "file": "Sheet"}, {"id": "a", "file": "sheet"}]
+    assert len(duplicate_errors(docs)) == 2
+
+
+@pytest.mark.parametrize("value", [True, 0, 41, 2.5, "9"])
+def test_lines_per_page_is_a_sensible_whole_number(value):
+    lesson = minimal_lesson()
+    lesson["story"]["linesPerPage"] = value
+    assert any("linesPerPage" in e for e in validate_lesson(lesson))
+
+
+def test_a_vocab_set_missing_a_key_is_not_reported_as_unknown():
+    store = {"X": {"id": "X", "color": "green", "items": [], "source": "s"}}
+    docs = load_documents(store, [{"id": "t", "vocab": "X"}])
+    assert "lacks 'label'" in docs[0]["_error"]
+    assert "unknown" not in docs[0]["_error"]
+    docs = load_documents({}, [{"id": "t", "vocab": "X"}])
+    assert "unknown vocab set" in docs[0]["_error"]

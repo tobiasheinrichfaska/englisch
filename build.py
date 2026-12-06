@@ -55,15 +55,17 @@ def load_geschichten(ordner: Path = DATA / "app") -> dict[str, dict]:
     return alle
 
 
-def load_documents(store: dict[str, dict]) -> list[dict]:
-    """All lessons with vocab references resolved (an unknown reference becomes an `_error` entry)."""
+def load_documents(store: dict[str, dict], rohe: list[dict] | None = None) -> list[dict]:
+    """All lessons with vocab references resolved (an unknown reference becomes an `_error` entry).
+    `rohe` replaces the lessons read from data/lessons/ (tests)."""
     docs = []
-    for path in sorted((DATA / "lessons").glob("*.json")):
-        doc = load_json(path)
+    for doc in rohe if rohe is not None else [load_json(p) for p in sorted((DATA / "lessons").glob("*.json"))]:
         try:
             docs.append(resolve_vocab(doc, store))
         except KeyError as exc:
             docs.append(dict(doc, _error=f"unknown vocab set {exc}"))
+        except ValueError as exc:  # a known set that lacks a key
+            docs.append(dict(doc, _error=str(exc)))
     return docs
 
 
