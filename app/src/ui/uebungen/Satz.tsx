@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import type { Token } from '../../logic/uebungen/typen';
 import type { WortZustand } from '../../logic/uebungen/runde';
 import { FARBE, ZIEL } from './stil';
@@ -24,6 +25,14 @@ export function Satz({
   onWort: (token: Token) => void;
   onAufdecken: (t: number) => void;
 }) {
+  // The „Deutsch?“ button unmounts when pressed; focus moves to the word button of the same token, not to the page.
+  const wortKnoepfe = useRef<(HTMLButtonElement | null)[]>([]);
+  const fokusNach = useRef<number | null>(null);
+  useEffect(() => {
+    if (fokusNach.current === null) return;
+    wortKnoepfe.current[fokusNach.current]?.focus({ preventScroll: true });
+    fokusNach.current = null;
+  });
   return (
     <div
       lang="en"
@@ -51,6 +60,9 @@ export function Satz({
           <div key={t} style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
           <button
             type="button"
+            ref={(e) => {
+              wortKnoepfe.current[t] = e;
+            }}
             aria-label={enVerdeckt ? 'verdeckt – antippen zum Aufdecken' : undefined}
             onClick={() => (enVerdeckt ? onAufdecken(t) : onWort(token))}
             style={{
@@ -107,7 +119,10 @@ export function Satz({
             <button
               type="button"
               aria-label="Deutsch aufdecken"
-              onClick={() => onAufdecken(t)}
+              onClick={() => {
+                fokusNach.current = t;
+                onAufdecken(t);
+              }}
               style={{
                 fontSize: Math.max(15, groesse * 0.5),
                 color: FARBE.leise,

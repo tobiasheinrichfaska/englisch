@@ -113,11 +113,15 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
   answer, and the fixes of audit rounds 1 to 3 (held places bound to the iPad, glosses and generator
   validation, storage and clock fixes, join and camera cleanup). A maintainer tries the test area first, then
   `test` → `main`.
-- Since the list above, PRs #20 to #28 added: host hardening (rate limit per channel, 15 s sign-in timeout, resend
+- Since the list above, PRs #20 to #41 added: host hardening (rate limit per channel, 15 s sign-in timeout, resend
   of the current state to iPads that missed a send, version jump after a restart); the system back gesture stays
   inside the app on full pages (an invitation link is consumed when its page closes, also on the entry below)
   and does nothing in a running round and on the rejoin page; an error boundary with „Neu laden“; emoji limited
-  to Unicode 13 or older, enforced by a test denylist.
+  to Unicode 13 or older, enforced by a test denylist; a confirmation before the Level button resets a round with
+  progress; reworded clips for „use“ and „close“; fixes for stale local names, the throttle after a clock step
+  back, and the page history at an invitation link on reload and forward (hand test MT-VG); task-less children
+  dropped when a name-list change removes them from a device; German glosses of object „it“ by gender and
+  illogical conversation paths; 44 px tap targets and kept focus after page changes; stale docs.
 - Hand tests on real iPads before the release: MT-HM, MT-BF, MT-ZP, MT-DS, MT-BA, MT-VG (`manual_tests/07_app.md`; MT-VG: system back gesture, reload and forward on a real iPad).
 - Not tried on real devices: sound join (MT-76 and following). Open from the audit, waiting for that test:
   `resume()` timeout, 20 s hint and receiver buffer cap in `logic/ton/modem.ts` and `io/ton.ts`.

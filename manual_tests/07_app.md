@@ -485,7 +485,7 @@
 
 ## MT-VG: Zurück-Geste des Systems, Neuladen und Vorwärts
 
-**Voraussetzungen:** Die veröffentlichte App ist im Safari-Tab (oder als installierte App) offen und zeigt die Räder. Für Schritt 5 liegt ein Einladungslink bereit (Lehrergerät: „Per QR aufnehmen“ → Link teilen), sonst Schritt 5 und 6 auslassen.
+**Voraussetzungen:** Die veröffentlichte App ist im Safari-Tab (oder als installierte App) offen und zeigt die Räder. Für Schritt 5 liegt ein Einladungslink bereit (Lehrergerät: „Per QR aufnehmen“ → den Link aus dem Textfeld unter dem QR-Code kopieren), sonst Schritt 5 und 6 auslassen.
 
 **Schritte:**
 1. Eine Übung öffnen („Los!“), dann vom linken Rand nach rechts wischen (System-Zurück).
