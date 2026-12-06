@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { ausBase64url, ausFragment, base64url, einladungsLink, gleicheId } from '../../logic/netz/einladung';
+import { fragmentAbraeumen } from '../../logic/navigation/zurueckSeite';
+import { ausBase64url,ausFragment, base64url, einladungsLink, gleicheId } from '../../logic/netz/einladung';
 import { platzCodeLesen } from '../../logic/netz/identitaet';
 import { KEINE_ANTWORT, einmalLesen, nachFehlschlag, nurAktuell } from '../../logic/netz/beitritt';
 import { qrBild } from '../../logic/netz/qr';
@@ -128,14 +129,14 @@ function Verbindung({ v, onEntfernen, wiederLink }: { v: Verbunden; onEntfernen?
               Die Kinder bleiben an {v.name}: tritt es wieder bei (dieselbe Einladung wie für ein neues iPad), hat es seinen alten Platz.
             </p>
           )}
-          <button type="button" style={{ ...knopf, alignSelf: 'flex-start', padding: '8px 14px', fontSize: 17 }} onClick={onEntfernen}>
+          <button type="button" style={{ ...klein, alignSelf: 'flex-start' }} onClick={onEntfernen}>
             {v.name} entfernen
           </button>
         </>
       )}
       <button
         type="button"
-        style={{ ...hauptknopf, alignSelf: 'flex-start', padding: '8px 14px', fontSize: 17 }}
+        style={{ ...klein, background: FARBE.gruen, color: '#fff', alignSelf: 'flex-start' }}
         disabled={v.getrennt}
         onClick={() => ping(v.id)}
       >
@@ -437,7 +438,7 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
   const wiederAnnehmen = async (bytes: Uint8Array, inDerApp: boolean): Promise<boolean> => {
     try {
       await wieder.mitCode(bytes);
-      if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      fragmentAbraeumen(window);
       setFehler(undefined);
       setPhase('verbunden');
       return true;
@@ -501,7 +502,7 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
       stunde.beitreten(kanal);
       aufgeben.current = undefined; // joined: leaving the page must not close the live connection
       // The invitation is used up: a reload must ask „Wieder in die Stunde?“, not answer it again.
-      if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      fragmentAbraeumen(window);
       setPhase('verbunden');
     } catch (e) {
       freigabe?.stop();

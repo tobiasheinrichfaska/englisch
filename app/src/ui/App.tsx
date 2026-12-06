@@ -4,7 +4,7 @@ import { namenLaden, namenSpeichern } from '../io/namen';
 import { ausFragment } from '../logic/netz/einladung';
 import { aufgabeVon, imAuftrag, kinderAn } from '../logic/stunde/stunde';
 import { baumAus, uebungMitId } from '../logic/uebungen/menue';
-import { seiteVon, zurueckAuf } from '../logic/navigation/zurueckSeite';
+import { fragmentAbraeumen, seiteVon, zurueckAuf } from '../logic/navigation/zurueckSeite';
 import { namenNachgefuehrt } from '../logic/uebungen/runde';
 import { datenLesen, type AppDaten } from '../logic/uebungen/typen';
 import { MeldungenSeite } from './meldungen/MeldungenSeite';
@@ -108,7 +108,7 @@ function Uebungen({ daten }: { daten: AppDaten }) {
   useEffect(() => {
     if (netz) return undefined;
     const abraeumen = () => {
-      if (window.location.hash) window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+      fragmentAbraeumen(window);
     };
     abraeumen();
     window.addEventListener('popstate', abraeumen);

@@ -3,7 +3,7 @@
 // entry in the browser's history; closing it by the app's own „Zurück“ takes that entry away again.
 // A view open inside the page (innereEbenen) closes first.
 import { useEffect, useRef } from 'react';
-import { vorwaertsAufSeitenEintrag } from '../../logic/navigation/zurueckSeite';
+import { seiteneintragAnlegen, vorwaertsAufSeitenEintrag } from '../../logic/navigation/zurueckSeite';
 import { innereEbeneSchliessen } from './innereEbenen';
 
 // `history.back()` calls of the hooks whose popstate has not come yet. Several hooks listen (the wheel's and
@@ -79,12 +79,12 @@ export function useZurueckGeste(offen: string | null, zurueck: () => unknown): v
         const spaeter = () => {
           if (eigeneRuecksprunge > 0) return;
           warteEnde(wartet);
-          if (eintrag.current) history.pushState({ app: 'seite' }, '');
+          if (eintrag.current) seiteneintragAnlegen(window);
         };
         wartet.current = spaeter;
         window.addEventListener('popstate', spaeter);
       } else {
-        history.pushState({ app: 'seite' }, '');
+        seiteneintragAnlegen(window);
       }
     } else if (!offen && eintrag.current) {
       // closed in the app: the entry goes, the popstate it causes is ours
@@ -105,12 +105,12 @@ export function useZurueckGeste(offen: string | null, zurueck: () => unknown): v
       }
       if (innereEbeneSchliessen()) {
         // a view inside the page closed — the page stays, and so does its entry
-        history.pushState({ app: 'seite' }, '');
+        seiteneintragAnlegen(window);
         return;
       }
       eintrag.current = false;
       if (aktuell.current() === false) {
-        history.pushState({ app: 'seite' }, '');
+        seiteneintragAnlegen(window);
         eintrag.current = true;
       }
     };

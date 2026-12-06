@@ -1816,7 +1816,7 @@
             },
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -1845,7 +1845,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -2197,7 +2197,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -3569,7 +3569,7 @@
             },
             {
              "en": "“It",
-             "de": "“Es",
+             "de": "“Er",
              "wort": "It"
             },
             {
@@ -4344,7 +4344,7 @@
             },
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -5562,7 +5562,7 @@
              "tokens": [
               {
                "en": "It",
-               "de": "Es",
+               "de": "Er",
                "wort": "It"
               },
               {
@@ -7071,7 +7071,7 @@
               },
               {
                "en": "It",
-               "de": "Es",
+               "de": "Sie",
                "wort": "It"
               },
               {
@@ -7395,7 +7395,7 @@
              "tokens": [
               {
                "en": "It",
-               "de": "Es",
+               "de": "Er",
                "wort": "It"
               },
               {
@@ -8448,7 +8448,7 @@
               },
               {
                "en": "it",
-               "de": "es",
+               "de": "sie",
                "wort": "it"
               },
               {
@@ -9090,7 +9090,7 @@
              "tokens": [
               {
                "en": "It",
-               "de": "Es",
+               "de": "Er",
                "wort": "It"
               },
               {
@@ -9942,7 +9942,7 @@
               },
               {
                "en": "it",
-               "de": "es",
+               "de": "er",
                "wort": "it"
               },
               {
@@ -13228,7 +13228,7 @@
               },
               {
                "en": "It",
-               "de": "Es",
+               "de": "Sie",
                "wort": "It"
               },
               {
@@ -13478,7 +13478,7 @@
               },
               {
                "en": "It",
-               "de": "Es",
+               "de": "Er",
                "wort": "It"
               },
               {
@@ -15027,7 +15027,7 @@
               },
               {
                "en": "“It",
-               "de": "“Es",
+               "de": "“Er",
                "wort": "It"
               },
               {
@@ -15568,7 +15568,7 @@
               },
               {
                "en": "It",
-               "de": "Es",
+               "de": "Er",
                "wort": "It"
               },
               {
@@ -17075,7 +17075,7 @@
               },
               {
                "en": "It",
-               "de": "Es",
+               "de": "Er",
                "wort": "It"
               },
               {
@@ -17242,7 +17242,7 @@
               },
               {
                "en": "“It",
-               "de": "“Es",
+               "de": "“Er",
                "wort": "It"
               },
               {
@@ -22002,7 +22002,7 @@
               },
               {
                "en": "is",
-               "de": "ist",
+               "de": "sind",
                "wort": "is"
               },
               {
@@ -22382,7 +22382,7 @@
               },
               {
                "en": "is",
-               "de": "ist",
+               "de": "sind",
                "wort": "is"
               },
               {
@@ -22426,12 +22426,12 @@
               },
               {
                "en": "It",
-               "de": "Es",
+               "de": "Sie",
                "wort": "It"
               },
               {
                "en": "is",
-               "de": "ist",
+               "de": "sind",
                "wort": "is"
               },
               {
@@ -23603,12 +23603,12 @@
               },
               {
                "en": "It",
-               "de": "Es",
+               "de": "Sie",
                "wort": "It"
               },
               {
                "en": "is",
-               "de": "ist",
+               "de": "sind",
                "wort": "is"
               },
               {
@@ -23653,7 +23653,7 @@
               },
               {
                "en": "is",
-               "de": "ist",
+               "de": "sind",
                "wort": "is"
               },
               {
@@ -23872,7 +23872,7 @@
               },
               {
                "en": "is",
-               "de": "ist",
+               "de": "sind",
                "wort": "is"
               },
               {
@@ -24878,7 +24878,7 @@
               },
               {
                "en": "is",
-               "de": "ist",
+               "de": "sind",
                "wort": "is"
               },
               {
@@ -72758,7 +72758,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -73638,7 +73638,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It",
              "verdeckt": "en"
             },
@@ -74849,7 +74849,7 @@
             },
             {
              "en": "it",
-             "de": "es",
+             "de": "er",
              "wort": "it"
             },
             {
@@ -77494,7 +77494,7 @@
             },
             {
              "en": "it",
-             "de": "es",
+             "de": "er",
              "wort": "it",
              "verdeckt": "en"
             },
@@ -81148,7 +81148,7 @@
               },
               {
                "en": "It",
-               "de": "Es",
+               "de": "Er",
                "wort": "It"
               },
               {
@@ -81281,7 +81281,7 @@
               },
               {
                "en": "it",
-               "de": "es",
+               "de": "sie",
                "wort": "it"
               },
               {
@@ -81683,7 +81683,7 @@
               },
               {
                "en": "it",
-               "de": "es",
+               "de": "er",
                "wort": "it"
               },
               {
@@ -81721,7 +81721,7 @@
               },
               {
                "en": "It",
-               "de": "Es",
+               "de": "Er",
                "wort": "It"
               },
               {
@@ -81768,7 +81768,7 @@
               },
               {
                "en": "it",
-               "de": "es",
+               "de": "sie",
                "wort": "it"
               },
               {
@@ -81796,7 +81796,7 @@
               },
               {
                "en": "it",
-               "de": "es",
+               "de": "sie",
                "wort": "it"
               },
               {
@@ -82249,7 +82249,7 @@
               },
               {
                "en": "it.",
-               "de": "es.",
+               "de": "ihn.",
                "wort": "it"
               }
              ],
@@ -82316,7 +82316,7 @@
               },
               {
                "en": "it",
-               "de": "es",
+               "de": "er",
                "wort": "it"
               },
               {
@@ -82350,7 +82350,7 @@
               },
               {
                "en": "It",
-               "de": "Es",
+               "de": "Er",
                "wort": "It"
               },
               {
@@ -82668,7 +82668,7 @@
               },
               {
                "en": "it",
-               "de": "es",
+               "de": "er",
                "wort": "it"
               },
               {
@@ -82702,7 +82702,7 @@
               },
               {
                "en": "it",
-               "de": "es",
+               "de": "er",
                "wort": "it"
               },
               {
@@ -82794,7 +82794,7 @@
               },
               {
                "en": "it",
-               "de": "es",
+               "de": "er",
                "wort": "it"
               },
               {
@@ -83128,7 +83128,7 @@
               },
               {
                "en": "it?",
-               "de": "es?",
+               "de": "ihn?",
                "wort": "it"
               }
              ],
@@ -83254,7 +83254,7 @@
               },
               {
                "en": "it?",
-               "de": "es?",
+               "de": "ihn?",
                "wort": "it"
               }
              ],
@@ -83302,7 +83302,7 @@
               },
               {
                "en": "it?",
-               "de": "es?",
+               "de": "sie?",
                "wort": "it"
               }
              ],
@@ -89060,7 +89060,7 @@
              "tokens": [
               {
                "en": "It",
-               "de": "Es",
+               "de": "Sie",
                "wort": "It"
               },
               {
@@ -89957,7 +89957,7 @@
               },
               {
                "en": "it",
-               "de": "es",
+               "de": "sie",
                "wort": "it"
               },
               {
@@ -92312,7 +92312,7 @@
               },
               {
                "en": "It",
-               "de": "Es",
+               "de": "Er",
                "wort": "It"
               },
               {
@@ -92527,7 +92527,7 @@
               },
               {
                "en": "it",
-               "de": "es",
+               "de": "er",
                "wort": "it"
               },
               {
@@ -95498,7 +95498,7 @@
               },
               {
                "en": "It",
-               "de": "Es",
+               "de": "Er",
                "wort": "It"
               },
               {
@@ -96563,7 +96563,7 @@
               },
               {
                "en": "It",
-               "de": "Es",
+               "de": "Sie",
                "wort": "It"
               },
               {
@@ -96680,7 +96680,7 @@
               },
               {
                "en": "it",
-               "de": "es",
+               "de": "sie",
                "wort": "it"
               },
               {
@@ -96700,7 +96700,7 @@
               },
               {
                "en": "It",
-               "de": "Es",
+               "de": "Sie",
                "wort": "It"
               },
               {
@@ -97059,7 +97059,7 @@
               },
               {
                "en": "it?",
-               "de": "es?",
+               "de": "sie?",
                "wort": "it"
               }
              ],
@@ -97841,7 +97841,7 @@
               },
               {
                "en": "It",
-               "de": "Es",
+               "de": "Sie",
                "wort": "It"
               },
               {
@@ -98498,12 +98498,12 @@
               },
               {
                "en": "it!",
-               "de": "es!",
+               "de": "ihn!",
                "wort": "it"
               },
               {
                "en": "It",
-               "de": "Es",
+               "de": "Er",
                "wort": "It"
               },
               {
@@ -100136,7 +100136,7 @@
               },
               {
                "en": "it",
-               "de": "es",
+               "de": "sie",
                "wort": "it"
               },
               {
@@ -101308,7 +101308,7 @@
               },
               {
                "en": "it?",
-               "de": "es?",
+               "de": "er?",
                "wort": "it"
               }
              ],
@@ -101666,7 +101666,7 @@
               },
               {
                "en": "It",
-               "de": "Es",
+               "de": "Er",
                "wort": "It"
               },
               {
@@ -102446,30 +102446,45 @@
             "zeile": {
              "tokens": [
               {
-               "en": "Hello!",
-               "de": "Hallo!",
-               "wort": "Hello"
+               "en": "Oh,",
+               "de": "Oh,",
+               "wort": "Oh"
               },
               {
-               "en": "How",
-               "de": "Wie",
-               "wort": "How"
+               "en": "sorry!",
+               "de": "Entschuldigung!",
+               "wort": "sorry"
               },
               {
-               "en": "are",
-               "de": "geht",
-               "wort": "are"
+               "en": "Slowly.",
+               "de": "Langsam.",
+               "wort": "Slowly"
+              },
+              {
+               "en": "Can",
+               "de": "Kann",
+               "wort": "Can"
+              },
+              {
+               "en": "I",
+               "de": "ich",
+               "wort": "I"
+              },
+              {
+               "en": "help",
+               "de": "helfen",
+               "wort": "help"
               },
               {
                "en": "you?",
-               "de": "es dir?",
+               "de": "dir?",
                "wort": "you"
               }
              ],
-             "sprechen": "Hello! How are you?"
+             "sprechen": "Oh, sorry! Slowly. Can I help you?"
             },
             "ziel": "b3",
-            "bild": "👋 ❓"
+            "bild": "😮 🙇 🐢 🆘"
            }
           ]
          }
@@ -102639,7 +102654,7 @@
              "tokens": [
               {
                "en": "It",
-               "de": "Es",
+               "de": "Sie",
                "wort": "It"
               },
               {
@@ -102673,7 +102688,7 @@
              "tokens": [
               {
                "en": "It",
-               "de": "Es",
+               "de": "Sie",
                "wort": "It"
               },
               {
@@ -102711,7 +102726,7 @@
              "tokens": [
               {
                "en": "It",
-               "de": "Es",
+               "de": "Er",
                "wort": "It"
               },
               {
@@ -104223,7 +104238,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -104249,7 +104264,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -104274,7 +104289,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -104294,7 +104309,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -104340,7 +104355,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -104371,7 +104386,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -104396,7 +104411,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -104426,7 +104441,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -104477,7 +104492,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -104508,7 +104523,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -104538,7 +104553,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -104573,7 +104588,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -104609,7 +104624,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -104640,7 +104655,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -104670,7 +104685,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -104690,7 +104705,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -104746,7 +104761,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -104772,7 +104787,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -104792,7 +104807,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -104822,7 +104837,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -105016,7 +105031,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -105036,7 +105051,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -105102,7 +105117,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -105128,7 +105143,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -105158,7 +105173,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -105188,7 +105203,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -105371,7 +105386,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -105402,7 +105417,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -105422,7 +105437,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -105447,7 +105462,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -105620,7 +105635,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -105767,7 +105782,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -105793,7 +105808,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -105818,7 +105833,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -105838,7 +105853,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -105874,7 +105889,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -105905,7 +105920,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -105930,7 +105945,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -105950,7 +105965,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -106128,7 +106143,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -106260,7 +106275,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -106281,7 +106296,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -106311,7 +106326,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -106341,7 +106356,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -106382,7 +106397,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -107007,7 +107022,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -107129,7 +107144,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -107150,7 +107165,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -107180,7 +107195,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -107480,7 +107495,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -107511,7 +107526,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -107536,7 +107551,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -107734,7 +107749,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -107760,7 +107775,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -107790,7 +107805,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -107815,7 +107830,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -108014,7 +108029,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -108039,7 +108054,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -108069,7 +108084,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -108115,7 +108130,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -108146,7 +108161,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -108171,7 +108186,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -108242,7 +108257,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -108273,7 +108288,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -108298,7 +108313,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -108369,7 +108384,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -108425,7 +108440,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -108455,7 +108470,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -108501,7 +108516,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -108587,7 +108602,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -108633,7 +108648,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -108719,7 +108734,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -109379,7 +109394,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -109495,7 +109510,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -109521,7 +109536,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -109556,7 +109571,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -109586,7 +109601,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -109622,7 +109637,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -109653,7 +109668,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -109789,7 +109804,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -109830,7 +109845,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -109941,7 +109956,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -110012,7 +110027,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -110052,7 +110067,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -110103,7 +110118,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -110134,7 +110149,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -110199,7 +110214,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -110270,7 +110285,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -110296,7 +110311,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -110393,7 +110408,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -110424,7 +110439,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -110521,7 +110536,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -110552,7 +110567,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -110654,7 +110669,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -110685,7 +110700,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -110787,7 +110802,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -110813,7 +110828,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -111054,7 +111069,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -111141,7 +111156,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -111167,7 +111182,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -111397,7 +111412,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -111428,7 +111443,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -111643,7 +111658,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -111791,7 +111806,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -111817,7 +111832,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -111914,7 +111929,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -111945,7 +111960,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -112180,7 +112195,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -112313,7 +112328,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -112334,7 +112349,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -112436,7 +112451,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -113076,7 +113091,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -113204,7 +113219,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -113225,7 +113240,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -113583,7 +113598,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -113614,7 +113629,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -113834,7 +113849,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -113860,7 +113875,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -114116,7 +114131,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -114213,7 +114228,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -114244,7 +114259,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -114341,7 +114356,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -114372,7 +114387,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -114469,7 +114484,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -114597,7 +114612,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -114735,7 +114750,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -115436,7 +115451,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -115543,7 +115558,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -115569,7 +115584,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -115676,7 +115691,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -115707,7 +115722,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -115809,7 +115824,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -115850,7 +115865,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Er",
              "wort": "It"
             },
             {
@@ -115952,7 +115967,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -116095,7 +116110,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {
@@ -116126,7 +116141,7 @@
            "tokens": [
             {
              "en": "It",
-             "de": "Es",
+             "de": "Sie",
              "wort": "It"
             },
             {

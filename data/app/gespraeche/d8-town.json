@@ -17,7 +17,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "The=Der station?=Bahnhof? Go=Geh straight_on=geradeaus and=und then=dann left.=links.", "ziel": "links" },
-        { "text": "I=Ich am=bin very=sehr big.=groß. I=Ich can=kann see=sehen it!=es! It=Es is=ist near=nahe the=dem park.=Park.", "ziel": "sehen" },
+        { "text": "I=Ich am=bin very=sehr big.=groß. I=Ich can=kann see=sehen it!=ihn! It=Er is=ist near=nahe the=dem park.=Park.", "ziel": "sehen" },
         { "text": "Sorry,=Entschuldigung, I=ich do=tue not=nicht know.=wissen. Look=Schau at=an the=die map!=Landkarte!", "ziel": "karte" }
       ]
     },
@@ -139,7 +139,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "Ha=Ha ha!=ha! I=Ich am=bin big.=groß. I=Ich can=kann see=sehen the=den station.=Bahnhof. Go=Geh straight_on!=geradeaus!", "ziel": "danke-a" },
-        { "text": "Yes,=Ja, it=es is.=ist. Come=Komm with=mit me.=mir.", "ziel": "mitkommen" }
+        { "text": "Yes,=Ja, it=sie is.=ist. Come=Komm with=mit me.=mir.", "ziel": "mitkommen" }
       ]
     },
     {
@@ -227,7 +227,7 @@
       "id": "aus-zoo",
       "rolle": "A",
       "optionen": [
-        { "text": "Yes!=Ja! The=Der zoo=Zoo is=ist my=mein home.=Zuhause. Where=Wo is=ist it?=es?", "ziel": "zoo-weg" },
+        { "text": "Yes!=Ja! The=Der zoo=Zoo is=ist my=mein home.=Zuhause. Where=Wo is=ist it?=er?", "ziel": "zoo-weg" },
         { "text": "Psst!=Pst! Yes.=Ja. The=Das swimming_pool=Schwimmbad is=ist cool!=cool!", "ziel": "psst" }
       ]
     },
@@ -259,7 +259,7 @@
       "id": "zoo-weg",
       "rolle": "B",
       "optionen": [
-        { "text": "Go=Geh straight_on=geradeaus and=und then=dann right.=rechts. It=Es is=ist next_to=neben the=dem park.=Park.", "ziel": "danke-a" },
+        { "text": "Go=Geh straight_on=geradeaus and=und then=dann right.=rechts. It=Er is=ist next_to=neben the=dem park.=Park.", "ziel": "danke-a" },
         { "text": "Ha=Ha ha!=ha! Come=Komm with=mit me.=mir. I=Ich am=bin from=aus the=dem zoo=Zoo too!=auch!", "ziel": "mitkommen" }
       ]
     },
