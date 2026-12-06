@@ -19,6 +19,9 @@ export function kameraFehler(e: unknown): string {
   // Before NotFoundError: that is also what we throw ourselves when the browser offers no camera at all.
   if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) return 'Dieser Browser gibt hier keine Kamera frei (nur über https).';
   if (name === 'NotFoundError' || name === 'OverconstrainedError') return 'Dieses Gerät hat keine Kamera gefunden.';
+  if (name === 'NotReadableError' || name === 'AbortError') {
+    return 'Die Kamera wird gerade von einer anderen App benutzt oder lässt sich nicht starten.';
+  }
   return `Die Kamera ließ sich nicht starten (${name || String(e)}).`;
 }
 
@@ -60,16 +63,21 @@ export async function scannerStarten(video: HTMLVideoElement, onCode: (text: str
   let takt = 0;
   const schauen = () => {
     if (gestoppt) return;
-    if (ctx && video.videoWidth > 0) {
-      const faktor = Math.min(1, MAX_SEITE / Math.max(video.videoWidth, video.videoHeight));
-      canvas.width = Math.round(video.videoWidth * faktor);
-      canvas.height = Math.round(video.videoHeight * faktor);
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-      const bild = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const code = jsQR(bild.data, bild.width, bild.height, { inversionAttempts: 'dontInvert' });
-      if (code?.data) onCode(code.data);
+    try {
+      if (ctx && video.videoWidth > 0) {
+        const faktor = Math.min(1, MAX_SEITE / Math.max(video.videoWidth, video.videoHeight));
+        canvas.width = Math.round(video.videoWidth * faktor);
+        canvas.height = Math.round(video.videoHeight * faktor);
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const bild = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const code = jsQR(bild.data, bild.width, bild.height, { inversionAttempts: 'dontInvert' });
+        if (code?.data) onCode(code.data);
+      }
+    } catch {
+      // One bad frame (or a failing onCode) must not end the scanning with the camera still lit.
+    } finally {
+      if (!gestoppt) takt = window.setTimeout(schauen, TAKT_MS);
     }
-    takt = window.setTimeout(schauen, TAKT_MS);
   };
   schauen();
   return {
