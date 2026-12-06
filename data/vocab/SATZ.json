@@ -5,10 +5,10 @@
   "color": "green",
   "items": [
     {"emoji": "1️⃣", "en": "a", "de": "ein, eine", "find": ["a"]},
-    {"emoji": "🟰", "en": "am", "de": "bin", "find": ["am"]},
+    {"emoji": "⚖️", "en": "am", "de": "bin", "find": ["am"]},
     {"emoji": "➕", "en": "and", "de": "und", "find": ["and"]},
-    {"emoji": "🟰", "en": "are", "de": "bist, sind, seid", "find": ["are"]},
-    {"emoji": "🔼", "en": "big", "de": "groß", "find": ["big"]},
+    {"emoji": "⚖️", "en": "are", "de": "bist, sind, seid", "find": ["are"]},
+    {"emoji": "🐋", "en": "big", "de": "groß", "find": ["big"]},
     {"emoji": "💪", "en": "can", "de": "kann, können", "find": ["can"]},
     {"emoji": "😊", "en": "happy", "de": "glücklich, froh", "find": ["happy"]},
     {"emoji": "🤲", "en": "has", "de": "hat", "find": ["has"]},
@@ -16,7 +16,7 @@
     {"emoji": "👦", "en": "he", "de": "er", "find": ["he"]},
     {"emoji": "🙋", "en": "I", "de": "ich", "find": ["I"]},
     {"emoji": "📦", "en": "in", "de": "in", "find": ["in"]},
-    {"emoji": "🟰", "en": "is", "de": "ist", "find": ["is"]},
+    {"emoji": "⚖️", "en": "is", "de": "ist", "find": ["is"]},
     {"emoji": "🧸", "en": "it", "de": "es", "find": ["it"]},
     {"emoji": "❤️", "en": "like", "de": "mag, mögen", "find": ["like"]},
     {"emoji": "🙋", "en": "my", "de": "mein, meine", "find": ["my"]},
@@ -32,7 +32,7 @@
     {"emoji": "🫂", "en": "we", "de": "wir", "find": ["we"]},
     {"emoji": "❓", "en": "what", "de": "was", "find": ["what"]},
     {"emoji": "📍", "en": "where", "de": "wo", "find": ["where"]},
-    {"emoji": "🫵", "en": "you", "de": "du, ihr", "find": ["you"]},
-    {"emoji": "🫵", "en": "your", "de": "dein, deine", "find": ["your"]}
+    {"emoji": "👉", "en": "you", "de": "du, ihr", "find": ["you"]},
+    {"emoji": "👉", "en": "your", "de": "dein, deine", "find": ["your"]}
   ]
 }

@@ -23,7 +23,7 @@
     {"emoji": "🍊", "en": "orange", "de": "Orange", "find": ["orange"]},
     {"emoji": "🐧", "en": "penguin", "de": "Pinguin", "find": ["penguin"]},
     {"emoji": "📸", "en": "photo", "de": "Foto", "find": ["photo"]},
-    {"emoji": "🫅", "en": "queen", "de": "Königin", "find": ["queen"]},
+    {"emoji": "👸", "en": "queen", "de": "Königin", "find": ["queen"]},
     {"emoji": "🏃", "en": "run", "de": "rennen", "find": ["run"]},
     {"emoji": "☀️", "en": "sun", "de": "Sonne", "find": ["sun"]},
     {"emoji": "🐯", "en": "tiger", "de": "Tiger", "find": ["tiger"]},
