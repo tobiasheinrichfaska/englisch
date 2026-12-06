@@ -311,6 +311,21 @@ function muenzLevel(x: Roh, ort: string): Omit<MuenzLevel, 'name' | 'verb' | 'ti
   return { art: 'muenzen', modus, muenzen, aufgaben, ...(typeof x.anzahl === 'number' ? { anzahl: x.anzahl } : {}) };
 }
 
+function dreiVerschieden(w: readonly Begriff[]): boolean {
+  for (let i = 0; i < w.length; i++) {
+    for (let j = i + 1; j < w.length; j++) {
+      const a = w[i] as Begriff;
+      const b = w[j] as Begriff;
+      if (a.bild === b.bild || a.en === b.en) continue;
+      for (let k = j + 1; k < w.length; k++) {
+        const c = w[k] as Begriff;
+        if (c.bild !== a.bild && c.bild !== b.bild && c.en !== a.en && c.en !== b.en) return true;
+      }
+    }
+  }
+  return false;
+}
+
 function begriffeLevel(x: Roh, ort: string): Omit<BegriffeLevel, 'name' | 'verb' | 'titel'> {
   if (!Array.isArray(x.begriffe) || x.begriffe.length < 3) throw new Error(`${ort}: mindestens drei Wörter`);
   const begriffe = x.begriffe.map((b, i): Begriff => {
@@ -322,6 +337,8 @@ function begriffeLevel(x: Roh, ort: string): Omit<BegriffeLevel, 'name' | 'verb'
   if (x.anzahl !== undefined && (typeof x.anzahl !== 'number' || !Number.isInteger(x.anzahl) || x.anzahl < 3 || x.anzahl % 3 !== 0)) {
     throw new Error(`${ort}: anzahl ist 3, 6, 9 …`);
   }
+  // The lesson takes three words that differ in picture and word; without them it would have no step at all.
+  if (!dreiVerschieden(begriffe)) throw new Error(`${ort}: keine drei Wörter mit verschiedenen Bildern`);
   return { art: 'begriffe', begriffe, ...(typeof x.anzahl === 'number' ? { anzahl: x.anzahl } : {}) };
 }
 
