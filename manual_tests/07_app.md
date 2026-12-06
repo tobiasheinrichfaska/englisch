@@ -471,3 +471,12 @@
    Danach: Jeder Schritt gehört dem nächsten Kind („Jetzt übt: Mia“).
 7. Das letzte Level („Alle Wörter gemischt“).
    Danach: Sechs Wörter, 18 Schritte, nie zwei Wörter mit gleichem Bild in einer Gruppe.
+
+## MT-BA: Bild je Antwort im Gespräch
+
+1. **Gespräche** → ein Level → **„Los“**.
+   Danach: Jede Antwort (A, B, C) hat links ein großes Bild (z. B. 👋 bei „Hello“, 🍕 bei „pizza“, 💶 bei „euros“), auch im Modus **„👂 Nur hören“**, wo der Text verdeckt ist.
+2. Zwei Antworten nur anhand der Bilder unterscheiden, eine **„🔊 anhören“** und wählen.
+   Danach: Das Kind findet die gehörte Antwort am Bild wieder; das Gespräch geht weiter.
+3. Die Bilder auf Unsinn prüfen (Gespräche, alle Level durchblättern).
+   Danach: Falsche oder störende Bilder notieren (Satz und Bild) — sie stehen in `data/app/bilder.json` und lassen sich dort ändern.

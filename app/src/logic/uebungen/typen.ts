@@ -43,6 +43,8 @@ export interface Option {
   readonly zeile: KartenZeile;
   /** The scene this reaction leads to; none = it ends the conversation (Gespräche). */
   readonly ziel?: string;
+  /** Pictures of what the sentence is about (conversations), so it can be told apart without reading. */
+  readonly bild?: string;
 }
 
 export interface Wahl {
@@ -217,7 +219,11 @@ function wahl(x: unknown, ort: string): Wahl {
     ...(x.frage !== undefined ? { frage: zeile(x.frage, `${ort}, Frage`) } : {}),
     optionen: x.optionen.map((o, i) => {
       if (!istObjekt(o) || (o.ziel !== undefined && !istText(o.ziel))) throw new Error(`${ort}, Antwort ${i + 1}: Ziel ungültig`);
-      return { zeile: zeile(o.zeile, `${ort}, Antwort ${i + 1}`), ...(istText(o.ziel) ? { ziel: o.ziel } : {}) };
+      return {
+        zeile: zeile(o.zeile, `${ort}, Antwort ${i + 1}`),
+        ...(istText(o.ziel) ? { ziel: o.ziel } : {}),
+        ...(istText(o.bild) ? { bild: o.bild } : {}),
+      };
     }),
   };
 }

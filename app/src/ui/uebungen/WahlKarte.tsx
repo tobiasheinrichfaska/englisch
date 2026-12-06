@@ -86,6 +86,11 @@ export function WahlKarte({
               <span aria-hidden="true" style={{ fontSize: 26, fontWeight: 800, color: FARBE.leise }}>
                 {BUCHSTABE[i] ?? i + 1}
               </span>
+              {option.bild && (
+                <span aria-hidden="true" data-testid="antwort-bild" style={{ fontSize: 40, lineHeight: 1.1, minWidth: 56 }}>
+                  {option.bild}
+                </span>
+              )}
               {verdeckt ? (
                 <button
                   type="button"

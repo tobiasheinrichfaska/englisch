@@ -457,5 +457,13 @@ describe('Gespräche: ein geführter Dialog, das Gegenüber bekommt auch wieder 
       expect(erster?.art === 'wahl' && erster.rolle).toBe('A');
     }
   });
+
+  it('every answer of the real conversations has pictures to tell it apart without reading', () => {
+    const optionen = uebung('gespraeche').level.flatMap((l) =>
+      l.art === 'geschichte' ? [...l.szenen.values()].flatMap((s) => s.wahl?.optionen ?? []) : [],
+    );
+    expect(optionen.length).toBeGreaterThan(600);
+    expect(optionen.filter((o) => !o.bild)).toEqual([]);
+  });
 });
 

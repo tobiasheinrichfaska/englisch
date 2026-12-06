@@ -247,6 +247,8 @@ async function uebungen(engine, pruefe) {
     && (await page.getByRole('button', { name: /^A sagen$/ }).isVisible()));
   pruefe('Gespräch: Hörmodus – die Sätze sind verdeckt, „Text zeigen“ deckt auf',
     (await page.getByRole('button', { name: 'Text zeigen' }).count()) >= 2 && (await page.getByRole('button', { name: '📖 Text zeigen' }).count()) === 1);
+  pruefe('Gespräch: jede Antwort hat Bilder, auch wenn der Text verdeckt ist',
+    (await page.getByTestId('antwort-bild').count()) >= 2 && (await page.getByTestId('antwort-bild').first().isVisible()));
   tonPruefen('Gespräch: Satz anhören', await anhoeren('🔊 A anhören', 0));
   await page.getByRole('button', { name: '👥 Alle zusammen' }).first().click();
   pruefe('Gespräch: „Alle zusammen“ sagt, dass alle nachsprechen', await page.getByText('Alle sprechen den Satz jetzt zusammen nach!').isVisible());

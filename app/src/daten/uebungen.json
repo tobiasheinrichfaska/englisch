@@ -77614,7 +77614,8 @@
              ],
              "sprechen": "Hello!"
             },
-            "ziel": "hallo"
+            "ziel": "hallo",
+            "bild": "👋"
            },
            {
             "zeile": {
@@ -77632,7 +77633,8 @@
              ],
              "sprechen": "Good morning!"
             },
-            "ziel": "morgen"
+            "ziel": "morgen",
+            "bild": "👍 🌅"
            }
           ]
          }
@@ -77669,7 +77671,8 @@
              ],
              "sprechen": "Hello! How are you?"
             },
-            "ziel": "wie"
+            "ziel": "wie",
+            "bild": "👋 ❓"
            },
            {
             "zeile": {
@@ -77697,7 +77700,8 @@
              ],
              "sprechen": "Hi! Are you happy?"
             },
-            "ziel": "froh"
+            "ziel": "froh",
+            "bild": "👋 😀"
            }
           ]
          }
@@ -77739,7 +77743,8 @@
              ],
              "sprechen": "Good morning! How are you?"
             },
-            "ziel": "wie"
+            "ziel": "wie",
+            "bild": "👍 🌅 ❓"
            },
            {
             "zeile": {
@@ -77772,7 +77777,8 @@
              ],
              "sprechen": "Good morning! Are you tired?"
             },
-            "ziel": "muede"
+            "ziel": "muede",
+            "bild": "👍 🌅 😴"
            }
           ]
          }
@@ -77824,7 +77830,8 @@
              ],
              "sprechen": "I am fine, thank you. And you?"
             },
-            "ziel": "und"
+            "ziel": "und",
+            "bild": "👍 🙏"
            },
            {
             "zeile": {
@@ -77857,7 +77864,8 @@
              ],
              "sprechen": "I am hungry! And you?"
             },
-            "ziel": "hungrig"
+            "ziel": "hungrig",
+            "bild": "🍽️"
            }
           ]
          }
@@ -77899,7 +77907,8 @@
              ],
              "sprechen": "Yes, I am! And you?"
             },
-            "ziel": "und"
+            "ziel": "und",
+            "bild": "✅"
            },
            {
             "zeile": {
@@ -77942,7 +77951,8 @@
              ],
              "sprechen": "No, I am not. I am hungry."
             },
-            "ziel": "hungrig"
+            "ziel": "hungrig",
+            "bild": "❌ 🍽️"
            }
           ]
          }
@@ -77984,7 +77994,8 @@
              ],
              "sprechen": "Yes, I am. And you?"
             },
-            "ziel": "und"
+            "ziel": "und",
+            "bild": "✅"
            },
            {
             "zeile": {
@@ -78027,7 +78038,8 @@
              ],
              "sprechen": "No, I am not. I am happy!"
             },
-            "ziel": "cool"
+            "ziel": "cool",
+            "bild": "❌ 😀"
            }
           ]
          }
@@ -78069,7 +78081,8 @@
              ],
              "sprechen": "I am fine, thank you."
             },
-            "ziel": "name-frage"
+            "ziel": "name-frage",
+            "bild": "👍 🙏"
            },
            {
             "zeile": {
@@ -78092,7 +78105,8 @@
              ],
              "sprechen": "I am tired."
             },
-            "ziel": "oh-nein"
+            "ziel": "oh-nein",
+            "bild": "😴"
            }
           ]
          }
@@ -78144,7 +78158,8 @@
              ],
              "sprechen": "Oh! Here is an apple for you!"
             },
-            "ziel": "apfel"
+            "ziel": "apfel",
+            "bild": "😮 🤲 🍎"
            },
            {
             "zeile": {
@@ -78187,7 +78202,8 @@
              ],
              "sprechen": "I am not hungry. I am tired."
             },
-            "ziel": "oh-nein"
+            "ziel": "oh-nein",
+            "bild": "❌ 🍽️ 😴"
            }
           ]
          }
@@ -78234,7 +78250,8 @@
              ],
              "sprechen": "So cool! I am happy too!"
             },
-            "ziel": "name-frage"
+            "ziel": "name-frage",
+            "bild": "😎 😀"
            },
            {
             "zeile": {
@@ -78262,7 +78279,8 @@
              ],
              "sprechen": "Oh! I am tired."
             },
-            "ziel": "oh-nein"
+            "ziel": "oh-nein",
+            "bild": "😮 😴"
            }
           ]
          }
@@ -78304,7 +78322,8 @@
              ],
              "sprechen": "Good! What is your name?"
             },
-            "ziel": "name"
+            "ziel": "name",
+            "bild": "👍 ❓ 🏷️"
            },
            {
             "zeile": {
@@ -78352,7 +78371,8 @@
              ],
              "sprechen": "My name is Sam. What is your name?"
             },
-            "ziel": "name-sam"
+            "ziel": "name-sam",
+            "bild": "🏷️ 🧑 ❓"
            }
           ]
          }
@@ -78389,7 +78409,8 @@
              ],
              "sprechen": "Oh no! Drink water!"
             },
-            "ziel": "wasser"
+            "ziel": "wasser",
+            "bild": "😮 ❌ 🥤"
            },
            {
             "zeile": {
@@ -78427,7 +78448,8 @@
              ],
              "sprechen": "Oh no! What is your name?"
             },
-            "ziel": "name"
+            "ziel": "name",
+            "bild": "😮 ❌ ❓"
            }
           ]
          }
@@ -78474,7 +78496,8 @@
              ],
              "sprechen": "Thank you! What is your name?"
             },
-            "ziel": "name"
+            "ziel": "name",
+            "bild": "🙏 ❓ 🏷️"
            },
            {
             "zeile": {
@@ -78512,7 +78535,8 @@
              ],
              "sprechen": "Thank you! My name is Sam."
             },
-            "ziel": "name-sam"
+            "ziel": "name-sam",
+            "bild": "🙏 🏷️ 🧑"
            }
           ]
          }
@@ -78559,7 +78583,8 @@
              ],
              "sprechen": "Thank you! My name is Alex."
             },
-            "ziel": "sam"
+            "ziel": "sam",
+            "bild": "🙏 🏷️ 🧑"
            },
            {
             "zeile": {
@@ -78581,7 +78606,8 @@
               }
              ],
              "sprechen": "Thank you! Goodbye!"
-            }
+            },
+            "bild": "🙏 👋"
            }
           ]
          }
@@ -78633,7 +78659,8 @@
              ],
              "sprechen": "My name is Alex. And your name?"
             },
-            "ziel": "sam"
+            "ziel": "sam",
+            "bild": "🏷️ 🧑"
            },
            {
             "zeile": {
@@ -78661,7 +78688,8 @@
              ],
              "sprechen": "I am Alex. Goodbye!"
             },
-            "ziel": "bye-a"
+            "ziel": "bye-a",
+            "bild": "🧑 👋"
            }
           ]
          }
@@ -78708,7 +78736,8 @@
              ],
              "sprechen": "Hello, Sam! My name is Alex."
             },
-            "ziel": "alex"
+            "ziel": "alex",
+            "bild": "👋 🧑 🏷️"
            },
            {
             "zeile": {
@@ -78741,7 +78770,8 @@
              ],
              "sprechen": "I am Alex. Goodbye, Sam!"
             },
-            "ziel": "bye-a"
+            "ziel": "bye-a",
+            "bild": "🧑 👋"
            }
           ]
          }
@@ -78778,7 +78808,8 @@
              ],
              "sprechen": "My name is Sam."
             },
-            "ziel": "hallo-sam"
+            "ziel": "hallo-sam",
+            "bild": "🏷️ 🧑"
            },
            {
             "zeile": {
@@ -78811,7 +78842,8 @@
              ],
              "sprechen": "I am Sam. Goodbye, Alex!"
             },
-            "ziel": "bye-b"
+            "ziel": "bye-b",
+            "bild": "🧑 👋"
            }
           ]
          }
@@ -78843,7 +78875,8 @@
              ],
              "sprechen": "Hello, Alex! Goodbye!"
             },
-            "ziel": "bye-b"
+            "ziel": "bye-b",
+            "bild": "👋 🧑"
            },
            {
             "zeile": {
@@ -78881,7 +78914,8 @@
              ],
              "sprechen": "So cool! I like your name!"
             },
-            "ziel": "name-lob"
+            "ziel": "name-lob",
+            "bild": "😎 🏷️"
            }
           ]
          }
@@ -78907,7 +78941,8 @@
               }
              ],
              "sprechen": "Goodbye, Alex!"
-            }
+            },
+            "bild": "👋 🧑"
            },
            {
             "zeile": {
@@ -78934,7 +78969,8 @@
               }
              ],
              "sprechen": "Bye, Alex! See you!"
-            }
+            },
+            "bild": "👋 🧑"
            }
           ]
          }
@@ -78966,7 +79002,8 @@
              ],
              "sprechen": "Hello, Sam! Goodbye!"
             },
-            "ziel": "bye-a"
+            "ziel": "bye-a",
+            "bild": "👋 🧑"
            },
            {
             "zeile": {
@@ -79009,7 +79046,8 @@
              ],
              "sprechen": "So cool! I like your name, Sam!"
             },
-            "ziel": "danke"
+            "ziel": "danke",
+            "bild": "😎 🏷️ 🧑"
            }
           ]
          }
@@ -79035,7 +79073,8 @@
               }
              ],
              "sprechen": "Goodbye, Sam!"
-            }
+            },
+            "bild": "👋 🧑"
            },
            {
             "zeile": {
@@ -79062,7 +79101,8 @@
               }
              ],
              "sprechen": "Bye, Sam! See you!"
-            }
+            },
+            "bild": "👋 🧑"
            }
           ]
          }
@@ -79098,7 +79138,8 @@
               }
              ],
              "sprechen": "Thank you! Goodbye, Sam!"
-            }
+            },
+            "bild": "🙏 👋 🧑"
            },
            {
             "zeile": {
@@ -79141,7 +79182,8 @@
              ],
              "sprechen": "Thank you! I like your name too!"
             },
-            "ziel": "danke"
+            "ziel": "danke",
+            "bild": "🙏 🏷️"
            }
           ]
          }
@@ -79177,7 +79219,8 @@
               }
              ],
              "sprechen": "Thank you! Goodbye, Alex!"
-            }
+            },
+            "bild": "🙏 👋 🧑"
            },
            {
             "zeile": {
@@ -79209,7 +79252,8 @@
               }
              ],
              "sprechen": "Thank you! See you, Alex!"
-            }
+            },
+            "bild": "🙏 👋 🧑"
            }
           ]
          }
@@ -79280,7 +79324,8 @@
              ],
              "sprechen": "Hi! How are you?"
             },
-            "ziel": "wie"
+            "ziel": "wie",
+            "bild": "👋 ❓"
            },
            {
             "zeile": {
@@ -79308,7 +79353,8 @@
              ],
              "sprechen": "Hello! Are you bored?"
             },
-            "ziel": "bored"
+            "ziel": "bored",
+            "bild": "👋 🥱"
            }
           ]
          }
@@ -79360,7 +79406,8 @@
              ],
              "sprechen": "I am happy! I have an ice cream."
             },
-            "ziel": "eis"
+            "ziel": "eis",
+            "bild": "😀 🍦"
            },
            {
             "zeile": {
@@ -79393,7 +79440,8 @@
              ],
              "sprechen": "I am bored. And you?"
             },
-            "ziel": "und"
+            "ziel": "und",
+            "bild": "🥱"
            }
           ]
          }
@@ -79435,7 +79483,8 @@
              ],
              "sprechen": "Yes, I am. And you?"
             },
-            "ziel": "und"
+            "ziel": "und",
+            "bild": "✅"
            },
            {
             "zeile": {
@@ -79483,7 +79532,8 @@
              ],
              "sprechen": "No, I am happy! I have an ice cream!"
             },
-            "ziel": "eis"
+            "ziel": "eis",
+            "bild": "❌ 😀 🍦"
            }
           ]
          }
@@ -79525,7 +79575,8 @@
              ],
              "sprechen": "So cool! I like ice cream!"
             },
-            "ziel": "mag-eis"
+            "ziel": "mag-eis",
+            "bild": "😎 🍦"
            },
            {
             "zeile": {
@@ -79563,7 +79614,8 @@
              ],
              "sprechen": "Yuck! I do not like ice cream."
             },
-            "ziel": "kein-eis"
+            "ziel": "kein-eis",
+            "bild": "🤢 ❌ 🍦"
            }
           ]
          }
@@ -79610,7 +79662,8 @@
              ],
              "sprechen": "Me too! Do you like football?"
             },
-            "ziel": "fussball"
+            "ziel": "fussball",
+            "bild": "⚽"
            },
            {
             "zeile": {
@@ -79658,7 +79711,8 @@
              ],
              "sprechen": "I am not bored. Do you like dogs?"
             },
-            "ziel": "hunde"
+            "ziel": "hunde",
+            "bild": "❌ 🥱 🐶"
            }
           ]
          }
@@ -79705,7 +79759,8 @@
              ],
              "sprechen": "Me too! Do you like bananas?"
             },
-            "ziel": "bananen"
+            "ziel": "bananen",
+            "bild": "🍌"
            },
            {
             "zeile": {
@@ -79738,7 +79793,8 @@
              ],
              "sprechen": "Here, you can have it!"
             },
-            "ziel": "geschenk"
+            "ziel": "geschenk",
+            "bild": "🤲"
            }
           ]
          }
@@ -79780,7 +79836,8 @@
              ],
              "sprechen": "What? Do you like bananas?"
             },
-            "ziel": "bananen"
+            "ziel": "bananen",
+            "bild": "❓ 🍌"
            },
            {
             "zeile": {
@@ -79813,7 +79870,8 @@
              ],
              "sprechen": "OK. More ice cream for me!"
             },
-            "ziel": "mehr"
+            "ziel": "mehr",
+            "bild": "👍 🍦"
            }
           ]
          }
@@ -79870,7 +79928,8 @@
              ],
              "sprechen": "Yes, I do! I play football every day."
             },
-            "ziel": "jeden-tag"
+            "ziel": "jeden-tag",
+            "bild": "✅ 🎮 ⚽"
            },
            {
             "zeile": {
@@ -79913,7 +79972,8 @@
              ],
              "sprechen": "No, I do not. I like animals."
             },
-            "ziel": "tiere"
+            "ziel": "tiere",
+            "bild": "❌ 🐾"
            }
           ]
          }
@@ -79965,7 +80025,8 @@
              ],
              "sprechen": "Yes, I do! I have a dog."
             },
-            "ziel": "hund-a"
+            "ziel": "hund-a",
+            "bild": "✅ 🐶"
            },
            {
             "zeile": {
@@ -80008,7 +80069,8 @@
              ],
              "sprechen": "No, I do not. I like cats."
             },
-            "ziel": "katzen-a"
+            "ziel": "katzen-a",
+            "bild": "❌ 🐱"
            }
           ]
          }
@@ -80060,7 +80122,8 @@
              ],
              "sprechen": "Yes, I do! Monkeys like bananas too!"
             },
-            "ziel": "affen"
+            "ziel": "affen",
+            "bild": "✅ 🐒 🍌"
            },
            {
             "zeile": {
@@ -80103,7 +80166,8 @@
              ],
              "sprechen": "No, I do not. I like apples."
             },
-            "ziel": "aepfel"
+            "ziel": "aepfel",
+            "bild": "❌ 🍎"
            }
           ]
          }
@@ -80145,7 +80209,8 @@
              ],
              "sprechen": "Thank you! You are cool!"
             },
-            "ziel": "du-cool"
+            "ziel": "du-cool",
+            "bild": "🙏 😎"
            },
            {
             "zeile": {
@@ -80188,7 +80253,8 @@
              ],
              "sprechen": "No, thank you. It is your ice cream."
             },
-            "ziel": "dein-eis"
+            "ziel": "dein-eis",
+            "bild": "❌ 🙏 🍦"
            }
           ]
          }
@@ -80230,7 +80296,8 @@
              ],
              "sprechen": "Ha ha! I like apples."
             },
-            "ziel": "aepfel"
+            "ziel": "aepfel",
+            "bild": "😂 🍎"
            },
            {
             "zeile": {
@@ -80263,7 +80330,8 @@
              ],
              "sprechen": "Ha ha! Goodbye, ice cream monster!"
             },
-            "ziel": "tschuess-b"
+            "ziel": "tschuess-b",
+            "bild": "😂 👋 🍦"
            }
           ]
          }
@@ -80310,7 +80378,8 @@
              ],
              "sprechen": "So cool! Can I play too?"
             },
-            "ziel": "mitspielen"
+            "ziel": "mitspielen",
+            "bild": "😎 🎮"
            },
            {
             "zeile": {
@@ -80353,7 +80422,8 @@
              ],
              "sprechen": "Wow! Can we play at the break?"
             },
-            "ziel": "pause-b"
+            "ziel": "pause-b",
+            "bild": "😮 🎮 ⏸️"
            }
           ]
          }
@@ -80400,7 +80470,8 @@
              ],
              "sprechen": "Me too! Do you like dogs?"
             },
-            "ziel": "hunde"
+            "ziel": "hunde",
+            "bild": "🐶"
            },
            {
             "zeile": {
@@ -80433,7 +80504,8 @@
              ],
              "sprechen": "So cool! I like monkeys!"
             },
-            "ziel": "affen"
+            "ziel": "affen",
+            "bild": "😎 🐒"
            }
           ]
          }
@@ -80485,7 +80557,8 @@
              ],
              "sprechen": "So cool, can I see your dog?"
             },
-            "ziel": "hund-sehen"
+            "ziel": "hund-sehen",
+            "bild": "😎 👋 🐶"
            },
            {
             "zeile": {
@@ -80523,7 +80596,8 @@
              ],
              "sprechen": "Me too! My dog is big."
             },
-            "ziel": "hund-gross"
+            "ziel": "hund-gross",
+            "bild": "🐶 🔼"
            }
           ]
          }
@@ -80570,7 +80644,8 @@
              ],
              "sprechen": "Me too! I have a cat."
             },
-            "ziel": "katze-b"
+            "ziel": "katze-b",
+            "bild": "🐱"
            },
            {
             "zeile": {
@@ -80608,7 +80683,8 @@
              ],
              "sprechen": "I do not like cats. Goodbye!"
             },
-            "ziel": "tschuess-b"
+            "ziel": "tschuess-b",
+            "bild": "❌ 🐱 👋"
            }
           ]
          }
@@ -80655,7 +80731,8 @@
              ],
              "sprechen": "Ha ha! You are a monkey!"
             },
-            "ziel": "affe-du"
+            "ziel": "affe-du",
+            "bild": "😂 🐒"
            },
            {
             "zeile": {
@@ -80683,7 +80760,8 @@
              ],
              "sprechen": "Monkeys are cool! Goodbye!"
             },
-            "ziel": "tschuess-a"
+            "ziel": "tschuess-a",
+            "bild": "🐒 😎 👋"
            }
           ]
          }
@@ -80740,7 +80818,8 @@
              ],
              "sprechen": "Me too! Here is an apple for you."
             },
-            "ziel": "danke-a"
+            "ziel": "danke-a",
+            "bild": "🤲 🍎"
            },
            {
             "zeile": {
@@ -80778,7 +80857,8 @@
              ],
              "sprechen": "I do not. I like oranges."
             },
-            "ziel": "orangen"
+            "ziel": "orangen",
+            "bild": "❌ 🍊"
            }
           ]
          }
@@ -80814,7 +80894,8 @@
               }
              ],
              "sprechen": "You are cool too!"
-            }
+            },
+            "bild": "😎"
            },
            {
             "zeile": {
@@ -80841,7 +80922,8 @@
               }
              ],
              "sprechen": "I know! Ha ha!"
-            }
+            },
+            "bild": "🤷 😂"
            }
           ]
          }
@@ -80873,7 +80955,8 @@
              ],
              "sprechen": "Yum, yum! Goodbye!"
             },
-            "ziel": "tschuess-a"
+            "ziel": "tschuess-a",
+            "bild": "😋 👋"
            },
            {
             "zeile": {
@@ -80911,7 +80994,8 @@
              ],
              "sprechen": "Here is an apple for you!"
             },
-            "ziel": "danke-a"
+            "ziel": "danke-a",
+            "bild": "🤲 🍎"
            }
           ]
          }
@@ -80958,7 +81042,8 @@
              ],
              "sprechen": "Yes, you can! Come with me!"
             },
-            "ziel": "komm"
+            "ziel": "komm",
+            "bild": "✅ 👉"
            },
            {
             "zeile": {
@@ -80986,7 +81071,8 @@
              ],
              "sprechen": "Yes, at the break!"
             },
-            "ziel": "pause-a"
+            "ziel": "pause-a",
+            "bild": "✅ ⏸️"
            }
           ]
          }
@@ -81042,7 +81128,8 @@
               }
              ],
              "sprechen": "Yes, we can! See you at the break!"
-            }
+            },
+            "bild": "✅ 👋 ⏸️"
            },
            {
             "zeile": {
@@ -81075,7 +81162,8 @@
              ],
              "sprechen": "No, I am tired. Goodbye!"
             },
-            "ziel": "tschuess-a"
+            "ziel": "tschuess-a",
+            "bild": "❌ 😴 👋"
            }
           ]
          }
@@ -81117,7 +81205,8 @@
              ],
              "sprechen": "Yes! Here is a photo."
             },
-            "ziel": "foto"
+            "ziel": "foto",
+            "bild": "✅ 🤲 📷"
            },
            {
             "zeile": {
@@ -81154,7 +81243,8 @@
               }
              ],
              "sprechen": "Sorry, no. It is at home."
-            }
+            },
+            "bild": "🙇 ❌ 🏠"
            }
           ]
          }
@@ -81196,7 +81286,8 @@
              ],
              "sprechen": "My dog is small. Goodbye!"
             },
-            "ziel": "tschuess-a"
+            "ziel": "tschuess-a",
+            "bild": "🐶 🔽 👋"
            },
            {
             "zeile": {
@@ -81238,7 +81329,8 @@
               }
              ],
              "sprechen": "So cool! My dog is big too!"
-            }
+            },
+            "bild": "😎 🐶 🔼"
            }
           ]
          }
@@ -81280,7 +81372,8 @@
              ],
              "sprechen": "So cool! Is it big?"
             },
-            "ziel": "katze-gross"
+            "ziel": "katze-gross",
+            "bild": "😎 🔼"
            },
            {
             "zeile": {
@@ -81303,7 +81396,8 @@
              ],
              "sprechen": "So cool! Goodbye!"
             },
-            "ziel": "tschuess-a"
+            "ziel": "tschuess-a",
+            "bild": "😎 👋"
            }
           ]
          }
@@ -81345,7 +81439,8 @@
              ],
              "sprechen": "No! You are a monkey!"
             },
-            "ziel": "affe-b"
+            "ziel": "affe-b",
+            "bild": "❌ 🐒"
            },
            {
             "zeile": {
@@ -81382,7 +81477,8 @@
               }
              ],
              "sprechen": "Yes, I am! I like bananas!"
-            }
+            },
+            "bild": "✅ 🍌"
            }
           ]
          }
@@ -81414,7 +81510,8 @@
              ],
              "sprechen": "Thank you! Goodbye!"
             },
-            "ziel": "tschuess-b"
+            "ziel": "tschuess-b",
+            "bild": "🙏 👋"
            },
            {
             "zeile": {
@@ -81452,7 +81549,8 @@
              ],
              "sprechen": "Thank you! Do you like juice?"
             },
-            "ziel": "saft"
+            "ziel": "saft",
+            "bild": "🙏 🧃"
            }
           ]
          }
@@ -81488,7 +81586,8 @@
               }
              ],
              "sprechen": "Oranges are cool too!"
-            }
+            },
+            "bild": "🍊 😎"
            },
            {
             "zeile": {
@@ -81511,7 +81610,8 @@
              ],
              "sprechen": "Me too! Goodbye!"
             },
-            "ziel": "tschuess-b"
+            "ziel": "tschuess-b",
+            "bild": "👋"
            }
           ]
          }
@@ -81547,7 +81647,8 @@
               }
              ],
              "sprechen": "So cool! Thank you!"
-            }
+            },
+            "bild": "😎 🙏"
            },
            {
             "zeile": {
@@ -81569,7 +81670,8 @@
               }
              ],
              "sprechen": "OK! I run!"
-            }
+            },
+            "bild": "👍 🏃"
            }
           ]
          }
@@ -81620,7 +81722,8 @@
               }
              ],
              "sprechen": "So cool! See you at the break!"
-            }
+            },
+            "bild": "😎 👋 ⏸️"
            },
            {
             "zeile": {
@@ -81643,7 +81746,8 @@
              ],
              "sprechen": "Thank you! Goodbye!"
             },
-            "ziel": "tschuess-b"
+            "ziel": "tschuess-b",
+            "bild": "🙏 👋"
            }
           ]
          }
@@ -81689,7 +81793,8 @@
               }
              ],
              "sprechen": "Oh, it is small! So cool!"
-            }
+            },
+            "bild": "😮 🔽 😎"
            },
            {
             "zeile": {
@@ -81726,7 +81831,8 @@
               }
              ],
              "sprechen": "Wow! It is a big dog!"
-            }
+            },
+            "bild": "😮 🔼 🐶"
            }
           ]
          }
@@ -81762,7 +81868,8 @@
               }
              ],
              "sprechen": "No, it is small."
-            }
+            },
+            "bild": "❌ 🔽"
            },
            {
             "zeile": {
@@ -81804,7 +81911,8 @@
               }
              ],
              "sprechen": "Yes, it is! It is a tiger!"
-            }
+            },
+            "bild": "✅ 🐯"
            }
           ]
          }
@@ -81845,7 +81953,8 @@
               }
              ],
              "sprechen": "Ha ha! We are monkeys!"
-            }
+            },
+            "bild": "😂 🐒"
            },
            {
             "zeile": {
@@ -81867,7 +81976,8 @@
               }
              ],
              "sprechen": "OK! Bye, monkey!"
-            }
+            },
+            "bild": "👍 👋 🐒"
            }
           ]
          }
@@ -81918,7 +82028,8 @@
               }
              ],
              "sprechen": "Yes, I do! I like orange juice."
-            }
+            },
+            "bild": "✅ 🍊 🧃"
            },
            {
             "zeile": {
@@ -81951,7 +82062,8 @@
              ],
              "sprechen": "No, I like water. Goodbye!"
             },
-            "ziel": "tschuess-a"
+            "ziel": "tschuess-a",
+            "bild": "❌ 💧 👋"
            }
           ]
          }
@@ -81972,7 +82084,8 @@
               }
              ],
              "sprechen": "Goodbye!"
-            }
+            },
+            "bild": "👋"
            },
            {
             "zeile": {
@@ -81994,7 +82107,8 @@
               }
              ],
              "sprechen": "Bye! See you!"
-            }
+            },
+            "bild": "👋"
            }
           ]
          }
@@ -82015,7 +82129,8 @@
               }
              ],
              "sprechen": "Goodbye!"
-            }
+            },
+            "bild": "👋"
            },
            {
             "zeile": {
@@ -82037,7 +82152,8 @@
               }
              ],
              "sprechen": "Bye! See you!"
-            }
+            },
+            "bild": "👋"
            }
           ]
          }
@@ -82123,7 +82239,8 @@
              ],
              "sprechen": "Can I have a pencil, please?"
             },
-            "ziel": "frage"
+            "ziel": "frage",
+            "bild": "✏️ 🙏"
            },
            {
             "zeile": {
@@ -82161,7 +82278,8 @@
              ],
              "sprechen": "Oh no! Where is my rubber?"
             },
-            "ziel": "wo"
+            "ziel": "wo",
+            "bild": "😮 ❌ ❓"
            }
           ]
          }
@@ -82198,7 +82316,8 @@
              ],
              "sprechen": "Yes. Here you are."
             },
-            "ziel": "danke"
+            "ziel": "danke",
+            "bild": "✅ 🤲"
            },
            {
             "zeile": {
@@ -82231,7 +82350,8 @@
              ],
              "sprechen": "Sorry, no. I need it."
             },
-            "ziel": "brauche"
+            "ziel": "brauche",
+            "bild": "🙇 ❌"
            },
            {
             "zeile": {
@@ -82269,7 +82389,8 @@
              ],
              "sprechen": "A pencil? You have a pencil!"
             },
-            "ziel": "hast-du"
+            "ziel": "hast-du",
+            "bild": "✏️"
            }
           ]
          }
@@ -82311,7 +82432,8 @@
              ],
              "sprechen": "Is it in your pencil case?"
             },
-            "ziel": "maeppchen"
+            "ziel": "maeppchen",
+            "bild": "✏️ 👜"
            },
            {
             "zeile": {
@@ -82349,7 +82471,8 @@
              ],
              "sprechen": "Look! It is under your chair."
             },
-            "ziel": "stuhl"
+            "ziel": "stuhl",
+            "bild": "👀 🪑"
            },
            {
             "zeile": {
@@ -82387,7 +82510,8 @@
              ],
              "sprechen": "Here, you can have my rubber."
             },
-            "ziel": "danke"
+            "ziel": "danke",
+            "bild": "🤲 🧽"
            }
           ]
          }
@@ -82414,7 +82538,8 @@
              ],
              "sprechen": "Thank you!"
             },
-            "ziel": "bitte"
+            "ziel": "bitte",
+            "bild": "🙏"
            },
            {
             "zeile": {
@@ -82462,7 +82587,8 @@
              ],
              "sprechen": "Thank you! Can I have a ruler too?"
             },
-            "ziel": "noch"
+            "ziel": "noch",
+            "bild": "🙏 📏"
            }
           ]
          }
@@ -82509,7 +82635,8 @@
              ],
              "sprechen": "OK. Can I have a pen?"
             },
-            "ziel": "noch"
+            "ziel": "noch",
+            "bild": "👍 🖊️"
            },
            {
             "zeile": {
@@ -82547,7 +82674,8 @@
              ],
              "sprechen": "Oh no! I have no pencil!"
             },
-            "ziel": "keiner"
+            "ziel": "keiner",
+            "bild": "😮 ❌ ✏️"
            }
           ]
          }
@@ -82579,7 +82707,8 @@
              ],
              "sprechen": "Oh, yes! Sorry!"
             },
-            "ziel": "lachen"
+            "ziel": "lachen",
+            "bild": "😮 ✅ 🙇"
            },
            {
             "zeile": {
@@ -82612,7 +82741,8 @@
              ],
              "sprechen": "No, this is a pen!"
             },
-            "ziel": "kuli"
+            "ziel": "kuli",
+            "bild": "❌ 🖊️"
            }
           ]
          }
@@ -82654,7 +82784,8 @@
              ],
              "sprechen": "Yes, it is! Thank you!"
             },
-            "ziel": "bitte"
+            "ziel": "bitte",
+            "bild": "✅ 🙏"
            },
            {
             "zeile": {
@@ -82707,7 +82838,8 @@
              ],
              "sprechen": "No, it is not. Can I have your rubber?"
             },
-            "ziel": "noch"
+            "ziel": "noch",
+            "bild": "❌ 🧽"
            }
           ]
          }
@@ -82744,7 +82876,8 @@
              ],
              "sprechen": "Oh, yes! Thank you!"
             },
-            "ziel": "bitte"
+            "ziel": "bitte",
+            "bild": "😮 ✅ 🙏"
            },
            {
             "zeile": {
@@ -82792,7 +82925,8 @@
              ],
              "sprechen": "No, it is not. It is a banana!"
             },
-            "ziel": "banane"
+            "ziel": "banane",
+            "bild": "❌ 🍌"
            }
           ]
          }
@@ -82849,7 +82983,8 @@
              ],
              "sprechen": "You are welcome! Can I have your ruler?"
             },
-            "ziel": "b-fragt"
+            "ziel": "b-fragt",
+            "bild": "👋 📏"
            },
            {
             "zeile": {
@@ -82882,7 +83017,8 @@
              ],
              "sprechen": "Psst! The teacher is here!"
             },
-            "ziel": "lehrerin"
+            "ziel": "lehrerin",
+            "bild": "🤫 🧑‍🏫 🤲"
            }
           ]
          }
@@ -82919,7 +83055,8 @@
              ],
              "sprechen": "Yes. Here you are."
             },
-            "ziel": "danke2"
+            "ziel": "danke2",
+            "bild": "✅ 🤲"
            },
            {
             "zeile": {
@@ -82957,7 +83094,8 @@
              ],
              "sprechen": "No! Psst, the teacher is here!"
             },
-            "ziel": "lehrerin"
+            "ziel": "lehrerin",
+            "bild": "❌ 🤫 🧑‍🏫"
            }
           ]
          }
@@ -82999,7 +83137,8 @@
              ],
              "sprechen": "OK, OK! Here you are."
             },
-            "ziel": "danke2"
+            "ziel": "danke2",
+            "bild": "👍 🤲"
            },
            {
             "zeile": {
@@ -83042,7 +83181,8 @@
              ],
              "sprechen": "Oh no! Psst, the teacher is here!"
             },
-            "ziel": "lehrerin"
+            "ziel": "lehrerin",
+            "bild": "😮 ❌ 🤫"
            }
           ]
          }
@@ -83089,7 +83229,8 @@
              ],
              "sprechen": "Ha ha! Can I have it?"
             },
-            "ziel": "b-fragt"
+            "ziel": "b-fragt",
+            "bild": "😂"
            },
            {
             "zeile": {
@@ -83132,7 +83273,8 @@
              ],
              "sprechen": "Ha ha! Psst, the teacher is here!"
             },
-            "ziel": "lehrerin"
+            "ziel": "lehrerin",
+            "bild": "😂 🤫 🧑‍🏫"
            }
           ]
          }
@@ -83174,7 +83316,8 @@
              ],
              "sprechen": "Oh, sorry! Here you are."
             },
-            "ziel": "danke2"
+            "ziel": "danke2",
+            "bild": "😮 🙇 🤲"
            },
            {
             "zeile": {
@@ -83212,7 +83355,8 @@
              ],
              "sprechen": "So cool! Can I have it?"
             },
-            "ziel": "b-fragt"
+            "ziel": "b-fragt",
+            "bild": "😎"
            }
           ]
          }
@@ -83259,7 +83403,8 @@
              ],
              "sprechen": "Ha ha! Can I have it?"
             },
-            "ziel": "b-fragt"
+            "ziel": "b-fragt",
+            "bild": "😂"
            },
            {
             "zeile": {
@@ -83302,7 +83447,8 @@
              ],
              "sprechen": "Yuck! Here, you can have my rubber."
             },
-            "ziel": "danke2"
+            "ziel": "danke2",
+            "bild": "🤢 🤲 🧽"
            }
           ]
          }
@@ -83339,7 +83485,8 @@
              ],
              "sprechen": "Yes. Here you are."
             },
-            "ziel": "danke-b"
+            "ziel": "danke-b",
+            "bild": "✅ 🤲"
            },
            {
             "zeile": {
@@ -83367,7 +83514,8 @@
              ],
              "sprechen": "No! It is mine!"
             },
-            "ziel": "meins"
+            "ziel": "meins",
+            "bild": "❌"
            }
           ]
          }
@@ -83414,7 +83562,8 @@
              ],
              "sprechen": "Oh no! Where is my book?"
             },
-            "ziel": "buch"
+            "ziel": "buch",
+            "bild": "😮 ❌ ❓"
            },
            {
             "zeile": {
@@ -83432,7 +83581,8 @@
              ],
              "sprechen": "OK. Psst!"
             },
-            "ziel": "leise"
+            "ziel": "leise",
+            "bild": "👍 🤫"
            }
           ]
          }
@@ -83459,7 +83609,8 @@
              ],
              "sprechen": "Thank you!"
             },
-            "ziel": "willkommen"
+            "ziel": "willkommen",
+            "bild": "🙏"
            },
            {
             "zeile": {
@@ -83492,7 +83643,8 @@
              ],
              "sprechen": "Thank you! You are cool!"
             },
-            "ziel": "cool-b"
+            "ziel": "cool-b",
+            "bild": "🙏 😎"
            }
           ]
          }
@@ -83519,7 +83671,8 @@
              ],
              "sprechen": "Thank you!"
             },
-            "ziel": "willkommen-a"
+            "ziel": "willkommen-a",
+            "bild": "🙏"
            },
            {
             "zeile": {
@@ -83552,7 +83705,8 @@
              ],
              "sprechen": "Thank you! You are cool!"
             },
-            "ziel": "cool-a"
+            "ziel": "cool-a",
+            "bild": "🙏 😎"
            }
           ]
          }
@@ -83584,7 +83738,8 @@
              ],
              "sprechen": "Please! Please, please!"
             },
-            "ziel": "bitte-bitte"
+            "ziel": "bitte-bitte",
+            "bild": "🙏"
            },
            {
             "zeile": {
@@ -83622,7 +83777,8 @@
              ],
              "sprechen": "OK. Psst, the teacher is here!"
             },
-            "ziel": "lehrerin"
+            "ziel": "lehrerin",
+            "bild": "👍 🤫 🧑‍🏫"
            }
           ]
          }
@@ -83664,7 +83820,8 @@
              ],
              "sprechen": "OK, OK! Here you are."
             },
-            "ziel": "danke-b"
+            "ziel": "danke-b",
+            "bild": "👍 🤲"
            },
            {
             "zeile": {
@@ -83702,7 +83859,8 @@
              ],
              "sprechen": "No! Psst, the teacher is here!"
             },
-            "ziel": "leise"
+            "ziel": "leise",
+            "bild": "❌ 🤫 🧑‍🏫"
            }
           ]
          }
@@ -83744,7 +83902,8 @@
              ],
              "sprechen": "It is in your bag!"
             },
-            "ziel": "tasche"
+            "ziel": "tasche",
+            "bild": "👜"
            },
            {
             "zeile": {
@@ -83782,7 +83941,8 @@
              ],
              "sprechen": "Here, we can read my book."
             },
-            "ziel": "zusammen"
+            "ziel": "zusammen",
+            "bild": "🤲 📖"
            }
           ]
          }
@@ -83803,7 +83963,8 @@
               }
              ],
              "sprechen": "Psst!"
-            }
+            },
+            "bild": "🤫"
            },
            {
             "zeile": {
@@ -83825,7 +83986,8 @@
               }
              ],
              "sprechen": "Good morning, teacher!"
-            }
+            },
+            "bild": "👍 🌅 🧑‍🏫"
            }
           ]
          }
@@ -83857,7 +84019,8 @@
              ],
              "sprechen": "Yes! Thank you!"
             },
-            "ziel": "willkommen"
+            "ziel": "willkommen",
+            "bild": "✅ 🙏"
            },
            {
             "zeile": {
@@ -83879,7 +84042,8 @@
               }
              ],
              "sprechen": "Oh, yes! Psst!"
-            }
+            },
+            "bild": "😮 ✅ 🤫"
            }
           ]
          }
@@ -83921,7 +84085,8 @@
              ],
              "sprechen": "Thank you! You are cool!"
             },
-            "ziel": "cool-b"
+            "ziel": "cool-b",
+            "bild": "🙏 😎"
            },
            {
             "zeile": {
@@ -83939,7 +84104,8 @@
              ],
              "sprechen": "Thank you!"
             },
-            "ziel": "willkommen"
+            "ziel": "willkommen",
+            "bild": "🙏"
            }
           ]
          }
@@ -83970,7 +84136,8 @@
               }
              ],
              "sprechen": "You are welcome!"
-            }
+            },
+            "bild": "👋"
            },
            {
             "zeile": {
@@ -83987,7 +84154,8 @@
               }
              ],
              "sprechen": "No problem!"
-            }
+            },
+            "bild": "❌ 😟"
            }
           ]
          }
@@ -84033,7 +84201,8 @@
               }
              ],
              "sprechen": "Ha ha! You are cool too!"
-            }
+            },
+            "bild": "😂 😎"
            },
            {
             "zeile": {
@@ -84055,7 +84224,8 @@
               }
              ],
              "sprechen": "Yes, I am!"
-            }
+            },
+            "bild": "✅"
            }
           ]
          }
@@ -84086,7 +84256,8 @@
               }
              ],
              "sprechen": "You are welcome!"
-            }
+            },
+            "bild": "👋"
            },
            {
             "zeile": {
@@ -84103,7 +84274,8 @@
               }
              ],
              "sprechen": "No problem!"
-            }
+            },
+            "bild": "❌ 😟"
            }
           ]
          }
@@ -84149,7 +84321,8 @@
               }
              ],
              "sprechen": "Ha ha! You are cool too!"
-            }
+            },
+            "bild": "😂 😎"
            },
            {
             "zeile": {
@@ -84171,7 +84344,8 @@
               }
              ],
              "sprechen": "Yes, I am!"
-            }
+            },
+            "bild": "✅"
            }
           ]
          }
@@ -84247,7 +84421,8 @@
              ],
              "sprechen": "Hello! Can I help you?"
             },
-            "ziel": "hilfe"
+            "ziel": "hilfe",
+            "bild": "👋 🆘"
            },
            {
             "zeile": {
@@ -84285,7 +84460,8 @@
              ],
              "sprechen": "Hi! Do you want an ice cream?"
             },
-            "ziel": "eis-frage"
+            "ziel": "eis-frage",
+            "bild": "👋 🍦"
            }
           ]
          }
@@ -84332,7 +84508,8 @@
              ],
              "sprechen": "Yes, please. A chocolate ice cream, please."
             },
-            "ziel": "schoko"
+            "ziel": "schoko",
+            "bild": "✅ 🙏 🍫"
            },
            {
             "zeile": {
@@ -84370,7 +84547,8 @@
              ],
              "sprechen": "Yes, please. An orange juice, please."
             },
-            "ziel": "saft"
+            "ziel": "saft",
+            "bild": "✅ 🙏 🍊"
            },
            {
             "zeile": {
@@ -84408,7 +84586,8 @@
              ],
              "sprechen": "Hello! What ice cream do you have?"
             },
-            "ziel": "sorten"
+            "ziel": "sorten",
+            "bild": "👋 ❓ 🍦"
            }
           ]
          }
@@ -84450,7 +84629,8 @@
              ],
              "sprechen": "Yes, please! A banana ice cream."
             },
-            "ziel": "banane"
+            "ziel": "banane",
+            "bild": "✅ 🙏 🍌"
            },
            {
             "zeile": {
@@ -84488,7 +84668,8 @@
              ],
              "sprechen": "No, thank you. I am thirsty."
             },
-            "ziel": "durst"
+            "ziel": "durst",
+            "bild": "❌ 🙏 🥤"
            }
           ]
          }
@@ -84535,7 +84716,8 @@
              ],
              "sprechen": "A big or a small ice cream?"
             },
-            "ziel": "groesse"
+            "ziel": "groesse",
+            "bild": "🔼 🔽 🍦"
            },
            {
             "zeile": {
@@ -84568,7 +84750,8 @@
              ],
              "sprechen": "Sorry, we have no chocolate."
             },
-            "ziel": "keine"
+            "ziel": "keine",
+            "bild": "🙇 ❌ 🍫"
            }
           ]
          }
@@ -84620,7 +84803,8 @@
              ],
              "sprechen": "Here you are. That is one pound."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 1️⃣ 💷"
            },
            {
             "zeile": {
@@ -84658,7 +84842,8 @@
              ],
              "sprechen": "A big or a small juice?"
             },
-            "ziel": "groesse"
+            "ziel": "groesse",
+            "bild": "🔼 🔽 🧃"
            }
           ]
          }
@@ -84700,7 +84885,8 @@
              ],
              "sprechen": "We have vanilla and orange."
             },
-            "ziel": "auswahl"
+            "ziel": "auswahl",
+            "bild": "🍦 🍊"
            },
            {
             "zeile": {
@@ -84743,7 +84929,8 @@
              ],
              "sprechen": "We have ten! Look at the picture."
             },
-            "ziel": "bild"
+            "ziel": "bild",
+            "bild": "🔟 👀 🖼️"
            }
           ]
          }
@@ -84795,7 +84982,8 @@
              ],
              "sprechen": "Here you are. That is two pounds."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 2️⃣ 💷"
            },
            {
             "zeile": {
@@ -84828,7 +85016,8 @@
              ],
              "sprechen": "Sorry, we have no banana."
             },
-            "ziel": "keine"
+            "ziel": "keine",
+            "bild": "🙇 ❌ 🍌"
            }
           ]
          }
@@ -84875,7 +85064,8 @@
              ],
              "sprechen": "Do you want water or juice?"
             },
-            "ziel": "wasser-saft"
+            "ziel": "wasser-saft",
+            "bild": "💧 🧃"
            },
            {
             "zeile": {
@@ -84918,7 +85108,8 @@
              ],
              "sprechen": "We have orange juice and apple juice."
             },
-            "ziel": "saefte"
+            "ziel": "saefte",
+            "bild": "🍊 🧃 🍎"
            }
           ]
          }
@@ -84945,7 +85136,8 @@
              ],
              "sprechen": "Big, please!"
             },
-            "ziel": "gross"
+            "ziel": "gross",
+            "bild": "🔼 🙏"
            },
            {
             "zeile": {
@@ -84963,7 +85155,8 @@
              ],
              "sprechen": "Small, please."
             },
-            "ziel": "klein"
+            "ziel": "klein",
+            "bild": "🔽 🙏"
            }
           ]
          }
@@ -85010,7 +85203,8 @@
              ],
              "sprechen": "Oh no! What do you have?"
             },
-            "ziel": "sorten"
+            "ziel": "sorten",
+            "bild": "😮 ❌ ❓"
            },
            {
             "zeile": {
@@ -85033,7 +85227,8 @@
              ],
              "sprechen": "OK. Vanilla, please."
             },
-            "ziel": "vanille"
+            "ziel": "vanille",
+            "bild": "👍 🍦 🙏"
            }
           ]
          }
@@ -85065,7 +85260,8 @@
              ],
              "sprechen": "Here you are."
             },
-            "ziel": "danke"
+            "ziel": "danke",
+            "bild": "🤲"
            },
            {
             "zeile": {
@@ -85103,7 +85299,8 @@
              ],
              "sprechen": "Oh no! Where is my money?"
             },
-            "ziel": "geld"
+            "ziel": "geld",
+            "bild": "😮 ❌ ❓"
            }
           ]
          }
@@ -85130,7 +85327,8 @@
              ],
              "sprechen": "Vanilla, please."
             },
-            "ziel": "vanille"
+            "ziel": "vanille",
+            "bild": "🍦 🙏"
            },
            {
             "zeile": {
@@ -85158,7 +85356,8 @@
              ],
              "sprechen": "Vanilla and orange, please!"
             },
-            "ziel": "zwei"
+            "ziel": "zwei",
+            "bild": "🍦 🍊 🙏"
            }
           ]
          }
@@ -85200,7 +85399,8 @@
              ],
              "sprechen": "Wow! The green ice cream, please!"
             },
-            "ziel": "gruen"
+            "ziel": "gruen",
+            "bild": "😮 🟢 🍦"
            },
            {
             "zeile": {
@@ -85223,7 +85423,8 @@
              ],
              "sprechen": "Hmm. Vanilla, please."
             },
-            "ziel": "vanille"
+            "ziel": "vanille",
+            "bild": "🤔 🍦 🙏"
            }
           ]
          }
@@ -85250,7 +85451,8 @@
              ],
              "sprechen": "Water, please."
             },
-            "ziel": "wasser"
+            "ziel": "wasser",
+            "bild": "💧 🙏"
            },
            {
             "zeile": {
@@ -85268,7 +85470,8 @@
              ],
              "sprechen": "Juice, please."
             },
-            "ziel": "saft"
+            "ziel": "saft",
+            "bild": "🧃 🙏"
            }
           ]
          }
@@ -85300,7 +85503,8 @@
              ],
              "sprechen": "Apple juice, please."
             },
-            "ziel": "saft"
+            "ziel": "saft",
+            "bild": "🍎 🧃 🙏"
            },
            {
             "zeile": {
@@ -85323,7 +85527,8 @@
              ],
              "sprechen": "Hmm. Water, please."
             },
-            "ziel": "wasser"
+            "ziel": "wasser",
+            "bild": "🤔 💧 🙏"
            }
           ]
          }
@@ -85375,7 +85580,8 @@
              ],
              "sprechen": "Here you are. That is three pounds."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 3️⃣ 💷"
            },
            {
             "zeile": {
@@ -85418,7 +85624,8 @@
              ],
              "sprechen": "Here you are. It is free today!"
             },
-            "ziel": "gratis"
+            "ziel": "gratis",
+            "bild": "🤲 🆓 📅"
            }
           ]
          }
@@ -85470,7 +85677,8 @@
              ],
              "sprechen": "Here you are. That is one pound."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 1️⃣ 💷"
            },
            {
             "zeile": {
@@ -85513,7 +85721,8 @@
              ],
              "sprechen": "Here you are. That is five pounds!"
             },
-            "ziel": "teuer"
+            "ziel": "teuer",
+            "bild": "🤲 5️⃣ 💷"
            }
           ]
          }
@@ -85565,7 +85774,8 @@
              ],
              "sprechen": "Here you are. That is two pounds."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 2️⃣ 💷"
            },
            {
             "zeile": {
@@ -85608,7 +85818,8 @@
              ],
              "sprechen": "Here you are. That is ten pounds!"
             },
-            "ziel": "teuer"
+            "ziel": "teuer",
+            "bild": "🤲 🔟 💷"
            }
           ]
          }
@@ -85660,7 +85871,8 @@
              ],
              "sprechen": "Here you are. That is three pounds."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 3️⃣ 💷"
            },
            {
             "zeile": {
@@ -85698,7 +85910,8 @@
              ],
              "sprechen": "Two ice creams? That is ten pounds!"
             },
-            "ziel": "teuer"
+            "ziel": "teuer",
+            "bild": "2️⃣ 🍦 🔟"
            }
           ]
          }
@@ -85750,7 +85963,8 @@
              ],
              "sprechen": "That is apple ice cream. Two pounds, please."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🍎 🍦 2️⃣"
            },
            {
             "zeile": {
@@ -85783,7 +85997,8 @@
              ],
              "sprechen": "Green? That is fish ice cream!"
             },
-            "ziel": "fisch"
+            "ziel": "fisch",
+            "bild": "🟢 🐟 🍦"
            }
           ]
          }
@@ -85830,7 +86045,8 @@
              ],
              "sprechen": "Here you are. Water is free."
             },
-            "ziel": "gratis"
+            "ziel": "gratis",
+            "bild": "🤲 💧 🆓"
            },
            {
             "zeile": {
@@ -85868,7 +86084,8 @@
              ],
              "sprechen": "A big or a small water?"
             },
-            "ziel": "groesse"
+            "ziel": "groesse",
+            "bild": "🔼 🔽 💧"
            }
           ]
          }
@@ -85900,7 +86117,8 @@
              ],
              "sprechen": "Thank you! Goodbye!"
             },
-            "ziel": "tschuess"
+            "ziel": "tschuess",
+            "bild": "🙏 👋"
            },
            {
             "zeile": {
@@ -85938,7 +86156,8 @@
              ],
              "sprechen": "Thank you! Have a nice day!"
             },
-            "ziel": "schoenen-tag"
+            "ziel": "schoenen-tag",
+            "bild": "🙏 😊 ☀️"
            }
           ]
          }
@@ -85980,7 +86199,8 @@
              ],
              "sprechen": "Is it in your bag?"
             },
-            "ziel": "tasche"
+            "ziel": "tasche",
+            "bild": "👜"
            },
            {
             "zeile": {
@@ -86018,7 +86238,8 @@
              ],
              "sprechen": "No problem! It is free today."
             },
-            "ziel": "gratis"
+            "ziel": "gratis",
+            "bild": "❌ 😟 🆓"
            }
           ]
          }
@@ -86045,7 +86266,8 @@
              ],
              "sprechen": "Fish? Yuck!"
             },
-            "ziel": "igitt"
+            "ziel": "igitt",
+            "bild": "🐟 🤢"
            },
            {
             "zeile": {
@@ -86078,7 +86300,8 @@
              ],
              "sprechen": "So cool! Fish ice cream, please!"
             },
-            "ziel": "mutig"
+            "ziel": "mutig",
+            "bild": "😎 🐟 🍦"
            }
           ]
          }
@@ -86114,7 +86337,8 @@
               }
              ],
              "sprechen": "So cool! Thank you!"
-            }
+            },
+            "bild": "😎 🙏"
            },
            {
             "zeile": {
@@ -86141,7 +86365,8 @@
               }
              ],
              "sprechen": "Wow, thank you! Goodbye!"
-            }
+            },
+            "bild": "😮 🙏 👋"
            }
           ]
          }
@@ -86172,7 +86397,8 @@
               }
              ],
              "sprechen": "What? Oh no!"
-            }
+            },
+            "bild": "❓ 😮 ❌"
            },
            {
             "zeile": {
@@ -86204,7 +86430,8 @@
               }
              ],
              "sprechen": "Hmm. OK, here you are."
-            }
+            },
+            "bild": "🤔 👍 🤲"
            }
           ]
          }
@@ -86240,7 +86467,8 @@
               }
              ],
              "sprechen": "Yes! Here you are."
-            }
+            },
+            "bild": "✅ 🤲"
            },
            {
             "zeile": {
@@ -86272,7 +86500,8 @@
               }
              ],
              "sprechen": "Yes, it is! Thank you!"
-            }
+            },
+            "bild": "✅ 🙏"
            }
           ]
          }
@@ -86293,7 +86522,8 @@
               }
              ],
              "sprechen": "Goodbye!"
-            }
+            },
+            "bild": "👋"
            },
            {
             "zeile": {
@@ -86315,7 +86545,8 @@
               }
              ],
              "sprechen": "Bye! See you!"
-            }
+            },
+            "bild": "👋"
            }
           ]
          }
@@ -86351,7 +86582,8 @@
               }
              ],
              "sprechen": "Thank you! You too!"
-            }
+            },
+            "bild": "🙏"
            },
            {
             "zeile": {
@@ -86373,7 +86605,8 @@
               }
              ],
              "sprechen": "Thank you! Goodbye!"
-            }
+            },
+            "bild": "🙏 👋"
            }
           ]
          }
@@ -86419,7 +86652,8 @@
               }
              ],
              "sprechen": "Ha ha! No, it is apple!"
-            }
+            },
+            "bild": "😂 ❌ 🍎"
            },
            {
             "zeile": {
@@ -86456,7 +86690,8 @@
               }
              ],
              "sprechen": "Ha ha! Vanilla is good too."
-            }
+            },
+            "bild": "😂 🍦 👍"
            }
           ]
          }
@@ -86502,7 +86737,8 @@
               }
              ],
              "sprechen": "Ha ha! It is apple ice cream!"
-            }
+            },
+            "bild": "😂 🍎 🍦"
            },
            {
             "zeile": {
@@ -86544,7 +86780,8 @@
               }
              ],
              "sprechen": "Here you are! It is free today!"
-            }
+            },
+            "bild": "🤲 🆓 📅"
            }
           ]
          }
@@ -86620,7 +86857,8 @@
              ],
              "sprechen": "Hi! What do you do after school?"
             },
-            "ziel": "nachher"
+            "ziel": "nachher",
+            "bild": "👋 ❓ 🏫"
            },
            {
             "zeile": {
@@ -86658,7 +86896,8 @@
              ],
              "sprechen": "Do you want to play football?"
             },
-            "ziel": "fussball"
+            "ziel": "fussball",
+            "bild": "🎮 ⚽"
            },
            {
             "zeile": {
@@ -86691,7 +86930,8 @@
              ],
              "sprechen": "Let's go to the zoo!"
             },
-            "ziel": "zoo"
+            "ziel": "zoo",
+            "bild": "🚶 🦁"
            }
           ]
          }
@@ -86738,7 +86978,8 @@
              ],
              "sprechen": "I do my homework. And you?"
             },
-            "ziel": "hausaufgaben"
+            "ziel": "hausaufgaben",
+            "bild": "📝"
            },
            {
             "zeile": {
@@ -86766,7 +87007,8 @@
              ],
              "sprechen": "Nothing. I am bored."
             },
-            "ziel": "bored"
+            "ziel": "bored",
+            "bild": "❌ 🥱"
            }
           ]
          }
@@ -86803,7 +87045,8 @@
              ],
              "sprechen": "Yes! Where and when?"
             },
-            "ziel": "wo-wann"
+            "ziel": "wo-wann",
+            "bild": "✅ ❓"
            },
            {
             "zeile": {
@@ -86846,7 +87089,8 @@
              ],
              "sprechen": "No. Can we go to the cinema?"
             },
-            "ziel": "kino"
+            "ziel": "kino",
+            "bild": "❌ 🚶 🎬"
            }
           ]
          }
@@ -86878,7 +87122,8 @@
              ],
              "sprechen": "So cool! When?"
             },
-            "ziel": "wann"
+            "ziel": "wann",
+            "bild": "😎 ❓"
            },
            {
             "zeile": {
@@ -86916,7 +87161,8 @@
              ],
              "sprechen": "The zoo? No, it is cold."
             },
-            "ziel": "kalt"
+            "ziel": "kalt",
+            "bild": "🦁 ❌ 🥶"
            }
           ]
          }
@@ -86958,7 +87204,8 @@
              ],
              "sprechen": "Me too! And then football?"
             },
-            "ziel": "dann"
+            "ziel": "dann",
+            "bild": "⚽"
            },
            {
             "zeile": {
@@ -87006,7 +87253,8 @@
              ],
              "sprechen": "I go to the park. Come with me!"
             },
-            "ziel": "park"
+            "ziel": "park",
+            "bild": "🚶 🌳 👉"
            }
           ]
          }
@@ -87048,7 +87296,8 @@
              ],
              "sprechen": "Let's go to the zoo!"
             },
-            "ziel": "zoo"
+            "ziel": "zoo",
+            "bild": "🚶 🦁"
            },
            {
             "zeile": {
@@ -87086,7 +87335,8 @@
              ],
              "sprechen": "Do you want to play football?"
             },
-            "ziel": "fussball"
+            "ziel": "fussball",
+            "bild": "🎮 ⚽"
            }
           ]
          }
@@ -87128,7 +87378,8 @@
              ],
              "sprechen": "In the park, at four."
             },
-            "ziel": "zeit"
+            "ziel": "zeit",
+            "bild": "🌳 4️⃣"
            },
            {
             "zeile": {
@@ -87151,7 +87402,8 @@
              ],
              "sprechen": "At school, now!"
             },
-            "ziel": "jetzt"
+            "ziel": "jetzt",
+            "bild": "🏫"
            }
           ]
          }
@@ -87178,7 +87430,8 @@
              ],
              "sprechen": "At four?"
             },
-            "ziel": "zeit"
+            "ziel": "zeit",
+            "bild": "4️⃣"
            },
            {
             "zeile": {
@@ -87216,7 +87469,8 @@
              ],
              "sprechen": "Now! My mum has a car."
             },
-            "ziel": "jetzt"
+            "ziel": "jetzt",
+            "bild": "👩 🚗"
            }
           ]
          }
@@ -87248,7 +87502,8 @@
              ],
              "sprechen": "OK! At four?"
             },
-            "ziel": "zeit"
+            "ziel": "zeit",
+            "bild": "👍 4️⃣"
            },
            {
             "zeile": {
@@ -87286,7 +87541,8 @@
              ],
              "sprechen": "The cinema? I have no money."
             },
-            "ziel": "geld"
+            "ziel": "geld",
+            "bild": "🎬 ❌ 💰"
            }
           ]
          }
@@ -87333,7 +87589,8 @@
              ],
              "sprechen": "OK. Let's go to the cinema!"
             },
-            "ziel": "kino-b"
+            "ziel": "kino-b",
+            "bild": "👍 🚶 🎬"
            },
            {
             "zeile": {
@@ -87376,7 +87633,8 @@
              ],
              "sprechen": "It is not cold! Look, the sun!"
             },
-            "ziel": "sonne"
+            "ziel": "sonne",
+            "bild": "❌ 🥶 👀"
            }
           ]
          }
@@ -87413,7 +87671,8 @@
              ],
              "sprechen": "Yes! Where and when?"
             },
-            "ziel": "wo-wann"
+            "ziel": "wo-wann",
+            "bild": "✅ ❓"
            },
            {
             "zeile": {
@@ -87446,7 +87705,8 @@
              ],
              "sprechen": "No, I am tired. Sorry!"
             },
-            "ziel": "schade"
+            "ziel": "schade",
+            "bild": "❌ 😴 🙇"
            }
           ]
          }
@@ -87478,7 +87738,8 @@
              ],
              "sprechen": "So cool! When?"
             },
-            "ziel": "wann"
+            "ziel": "wann",
+            "bild": "😎 ❓"
            },
            {
             "zeile": {
@@ -87506,7 +87767,8 @@
              ],
              "sprechen": "Sorry, I have homework."
             },
-            "ziel": "schade"
+            "ziel": "schade",
+            "bild": "🙇 📝"
            }
           ]
          }
@@ -87548,7 +87810,8 @@
              ],
              "sprechen": "OK! See you at four!"
             },
-            "ziel": "bis-dann"
+            "ziel": "bis-dann",
+            "bild": "👍 👋 4️⃣"
            },
            {
             "zeile": {
@@ -87576,7 +87839,8 @@
              ],
              "sprechen": "Four? Sorry, at five?"
             },
-            "ziel": "fuenf"
+            "ziel": "fuenf",
+            "bild": "4️⃣ 🙇 5️⃣"
            },
            {
             "zeile": {
@@ -87609,7 +87873,8 @@
              ],
              "sprechen": "Sorry, I visit my grandma."
             },
-            "ziel": "schade"
+            "ziel": "schade",
+            "bild": "🙇 👵"
            }
           ]
          }
@@ -87646,7 +87911,8 @@
              ],
              "sprechen": "Now? OK, let's go!"
             },
-            "ziel": "los"
+            "ziel": "los",
+            "bild": "👍 🚶"
            },
            {
             "zeile": {
@@ -87679,7 +87945,8 @@
              ],
              "sprechen": "Now? No, I am hungry."
             },
-            "ziel": "hunger"
+            "ziel": "hunger",
+            "bild": "❌ 🍽️"
            }
           ]
          }
@@ -87726,7 +87993,8 @@
              ],
              "sprechen": "No problem! My dad has money."
             },
-            "ziel": "papa"
+            "ziel": "papa",
+            "bild": "❌ 😟 👨"
            },
            {
             "zeile": {
@@ -87764,7 +88032,8 @@
              ],
              "sprechen": "Oh! Then football in the park?"
             },
-            "ziel": "vorschlag"
+            "ziel": "vorschlag",
+            "bild": "😮 ⚽ 🌳"
            }
           ]
          }
@@ -87796,7 +88065,8 @@
              ],
              "sprechen": "So cool! When?"
             },
-            "ziel": "wann"
+            "ziel": "wann",
+            "bild": "😎 ❓"
            },
            {
             "zeile": {
@@ -87829,7 +88099,8 @@
              ],
              "sprechen": "So cool! Let's go now!"
             },
-            "ziel": "los"
+            "ziel": "los",
+            "bild": "😎 🚶"
            }
           ]
          }
@@ -87861,7 +88132,8 @@
              ],
              "sprechen": "OK, OK! When?"
             },
-            "ziel": "wann"
+            "ziel": "wann",
+            "bild": "👍 ❓"
            },
            {
             "zeile": {
@@ -87894,7 +88166,8 @@
              ],
              "sprechen": "Ha ha! OK, let's go!"
             },
-            "ziel": "los"
+            "ziel": "los",
+            "bild": "😂 👍 🚶"
            }
           ]
          }
@@ -87926,7 +88199,8 @@
              ],
              "sprechen": "See you! Bye!"
             },
-            "ziel": "tschuess"
+            "ziel": "tschuess",
+            "bild": "👋"
            },
            {
             "zeile": {
@@ -87959,7 +88233,8 @@
              ],
              "sprechen": "So cool! Bring a ball!"
             },
-            "ziel": "ball"
+            "ziel": "ball",
+            "bild": "😎 🎁 ⚽"
            }
           ]
          }
@@ -88001,7 +88276,8 @@
              ],
              "sprechen": "OK, at five. See you!"
             },
-            "ziel": "tschuess"
+            "ziel": "tschuess",
+            "bild": "👍 5️⃣ 👋"
            },
            {
             "zeile": {
@@ -88039,7 +88315,8 @@
              ],
              "sprechen": "OK, at five. And then pizza?"
             },
-            "ziel": "pizza"
+            "ziel": "pizza",
+            "bild": "👍 5️⃣ 🍕"
            }
           ]
          }
@@ -88076,7 +88353,8 @@
              ],
              "sprechen": "Oh no! OK, bye!"
             },
-            "ziel": "tschuess"
+            "ziel": "tschuess",
+            "bild": "😮 ❌ 👍"
            },
            {
             "zeile": {
@@ -88109,7 +88387,8 @@
              ],
              "sprechen": "OK. Can we play tomorrow?"
             },
-            "ziel": "morgen"
+            "ziel": "morgen",
+            "bild": "👍 🎮 📅"
            }
           ]
          }
@@ -88141,7 +88420,8 @@
              ],
              "sprechen": "Yes! Let's run!"
             },
-            "ziel": "rennen"
+            "ziel": "rennen",
+            "bild": "✅ 🏃"
            },
            {
             "zeile": {
@@ -88174,7 +88454,8 @@
              ],
              "sprechen": "Wait! Where is my bag?"
             },
-            "ziel": "tasche"
+            "ziel": "tasche",
+            "bild": "✋ ❓ 👜"
            }
           ]
          }
@@ -88216,7 +88497,8 @@
              ],
              "sprechen": "Me too! Let's eat ice cream!"
             },
-            "ziel": "eis"
+            "ziel": "eis",
+            "bild": "🍽️ 🍦"
            },
            {
             "zeile": {
@@ -88254,7 +88536,8 @@
              ],
              "sprechen": "Here, a banana! Now let's go!"
             },
-            "ziel": "banane"
+            "ziel": "banane",
+            "bild": "🤲 🍌 🚶"
            }
           ]
          }
@@ -88291,7 +88574,8 @@
              ],
              "sprechen": "So cool! At four?"
             },
-            "ziel": "zeit"
+            "ziel": "zeit",
+            "bild": "😎 4️⃣"
            },
            {
             "zeile": {
@@ -88324,7 +88608,8 @@
              ],
              "sprechen": "So cool! Let's go now!"
             },
-            "ziel": "jetzt"
+            "ziel": "jetzt",
+            "bild": "😎 🚶"
            }
           ]
          }
@@ -88356,7 +88641,8 @@
              ],
              "sprechen": "Yes! At four?"
             },
-            "ziel": "zeit"
+            "ziel": "zeit",
+            "bild": "✅ 4️⃣"
            },
            {
             "zeile": {
@@ -88384,7 +88670,8 @@
              ],
              "sprechen": "Yes! Let's go now!"
             },
-            "ziel": "jetzt"
+            "ziel": "jetzt",
+            "bild": "✅ 🚶"
            }
           ]
          }
@@ -88405,7 +88692,8 @@
               }
              ],
              "sprechen": "Bye!"
-            }
+            },
+            "bild": "👋"
            },
            {
             "zeile": {
@@ -88422,7 +88710,8 @@
               }
              ],
              "sprechen": "See you!"
-            }
+            },
+            "bild": "👋"
            }
           ]
          }
@@ -88453,7 +88742,8 @@
               }
              ],
              "sprechen": "OK! See you!"
-            }
+            },
+            "bild": "👍 👋"
            },
            {
             "zeile": {
@@ -88485,7 +88775,8 @@
               }
              ],
              "sprechen": "A ball? I have two!"
-            }
+            },
+            "bild": "⚽ 2️⃣"
            }
           ]
          }
@@ -88521,7 +88812,8 @@
               }
              ],
              "sprechen": "Yes! I like pizza!"
-            }
+            },
+            "bild": "✅ 🍕"
            },
            {
             "zeile": {
@@ -88543,7 +88835,8 @@
               }
              ],
              "sprechen": "Pizza? No, ice cream!"
-            }
+            },
+            "bild": "🍕 ❌ 🍦"
            }
           ]
          }
@@ -88579,7 +88872,8 @@
               }
              ],
              "sprechen": "Yes! See you tomorrow!"
-            }
+            },
+            "bild": "✅ 👋 📅"
            },
            {
             "zeile": {
@@ -88606,7 +88900,8 @@
               }
              ],
              "sprechen": "Tomorrow? Yes, at four!"
-            }
+            },
+            "bild": "📅 ✅ 4️⃣"
            }
           ]
          }
@@ -88647,7 +88942,8 @@
               }
              ],
              "sprechen": "Ha ha! I am first!"
-            }
+            },
+            "bild": "😂"
            },
            {
             "zeile": {
@@ -88669,7 +88965,8 @@
               }
              ],
              "sprechen": "Wait for me!"
-            }
+            },
+            "bild": "✋"
            }
           ]
          }
@@ -88710,7 +89007,8 @@
               }
              ],
              "sprechen": "It is on your chair!"
-            }
+            },
+            "bild": "🪑"
            },
            {
             "zeile": {
@@ -88732,7 +89030,8 @@
               }
              ],
              "sprechen": "Here you are!"
-            }
+            },
+            "bild": "🤲"
            }
           ]
          }
@@ -88773,7 +89072,8 @@
               }
              ],
              "sprechen": "So cool! I like ice cream!"
-            }
+            },
+            "bild": "😎 🍦"
            },
            {
             "zeile": {
@@ -88800,7 +89100,8 @@
               }
              ],
              "sprechen": "Yes! And then football!"
-            }
+            },
+            "bild": "✅ ⚽"
            }
           ]
          }
@@ -88841,7 +89142,8 @@
               }
              ],
              "sprechen": "Thank you! OK, let's go!"
-            }
+            },
+            "bild": "🙏 👍 🚶"
            },
            {
             "zeile": {
@@ -88868,7 +89170,8 @@
               }
              ],
              "sprechen": "Yum! You are cool!"
-            }
+            },
+            "bild": "😋 😎"
            }
           ]
          }
@@ -88949,7 +89252,8 @@
              ],
              "sprechen": "What do you do at the weekend?"
             },
-            "ziel": "wochenende"
+            "ziel": "wochenende",
+            "bild": "❓ 🎉"
            },
            {
             "zeile": {
@@ -88997,7 +89301,8 @@
              ],
              "sprechen": "Do you visit your grandma at the weekend?"
             },
-            "ziel": "oma-frage"
+            "ziel": "oma-frage",
+            "bild": "👵 🎉"
            }
           ]
          }
@@ -89054,7 +89359,8 @@
              ],
              "sprechen": "I visit my grandma. She has a cat."
             },
-            "ziel": "katze"
+            "ziel": "katze",
+            "bild": "👵 🐱"
            },
            {
             "zeile": {
@@ -89092,7 +89398,8 @@
              ],
              "sprechen": "I play football with my dad."
             },
-            "ziel": "papa"
+            "ziel": "papa",
+            "bild": "🎮 ⚽ 👨"
            },
            {
             "zeile": {
@@ -89125,7 +89432,8 @@
              ],
              "sprechen": "I sleep and watch TV."
             },
-            "ziel": "schlafen"
+            "ziel": "schlafen",
+            "bild": "😴 📺"
            }
           ]
          }
@@ -89177,7 +89485,8 @@
              ],
              "sprechen": "Yes, I do. She has a cat."
             },
-            "ziel": "katze"
+            "ziel": "katze",
+            "bild": "✅ 🐱"
            },
            {
             "zeile": {
@@ -89210,7 +89519,8 @@
              ],
              "sprechen": "No. My grandma visits us!"
             },
-            "ziel": "oma-kommt"
+            "ziel": "oma-kommt",
+            "bild": "❌ 👵"
            }
           ]
          }
@@ -89257,7 +89567,8 @@
              ],
              "sprechen": "So cool! Is the cat big?"
             },
-            "ziel": "katze-gross"
+            "ziel": "katze-gross",
+            "bild": "😎 🐱 🔼"
            },
            {
             "zeile": {
@@ -89300,7 +89611,8 @@
              ],
              "sprechen": "Oh no! I do not like cats."
             },
-            "ziel": "keine-katzen"
+            "ziel": "keine-katzen",
+            "bild": "😮 ❌ 🐱"
            }
           ]
          }
@@ -89347,7 +89659,8 @@
              ],
              "sprechen": "So cool! Is your dad good?"
             },
-            "ziel": "papa-gut"
+            "ziel": "papa-gut",
+            "bild": "😎 👨 👍"
            },
            {
             "zeile": {
@@ -89385,7 +89698,8 @@
              ],
              "sprechen": "So cool! Can I play too?"
             },
-            "ziel": "mitspielen"
+            "ziel": "mitspielen",
+            "bild": "😎 🎮"
            }
           ]
          }
@@ -89422,7 +89736,8 @@
              ],
              "sprechen": "Ha ha! Me too!"
             },
-            "ziel": "auch"
+            "ziel": "auch",
+            "bild": "😂"
            },
            {
             "zeile": {
@@ -89460,7 +89775,8 @@
              ],
              "sprechen": "Oh no! Are you not bored?"
             },
-            "ziel": "bored"
+            "ziel": "bored",
+            "bild": "😮 ❌ 🥱"
            }
           ]
          }
@@ -89512,7 +89828,8 @@
              ],
              "sprechen": "So cool! Does she bring a cake?"
             },
-            "ziel": "kuchen"
+            "ziel": "kuchen",
+            "bild": "😎 🎁 🍰"
            },
            {
             "zeile": {
@@ -89540,7 +89857,8 @@
              ],
              "sprechen": "Oh! Is she nice?"
             },
-            "ziel": "nett"
+            "ziel": "nett",
+            "bild": "😮 😊"
            }
           ]
          }
@@ -89592,7 +89910,8 @@
              ],
              "sprechen": "No, it is small. And your weekend?"
             },
-            "ziel": "erzaehlen"
+            "ziel": "erzaehlen",
+            "bild": "❌ 🔽 🎉"
            },
            {
             "zeile": {
@@ -89625,7 +89944,8 @@
              ],
              "sprechen": "Yes! It is a tiger!"
             },
-            "ziel": "tiger"
+            "ziel": "tiger",
+            "bild": "✅ 🐯"
            }
           ]
          }
@@ -89667,7 +89987,8 @@
              ],
              "sprechen": "Oh! What do you like?"
             },
-            "ziel": "mag"
+            "ziel": "mag",
+            "bild": "😮 ❓"
            },
            {
             "zeile": {
@@ -89695,7 +90016,8 @@
              ],
              "sprechen": "OK. And your weekend?"
             },
-            "ziel": "erzaehlen"
+            "ziel": "erzaehlen",
+            "bild": "👍 🎉"
            }
           ]
          }
@@ -89742,7 +90064,8 @@
              ],
              "sprechen": "Yes, he is! And your weekend?"
             },
-            "ziel": "erzaehlen"
+            "ziel": "erzaehlen",
+            "bild": "✅ 🎉"
            },
            {
             "zeile": {
@@ -89775,7 +90098,8 @@
              ],
              "sprechen": "No, he is very slow!"
             },
-            "ziel": "langsam"
+            "ziel": "langsam",
+            "bild": "❌ 🐢"
            }
           ]
          }
@@ -89812,7 +90136,8 @@
              ],
              "sprechen": "Yes! Come on Saturday!"
             },
-            "ziel": "samstag"
+            "ziel": "samstag",
+            "bild": "✅ 👉 🎉"
            },
            {
             "zeile": {
@@ -89855,7 +90180,8 @@
              ],
              "sprechen": "Sorry, no. And what do you do?"
             },
-            "ziel": "erzaehlen"
+            "ziel": "erzaehlen",
+            "bild": "🙇 ❌ ❓"
            }
           ]
          }
@@ -89912,7 +90238,8 @@
              ],
              "sprechen": "So cool! What do you do on Sunday?"
             },
-            "ziel": "erzaehlen"
+            "ziel": "erzaehlen",
+            "bild": "😎 ❓ 🎉"
            },
            {
             "zeile": {
@@ -89945,7 +90272,8 @@
              ],
              "sprechen": "Ha ha! We are lazy!"
             },
-            "ziel": "faul"
+            "ziel": "faul",
+            "bild": "😂 😴"
            }
           ]
          }
@@ -89997,7 +90325,8 @@
              ],
              "sprechen": "No, I am happy! And your weekend?"
             },
-            "ziel": "erzaehlen"
+            "ziel": "erzaehlen",
+            "bild": "❌ 😀 🎉"
            },
            {
             "zeile": {
@@ -90040,7 +90369,8 @@
              ],
              "sprechen": "Yes, I am. Can I visit you?"
             },
-            "ziel": "besuch"
+            "ziel": "besuch",
+            "bild": "✅"
            }
           ]
          }
@@ -90077,7 +90407,8 @@
              ],
              "sprechen": "Yes! A chocolate cake!"
             },
-            "ziel": "schoko-kuchen"
+            "ziel": "schoko-kuchen",
+            "bild": "✅ 🍫 🍰"
            },
            {
             "zeile": {
@@ -90110,7 +90441,8 @@
              ],
              "sprechen": "No, apples. And your weekend?"
             },
-            "ziel": "erzaehlen"
+            "ziel": "erzaehlen",
+            "bild": "❌ 🍎 🎉"
            }
           ]
          }
@@ -90157,7 +90489,8 @@
              ],
              "sprechen": "Yes, very nice! And your weekend?"
             },
-            "ziel": "erzaehlen"
+            "ziel": "erzaehlen",
+            "bild": "✅ 😊 🎉"
            },
            {
             "zeile": {
@@ -90195,7 +90528,8 @@
              ],
              "sprechen": "Yes! She plays football with me!"
             },
-            "ziel": "oma-fussball"
+            "ziel": "oma-fussball",
+            "bild": "✅ 🎮 ⚽"
            }
           ]
          }
@@ -90252,7 +90586,8 @@
              ],
              "sprechen": "I visit my grandpa. He has a dog."
             },
-            "ziel": "opa-hund"
+            "ziel": "opa-hund",
+            "bild": "👴 🐶"
            },
            {
             "zeile": {
@@ -90300,7 +90635,8 @@
              ],
              "sprechen": "I go to the cinema with my brother."
             },
-            "ziel": "kino-bruder"
+            "ziel": "kino-bruder",
+            "bild": "🚶 🎬 👦"
            },
            {
             "zeile": {
@@ -90338,7 +90674,8 @@
              ],
              "sprechen": "I do my homework. Oh no!"
             },
-            "ziel": "hausaufgaben"
+            "ziel": "hausaufgaben",
+            "bild": "📝 😮 ❌"
            }
           ]
          }
@@ -90390,7 +90727,8 @@
              ],
              "sprechen": "Ha ha! My dog is an elephant!"
             },
-            "ziel": "elefant"
+            "ziel": "elefant",
+            "bild": "😂 🐶 🐘"
            },
            {
             "zeile": {
@@ -90423,7 +90761,8 @@
              ],
              "sprechen": "A tiger? I am scared!"
             },
-            "ziel": "angst"
+            "ziel": "angst",
+            "bild": "🐯 😨"
            }
           ]
          }
@@ -90480,7 +90819,8 @@
              ],
              "sprechen": "I like dogs. My grandpa has a dog."
             },
-            "ziel": "opa-hund"
+            "ziel": "opa-hund",
+            "bild": "🐶 👴"
            },
            {
             "zeile": {
@@ -90508,7 +90848,8 @@
              ],
              "sprechen": "I like fish! Yum!"
             },
-            "ziel": "fisch"
+            "ziel": "fisch",
+            "bild": "🐟 😋"
            }
           ]
          }
@@ -90560,7 +90901,8 @@
              ],
              "sprechen": "Ha ha! My dad is slow too!"
             },
-            "ziel": "langsam-b"
+            "ziel": "langsam-b",
+            "bild": "😂 👨 🐢"
            },
            {
             "zeile": {
@@ -90598,7 +90940,8 @@
              ],
              "sprechen": "Ha ha! Can I play too?"
             },
-            "ziel": "mitspielen"
+            "ziel": "mitspielen",
+            "bild": "😂 🎮"
            }
           ]
          }
@@ -90635,7 +90978,8 @@
              ],
              "sprechen": "So cool! What time?"
             },
-            "ziel": "zeit"
+            "ziel": "zeit",
+            "bild": "😎 ❓ 🕐"
            },
            {
             "zeile": {
@@ -90673,7 +91017,8 @@
              ],
              "sprechen": "Saturday? Sorry, I visit my grandpa."
             },
-            "ziel": "sorry"
+            "ziel": "sorry",
+            "bild": "🎉 🙇 👴"
            }
           ]
          }
@@ -90720,7 +91065,8 @@
              ],
              "sprechen": "Yes, we are! Lazy is cool!"
             },
-            "ziel": "faul-b"
+            "ziel": "faul-b",
+            "bild": "✅ 😴 😎"
            },
            {
             "zeile": {
@@ -90763,7 +91109,8 @@
              ],
              "sprechen": "No! On Sunday I do my homework."
             },
-            "ziel": "hausaufgaben"
+            "ziel": "hausaufgaben",
+            "bild": "❌ 🎉 📝"
            }
           ]
          }
@@ -90800,7 +91147,8 @@
              ],
              "sprechen": "Yes! Come on Saturday!"
             },
-            "ziel": "samstag-b"
+            "ziel": "samstag-b",
+            "bild": "✅ 👉 🎉"
            },
            {
             "zeile": {
@@ -90838,7 +91186,8 @@
              ],
              "sprechen": "No, sorry. I visit my grandpa."
             },
-            "ziel": "sorry"
+            "ziel": "sorry",
+            "bild": "❌ 🙇 👴"
            }
           ]
          }
@@ -90880,7 +91229,8 @@
              ],
              "sprechen": "Yum! Can I come too?"
             },
-            "ziel": "kommen"
+            "ziel": "kommen",
+            "bild": "😋 👉"
            },
            {
             "zeile": {
@@ -90918,7 +91268,8 @@
              ],
              "sprechen": "So cool! I like chocolate cake!"
             },
-            "ziel": "lecker"
+            "ziel": "lecker",
+            "bild": "😎 🍫 🍰"
            }
           ]
          }
@@ -90955,7 +91306,8 @@
              ],
              "sprechen": "Ha ha! Cool grandma!"
             },
-            "ziel": "cool-oma"
+            "ziel": "cool-oma",
+            "bild": "😂 😎 👵"
            },
            {
             "zeile": {
@@ -90988,7 +91340,8 @@
              ],
              "sprechen": "Wow! Can I play too?"
             },
-            "ziel": "mitspielen"
+            "ziel": "mitspielen",
+            "bild": "😮 🎮"
            }
           ]
          }
@@ -91035,7 +91388,8 @@
              ],
              "sprechen": "So cool! Is the dog big?"
             },
-            "ziel": "hund-gross"
+            "ziel": "hund-gross",
+            "bild": "😎 🐶 🔼"
            },
            {
             "zeile": {
@@ -91073,7 +91427,8 @@
              ],
              "sprechen": "A dog? Can I come too?"
             },
-            "ziel": "mitkommen"
+            "ziel": "mitkommen",
+            "bild": "🐶 👉"
            }
           ]
          }
@@ -91120,7 +91475,8 @@
              ],
              "sprechen": "So cool! Is your brother nice?"
             },
-            "ziel": "bruder-nett"
+            "ziel": "bruder-nett",
+            "bild": "😎 👦 😊"
            },
            {
             "zeile": {
@@ -91158,7 +91514,8 @@
              ],
              "sprechen": "So cool! Can I come too?"
             },
-            "ziel": "mitkommen"
+            "ziel": "mitkommen",
+            "bild": "😎 👉"
            }
           ]
          }
@@ -91195,7 +91552,8 @@
              ],
              "sprechen": "Oh no! Poor you!"
             },
-            "ziel": "armer"
+            "ziel": "armer",
+            "bild": "😮 ❌ 😢"
            },
            {
             "zeile": {
@@ -91228,7 +91586,8 @@
              ],
              "sprechen": "Oh! I can help you!"
             },
-            "ziel": "helfen"
+            "ziel": "helfen",
+            "bild": "😮 🆘"
            }
           ]
          }
@@ -91290,7 +91649,8 @@
              ],
              "sprechen": "Ha ha! What do you do at the weekend?"
             },
-            "ziel": "erzaehlen"
+            "ziel": "erzaehlen",
+            "bild": "😂 ❓ 🎉"
            },
            {
             "zeile": {
@@ -91318,7 +91678,8 @@
              ],
              "sprechen": "Ha ha! Goodbye, elephant!"
             },
-            "ziel": "tschuess-a"
+            "ziel": "tschuess-a",
+            "bild": "😂 👋 🐘"
            }
           ]
          }
@@ -91369,7 +91730,8 @@
               }
              ],
              "sprechen": "Ha ha! No, it is a cat!"
-            }
+            },
+            "bild": "😂 ❌ 🐱"
            },
            {
             "zeile": {
@@ -91402,7 +91764,8 @@
              ],
              "sprechen": "Ha ha! And your weekend?"
             },
-            "ziel": "erzaehlen"
+            "ziel": "erzaehlen",
+            "bild": "😂 🎉"
            }
           ]
          }
@@ -91444,7 +91807,8 @@
              ],
              "sprechen": "Me too! And your weekend?"
             },
-            "ziel": "erzaehlen"
+            "ziel": "erzaehlen",
+            "bild": "🎉"
            },
            {
             "zeile": {
@@ -91476,7 +91840,8 @@
               }
              ],
              "sprechen": "Me too! I like fish and chips!"
-            }
+            },
+            "bild": "🐟 🍟"
            }
           ]
          }
@@ -91513,7 +91878,8 @@
              ],
              "sprechen": "OK! And your weekend?"
             },
-            "ziel": "erzaehlen"
+            "ziel": "erzaehlen",
+            "bild": "👍 🎉"
            },
            {
             "zeile": {
@@ -91545,7 +91911,8 @@
               }
              ],
              "sprechen": "Ha ha! Dads are slow!"
-            }
+            },
+            "bild": "😂 👨 🐢"
            }
           ]
          }
@@ -91582,7 +91949,8 @@
              ],
              "sprechen": "At ten. See you!"
             },
-            "ziel": "tschuess-a"
+            "ziel": "tschuess-a",
+            "bild": "🔟 👋"
            },
            {
             "zeile": {
@@ -91615,7 +91983,8 @@
              ],
              "sprechen": "At four. Bring a ball!"
             },
-            "ziel": "ball"
+            "ziel": "ball",
+            "bild": "4️⃣ 🎁 ⚽"
            }
           ]
          }
@@ -91652,7 +92021,8 @@
              ],
              "sprechen": "Oh no! OK, bye!"
             },
-            "ziel": "tschuess-a"
+            "ziel": "tschuess-a",
+            "bild": "😮 ❌ 👍"
            },
            {
             "zeile": {
@@ -91675,7 +92045,8 @@
              ],
              "sprechen": "Oh! Then Sunday?"
             },
-            "ziel": "sonntag"
+            "ziel": "sonntag",
+            "bild": "😮 🎉"
            }
           ]
          }
@@ -91716,7 +92087,8 @@
               }
              ],
              "sprechen": "Ha ha! Let's sleep now!"
-            }
+            },
+            "bild": "😂 😴"
            },
            {
             "zeile": {
@@ -91744,7 +92116,8 @@
              ],
              "sprechen": "Yes! And your Sunday?"
             },
-            "ziel": "erzaehlen"
+            "ziel": "erzaehlen",
+            "bild": "✅ 🎉"
            }
           ]
          }
@@ -91781,7 +92154,8 @@
              ],
              "sprechen": "So cool! What time?"
             },
-            "ziel": "zeit-a"
+            "ziel": "zeit-a",
+            "bild": "😎 ❓ 🕐"
            },
            {
             "zeile": {
@@ -91819,7 +92193,8 @@
              ],
              "sprechen": "So cool! See you on Saturday!"
             },
-            "ziel": "tschuess-a"
+            "ziel": "tschuess-a",
+            "bild": "😎 👋 🎉"
            }
           ]
          }
@@ -91856,7 +92231,8 @@
              ],
              "sprechen": "Yes! Come on Sunday!"
             },
-            "ziel": "sonntag"
+            "ziel": "sonntag",
+            "bild": "✅ 👉 🎉"
            },
            {
             "zeile": {
@@ -91889,7 +92265,8 @@
              ],
              "sprechen": "No! It is my cake!"
             },
-            "ziel": "mein-kuchen"
+            "ziel": "mein-kuchen",
+            "bild": "❌ 🍰"
            }
           ]
          }
@@ -91931,7 +92308,8 @@
              ],
              "sprechen": "Me too! And your weekend?"
             },
-            "ziel": "erzaehlen"
+            "ziel": "erzaehlen",
+            "bild": "🎉"
            },
            {
             "zeile": {
@@ -91964,7 +92342,8 @@
              ],
              "sprechen": "Me too! Come on Sunday!"
             },
-            "ziel": "sonntag"
+            "ziel": "sonntag",
+            "bild": "👉 🎉"
            }
           ]
          }
@@ -92001,7 +92380,8 @@
              ],
              "sprechen": "Yes! And your weekend?"
             },
-            "ziel": "erzaehlen"
+            "ziel": "erzaehlen",
+            "bild": "✅ 🎉"
            },
            {
             "zeile": {
@@ -92028,7 +92408,8 @@
               }
              ],
              "sprechen": "Yes! She is cool!"
-            }
+            },
+            "bild": "✅ 😎"
            }
           ]
          }
@@ -92065,7 +92446,8 @@
              ],
              "sprechen": "Yes, very big! Bye!"
             },
-            "ziel": "tschuess-b"
+            "ziel": "tschuess-b",
+            "bild": "✅ 🔼 👋"
            },
            {
             "zeile": {
@@ -92107,7 +92489,8 @@
               }
              ],
              "sprechen": "No, it is small and very cool."
-            }
+            },
+            "bild": "❌ 🔽 😎"
            }
           ]
          }
@@ -92143,7 +92526,8 @@
               }
              ],
              "sprechen": "Yes! Come on Saturday!"
-            }
+            },
+            "bild": "✅ 👉 🎉"
            },
            {
             "zeile": {
@@ -92180,7 +92564,8 @@
               }
              ],
              "sprechen": "Yes, cool! See you on Saturday!"
-            }
+            },
+            "bild": "✅ 😎 👋"
            }
           ]
          }
@@ -92217,7 +92602,8 @@
              ],
              "sprechen": "Yes, he is! Goodbye!"
             },
-            "ziel": "tschuess-b"
+            "ziel": "tschuess-b",
+            "bild": "✅ 👋"
            },
            {
             "zeile": {
@@ -92249,7 +92635,8 @@
               }
              ],
              "sprechen": "No! He eats my popcorn!"
-            }
+            },
+            "bild": "❌ 🍽️ 🍿"
            }
           ]
          }
@@ -92291,7 +92678,8 @@
              ],
              "sprechen": "Yes! Can you help me?"
             },
-            "ziel": "hilfe"
+            "ziel": "hilfe",
+            "bild": "✅ 🆘"
            },
            {
             "zeile": {
@@ -92314,7 +92702,8 @@
              ],
              "sprechen": "Thank you! Bye!"
             },
-            "ziel": "tschuess-b"
+            "ziel": "tschuess-b",
+            "bild": "🙏 👋"
            }
           ]
          }
@@ -92350,7 +92739,8 @@
               }
              ],
              "sprechen": "So cool! Thank you!"
-            }
+            },
+            "bild": "😎 🙏"
            },
            {
             "zeile": {
@@ -92382,7 +92772,8 @@
               }
              ],
              "sprechen": "Yes, please! Come on Saturday!"
-            }
+            },
+            "bild": "✅ 🙏 👉"
            }
           ]
          }
@@ -92418,7 +92809,8 @@
               }
              ],
              "sprechen": "At four. See you!"
-            }
+            },
+            "bild": "4️⃣ 👋"
            },
            {
             "zeile": {
@@ -92450,7 +92842,8 @@
               }
              ],
              "sprechen": "At ten. Bring a ball!"
-            }
+            },
+            "bild": "🔟 🎁 ⚽"
            }
           ]
          }
@@ -92481,7 +92874,8 @@
               }
              ],
              "sprechen": "OK! See you!"
-            }
+            },
+            "bild": "👍 👋"
            },
            {
             "zeile": {
@@ -92513,7 +92907,8 @@
               }
              ],
              "sprechen": "A ball? I have two!"
-            }
+            },
+            "bild": "⚽ 2️⃣"
            }
           ]
          }
@@ -92549,7 +92944,8 @@
               }
              ],
              "sprechen": "Yes! Sunday is cool!"
-            }
+            },
+            "bild": "✅ 🎉 😎"
            },
            {
             "zeile": {
@@ -92581,7 +92977,8 @@
               }
              ],
              "sprechen": "OK! See you on Sunday!"
-            }
+            },
+            "bild": "👍 👋 🎉"
            }
           ]
          }
@@ -92617,7 +93014,8 @@
               }
              ],
              "sprechen": "Oh no! OK, bye!"
-            }
+            },
+            "bild": "😮 ❌ 👍"
            },
            {
             "zeile": {
@@ -92639,7 +93037,8 @@
               }
              ],
              "sprechen": "Ha ha! OK!"
-            }
+            },
+            "bild": "😂 👍"
            }
           ]
          }
@@ -92660,7 +93059,8 @@
               }
              ],
              "sprechen": "Goodbye!"
-            }
+            },
+            "bild": "👋"
            },
            {
             "zeile": {
@@ -92682,7 +93082,8 @@
               }
              ],
              "sprechen": "Bye! See you!"
-            }
+            },
+            "bild": "👋"
            }
           ]
          }
@@ -92733,7 +93134,8 @@
               }
              ],
              "sprechen": "Yes, I can! See you on Saturday!"
-            }
+            },
+            "bild": "✅ 👋 🎉"
            },
            {
             "zeile": {
@@ -92760,7 +93162,8 @@
               }
              ],
              "sprechen": "Yes! Come on Sunday!"
-            }
+            },
+            "bild": "✅ 👉 🎉"
            }
           ]
          }
@@ -92781,7 +93184,8 @@
               }
              ],
              "sprechen": "Goodbye!"
-            }
+            },
+            "bild": "👋"
            },
            {
             "zeile": {
@@ -92803,7 +93207,8 @@
               }
              ],
              "sprechen": "Bye! See you!"
-            }
+            },
+            "bild": "👋"
            }
           ]
          }
@@ -92894,7 +93299,8 @@
              ],
              "sprechen": "Hello! Apples, bananas and strawberries! Can I help you?"
             },
-            "ziel": "obst"
+            "ziel": "obst",
+            "bild": "👋 🍎 🍌"
            },
            {
             "zeile": {
@@ -92947,7 +93353,8 @@
              ],
              "sprechen": "Good morning! We have fresh bread and cheese today."
             },
-            "ziel": "brot"
+            "ziel": "brot",
+            "bild": "👍 🌅 ✨"
            },
            {
             "zeile": {
@@ -92985,7 +93392,8 @@
              ],
              "sprechen": "Hi! Are you hungry or thirsty?"
             },
-            "ziel": "hunger"
+            "ziel": "hunger",
+            "bild": "👋 🍽️ 🥤"
            }
           ]
          }
@@ -93037,7 +93445,8 @@
              ],
              "sprechen": "Yes, please. How much is one apple?"
             },
-            "ziel": "apfel"
+            "ziel": "apfel",
+            "bild": "✅ 🙏 ❓"
            },
            {
             "zeile": {
@@ -93070,7 +93479,8 @@
              ],
              "sprechen": "Oh, strawberries! Are they sweet?"
             },
-            "ziel": "erdbeeren"
+            "ziel": "erdbeeren",
+            "bild": "😮 🍓 🍬"
            },
            {
             "zeile": {
@@ -93098,7 +93508,8 @@
              ],
              "sprechen": "Bananas! Ten bananas, please!"
             },
-            "ziel": "bananen"
+            "ziel": "bananen",
+            "bild": "🍌 🔟 🙏"
            }
           ]
          }
@@ -93150,7 +93561,8 @@
              ],
              "sprechen": "Yummy, fresh bread! How much is it?"
             },
-            "ziel": "brot-preis"
+            "ziel": "brot-preis",
+            "bild": "😋 ✨ 🍞"
            },
            {
             "zeile": {
@@ -93188,7 +93600,8 @@
              ],
              "sprechen": "Cheese? I am not a mouse!"
             },
-            "ziel": "maus"
+            "ziel": "maus",
+            "bild": "🧀 ❌ 🐭"
            },
            {
             "zeile": {
@@ -93231,7 +93644,8 @@
              ],
              "sprechen": "No, thank you. Do you have lemonade?"
             },
-            "ziel": "limo"
+            "ziel": "limo",
+            "bild": "❌ 🙏 🍋"
            }
           ]
          }
@@ -93283,7 +93697,8 @@
              ],
              "sprechen": "I am thirsty. Do you have lemonade?"
             },
-            "ziel": "limo"
+            "ziel": "limo",
+            "bild": "🥤 🍋"
            },
            {
             "zeile": {
@@ -93326,7 +93741,8 @@
              ],
              "sprechen": "I am very hungry! Ten bananas, please!"
             },
-            "ziel": "bananen"
+            "ziel": "bananen",
+            "bild": "🍽️ 🔟 🍌"
            }
           ]
          }
@@ -93398,7 +93814,8 @@
              ],
              "sprechen": "One apple is one euro. How many apples do you want?"
             },
-            "ziel": "menge"
+            "ziel": "menge",
+            "bild": "1️⃣ 🍎 💶"
            },
            {
             "zeile": {
@@ -93466,7 +93883,8 @@
              ],
              "sprechen": "The big apples are two euros. The small apples are one euro."
             },
-            "ziel": "groesse"
+            "ziel": "groesse",
+            "bild": "🔼 🍎 2️⃣"
            }
           ]
          }
@@ -93533,7 +93951,8 @@
              ],
              "sprechen": "Yes! They are very sweet. Ten strawberries are three euros."
             },
-            "ziel": "erdbeer-kaufen"
+            "ziel": "erdbeer-kaufen",
+            "bild": "✅ 🍬 🔟"
            },
            {
             "zeile": {
@@ -93561,7 +93980,8 @@
              ],
              "sprechen": "Yes! Here, try one!"
             },
-            "ziel": "lecker"
+            "ziel": "lecker",
+            "bild": "✅ 🤲 💪"
            }
           ]
          }
@@ -93608,7 +94028,8 @@
              ],
              "sprechen": "Ten bananas? Are you a monkey?"
             },
-            "ziel": "affe"
+            "ziel": "affe",
+            "bild": "🔟 🍌 🐒"
            },
            {
             "zeile": {
@@ -93656,7 +94077,8 @@
              ],
              "sprechen": "Here you are. Ten bananas are five euros."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 🔟 🍌"
            }
           ]
          }
@@ -93718,7 +94140,8 @@
              ],
              "sprechen": "It is two euros. It is big and fresh!"
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "2️⃣ 💶 🔼"
            },
            {
             "zeile": {
@@ -93766,7 +94189,8 @@
              ],
              "sprechen": "Two euros. And the cheese is three euros."
             },
-            "ziel": "kaese"
+            "ziel": "kaese",
+            "bild": "2️⃣ 💶 🧀"
            }
           ]
          }
@@ -93833,7 +94257,8 @@
              ],
              "sprechen": "Ha ha! Bread is good too. It is two euros."
             },
-            "ziel": "brot-ja"
+            "ziel": "brot-ja",
+            "bild": "😂 🍞 👍"
            },
            {
             "zeile": {
@@ -93896,7 +94321,8 @@
              ],
              "sprechen": "Ha ha! No, you are a monkey! Do you want bananas?"
             },
-            "ziel": "bananen-ja"
+            "ziel": "bananen-ja",
+            "bild": "😂 ❌ 🐒"
            }
           ]
          }
@@ -93973,7 +94399,8 @@
              ],
              "sprechen": "Yes! A big lemonade is three euros. A small lemonade is two."
             },
-            "ziel": "limo-groesse"
+            "ziel": "limo-groesse",
+            "bild": "✅ 🔼 🍋"
            },
            {
             "zeile": {
@@ -94021,7 +94448,8 @@
              ],
              "sprechen": "Sorry, no. We have water and orange juice."
             },
-            "ziel": "keine-limo"
+            "ziel": "keine-limo",
+            "bild": "🙇 ❌ 💧"
            }
           ]
          }
@@ -94053,7 +94481,8 @@
              ],
              "sprechen": "Six apples, please."
             },
-            "ziel": "sechs"
+            "ziel": "sechs",
+            "bild": "6️⃣ 🍎 🙏"
            },
            {
             "zeile": {
@@ -94101,7 +94530,8 @@
              ],
              "sprechen": "One apple, please. I am not very hungry."
             },
-            "ziel": "eins"
+            "ziel": "eins",
+            "bild": "1️⃣ 🍎 🙏"
            },
            {
             "zeile": {
@@ -94144,7 +94574,8 @@
              ],
              "sprechen": "Ten apples, please! My family is big."
             },
-            "ziel": "zehn"
+            "ziel": "zehn",
+            "bild": "🔟 🍎 🙏"
            }
           ]
          }
@@ -94181,7 +94612,8 @@
              ],
              "sprechen": "Two big apples, please."
             },
-            "ziel": "vier"
+            "ziel": "vier",
+            "bild": "2️⃣ 🔼 🍎"
            },
            {
             "zeile": {
@@ -94209,7 +94641,8 @@
              ],
              "sprechen": "Six small apples, please."
             },
-            "ziel": "sechs"
+            "ziel": "sechs",
+            "bild": "6️⃣ 🔽 🍎"
            }
           ]
          }
@@ -94241,7 +94674,8 @@
              ],
              "sprechen": "Ten strawberries, please."
             },
-            "ziel": "drei"
+            "ziel": "drei",
+            "bild": "🔟 🍓 🙏"
            },
            {
             "zeile": {
@@ -94279,7 +94713,8 @@
              ],
              "sprechen": "Three euros? Can I try one?"
             },
-            "ziel": "probieren"
+            "ziel": "probieren",
+            "bild": "3️⃣ 💶 💪"
            }
           ]
          }
@@ -94326,7 +94761,8 @@
              ],
              "sprechen": "Yummy, very sweet! Ten strawberries, please."
             },
-            "ziel": "drei"
+            "ziel": "drei",
+            "bild": "😋 🍬 🔟"
            },
            {
             "zeile": {
@@ -94364,7 +94800,8 @@
              ],
              "sprechen": "Yummy! Can I try one more?"
             },
-            "ziel": "noch-eine"
+            "ziel": "noch-eine",
+            "bild": "😋 💪 1️⃣"
            }
           ]
          }
@@ -94421,7 +94858,8 @@
              ],
              "sprechen": "Yes, I am! And I am very hungry!"
             },
-            "ziel": "affe-a"
+            "ziel": "affe-a",
+            "bild": "✅ 🍽️"
            },
            {
             "zeile": {
@@ -94469,7 +94907,8 @@
              ],
              "sprechen": "No, I am a king! The banana king!"
             },
-            "ziel": "koenig"
+            "ziel": "koenig",
+            "bild": "❌ 👑 🍌"
            }
           ]
          }
@@ -94506,7 +94945,8 @@
              ],
              "sprechen": "Bread and cheese, please."
             },
-            "ziel": "fuenf"
+            "ziel": "fuenf",
+            "bild": "🍞 🧀 🙏"
            },
            {
             "zeile": {
@@ -94539,7 +94979,8 @@
              ],
              "sprechen": "The bread, please. No cheese."
             },
-            "ziel": "zwei-euro"
+            "ziel": "zwei-euro",
+            "bild": "🍞 🙏 ❌"
            }
           ]
          }
@@ -94576,7 +95017,8 @@
              ],
              "sprechen": "OK, the bread, please."
             },
-            "ziel": "zwei-euro"
+            "ziel": "zwei-euro",
+            "bild": "👍 🍞 🙏"
            },
            {
             "zeile": {
@@ -94619,7 +95061,8 @@
              ],
              "sprechen": "No, thank you. Do you have lemonade?"
             },
-            "ziel": "limo"
+            "ziel": "limo",
+            "bild": "❌ 🙏 🍋"
            }
           ]
          }
@@ -94656,7 +95099,8 @@
              ],
              "sprechen": "Yes, please! Ten bananas!"
             },
-            "ziel": "affe-a"
+            "ziel": "affe-a",
+            "bild": "✅ 🙏 🔟"
            },
            {
             "zeile": {
@@ -94694,7 +95138,8 @@
              ],
              "sprechen": "Yes! I am the banana king!"
             },
-            "ziel": "koenig"
+            "ziel": "koenig",
+            "bild": "✅ 🍌 👑"
            }
           ]
          }
@@ -94751,7 +95196,8 @@
              ],
              "sprechen": "A big lemonade, please! I am very thirsty!"
             },
-            "ziel": "limo-gross"
+            "ziel": "limo-gross",
+            "bild": "🔼 🍋 🙏"
            },
            {
             "zeile": {
@@ -94779,7 +95225,8 @@
              ],
              "sprechen": "A small lemonade, please."
             },
-            "ziel": "limo-klein"
+            "ziel": "limo-klein",
+            "bild": "🔽 🍋 🙏"
            }
           ]
          }
@@ -94806,7 +95253,8 @@
              ],
              "sprechen": "Water, please."
             },
-            "ziel": "wasser"
+            "ziel": "wasser",
+            "bild": "💧 🙏"
            },
            {
             "zeile": {
@@ -94829,7 +95277,8 @@
              ],
              "sprechen": "Orange juice, please."
             },
-            "ziel": "saft"
+            "ziel": "saft",
+            "bild": "🍊 🧃 🙏"
            }
           ]
          }
@@ -94881,7 +95330,8 @@
              ],
              "sprechen": "Here you are. That is six euros."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 6️⃣ 💶"
            },
            {
             "zeile": {
@@ -94944,7 +95394,8 @@
              ],
              "sprechen": "Six apples are six euros. Do you want a banana too?"
             },
-            "ziel": "banane-auch"
+            "ziel": "banane-auch",
+            "bild": "6️⃣ 🍎 💶"
            }
           ]
          }
@@ -94996,7 +95447,8 @@
              ],
              "sprechen": "Here you are. That is one euro."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 1️⃣ 💶"
            },
            {
             "zeile": {
@@ -95039,7 +95491,8 @@
              ],
              "sprechen": "One apple? It is free for you!"
             },
-            "ziel": "geschenk"
+            "ziel": "geschenk",
+            "bild": "1️⃣ 🍎 🆓"
            }
           ]
          }
@@ -95091,7 +95544,8 @@
              ],
              "sprechen": "Here you are. That is ten euros."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 🔟 💶"
            },
            {
             "zeile": {
@@ -95134,7 +95588,8 @@
              ],
              "sprechen": "Ten? Wow! How big is your family?"
             },
-            "ziel": "familie"
+            "ziel": "familie",
+            "bild": "🔟 😮 ❓"
            }
           ]
          }
@@ -95186,7 +95641,8 @@
              ],
              "sprechen": "Here you are. That is four euros."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 4️⃣ 💶"
            },
            {
             "zeile": {
@@ -95244,7 +95700,8 @@
              ],
              "sprechen": "Two big apples are four euros. They are very sweet!"
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "2️⃣ 🔼 🍎"
            }
           ]
          }
@@ -95296,7 +95753,8 @@
              ],
              "sprechen": "Here you are. That is three euros."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 3️⃣ 💶"
            },
            {
             "zeile": {
@@ -95349,7 +95807,8 @@
              ],
              "sprechen": "Ten sweet strawberries for three euros. Here you are!"
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🔟 🍬 🍓"
            }
           ]
          }
@@ -95386,7 +95845,8 @@
              ],
              "sprechen": "Yes, here you are."
             },
-            "ziel": "lecker"
+            "ziel": "lecker",
+            "bild": "✅ 🤲"
            },
            {
             "zeile": {
@@ -95424,7 +95884,8 @@
              ],
              "sprechen": "One? OK! They are very sweet!"
             },
-            "ziel": "lecker"
+            "ziel": "lecker",
+            "bild": "1️⃣ 👍 🍬"
            }
           ]
          }
@@ -95496,7 +95957,8 @@
              ],
              "sprechen": "Ha ha! OK, one more. And then ten for three euros?"
             },
-            "ziel": "ja-zehn"
+            "ziel": "ja-zehn",
+            "bild": "😂 👍 1️⃣"
            },
            {
             "zeile": {
@@ -95549,7 +96011,8 @@
              ],
              "sprechen": "Ha ha! No! Ten strawberries are three euros, please!"
             },
-            "ziel": "bezahlt"
+            "ziel": "bezahlt",
+            "bild": "😂 ❌ 🔟"
            }
           ]
          }
@@ -95601,7 +96064,8 @@
              ],
              "sprechen": "Ha ha! Ten bananas are five euros."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "😂 🔟 🍌"
            },
            {
             "zeile": {
@@ -95659,7 +96123,8 @@
              ],
              "sprechen": "Ha ha! For a hungry monkey it is four euros."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "😂 🍽️ 🐒"
            }
           ]
          }
@@ -95721,7 +96186,8 @@
              ],
              "sprechen": "Ha ha! Hello, King! Ten bananas are five euros."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "😂 👋 👑"
            },
            {
             "zeile": {
@@ -95779,7 +96245,8 @@
              ],
              "sprechen": "Ha ha! For the banana king the bananas are free!"
             },
-            "ziel": "geschenk"
+            "ziel": "geschenk",
+            "bild": "😂 🍌 👑"
            }
           ]
          }
@@ -95851,7 +96318,8 @@
              ],
              "sprechen": "Here you are. Two and three is five. Five euros, please."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 2️⃣ 3️⃣"
            },
            {
             "zeile": {
@@ -95894,7 +96362,8 @@
              ],
              "sprechen": "Here you are. That is five euros."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 5️⃣ 💶"
            }
           ]
          }
@@ -95946,7 +96415,8 @@
              ],
              "sprechen": "Here you are. That is two euros."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 2️⃣ 💶"
            },
            {
             "zeile": {
@@ -95984,7 +96454,8 @@
              ],
              "sprechen": "No cheese? OK. Two euros, please."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "❌ 🧀 👍"
            }
           ]
          }
@@ -96036,7 +96507,8 @@
              ],
              "sprechen": "Here you are. That is three euros."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 3️⃣ 💶"
            },
            {
             "zeile": {
@@ -96094,7 +96566,8 @@
              ],
              "sprechen": "Here you are. It is very big! Three euros, please."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 🔼 3️⃣"
            }
           ]
          }
@@ -96146,7 +96619,8 @@
              ],
              "sprechen": "Here you are. That is two euros."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 2️⃣ 💶"
            },
            {
             "zeile": {
@@ -96209,7 +96683,8 @@
              ],
              "sprechen": "Here you are. Oh, it is very small! It is free."
             },
-            "ziel": "geschenk"
+            "ziel": "geschenk",
+            "bild": "🤲 😮 🔽"
            }
           ]
          }
@@ -96261,7 +96736,8 @@
              ],
              "sprechen": "Here you are. Water is one euro."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 💧 1️⃣"
            },
            {
             "zeile": {
@@ -96309,7 +96785,8 @@
              ],
              "sprechen": "Here you are. The water is free today."
             },
-            "ziel": "geschenk"
+            "ziel": "geschenk",
+            "bild": "🤲 💧 🆓"
            }
           ]
          }
@@ -96361,7 +96838,8 @@
              ],
              "sprechen": "Here you are. That is two euros."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🤲 2️⃣ 💶"
            },
            {
             "zeile": {
@@ -96419,7 +96897,8 @@
              ],
              "sprechen": "A big juice? Here you are. That is three euros."
             },
-            "ziel": "zahlen"
+            "ziel": "zahlen",
+            "bild": "🔼 🧃 🤲"
            }
           ]
          }
@@ -96456,7 +96935,8 @@
              ],
              "sprechen": "I have six brothers!"
             },
-            "ziel": "zehn-b"
+            "ziel": "zehn-b",
+            "bild": "6️⃣ 👦"
            },
            {
             "zeile": {
@@ -96504,7 +96984,8 @@
              ],
              "sprechen": "Very big! And my dog likes apples too!"
             },
-            "ziel": "zehn-b"
+            "ziel": "zehn-b",
+            "bild": "🔼 🐶 🍎"
            }
           ]
          }
@@ -96551,7 +97032,8 @@
              ],
              "sprechen": "Yes, please! How much is it?"
             },
-            "ziel": "banane-preis"
+            "ziel": "banane-preis",
+            "bild": "✅ 🙏 ❓"
            },
            {
             "zeile": {
@@ -96594,7 +97076,8 @@
              ],
              "sprechen": "No, thank you. Here are six euros."
             },
-            "ziel": "danke"
+            "ziel": "danke",
+            "bild": "❌ 🙏 🤲"
            }
           ]
          }
@@ -96641,7 +97124,8 @@
              ],
              "sprechen": "Yes, please! Here are three euros."
             },
-            "ziel": "danke"
+            "ziel": "danke",
+            "bild": "✅ 🙏 🤲"
            },
            {
             "zeile": {
@@ -96684,7 +97168,8 @@
              ],
              "sprechen": "Yes! Oh no, I have no money!"
             },
-            "ziel": "kein-geld"
+            "ziel": "kein-geld",
+            "bild": "✅ 😮 ❌"
            }
           ]
          }
@@ -96716,7 +97201,8 @@
              ],
              "sprechen": "Here you are."
             },
-            "ziel": "danke"
+            "ziel": "danke",
+            "bild": "🤲"
            },
            {
             "zeile": {
@@ -96754,7 +97240,8 @@
              ],
              "sprechen": "Oh no! I have no money!"
             },
-            "ziel": "kein-geld"
+            "ziel": "kein-geld",
+            "bild": "😮 ❌ 💰"
            },
            {
             "zeile": {
@@ -96807,7 +97294,8 @@
              ],
              "sprechen": "Here you are. Can I have a bag, please?"
             },
-            "ziel": "tasche"
+            "ziel": "tasche",
+            "bild": "🤲 👜 🙏"
            }
           ]
          }
@@ -96859,7 +97347,8 @@
              ],
              "sprechen": "Wow! Here you are. Ten euros, please."
             },
-            "ziel": "bezahlt"
+            "ziel": "bezahlt",
+            "bild": "😮 🤲 🔟"
            },
            {
             "zeile": {
@@ -96922,7 +97411,8 @@
              ],
              "sprechen": "Ha ha! That is ten euros. And a banana for you!"
             },
-            "ziel": "bezahlt"
+            "ziel": "bezahlt",
+            "bild": "😂 🔟 💶"
            }
           ]
          }
@@ -96979,7 +97469,8 @@
              ],
              "sprechen": "The banana is free! That is six euros."
             },
-            "ziel": "bezahlt"
+            "ziel": "bezahlt",
+            "bild": "🍌 🆓 6️⃣"
            },
            {
             "zeile": {
@@ -97037,7 +97528,8 @@
              ],
              "sprechen": "One euro. Six and one is seven. Seven euros, please."
             },
-            "ziel": "bezahlt"
+            "ziel": "bezahlt",
+            "bild": "1️⃣ 💶 6️⃣"
            }
           ]
          }
@@ -97084,7 +97576,8 @@
              ],
              "sprechen": "Thank you! Have a nice day!"
             },
-            "ziel": "schoenen-tag"
+            "ziel": "schoenen-tag",
+            "bild": "🙏 😊 ☀️"
            },
            {
             "zeile": {
@@ -97132,7 +97625,8 @@
              ],
              "sprechen": "Thank you! And this apple is for you."
             },
-            "ziel": "geschenk"
+            "ziel": "geschenk",
+            "bild": "🙏 🍎"
            }
           ]
          }
@@ -97179,7 +97673,8 @@
              ],
              "sprechen": "Oh no! Look in your bag!"
             },
-            "ziel": "in-tasche"
+            "ziel": "in-tasche",
+            "bild": "😮 ❌ 👀"
            },
            {
             "zeile": {
@@ -97227,7 +97722,8 @@
              ],
              "sprechen": "No problem! Today it is free for you."
             },
-            "ziel": "geschenk"
+            "ziel": "geschenk",
+            "bild": "❌ 😟 📅"
            }
           ]
          }
@@ -97284,7 +97780,8 @@
              ],
              "sprechen": "Yes, here you are. Have a nice day!"
             },
-            "ziel": "schoenen-tag"
+            "ziel": "schoenen-tag",
+            "bild": "✅ 🤲 😊"
            },
            {
             "zeile": {
@@ -97332,7 +97829,8 @@
              ],
              "sprechen": "A bag? Here you are. It is free."
             },
-            "ziel": "geschenk"
+            "ziel": "geschenk",
+            "bild": "👜 🤲 🆓"
            }
           ]
          }
@@ -97393,7 +97891,8 @@
               }
              ],
              "sprechen": "Yes! Here it is! Here you are. Thank you!"
-            }
+            },
+            "bild": "✅ 🤲 🙏"
            },
            {
             "zeile": {
@@ -97455,7 +97954,8 @@
               }
              ],
              "sprechen": "Oh, wait! My money is in my hat! Here you are!"
-            }
+            },
+            "bild": "😮 ✋ 💰"
            }
           ]
          }
@@ -97491,7 +97991,8 @@
               }
              ],
              "sprechen": "Thank you! You too!"
-            }
+            },
+            "bild": "🙏"
            },
            {
             "zeile": {
@@ -97523,7 +98024,8 @@
               }
              ],
              "sprechen": "Thanks! See you on Saturday!"
-            }
+            },
+            "bild": "🙏 👋 🎉"
            }
           ]
          }
@@ -97574,7 +98076,8 @@
               }
              ],
              "sprechen": "Wow, thank you! You are very nice!"
-            }
+            },
+            "bild": "😮 🙏 😊"
            },
            {
             "zeile": {
@@ -97621,7 +98124,8 @@
               }
              ],
              "sprechen": "So cool! Thank you! See you on Saturday!"
-            }
+            },
+            "bild": "😎 🙏 👋"
            }
           ]
          }
@@ -97672,7 +98176,8 @@
               }
              ],
              "sprechen": "OK! Here you are. Thank you! Bye!"
-            }
+            },
+            "bild": "👍 🤲 🙏"
            },
            {
             "zeile": {
@@ -97714,7 +98219,8 @@
               }
              ],
              "sprechen": "Here you are. See you on Saturday!"
-            }
+            },
+            "bild": "🤲 👋 🎉"
            }
           ]
          }
@@ -97780,7 +98286,8 @@
              ],
              "sprechen": "Hello! Where is the station?"
             },
-            "ziel": "bahnhof"
+            "ziel": "bahnhof",
+            "bild": "👋 ❓ 🚉"
            },
            {
             "zeile": {
@@ -97828,7 +98335,8 @@
              ],
              "sprechen": "Hello! Where is the swimming pool? I like water!"
             },
-            "ziel": "schwimmbad"
+            "ziel": "schwimmbad",
+            "bild": "👋 ❓ 🏊"
            },
            {
             "zeile": {
@@ -97881,7 +98389,8 @@
              ],
              "sprechen": "Hi! Can you help me? Where is the library?"
             },
-            "ziel": "buecherei"
+            "ziel": "buecherei",
+            "bild": "👋 🆘 ❓"
            }
           ]
          }
@@ -97933,7 +98442,8 @@
              ],
              "sprechen": "The station? Go straight on and then left."
             },
-            "ziel": "links"
+            "ziel": "links",
+            "bild": "🚉 🚶 ⬆️"
            },
            {
             "zeile": {
@@ -98006,7 +98516,8 @@
              ],
              "sprechen": "I am very big. I can see it! It is near the park."
             },
-            "ziel": "sehen"
+            "ziel": "sehen",
+            "bild": "🔼 👋 📍"
            },
            {
             "zeile": {
@@ -98059,7 +98570,8 @@
              ],
              "sprechen": "Sorry, I do not know. Look at the map!"
             },
-            "ziel": "karte"
+            "ziel": "karte",
+            "bild": "🙇 ❌ 🤷"
            }
           ]
          }
@@ -98116,7 +98628,8 @@
              ],
              "sprechen": "The swimming pool is next to the park. Go right."
             },
-            "ziel": "rechts"
+            "ziel": "rechts",
+            "bild": "🏊 🌳 🚶"
            },
            {
             "zeile": {
@@ -98149,7 +98662,8 @@
              ],
              "sprechen": "Water? Are you a penguin?"
             },
-            "ziel": "pinguin"
+            "ziel": "pinguin",
+            "bild": "💧 🐧"
            },
            {
             "zeile": {
@@ -98192,7 +98706,8 @@
              ],
              "sprechen": "It is near the zoo. Go straight on."
             },
-            "ziel": "zoo"
+            "ziel": "zoo",
+            "bild": "📍 🦁 🚶"
            }
           ]
          }
@@ -98254,7 +98769,8 @@
              ],
              "sprechen": "Yes! Go left. The library is next to the school."
             },
-            "ziel": "schule"
+            "ziel": "schule",
+            "bild": "✅ 🚶 ⬅️"
            },
            {
             "zeile": {
@@ -98292,7 +98808,8 @@
              ],
              "sprechen": "The library? Do you like books?"
             },
-            "ziel": "buecher"
+            "ziel": "buecher",
+            "bild": "📚 📖"
            }
           ]
          }
@@ -98344,7 +98861,8 @@
              ],
              "sprechen": "Straight on and then left. Is it far?"
             },
-            "ziel": "weit"
+            "ziel": "weit",
+            "bild": "⬆️ ⬅️ ↔️"
            },
            {
             "zeile": {
@@ -98382,7 +98900,8 @@
              ],
              "sprechen": "Left? Is this left or right?"
             },
-            "ziel": "links-rechts"
+            "ziel": "links-rechts",
+            "bild": "⬅️ 👍"
            }
           ]
          }
@@ -98429,7 +98948,8 @@
              ],
              "sprechen": "Wow! And where is the park?"
             },
-            "ziel": "park"
+            "ziel": "park",
+            "bild": "😮 ❓ 🌳"
            },
            {
             "zeile": {
@@ -98477,7 +98997,8 @@
              ],
              "sprechen": "So cool! I am small. Is it far?"
             },
-            "ziel": "weit"
+            "ziel": "weit",
+            "bild": "😎 🔽 ↔️"
            }
           ]
          }
@@ -98544,7 +99065,8 @@
              ],
              "sprechen": "The map? Oh, yes! The station is next to the shop."
             },
-            "ziel": "laden"
+            "ziel": "laden",
+            "bild": "🗺️ 😮 ✅"
            },
            {
             "zeile": {
@@ -98582,7 +99104,8 @@
              ],
              "sprechen": "Hmm. The map is very small!"
             },
-            "ziel": "kleine-karte"
+            "ziel": "kleine-karte",
+            "bild": "🤔 🗺️ 🔽"
            }
           ]
          }
@@ -98629,7 +99152,8 @@
              ],
              "sprechen": "Next to the park? Is it far?"
             },
-            "ziel": "weit"
+            "ziel": "weit",
+            "bild": "🌳 ↔️"
            },
            {
             "zeile": {
@@ -98672,7 +99196,8 @@
              ],
              "sprechen": "Right? Thank you! Do you swim too?"
             },
-            "ziel": "auch-schwimmen"
+            "ziel": "auch-schwimmen",
+            "bild": "👍 🙏 🏊"
            }
           ]
          }
@@ -98719,7 +99244,8 @@
              ],
              "sprechen": "Yes, I am! Penguins like water!"
             },
-            "ziel": "wasser"
+            "ziel": "wasser",
+            "bild": "✅ 🐧 💧"
            },
            {
             "zeile": {
@@ -98777,7 +99303,8 @@
              ],
              "sprechen": "Yes! And I am hungry. Where is the fish shop?"
             },
-            "ziel": "fischladen"
+            "ziel": "fischladen",
+            "bild": "✅ 🍽️ ❓"
            }
           ]
          }
@@ -98844,7 +99371,8 @@
              ],
              "sprechen": "The zoo? So cool! My family is in the zoo!"
             },
-            "ziel": "familie"
+            "ziel": "familie",
+            "bild": "🦁 😎 👪"
            },
            {
             "zeile": {
@@ -98877,7 +99405,8 @@
              ],
              "sprechen": "The zoo? Is it far?"
             },
-            "ziel": "weit"
+            "ziel": "weit",
+            "bild": "🦁 ↔️"
            }
           ]
          }
@@ -98924,7 +99453,8 @@
              ],
              "sprechen": "Next to the school? Is it far?"
             },
-            "ziel": "weit"
+            "ziel": "weit",
+            "bild": "🏫 ↔️"
            },
            {
             "zeile": {
@@ -98982,7 +99512,8 @@
              ],
              "sprechen": "Next to the school? Oh no! I do not like school!"
             },
-            "ziel": "keine-schule"
+            "ziel": "keine-schule",
+            "bild": "🏫 😮 ❌"
            }
           ]
          }
@@ -99029,7 +99560,8 @@
              ],
              "sprechen": "Yes! I like books with animals."
             },
-            "ziel": "tierbuecher"
+            "ziel": "tierbuecher",
+            "bild": "✅ 📖 🐾"
            },
            {
             "zeile": {
@@ -99077,7 +99609,8 @@
              ],
              "sprechen": "No. I like the computers in the library."
             },
-            "ziel": "computer"
+            "ziel": "computer",
+            "bild": "❌ 💻 📚"
            }
           ]
          }
@@ -99119,7 +99652,8 @@
              ],
              "sprechen": "No, it is very near."
             },
-            "ziel": "danke-a"
+            "ziel": "danke-a",
+            "bild": "❌ 📍"
            },
            {
             "zeile": {
@@ -99162,7 +99696,8 @@
              ],
              "sprechen": "Yes, it is far. Can you run?"
             },
-            "ziel": "rennen"
+            "ziel": "rennen",
+            "bild": "✅ ↔️ 🏃"
            }
           ]
          }
@@ -99224,7 +99759,8 @@
              ],
              "sprechen": "Ha ha! This is left. And this is right."
             },
-            "ziel": "danke-a"
+            "ziel": "danke-a",
+            "bild": "😂 ⬅️ 👍"
            },
            {
             "zeile": {
@@ -99272,7 +99808,8 @@
              ],
              "sprechen": "Hmm. I do not know! Come with me."
             },
-            "ziel": "mitkommen"
+            "ziel": "mitkommen",
+            "bild": "🤔 ❌ 🤷"
            }
           ]
          }
@@ -99319,7 +99856,8 @@
              ],
              "sprechen": "The park is next to the zoo."
             },
-            "ziel": "zoo"
+            "ziel": "zoo",
+            "bild": "🌳 🦁"
            },
            {
             "zeile": {
@@ -99367,7 +99905,8 @@
              ],
              "sprechen": "Go straight on. The park is next to the station."
             },
-            "ziel": "danke-a"
+            "ziel": "danke-a",
+            "bild": "🚶 ⬆️ 🌳"
            }
           ]
          }
@@ -99434,7 +99973,8 @@
              ],
              "sprechen": "Yes! And the shop is near the park. Go right."
             },
-            "ziel": "danke-a"
+            "ziel": "danke-a",
+            "bild": "✅ 🏪 📍"
            },
            {
             "zeile": {
@@ -99492,7 +100032,8 @@
              ],
              "sprechen": "The shop? So cool! I am hungry! Come with me!"
             },
-            "ziel": "mitkommen"
+            "ziel": "mitkommen",
+            "bild": "🏪 😎 🍽️"
            }
           ]
          }
@@ -99569,7 +100110,8 @@
              ],
              "sprechen": "Ha ha! I am big. I can see the station. Go straight on!"
             },
-            "ziel": "danke-a"
+            "ziel": "danke-a",
+            "bild": "😂 🔼 👋"
            },
            {
             "zeile": {
@@ -99607,7 +100149,8 @@
              ],
              "sprechen": "Yes, it is. Come with me."
             },
-            "ziel": "mitkommen"
+            "ziel": "mitkommen",
+            "bild": "✅ 👉"
            }
           ]
          }
@@ -99669,7 +100212,8 @@
              ],
              "sprechen": "No! I am a giraffe. I am too big!"
             },
-            "ziel": "zu-gross"
+            "ziel": "zu-gross",
+            "bild": "❌ 🦒 🔼"
            },
            {
             "zeile": {
@@ -99702,7 +100246,8 @@
              ],
              "sprechen": "Yes! Can I come too?"
             },
-            "ziel": "mitschwimmen"
+            "ziel": "mitschwimmen",
+            "bild": "✅ 👉"
            }
           ]
          }
@@ -99764,7 +100309,8 @@
              ],
              "sprechen": "Then go right. The swimming pool is next to the park."
             },
-            "ziel": "danke-a"
+            "ziel": "danke-a",
+            "bild": "🚶 👍 🏊"
            },
            {
             "zeile": {
@@ -99807,7 +100353,8 @@
              ],
              "sprechen": "Ha ha! Are you from the zoo?"
             },
-            "ziel": "aus-zoo"
+            "ziel": "aus-zoo",
+            "bild": "😂 🦁"
            }
           ]
          }
@@ -99869,7 +100416,8 @@
              ],
              "sprechen": "The fish shop is next to the station. Go left."
             },
-            "ziel": "danke-a"
+            "ziel": "danke-a",
+            "bild": "🐟 🏪 🚉"
            },
            {
             "zeile": {
@@ -99917,7 +100465,8 @@
              ],
              "sprechen": "Fish? I like fish too! Come with me!"
             },
-            "ziel": "mitkommen"
+            "ziel": "mitkommen",
+            "bild": "🐟 👉"
            }
           ]
          }
@@ -99974,7 +100523,8 @@
              ],
              "sprechen": "So cool! Then say hello to your family!"
             },
-            "ziel": "danke-a"
+            "ziel": "danke-a",
+            "bild": "😎 👋 👪"
            },
            {
             "zeile": {
@@ -100027,7 +100577,8 @@
              ],
              "sprechen": "Your family? Come with me. I like the zoo!"
             },
-            "ziel": "mitkommen"
+            "ziel": "mitkommen",
+            "bild": "👪 👉 🦁"
            }
           ]
          }
@@ -100079,7 +100630,8 @@
              ],
              "sprechen": "Ha ha! But the library is cool!"
             },
-            "ziel": "danke-a"
+            "ziel": "danke-a",
+            "bild": "😂 📚 😎"
            },
            {
             "zeile": {
@@ -100132,7 +100684,8 @@
              ],
              "sprechen": "Ha ha! I like school! My teacher is nice."
             },
-            "ziel": "danke-a"
+            "ziel": "danke-a",
+            "bild": "😂 🏫 🧑‍🏫"
            }
           ]
          }
@@ -100194,7 +100747,8 @@
              ],
              "sprechen": "Me too! Come with me. The library is near."
             },
-            "ziel": "mitkommen"
+            "ziel": "mitkommen",
+            "bild": "👉 📚 📍"
            },
            {
             "zeile": {
@@ -100252,7 +100806,8 @@
              ],
              "sprechen": "So cool! Go straight on. The library is next to the park."
             },
-            "ziel": "danke-a"
+            "ziel": "danke-a",
+            "bild": "😎 🚶 ⬆️"
            }
           ]
          }
@@ -100314,7 +100869,8 @@
              ],
              "sprechen": "Ha ha! Me too! Go straight on and then right."
             },
-            "ziel": "danke-a"
+            "ziel": "danke-a",
+            "bild": "😂 🚶 ⬆️"
            },
            {
             "zeile": {
@@ -100367,7 +100923,8 @@
              ],
              "sprechen": "So cool! Come with me. Let's play a game!"
             },
-            "ziel": "mitkommen"
+            "ziel": "mitkommen",
+            "bild": "😎 👉 🎮"
            }
           ]
          }
@@ -100399,7 +100956,8 @@
              ],
              "sprechen": "Thank you! Goodbye!"
             },
-            "ziel": "tschuess"
+            "ziel": "tschuess",
+            "bild": "🙏 👋"
            },
            {
             "zeile": {
@@ -100437,7 +100995,8 @@
              ],
              "sprechen": "Thank you! You are very nice!"
             },
-            "ziel": "gern"
+            "ziel": "gern",
+            "bild": "🙏 😊"
            },
            {
             "zeile": {
@@ -100470,7 +101029,8 @@
              ],
              "sprechen": "Thanks! Have a nice day!"
             },
-            "ziel": "schoenen-tag"
+            "ziel": "schoenen-tag",
+            "bild": "🙏 😊 ☀️"
            }
           ]
          }
@@ -100527,7 +101087,8 @@
              ],
              "sprechen": "Run? No! Penguins do not run. Penguins swim!"
             },
-            "ziel": "schwimmen"
+            "ziel": "schwimmen",
+            "bild": "🏃 ❌ 🐧"
            },
            {
             "zeile": {
@@ -100565,7 +101126,8 @@
              ],
              "sprechen": "Yes, I can! Thank you! Bye!"
             },
-            "ziel": "tschuess"
+            "ziel": "tschuess",
+            "bild": "✅ 🙏 👋"
            }
           ]
          }
@@ -100612,7 +101174,8 @@
              ],
              "sprechen": "Thank you! You are very nice!"
             },
-            "ziel": "gern"
+            "ziel": "gern",
+            "bild": "🙏 😊"
            },
            {
             "zeile": {
@@ -100675,7 +101238,8 @@
              ],
              "sprechen": "So cool! You are big and I am small. Let's go!"
             },
-            "ziel": "los"
+            "ziel": "los",
+            "bild": "😎 🔼 🔽"
            }
           ]
          }
@@ -100737,7 +101301,8 @@
              ],
              "sprechen": "Yes! The zoo is my home. Where is it?"
             },
-            "ziel": "zoo-weg"
+            "ziel": "zoo-weg",
+            "bild": "✅ 🦁 🏠"
            },
            {
             "zeile": {
@@ -100775,7 +101340,8 @@
              ],
              "sprechen": "Psst! Yes. The swimming pool is cool!"
             },
-            "ziel": "psst"
+            "ziel": "psst",
+            "bild": "🤫 ✅ 🏊"
            }
           ]
          }
@@ -100822,7 +101388,8 @@
              ],
              "sprechen": "Ha ha! OK. Thank you! Goodbye!"
             },
-            "ziel": "tschuess"
+            "ziel": "tschuess",
+            "bild": "😂 👍 🙏"
            },
            {
             "zeile": {
@@ -100865,7 +101432,8 @@
              ],
              "sprechen": "Ha ha! Then come and see me!"
             },
-            "ziel": "besuch"
+            "ziel": "besuch",
+            "bild": "😂 👉 👋"
            }
           ]
          }
@@ -100902,7 +101470,8 @@
              ],
              "sprechen": "Yes! Come with me!"
             },
-            "ziel": "los"
+            "ziel": "los",
+            "bild": "✅ 👉"
            },
            {
             "zeile": {
@@ -100955,7 +101524,8 @@
              ],
              "sprechen": "Ha ha! A giraffe in the swimming pool? So cool!"
             },
-            "ziel": "los"
+            "ziel": "los",
+            "bild": "😂 🦒 🏊"
            }
           ]
          }
@@ -101002,7 +101572,8 @@
              ],
              "sprechen": "Ha ha! OK, come with me."
             },
-            "ziel": "mitkommen"
+            "ziel": "mitkommen",
+            "bild": "😂 👍 👉"
            },
            {
             "zeile": {
@@ -101040,7 +101611,8 @@
              ],
              "sprechen": "Ha ha! Sorry! Then go slowly!"
             },
-            "ziel": "danke-a"
+            "ziel": "danke-a",
+            "bild": "😂 🙇 🚶"
            }
           ]
          }
@@ -101107,7 +101679,8 @@
              ],
              "sprechen": "Go straight on and then right. It is next to the park."
             },
-            "ziel": "danke-a"
+            "ziel": "danke-a",
+            "bild": "🚶 ⬆️ 👍"
            },
            {
             "zeile": {
@@ -101170,7 +101743,8 @@
              ],
              "sprechen": "Ha ha! Come with me. I am from the zoo too!"
             },
-            "ziel": "mitkommen"
+            "ziel": "mitkommen",
+            "bild": "😂 👉 🦁"
            }
           ]
          }
@@ -101237,7 +101811,8 @@
              ],
              "sprechen": "Ha ha! OK. Go right. It is next to the park."
             },
-            "ziel": "danke-a"
+            "ziel": "danke-a",
+            "bild": "😂 👍 🚶"
            },
            {
             "zeile": {
@@ -101295,7 +101870,8 @@
              ],
              "sprechen": "Psst! I am from the zoo too! Come with me."
             },
-            "ziel": "mitkommen"
+            "ziel": "mitkommen",
+            "bild": "🤫 🦁 👉"
            }
           ]
          }
@@ -101336,7 +101912,8 @@
               }
              ],
              "sprechen": "Goodbye! Have a nice day!"
-            }
+            },
+            "bild": "👋 😊 ☀️"
            },
            {
             "zeile": {
@@ -101358,7 +101935,8 @@
               }
              ],
              "sprechen": "Bye! See you!"
-            }
+            },
+            "bild": "👋"
            }
           ]
          }
@@ -101389,7 +101967,8 @@
               }
              ],
              "sprechen": "You are welcome!"
-            }
+            },
+            "bild": "👋"
            },
            {
             "zeile": {
@@ -101426,7 +102005,8 @@
               }
              ],
              "sprechen": "Thank you! You are nice too!"
-            }
+            },
+            "bild": "🙏 😊"
            }
           ]
          }
@@ -101462,7 +102042,8 @@
               }
              ],
              "sprechen": "Thank you! You too!"
-            }
+            },
+            "bild": "🙏"
            },
            {
             "zeile": {
@@ -101479,7 +102060,8 @@
               }
              ],
              "sprechen": "Thanks! Goodbye!"
-            }
+            },
+            "bild": "🙏 👋"
            }
           ]
          }
@@ -101510,7 +102092,8 @@
               }
              ],
              "sprechen": "Yes! Let's go!"
-            }
+            },
+            "bild": "✅ 🚶"
            },
            {
             "zeile": {
@@ -101547,7 +102130,8 @@
               }
              ],
              "sprechen": "Ha ha! Yes, this is cool!"
-            }
+            },
+            "bild": "😂 ✅ 😎"
            }
           ]
          }
@@ -101598,7 +102182,8 @@
               }
              ],
              "sprechen": "So cool! See you at the swimming pool!"
-            }
+            },
+            "bild": "😎 👋 🏊"
            },
            {
             "zeile": {
@@ -101640,7 +102225,8 @@
               }
              ],
              "sprechen": "Yes! Thank you! Have a nice day!"
-            }
+            },
+            "bild": "✅ 🙏 😊"
            }
           ]
          }
@@ -101711,7 +102297,8 @@
              ],
              "sprechen": "Hello! Can I help you?"
             },
-            "ziel": "b1"
+            "ziel": "b1",
+            "bild": "👋 🆘"
            },
            {
             "zeile": {
@@ -101739,7 +102326,8 @@
              ],
              "sprechen": "Hi! Are you lost?"
             },
-            "ziel": "b2"
+            "ziel": "b2",
+            "bild": "👋 😟"
            }
           ]
          }
@@ -101786,7 +102374,8 @@
              ],
              "sprechen": "Hello! Where is the toilet, please?"
             },
-            "ziel": "a1"
+            "ziel": "a1",
+            "bild": "👋 ❓ 🚻"
            },
            {
             "zeile": {
@@ -101809,7 +102398,8 @@
              ],
              "sprechen": "Sorry? Slowly, please."
             },
-            "ziel": "a2"
+            "ziel": "a2",
+            "bild": "🙇 🐢 🙏"
            }
           ]
          }
@@ -101846,7 +102436,8 @@
              ],
              "sprechen": "Can I help you?"
             },
-            "ziel": "b3"
+            "ziel": "b3",
+            "bild": "🆘"
            },
            {
             "zeile": {
@@ -101874,7 +102465,8 @@
              ],
              "sprechen": "Hello! How are you?"
             },
-            "ziel": "b3"
+            "ziel": "b3",
+            "bild": "👋 ❓"
            }
           ]
          }
@@ -101916,7 +102508,8 @@
              ],
              "sprechen": "Where is the toilet, please?"
             },
-            "ziel": "a1"
+            "ziel": "a1",
+            "bild": "❓ 🚻 🙏"
            },
            {
             "zeile": {
@@ -101938,7 +102531,8 @@
               }
              ],
              "sprechen": "Thank you. Bye!"
-            }
+            },
+            "bild": "🙏 👋"
            }
           ]
          }
@@ -101985,7 +102579,8 @@
              ],
              "sprechen": "Yes. Where is the market, please?"
             },
-            "ziel": "a3"
+            "ziel": "a3",
+            "bild": "✅ ❓ 🛒"
            },
            {
             "zeile": {
@@ -102013,7 +102608,8 @@
              ],
              "sprechen": "No, thank you. Bye!"
             },
-            "ziel": "a5"
+            "ziel": "a5",
+            "bild": "❌ 🙏 👋"
            }
           ]
          }
@@ -102055,7 +102651,8 @@
              ],
              "sprechen": "It is on the left."
             },
-            "ziel": "b4"
+            "ziel": "b4",
+            "bild": "⬅️"
            },
            {
             "zeile": {
@@ -102083,7 +102680,8 @@
              ],
              "sprechen": "It is over there."
             },
-            "ziel": "b4"
+            "ziel": "b4",
+            "bild": "👉"
            }
           ]
          }
@@ -102125,7 +102723,8 @@
              ],
              "sprechen": "It is near the park."
             },
-            "ziel": "b4"
+            "ziel": "b4",
+            "bild": "📍 🌳"
            },
            {
             "zeile": {
@@ -102158,7 +102757,8 @@
              ],
              "sprechen": "Go straight and turn right."
             },
-            "ziel": "b5"
+            "ziel": "b5",
+            "bild": "🚶 ⬆️ ↪️"
            }
           ]
          }
@@ -102189,7 +102789,8 @@
               }
              ],
              "sprechen": "Thank you! Bye!"
-            }
+            },
+            "bild": "🙏 👋"
            },
            {
             "zeile": {
@@ -102212,7 +102813,8 @@
              ],
              "sprechen": "Sorry? Again, please."
             },
-            "ziel": "a4"
+            "ziel": "a4",
+            "bild": "🙇 🙏"
            }
           ]
          }
@@ -102239,7 +102841,8 @@
              ],
              "sprechen": "Slowly, please."
             },
-            "ziel": "a4"
+            "ziel": "a4",
+            "bild": "🐢 🙏"
            },
            {
             "zeile": {
@@ -102261,7 +102864,8 @@
               }
              ],
              "sprechen": "Thank you! Bye!"
-            }
+            },
+            "bild": "🙏 👋"
            }
           ]
          }
@@ -102303,7 +102907,8 @@
              ],
              "sprechen": "Okay. It is over there!"
             },
-            "ziel": "b6"
+            "ziel": "b6",
+            "bild": "👍 👉"
            },
            {
             "zeile": {
@@ -102331,7 +102936,8 @@
              ],
              "sprechen": "Okay. Follow me, please."
             },
-            "ziel": "b6"
+            "ziel": "b6",
+            "bild": "👍 👉 🙏"
            }
           ]
          }
@@ -102362,7 +102968,8 @@
               }
              ],
              "sprechen": "Thank you! Bye!"
-            }
+            },
+            "bild": "🙏 👋"
            },
            {
             "zeile": {
@@ -102389,7 +102996,8 @@
               }
              ],
              "sprechen": "Thank you very much!"
-            }
+            },
+            "bild": "🙏 💰"
            }
           ]
          }
@@ -102415,7 +103023,8 @@
               }
              ],
              "sprechen": "Okay. Bye!"
-            }
+            },
+            "bild": "👍 👋"
            },
            {
             "zeile": {
@@ -102447,7 +103056,8 @@
               }
              ],
              "sprechen": "Okay. Have a nice day!"
-            }
+            },
+            "bild": "👍 😊 ☀️"
            }
           ]
          }
@@ -102523,7 +103133,8 @@
              ],
              "sprechen": "Hello! What would you like?"
             },
-            "ziel": "b1"
+            "ziel": "b1",
+            "bild": "👋 ❓"
            },
            {
             "zeile": {
@@ -102556,7 +103167,8 @@
              ],
              "sprechen": "Hi! Can I help you?"
             },
-            "ziel": "b1"
+            "ziel": "b1",
+            "bild": "👋 🆘"
            }
           ]
          }
@@ -102603,7 +103215,8 @@
              ],
              "sprechen": "Can I have a pizza, please?"
             },
-            "ziel": "a1"
+            "ziel": "a1",
+            "bild": "🍕 🙏"
            },
            {
             "zeile": {
@@ -102626,7 +103239,8 @@
              ],
              "sprechen": "Two sandwiches, please."
             },
-            "ziel": "a2"
+            "ziel": "a2",
+            "bild": "2️⃣ 🥪 🙏"
            },
            {
             "zeile": {
@@ -102659,7 +103273,8 @@
              ],
              "sprechen": "How much is a sandwich?"
             },
-            "ziel": "a3"
+            "ziel": "a3",
+            "bild": "❓ 💰 🥪"
            }
           ]
          }
@@ -102711,7 +103326,8 @@
              ],
              "sprechen": "Here you are. That is four pounds."
             },
-            "ziel": "b2"
+            "ziel": "b2",
+            "bild": "🤲 4️⃣ 💷"
            },
            {
             "zeile": {
@@ -102744,7 +103360,8 @@
              ],
              "sprechen": "Sorry, no pizza today. Sandwich?"
             },
-            "ziel": "b3"
+            "ziel": "b3",
+            "bild": "🙇 ❌ 🍕"
            }
           ]
          }
@@ -102786,7 +103403,8 @@
              ],
              "sprechen": "Okay. That is five pounds."
             },
-            "ziel": "b2"
+            "ziel": "b2",
+            "bild": "👍 5️⃣ 💷"
            },
            {
             "zeile": {
@@ -102809,7 +103427,8 @@
              ],
              "sprechen": "Okay. Anything else?"
             },
-            "ziel": "b4"
+            "ziel": "b4",
+            "bild": "👍"
            }
           ]
          }
@@ -102851,7 +103470,8 @@
              ],
              "sprechen": "It is two pounds fifty."
             },
-            "ziel": "b5"
+            "ziel": "b5",
+            "bild": "2️⃣ 💷"
            },
            {
             "zeile": {
@@ -102884,7 +103504,8 @@
              ],
              "sprechen": "One sandwich is three pounds."
             },
-            "ziel": "b5"
+            "ziel": "b5",
+            "bild": "1️⃣ 🥪 3️⃣"
            }
           ]
          }
@@ -102925,7 +103546,8 @@
               }
              ],
              "sprechen": "Here you are. Thank you!"
-            }
+            },
+            "bild": "🤲 🙏"
            },
            {
             "zeile": {
@@ -102948,7 +103570,8 @@
              ],
              "sprechen": "Sorry? Slowly, please."
             },
-            "ziel": "a5"
+            "ziel": "a5",
+            "bild": "🙇 🐢 🙏"
            }
           ]
          }
@@ -102985,7 +103608,8 @@
              ],
              "sprechen": "Yes, one sandwich, please."
             },
-            "ziel": "a6"
+            "ziel": "a6",
+            "bild": "✅ 1️⃣ 🥪"
            },
            {
             "zeile": {
@@ -103012,7 +103636,8 @@
               }
              ],
              "sprechen": "No, thank you. Bye!"
-            }
+            },
+            "bild": "❌ 🙏 👋"
            }
           ]
          }
@@ -103054,7 +103679,8 @@
              ],
              "sprechen": "No, thank you. How much?"
             },
-            "ziel": "a7"
+            "ziel": "a7",
+            "bild": "❌ 🙏 ❓"
            },
            {
             "zeile": {
@@ -103082,7 +103708,8 @@
              ],
              "sprechen": "Yes, a cola, please."
             },
-            "ziel": "a10"
+            "ziel": "a10",
+            "bild": "✅ 🥤 🙏"
            }
           ]
          }
@@ -103119,7 +103746,8 @@
              ],
              "sprechen": "Okay. Two sandwiches, please."
             },
-            "ziel": "a2"
+            "ziel": "a2",
+            "bild": "👍 2️⃣ 🥪"
            },
            {
             "zeile": {
@@ -103141,7 +103769,8 @@
               }
              ],
              "sprechen": "Thank you. Bye!"
-            }
+            },
+            "bild": "🙏 👋"
            }
           ]
          }
@@ -103178,7 +103807,8 @@
              ],
              "sprechen": "That is five pounds."
             },
-            "ziel": "b8"
+            "ziel": "b8",
+            "bild": "5️⃣ 💷"
            },
            {
             "zeile": {
@@ -103201,7 +103831,8 @@
              ],
              "sprechen": "Five pounds, please."
             },
-            "ziel": "b8"
+            "ziel": "b8",
+            "bild": "5️⃣ 💷 🙏"
            }
           ]
          }
@@ -103243,7 +103874,8 @@
              ],
              "sprechen": "Okay. That is three pounds."
             },
-            "ziel": "b2"
+            "ziel": "b2",
+            "bild": "👍 3️⃣ 💷"
            },
            {
             "zeile": {
@@ -103271,7 +103903,8 @@
              ],
              "sprechen": "Okay. Here you are."
             },
-            "ziel": "b2"
+            "ziel": "b2",
+            "bild": "👍 🤲"
            }
           ]
          }
@@ -103308,7 +103941,8 @@
              ],
              "sprechen": "That is five pounds."
             },
-            "ziel": "b2"
+            "ziel": "b2",
+            "bild": "5️⃣ 💷"
            },
            {
             "zeile": {
@@ -103331,7 +103965,8 @@
              ],
              "sprechen": "Five pounds, please."
             },
-            "ziel": "b2"
+            "ziel": "b2",
+            "bild": "5️⃣ 💷 🙏"
            }
           ]
          }
@@ -103383,7 +104018,8 @@
              ],
              "sprechen": "Here you are. That is seven pounds."
             },
-            "ziel": "b2"
+            "ziel": "b2",
+            "bild": "🤲 7️⃣ 💷"
            },
            {
             "zeile": {
@@ -103406,7 +104042,8 @@
              ],
              "sprechen": "Sorry, no cola."
             },
-            "ziel": "b7"
+            "ziel": "b7",
+            "bild": "🙇 ❌ 🥤"
            }
           ]
          }
@@ -103442,7 +104079,8 @@
               }
              ],
              "sprechen": "No problem. Thank you!"
-            }
+            },
+            "bild": "❌ 😟 🙏"
            },
            {
             "zeile": {
@@ -103459,7 +104097,8 @@
               }
              ],
              "sprechen": "Okay. Bye!"
-            }
+            },
+            "bild": "👍 👋"
            }
           ]
          }
@@ -103500,7 +104139,8 @@
               }
              ],
              "sprechen": "Here you are. Thank you!"
-            }
+            },
+            "bild": "🤲 🙏"
            },
            {
             "zeile": {
@@ -103522,7 +104162,8 @@
               }
              ],
              "sprechen": "Okay. Thank you!"
-            }
+            },
+            "bild": "👍 🙏"
            }
           ]
          }
