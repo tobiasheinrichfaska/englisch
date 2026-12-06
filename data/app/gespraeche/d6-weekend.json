@@ -64,7 +64,7 @@
       "id": "katze-gross",
       "rolle": "B",
       "optionen": [
-        { "text": "No,=Nein, it=es is=ist small.=klein. And=Und your=dein weekend?=Wochenende?", "ziel": "erzaehlen" },
+        { "text": "No,=Nein, it=sie is=ist small.=klein. And=Und your=dein weekend?=Wochenende?", "ziel": "erzaehlen" },
         { "text": "Yes!=Ja! It=Es is=ist a=ein tiger!=Tiger!", "ziel": "tiger" }
       ]
     },
@@ -290,7 +290,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "Yes!=Ja! Come=Komm on=am Sunday!=Sonntag!", "ziel": "sonntag" },
-        { "text": "No!=Nein! It=Es is=ist my=mein cake!=Kuchen!", "ziel": "mein-kuchen" }
+        { "text": "No!=Nein! It=Er is=ist my=mein cake!=Kuchen!", "ziel": "mein-kuchen" }
       ]
     },
     {
@@ -314,7 +314,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "Yes,=Ja, very=sehr big!=groß! Bye!=Tschüss!", "ziel": "tschuess-b" },
-        { "text": "No,=Nein, it=es is=ist small=klein and=und very=sehr cool.=cool." }
+        { "text": "No,=Nein, it=er is=ist small=klein and=und very=sehr cool.=cool." }
       ]
     },
     {

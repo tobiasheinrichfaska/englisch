@@ -184,7 +184,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "Yes!=Ja! Here=Hier is=ist a=ein photo.=Foto.", "ziel": "foto" },
-        { "text": "Sorry,=Entschuldigung, no.=nein. It=Es is=ist at_home.=zuhause." }
+        { "text": "Sorry,=Entschuldigung, no.=nein. It=Er is=ist at_home.=zuhause." }
       ]
     },
     {
@@ -199,7 +199,7 @@
       "id": "katze-b",
       "rolle": "B",
       "optionen": [
-        { "text": "So=So cool!=cool! Is=Ist it=es big?=groß?", "ziel": "katze-gross" },
+        { "text": "So=So cool!=cool! Is=Ist it=sie big?=groß?", "ziel": "katze-gross" },
         { "text": "So=So cool!=cool! Goodbye!=Tschüss!", "ziel": "tschuess-a" }
       ]
     },
@@ -247,16 +247,16 @@
       "id": "foto",
       "rolle": "A",
       "optionen": [
-        { "text": "Oh,=Oh, it=es is=ist small!=klein! So=So cool!=cool!" },
-        { "text": "Wow!=Wow! It=Es is=ist a=ein big=großer dog!=Hund!" }
+        { "text": "Oh,=Oh, it=er is=ist small!=klein! So=So cool!=cool!" },
+        { "text": "Wow!=Wow! It=Er is=ist a=ein big=großer dog!=Hund!" }
       ]
     },
     {
       "id": "katze-gross",
       "rolle": "A",
       "optionen": [
-        { "text": "No,=Nein, it=es is=ist small.=klein." },
-        { "text": "Yes,=Ja, it=es is!=ist! It=Es is=ist a=ein tiger!=Tiger!" }
+        { "text": "No,=Nein, it=sie is=ist small.=klein." },
+        { "text": "Yes,=Ja, it=sie is!=ist! It=Es is=ist a=ein tiger!=Tiger!" }
       ]
     },
     {
