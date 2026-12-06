@@ -475,7 +475,7 @@
 ## MT-BA: Bild je Antwort im Gespräch
 
 1. **Gespräche** → ein Level → **„Los“**.
-   Danach: Jede Antwort (A, B, C) hat links ein großes Bild (z. B. 👋 bei „Hello“, 🍕 bei „pizza“, 💶 bei „euros“), auch im Modus **„👂 Nur hören“**, wo der Text verdeckt ist.
+   Danach: Jede Antwort (A, B, C) hat links ein großes Bild (z. B. 👋 bei „Hello“, 🍕 bei „pizza“, 💷 bei „pounds“), auch im Modus **„👂 Nur hören“**, wo der Text verdeckt ist.
 2. Zwei Antworten nur anhand der Bilder unterscheiden, eine **„🔊 anhören“** und wählen.
    Danach: Das Kind findet die gehörte Antwort am Bild wieder; das Gespräch geht weiter.
 3. Die Bilder auf Unsinn prüfen (Gespräche, alle Level durchblättern).

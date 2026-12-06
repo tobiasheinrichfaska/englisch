@@ -402,8 +402,20 @@ def _dekodiert(text, wo: str) -> list[str]:
 def _validate_inhalt(art: str, wo_liste: str, eintraege: list) -> list[str]:
     """Each entry of a data/app file, with its place in the list."""
     errors = []
+    gesehen_wort: dict[str, int] = {}
+    gesehen_paar: dict[tuple[str, str], int] = {}
     for i, e in enumerate(eintraege, 1):
         wo = f"{wo_liste}, entry {i}"
+        if art == "erklaeren" and isinstance(e, dict) and all(_text(e.get(k)) for k in ("wort", "de", "bild")):
+            # Two cards of one Tabu menu must not be the same card: same word, or same German word and picture.
+            wort, paar = e["wort"].strip().lower(), (e["de"].strip().lower(), e["bild"].strip())
+            if wort in gesehen_wort:
+                errors.append(f"{wo}: duplicate 'wort' '{e['wort']}' (see entry {gesehen_wort[wort]})")
+            elif paar in gesehen_paar:
+                errors.append(f"{wo}: same 'de' and 'bild' as entry {gesehen_paar[paar]} ('{e['de']}' {e['bild']}) "
+                              f"- remove one or give it its own picture")
+            gesehen_wort.setdefault(wort, i)
+            gesehen_paar.setdefault(paar, i)
         if not isinstance(e, dict):
             errors.append(f"{wo}: not an object")
         elif art == "verben":

@@ -42,15 +42,15 @@
       "id": "apfel",
       "rolle": "A",
       "optionen": [
-        { "text": "One=Ein apple=Apfel is=ist one=ein euro.=Euro. How=Wie many=viele apples=Äpfel do=tust you=du want?=wollen?", "ziel": "menge" },
-        { "text": "The=Die big=großen apples=Äpfel are=sind two=zwei euros.=Euro. The=Die small=kleinen apples=Äpfel are=sind one=ein euro.=Euro.", "ziel": "groesse" }
+        { "text": "One=Ein apple=Apfel is=ist one=ein pound.=Pfund. How=Wie many=viele apples=Äpfel do=tust you=du want?=wollen?", "ziel": "menge" },
+        { "text": "The=Die big=großen apples=Äpfel are=sind two=zwei pounds.=Pfund. The=Die small=kleinen apples=Äpfel are=sind one=ein pound.=Pfund.", "ziel": "groesse" }
       ]
     },
     {
       "id": "erdbeeren",
       "rolle": "A",
       "optionen": [
-        { "text": "Yes!=Ja! They=Sie are=sind very=sehr sweet.=süß. Ten=Zehn strawberries=Erdbeeren are=sind three=drei euros.=Euro.", "ziel": "erdbeer-kaufen" },
+        { "text": "Yes!=Ja! They=Sie are=sind very=sehr sweet.=süß. Ten=Zehn strawberries=Erdbeeren are=sind three=drei pounds.=Pfund.", "ziel": "erdbeer-kaufen" },
         { "text": "Yes!=Ja! Here,=Hier, try=probier one!=eine!", "ziel": "lecker" }
       ]
     },
@@ -59,22 +59,22 @@
       "rolle": "A",
       "optionen": [
         { "text": "Ten=Zehn bananas?=Bananen? Are=Bist you=du a=ein monkey?=Affe?", "ziel": "affe" },
-        { "text": "Here=Hier you=du are.=bist. Ten=Zehn bananas=Bananen are=sind five=fünf euros.=Euro.", "ziel": "zahlen" }
+        { "text": "Here=Hier you=du are.=bist. Ten=Zehn bananas=Bananen are=sind five=fünf pounds.=Pfund.", "ziel": "zahlen" }
       ]
     },
     {
       "id": "brot-preis",
       "rolle": "A",
       "optionen": [
-        { "text": "It=Es is=ist two=zwei euros.=Euro. It=Es is=ist big=groß and=und fresh!=frisch!", "ziel": "zahlen" },
-        { "text": "Two=Zwei euros.=Euro. And=Und the=der cheese=Käse is=ist three=drei euros.=Euro.", "ziel": "kaese" }
+        { "text": "It=Es is=ist two=zwei pounds.=Pfund. It=Es is=ist big=groß and=und fresh!=frisch!", "ziel": "zahlen" },
+        { "text": "Two=Zwei pounds.=Pfund. And=Und the=der cheese=Käse is=ist three=drei pounds.=Pfund.", "ziel": "kaese" }
       ]
     },
     {
       "id": "maus",
       "rolle": "A",
       "optionen": [
-        { "text": "Ha=Ha ha!=ha! Bread=Brot is=ist good=gut too.=auch. It=Es is=ist two=zwei euros.=Euro.", "ziel": "brot-ja" },
+        { "text": "Ha=Ha ha!=ha! Bread=Brot is=ist good=gut too.=auch. It=Es is=ist two=zwei pounds.=Pfund.", "ziel": "brot-ja" },
         { "text": "Ha=Ha ha!=ha! No,=Nein, you=du are=bist a=ein monkey!=Affe! Do=Tust you=du want=wollen bananas?=Bananen?", "ziel": "bananen-ja" }
       ]
     },
@@ -82,7 +82,7 @@
       "id": "limo",
       "rolle": "A",
       "optionen": [
-        { "text": "Yes!=Ja! A=Eine big=große lemonade=Limonade is=ist three=drei euros.=Euro. A=Eine small=kleine lemonade=Limonade is=ist two.=zwei.", "ziel": "limo-groesse" },
+        { "text": "Yes!=Ja! A=Eine big=große lemonade=Limonade is=ist three=drei pounds.=Pfund. A=Eine small=kleine lemonade=Limonade is=ist two.=zwei.", "ziel": "limo-groesse" },
         { "text": "Sorry,=Entschuldigung, no.=nein. We=Wir have=haben water=Wasser and=und orange=Orangen juice.=Saft.", "ziel": "keine-limo" }
       ]
     },
@@ -108,7 +108,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "Ten=Zehn strawberries,=Erdbeeren, please.=bitte.", "ziel": "drei" },
-        { "text": "Three=Drei euros?=Euro? Can=Kann I=ich try=probieren one?=eine?", "ziel": "probieren" }
+        { "text": "Three=Drei pounds?=Pfund? Can=Kann I=ich try=probieren one?=eine?", "ziel": "probieren" }
       ]
     },
     {
@@ -132,14 +132,14 @@
       "rolle": "B",
       "optionen": [
         { "text": "Bread=Brot and=und cheese,=Käse, please.=bitte.", "ziel": "fuenf" },
-        { "text": "The=Das bread,=Brot, please.=bitte. No=Keinen cheese.=Käse.", "ziel": "zwei-euro" }
+        { "text": "The=Das bread,=Brot, please.=bitte. No=Keinen cheese.=Käse.", "ziel": "zwei-pfund" }
       ]
     },
     {
       "id": "brot-ja",
       "rolle": "B",
       "optionen": [
-        { "text": "OK,=OK, the=das bread,=Brot, please.=bitte.", "ziel": "zwei-euro" },
+        { "text": "OK,=OK, the=das bread,=Brot, please.=bitte.", "ziel": "zwei-pfund" },
         { "text": "No,=Nein, thank=danke you.=dir. Do=Tust you=du have=haben lemonade?=Limonade?", "ziel": "limo" }
       ]
     },
@@ -171,15 +171,15 @@
       "id": "sechs",
       "rolle": "A",
       "optionen": [
-        { "text": "Here=Hier you=du are.=bist. That=Das is=ist six=sechs euros.=Euro.", "ziel": "zahlen" },
-        { "text": "Six=Sechs apples=Äpfel are=sind six=sechs euros.=Euro. Do=Tust you=du want=wollen a=eine banana=Banane too?=auch?", "ziel": "banane-auch" }
+        { "text": "Here=Hier you=du are.=bist. That=Das is=ist six=sechs pounds.=Pfund.", "ziel": "zahlen" },
+        { "text": "Six=Sechs apples=Äpfel are=sind six=sechs pounds.=Pfund. Do=Tust you=du want=wollen a=eine banana=Banane too?=auch?", "ziel": "banane-auch" }
       ]
     },
     {
       "id": "eins",
       "rolle": "A",
       "optionen": [
-        { "text": "Here=Hier you=du are.=bist. That=Das is=ist one=ein euro.=Euro.", "ziel": "zahlen" },
+        { "text": "Here=Hier you=du are.=bist. That=Das is=ist one=ein pound.=Pfund.", "ziel": "zahlen" },
         { "text": "One=Ein apple?=Apfel? It=Es is=ist free=gratis for=für you!=dich!", "ziel": "geschenk" }
       ]
     },
@@ -187,7 +187,7 @@
       "id": "zehn",
       "rolle": "A",
       "optionen": [
-        { "text": "Here=Hier you=du are.=bist. That=Das is=ist ten=zehn euros.=Euro.", "ziel": "zahlen" },
+        { "text": "Here=Hier you=du are.=bist. That=Das is=ist ten=zehn pounds.=Pfund.", "ziel": "zahlen" },
         { "text": "Ten?=Zehn? Wow!=Wow! How=Wie big=groß is=ist your=deine family?=Familie?", "ziel": "familie" }
       ]
     },
@@ -195,16 +195,16 @@
       "id": "vier",
       "rolle": "A",
       "optionen": [
-        { "text": "Here=Hier you=du are.=bist. That=Das is=ist four=vier euros.=Euro.", "ziel": "zahlen" },
-        { "text": "Two=Zwei big=große apples=Äpfel are=sind four=vier euros.=Euro. They=Sie are=sind very=sehr sweet!=süß!", "ziel": "zahlen" }
+        { "text": "Here=Hier you=du are.=bist. That=Das is=ist four=vier pounds.=Pfund.", "ziel": "zahlen" },
+        { "text": "Two=Zwei big=große apples=Äpfel are=sind four=vier pounds.=Pfund. They=Sie are=sind very=sehr sweet!=süß!", "ziel": "zahlen" }
       ]
     },
     {
       "id": "drei",
       "rolle": "A",
       "optionen": [
-        { "text": "Here=Hier you=du are.=bist. That=Das is=ist three=drei euros.=Euro.", "ziel": "zahlen" },
-        { "text": "Ten=Zehn sweet=süße strawberries=Erdbeeren for=für three=drei euros.=Euro. Here=Hier you=du are!=bist!", "ziel": "zahlen" }
+        { "text": "Here=Hier you=du are.=bist. That=Das is=ist three=drei pounds.=Pfund.", "ziel": "zahlen" },
+        { "text": "Ten=Zehn sweet=süße strawberries=Erdbeeren for=für three=drei pounds.=Pfund. Here=Hier you=du are!=bist!", "ziel": "zahlen" }
       ]
     },
     {
@@ -219,23 +219,23 @@
       "id": "noch-eine",
       "rolle": "A",
       "optionen": [
-        { "text": "Ha=Ha ha!=ha! OK,=OK, one=eine more.=mehr. And=Und then=dann ten=zehn for=für three=drei euros?=Euro?", "ziel": "ja-zehn" },
-        { "text": "Ha=Ha ha!=ha! No!=Nein! Ten=Zehn strawberries=Erdbeeren are=sind three=drei euros,=Euro, please!=bitte!", "ziel": "bezahlt" }
+        { "text": "Ha=Ha ha!=ha! OK,=OK, one=eine more.=mehr. And=Und then=dann ten=zehn for=für three=drei pounds?=Pfund?", "ziel": "ja-zehn" },
+        { "text": "Ha=Ha ha!=ha! No!=Nein! Ten=Zehn strawberries=Erdbeeren are=sind three=drei pounds,=Pfund, please!=bitte!", "ziel": "bezahlt" }
       ]
     },
     {
       "id": "affe-a",
       "rolle": "A",
       "optionen": [
-        { "text": "Ha=Ha ha!=ha! Ten=Zehn bananas=Bananen are=sind five=fünf euros.=Euro.", "ziel": "zahlen" },
-        { "text": "Ha=Ha ha!=ha! For=Für a=einen hungry=hungrigen monkey=Affen it=es is=ist four=vier euros.=Euro.", "ziel": "zahlen" }
+        { "text": "Ha=Ha ha!=ha! Ten=Zehn bananas=Bananen are=sind five=fünf pounds.=Pfund.", "ziel": "zahlen" },
+        { "text": "Ha=Ha ha!=ha! For=Für a=einen hungry=hungrigen monkey=Affen it=es is=ist four=vier pounds.=Pfund.", "ziel": "zahlen" }
       ]
     },
     {
       "id": "koenig",
       "rolle": "A",
       "optionen": [
-        { "text": "Ha=Ha ha!=ha! Hello,=Hallo, King!=König! Ten=Zehn bananas=Bananen are=sind five=fünf euros.=Euro.", "ziel": "zahlen" },
+        { "text": "Ha=Ha ha!=ha! Hello,=Hallo, King!=König! Ten=Zehn bananas=Bananen are=sind five=fünf pounds.=Pfund.", "ziel": "zahlen" },
         { "text": "Ha=Ha ha!=ha! For=Für the=den banana=Bananen king=König the=die bananas=Bananen are=sind free!=gratis!", "ziel": "geschenk" }
       ]
     },
@@ -243,31 +243,31 @@
       "id": "fuenf",
       "rolle": "A",
       "optionen": [
-        { "text": "Here=Hier you=du are.=bist. Two=Zwei and=und three=drei is=ist five.=fünf. Five=Fünf euros,=Euro, please.=bitte.", "ziel": "zahlen" },
-        { "text": "Here=Hier you=du are.=bist. That=Das is=ist five=fünf euros.=Euro.", "ziel": "zahlen" }
+        { "text": "Here=Hier you=du are.=bist. Two=Zwei and=und three=drei is=ist five.=fünf. Five=Fünf pounds,=Pfund, please.=bitte.", "ziel": "zahlen" },
+        { "text": "Here=Hier you=du are.=bist. That=Das is=ist five=fünf pounds.=Pfund.", "ziel": "zahlen" }
       ]
     },
     {
-      "id": "zwei-euro",
+      "id": "zwei-pfund",
       "rolle": "A",
       "optionen": [
-        { "text": "Here=Hier you=du are.=bist. That=Das is=ist two=zwei euros.=Euro.", "ziel": "zahlen" },
-        { "text": "No=Keinen cheese?=Käse? OK.=OK. Two=Zwei euros,=Euro, please.=bitte.", "ziel": "zahlen" }
+        { "text": "Here=Hier you=du are.=bist. That=Das is=ist two=zwei pounds.=Pfund.", "ziel": "zahlen" },
+        { "text": "No=Keinen cheese?=Käse? OK.=OK. Two=Zwei pounds,=Pfund, please.=bitte.", "ziel": "zahlen" }
       ]
     },
     {
       "id": "limo-gross",
       "rolle": "A",
       "optionen": [
-        { "text": "Here=Hier you=du are.=bist. That=Das is=ist three=drei euros.=Euro.", "ziel": "zahlen" },
-        { "text": "Here=Hier you=du are.=bist. It=Es is=ist very=sehr big!=groß! Three=Drei euros,=Euro, please.=bitte.", "ziel": "zahlen" }
+        { "text": "Here=Hier you=du are.=bist. That=Das is=ist three=drei pounds.=Pfund.", "ziel": "zahlen" },
+        { "text": "Here=Hier you=du are.=bist. It=Es is=ist very=sehr big!=groß! Three=Drei pounds,=Pfund, please.=bitte.", "ziel": "zahlen" }
       ]
     },
     {
       "id": "limo-klein",
       "rolle": "A",
       "optionen": [
-        { "text": "Here=Hier you=du are.=bist. That=Das is=ist two=zwei euros.=Euro.", "ziel": "zahlen" },
+        { "text": "Here=Hier you=du are.=bist. That=Das is=ist two=zwei pounds.=Pfund.", "ziel": "zahlen" },
         { "text": "Here=Hier you=du are.=bist. Oh,=Oh, it=es is=ist very=sehr small!=klein! It=Es is=ist free.=gratis.", "ziel": "geschenk" }
       ]
     },
@@ -275,7 +275,7 @@
       "id": "wasser",
       "rolle": "A",
       "optionen": [
-        { "text": "Here=Hier you=du are.=bist. Water=Wasser is=ist one=ein euro.=Euro.", "ziel": "zahlen" },
+        { "text": "Here=Hier you=du are.=bist. Water=Wasser is=ist one=ein pound.=Pfund.", "ziel": "zahlen" },
         { "text": "Here=Hier you=du are.=bist. The=Das water=Wasser is=ist free=gratis today.=heute.", "ziel": "geschenk" }
       ]
     },
@@ -283,8 +283,8 @@
       "id": "saft",
       "rolle": "A",
       "optionen": [
-        { "text": "Here=Hier you=du are.=bist. That=Das is=ist two=zwei euros.=Euro.", "ziel": "zahlen" },
-        { "text": "A=Ein big=großer juice?=Saft? Here=Hier you=du are.=bist. That=Das is=ist three=drei euros.=Euro.", "ziel": "zahlen" }
+        { "text": "Here=Hier you=du are.=bist. That=Das is=ist two=zwei pounds.=Pfund.", "ziel": "zahlen" },
+        { "text": "A=Ein big=großer juice?=Saft? Here=Hier you=du are.=bist. That=Das is=ist three=drei pounds.=Pfund.", "ziel": "zahlen" }
       ]
     },
     {
@@ -300,14 +300,14 @@
       "rolle": "B",
       "optionen": [
         { "text": "Yes,=Ja, please!=bitte! How=Wie much=viel is=ist it?=es?", "ziel": "banane-preis" },
-        { "text": "No,=Nein, thank=danke you.=dir. Here=Hier are=sind six=sechs euros.=Euro.", "ziel": "danke" }
+        { "text": "No,=Nein, thank=danke you.=dir. Here=Hier are=sind six=sechs pounds.=Pfund.", "ziel": "danke" }
       ]
     },
     {
       "id": "ja-zehn",
       "rolle": "B",
       "optionen": [
-        { "text": "Yes,=Ja, please!=bitte! Here=Hier are=sind three=drei euros.=Euro.", "ziel": "danke" },
+        { "text": "Yes,=Ja, please!=bitte! Here=Hier are=sind three=drei pounds.=Pfund.", "ziel": "danke" },
         { "text": "Yes!=Ja! Oh=Oh no,=nein, I=ich have=habe no=kein money!=Geld!", "ziel": "kein-geld" }
       ]
     },
@@ -324,16 +324,16 @@
       "id": "zehn-b",
       "rolle": "A",
       "optionen": [
-        { "text": "Wow!=Wow! Here=Hier you=du are.=bist. Ten=Zehn euros,=Euro, please.=bitte.", "ziel": "bezahlt" },
-        { "text": "Ha=Ha ha!=ha! That=Das is=ist ten=zehn euros.=Euro. And=Und a=eine banana=Banane for=für you!=dich!", "ziel": "bezahlt" }
+        { "text": "Wow!=Wow! Here=Hier you=du are.=bist. Ten=Zehn pounds,=Pfund, please.=bitte.", "ziel": "bezahlt" },
+        { "text": "Ha=Ha ha!=ha! That=Das is=ist ten=zehn pounds.=Pfund. And=Und a=eine banana=Banane for=für you!=dich!", "ziel": "bezahlt" }
       ]
     },
     {
       "id": "banane-preis",
       "rolle": "A",
       "optionen": [
-        { "text": "The=Die banana=Banane is=ist free!=gratis! That=Das is=ist six=sechs euros.=Euro.", "ziel": "bezahlt" },
-        { "text": "One=Ein euro.=Euro. Six=Sechs and=und one=eins is=ist seven.=sieben. Seven=Sieben euros,=Euro, please.=bitte.", "ziel": "bezahlt" }
+        { "text": "The=Die banana=Banane is=ist free!=gratis! That=Das is=ist six=sechs pounds.=Pfund.", "ziel": "bezahlt" },
+        { "text": "One=Ein pound.=Pfund. Six=Sechs and=und one=eins is=ist seven.=sieben. Seven=Sieben pounds,=Pfund, please.=bitte.", "ziel": "bezahlt" }
       ]
     },
     {

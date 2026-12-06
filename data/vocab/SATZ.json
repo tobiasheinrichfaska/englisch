@@ -8,7 +8,7 @@
     {"emoji": "🟰", "en": "am", "de": "bin", "find": ["am"]},
     {"emoji": "➕", "en": "and", "de": "und", "find": ["and"]},
     {"emoji": "🟰", "en": "are", "de": "bist, sind, seid", "find": ["are"]},
-    {"emoji": "🐘", "en": "big", "de": "groß", "find": ["big"]},
+    {"emoji": "🔼", "en": "big", "de": "groß", "find": ["big"]},
     {"emoji": "💪", "en": "can", "de": "kann, können", "find": ["can"]},
     {"emoji": "😊", "en": "happy", "de": "glücklich, froh", "find": ["happy"]},
     {"emoji": "🤲", "en": "has", "de": "hat", "find": ["has"]},
