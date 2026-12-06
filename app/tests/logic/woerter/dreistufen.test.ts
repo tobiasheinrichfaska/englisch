@@ -61,4 +61,20 @@ describe('Wörter in drei Schritten', () => {
     expect(rundenLevel(daten, 'dreistufen', 0)).toBeUndefined();
     expect(STUFEN_NAMEN[2]).toBe('Zeig mir …');
   });
+
+  it('never makes an empty lesson when one valid triple exists, whatever the shuffle (regression)', () => {
+    const b = (en: string, bild: string) => ({ en, de: en, bild, sprechen: en });
+    // Only {b, c, d} is valid; a greedy pass that starts with a strands it.
+    const level: BegriffeLevel = {
+      art: 'begriffe',
+      name: 'x',
+      verb: 'y',
+      begriffe: [b('a', 'p1'), b('b', 'p2'), b('c', 'p1'), b('a', 'p3')],
+    };
+    for (let seed = 0; seed < 200; seed++) {
+      const gruppen = wortGruppen(level, seed);
+      expect(gruppen).toHaveLength(1);
+      expect(wortRunde(level, seed).schritte).toHaveLength(9);
+    }
+  });
 });
