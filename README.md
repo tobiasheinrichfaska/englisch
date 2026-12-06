@@ -14,6 +14,8 @@ Python-Generator prüft sie, schreibt die App-Daten und druckbare Blätter.
 
 ## Loslegen
 
+Voraussetzungen: Node.js ab Version 22.18 (steht auch in `app/package.json`), für den Generator Python 3.
+
 ```bash
 npm --prefix app ci
 npm --prefix app run build      # app/dist/ (index.html + MP3)
