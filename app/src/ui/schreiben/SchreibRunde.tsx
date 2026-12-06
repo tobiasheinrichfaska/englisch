@@ -21,6 +21,7 @@ function Chip({ tokens, onTippen }: { tokens: readonly Token[]; onTippen: () => 
         borderRadius: 12,
         padding: '6px 12px',
         minHeight: ZIEL,
+        minWidth: ZIEL,
         background: '#fff',
         display: 'inline-flex',
         flexDirection: 'column',

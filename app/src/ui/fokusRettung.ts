@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { fokusEntscheid, FRIST_MS } from '../logic/fokus/rettung';
+import { fokusEntscheid, FRIST_MS, naechsteFreie } from '../logic/fokus/rettung';
 
 /** Attribute of an area of a page that takes the focus when a pressed button disappears (give it a label). */
 export const FOKUS_BEREICH = 'data-fokus-bereich';
@@ -19,13 +19,37 @@ function gesperrt(knopf: HTMLElement) {
 
 function bereichVon(b: Beobachtung): HTMLElement | undefined {
   const verbunden = b.kette.filter((e) => e.isConnected);
-  return verbunden.find((e) => e.hasAttribute(FOKUS_BEREICH)) ?? verbunden.find((e) => e.tagName === 'MAIN');
+  return (
+    verbunden.find((e) => e.hasAttribute(FOKUS_BEREICH)) ??
+    verbunden.find((e) => e.tagName === 'MAIN') ??
+    verbunden.find((e) => e.getAttribute('role') === 'dialog')
+  );
+}
+
+/**
+ * The control that should take the focus from the pressed one: the next enabled one in the same group (the
+ * button's parent, then at most two levels up, up to the first role=group), else undefined (the area takes it).
+ */
+function nachbarVon(b: Beobachtung, bereich: HTMLElement | undefined): HTMLElement | undefined {
+  let stufe = 0;
+  for (const vorfahr of b.kette) {
+    if (!vorfahr.isConnected) continue;
+    if (vorfahr === bereich || stufe++ > 2) break;
+    const alle = [...vorfahr.querySelectorAll<HTMLElement>(STEUERUNG)].filter((e) => e.getClientRects().length > 0);
+    const i = naechsteFreie(
+      alle.map((e) => !gesperrt(e)),
+      alle.indexOf(b.knopf),
+    );
+    if (i !== undefined) return alle[i];
+    if (vorfahr.getAttribute('role') === 'group') break;
+  }
+  return undefined;
 }
 
 /**
  * App-wide: when the button a person has just pressed (focused at the press) disappears or becomes disabled and
- * the focus falls to the page, it moves to the nearest area ([data-fokus-bereich], else <main>) that still
- * exists. Only within a second of the person's own press, so an update from another device never takes the focus;
+ * the focus falls to the page, it moves to the next enabled control of its group, else to the nearest area
+ * ([data-fokus-bereich], else <main>, else the dialog) that still exists. Only within a second of the person's own press, so an update from another device never takes the focus;
  * a button the page handles itself (focus moved on) is left alone. A tap that focuses nothing changes nothing.
  */
 export function useFokusRettung() {
@@ -58,7 +82,10 @@ export function useFokusRettung() {
         if (entscheid === 'fertig') return beenden();
         if (entscheid !== 'retten') return;
         const bereich = bereichVon(b);
-        if (bereich) {
+        const nachbar = nachbarVon(b, bereich);
+        if (nachbar) {
+          nachbar.focus({ preventScroll: true });
+        } else if (bereich) {
           if (!bereich.hasAttribute('tabindex')) bereich.tabIndex = -1;
           bereich.style.outline = 'none';
           bereich.focus({ preventScroll: true });

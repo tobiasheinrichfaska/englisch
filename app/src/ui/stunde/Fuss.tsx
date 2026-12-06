@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { anhalten } from '../../io/vorlesen';
 import { ichTue, mitGeraet } from '../../logic/stunde/anzeige';
 import { darfBlaettern, dranBei, istGastgeber, kinderAn, kinderDerAufgabe, leserBei, schnappenDarf, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
+import { tippWirkt, type FussKnopf, type FussLage, type Tipp } from '../../logic/fokus/tipp';
 import { rundenSchritte } from '../../logic/uebungen/runde';
 import type { RundenLevel } from '../../logic/uebungen/typen';
 import { FARBE, hauptknopf, knopf } from '../uebungen/stil';
@@ -17,11 +18,33 @@ const ANTWORT_MS = 4000;
  * button of the new state, else on a neighbour, else on itself — but only when it really got lost, and only for
  * a tap of this device (a change made by another device never moves the focus).
  */
-type FussKnopf = 'zurueck' | 'weiter' | 'vorgelesen' | 'schnappen';
-let zuletztGetippt: { readonly knopf: FussKnopf; readonly bis: number } | undefined;
-const merkeTipp = (knopf: FussKnopf) => {
-  zuletztGetippt = { knopf, bis: Date.now() + 2 * ANTWORT_MS };
+let zuletztGetippt: Tipp | undefined;
+const merkeTipp = (knopf: FussKnopf, vorher: FussLage) => {
+  zuletztGetippt = { knopf, bis: Date.now() + 2 * ANTWORT_MS, vorher };
 };
+/** The tap's request was refused: a later change is none of this device's doing. */
+const vergissTipp = () => {
+  zuletztGetippt = undefined;
+};
+
+
+/** After the state changed: puts the focus back into the bar when this device's tap lost it (see above). */
+function fokusNachTipp(fuss: HTMLElement, jetzt: FussLage) {
+  const tipp = zuletztGetippt;
+  const aktiv = document.activeElement;
+  if (!tipp || (aktiv && aktiv !== document.body && document.contains(aktiv))) return;
+  if (tipp.bis < Date.now()) {
+    zuletztGetippt = undefined;
+    return;
+  }
+  // Only the change this tap causes counts: not one of another device, not a refused request.
+  if (!tippWirkt(tipp, jetzt, Date.now())) return;
+  const ziel = [tipp.knopf, 'weiter', 'zurueck']
+    .map((k) => fuss.querySelector<HTMLElement>(`button[data-fuss="${k}"]:not(:disabled)`))
+    .find((e) => e) ?? fuss;
+  ziel.focus({ preventScroll: true });
+  zuletztGetippt = undefined;
+}
 
 
 /**
@@ -62,20 +85,11 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
     return () => window.clearTimeout(t);
   }, [gesendet, u.vorgelesen]);
   const fuss = useRef<HTMLDivElement>(null);
+  const lage: FussLage = { karte: u.karte, vorgelesen: u.vorgelesen, leser: leser?.id };
+  const leserId = leser?.id;
   useEffect(() => {
-    const tipp = zuletztGetippt;
-    const aktiv = document.activeElement;
-    if (!tipp || !fuss.current || (aktiv && aktiv !== document.body && document.contains(aktiv))) return;
-    if (tipp.bis < Date.now()) {
-      zuletztGetippt = undefined;
-      return;
-    }
-    const ziel = [tipp.knopf, 'weiter', 'zurueck']
-      .map((k) => fuss.current?.querySelector<HTMLElement>(`button[data-fuss="${k}"]:not(:disabled)`))
-      .find((e) => e) ?? fuss.current;
-    ziel.focus({ preventScroll: true });
-    zuletztGetippt = undefined;
-  }, [u.karte, u.vorgelesen, u.wahlen, leser?.id]);
+    if (fuss.current) fokusNachTipp(fuss.current, { karte: u.karte, vorgelesen: u.vorgelesen, leser: leserId });
+  }, [u.karte, u.vorgelesen, u.wahlen, leserId]);
   const zeile: CSSProperties = { margin: 0, fontSize: 22, fontWeight: 700, color: meinZug ? FARBE.gruen : FARBE.text };
 
   return (
@@ -116,9 +130,9 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
                 disabled={geschnappt}
                 data-fuss="schnappen"
                 onClick={() => {
-                  merkeTipp('schnappen');
+                  merkeTipp('schnappen', lage);
                   setGeschnappt(true);
-                  anfragen({ typ: 'schnappen', aufgabe: u.aufgabe, karte: u.karte, kind: k.id });
+                  if (!anfragen({ typ: 'schnappen', aufgabe: u.aufgabe, karte: u.karte, kind: k.id })) vergissTipp();
                 }}
               >
                 {ichTue(level.verb)}
@@ -139,10 +153,10 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
           disabled={gesendet}
           data-fuss="vorgelesen"
           onClick={() => {
-            merkeTipp('vorgelesen');
+            merkeTipp('vorgelesen', lage);
             setGesendet(true);
             setKeineAntwort(false);
-            anfragen({ typ: 'vorgelesen', aufgabe: u.aufgabe, karte: u.karte, leser: leser?.id ?? null });
+            if (!anfragen({ typ: 'vorgelesen', aufgabe: u.aufgabe, karte: u.karte, leser: leser?.id ?? null })) vergissTipp();
           }}
         >
           {gesendet ? 'Vorgelesen ✓ …' : 'Vorgelesen ✓'}
@@ -160,7 +174,7 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
             style={{ ...knopf, opacity: u.karte === 0 ? 0.4 : 1 }}
             disabled={u.karte === 0}
             data-fuss="zurueck"
-            onClick={() => { merkeTipp('zurueck'); anhalten(); anfragen({ typ: 'zurueck', aufgabe: u.aufgabe, karte: u.karte, leser: leser?.id ?? null }); }}
+            onClick={() => { merkeTipp('zurueck', lage); anhalten(); if (!anfragen({ typ: 'zurueck', aufgabe: u.aufgabe, karte: u.karte, leser: leser?.id ?? null })) vergissTipp(); }}
           >
             ◀ Zurück
           </button>
@@ -169,7 +183,7 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
             style={{ ...hauptknopf, opacity: wartet || offeneWahl ? 0.4 : 1 }}
             disabled={wartet || offeneWahl}
             data-fuss="weiter"
-            onClick={() => { merkeTipp('weiter'); anhalten(); anfragen({ typ: 'weiter', aufgabe: u.aufgabe, karte: u.karte, leser: leser?.id ?? null }); }}
+            onClick={() => { merkeTipp('weiter', lage); anhalten(); if (!anfragen({ typ: 'weiter', aufgabe: u.aufgabe, karte: u.karte, leser: leser?.id ?? null })) vergissTipp(); }}
           >
             {offeneWahl ? 'Erst wählen' : wartet ? 'Erst „Vorgelesen ✓“' : u.karte === u.karten - 1 ? 'Fertig ✓' : 'Weiter ▶'}
           </button>

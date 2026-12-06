@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FRIST_MS, fokusEntscheid, type FokusLage } from '../../../src/logic/fokus/rettung';
+import { FRIST_MS, fokusEntscheid, naechsteFreie, type FokusLage } from '../../../src/logic/fokus/rettung';
 
 const lage = (teil: Partial<FokusLage>): FokusLage => ({
   vergangenMs: 40,
@@ -31,5 +31,39 @@ describe('fokusEntscheid', () => {
   it('does not touch the focus later than the frist (an update from another device)', () => {
     expect(fokusEntscheid(lage({ aufSeite: true, aufKnopf: false, vergangenMs: FRIST_MS + 1 }))).toBe('fertig');
     expect(fokusEntscheid(lage({ aufSeite: true, aufKnopf: false, vergangenMs: FRIST_MS }))).toBe('retten');
+  });
+});
+
+describe('naechsteFreie', () => {
+  it('takes the next free control after the pressed one', () => {
+    expect(naechsteFreie([true, false, true, true], 1)).toBe(2);
+    expect(naechsteFreie([true, true, true], 0)).toBe(1);
+  });
+
+  it('falls back to the nearest free one before it, then to nothing', () => {
+    expect(naechsteFreie([true, false, true, false], 3)).toBe(2);
+    expect(naechsteFreie([false, false], 1)).toBeUndefined();
+    expect(naechsteFreie([], 0)).toBeUndefined();
+  });
+
+  it('takes the first free control when the pressed one is gone', () => {
+    expect(naechsteFreie([false, true, true], -1)).toBe(1);
+  });
+});
+
+describe('naechsteFreie', () => {
+  it('takes the next free control after the pressed one', () => {
+    expect(naechsteFreie([true, false, true, true], 1)).toBe(2);
+    expect(naechsteFreie([true, true, true], 0)).toBe(1);
+  });
+
+  it('falls back to the nearest free one before it, then to nothing', () => {
+    expect(naechsteFreie([true, false, true, false], 3)).toBe(2);
+    expect(naechsteFreie([false, false], 1)).toBeUndefined();
+    expect(naechsteFreie([], 0)).toBeUndefined();
+  });
+
+  it('takes the first free control when the pressed one is gone', () => {
+    expect(naechsteFreie([false, true, true], -1)).toBe(1);
   });
 });
