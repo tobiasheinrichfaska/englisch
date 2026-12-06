@@ -64,7 +64,7 @@
       "id": "wann",
       "rolle": "A",
       "optionen": [
-        { "text": "At=Um four?=vier?", "ziel": "zeit" },
+        { "text": "At=Um four?=vier?", "ziel": "zeit-b" },
         { "text": "Now!=Jetzt! My=Meine mum=Mama has=hat a=ein car.=Auto.", "ziel": "jetzt" }
       ]
     },
@@ -72,7 +72,7 @@
       "id": "kino",
       "rolle": "A",
       "optionen": [
-        { "text": "OK!=OK! At=Um four?=vier?", "ziel": "zeit" },
+        { "text": "OK!=OK! At=Um four?=vier?", "ziel": "zeit-b" },
         { "text": "The=Das cinema?=Kino? I=Ich have=habe no=kein money.=Geld.", "ziel": "geld" }
       ]
     },
@@ -107,6 +107,31 @@
         { "text": "OK!=OK! See_you=Bis_bald at=um four!=vier!", "ziel": "bis-dann" },
         { "text": "Four?=Vier? Sorry,=Entschuldigung, at=um five?=fünf?", "ziel": "fuenf" },
         { "text": "Sorry,=Entschuldigung, I=ich visit=besuche my=meine grandma.=Oma.", "ziel": "schade" }
+      ]
+    },
+    {
+      "id": "zeit-b",
+      "rolle": "B",
+      "optionen": [
+        { "text": "OK!=OK! See_you=Bis_bald at=um four!=vier!", "ziel": "bis-dann-b" },
+        { "text": "Four?=Vier? Sorry,=Entschuldigung, at=um five?=fünf?", "ziel": "fuenf" },
+        { "text": "Sorry,=Entschuldigung, I=ich visit=besuche my=meine grandma.=Oma.", "ziel": "schade" }
+      ]
+    },
+    {
+      "id": "bis-dann-b",
+      "rolle": "A",
+      "optionen": [
+        { "text": "See_you!=Bis_bald! Bye!=Tschüss!", "ziel": "tschuess" },
+        { "text": "So=So cool!=cool! Bring=Bring a=einen friend!=Freund!", "ziel": "freund" }
+      ]
+    },
+    {
+      "id": "freund",
+      "rolle": "B",
+      "optionen": [
+        { "text": "OK!=OK! See_you!=Bis_bald!" },
+        { "text": "OK!=OK! Bye!=Tschüss!" }
       ]
     },
     {
