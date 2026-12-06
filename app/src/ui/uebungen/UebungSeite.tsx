@@ -64,7 +64,7 @@ export function UebungSeite({
         <Teilnehmer uebung={uebung.name} namen={namen} onNamen={onNamen} onLos={() => setSeite(losGehts())} hinweis={hinweis} />
       )}
       {ansicht.runde && level && (
-        <div ref={rundeRef} tabIndex={-1} hidden={ansicht.namen} style={{ outline: 'none' }}>
+        <div ref={rundeRef} tabIndex={-1} data-fokus-bereich="" role="group" aria-label={uebung.name} hidden={ansicht.namen} style={{ outline: 'none' }}>
           {level.art === 'schreiben' ? (
             <SchreibRunde
               key={nr}
