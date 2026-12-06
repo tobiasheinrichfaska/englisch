@@ -567,6 +567,8 @@ async function uebungen(engine, pruefe) {
     await page.getByLabel('Deutsch aufdecken').evaluate((e) => e.tagName === 'BUTTON' && !e.parentElement?.closest('button') && e.getBoundingClientRect().height >= 43.5));
   await page.getByLabel('Deutsch aufdecken').click();
   pruefe('Basis: Deutsch aufgedeckt', (await page.getByLabel('Deutsch aufdecken').count()) === 0);
+  pruefe('Basis: nach „Deutsch?“ liegt der Fokus auf einem Wortknopf, nicht auf der Seite',
+    await page.evaluate(() => document.activeElement?.tagName === 'BUTTON' && !!document.activeElement.closest('[lang="en"]')));
   await levelKnopf('Level 1');
   await level(3);
   await los();
