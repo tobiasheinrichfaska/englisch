@@ -135,7 +135,7 @@
       "rolle": "A",
       "optionen": [
         {
-          "text": "Okay.=Okay. It=Es is=ist over=dort there!=drüben!",
+          "text": "Okay.=Okay. It=Das is=ist over=dort there!=drüben!",
           "ziel": "b6"
         },
         {

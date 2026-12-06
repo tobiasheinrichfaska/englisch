@@ -88463,9 +88463,9 @@
                "wort": "we"
               },
               {
-               "en": "play",
-               "de": "spielen",
-               "wort": "play"
+               "en": "meet",
+               "de": "treffen",
+               "wort": "meet"
               },
               {
                "en": "tomorrow?",
@@ -88473,10 +88473,10 @@
                "wort": "tomorrow"
               }
              ],
-             "sprechen": "OK. Can we play tomorrow?"
+             "sprechen": "OK. Can we meet tomorrow?"
             },
             "ziel": "morgen",
-            "bild": "👍 🎮 📅"
+            "bild": "👍 📅"
            }
           ]
          }
@@ -89167,14 +89167,14 @@
                "wort": "then"
               },
               {
-               "en": "football!",
-               "de": "Fußball!",
-               "wort": "football"
+               "en": "pizza!",
+               "de": "Pizza!",
+               "wort": "pizza"
               }
              ],
-             "sprechen": "Yes! And then football!"
+             "sprechen": "Yes! And then pizza!"
             },
-            "bild": "✅ ⚽"
+            "bild": "✅ 🍕"
            }
           ]
          }
@@ -102865,7 +102865,7 @@
               },
               {
                "en": "It",
-               "de": "Es",
+               "de": "Das",
                "wort": "It"
               },
               {
