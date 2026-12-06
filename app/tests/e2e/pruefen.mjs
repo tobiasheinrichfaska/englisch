@@ -823,11 +823,15 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
   // A few lines of the conversation on a lower screen (a phone, an iPad held across): the bubbles grow past the
   // bottom, the name of who is dran stays there, in sight.
   for (const seite of [ipad2, gastgeber]) await seite.setViewportSize({ width: 820, height: 640 });
+  await ipad2.getByRole('button', { name: '📖 Text zeigen' }).click();
   for (let i = 0; i < 5 && (await ipad2.getByRole('button', { name: /^A sagen$/ }).count()) > 0; i += 1) {
     await ipad2.getByRole('button', { name: /^A sagen$/ }).click();
     await ipad2.getByRole('button', { name: /^(Weiter ▶|Fertig ✓)$/ }).click();
     await ipad2.getByRole('button', { name: /^A sagen$/ }).or(ipad2.getByText('Geschafft! 🎉')).first().waitFor({ timeout: 5000 });
   }
+  pruefe('Gespräch (gemeinsame Runde): „Text zeigen“ gilt auf diesem iPad auch für die nächsten Schritte',
+    (await ipad2.getByRole('button', { name: 'Text zeigen', exact: true }).count()) === 0
+    && (await ipad2.getByRole('button', { name: '👂 Nur hören' }).count()) === 1);
   const unten = await werDranImBild(ipad2);
   const untenHost = await werDranImBild(gastgeber);
   pruefe('Gespräch: „Jetzt spricht: …“ steht unten im Bild, auch wenn die Seite länger ist – auf dem iPad und am Lehrergerät',
