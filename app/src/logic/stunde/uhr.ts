@@ -39,3 +39,12 @@ export function versatz(proben: readonly Probe[]): number | undefined {
 
 /** The moment `um` of the host's clock on this device's clock (without a sample: the clocks are taken as equal). */
 export const ortszeit = (um: number, v: number | undefined): number => um - (v ?? 0);
+
+/** The longest an iPad waits for a „Für alle“ start: a wild clock sample or message must not park a clip for hours. */
+export const MAX_WARTEN_MS = 3000;
+
+/** How long to wait from `jetzt` for the host's moment `um`: 0 .. MAX_WARTEN_MS (also for NaN and huge values). */
+export function wartezeit(um: number, v: number | undefined, jetzt: number): number {
+  const w = ortszeit(um, v) - jetzt;
+  return Number.isFinite(w) ? Math.min(MAX_WARTEN_MS, Math.max(0, w)) : 0;
+}
