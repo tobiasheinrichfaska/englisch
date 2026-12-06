@@ -16,6 +16,7 @@ import { StundeAnbieter } from './stunde/StundeKontext';
 import { useStunde } from './stunde/stunde';
 import { WiederBeitreten } from './stunde/WiederBeitreten';
 import { UebungSeite } from './uebungen/UebungSeite';
+import { useFokusRettung } from './fokusRettung';
 
 const geladen: { daten: AppDaten } | { fehler: string } = (() => {
   try {
@@ -45,6 +46,7 @@ export function App() {
 }
 
 function Uebungen({ daten }: { daten: AppDaten }) {
+  useFokusRettung();
   const baum = useMemo(() => baumAus(daten), [daten]);
   const { sitzung, ausweis, anfragen, meldung } = useStunde();
   // The names stay on this device (localStorage): every exercise starts with them at once. While an iPad is in

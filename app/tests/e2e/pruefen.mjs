@@ -592,6 +592,104 @@ async function uebungen(engine, pruefe) {
   const kopie = await page.locator('#meldungen-text').inputValue();
   pruefe('Gemeldete Aussprachen: Liste und Text zum Kopieren', kopie.startsWith('Gemeldete Aussprachen – englisch (1)\n„')
     && kopie.includes('Geschichten · Level 1 · dieses Gerät'), kopie);
+  await zurueck();
+  await zurueck();
+
+  // Focus after a pressed button vanished or was disabled (keyboard / screen reader): never on the page (body).
+  // One app-wide rescue (ui/fokusRettung.ts) covers every case below; each is pressed with Enter on the focused button.
+  const tippe = async (knopf) => {
+    await knopf.focus();
+    await knopf.press('Enter');
+    await page.waitForTimeout(250);
+  };
+  const fokusNichtBody = async (titel) => {
+    const aktiv = await page.evaluate(() => `${document.activeElement?.tagName}|${(document.activeElement?.textContent ?? '').slice(0, 30)}`);
+    pruefe(titel, !aktiv.startsWith('BODY|') && !aktiv.startsWith('HTML|'), `Fokus: ${aktiv}`);
+  };
+  const losTaste = () => tippe(page.getByRole('button', { name: 'Los ▶' }));
+  await oeffne('Geschichten · Lesen');
+  await level(1);
+  await losTaste();
+  await fokusNichtBody('Fokus: Runde „Los ▶“ (Geschichten)');
+  await tippe(page.getByRole('button', { name: /^Weiter/ }));
+  await tippe(page.getByRole('button', { name: /^◀ Zurück/ }));
+  await fokusNichtBody('Fokus: „◀ Zurück“ zum ersten Schritt (Knopf gesperrt)');
+  await zurueck();
+
+  await oeffne('Gefühle · Sprechen');
+  await level(1);
+  await losTaste();
+  await fokusNichtBody('Fokus: „Los ▶“ (Gefühle)');
+  await tippe(page.getByRole('button', { name: 'Aufdecken', exact: true }));
+  await fokusNichtBody('Fokus: „Aufdecken“ (alles) verschwindet');
+  await zurueck();
+
+  await oeffne('Gespräche · Sprechen');
+  await losTaste();
+  await fokusNichtBody('Fokus: „Los ▶“ (Gespräche)');
+  const textZeigen = page.getByRole('button', { name: 'Text zeigen', exact: true });
+  for (let i = 0; i < 5 && (await textZeigen.count()) === 0; i += 1) await tippe(page.getByRole('button', { name: /^Weiter/ }));
+  if ((await textZeigen.count()) > 0) {
+    await tippe(textZeigen.first());
+    await fokusNichtBody('Fokus: „Text zeigen“ wird durch den Satz ersetzt');
+  } else pruefe('Fokus: „Text zeigen“ gefunden', false);
+  await tippe(page.getByRole('button', { name: '🔊 Anhören' }).first());
+  await page.waitForTimeout(1500);
+  const falsch = page.getByRole('button', { name: /^Aussprache von/ });
+  if ((await falsch.count()) > 0) {
+    await tippe(falsch.first());
+    await fokusNichtBody('Fokus: „Klingt falsch?“ wird zu „Gemeldet ✓“');
+  } else pruefe('Fokus: „Klingt falsch?“ nach dem Anhören da', false);
+  await zurueck();
+
+  await oeffne('Zahlen und Preise · Rechnen');
+  await level(1);
+  await losTaste();
+  await fokusNichtBody('Fokus: „Los ▶“ (Preise)');
+  await tippe(page.getByRole('button', { name: '1 Pfund Münze' }));
+  await tippe(page.getByRole('button', { name: /wieder wegnehmen$/ }).first());
+  await fokusNichtBody('Fokus: eine Münze vom Tablett genommen (Knopf weg)');
+  await tippe(page.getByRole('button', { name: '1 Pfund Münze' }));
+  await tippe(page.getByRole('button', { name: 'Leeren' }));
+  await fokusNichtBody('Fokus: „Leeren“ (danach gesperrt)');
+  await zurueck();
+
+  await oeffne('Zahlen und Preise · Rechnen');
+  await levelKnopf('Level 1').catch(() => undefined);
+  await level(5);
+  await losTaste();
+  const zahlWahl = page.getByRole('group', { name: 'Zahlen zur Wahl' }).getByRole('button');
+  for (let i = 0; i < 3 && !(await page.getByText(/^Richtig! 🎉/).isVisible()); i += 1) {
+    await tippe(zahlWahl.nth(i));
+    await fokusNichtBody(`Fokus: Zahl ${i + 1} gewählt (eine falsche wird gesperrt)`);
+  }
+  await zurueck();
+
+  await oeffne('Wörter in drei Schritten · Vokabeln');
+  await level(1);
+  await losTaste();
+  for (let i = 0; i < 3; i += 1) await tippe(page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }));
+  await tippe(page.getByRole('group', { name: 'Bilder zur Wahl' }).getByRole('button', { name: /^Bild \d$/ }).first());
+  await fokusNichtBody('Fokus: Bild gewählt (Bildknöpfe gesperrt oder umbenannt)');
+  await zurueck();
+
+  await oeffne('Schreiben · Lesen');
+  await levelKnopf('Level 1').catch(() => undefined);
+  if ((await page.getByRole('button', { name: 'Los ▶' }).count()) > 0) {
+    await losTaste();
+    await fokusNichtBody('Fokus: „Los ▶“ (Schreiben)');
+  }
+  await page.getByRole('textbox').fill('Hello there');
+  await tippe(page.getByRole('button', { name: /^Fertig ✓/ }));
+  await tippe(page.getByRole('button', { name: /Letzten Teil/ }));
+  await fokusNichtBody('Fokus: „Letzten Teil zurücknehmen“ (letzter Eintrag)');
+  await page.getByRole('textbox').fill('Hello there');
+  await tippe(page.getByRole('button', { name: /^Fertig ✓/ }));
+  await tippe(page.getByRole('button', { name: /^Level \d/ }));
+  await fokusNichtBody('Fokus: „Level N“ mit Einträgen');
+  await tippe(page.getByRole('button', { name: /Weiterschreiben/ }));
+  await fokusNichtBody('Fokus: „Weiterschreiben ▶“');
+  await zurueck();
 
   pruefe('Übungen: keine Fehler in der Konsole', fehler.length === 0, fehler.join(' | '));
   await browser.close();
