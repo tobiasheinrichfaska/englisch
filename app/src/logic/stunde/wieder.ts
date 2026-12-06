@@ -47,8 +47,10 @@ export interface Rueckweg {
 }
 
 const istObjekt = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
+/** A clock set back a little must not drop a stored lesson: a timestamp this far ahead of now still counts. */
+export const UHR_TOLERANZ_MS = 5 * 60 * 1000;
 const frisch = (zeit: unknown, jetzt: number): zeit is number =>
-  typeof zeit === 'number' && Number.isFinite(zeit) && zeit <= jetzt && jetzt - zeit <= MAX_ALTER_MS;
+  typeof zeit === 'number' && Number.isFinite(zeit) && zeit <= jetzt + UHR_TOLERANZ_MS && jetzt - zeit <= MAX_ALTER_MS;
 
 export function ausweisLesen(x: unknown, jetzt: number): Ausweis | undefined {
   if (!istObjekt(x) || Object.keys(x).length !== 5) return undefined;
