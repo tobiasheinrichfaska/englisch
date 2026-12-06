@@ -228,7 +228,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "Ha=Ha ha!=ha! Ten=Zehn bananas=Bananen are=sind five=fünf pounds.=Pfund.", "ziel": "zahlen" },
-        { "text": "Ha=Ha ha!=ha! For=Für a=einen hungry=hungrigen monkey=Affen it=es is=ist four=vier pounds.=Pfund.", "ziel": "zahlen" }
+        { "text": "Ha=Ha ha!=ha! For=Für a=einen monkey=Affen it=es is=ist four=vier pounds.=Pfund.", "ziel": "zahlen" }
       ]
     },
     {
@@ -341,7 +341,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "Thank=Danke you!=dir! Have=Hab a=einen nice=schönen day!=Tag!", "ziel": "schoenen-tag" },
-        { "text": "Thank=Danke you!=dir! And=Und this=dieser apple=Apfel is=ist for=für you.=dich.", "ziel": "geschenk" }
+        { "text": "Thank=Danke you!=dir! And=Und this=das is=ist for=für you.=dich.", "ziel": "geschenk" }
       ]
     },
     {

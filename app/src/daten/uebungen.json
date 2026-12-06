@@ -85957,40 +85957,35 @@
             "zeile": {
              "tokens": [
               {
-               "en": "A",
-               "de": "Ein",
-               "wort": "A"
-              },
-              {
-               "en": "big",
-               "de": "großes",
-               "wort": "big"
-              },
-              {
-               "en": "or",
-               "de": "oder",
-               "wort": "or"
-              },
-              {
-               "en": "a",
-               "de": "ein",
-               "wort": "a"
-              },
-              {
-               "en": "small",
-               "de": "kleines",
-               "wort": "small"
-              },
-              {
-               "en": "water?",
+               "en": "Water?",
                "de": "Wasser?",
-               "wort": "water"
+               "wort": "Water"
+              },
+              {
+               "en": "It",
+               "de": "Es",
+               "wort": "It"
+              },
+              {
+               "en": "is",
+               "de": "ist",
+               "wort": "is"
+              },
+              {
+               "en": "free",
+               "de": "gratis",
+               "wort": "free"
+              },
+              {
+               "en": "today!",
+               "de": "heute!",
+               "wort": "today"
               }
              ],
-             "sprechen": "A big or a small water?"
+             "sprechen": "Water? It is free today!"
             },
-            "ziel": "groesse",
-            "bild": "🐋 🐜 💧"
+            "ziel": "gratis",
+            "bild": "💧 🆓 📅"
            }
           ]
          }
@@ -96124,11 +96119,6 @@
                "wort": "a"
               },
               {
-               "en": "hungry",
-               "de": "hungrigen",
-               "wort": "hungry"
-              },
-              {
                "en": "monkey",
                "de": "Affen",
                "wort": "monkey"
@@ -96154,10 +96144,10 @@
                "wort": "pounds"
               }
              ],
-             "sprechen": "Ha ha! For a hungry monkey it is four pounds."
+             "sprechen": "Ha ha! For a monkey it is four pounds."
             },
             "ziel": "zahlen",
-            "bild": "😂 🍽️ 🐒 4️⃣"
+            "bild": "😂 🐒 4️⃣ 💷"
            }
           ]
          }
@@ -97627,13 +97617,8 @@
               },
               {
                "en": "this",
-               "de": "dieser",
+               "de": "das",
                "wort": "this"
-              },
-              {
-               "en": "apple",
-               "de": "Apfel",
-               "wort": "apple"
               },
               {
                "en": "is",
@@ -97651,10 +97636,10 @@
                "wort": "you"
               }
              ],
-             "sprechen": "Thank you! And this apple is for you."
+             "sprechen": "Thank you! And this is for you."
             },
             "ziel": "geschenk",
-            "bild": "🙏 🍎"
+            "bild": "🙏"
            }
           ]
          }
@@ -100451,14 +100436,9 @@
                "wort": "like"
               },
               {
-               "en": "fish",
-               "de": "Fisch",
+               "en": "fish!",
+               "de": "Fisch!",
                "wort": "fish"
-              },
-              {
-               "en": "too!",
-               "de": "auch!",
-               "wort": "too"
               },
               {
                "en": "Come",
@@ -100476,7 +100456,7 @@
                "wort": "me"
               }
              ],
-             "sprechen": "Fish? I like fish too! Come with me!"
+             "sprechen": "Fish? I like fish! Come with me!"
             },
             "ziel": "mitkommen",
             "bild": "🐟 👉"
@@ -101068,13 +101048,13 @@
                "wort": "No"
               },
               {
-               "en": "Penguins",
-               "de": "Pinguine",
-               "wort": "Penguins"
+               "en": "I",
+               "de": "Ich",
+               "wort": "I"
               },
               {
                "en": "do",
-               "de": "tun",
+               "de": "tue",
                "wort": "do"
               },
               {
@@ -101088,20 +101068,20 @@
                "wort": "run"
               },
               {
-               "en": "Penguins",
-               "de": "Pinguine",
-               "wort": "Penguins"
+               "en": "I",
+               "de": "Ich",
+               "wort": "I"
               },
               {
                "en": "swim!",
-               "de": "schwimmen!",
+               "de": "schwimme!",
                "wort": "swim"
               }
              ],
-             "sprechen": "Run? No! Penguins do not run. Penguins swim!"
+             "sprechen": "Run? No! I do not run. I swim!"
             },
             "ziel": "schwimmen",
-            "bild": "🏃 ❌ 🐧 🏊"
+            "bild": "🏃 ❌ 🏊"
            },
            {
             "zeile": {
@@ -101204,41 +101184,6 @@
                "wort": "cool"
               },
               {
-               "en": "You",
-               "de": "Du",
-               "wort": "You"
-              },
-              {
-               "en": "are",
-               "de": "bist",
-               "wort": "are"
-              },
-              {
-               "en": "big",
-               "de": "groß",
-               "wort": "big"
-              },
-              {
-               "en": "and",
-               "de": "und",
-               "wort": "and"
-              },
-              {
-               "en": "I",
-               "de": "ich",
-               "wort": "I"
-              },
-              {
-               "en": "am",
-               "de": "bin",
-               "wort": "am"
-              },
-              {
-               "en": "small.",
-               "de": "klein.",
-               "wort": "small"
-              },
-              {
                "en": "Let's",
                "de": "Lass uns",
                "wort": "Let's"
@@ -101249,10 +101194,10 @@
                "wort": "go"
               }
              ],
-             "sprechen": "So cool! You are big and I am small. Let's go!"
+             "sprechen": "So cool! Let's go!"
             },
             "ziel": "los",
-            "bild": "😎 🐋 🐜 🚶"
+            "bild": "😎 🚶"
            }
           ]
          }
@@ -101500,14 +101445,19 @@
                "wort": "ha"
               },
               {
-               "en": "A",
-               "de": "Eine",
-               "wort": "A"
+               "en": "You",
+               "de": "Du",
+               "wort": "You"
               },
               {
-               "en": "giraffe",
-               "de": "Giraffe",
-               "wort": "giraffe"
+               "en": "and",
+               "de": "und",
+               "wort": "and"
+              },
+              {
+               "en": "me",
+               "de": "ich",
+               "wort": "me"
               },
               {
                "en": "in",
@@ -101535,10 +101485,10 @@
                "wort": "cool"
               }
              ],
-             "sprechen": "Ha ha! A giraffe in the swimming pool? So cool!"
+             "sprechen": "Ha ha! You and me in the swimming pool? So cool!"
             },
             "ziel": "los",
-            "bild": "😂 🦒 🏊 😎"
+            "bild": "😂 🏊 😎"
            }
           ]
          }
