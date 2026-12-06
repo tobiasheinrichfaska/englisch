@@ -125,7 +125,9 @@ export function vorlesen(text: string, beginn?: number): Promise<VorlesErgebnis>
     };
     const gespielt: Gespielt = { text, datei: pfad.split('/').pop() ?? '', wo: ort };
     t.onplaying = () => {
-      if (nr !== aufruf) return;
+      // The first-tap unlock plays another clip muted on this element: that is no sound of this clip (which may
+      // have been refused earlier and still holds `nr === aufruf`).
+      if (nr !== aufruf || t.muted) return;
       freigegeben = true;
       window.clearTimeout(frist);
       for (const f of beimSpielen) f(gespielt);

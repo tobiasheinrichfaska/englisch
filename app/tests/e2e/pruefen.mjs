@@ -1151,6 +1151,32 @@ async function einladungVerbraucht(engine, pruefe) {
   await browser.close();
 }
 
+/**
+ * A page open before a reload leaves its history entry (state {app:'seite'}) behind while the app boots at the
+ * wheel: the state must be gone, so one system back leaves the app instead of doing nothing.
+ */
+async function neuladenVerlauf(engine, pruefe) {
+  const browser = await playwright[engine].launch();
+  const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
+  const { page } = await seiteMitTon(context);
+  await page.goto('about:blank');
+  await page.goto(NETZ_SEITE);
+  await page.getByRole('button', { name: 'Per QR aufnehmen' }).click();
+  await page.getByRole('button', { name: /Zurück zum Rad/ }).waitFor({ timeout: 10000 });
+  const offen = await page.evaluate(() => history.state?.app);
+  pruefe('Verlauf: eine offene Seite legt einen Eintrag an', offen === 'seite', String(offen));
+  await page.reload();
+  await page.getByRole('button', { name: 'Per QR aufnehmen' }).waitFor({ timeout: 10000 });
+  await page.waitForTimeout(1500); // the boot steps back onto the entry below
+  await page.getByRole('button', { name: 'Per QR aufnehmen' }).waitFor({ timeout: 10000 });
+  const nachher = await page.evaluate(() => history.state);
+  pruefe('Verlauf: nach dem Neuladen trägt der Eintrag keinen Seitenzustand mehr', nachher === null, JSON.stringify(nachher));
+  await page.goBack({ timeout: 5000 }).catch(() => undefined);
+  await page.waitForTimeout(500);
+  pruefe('Verlauf: nach dem Neuladen verlässt ein einziges Zurück die App', page.url() === 'about:blank', page.url());
+  await browser.close();
+}
+
 for (const engine of engines) {
   const zeilen = [];
   const pruefe = (titel, ok, info = '') => {
@@ -1162,6 +1188,7 @@ for (const engine of engines) {
     await verbindung(engine, pruefe);
     await tonBeitritt(engine, pruefe);
     await einladungVerbraucht(engine, pruefe);
+    await neuladenVerlauf(engine, pruefe);
   } catch (e) {
     pruefe('Lauf ohne Abbruch', false, abbruch(e));
   }

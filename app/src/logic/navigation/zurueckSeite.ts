@@ -29,3 +29,16 @@ export function seiteVon(s: Seiten): Seite | null {
 export function zurueckAuf(seite: Seite): 'schliessen' | 'bleiben' {
   return seite === 'meldungen' || seite === 'netz' ? 'schliessen' : 'bleiben';
 }
+
+/**
+ * What boot does with the history entry of a page that was open before a reload (state {app:'seite'}): the entry
+ * and its state survive the reload, but the app boots at the wheel and has no page to close, so the first system
+ * back would do nothing on screen. 'zurueck': step back onto the entry below (the same wheel) so that the next back
+ * leaves the app. 'ersetzen': only drop the state — the address holds an invitation fragment that the entry below
+ * lacks. 'nichts': an ordinary entry.
+ */
+export function seiteneintragBeimStart(state: unknown, hash: string): 'nichts' | 'ersetzen' | 'zurueck' {
+  const seite = typeof state === 'object' && state !== null && (state as { app?: unknown }).app === 'seite';
+  if (!seite) return 'nichts';
+  return hash ? 'ersetzen' : 'zurueck';
+}
