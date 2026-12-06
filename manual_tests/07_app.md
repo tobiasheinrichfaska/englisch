@@ -482,3 +482,21 @@
    Danach: Das Kind findet die gehörte Antwort am Bild wieder; das Gespräch geht weiter.
 3. Die Bilder auf Unsinn prüfen (Gespräche, alle Level durchblättern).
    Danach: Falsche oder störende Bilder notieren (Satz und Bild) — sie stehen in `data/app/bilder.json` und lassen sich dort ändern.
+
+## MT-VG: Zurück-Geste des Systems, Neuladen und Vorwärts
+
+**Voraussetzungen:** Die veröffentlichte App ist im Safari-Tab (oder als installierte App) offen und zeigt die Räder. Für Schritt 5 liegt ein Einladungslink bereit (Lehrergerät: „Per QR aufnehmen“ → Link teilen), sonst Schritt 5 und 6 auslassen.
+
+**Schritte:**
+1. Eine Übung öffnen („Los!“), dann vom linken Rand nach rechts wischen (System-Zurück).
+   Danach: Die Räder erscheinen; die App wird nicht verlassen.
+2. Vom rechten Rand nach links wischen (Vorwärts), dann sofort wieder vom linken Rand nach rechts (Zurück).
+   Danach: Nach dem Vorwärts bleiben die Räder sichtbar, die Übung öffnet sich nicht. Das nächste Zurück verlässt die App (die Seite davor erscheint) — es gibt kein „totes“ Zurück, bei dem nichts passiert.
+3. Eine Übung öffnen und die Seite neu laden (Neuladen-Knopf in der Safari-Adressleiste).
+   Danach: Die Räder erscheinen. Ein einziges Zurück verlässt die App.
+4. Das Rad „Per QR aufnehmen“ öffnen und mit dem Wisch zurück schließen.
+   Danach: Die Räder erscheinen.
+5. Den Einladungslink öffnen; die Seite „Beitreten“ erscheint. Dreimal hintereinander neu laden, dann einmal Zurück wischen.
+   Danach: Nach jedem Neuladen erscheint wieder die Beitreten-Seite. Ein Zurück schließt sie (Räder); nach dem Neuladen waren nicht mehrere Zurück nötig.
+6. Noch einmal Zurück wischen.
+   Danach: Die App wird verlassen (die Seite davor erscheint), die Räder kommen nicht noch einmal.

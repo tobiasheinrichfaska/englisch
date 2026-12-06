@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { serviceWorkerAnmelden } from './io/serviceWorker';
 import { tonFreischaltenBeimErstenTipp } from './io/vorlesen';
 import { seiteneintragBeimStart } from './logic/navigation/zurueckSeite';
+import { eintragUebernehmen } from './ui/navigation/useZurueckGeste';
 import { App } from './ui/App';
 import { FehlerGrenze } from './ui/FehlerGrenze';
 
@@ -18,9 +19,7 @@ document.body.style.overscrollBehavior = 'none';
 // first system back would do nothing on screen and only the second would leave the app.
 const eintrag = seiteneintragBeimStart(window.history.state, window.location.hash);
 if (eintrag === 'zurueck') window.history.back();
-else if (eintrag === 'ersetzen') {
-  window.history.replaceState(null, '', window.location.pathname + window.location.search + window.location.hash);
-}
+else if (eintrag === 'uebernehmen') eintragUebernehmen();
 
 // A clip the teacher's device starts on every iPad may only sound after a tap has played sound here (iPadOS).
 tonFreischaltenBeimErstenTipp();
