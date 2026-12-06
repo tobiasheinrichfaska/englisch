@@ -256,6 +256,8 @@ async function uebungen(engine, pruefe) {
   pruefe('Gespräch: „📖 Text zeigen“ zeigt die Sätze, „👂 Nur hören“ verdeckt sie wieder',
     (await page.getByRole('button', { name: 'Text zeigen', exact: true }).count()) === 0 && (await page.getByRole('button', { name: '👂 Nur hören' }).count()) === 1);
   await page.getByRole('button', { name: '👂 Nur hören' }).click();
+  await page.getByRole('button', { name: '📖 Text zeigen' }).click(); // the sentences stay shown from here on
+  let textBleibt;
   let verlauf = false;
   let dranSichtbar = true;
   for (let i = 0; i < 15 && !(await page.getByText('Geschafft! 🎉').isVisible()); i += 1) {
@@ -264,6 +266,10 @@ async function uebungen(engine, pruefe) {
     verlauf ||= await page.getByLabel('Gespräch bisher').isVisible();
     // The next step or the end must show before the loop looks again (else a slow run can hang here).
     await page.getByRole('button', { name: /^A sagen$/ }).or(page.getByText('Geschafft! 🎉')).first().waitFor({ timeout: 10000 });
+    if (textBleibt === undefined && !(await page.getByText('Geschafft! 🎉').isVisible())) {
+      textBleibt = (await page.getByRole('button', { name: 'Text zeigen', exact: true }).count()) === 0
+        && (await page.getByRole('button', { name: '👂 Nur hören' }).count()) === 1;
+    }
     // Who speaks stands at the bottom and comes into sight on every step, also as the bubbles grow.
     if (!(await page.getByText('Geschafft! 🎉').isVisible())) {
       dranSichtbar &&= await page
@@ -279,6 +285,7 @@ async function uebungen(engine, pruefe) {
         .then(() => true, () => false);
     }
   }
+  pruefe('Gespräch: wer „Text zeigen“ gewählt hat, behält die Sätze im nächsten Schritt', textBleibt === true);
   pruefe('Gespräch: Sprechblasen und Ende', verlauf && (await page.getByText('Geschafft! 🎉').isVisible()));
   pruefe('Gespräch: wer dran ist, steht unten über „Weiter“ – beide immer zu sehen', dranSichtbar);
   await zurueck();
@@ -307,7 +314,17 @@ async function uebungen(engine, pruefe) {
   pruefe('Preise: ein kurzes Antippen legt auch eine Münze (wer nicht ziehen kann)', await page.getByText('Auf dem Tablett: £2.00').isVisible());
   await page.getByRole('button', { name: 'Leeren' }).click();
   pruefe('Preise: Leeren räumt das Tablett', await page.getByText('Auf dem Tablett: 0p').isVisible());
-  let richtig = false;
+  await pfund.click({ button: 'right' });
+  pruefe('Preise: ein Rechtsklick legt keine Münze', await page.getByText('Auf dem Tablett: 0p').isVisible());
+  await pfund.click();
+  await page.getByRole('button', { name: 'Prüfen' }).click();
+  const hinweisText = page.getByText(/Noch nicht genug|Das ist zu viel/);
+  const hinweisDa = await hinweisText.isVisible();
+  if (hinweisDa) {
+    await page.getByRole('button', { name: 'Leeren' }).click();
+    pruefe('Preise: „Leeren“ löscht auch den Hinweis „zu viel / nicht genug“', !(await hinweisText.isVisible()));
+  }
+  let richtig = !hinweisDa && (await page.getByText(/^Richtig! 🎉/).isVisible());
   for (let i = 0; i < 11 && !richtig; i += 1) {
     await pfund.click();
     await page.getByRole('button', { name: 'Prüfen' }).click();

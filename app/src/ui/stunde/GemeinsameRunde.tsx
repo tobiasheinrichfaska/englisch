@@ -46,6 +46,7 @@ function Schritt({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung; le
   // A secret card (Tabu) is never played on all iPads at once: it would say the word to guess aloud.
   const geheim = level.art === 'karten' && level.geheim === true;
   const [alle, setAlle] = useState(fuerAlleGemerkt);
+  const [hoeren, setHoeren] = useState(true); // listening mode of the conversation, kept from step to step
   const abspielen = (text: string | undefined) => {
     if (!text) return;
     void (gastgeber && alle && !geheim ? fuerAlle(u.aufgabe, text) : vorlesen(text)).then((r) => setMeldung(meldungZu(r, text)));
@@ -103,6 +104,8 @@ function Schritt({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung; le
         <WahlKarte
           key={`${u.aufgabe}-${u.karte}`}
           nurHoeren={level.art === 'geschichte' && !!level.rollen}
+          hoerenStart={hoeren}
+          onHoeren={setHoeren}
           wahl={schritt.wahl}
           gewaehlt={schritt.gewaehlt}
           waehlbar={meinZug || gastgeber}

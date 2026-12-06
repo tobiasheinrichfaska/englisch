@@ -18,6 +18,8 @@ export function WahlKarte({
   onAnhoeren,
   waehlbar = true,
   nurHoeren = false,
+  hoerenStart,
+  onHoeren,
 }: {
   wahl: Wahl;
   gewaehlt: number | undefined;
@@ -31,8 +33,11 @@ export function WahlKarte({
    * read slowly; „Text zeigen“ uncovers one sentence or all of them.
    */
   nurHoeren?: boolean;
+  /** Whether the sentences start covered (default: in listening mode yes). The parent keeps the child's choice from step to step. */
+  hoerenStart?: boolean;
+  onHoeren?: (hoeren: boolean) => void;
 }) {
-  const [hoeren, setHoeren] = useState(nurHoeren);
+  const [hoeren, setHoeren] = useState(nurHoeren && (hoerenStart ?? true));
   const [gezeigt, setGezeigt] = useState<ReadonlySet<number>>(new Set());
   const [chor, setChor] = useState<number>();
   const klein = { ...knopf, padding: '8px 14px', fontSize: 17 };
@@ -50,11 +55,12 @@ export function WahlKarte({
         <>
           <button
             type="button"
-            aria-pressed={hoeren}
             style={{ ...klein, alignSelf: 'flex-start' }}
             onClick={() => {
               setHoeren(!hoeren);
+              onHoeren?.(!hoeren);
               setGezeigt(new Set());
+              setChor(undefined);
             }}
           >
             {hoeren ? '📖 Text zeigen' : '👂 Nur hören'}

@@ -6,7 +6,7 @@ from functools import cache
 import pytest
 
 from build import APP_MENU, load_app_inhalte, load_documents, load_geschichten, load_vocab_store
-from src.logic.app_export import (ALLEIN_GESPROCHEN, RECHENARTEN, app_daten, dialogkarte, gespraech_daten, schreib_daten, erklaerkarte, geschichte_daten, level_zeilen,
+from src.logic.app_export import (antwort_bild, ALLEIN_GESPROCHEN, RECHENARTEN, app_daten, dialogkarte, gespraech_daten, schreib_daten, erklaerkarte, geschichte_daten, level_zeilen,
                                   dreistufenwoerter, preis_sprechen, preisaufgaben, rechenaufgaben, rechenkarte, satz_text, satzzeile, sprech_text, sprechtexte, validate_menu, verbkarte,
                                   verboten_anzahl, vokabelkarte, wort_text, zahlwort, zeitformenkarte)
 
@@ -959,7 +959,7 @@ def test_writing_faults_are_reported(stufe, inhalt, fehler):
 # --- guided conversations (the other side gets options again) ---
 
 GESPRAECH = {"titel": "Hello!=Hallo!", "rollen": {"A": "👧", "B": "👦"}, "start": "a1", "schritte": [
-    {"id": "a1", "rolle": "A", "optionen": [{"text": "Hello!=Hallo!", "ziel": "b1"}, {"text": "Hi!=Hi!", "ziel": "b1"}]},
+    {"id": "a1", "rolle": "A", "optionen": [{"text": "Hello!=Hallo!", "ziel": "b1"}, {"text": "Hi!=Hi!", "ziel": "b1", "bild": "🙂"}]},
     {"id": "b1", "rolle": "B", "optionen": [{"text": "Hello!=Hallo! How=Wie are=bist you?=du?", "ziel": "a2"},
                                             {"text": "Bye!=Tschüss!"}]},
     {"id": "a2", "rolle": "A", "optionen": [{"text": "I=Ich am=bin fine.=gut."}, {"text": "I=Ich am=bin tired.=müde."}]}]}
@@ -1008,6 +1008,18 @@ def test_the_real_conversations_have_a_picture_on_every_option():
     daten = [s for u in uebung_mit("gespraeche")["level"] for s in u["szenen"]]
     optionen = [o for s in daten for o in s["wahl"]["optionen"]]
     assert len(optionen) > 600 and all(o.get("bild") for o in optionen)
+
+
+def test_two_options_of_a_step_with_the_same_picture_are_refused_and_phrases_and_directions_are_kept():
+    inhalte = {**INHALTE, "bilder": {**BILDER, "left": "⬅️", "go": "🚶", "park": "🌳", "zoo": "🦁", "see you": "🔜", "see": "👀"}}
+    gleich = gespraech_mit(a1={"optionen": [{"text": "Hello!=Hallo!", "ziel": "b1"}, {"text": "Hi!=Hi!", "ziel": "b1"}]})
+    assert any("a1': two options have the same picture" in m
+               for m in validate_menu(gespraech_menu(), DOCS, VOCAB, inhalte, {"d": gleich}))
+    # a phrase wins over its single words ("see you" is not "see"), and a left arrow never falls off the end
+    assert antwort_bild({"text": "Bye!=Tschüss! See=Bis you!=bald!"}, inhalte["bilder"]) == "👋 🔜"
+    assert antwort_bild({"text": "I=Ich can=kann see=sehen it.=es."}, inhalte["bilder"]) == "👀"
+    lang = {"text": "Go=Geh to=zum the=den zoo,=Zoo, park,=Park, left.=links. hello=hallo hi=hi"}
+    assert antwort_bild(lang, inhalte["bilder"]).endswith("⬅️") and len(antwort_bild(lang, inhalte["bilder"]).split()) == 4
 
 
 def gespraech_mit(**aenderung):
@@ -1202,6 +1214,14 @@ def test_three_period_level_holds_the_words_with_picture_and_what_is_said():
     erstes = level["begriffe"][0]
     assert erstes == {"en": "apple", "de": "Apfel", "bild": "🍎", "sprechen": "apple"}
     assert dreistufenwoerter(["START"], VOCAB) == level["begriffe"]
+
+
+def test_three_period_lesson_leaves_out_words_a_picture_cannot_show():
+    satz = {"id": "SATZ", "items": [{"en": "the", "de": "der", "bild": "👆"}, {"en": "is", "de": "ist", "bild": "🟰"}, {"en": "big", "de": "groß", "bild": "🐘"}]}
+    assert [w["en"] for w in dreistufenwoerter(["SATZ"], {"SATZ": satz})] == ["big"]
+    echt = [w["en"] for u in daten()["bereiche"] for x in u["uebungen"] if x["id"] == "dreistufen"
+            for l in x["level"] for w in l["begriffe"]]
+    assert echt and not {"the", "is", "am", "are", "a", "in", "it", "what", "where"} & set(echt)
 
 
 def test_three_period_words_are_said_with_the_same_text_as_the_vocabulary_cards():

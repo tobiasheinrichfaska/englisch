@@ -66,7 +66,7 @@ function Aufgabe({
   const [richtig, setRichtig] = useState(false);
   const [hinweis, setHinweis] = useState<string>();
   const [falsch, setFalsch] = useState<readonly number[]>([]);
-  const [zug, setZug] = useState<{ wert: number; x: number; y: number; ueber: boolean }>();
+  const [zug, setZug] = useState<{ id: number; wert: number; x: number; y: number; ueber: boolean }>();
   const start = useRef({ x: 0, y: 0 });
   const tablett = useRef<HTMLDivElement>(null);
   const optionen = useMemo(() => zahlOptionen(aufgabe.betrag, seed), [aufgabe.betrag, seed]);
@@ -103,19 +103,27 @@ function Aufgabe({
     const handler = ziehen
       ? {
           onPointerDown: (e: PointerEvent<HTMLButtonElement>) => {
-            if (richtig) return;
+            // One finger at a time, and only the main button of a mouse: a second finger or a right click must not
+            // take over the coin of the first.
+            if (richtig || zug || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
             e.currentTarget.setPointerCapture(e.pointerId);
             start.current = { x: e.clientX, y: e.clientY };
-            setZug({ wert, x: e.clientX, y: e.clientY, ueber: false });
+            setZug({ id: e.pointerId, wert, x: e.clientX, y: e.clientY, ueber: false });
           },
           onPointerMove: (e: PointerEvent<HTMLButtonElement>) =>
-            setZug((z) => (z ? { ...z, x: e.clientX, y: e.clientY, ueber: imTablett(e.clientX, e.clientY) } : z)),
+            setZug((z) => (z && z.id === e.pointerId ? { ...z, x: e.clientX, y: e.clientY, ueber: imTablett(e.clientX, e.clientY) } : z)),
           onPointerUp: (e: PointerEvent<HTMLButtonElement>) => {
+            if (zug?.id !== e.pointerId) return;
             const weit = Math.hypot(e.clientX - start.current.x, e.clientY - start.current.y) > TIPP;
-            if (zug && (imTablett(e.clientX, e.clientY) || !weit)) ablegen(wert);
+            if (imTablett(e.clientX, e.clientY) || !weit) ablegen(wert);
             setZug(undefined);
           },
-          onPointerCancel: () => setZug(undefined),
+          onPointerCancel: (e: PointerEvent<HTMLButtonElement>) => {
+            if (zug?.id === e.pointerId) setZug(undefined);
+          },
+          onLostPointerCapture: (e: PointerEvent<HTMLButtonElement>) => {
+            if (zug?.id === e.pointerId) setZug(undefined);
+          },
         }
       : {};
     return (
@@ -229,7 +237,10 @@ function Aufgabe({
             type="button"
             aria-label={`${pence(wert)} wieder wegnehmen`}
             disabled={richtig}
-            onClick={() => setGelegt((g) => g.filter((_, k) => k !== i))}
+            onClick={() => {
+              setGelegt((g) => g.filter((_, k) => k !== i));
+              setHinweis(undefined);
+            }}
             style={{ border: 'none', background: 'none', padding: 2, touchAction: 'manipulation' }}
           >
             <MuenzeBild wert={wert} />
@@ -241,7 +252,10 @@ function Aufgabe({
         <button type="button" style={{ ...hauptknopf, opacity: gelegt.length === 0 || richtig ? 0.4 : 1 }} disabled={gelegt.length === 0 || richtig} onClick={pruefen}>
           Prüfen
         </button>
-        <button type="button" style={{ ...knopf, opacity: gelegt.length === 0 || richtig ? 0.4 : 1 }} disabled={gelegt.length === 0 || richtig} onClick={() => setGelegt([])}>
+        <button type="button" style={{ ...knopf, opacity: gelegt.length === 0 || richtig ? 0.4 : 1 }} disabled={gelegt.length === 0 || richtig} onClick={() => {
+            setGelegt([]);
+            setHinweis(undefined);
+          }}>
           Leeren
         </button>
       </div>
