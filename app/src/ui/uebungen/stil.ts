@@ -26,4 +26,13 @@ export const knopf: CSSProperties = {
   touchAction: 'manipulation',
 };
 
+/** Smallest height of anything a child taps (iPad): 44 px. */
+export const ZIEL = 44;
+
+/** Compact button (secondary actions); still ZIEL high. */
+export const klein: CSSProperties = { ...knopf, padding: '8px 14px', fontSize: 17, minHeight: ZIEL };
+
+/** The small „Namen ändern“ / level buttons in the header of a round. */
+export const kopfknopf: CSSProperties = { ...knopf, padding: '6px 12px', fontSize: 15, minHeight: ZIEL };
+
 export const hauptknopf: CSSProperties = { ...knopf, background: FARBE.gruen, color: '#fff' };

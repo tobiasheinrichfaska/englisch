@@ -7,7 +7,8 @@ import type { MuenzLevel, PreisAufgabe } from '../../logic/uebungen/typen';
 import { KlingtFalsch } from '../meldungen/KlingtFalsch';
 import { LevelWahl } from './LevelWahl';
 import { NeuAnfangen } from './NeuAnfangen';
-import { FARBE, hauptknopf, knopf } from './stil';
+import { useFokusBei } from './fokus';
+import { FARBE, hauptknopf, knopf, kopfknopf } from './stil';
 
 /** How far a finger may move and still count as a tap (px). */
 const TIPP = 10;
@@ -302,6 +303,7 @@ export function MuenzRunde({
   const [meldung, setMeldung] = useState<string | undefined>(vorlesenFehler());
   const aufgaben = useMemo(() => aufgabenFuerRunde(level, seed), [level, seed]);
   const aufgabe = aufgaben[index];
+  const endeUeberschrift = useFokusBei<HTMLHeadingElement>(!aufgabe && index >= 0);
   const abspielen = (text: string) => {
     void vorlesen(text).then((r) => setMeldung(meldungZu(r, text)));
   };
@@ -326,7 +328,7 @@ export function MuenzRunde({
           anhalten();
           onNamen();
         }}
-        style={{ ...knopf, padding: '6px 12px', fontSize: 15, minHeight: 44 }}
+        style={kopfknopf}
       >
         Namen ändern
       </button>
@@ -343,7 +345,7 @@ export function MuenzRunde({
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
         {kopf}
-        {ende ? <h2 style={{ margin: 0, fontSize: 34 }}>Geschafft! 🎉</h2> : <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />}
+        {ende ? <h2 ref={endeUeberschrift} tabIndex={-1} style={{ margin: 0, fontSize: 34, outline: 'none' }}>Geschafft! 🎉</h2> : <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />}
         <p style={{ margin: 0, fontSize: 22 }}>{ende ? 'Alle sind drangekommen.' : <>Es fängt an: <strong>{namen[0]}</strong></>}</p>
         {hinweis}
         <KlingtFalsch />

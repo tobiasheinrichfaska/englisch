@@ -124,6 +124,19 @@ async function uebungen(engine, pruefe) {
   const tonPruefen = (titel, wert) =>
     pruefe(titel, wert === 'play,ended', wert === 'play,ended' ? '' : `erhalten: ${wert || 'nichts'}`);
 
+  // Every tappable control is at least 44 px high (kids on iPads); all matches of a locator count.
+  const mindestens44 = async (titel, locator) => {
+    const hoehen = await locator.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height * 10) / 10));
+    pruefe(titel, hoehen.length > 0 && hoehen.every((h) => h >= 44), `Höhen: ${hoehen.join(', ') || 'kein Element'}`);
+  };
+  // The focus is on a real element after the pressed button went away, not on the page (body).
+  const fokusAuf = async (titel, tag) => {
+    const aktiv = await page.evaluate(() => `${document.activeElement?.tagName}|${document.activeElement?.textContent ?? ''}`);
+    pruefe(titel, aktiv.startsWith(`${tag}|`) && !aktiv.startsWith('BODY|'), `Fokus: ${aktiv}`);
+  };
+  const ohneUeberlauf = async (titel) =>
+    pruefe(titel, await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth && document.body.scrollWidth <= window.innerWidth));
+
   await page.goto(SEITE);
   await page.waitForTimeout(600);
   // On the GitHub check, WebKit on Windows Server plays no MP3 without the Media Foundation
@@ -169,7 +182,18 @@ async function uebungen(engine, pruefe) {
   await page.getByLabel('Name').fill('max');
   await page.getByRole('button', { name: 'Dazu' }).click();
   pruefe('Doppelter Name abgelehnt', await page.getByText('„max“ ist schon dabei.').isVisible());
+  // The „✕ entfernen“ buttons are 44 px high and the name chips neither touch nor overlap (a wrong name must not be removed by a slip).
+  await mindestens44('Namen: „✕ entfernen“ ist mindestens 44 px hoch', page.getByRole('button', { name: /entfernen$/ }));
+  const chipKaesten = await page.locator('ol > li').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON()));
+  const beruehren = chipKaesten.some((a, i) => chipKaesten.some((b, k) => k > i && a.left < b.right + 8 && b.left < a.right + 8 && a.top < b.bottom + 8 && b.top < a.bottom + 8));
+  pruefe('Namen: die Namens-Chips haben mindestens 8 px Abstand', chipKaesten.length === 2 && !beruehren, JSON.stringify(chipKaesten));
+  await ohneUeberlauf('Namen: kein waagerechter Überlauf (820)');
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await ohneUeberlauf('Namen: kein waagerechter Überlauf (768)');
+  await page.setViewportSize({ width: 820, height: 1180 });
   await page.getByRole('button', { name: /Los geht's mit 2 Personen/ }).click();
+  await mindestens44('Level-Zahlen sind mindestens 44 px hoch', page.getByRole('group', { name: 'Level wählen' }).getByRole('button'));
+  await mindestens44('„Namen ändern“ ist mindestens 44 px hoch', page.getByRole('button', { name: 'Namen ändern' }));
   pruefe('Geschichten: acht Level, Level 1 = Zoo', (await page.getByRole('group', { name: 'Level wählen' }).getByRole('button').count()) === 8
     && (await page.getByText('Level 1: A Day at the Zoo').isVisible()));
   await los();
@@ -215,6 +239,10 @@ async function uebungen(engine, pruefe) {
     const wahl = page.getByRole('button', { name: /^A wählen$/ });
     if (await wahl.count()) {
       gesperrt ||= await page.getByRole('button', { name: 'Erst wählen' }).isDisabled();
+      if (!gewaehlt) {
+        await mindestens44('Geschichte: „A wählen“ und „Anhören“ sind mindestens 44 px hoch',
+          page.getByRole('button', { name: /^(A|B|C) wählen$|^🔊 Anhören$/ }));
+      }
       if (!gewaehlt) tonPruefen('Geschichte: Antwort anhören', await anhoeren('🔊 Anhören', 0));
       await wahl.click();
       gewaehlt = true;
@@ -224,6 +252,7 @@ async function uebungen(engine, pruefe) {
   pruefe('Geschichte: Weiter erst nach der Wahl', gesperrt);
   pruefe('Geschichte mit Wahl bis zum Ende', gewaehlt && (await page.getByText('Geschafft! 🎉').isVisible()));
   pruefe('Ende: „Nächstes Level ▶“', await page.getByRole('button', { name: 'Nächstes Level ▶' }).isVisible());
+  await fokusAuf('Ende der Runde: Fokus liegt auf der Überschrift, nicht auf der Seite', 'H2');
   await zurueck();
 
   await page.reload();
@@ -233,6 +262,7 @@ async function uebungen(engine, pruefe) {
   await los();
   pruefe('Zeitformen: drei Zeilen', (await page.getByText(/^(Past|Present|Future) · /).count()) === 3);
   tonPruefen('Zeitformen: Zeile anhören', await anhoeren('🔊 Anhören', 2));
+  await mindestens44('Zeitformen: „🔊 Anhören“ jeder Zeile ist mindestens 44 px hoch', page.getByRole('button', { name: '🔊 Anhören' }));
   await levelKnopf('Level 1');
   await level(4);
   await los();
@@ -245,6 +275,15 @@ async function uebungen(engine, pruefe) {
   await page.getByRole('group', { name: 'Figuren' }).getByRole('button', { name: /Rex/ }).click();
   await los();
   pruefe('Schreiben: Max schreibt zuerst', (await page.getByRole('status').filter({ hasText: 'schreibt' }).filter({ hasText: 'Max' }).count()) > 0);
+  await mindestens44('Schreiben: Kopfknöpfe „Namen ändern“ und „Level“ sind mindestens 44 px hoch',
+    page.getByRole('button', { name: /^(Namen ändern|Level \d)$/ }));
+  await mindestens44('Schreiben: Satzanfang-Chips sind mindestens 44 px hoch', page.getByRole('button', { name: /^(It is …|Hello!)/ }));
+  await mindestens44('Schreiben: „Wörter zum Einfügen“ ist mindestens 44 px hoch', page.locator('summary'));
+  await mindestens44('Schreiben: „Erzählen“ / „Jemand sagt etwas“ sind mindestens 44 px hoch', page.getByRole('group', { name: 'Was schreibst du?' }).getByRole('button'));
+  await ohneUeberlauf('Schreiben: kein waagerechter Überlauf (820)');
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await ohneUeberlauf('Schreiben: kein waagerechter Überlauf (768)');
+  await page.setViewportSize({ width: 820, height: 1180 });
   await page.getByRole('button', { name: /^It is …/ }).click();
   await page.getByLabel('Text auf Englisch').pressSequentially('a sunny day.');
   await page.getByRole('button', { name: /^Fertig ✓ – weiter: Moritz/ }).click();
@@ -256,6 +295,7 @@ async function uebungen(engine, pruefe) {
   await page.getByLabel('Text auf Englisch').pressSequentially('Woof!');
   await page.getByRole('button', { name: /^Fertig ✓/ }).click();
   pruefe('Schreiben: wörtliche Rede braucht eine Figur', await page.getByText('Wer sagt das? Bitte eine Figur antippen.').isVisible());
+  await mindestens44('Schreiben: Figuren-Knöpfe zum Sagen sind mindestens 44 px hoch', page.getByRole('group', { name: 'Wer sagt es?' }).getByRole('button'));
   await page.getByRole('group', { name: 'Wer sagt es?' }).getByRole('button', { name: /Rex/ }).click();
   await page.getByRole('button', { name: /^Hello!/ }).click();
   await page.getByRole('button', { name: /^Fertig ✓/ }).click();
@@ -264,6 +304,15 @@ async function uebungen(engine, pruefe) {
   await page.waitForTimeout(700);
   await oeffne('Schreiben · Lesen');
   pruefe('Schreiben: Geschichte bleibt auf dem Gerät', await page.getByText('Eure Geschichte hat schon 2 Teile.').isVisible());
+  await mindestens44('Schreiben: Figuren und „Lesen“ auf der Startseite sind mindestens 44 px hoch',
+    page.getByRole('group', { name: 'Figuren' }).getByRole('button').or(page.locator('p').getByRole('button', { name: 'Lesen', exact: true })));
+  await page.getByRole('button', { name: 'Neue Geschichte' }).click();
+  await fokusAuf('Schreiben: „Neue Geschichte“ – Fokus liegt auf „Nein“', 'BUTTON');
+  pruefe('Schreiben: der Fokus ist auf „Nein“', await page.getByRole('button', { name: 'Nein', exact: true }).evaluate((e) => e === document.activeElement));
+  await page.getByRole('button', { name: 'Nein', exact: true }).click();
+  await page.getByRole('button', { name: 'Weiterschreiben ▶' }).click();
+  await page.getByRole('button', { name: 'Geschichte beenden' }).click();
+  await fokusAuf('Schreiben: Ende – Fokus liegt auf der Überschrift', 'H2');
   await zurueck();
 
   await oeffne('Gefühle · Sprechen');
@@ -282,7 +331,10 @@ async function uebungen(engine, pruefe) {
     (await page.getByRole('button', { name: 'Text zeigen' }).count()) >= 2 && (await page.getByRole('button', { name: '📖 Text zeigen' }).count()) === 1);
   pruefe('Gespräch: jede Antwort hat Bilder, auch wenn der Text verdeckt ist',
     (await page.getByTestId('antwort-bild').count()) >= 2 && (await page.getByTestId('antwort-bild').first().isVisible()));
+  await mindestens44('Gespräch: „Text zeigen“, „Nur hören“ und „A sagen“ sind mindestens 44 px hoch',
+    page.getByRole('button', { name: /Text zeigen$|^👂 Nur hören$|^(A|B|C) sagen$/ }));
   tonPruefen('Gespräch: Satz anhören', await anhoeren('🔊 A anhören', 0));
+  await mindestens44('Gespräch: „Alle zusammen“ ist mindestens 44 px hoch', page.getByRole('button', { name: '👥 Alle zusammen' }));
   await page.getByRole('button', { name: '👥 Alle zusammen' }).first().click();
   pruefe('Gespräch: „Alle zusammen“ sagt, dass alle nachsprechen', await page.getByText('Alle sprechen den Satz jetzt zusammen nach!').isVisible());
   await page.getByRole('button', { name: '📖 Text zeigen' }).click();
@@ -319,6 +371,7 @@ async function uebungen(engine, pruefe) {
     }
   }
   pruefe('Gespräch: wer „Text zeigen“ gewählt hat, behält die Sätze im nächsten Schritt', textBleibt === true);
+  await fokusAuf('Gespräch: Ende – Fokus liegt auf der Überschrift', 'H2');
   pruefe('Gespräch: Sprechblasen und Ende', verlauf && (await page.getByText('Geschafft! 🎉').isVisible()));
   pruefe('Gespräch: wer dran ist, steht unten über „Weiter“ – beide immer zu sehen', dranSichtbar);
   await zurueck();
@@ -387,6 +440,10 @@ async function uebungen(engine, pruefe) {
   await los();
   pruefe('Preise Level 6: Preisschild zum Sagen, „Weiter“ gleich frei',
     (await page.getByLabel('Preisschild').isVisible()) && (await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).isEnabled()));
+  for (let i = 0; i < 40 && !(await page.getByText('Geschafft! 🎉').isVisible()); i += 1) {
+    await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).click();
+  }
+  await fokusAuf('Preise: Ende – Fokus liegt auf der Überschrift', 'H2');
   await zurueck();
 
   // Wörter in drei Schritten: see and hear, find the picture, say it — nothing has to be read.
@@ -396,6 +453,7 @@ async function uebungen(engine, pruefe) {
   pruefe('Drei Schritte: Schritt 1 „Das ist …“ mit Bild, ohne Wort', (await page.getByRole('heading', { name: '1 · Das ist …' }).isVisible())
     && (await page.getByText('Wort zeigen').isVisible()));
   tonPruefen('Drei Schritte: Wort anhören', await anhoeren('🔊 Anhören', 0));
+  await mindestens44('Drei Schritte: „Wort zeigen“ ist mindestens 44 px hoch', page.getByRole('button', { name: 'Wort zeigen' }));
   await page.getByRole('button', { name: 'Wort zeigen' }).click();
   pruefe('Drei Schritte: „Wort zeigen“ zeigt das Wort', await page.getByRole('button', { name: 'Wort verbergen' }).isVisible());
   const weiter = () => page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ });
@@ -414,6 +472,7 @@ async function uebungen(engine, pruefe) {
     && (await page.getByRole('button', { name: '🔊 Zum Vergleich anhören' }).isVisible()));
   for (let i = 0; i < 3; i += 1) await weiter().click();
   pruefe('Drei Schritte: nach neun Schritten Geschafft', await page.getByText('Geschafft! 🎉').isVisible());
+  await fokusAuf('Drei Schritte: Ende – Fokus liegt auf der Überschrift', 'H2');
   await zurueck();
 
   await oeffne('Erklären · Sprechen');

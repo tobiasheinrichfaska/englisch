@@ -7,7 +7,7 @@ import { STUFEN_NAMEN, wortRunde, type Stufe, type WortSchritt } from '../../log
 import { KlingtFalsch } from '../meldungen/KlingtFalsch';
 import { LevelWahl } from './LevelWahl';
 import { NeuAnfangen } from './NeuAnfangen';
-import { FARBE, hauptknopf, knopf } from './stil';
+import { FARBE, hauptknopf, klein, knopf, kopfknopf } from './stil';
 
 const stufenAnweisung: Readonly<Record<Stufe, string>> = {
   1: 'Hör zu und schau das Bild an.',
@@ -39,7 +39,7 @@ function Schritt({
   );
   const wortZeigen = (
     <>
-      <button type="button" style={{ ...knopf, alignSelf: 'flex-start', padding: '8px 14px', fontSize: 17 }} aria-pressed={text} onClick={() => setText((t) => !t)}>
+      <button type="button" style={{ ...klein, alignSelf: 'flex-start' }} aria-pressed={text} onClick={() => setText((t) => !t)}>
         {text ? 'Wort verbergen' : 'Wort zeigen'}
       </button>
       {text && (
@@ -167,7 +167,7 @@ export function WortRunde({
           anhalten();
           onNamen();
         }}
-        style={{ ...knopf, padding: '6px 12px', fontSize: 15, minHeight: 44 }}
+        style={kopfknopf}
       >
         Namen ändern
       </button>
@@ -184,7 +184,7 @@ export function WortRunde({
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
         {kopf}
-        {ende ? <h2 style={{ margin: 0, fontSize: 34 }}>Geschafft! 🎉</h2> : <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />}
+        {ende ? <h2 ref={ueberschrift} tabIndex={-1} style={{ margin: 0, fontSize: 34, outline: 'none' }}>Geschafft! 🎉</h2> : <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />}
         <p style={{ margin: 0, fontSize: 22 }}>{ende ? 'Alle sind drangekommen.' : <>Es fängt an: <strong>{namen[0]}</strong></>}</p>
         {hinweis}
         <KlingtFalsch />
