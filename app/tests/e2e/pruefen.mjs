@@ -140,6 +140,12 @@ async function uebungen(engine, pruefe) {
   pruefe('Zurück-Geste auf der Netz-Seite führt zum Rad, nicht aus der App',
     await rad().waitFor({ timeout: 5000 }).then(() => true, () => false) && page.url().startsWith(SEITE));
 
+  // The „Level N“ button of a round resets it; with progress it asks first („Ja, neu“ confirms).
+  const levelKnopf = async (name) => {
+    await page.getByRole('button', { name }).click();
+    const frage = page.getByRole('group', { name: 'Neu anfangen?' });
+    if (await frage.isVisible()) await frage.getByRole('button', { name: 'Ja, neu' }).click();
+  };
   const level = async (n) => {
     await page.getByRole('button', { name: new RegExp(`^Level ${n}:`) }).click();
     await page.waitForTimeout(200);
@@ -178,8 +184,29 @@ async function uebungen(engine, pruefe) {
   JSON.stringify(gemeldet));
   await page.getByRole('button', { name: /Weiter: Moritz/ }).click();
   pruefe('Zoo: dann Moritz', (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0);
-  // Level 4: the readers steer the story — a choice waits for an answer, then the story goes on.
+  // „Level 1“ in the middle of a round asks first: „Nein, weiter“ keeps the progress, „Ja, neu“ resets.
   await page.getByRole('button', { name: 'Level 1' }).click();
+  const frage = page.getByRole('group', { name: 'Neu anfangen?' });
+  pruefe('Level-Knopf mit Fortschritt: Rückfrage „Neu anfangen?“, Fokus auf „Nein, weiter“',
+    await frage.isVisible() && (await page.getByRole('button', { name: 'Nein, weiter' }).evaluate((e) => e === document.activeElement))
+    && (await page.getByRole('button', { name: 'Nein, weiter' }).boundingBox())?.height >= 44
+    && (await page.getByRole('button', { name: 'Ja, neu' }).boundingBox())?.height >= 44);
+  await page.keyboard.press('Escape');
+  pruefe('Escape schließt die Rückfrage, der Fortschritt bleibt, Fokus zurück auf „Level 1“',
+    (await frage.count()) === 0 && (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0
+    && (await page.getByRole('button', { name: 'Level 1' }).evaluate((e) => e === document.activeElement)));
+  await page.getByRole('button', { name: 'Level 1' }).click();
+  await page.getByRole('button', { name: 'Nein, weiter' }).click();
+  pruefe('„Nein, weiter“: Fortschritt bleibt', (await frage.count()) === 0 && (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0);
+  await page.getByRole('button', { name: 'Level 1' }).click();
+  await page.getByRole('button', { name: 'Ja, neu' }).click();
+  pruefe('„Ja, neu“: zurück auf der Startseite der Übung', await page.getByRole('button', { name: 'Los ▶' }).isVisible());
+  await los();
+  pruefe('Auf dem ersten Schritt fragt der Level-Knopf nicht', await (async () => {
+    await page.getByRole('button', { name: 'Level 1' }).click();
+    return (await frage.count()) === 0 && (await page.getByRole('button', { name: 'Los ▶' }).isVisible());
+  })());
+  // Level 4: the readers steer the story — a choice waits for an answer, then the story goes on.
   await level(4);
   await los();
   let gewaehlt = false;
@@ -206,7 +233,7 @@ async function uebungen(engine, pruefe) {
   await los();
   pruefe('Zeitformen: drei Zeilen', (await page.getByText(/^(Past|Present|Future) · /).count()) === 3);
   tonPruefen('Zeitformen: Zeile anhören', await anhoeren('🔊 Anhören', 2));
-  await page.getByRole('button', { name: 'Level 1' }).click();
+  await levelKnopf('Level 1');
   await level(4);
   await los();
   pruefe('Zeitformen Level 4: Past und Future selbst sagen', (await page.getByLabel(/verdeckt/).count()) > 3
@@ -341,7 +368,7 @@ async function uebungen(engine, pruefe) {
   await zurueck();
 
   await oeffne('Zahlen und Preise · Rechnen');
-  await page.getByRole('button', { name: 'Level 1' }).click().catch(() => undefined);
+  await levelKnopf('Level 1').catch(() => undefined);
   await level(5);
   await los();
   const wahl = page.getByRole('group', { name: 'Zahlen zur Wahl' }).getByRole('button');
@@ -355,7 +382,7 @@ async function uebungen(engine, pruefe) {
   await zurueck();
 
   await oeffne('Zahlen und Preise · Rechnen');
-  await page.getByRole('button', { name: 'Level 5' }).click().catch(() => undefined);
+  await levelKnopf('Level 5').catch(() => undefined);
   await level(6);
   await los();
   pruefe('Preise Level 6: Preisschild zum Sagen, „Weiter“ gleich frei',
@@ -394,7 +421,7 @@ async function uebungen(engine, pruefe) {
   await los();
   pruefe('Erklären Level 1: ganze Sätze', await page.getByText('So kannst du es erklären').isVisible());
   pruefe('Erklären: Jetzt erklärt', (await page.getByRole('status').filter({ hasText: 'erklärt' }).count()) > 0);
-  await page.getByRole('button', { name: 'Level 1' }).click();
+  await levelKnopf('Level 1');
   await level(6);
   await los();
   pruefe('Erklären Level 6: alle Wörter rot verboten', await page.getByText('Verboten – diese Wörter nicht sagen!').isVisible()
@@ -430,7 +457,7 @@ async function uebungen(engine, pruefe) {
     await page.getByLabel('Deutsch aufdecken').evaluate((e) => e.tagName === 'BUTTON' && !e.parentElement?.closest('button') && e.getBoundingClientRect().height >= 43.5));
   await page.getByLabel('Deutsch aufdecken').click();
   pruefe('Basis: Deutsch aufgedeckt', (await page.getByLabel('Deutsch aufdecken').count()) === 0);
-  await page.getByRole('button', { name: 'Level 1' }).click();
+  await levelKnopf('Level 1');
   await level(3);
   await los();
   pruefe('Basis Level 3: Englisch verdeckt, noch nichts zu hören', (await page.getByLabel(/verdeckt/).count()) === 1

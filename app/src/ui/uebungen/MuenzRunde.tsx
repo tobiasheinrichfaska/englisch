@@ -6,6 +6,7 @@ import { schritt as weiter, sprecher } from '../../logic/uebungen/runde';
 import type { MuenzLevel, PreisAufgabe } from '../../logic/uebungen/typen';
 import { KlingtFalsch } from '../meldungen/KlingtFalsch';
 import { LevelWahl } from './LevelWahl';
+import { NeuAnfangen } from './NeuAnfangen';
 import { FARBE, hauptknopf, knopf } from './stil';
 
 /** How far a finger may move and still count as a tap (px). */
@@ -315,9 +316,7 @@ export function MuenzRunde({
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
       <span style={{ display: 'flex', gap: 10, alignItems: 'center', color: FARBE.leise, fontSize: 16 }}>
         {mehrLevel && index >= 0 && (
-          <button type="button" onClick={() => gehe(-1)} style={{ ...knopf, padding: '6px 12px', fontSize: 15, minHeight: 44 }}>
-            Level {levelNr + 1}
-          </button>
+          <NeuAnfangen levelNr={levelNr} index={index} onNeu={() => gehe(-1)} />
         )}
         {aufgabe ? `${index + 1} von ${aufgaben.length}` : ''}
       </span>

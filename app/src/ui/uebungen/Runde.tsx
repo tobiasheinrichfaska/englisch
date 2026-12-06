@@ -19,6 +19,7 @@ import type { Karte, RundenLevel, Token } from '../../logic/uebungen/typen';
 import { anhalten, vorlesen, vorlesenFehler, type VorlesErgebnis } from '../../io/vorlesen';
 import { GespraechVerlauf } from './GespraechVerlauf';
 import { LevelWahl } from './LevelWahl';
+import { NeuAnfangen } from './NeuAnfangen';
 import { Satz } from './Satz';
 import { WahlKarte } from './WahlKarte';
 import { FARBE, hauptknopf, knopf } from './stil';
@@ -151,9 +152,7 @@ export function Runde({
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
       <span style={{ display: 'flex', gap: 10, alignItems: 'center', color: FARBE.leise, fontSize: 16 }}>
         {mehrLevel && index >= 0 && (
-          <button type="button" onClick={vonVorn} style={{ ...knopf, padding: '6px 12px', fontSize: 15, minHeight: 44 }}>
-            Level {levelNr + 1}
-          </button>
+          <NeuAnfangen levelNr={levelNr} index={index} beruehrt={wahlen.length > 0 || staende.size > 0} onNeu={vonVorn} />
         )}
         {aktuell && !geschichte ? `${index + 1} von ${schritte.length}` : ''}
       </span>
