@@ -99,11 +99,19 @@ function Uebungen({ daten }: { daten: AppDaten }) {
   const aufgabe = u ? `${u.aufgabe}:${u.id}:${u.level}:${u.seed}` : undefined;
   const inRunde = !!(sitzung?.stand && u && imAuftrag(sitzung.stand, sitzung.ich) && aufgabe !== verlassen && !(netz?.ausUebung && sitzung.rolle === 'gastgeber'));
   const wieder = !inRunde && !meldungen && !sitzung && !!ausweis && !netz;
-  const netzZu = () => {
-    // The invitation is used up: a reload must not answer it again.
-    window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    setNetz(null);
-  };
+  const netzZu = () => setNetz(null);
+  // The invitation is used up once the Netz page is gone: a reload must not answer it again. The hash is taken
+  // off the entry the user ends on, not only the current one — closing the page goes back to the entry below,
+  // which still holds it (checked on every popstate while the page is closed).
+  useEffect(() => {
+    if (netz) return undefined;
+    const abraeumen = () => {
+      if (window.location.hash) window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    };
+    abraeumen();
+    window.addEventListener('popstate', abraeumen);
+    return () => window.removeEventListener('popstate', abraeumen);
+  }, [netz]);
   // The system's back on a full page: the same as its „Zurück“; in a running round and on the rejoin page it
   // does nothing (it must neither end the lesson nor drop the connection).
   const seite = seiteVon({ inRunde, meldungen, netz: !!netz, wieder });

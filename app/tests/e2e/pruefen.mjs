@@ -1093,6 +1093,37 @@ async function tonBeitritt(engine, pruefe) {
   await browser.close();
 }
 
+/**
+ * An invitation link used up by „Zurück zum Rad“ must leave no #fragment on the entry the user ends on (a
+ * reload would open the used-up invitation again), and opening and closing must not grow the history.
+ */
+async function einladungVerbraucht(engine, pruefe) {
+  const browser = await playwright[engine].launch();
+  const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
+  const { page } = await seiteMitTon(context);
+  await page.goto(`${NETZ_SEITE}#s=AAAAAAAA`);
+  const zurueck = page.getByRole('button', { name: /Zurück zum Rad/ });
+  await zurueck.waitFor({ timeout: 10000 });
+  const laenge = await page.evaluate(() => history.length);
+  await zurueck.click();
+  await page.getByRole('button', { name: 'Per QR aufnehmen' }).waitFor({ timeout: 10000 });
+  await page.waitForTimeout(500);
+  const hash = await page.evaluate(() => location.hash);
+  pruefe('Einladungslink verbraucht: nach „Zurück zum Rad“ steht kein #s=… mehr in der Adresse', hash === '', hash);
+  await page.reload();
+  const rad = await page.getByRole('button', { name: 'Per QR aufnehmen' }).waitFor({ timeout: 10000 }).then(() => true, () => false);
+  pruefe('Einladungslink verbraucht: nach dem Neuladen zeigt die Seite das Rad', rad);
+  for (let i = 0; i < 5; i += 1) {
+    await page.getByRole('button', { name: 'Per QR aufnehmen' }).click();
+    await page.getByRole('button', { name: /Zurück zum Rad/ }).click();
+    await page.getByRole('button', { name: 'Per QR aufnehmen' }).waitFor({ timeout: 10000 });
+    await page.waitForTimeout(300);
+  }
+  const danach = await page.evaluate(() => history.length);
+  pruefe('Fünfmal Netz-Seite öffnen und schließen: der Verlauf wächst nicht', danach <= laenge, `${laenge} → ${danach}`);
+  await browser.close();
+}
+
 for (const engine of engines) {
   const zeilen = [];
   const pruefe = (titel, ok, info = '') => {
@@ -1103,6 +1134,7 @@ for (const engine of engines) {
     await uebungen(engine, pruefe);
     await verbindung(engine, pruefe);
     await tonBeitritt(engine, pruefe);
+    await einladungVerbraucht(engine, pruefe);
   } catch (e) {
     pruefe('Lauf ohne Abbruch', false, abbruch(e));
   }
