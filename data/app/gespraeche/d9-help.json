@@ -57,7 +57,8 @@
           "ziel": "a1"
         },
         {
-          "text": "Thank=Danke you.=dir. Bye!=Tschüss!"
+          "text": "Where=Wo is=ist the=der market,=Markt, please?=bitte?",
+          "ziel": "a3"
         }
       ]
     },

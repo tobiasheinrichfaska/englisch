@@ -40,3 +40,36 @@ def test_no_known_wrong_gloss_pattern_in_data():
                 if muster.search(text):
                     treffer.append(f"{path.relative_to(DATA)}: {name}: {text}")
     assert not treffer, "\n".join(treffer)
+
+
+# Object "it" must take the gender of its referent (never a blanket "es").
+GENUS_ANTWORT = {"m": {"ihn", "ihm"}, "f": {"sie", "ihr"}, "n": {"es", "ihm"}}
+ERKLAEREN_GENUS = {
+    "Banane": "f", "Zoo": "m", "Fußball": "m", "Stuhl": "m", "Baum": "m", "Schnee": "m", "Mond": "m",
+    "Kuchen": "m", "Schokolade": "f", "Musik": "f", "Sirene": "f", "Fluss": "m", "Gurke": "f", "Orange": "f",
+}
+# "it" that is not the first word of the sentence (object of a verb or preposition).
+ES_OBJEKT = re.compile(r"\S\s+it[.,!?]?=([^\s.,!?]+)")
+
+
+def test_erklaeren_object_it_follows_the_referent_gender():
+    karten = json.loads((DATA / "app" / "erklaeren.json").read_text(encoding="utf-8"))["karten"]
+    treffer = []
+    for karte in karten:
+        genus = ERKLAEREN_GENUS.get(karte["de"])
+        for satz in karte["saetze"] if genus else []:
+            for m in ES_OBJEKT.finditer(satz):
+                if m.group(1) not in GENUS_ANTWORT[genus]:
+                    treffer.append(f"{karte['de']}: {satz}")
+    assert not treffer, "\n".join(treffer)
+
+
+def test_story_object_it_glosses():
+    # g6: only the ball (ihn) and the cap (sie) are caught or thrown; g7: ball ihn, box ihr; g8: desk darunter.
+    ordner = DATA / "app" / "geschichten"
+    g6 = (ordner / "g6-the-new-boy.json").read_text(encoding="utf-8")
+    assert "catches=fängt it.=es" not in g6 and "throws=wirft it=es" not in g6
+    g7 = (ordner / "g7-robot-in-the-class.json").read_text(encoding="utf-8")
+    assert "in=in it?=es?" not in g7 and "catches=fängt it.=es" not in g7
+    g8 = (ordner / "g8-dragon-in-the-park.json").read_text(encoding="utf-8")
+    assert "under=unter it!=es!" not in g8

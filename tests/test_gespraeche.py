@@ -1,0 +1,44 @@
+"""Every reachable path of a conversation must make sense (audit findings must not come back)."""
+
+import json
+from pathlib import Path
+
+ORDNER = Path(__file__).parent.parent / "data" / "app" / "gespraeche"
+
+
+def laden(name):
+    daten = json.loads((ORDNER / f"{name}.json").read_text(encoding="utf-8"))
+    return daten["start"], {s["id"]: s for s in daten["schritte"]}
+
+
+def pfade(name):
+    """Yield every path from the start as a list of (step id, option text); loops are cut."""
+    start, schritte = laden(name)
+
+    def gehe(sid, bisher):
+        for opt in schritte[sid]["optionen"]:
+            weg = bisher + [(sid, opt["text"])]
+            if opt.get("ziel") and opt["ziel"] not in {s for s, _ in weg}:
+                yield from gehe(opt["ziel"], weg)
+            else:
+                yield weg
+
+    yield from gehe(start, [])
+
+
+def test_bring_a_ball_only_after_football():
+    for name in ("d5-plans", "d6-weekend"):
+        for weg in pfade(name):
+            for i, (sid, text) in enumerate(weg):
+                if "Bring=Bring a=einen ball" in text:
+                    davor = " ".join(t for _, t in weg[:i])
+                    assert "ootball" in davor, f"{name}: {[s for s, _ in weg]}"
+
+
+def test_help_conversation_thanks_only_after_help_was_given():
+    geholfen = {"a1", "a3", "a4", "a5"}
+    for weg in pfade("d9-help"):
+        ids = [s for s, _ in weg]
+        for i, (sid, text) in enumerate(weg):
+            if text.startswith("Thank"):
+                assert geholfen & set(ids[:i]), f"{ids}"

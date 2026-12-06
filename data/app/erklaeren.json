@@ -143,10 +143,10 @@
       "de": "Banane",
       "bild": "🍌",
       "saetze": [
-        "You=Du can=kannst eat=essen it.=es.",
+        "You=Du can=kannst eat=essen it.=sie.",
         "It=Es is=ist sweet.=süß.",
         "It=Es is=ist long=lang and=und yellow.=gelb.",
-        "Monkeys=Affen like=mögen it.=es."
+        "Monkeys=Affen like=mögen it.=sie."
       ],
       "hilfen": [
         { "en": "yellow", "de": "gelb" },
@@ -258,7 +258,7 @@
         "It=Es is=ist a=ein big=großer park.=Park.",
         "You=Du go=gehst there=dort with=mit your=deiner family.=Familie.",
         "You=Du see=siehst many=viele animals=Tiere there.=dort.",
-        "Lions=Löwen and=und monkeys=Affen live=leben in=in it.=es."
+        "Lions=Löwen and=und monkeys=Affen live=leben in=in it.=ihm."
       ],
       "hilfen": [
         { "en": "animals", "de": "Tiere" },
@@ -351,7 +351,7 @@
       "bild": "⚽",
       "saetze": [
         "It=Es is=ist a=ein sport.=Sport.",
-        "You=Du play=spielst it=es with=mit a=einem ball.=Ball.",
+        "You=Du play=spielst it=ihn with=mit a=einem ball.=Ball.",
         "A=Eine team=Mannschaft has=hat eleven=elf players.=Spieler.",
         "You=Du kick=trittst the=den ball.=Ball."
       ],
@@ -695,7 +695,7 @@
       "de": "Stuhl",
       "bild": "🪑",
       "saetze": [
-        "You=Du sit=sitzt on=auf it.=es.",
+        "You=Du sit=sitzt on=auf it.=ihm.",
         "It=Es has=hat four=vier legs.=Beine.",
         "It=Es is=ist at=an the=dem table.=Tisch.",
         "It=Es is=ist in=in the=der kitchen.=Küche."
@@ -721,7 +721,7 @@
         "It=Es is=ist big=groß and=und green.=grün.",
         "It=Es has=hat many=viele leaves.=Blätter.",
         "It=Es is=ist in=in the=dem forest.=Wald.",
-        "Apples=Äpfel grow=wachsen on=an it.=es."
+        "Apples=Äpfel grow=wachsen on=an it.=ihm."
       ],
       "hilfen": [
         { "en": "leaves", "de": "Blätter" },
@@ -744,7 +744,7 @@
         "It=Es is=ist white=weiß and=und cold.=kalt.",
         "It=Es comes=kommt in=im winter.=Winter.",
         "It=Es falls=fällt from=von the=dem sky.=Himmel.",
-        "Children=Kinder play=spielen in=in it.=es."
+        "Children=Kinder play=spielen in=in it.=ihm."
       ],
       "hilfen": [
         { "en": "winter", "de": "Winter" },
@@ -765,7 +765,7 @@
       "bild": "🌙",
       "saetze": [
         "It=Es is=ist in=in the=dem sky.=Himmel.",
-        "You=Du see=siehst it=es at_night.=nachts.",
+        "You=Du see=siehst it=ihn at_night.=nachts.",
         "It=Es is=ist white=weiß and=und round.=rund.",
         "It=Es is=ist not=nicht the=die sun.=Sonne."
       ],
@@ -788,8 +788,8 @@
       "bild": "🍰",
       "saetze": [
         "It=Es is=ist sweet=süß and=und yummy.=lecker.",
-        "You=Du eat=isst it=es on=an your=deinem birthday.=Geburtstag.",
-        "Grandma=Oma makes=macht it.=es.",
+        "You=Du eat=isst it=ihn on=an your=deinem birthday.=Geburtstag.",
+        "Grandma=Oma makes=macht it.=ihn.",
         "It=Es has=hat sugar=Zucker and=und eggs.=Eier."
       ],
       "hilfen": [
@@ -811,8 +811,8 @@
       "bild": "🍫",
       "saetze": [
         "It=Es is=ist brown=braun and=und sweet.=süß.",
-        "Many=Viele children=Kinder like=mögen it.=es.",
-        "You=Du get=bekommst it=es at=an Easter.=Ostern.",
+        "Many=Viele children=Kinder like=mögen it.=sie.",
+        "You=Du get=bekommst it=sie at=an Easter.=Ostern.",
         "It=Es is=ist bad=schlecht for=für your=deine teeth.=Zähne."
       ],
       "hilfen": [
@@ -925,7 +925,7 @@
       "de": "Musik",
       "bild": "🎵",
       "saetze": [
-        "You=Du hear=hörst it=es with=mit your=deinen ears.=Ohren.",
+        "You=Du hear=hörst it=sie with=mit your=deinen ears.=Ohren.",
         "It=Es can=kann be=sein loud=laut or=oder quiet.=leise.",
         "You=Du can=kannst sing=singen or=oder dance=tanzen to=zu it.=ihr.",
         "A=Eine band=Band makes=macht it.=sie."
