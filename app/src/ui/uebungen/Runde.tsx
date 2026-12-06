@@ -116,6 +116,7 @@ export function Runde({
 }) {
   // -1 = the start (levels, title, who begins); schritte.length = the end.
   const [index, setIndex] = useState(-1);
+  const [hoeren, setHoeren] = useState(true); // listening mode of the conversation, kept from step to step
   const [wahlen, setWahlen] = useState<readonly number[]>([]);
   const [staende, setStaende] = useState<ReadonlyMap<number, KartenStand>>(new Map());
   const [meldung, setMeldung] = useState<string | undefined>(vorlesenFehler());
@@ -255,6 +256,8 @@ export function Runde({
         <WahlKarte
           key={index}
           nurHoeren={level.art === 'geschichte' && !!level.rollen}
+          hoerenStart={hoeren}
+          onHoeren={setHoeren}
           wahl={aktuell.wahl}
           gewaehlt={aktuell.gewaehlt}
           onWaehlen={(option) => {

@@ -208,23 +208,35 @@ def geschichte_daten(story: dict, verdecken: str | None = None) -> dict:
     return {"art": "geschichte", "titel": titel, "start": story["start"], "szenen": aus}
 
 
-MAX_BILDER = 3
+MAX_BILDER = 4
+RICHTUNGSBILDER = ("⬅️", "➡️")  # left and right always stay: in a directions dialogue they are the point
 
 
 def antwort_bild(option: dict, bilder: dict | None) -> str:
-    """The picture of a conversation option: its own `bild`, else the first (up to three, no repeats) pictures of the
-    English words that data/app/bilder.json knows, in the order they are said. Empty when nothing is known."""
+    """The picture of a conversation option: its own `bild`, else the first (up to four, no repeats) pictures of the
+    English words that data/app/bilder.json knows, in the order they are said; over the limit the last ones go
+    first, but never a left or right arrow. A key of two or three words
+    („see you“, „no problem“) wins over its single words. Empty when nothing is known."""
     if _text(option.get("bild")):
         return option["bild"]
     if not bilder:
         return ""
+    woerter = [w for t in parse_decoded(option["text"]) for w in re.findall(r"[a-z']+", t.en.lower())]
     gefunden: list[str] = []
-    for t in parse_decoded(option["text"]):
-        for wort in re.findall(r"[a-z']+", t.en.lower()):
-            bild = bilder.get(wort)
-            if bild and bild not in gefunden:
-                gefunden.append(bild)
-    return " ".join(gefunden[:MAX_BILDER])
+    i = 0
+    while i < len(woerter):
+        for laenge in (3, 2, 1):
+            bild = bilder.get(" ".join(woerter[i:i + laenge]))
+            if bild and len(woerter[i:i + laenge]) == laenge:
+                if bild not in gefunden:
+                    gefunden.append(bild)
+                i += laenge
+                break
+        else:
+            i += 1
+    while len(gefunden) > MAX_BILDER:
+        gefunden.pop(next(k for k in range(len(gefunden) - 1, -1, -1) if gefunden[k] not in RICHTUNGSBILDER))
+    return " ".join(gefunden)
 
 
 def gespraech_daten(gespraech: dict, bilder: dict | None = None) -> dict:
@@ -577,12 +589,6 @@ def _validate_gespraech(g, wo: str, bilder: dict | None = None) -> list[str]:
                 errors.append(f"{swo}, option {k}: 'bild' is a text")
     if errors:
         return errors
-    if bilder is not None:
-        for sid, schritt in ids.items():
-            for k, o in enumerate(schritt["optionen"], 1):
-                if not antwort_bild(o, bilder):
-                    errors.append(f"{wo}, step '{sid}', option {k}: no picture — give the option a 'bild' or add its "
-                                  f"words to data/app/bilder.json")
     if errors:
         return errors
     if g.get("start") not in ids:
@@ -613,6 +619,17 @@ def _validate_gespraech(g, wo: str, bilder: dict | None = None) -> list[str]:
 
     gehe(g["start"], ())
     errors += [f"{wo}: step '{sid}' cannot be reached from the start" for sid in ids if sid not in erreicht]
+    if bilder is not None:
+        for sid, schritt in ids.items():
+            for k, o in enumerate(schritt["optionen"], 1):
+                if not antwort_bild(o, bilder):
+                    errors.append(f"{wo}, step '{sid}', option {k}: no picture — give the option a 'bild' or add its "
+                                  f"words to data/app/bilder.json")
+        for sid, schritt in ids.items():
+            bilder_schritt = [antwort_bild(o, bilder) for o in schritt["optionen"]]
+            if len(set(bilder_schritt)) < len(bilder_schritt):
+                errors.append(f"{wo}, step '{sid}': two options have the same picture — a child who cannot read "
+                              f"could not tell them apart; give one a 'bild' or add words to data/app/bilder.json")
     return errors
 
 
@@ -625,12 +642,20 @@ def _validate_anzahl(stufe: dict, wo: str, pflicht: bool, bis: int = 100) -> lis
     return []
 
 
+# Words whose picture cannot show the word (no thing, no action): the three-period lesson works with pictures only,
+# so a child could not find „the“ or „is“ by seeing. They stay in the vocabulary cards, not in this lesson.
+FUNKTIONSWOERTER = frozenset({"a", "am", "and", "are", "can", "in", "is", "it", "not", "on", "the", "this", "what",
+                              "where"})
+
+
 def dreistufenwoerter(sets: list[str], vocab: dict) -> list[dict]:
     """The words of vocabulary sets for the three-period lesson: picture, English, German and what is said
     (the very text of the vocabulary cards, so the MP3 files are the same)."""
     woerter = []
     for set_id in sets:
         for item in vocab[set_id]["items"]:
+            if item["en"].lower() in FUNKTIONSWOERTER:
+                continue
             karte = vokabelkarte(item)
             woerter.append({"en": item["en"], "de": item["de"], "bild": karte["bild"],
                             "sprechen": karte["zeilen"][0]["sprechen"]})
@@ -650,7 +675,7 @@ def _validate_dreistufen(stufe: dict, wo: str, vocab: dict) -> list[str]:
         errors.append(f"{wo}: 'anzahl' is 3, 6, 9 … 30 (groups of three words)")
     elif all(isinstance(vocab[x].get("items"), list) and vocab[x]["items"]
              and all(isinstance(i, dict) for i in vocab[x]["items"]) for x in sets) \
-            and sum(len(vocab[x]["items"]) for x in sets) < anzahl:  # a broken set is reported with the vocabulary
+            and sum(1 for x in sets for i in vocab[x]["items"] if i.get("en", "").lower() not in FUNKTIONSWOERTER) < anzahl:  # a broken set is reported with the vocabulary
         errors.append(f"{wo}: the sets have fewer than {anzahl} words")
     return errors
 

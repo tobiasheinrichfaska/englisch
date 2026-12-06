@@ -29,7 +29,22 @@ const kleinerKnopf: CSSProperties = { ...knopf, padding: '6px 12px', fontSize: 1
 /** „🔊 Für alle“ stays as the teacher left it, from card to card (this page only). */
 let fuerAlleGemerkt = false;
 
-function Schritt({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung; level: RundenLevel; ich: string }) {
+function Schritt({
+  stand,
+  u,
+  level,
+  ich,
+  hoeren,
+  onHoeren,
+}: {
+  stand: Stand;
+  u: LaufendeUebung;
+  level: RundenLevel;
+  ich: string;
+  /** Listening mode of this device; lives in the parent because every card and choice makes a new Schritt. */
+  hoeren: boolean;
+  onHoeren: (hoeren: boolean) => void;
+}) {
   const { anfragen, fuerAlle } = useStunde();
   const schritte = useMemo(() => rundenSchritte(level, u.seed, u.wahlen), [level, u.seed, u.wahlen]);
   const schritt = schritte[u.karte];
@@ -103,6 +118,8 @@ function Schritt({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung; le
         <WahlKarte
           key={`${u.aufgabe}-${u.karte}`}
           nurHoeren={level.art === 'geschichte' && !!level.rollen}
+          hoerenStart={hoeren}
+          onHoeren={onHoeren}
           wahl={schritt.wahl}
           gewaehlt={schritt.gewaehlt}
           waehlbar={meinZug || gastgeber}
@@ -129,6 +146,7 @@ function Schritt({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung; le
 export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDaten; onAufnehmen: () => void; onFertig: () => void }) {
   const { sitzung, beenden, beendenGesperrt, starten, meldung, verbunden, ansicht, ansehen } = useStunde();
   const [weitere, setWeitere] = useState(false);
+  const [hoeren, setHoeren] = useState(true);
   const stand = sitzung?.stand;
   const gastgeber = !!sitzung && !!stand && istGastgeber(stand, sitzung.ich);
   const u = !sitzung || !stand ? undefined : gastgeber ? (stand.aufgaben.find((a) => a.aufgabe === ansicht) ?? stand.aufgaben[0]) : aufgabeVon(stand, sitzung.ich);
@@ -255,7 +273,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
                     : `${platz.kind.name} ${level.verb}`
                   : 'Niemand sitzt an einem Gerät.'}
             </div>
-            <Schritt key={`${u.aufgabe}:${u.id}:${u.level}:${u.seed}:${u.karte}:${u.wahlen.join(',')}:${leser?.id ?? ''}`} stand={stand} u={u} level={level} ich={ich} />
+            <Schritt key={`${u.aufgabe}:${u.id}:${u.level}:${u.seed}:${u.karte}:${u.wahlen.join(',')}:${leser?.id ?? ''}`} stand={stand} u={u} level={level} ich={ich} hoeren={hoeren} onHoeren={setHoeren} />
             {gastgeber && <Steuerung stand={stand} u={u} verb={level.verb} />}
             <div style={{ flex: 1 }} />
             <Fuss key={`${u.aufgabe}:${u.seed}:${u.karte}:${u.wahlen.join(',')}:${leser?.id ?? ''}`} stand={stand} u={u} level={level} ich={ich} />

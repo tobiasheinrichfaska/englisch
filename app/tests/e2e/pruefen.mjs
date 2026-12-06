@@ -256,6 +256,8 @@ async function uebungen(engine, pruefe) {
   pruefe('Gespräch: „📖 Text zeigen“ zeigt die Sätze, „👂 Nur hören“ verdeckt sie wieder',
     (await page.getByRole('button', { name: 'Text zeigen', exact: true }).count()) === 0 && (await page.getByRole('button', { name: '👂 Nur hören' }).count()) === 1);
   await page.getByRole('button', { name: '👂 Nur hören' }).click();
+  await page.getByRole('button', { name: '📖 Text zeigen' }).click(); // the sentences stay shown from here on
+  let textBleibt;
   let verlauf = false;
   let dranSichtbar = true;
   for (let i = 0; i < 15 && !(await page.getByText('Geschafft! 🎉').isVisible()); i += 1) {
@@ -264,6 +266,10 @@ async function uebungen(engine, pruefe) {
     verlauf ||= await page.getByLabel('Gespräch bisher').isVisible();
     // The next step or the end must show before the loop looks again (else a slow run can hang here).
     await page.getByRole('button', { name: /^A sagen$/ }).or(page.getByText('Geschafft! 🎉')).first().waitFor({ timeout: 10000 });
+    if (textBleibt === undefined && !(await page.getByText('Geschafft! 🎉').isVisible())) {
+      textBleibt = (await page.getByRole('button', { name: 'Text zeigen', exact: true }).count()) === 0
+        && (await page.getByRole('button', { name: '👂 Nur hören' }).count()) === 1;
+    }
     // Who speaks stands at the bottom and comes into sight on every step, also as the bubbles grow.
     if (!(await page.getByText('Geschafft! 🎉').isVisible())) {
       dranSichtbar &&= await page
@@ -279,6 +285,7 @@ async function uebungen(engine, pruefe) {
         .then(() => true, () => false);
     }
   }
+  pruefe('Gespräch: wer „Text zeigen“ gewählt hat, behält die Sätze im nächsten Schritt', textBleibt === true);
   pruefe('Gespräch: Sprechblasen und Ende', verlauf && (await page.getByText('Geschafft! 🎉').isVisible()));
   pruefe('Gespräch: wer dran ist, steht unten über „Weiter“ – beide immer zu sehen', dranSichtbar);
   await zurueck();
@@ -307,7 +314,17 @@ async function uebungen(engine, pruefe) {
   pruefe('Preise: ein kurzes Antippen legt auch eine Münze (wer nicht ziehen kann)', await page.getByText('Auf dem Tablett: £2.00').isVisible());
   await page.getByRole('button', { name: 'Leeren' }).click();
   pruefe('Preise: Leeren räumt das Tablett', await page.getByText('Auf dem Tablett: 0p').isVisible());
-  let richtig = false;
+  await pfund.click({ button: 'right' });
+  pruefe('Preise: ein Rechtsklick legt keine Münze', await page.getByText('Auf dem Tablett: 0p').isVisible());
+  await pfund.click();
+  await page.getByRole('button', { name: 'Prüfen' }).click();
+  const hinweisText = page.getByText(/Noch nicht genug|Das ist zu viel/);
+  const hinweisDa = await hinweisText.isVisible();
+  if (hinweisDa) {
+    await page.getByRole('button', { name: 'Leeren' }).click();
+    pruefe('Preise: „Leeren“ löscht auch den Hinweis „zu viel / nicht genug“', !(await hinweisText.isVisible()));
+  }
+  let richtig = !hinweisDa && (await page.getByText(/^Richtig! 🎉/).isVisible());
   for (let i = 0; i < 11 && !richtig; i += 1) {
     await pfund.click();
     await page.getByRole('button', { name: 'Prüfen' }).click();
@@ -806,11 +823,15 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
   // A few lines of the conversation on a lower screen (a phone, an iPad held across): the bubbles grow past the
   // bottom, the name of who is dran stays there, in sight.
   for (const seite of [ipad2, gastgeber]) await seite.setViewportSize({ width: 820, height: 640 });
+  await ipad2.getByRole('button', { name: '📖 Text zeigen' }).click();
   for (let i = 0; i < 5 && (await ipad2.getByRole('button', { name: /^A sagen$/ }).count()) > 0; i += 1) {
     await ipad2.getByRole('button', { name: /^A sagen$/ }).click();
     await ipad2.getByRole('button', { name: /^(Weiter ▶|Fertig ✓)$/ }).click();
     await ipad2.getByRole('button', { name: /^A sagen$/ }).or(ipad2.getByText('Geschafft! 🎉')).first().waitFor({ timeout: 5000 });
   }
+  pruefe('Gespräch (gemeinsame Runde): „Text zeigen“ gilt auf diesem iPad auch für die nächsten Schritte',
+    (await ipad2.getByRole('button', { name: 'Text zeigen', exact: true }).count()) === 0
+    && (await ipad2.getByRole('button', { name: '👂 Nur hören' }).count()) === 1);
   const unten = await werDranImBild(ipad2);
   const untenHost = await werDranImBild(gastgeber);
   pruefe('Gespräch: „Jetzt spricht: …“ steht unten im Bild, auch wenn die Seite länger ist – auf dem iPad und am Lehrergerät',
