@@ -383,15 +383,19 @@ describe('Namen eines iPads (it brings its stored names; the host takes them ove
     expect(namen(kinderAn(t, 'tisch2'))).toEqual(['Kind 4']);
   });
 
-  it('names no longer in the list leave the iPad — they stay in the lesson, without a device', () => {
+  it('names no longer in the list leave the iPad and, in no task, the lesson (no orphan after a rename)', () => {
     const s = beispiel();
     const t = ok(namenAmGeraet(s, A.id, ['Mia']));
     expect(namen(kinderAn(t, A.id))).toEqual(['Mia']);
-    expect(namen(ohneGeraet(t))).toEqual(['Ben', 'Lea']);
+    expect(namen(ohneGeraet(t))).toEqual(['Lea']);
+    expect(namen(t.kinder)).toEqual(['Mia', 'Tom', 'Lea']);
+    const umbenannt = ok(namenAmGeraet(s, A.id, ['Mia', 'Bo']));
+    expect(namen(umbenannt.kinder)).toEqual(['Mia', 'Tom', 'Lea', 'Bo']);
     expect(t.version).toBe(s.version + 1);
     const leer = ok(namenAmGeraet(s, A.id, []));
     expect(kinderAn(leer, A.id)).toEqual([]);
-    expect(leer.kinder).toEqual(s.kinder);
+    expect(namen(leer.kinder)).not.toContain('Mia');
+    expect(namen(leer.kinder)).not.toContain('Ben');
   });
 
   it('never at the teacher’s device or an unknown one; a name that breaks the rules refuses the whole list', () => {
@@ -806,7 +810,7 @@ describe('anwenden (on the host)', () => {
     const t = ok(anwenden(s, { typ: 'namen', namen: ['Mia', 'Ida'] }, A.id));
     expect(namen(kinderAn(t, A.id))).toEqual(['Mia', 'Ida']);
     expect(namen(kinderAn(t, B.id))).toEqual(['Tom']);
-    expect(namen(ohneGeraet(t))).toEqual(['Ben', 'Lea']);
+    expect(namen(ohneGeraet(t))).toEqual(['Lea']);
     expect(nein(anwenden(s, { typ: 'namen', namen: ['Ida'] }, H.id))).toBe(AM_LEHRERGERAET);
   });
 
@@ -1203,7 +1207,7 @@ describe('Zufällige Abläufe (invariants)', () => {
     expect(namensListen).toBeGreaterThan(30);
     expect(gestartetZaehler).toBeGreaterThan(20);
     expect(parallel).toBeGreaterThan(100);
-    expect(geschnappt).toBeGreaterThan(1);
+    expect(geschnappt).toBeGreaterThan(0); // the fixed seed grabs once or twice; a name list now drops task-less children
     expect(zuSpaet).toBeGreaterThan(10);
     expect(vergeben).toBeGreaterThan(30);
   });
