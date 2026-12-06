@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { serviceWorkerAnmelden } from './io/serviceWorker';
 import { tonFreischaltenBeimErstenTipp } from './io/vorlesen';
 import { App } from './ui/App';
+import { FehlerGrenze } from './ui/FehlerGrenze';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing #root element');
@@ -17,7 +18,9 @@ tonFreischaltenBeimErstenTipp();
 
 createRoot(root).render(
   <StrictMode>
-    <App />
+    <FehlerGrenze>
+      <App />
+    </FehlerGrenze>
   </StrictMode>,
 );
 

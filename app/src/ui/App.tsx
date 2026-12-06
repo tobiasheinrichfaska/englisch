@@ -4,10 +4,12 @@ import { namenLaden, namenSpeichern } from '../io/namen';
 import { ausFragment } from '../logic/netz/einladung';
 import { aufgabeVon, imAuftrag, kinderAn } from '../logic/stunde/stunde';
 import { baumAus, uebungMitId } from '../logic/uebungen/menue';
+import { seiteVon, zurueckAuf } from '../logic/navigation/zurueckSeite';
 import { namenNachgefuehrt } from '../logic/uebungen/runde';
 import { datenLesen, type AppDaten } from '../logic/uebungen/typen';
 import { MeldungenSeite } from './meldungen/MeldungenSeite';
 import { ReibNavi } from './navigation/ReibNavi';
+import { useZurueckGeste } from './navigation/useZurueckGeste';
 import { NetzSeite } from './netz/NetzSeite';
 import { GemeinsameRunde } from './stunde/GemeinsameRunde';
 import { StundeAnbieter } from './stunde/StundeKontext';
@@ -95,7 +97,22 @@ function Uebungen({ daten }: { daten: AppDaten }) {
   // Several tasks run side by side: an iPad shows its own, the host steers all of them.
   const u = sitzung?.stand && (sitzung.rolle === 'gastgeber' ? sitzung.stand.aufgaben[0] : aufgabeVon(sitzung.stand, sitzung.ich));
   const aufgabe = u ? `${u.aufgabe}:${u.id}:${u.level}:${u.seed}` : undefined;
-  if (sitzung?.stand && u && imAuftrag(sitzung.stand, sitzung.ich) && aufgabe !== verlassen && !(netz?.ausUebung && sitzung.rolle === 'gastgeber')) {
+  const inRunde = !!(sitzung?.stand && u && imAuftrag(sitzung.stand, sitzung.ich) && aufgabe !== verlassen && !(netz?.ausUebung && sitzung.rolle === 'gastgeber'));
+  const wieder = !inRunde && !meldungen && !sitzung && !!ausweis && !netz;
+  const netzZu = () => {
+    // The invitation is used up: a reload must not answer it again.
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    setNetz(null);
+  };
+  // The system's back on a full page: the same as its „Zurück“; in a running round and on the rejoin page it
+  // does nothing (it must neither end the lesson nor drop the connection).
+  const seite = seiteVon({ inRunde, meldungen, netz: !!netz, wieder });
+  useZurueckGeste(seite, () => {
+    if (!seite || zurueckAuf(seite) === 'bleiben') return false;
+    if (seite === 'meldungen') setMeldungen(false);
+    else netzZu();
+  });
+  if (inRunde) {
     return (
       <GemeinsameRunde
         daten={daten}
@@ -106,7 +123,7 @@ function Uebungen({ daten }: { daten: AppDaten }) {
   }
   if (meldungen) return <MeldungenSeite onZurueck={() => setMeldungen(false)} />;
   // An iPad out of its lesson (reload, connection ended) asks first whether it joins again.
-  if (!sitzung && ausweis && !netz) return <WiederBeitreten onScannen={() => setNetz({})} />;
+  if (wieder) return <WiederBeitreten onScannen={() => setNetz({})} />;
   if (netz) {
     return (
       <NetzSeite
@@ -116,11 +133,7 @@ function Uebungen({ daten }: { daten: AppDaten }) {
         // A task started from the page opened out of another task: its view takes over, and „Einladen“ is
         // there again once the task ends.
         onGestartet={() => setNetz((alt) => (alt?.ausUebung ? {} : alt))}
-        onZurueck={() => {
-          // The invitation is used up: a reload must not answer it again.
-          window.history.replaceState(null, '', window.location.pathname + window.location.search);
-          setNetz(null);
-        }}
+        onZurueck={netzZu}
       />
     );
   }

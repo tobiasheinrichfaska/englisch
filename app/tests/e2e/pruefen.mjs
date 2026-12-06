@@ -133,6 +133,12 @@ async function uebungen(engine, pruefe) {
   console.log(`  (MP3 in ${engine}: canPlayType = „${mp3}“${mp3 ? '' : ' – kann hier kein MP3 abspielen; unter Windows Server fehlt dann die Media Foundation'})`);
   pruefe('Rad: vier Bereiche', (await page.getByRole('button', { name: /^(Lesen|Sprechen|Rechnen|Vokabeln)$/ }).count()) === 4);
   pruefe('Rad: „QR aufnehmen“ sichtbar', await page.getByRole('button', { name: 'Per QR aufnehmen' }).isVisible());
+  // The system's back on the page „Gerät aufnehmen“ goes to the wheel, not out of the app.
+  await rad().click();
+  await page.getByRole('button', { name: 'Einladen (Lehrergerät)' }).waitFor({ timeout: 5000 });
+  await page.goBack();
+  pruefe('Zurück-Geste auf der Netz-Seite führt zum Rad, nicht aus der App',
+    await rad().waitFor({ timeout: 5000 }).then(() => true, () => false) && page.url().startsWith(SEITE));
 
   const level = async (n) => {
     await page.getByRole('button', { name: new RegExp(`^Level ${n}:`) }).click();
