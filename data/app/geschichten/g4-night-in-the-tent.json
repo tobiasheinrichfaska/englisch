@@ -5,7 +5,7 @@
     {
       "id": "nacht",
       "zeilen": [
-        { "text": "It=Es is=ist Saturday.=Samstag. Mia=Mia and=und Tom=Tom are=sind at=an Grandpa's=Opas house.=Haus.", "bild": "🏡" },
+        { "text": "It=Es is=ist Saturday.=Samstag. Mia=Mia and=und Tom=Tom are=sind at=in Grandpa's=Opas house.=Haus.", "bild": "🏡" },
         { "text": "It=Es is=ist night.=Nacht. The=Der moon=Mond is=ist big.=groß.", "bild": "🌙" },
         { "text": "Mia=Mia and=und Tom=Tom are=sind in=in a=einem tent.=Zelt. The=Das tent=Zelt is=ist in=in the=dem garden.=Garten.", "bild": "⛺" },
         { "text": "The=Das tent=Zelt is=ist small=klein and=und green.=grün." },

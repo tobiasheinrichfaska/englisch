@@ -5,7 +5,7 @@
     {
       "id": "klasse",
       "zeilen": [
-        { "text": "It=Es is=ist Monday.=Montag. Mia=Mia and=und Tom=Tom are=sind at=an school.=Schule.", "bild": "🏫" },
+        { "text": "It=Es is=ist Monday.=Montag. Mia=Mia and=und Tom=Tom are=sind at=in school.=der_Schule.", "bild": "🏫" },
         { "text": "The=Das classroom=Klassenzimmer is=ist very=sehr quiet.=still.", "bild": "🤫" },
         { "text": "The=Die class=Klasse has=hat a=einen hamster.=Hamster. His=Sein name=Name is=ist Bobo.=Bobo.", "bild": "🐹" },
         { "text": "Bobo=Bobo is=ist small=klein and=und very=sehr fast.=schnell." },
