@@ -562,3 +562,17 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
    Danach: Auf iPad 2 steht rot „Diese Aufgabe passt nicht zur App-Version dieses iPads. Bitte die Seite neu laden.“ mit dem Knopf **„Neu laden“**, keine leere Seite. Der Hinweis wird nicht vorgelesen. Fehlt die Übung auf dem iPad ganz, steht „Diese Übung gibt es auf diesem Gerät nicht – bitte die Seite neu laden.“
 2. Auf iPad 2 **„Neu laden“** tippen.
    Danach: Die aktuelle App wird geladen; iPad 2 kommt ohne Scan wieder in die Stunde (MT-67) und zeigt die Karte.
+
+## MT-84: Name mit unsichtbaren Zeichen und ein abgewähltes Kind herausnehmen
+
+**Voraussetzungen:** MT-31: ein iPad ist mit dem Lehrergerät verbunden, Abschnitt „Geräte und Kinder“ zeigt mindestens ein Kind an diesem iPad.
+
+**Schritte:**
+1. Im Feld „＋ Kind an iPad 1“ einen Namen eintippen, in den ein unsichtbares Zeichen eingefügt ist (zum Beispiel einen Namen aus einem anderen Text kopieren, der ein Leerzeichen ohne Breite enthält), und **„Dazu“** tippen.
+   Danach: Unter dem Abschnitt steht rot **„Im Namen stehen Zeichen, die nicht gehen.“** und es kommt kein Kind dazu.
+2. Einen Namen mit Emoji eintippen, zum Beispiel `👨‍👩‍👧`, und **„Dazu“** tippen.
+   Danach: Das Kind kommt dazu; **nicht offensichtlich:** Emoji aus mehreren Teilen (Familie, Flagge) gehen, nur unsichtbare Zeichen nicht.
+3. Beim zuletzt hinzugefügten Kind den Haken **„macht mit“** wegnehmen und danach bei diesem Kind **„✕“** antippen.
+   Danach: Das Kind ist weg.
+4. Ein neues Kind an dasselbe iPad setzen (zum Beispiel `Neu`).
+   Danach: Das neue Kind hat den Haken und zählt bei „Für … Kindern starten ▶“ mit. **Nicht offensichtlich:** Das herausgenommene Kind hinterlässt keine Abwahl; sonst käme das neue Kind ohne Haken.
