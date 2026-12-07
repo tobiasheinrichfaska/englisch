@@ -98,9 +98,9 @@ export function Rahmen({
               fontSize: 12,
               color: f.leise,
               maxWidth: '45%',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
+              // wraps (never cut off with an ellipsis): the whole text must be readable without hover
+              overflowWrap: 'anywhere',
+              lineHeight: 1.25,
               padding: '0 6px',
             }}
           >

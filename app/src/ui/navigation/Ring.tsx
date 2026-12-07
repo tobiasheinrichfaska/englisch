@@ -2,7 +2,7 @@ import type { KeyboardEvent } from 'react';
 import type { Knoten } from '../../logic/navigation/baum';
 import { keilPfad, type Keil } from '../../logic/navigation/rad';
 import { schriftFuerStrahl, strahlSchrift } from '../../logic/navigation/ring';
-import { OHNE_KASTEN, fokusMarke, type Flaechen } from './farben';
+import { OHNE_KASTEN, fokusMarke, tastaturFokus, type Flaechen } from './farben';
 import { punkt } from './radZeichnung';
 
 /** A page growing out of its piece over the wheel, or shrinking back into it (no name, no taps). */
@@ -46,6 +46,21 @@ export interface Ringstueck {
   readonly bezeichnung?: string;
   /** Keyboard and screen readers open it (pointer taps go through the wheel). */
   readonly waehlen?: () => void;
+  /** Turns the wheel so this piece stands at the contact (keyboard focus on a piece that is clipped by the screen). */
+  readonly zeigen?: () => void;
+}
+
+/** Keyboard focus only (a tap is not): a piece the screen cuts off turns into view, so the focus is seen. */
+function zeigenWennNoetig(el: Element, zeigen: (() => void) | undefined): void {
+  if (zeigen && tastaturFokus(el) && !ganzSichtbar(el)) zeigen();
+}
+
+/** A piece's box lies wholly inside the visible window (a piece cut off by the screen edge is not). */
+function ganzSichtbar(el: Element): boolean {
+  const r = el.getBoundingClientRect();
+  const b = document.documentElement.clientWidth;
+  const h = document.documentElement.clientHeight;
+  return r.top >= 0 && r.left >= 0 && r.bottom <= h && r.right <= b;
 }
 
 /**
@@ -83,7 +98,7 @@ export function Ring({
               role: 'button',
               tabIndex: 0,
               style: OHNE_KASTEN,
-              onFocus: (e: { currentTarget: Element }) => fokusMarke(e.currentTarget, true, f.text),
+              onFocus: (e: { currentTarget: Element }) => { fokusMarke(e.currentTarget, true, f.text); zeigenWennNoetig(e.currentTarget, s.zeigen); },
               onBlur: (e: { currentTarget: Element }) => fokusMarke(e.currentTarget, false, f.text),
               'aria-label': `${s.bezeichnung ?? s.knoten.name}${s.knoten.geplant ? ' (geplant)' : ''}`,
               onKeyDown: (e: KeyboardEvent) => {
