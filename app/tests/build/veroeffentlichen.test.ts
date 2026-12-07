@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { pruefeStand, pruefsumme, veroeffentlichen, type Datei, type Ziel } from '../../src/build/veroeffentlichen.ts';
+import { paketFehler, pruefeStand, pruefsumme, veroeffentlichen, zielFehler, type Datei, type Ziel } from '../../src/build/veroeffentlichen.ts';
 
 const TON = `vorlesen/${'a'.repeat(40)}.mp3`;
 const SEITE = [
@@ -131,6 +131,53 @@ describe('publishing the built app', () => {
   it('fails when the page does not allow the microphone', async () => {
     const b = bunny({}, { policy: 'camera=(self), microphone=()' });
     await expect(veroeffentlichen(build(), ZIEL, b.umgebung)).rejects.toThrow('microphone nicht frei');
+  });
+});
+
+describe('the upload and what it accepts', () => {
+  it('sends the checksum of every file in the Checksum header (upper case)', async () => {
+    const b = bunny();
+    await veroeffentlichen(build(), ZIEL, b.umgebung);
+    const puts = b.anfragen.filter((a) => a.init?.method === 'PUT');
+    expect(puts).toHaveLength(8);
+    for (const a of puts) {
+      const pfad = new URL(a.url).pathname.replace('/zone-x/', '');
+      const datei = build().find((d) => d.pfad === pfad);
+      expect((a.init?.headers as Record<string, string>).Checksum).toBe(pruefsumme(datei?.inhalt ?? bytes('')).toUpperCase());
+    }
+  });
+
+  it('accepts only MP3 files named by a 40-digit hex hash directly in vorlesen/', () => {
+    const mitTon = (ton: string) => paketFehler([...SEITE, ton]);
+    expect(mitTon(TON)).toEqual([]);
+    for (const falsch of [
+      `vorlesen/${'a'.repeat(39)}.mp3`,
+      `vorlesen/${'g'.repeat(40)}.mp3`,
+      `vorlesen/unter/${'a'.repeat(40)}.mp3`,
+      `x/vorlesen/${'a'.repeat(40)}.mp3`,
+      `vorlesen/${'a'.repeat(40)}.mp3.txt`,
+      'vorlesen/name.mp3',
+    ]) {
+      expect(mitTon(falsch).some((f) => f.includes('unerwartete Datei'))).toBe(true);
+    }
+  });
+
+  it('accepts zone and address names of the storage only', () => {
+    expect(zielFehler(ZIEL)).toEqual([]);
+    for (const zone of ['', 'Zone', 'a b', 'a/b', 'zone\n']) {
+      expect(zielFehler({ ...ZIEL, zone })).toHaveLength(1);
+    }
+    for (const adresse of [
+      '',
+      'x.b-cdn.net.evil.example',
+      'evil.example/x.b-cdn.net',
+      'a.b.b-cdn.net',
+      'xb-cdn.net',
+      'x.b-cdn.net/pfad',
+      'https://x.b-cdn.net',
+    ]) {
+      expect(zielFehler({ ...ZIEL, adresse })).toHaveLength(1);
+    }
   });
 });
 

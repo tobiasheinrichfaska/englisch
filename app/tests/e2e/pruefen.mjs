@@ -1692,7 +1692,7 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   await gastgeber.getByRole('button', { name: /^A wählen$/ }).focus();
   await gastgeber.keyboard.press('Enter');
   await gastgeber.getByRole('button', { name: 'A gewählt ✓' }).waitFor({ timeout: 5000 });
-  pruefe('Wahl erscheint auf allen Geräten der Aufgabe', true);
+  pruefe('Wahl: der eigene Knopf des Lehrergeräts zeigt „A gewählt ✓“', true);
   // The device that taps the last „Fertig ✓“ (the iPad of the child on turn, else the teacher's) gets the focus on „Geschafft!“.
   let tipper = gastgeber;
   let anderer = ipad2;
@@ -2383,4 +2383,3 @@ if (geprueft === 0) {
 }
 console.log(fehlgeschlagen === 0 ? 'ALLE PRÜFUNGEN BESTANDEN' : `${fehlgeschlagen} PRÜFUNG(EN) FEHLGESCHLAGEN`);
 process.exit(fehlgeschlagen === 0 ? 0 : 1);
-export const pfad = fileURLToPath(import.meta.url);
