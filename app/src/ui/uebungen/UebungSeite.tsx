@@ -38,6 +38,10 @@ export function UebungSeite({
     ortSetzen(`${uebung.name} · Level ${nr + 1}`);
     return () => ortSetzen('');
   }, [uebung.name, nr]);
+  // With the last name gone the stored story is gone too (io/namen.ts): every round starts afresh, so no
+  // in-memory state of the removed children survives to be written back or shown to the next ones.
+  const [gruppe, setGruppe] = useState({ nr: 0, leer: namen.length === 0 });
+  if (gruppe.leer !== (namen.length === 0)) setGruppe({ nr: gruppe.nr + (namen.length === 0 ? 1 : 0), leer: namen.length === 0 });
   const nachgefuehrt = namenGeaendert(seite, namen.length);
   if (nachgefuehrt !== seite) setSeite(nachgefuehrt);
   const ansicht = seitenAnsicht(nachgefuehrt, namen.length);
@@ -67,7 +71,7 @@ export function UebungSeite({
         <div ref={rundeRef} tabIndex={-1} data-fokus-bereich="" role="group" aria-label={uebung.name} hidden={ansicht.namen} style={{ outline: 'none' }}>
           {level.art === 'schreiben' ? (
             <SchreibRunde
-              key={nr}
+              key={`${nr}:${gruppe.nr}`}
               level={level}
               levelNr={nr}
               levelNamen={levelNamen}
@@ -77,7 +81,7 @@ export function UebungSeite({
             />
           ) : level.art === 'muenzen' ? (
             <MuenzRunde
-              key={`${nr}:${seed}`}
+              key={`${nr}:${seed}:${gruppe.nr}`}
               level={level}
               levelNr={nr}
               levelNamen={levelNamen}
@@ -89,7 +93,7 @@ export function UebungSeite({
             />
           ) : level.art === 'begriffe' ? (
             <WortRunde
-              key={`${nr}:${seed}`}
+              key={`${nr}:${seed}:${gruppe.nr}`}
               level={level}
               levelNr={nr}
               levelNamen={levelNamen}
@@ -101,7 +105,7 @@ export function UebungSeite({
             />
           ) : (
             <Runde
-              key={`${nr}:${seed}`}
+              key={`${nr}:${seed}:${gruppe.nr}`}
               level={level}
               levelNr={nr}
               levelNamen={levelNamen}
