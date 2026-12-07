@@ -202,10 +202,21 @@ export function namenAmGeraet(stand: Stand, geraetId: string, namen: readonly st
   if (grund) return nein(grund);
   const geraet = geraetMitId(stand, geraetId);
   if (!geraet) return nein(UNBEKANNTES_GERAET);
+  const gewollt = namen.map(normal);
+  // The leavers go first: a leaver in no task leaves the lesson before new names are added, so a swap in a
+  // full lesson (one name for one) fits; one in a task stays in the lesson, without a device, and keeps counting.
+  const gehen = kinderAn(stand, geraetId).filter((k) => !gewollt.some((n) => gleicherName(k.name, n)));
   let s = stand;
+  if (gehen.length > 0) {
+    const weg = (k: string) => gehen.some((x) => x.id === k);
+    const loeschen = new Set(gehen.filter((k) => !aufgabeDesKindes(stand, k.id)).map((k) => k.id));
+    s = geaendert(stand, {
+      kinder: stand.kinder.filter((k) => !loeschen.has(k.id)),
+      sitzt: sitzOhne(stand.sitzt, weg),
+    });
+  }
   const bleiben = new Set<string>();
-  for (const roh of namen) {
-    const name = normal(roh);
+  for (const name of gewollt) {
     const gleich = s.kinder.find((k) => gleicherName(k.name, name));
     const platz = gleich && geraetVon(s, gleich.id);
     if (gleich && (bleiben.has(gleich.id) || platz?.id === geraetId)) {
@@ -226,16 +237,6 @@ export function namenAmGeraet(stand: Stand, geraetId: string, namen: readonly st
     s = r.stand;
     const neu = s.kinder.at(-1);
     if (neu) bleiben.add(neu.id);
-  }
-  const gehen = kinderAn(s, geraetId).filter((k) => !bleiben.has(k.id));
-  if (gehen.length > 0) {
-    const weg = (k: string) => gehen.some((x) => x.id === k);
-    // A leaver in no task is dropped (a rename would leave an orphan that fills the cap); one in a task stays.
-    const loeschen = new Set(gehen.filter((k) => !aufgabeDesKindes(s, k.id)).map((k) => k.id));
-    s = geaendert(s, {
-      kinder: s.kinder.filter((k) => !loeschen.has(k.id)),
-      sitzt: sitzOhne(s.sitzt, weg),
-    });
   }
   return ja(s === stand ? stand : { ...s, version: stand.version + 1 });
 }

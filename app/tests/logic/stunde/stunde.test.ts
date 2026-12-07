@@ -433,6 +433,59 @@ describe('Namen eines iPads (it brings its stored names; the host takes them ove
     expect(namen(leer.kinder)).not.toContain('Ben');
   });
 
+  describe('a full lesson (the leavers go before the new names are added)', () => {
+    /** iPad 1 holds only „Anna“, iPad 2 the other MAX_TEILNEHMER - 1 children. */
+    function voll(): Stand {
+      let s = ok(geraetDazu(ok(geraetDazu(neu(), A)), B));
+      s = ok(kindNeu(s, 'Anna', A.id));
+      for (let i = 2; i <= MAX_TEILNEHMER; i += 1) s = ok(kindNeu(s, `K${i}`, B.id));
+      expect(s.kinder).toHaveLength(MAX_TEILNEHMER);
+      return s;
+    }
+
+    it('a one-for-one swap on one iPad succeeds, also through the host’s handling of the request', () => {
+      const s = voll();
+      const t = ok(namenAmGeraet(s, A.id, ['Berta']));
+      expect(namen(kinderAn(t, A.id))).toEqual(['Berta']);
+      expect(t.kinder).toHaveLength(MAX_TEILNEHMER);
+      expect(namen(t.kinder)).not.toContain('Anna');
+      const a = anwenden(s, { typ: 'namen', namen: ['Berta'] }, A.id);
+      expect(a.ok).toBe(true);
+    });
+
+    it('a leaver in a task stays in the lesson and counts: the swap is refused with the cap message, nothing changes', () => {
+      const s = voll();
+      const imAuftrag = ok(uebungStarten(s, 'zoo', 26, 7, { kinder: [kid(s, 'Anna')] }));
+      const r = namenAmGeraet(imAuftrag, A.id, ['Berta']);
+      expect(nein(r)).toBe(`Mehr als ${MAX_TEILNEHMER} Personen gehen nicht.`);
+      expect(namen(imAuftrag.kinder)).toContain('Anna');
+      expect(kinderAn(imAuftrag, A.id)).toHaveLength(1);
+    });
+
+    it('a genuinely further name is still refused', () => {
+      const s = voll();
+      expect(nein(namenAmGeraet(s, A.id, ['Anna', 'Berta']))).toBe(`Mehr als ${MAX_TEILNEHMER} Personen gehen nicht.`);
+    });
+
+    it('property: whatever list an iPad sends, the lesson never exceeds the cap and its state is readable', () => {
+      let z = 12345;
+      const zufallZahl = (n: number) => {
+        z = (z * 1103515245 + 12345) % 2147483648;
+        return z % n;
+      };
+      const pool = ['Anna', 'Berta', 'K2', 'K3', 'Mia', 'Ben', 'Zoe', 'Ida', 'K30'];
+      for (let runde = 0; runde < 200; runde += 1) {
+        let s = voll();
+        if (zufallZahl(2) === 0) s = ok(uebungStarten(s, 'zoo', 26, 7, { kinder: [kid(s, 'Anna')] }));
+        const liste = Array.from({ length: zufallZahl(4) }, () => pool[zufallZahl(pool.length)] ?? 'Anna');
+        const r = namenAmGeraet(s, zufallZahl(2) === 0 ? A.id : B.id, liste);
+        const nach = r.ok ? r.stand : s;
+        expect(nach.kinder.length).toBeLessThanOrEqual(MAX_TEILNEHMER);
+        expect(hostNachrichtLesen(standText(nach)).ok).toBe(true);
+      }
+    });
+  });
+
   it('never at the teacher’s device or an unknown one; a name that breaks the rules refuses the whole list', () => {
     const s = ok(geraetDazu(beispiel(), C));
     expect(nein(namenAmGeraet(s, H.id, ['Ida']))).toBe(AM_LEHRERGERAET);
