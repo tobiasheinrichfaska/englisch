@@ -77897,7 +77897,7 @@
              "sprechen": "No, I am not. I am hungry."
             },
             "ziel": "hungrig",
-            "bild": "❌ 🍽️"
+            "bild": "🍽️"
            }
           ]
          }
@@ -77984,7 +77984,7 @@
              "sprechen": "No, I am not. I am happy!"
             },
             "ziel": "cool",
-            "bild": "❌ 😀"
+            "bild": "😀"
            }
           ]
          }
@@ -79463,7 +79463,7 @@
              "sprechen": "No, I am happy! I have an ice cream!"
             },
             "ziel": "eis",
-            "bild": "❌ 😀 🍦"
+            "bild": "😀 🍦"
            }
           ]
          }
@@ -79903,7 +79903,7 @@
              "sprechen": "No, I do not. I like animals."
             },
             "ziel": "tiere",
-            "bild": "❌ 🐾"
+            "bild": "🐾"
            }
           ]
          }
@@ -80000,7 +80000,7 @@
              "sprechen": "No, I do not. I like cats."
             },
             "ziel": "katzen-a",
-            "bild": "❌ 🐱"
+            "bild": "🐱"
            }
           ]
          }
@@ -80097,7 +80097,7 @@
              "sprechen": "No, I do not. I like apples."
             },
             "ziel": "aepfel",
-            "bild": "❌ 🍎"
+            "bild": "🍎"
            }
           ]
          }
@@ -80788,7 +80788,7 @@
              "sprechen": "I do not. I like oranges."
             },
             "ziel": "orangen",
-            "bild": "❌ 🍊"
+            "bild": "🍊"
            }
           ]
          }
@@ -81088,7 +81088,7 @@
              "sprechen": "No, I am tired. Goodbye!"
             },
             "ziel": "tschuess-a",
-            "bild": "❌ 😴 👋"
+            "bild": "😴 👋"
            }
           ]
          }
@@ -81164,7 +81164,7 @@
              ],
              "sprechen": "Sorry, no. It is at home."
             },
-            "bild": "🙇 ❌ 🏠"
+            "bild": "🙇 🏠"
            }
           ]
          }
@@ -81360,7 +81360,7 @@
              "sprechen": "No! You are a monkey!"
             },
             "ziel": "affe-b",
-            "bild": "❌ 🐒"
+            "bild": "🐒"
            },
            {
             "zeile": {
@@ -81784,7 +81784,7 @@
              ],
              "sprechen": "No, it is small."
             },
-            "bild": "❌ 🐜"
+            "bild": "🐜"
            },
            {
             "zeile": {
@@ -81978,7 +81978,7 @@
              "sprechen": "No, I like water. Goodbye!"
             },
             "ziel": "tschuess-a",
-            "bild": "❌ 💧 👋"
+            "bild": "💧 👋"
            }
           ]
          }
@@ -82184,7 +82184,7 @@
              "sprechen": "Oh no! Where is my rubber?"
             },
             "ziel": "wo",
-            "bild": "😟 ❓ ✏️❌"
+            "bild": "😟 ❓ ✏️🧼"
            }
           ]
          }
@@ -82416,7 +82416,7 @@
              "sprechen": "Here, you can have my rubber."
             },
             "ziel": "danke",
-            "bild": "🤲 ✏️❌"
+            "bild": "🤲 ✏️🧼"
            }
           ]
          }
@@ -82647,7 +82647,7 @@
              "sprechen": "No, this is a pen!"
             },
             "ziel": "kuli",
-            "bild": "❌ 🖊️"
+            "bild": "🖊️"
            }
           ]
          }
@@ -82744,7 +82744,7 @@
              "sprechen": "No, it is not. Can I have your rubber?"
             },
             "ziel": "noch",
-            "bild": "❌ ✏️❌"
+            "bild": "❌ ✏️🧼"
            }
           ]
          }
@@ -82831,7 +82831,7 @@
              "sprechen": "No, it is not. It is a banana!"
             },
             "ziel": "banane",
-            "bild": "❌ 🍌"
+            "bild": "🍌"
            }
           ]
          }
@@ -82889,7 +82889,7 @@
              "sprechen": "You are welcome! Can I have your ruler?"
             },
             "ziel": "b-fragt",
-            "bild": "👋 📏"
+            "bild": "🤗 📏"
            },
            {
             "zeile": {
@@ -83000,7 +83000,7 @@
              "sprechen": "No! Psst, the teacher is here!"
             },
             "ziel": "lehrerin",
-            "bild": "❌ 🤫 🧑‍🏫 📍"
+            "bild": "🤫 🧑‍🏫 📍"
            }
           ]
          }
@@ -83353,7 +83353,7 @@
              "sprechen": "Yuck! Here, you can have my rubber."
             },
             "ziel": "danke2",
-            "bild": "🤢 🤲 ✏️❌"
+            "bild": "🤢 🤲 ✏️🧼"
            }
           ]
          }
@@ -83765,7 +83765,7 @@
              "sprechen": "No! Psst, the teacher is here!"
             },
             "ziel": "leise",
-            "bild": "❌ 🤫 🧑‍🏫 📍"
+            "bild": "🤫 🧑‍🏫 📍"
            }
           ]
          }
@@ -84042,7 +84042,7 @@
              ],
              "sprechen": "You are welcome!"
             },
-            "bild": "👋"
+            "bild": "🤗"
            },
            {
             "zeile": {
@@ -84162,7 +84162,7 @@
              ],
              "sprechen": "You are welcome!"
             },
-            "bild": "👋"
+            "bild": "🤗"
            },
            {
             "zeile": {
@@ -86548,7 +86548,7 @@
              ],
              "sprechen": "Ha ha! No, it is apple!"
             },
-            "bild": "😂 ❌ 🍎"
+            "bild": "😂 🍎"
            },
            {
             "zeile": {
@@ -86903,7 +86903,7 @@
              "sprechen": "Nothing. I am bored."
             },
             "ziel": "bored",
-            "bild": "❌ 🥱"
+            "bild": "🥱"
            }
           ]
          }
@@ -87057,7 +87057,7 @@
              "sprechen": "The zoo? No, it is cold."
             },
             "ziel": "kalt",
-            "bild": "🦁 ❌ 🥶"
+            "bild": "🦁 🥶"
            }
           ]
          }
@@ -87601,7 +87601,7 @@
              "sprechen": "No, I am tired. Sorry!"
             },
             "ziel": "schade",
-            "bild": "❌ 😴 🙇"
+            "bild": "😴 🙇"
            }
           ]
          }
@@ -88044,7 +88044,7 @@
              "sprechen": "Now? No, I am hungry."
             },
             "ziel": "hunger",
-            "bild": "❌ 🍽️"
+            "bild": "🍽️"
            }
           ]
          }
@@ -88914,7 +88914,7 @@
              ],
              "sprechen": "Pizza? No, ice cream!"
             },
-            "bild": "🍕 ❌ 🍦"
+            "bild": "🍕 🍦"
            }
           ]
          }
@@ -89593,7 +89593,7 @@
              "sprechen": "No. My grandma visits us!"
             },
             "ziel": "oma-kommt",
-            "bild": "❌ 👵"
+            "bild": "👵"
            }
           ]
          }
@@ -89984,7 +89984,7 @@
              "sprechen": "No, it is small. And your weekend?"
             },
             "ziel": "erzaehlen",
-            "bild": "❌ 🐜 🎉"
+            "bild": "🐜 🎉"
            },
            {
             "zeile": {
@@ -90172,7 +90172,7 @@
              "sprechen": "No, he is very slow!"
             },
             "ziel": "langsam",
-            "bild": "❌ 🐢"
+            "bild": "🐢"
            }
           ]
          }
@@ -90399,7 +90399,7 @@
              "sprechen": "No, I am happy! And your weekend?"
             },
             "ziel": "erzaehlen",
-            "bild": "❌ 😀 🎉"
+            "bild": "😀 🎉"
            },
            {
             "zeile": {
@@ -90515,7 +90515,7 @@
              "sprechen": "No, apples. And your weekend?"
             },
             "ziel": "erzaehlen",
-            "bild": "❌ 🍎 🎉"
+            "bild": "🍎 🎉"
            }
           ]
          }
@@ -91183,7 +91183,7 @@
              "sprechen": "No! On Sunday I do my homework."
             },
             "ziel": "hausaufgaben",
-            "bild": "❌ 🎉 📝"
+            "bild": "🎉 📝"
            }
           ]
          }
@@ -91260,7 +91260,7 @@
              "sprechen": "No, sorry. I visit my grandpa."
             },
             "ziel": "sorry",
-            "bild": "❌ 🙇 👴"
+            "bild": "🙇 👴"
            }
           ]
          }
@@ -91804,7 +91804,7 @@
              ],
              "sprechen": "Ha ha! No, it is a cat!"
             },
-            "bild": "😂 ❌ 🐱"
+            "bild": "😂 🐱"
            },
            {
             "zeile": {
@@ -92329,7 +92329,7 @@
              "sprechen": "No! It is my cake!"
             },
             "ziel": "mein-kuchen",
-            "bild": "❌ 🍰"
+            "bild": "🍰"
            }
           ]
          }
@@ -92553,7 +92553,7 @@
              ],
              "sprechen": "No, it is small and very cool."
             },
-            "bild": "❌ 🐜 😎"
+            "bild": "🐜 😎"
            }
           ]
          }
@@ -92694,7 +92694,7 @@
              ],
              "sprechen": "No! He eats my popcorn!"
             },
-            "bild": "❌ 🍽️ 🍿"
+            "bild": "🍽️ 🍿"
            }
           ]
          }
@@ -94340,7 +94340,7 @@
              "sprechen": "Ha ha! No, you are a monkey! Do you want bananas?"
             },
             "ziel": "bananen-ja",
-            "bild": "😂 ❌ 🐒 🍌"
+            "bild": "😂 🐒 🍌"
            }
           ]
          }
@@ -94467,7 +94467,7 @@
              "sprechen": "Sorry, no. We have water and orange juice."
             },
             "ziel": "keine-limo",
-            "bild": "🙇 ❌ 💧 🍊"
+            "bild": "🙇 💧 🍊 🧃"
            }
           ]
          }
@@ -94549,7 +94549,7 @@
              "sprechen": "One apple, please. I am not very hungry."
             },
             "ziel": "eins",
-            "bild": "1️⃣ 🍎 🙏 ❌"
+            "bild": "1️⃣ 🍎 🙏"
            },
            {
             "zeile": {
@@ -94926,7 +94926,7 @@
              "sprechen": "No, I am a king! The banana king!"
             },
             "ziel": "koenig",
-            "bild": "❌ 👑 🍌"
+            "bild": "👑 🍌"
            }
           ]
          }
@@ -96040,7 +96040,7 @@
              "sprechen": "Ha ha! No! Ten strawberries are three pounds, please!"
             },
             "ziel": "bezahlt",
-            "bild": "😂 ❌ 🔟 🍓"
+            "bild": "😂 🔟 🍓 3️⃣"
            }
           ]
          }
@@ -99608,7 +99608,7 @@
              "sprechen": "No. I like the computers in the library."
             },
             "ziel": "computer",
-            "bild": "❌ 💻 📚"
+            "bild": "💻 📚"
            }
           ]
          }
@@ -99651,7 +99651,7 @@
              "sprechen": "No, it is very near."
             },
             "ziel": "danke-a",
-            "bild": "❌ 📍"
+            "bild": "📍"
            },
            {
             "zeile": {
@@ -100211,7 +100211,7 @@
              "sprechen": "No! I am a giraffe. I am too big!"
             },
             "ziel": "zu-gross",
-            "bild": "❌ 🦒 🐋"
+            "bild": "🦒 🐋"
            },
            {
             "zeile": {
@@ -101081,7 +101081,7 @@
              "sprechen": "Run? No! I do not run. I swim!"
             },
             "ziel": "schwimmen",
-            "bild": "🏃 ❌ 🏊"
+            "bild": "🏃 🏊"
            },
            {
             "zeile": {
@@ -101926,7 +101926,7 @@
              ],
              "sprechen": "You are welcome!"
             },
-            "bild": "👋"
+            "bild": "🤗"
            },
            {
             "zeile": {

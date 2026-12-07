@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from src.logic.app_export import validate_menu
+from src.logic.app_export import MAX_BILDER, validate_menu
 from tests.test_app_export import DOCS, INHALTE, VOCAB, eintrag, menu_mit, uebung_mit
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -143,3 +143,58 @@ def test_here_as_place_is_not_the_handing_over_hand():
     # (an option at the four-picture limit may have lost its last picture, that is a different matter)
     geben = [o for o in optionen if "here you are" in o["zeile"]["sprechen"].lower() and len(o["bild"].split()) < 4]
     assert geben and all("\U0001f932" in o["bild"] for o in geben)
+
+
+def _bild(text):
+    from src.logic.app_export import antwort_bild
+    return antwort_bild({"text": text}, INHALTE["bilder"])
+
+
+def test_refusing_short_answer_does_not_cross_out_the_affirmed_picture():
+    # "No, it is very near." must not read "not near": the cross stays only where the denied thing is named
+    assert _bild("No,=Nein, it=es is=ist very=sehr near.=nah.") == "\U0001f4cd"
+    assert _bild("No,=Nein, I=ich do=tue not.=nicht. I=Ich like=mag cats.=Katzen.") == "\U0001f431"
+    assert _bild("Sorry,=Tut mir leid, no.=nein. We=Wir have=haben water=Wasser and=und juice.=Saft.").split()[:3] == [
+        "\U0001f647", "\U0001f4a7", "\U0001f9c3"]
+    # still crossed out: a refusal without an affirmed statement, a polite refusal, a question, a "no" inside a sentence
+    assert _bild("No!=Nein! It=Es is=ist mine!=meins!") == "❌"
+    assert _bild("No,=Nein, thank=danke you.=du. I=Ich am=bin thirsty.=durstig.").split()[0] == "❌"
+    assert _bild("No,=Nein, it=es is=ist not.=nicht. Can=Kann I=ich have=haben your=dein rubber?=Radiergummi?").split()[0] == "❌"
+    assert _bild("I=Ich have=habe no=kein pencil!=Stift!").split()[0] == "❌"
+
+
+def test_no_conversation_option_puts_the_cross_before_an_affirmed_picture():
+    # over ALL options: a first sentence "No, ..." / "No! ..." followed by an affirmation shows no cross at all
+    # (kept: the polite "No, thank you", a following question and a negated rest)
+    gepruefte = 0
+    for o in _gespraech_optionen():
+        text = o["zeile"]["sprechen"]
+        treffer = re.match(r"(?:No[,.!]|Nothing\.)\s+(.*)", text, re.S)
+        if not treffer or treffer.group(1).lower().startswith(("thank", "you.")) or text.startswith("No, thank"):
+            continue
+        saetze = [s for s in re.split(r"(?<=[.!?])\s+", treffer.group(1)) if s]
+        bejaht = [s for s in saetze if not s.endswith("?") and not re.search(r"\b(no|not|nothing)\b", s.lower())]
+        if not any(w in INHALTE["bilder"] for s in bejaht for w in re.findall(r"[a-z']+", s.lower())
+                   if w not in ("thank", "thanks", "sorry", "please")):
+            continue
+        gepruefte += 1
+        assert "❌" not in o["bild"].split(), (text, o["bild"])
+    assert gepruefte >= 20
+
+
+def test_cut_at_four_pictures_leaves_no_orphan_cross():
+    # "I am not very hungry" lost its picture to the limit; the cross must go with it
+    bild = _bild("One=Ein apple,=Apfel, please.=bitte. I=Ich am=bin not=nicht very=sehr hungry.=hungrig.").split()
+    assert bild == ["1️⃣", "\U0001f34e", "\U0001f64f"]
+    for o in _gespraech_optionen():
+        bilder = o["bild"].split()
+        if len(bilder) == MAX_BILDER:
+            assert bilder[-1] != "❌", (o["zeile"]["sprechen"], o["bild"])
+
+
+def test_rubber_and_welcome_pictures_are_unambiguous():
+    bilder = INHALTE["bilder"]
+    assert "❌" not in bilder["rubber"] and bilder["rubber"] != bilder["pencil"]
+    assert bilder["welcome"] != bilder["goodbye"] and bilder["welcome"] != bilder["hello"]
+    # "I have no pencil" and "my rubber" read differently
+    assert _bild("I=Ich have=habe no=kein pencil!=Stift!") != _bild("Here,=Hier, my=mein rubber.=Radiergummi.")
