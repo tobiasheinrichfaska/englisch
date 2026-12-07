@@ -7,7 +7,7 @@ import { schritt as weiter, sprecher } from '../../logic/uebungen/runde';
 import type { Begriff, BegriffeLevel } from '../../logic/uebungen/typen';
 import { STUFEN_NAMEN, wortRunde, type Stufe, type WortSchritt } from '../../logic/woerter/dreistufen';
 import { KlingtFalsch } from '../meldungen/KlingtFalsch';
-import { LevelWahl } from './LevelWahl';
+import { LevelWahl, type LevelName } from './LevelWahl';
 import { NeuAnfangen } from './NeuAnfangen';
 import { FARBE, hauptknopf, klein, knopf, kopfknopf } from './stil';
 
@@ -127,7 +127,7 @@ export function WortRunde({
 }: {
   level: BegriffeLevel;
   levelNr: number;
-  levelNamen: readonly string[];
+  levelNamen: readonly LevelName[];
   onLevel: (nr: number) => void;
   namen: readonly string[];
   seed: number;

@@ -11,11 +11,11 @@
             { "quelle": "day-at-the-zoo" },
             { "geschichte": "g2-picnic" },
             { "geschichte": "g3-birthday-cake" },
-            { "name": "A Night in the Tent – mit 1 Entscheidung", "geschichte": "g4-night-in-the-tent" },
-            { "name": "Where is Bobo? – mit 2 Entscheidungen", "geschichte": "g5-where-is-bobo" },
-            { "name": "The New Boy – mit 3 Entscheidungen", "geschichte": "g6-the-new-boy" },
-            { "name": "A Robot in the Class – mit 3 Entscheidungen", "geschichte": "g7-robot-in-the-class" },
-            { "name": "A Dragon in the Park – Deutsch verdeckt", "geschichte": "g8-dragon-in-the-park", "verdecken": "de" }
+            { "name": "{A Night in the Tent} – mit 1 Entscheidung", "geschichte": "g4-night-in-the-tent" },
+            { "name": "{Where is Bobo?} – mit 2 Entscheidungen", "geschichte": "g5-where-is-bobo" },
+            { "name": "{The New Boy} – mit 3 Entscheidungen", "geschichte": "g6-the-new-boy" },
+            { "name": "{A Robot in the Class} – mit 3 Entscheidungen", "geschichte": "g7-robot-in-the-class" },
+            { "name": "{A Dragon in the Park} – Deutsch verdeckt", "geschichte": "g8-dragon-in-the-park", "verdecken": "de" }
           ]
         },
         {
@@ -24,8 +24,8 @@
             { "name": "Drei Zeitformen mit Deutsch", "saetze": [1, 8] },
             { "name": "Neue Sätze", "saetze": [9, 32], "mischen": true, "anzahl": 8 },
             { "name": "Deutsch verdeckt", "saetze": [1, 32], "deutsch": false, "mischen": true, "anzahl": 8 },
-            { "name": "Present gegeben – Past und Future selbst sagen", "saetze": [1, 32], "sichtbar": "present", "mischen": true, "anzahl": 8 },
-            { "name": "Past gegeben – Present und Future selbst sagen", "saetze": [1, 32], "sichtbar": "past", "mischen": true, "anzahl": 8 },
+            { "name": "{Present} gegeben – {Past} und {Future} selbst sagen", "saetze": [1, 32], "sichtbar": "present", "mischen": true, "anzahl": 8 },
+            { "name": "{Past} gegeben – {Present} und {Future} selbst sagen", "saetze": [1, 32], "sichtbar": "past", "mischen": true, "anzahl": 8 },
             { "name": "Eine Zeitform gegeben – die anderen selbst sagen", "saetze": [1, 32], "sichtbar": "wechselnd", "mischen": true, "anzahl": 8 },
             { "name": "Fragen in drei Zeitformen", "saetze": [33, 40] },
             { "name": "Fragen – eine Zeitform gegeben", "saetze": [33, 40], "sichtbar": "wechselnd", "mischen": true, "anzahl": 8 },
@@ -50,14 +50,14 @@
           "id": "gefuehle", "name": "Gefühle",
           "level": [
             { "name": "Gefühle-Wörter", "art": "wortliste", "datei": "gefuehle", "liste": "woerter", "anzahl": 12 },
-            { "name": "Sätze: I am happy", "quelle": "feelings" },
+            { "name": "Sätze: {I am happy}", "quelle": "feelings" },
             { "name": "Sätze selbst sagen", "quelle": "feelings", "verdecken": "en" },
             { "name": "Fragen und Antworten", "art": "dialog", "datei": "gefuehle", "liste": "fragen" },
             { "name": "Antwort selbst sagen", "art": "dialog", "datei": "gefuehle", "liste": "fragen", "verdecken": "antwort" },
-            { "name": "Warum? – because", "art": "satzliste", "datei": "gefuehle", "liste": "weil" },
-            { "name": "Why? – Fragen und Antworten", "art": "dialog", "datei": "gefuehle", "liste": "warum" },
-            { "name": "Why? – Antwort selbst sagen", "art": "dialog", "datei": "gefuehle", "liste": "warum", "verdecken": "antwort" },
-            { "name": "because-Sätze selbst sagen", "art": "satzliste", "datei": "gefuehle", "liste": "weil", "verdecken": "en" }
+            { "name": "Warum? – {because}", "art": "satzliste", "datei": "gefuehle", "liste": "weil" },
+            { "name": "{Why?} – Fragen und Antworten", "art": "dialog", "datei": "gefuehle", "liste": "warum" },
+            { "name": "{Why?} – Antwort selbst sagen", "art": "dialog", "datei": "gefuehle", "liste": "warum", "verdecken": "antwort" },
+            { "name": "{because}-Sätze selbst sagen", "art": "satzliste", "datei": "gefuehle", "liste": "weil", "verdecken": "en" }
           ]
         },
         {

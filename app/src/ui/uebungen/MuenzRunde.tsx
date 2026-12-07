@@ -5,7 +5,7 @@ import { meldungZu } from '../../logic/stunde/anzeige';
 import { schritt as weiter, sprecher } from '../../logic/uebungen/runde';
 import type { MuenzLevel, PreisAufgabe } from '../../logic/uebungen/typen';
 import { KlingtFalsch } from '../meldungen/KlingtFalsch';
-import { LevelWahl } from './LevelWahl';
+import { LevelWahl, type LevelName } from './LevelWahl';
 import { NeuAnfangen } from './NeuAnfangen';
 import { useFokusBei, useNachObenBei } from './fokus';
 import { useSchrittSperre } from './entprellen';
@@ -297,7 +297,7 @@ export function MuenzRunde({
 }: {
   level: MuenzLevel;
   levelNr: number;
-  levelNamen: readonly string[];
+  levelNamen: readonly LevelName[];
   onLevel: (nr: number) => void;
   namen: readonly string[];
   seed: number;

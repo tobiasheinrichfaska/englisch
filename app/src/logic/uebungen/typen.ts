@@ -23,6 +23,8 @@ export interface KartenZeile {
   /** What it reads while an English word of the row is hidden (none: nothing until uncovered). */
   readonly sprechenVerdeckt?: string;
   readonly label?: string;
+  /** The label in parts when some of it is English (joined they are `label`). */
+  readonly labelTeile?: readonly NamenTeil[];
   readonly gross?: boolean;
   /** Words to pick from (each a chip), not a sentence. */
   readonly liste?: boolean;
@@ -67,9 +69,17 @@ export interface Szene {
   readonly weiter?: string;
 }
 
+/** A stretch of a level name; `en` = English (the page marks it lang="en"). */
+export interface NamenTeil {
+  readonly t: string;
+  readonly en?: true;
+}
+
 interface LevelBasis {
   /** Shown in the level list („Level 3 · Bis 20, ohne Zehnerübergang“). */
   readonly name: string;
+  /** The name in parts when some of it is English (the parts joined are `name`); absent = all German. */
+  readonly nameTeile?: readonly NamenTeil[];
   /** „liest“, „rechnet“ … — in „Jetzt liest: Mia“. */
   readonly verb: string;
   readonly titel?: readonly Token[];
@@ -194,6 +204,7 @@ function zeile(x: unknown, wo: string): KartenZeile {
     ...(istText(x.sprechen) ? { sprechen: x.sprechen } : {}),
     ...(istText(x.sprechenVerdeckt) ? { sprechenVerdeckt: x.sprechenVerdeckt } : {}),
     ...(istText(x.label) ? { label: x.label } : {}),
+    ...(istText(x.label) && x.labelTeile !== undefined ? { labelTeile: namenTeile(x.labelTeile, x.label, wo) } : {}),
     ...(x.gross === true ? { gross: true } : {}),
     ...(x.liste === true ? { liste: true } : {}),
     ...(x.einesZeigen === true ? { einesZeigen: true } : {}),
@@ -350,11 +361,22 @@ function begriffeLevel(x: Roh, ort: string): Omit<BegriffeLevel, 'name' | 'verb'
   return { art: 'begriffe', begriffe, ...(typeof x.anzahl === 'number' ? { anzahl: x.anzahl } : {}) };
 }
 
+function namenTeile(x: unknown, name: string, ort: string): readonly NamenTeil[] {
+  if (!Array.isArray(x) || x.length === 0) throw new Error(`${ort}: nameTeile ist eine Liste`);
+  const teile = x.map((t, i): NamenTeil => {
+    if (!istObjekt(t) || !istText(t.t) || (t.en !== undefined && t.en !== true)) throw new Error(`${ort}, Namensteil ${i + 1}: t oder en falsch`);
+    return t.en === true ? { t: t.t, en: true } : { t: t.t };
+  });
+  if (teile.map((t) => t.t).join('') !== name) throw new Error(`${ort}: nameTeile ergeben nicht den name`);
+  return teile;
+}
+
 function level(x: unknown, wo: string): Level {
   if (!istObjekt(x) || !istText(x.name) || !istText(x.verb)) throw new Error(`${wo}: name oder verb fehlt`);
   const ort = `${wo} „${x.name}“`;
   const basis = {
     name: x.name,
+    ...(x.nameTeile !== undefined ? { nameTeile: namenTeile(x.nameTeile, x.name, ort) } : {}),
     verb: x.verb,
     ...(x.titel !== undefined ? { titel: tokens(x.titel, `${ort}, Titel`) } : {}),
   };

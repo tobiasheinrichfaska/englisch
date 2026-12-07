@@ -159,7 +159,11 @@ async function englischWoerterLaden() {
   const de = new Set();
   const sammle = (o, k) => {
     if (Array.isArray(o)) o.forEach((x) => sammle(x, k));
-    else if (o && typeof o === 'object') Object.entries(o).forEach(([a, b]) => sammle(b, a));
+    else if (o && typeof o === 'object') {
+      // English stretches of a level name (`nameTeile`): the page must mark them as well.
+      if (o.en === true && typeof o.t === 'string') for (const w of o.t.toLowerCase().match(/\p{L}{3,}/gu) ?? []) en.add(w);
+      Object.entries(o).forEach(([a, b]) => sammle(b, a));
+    }
     else if (typeof o === 'string') {
       const ziel = k === 'en' || k === 'sprechen' ? en : k === 'de' ? de : undefined;
       for (const w of o.toLowerCase().match(/\p{L}{3,}/gu) ?? []) ziel?.add(w);
@@ -230,6 +234,39 @@ const ohneDoppelteNamen = async (pruefe, titel, page, wurzel = 'body') => {
   const l = await doppelteNamen(page, wurzel);
   pruefe(titel, l.length === 0, l.join(' | '));
 };
+/**
+ * Covered words („?“ on a button named „verdeckt …“): the name must hold the German clue that is on show under the „?“
+ * (else the clue is lost to a screen reader and the name misses its visible text), and never a clue that is hidden
+ * (a covered sum's number: the name would give the answer away). Insists on `mindestens` covered words so an empty
+ * page cannot pass. Returns one line per fault.
+ */
+async function verdeckteNamen(page, mindestens = 1) {
+  return page.evaluate((mindestens) => {
+    const rein = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+    const mess = [];
+    let n = 0;
+    for (const e of document.querySelectorAll('button[aria-label^="verdeckt"]')) {
+      if (!e.getClientRects().length) continue;
+      n += 1;
+      const name = e.getAttribute('aria-label') ?? '';
+      let gezeigt = '';
+      let versteckt = '';
+      const lauf = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      for (let t = lauf.nextNode(); t; t = lauf.nextNode()) {
+        if (getComputedStyle(t.parentElement).visibility === 'hidden') versteckt += t.textContent;
+        else gezeigt += t.textContent;
+      }
+      if (!rein(name).includes(rein(gezeigt))) mess.push(`„${gezeigt.trim()}“ heißt „${name}“`);
+      if (rein(versteckt) && rein(name).includes(rein(versteckt))) mess.push(`„${name}“ verrät „${versteckt.trim()}“`);
+    }
+    if (n < mindestens) mess.push(`nur ${n} verdeckte Wörter gefunden`);
+    return mess;
+  }, mindestens);
+}
+const verdeckteBenannt = async (pruefe, titel, page, mindestens = 1) => {
+  const l = await verdeckteNamen(page, mindestens);
+  pruefe(titel, l.length === 0, l.join(' | '));
+};
 async function zuKlein(page, wurzel = 'body') {
   return page.evaluate((wurzel) => {
     const beschreibe = (e) => `${e.tagName.toLowerCase()}„${(e.getAttribute('aria-label') ?? e.textContent ?? e.value ?? '').trim().slice(0, 30)}“`;
@@ -260,6 +297,15 @@ async function nameOhneText(page, wurzel = 'body') {
   return page.evaluate((wurzel) => {
     const rein = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
     const text = (e) => (e.textContent ?? '').replace(/\s+/g, ' ').trim();
+    // What is on show: text under visibility:hidden (a covered number's German part) is not read, so not owed to the name.
+    const gezeigt = (e) => {
+      const lauf = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      let t = '';
+      for (let n = lauf.nextNode(); n; n = lauf.nextNode()) {
+        if (n.parentElement && getComputedStyle(n.parentElement).visibility !== 'hidden') t += n.textContent;
+      }
+      return t.replace(/\s+/g, ' ').trim();
+    };
     const mess = [];
     const alle = document.querySelector(wurzel).querySelectorAll('button, a[href], [role="button"], input, textarea, select');
     for (const e of alle) {
@@ -276,7 +322,7 @@ async function nameOhneText(page, wurzel = 'body') {
           return text(kopie);
         }).join(' ');
       } else {
-        sichtbar = text(e);
+        sichtbar = gezeigt(e);
       }
       if (!/[\p{L}\p{N}]/u.test(sichtbar)) continue;
       const bez = e.getAttribute('aria-labelledby');
@@ -721,7 +767,11 @@ async function uebungen(engine, pruefe) {
   await page.getByRole('button', { name: /^Weiter: .* ▶$/ }).click();
   pruefe('Zoo: nach Doppeltipp und einem Tipp wieder Moritz', (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0);
   // „Level 1“ in the middle of a round asks first: „Nein, weiter“ keeps the progress, „Ja, neu“ resets.
+  // The name says what the button does (it resets the round), and „expanded“ is set only while the question is open.
+  pruefe('Level-Knopf der Runde: der Name sagt „neu anfangen“, geschlossen ohne aria-expanded',
+    (await page.getByRole('button', { name: /^Level 1/ }).evaluateAll((l) => l.filter((e) => e.getAttribute('aria-pressed') === null).map((e) => `${e.getAttribute('aria-label') ?? e.textContent}|${e.getAttribute('aria-expanded')}`))).join() === 'Level 1 – neu anfangen|null');
   await page.getByRole('button', { name: 'Level 1' }).click();
+  pruefe('Level-Knopf der Runde: bei offener Rückfrage aria-expanded="true"', (await page.getByRole('button', { name: /^Level 1/ }).evaluateAll((l) => l.some((e) => e.getAttribute('aria-expanded') === 'true'))));
   const frage = page.getByRole('group', { name: 'Neu anfangen?' });
   pruefe('Level-Knopf mit Fortschritt: Rückfrage „Neu anfangen?“, Fokus auf „Nein, weiter“',
     await frage.isVisible() && (await page.getByRole('button', { name: 'Nein, weiter' }).evaluate((e) => e === document.activeElement))
@@ -862,6 +912,8 @@ async function uebungen(engine, pruefe) {
   await los();
   pruefe('Zeitformen Level 4: Past und Future selbst sagen', (await page.getByLabel(/verdeckt/).count()) > 3
     && (await page.getByRole('button', { name: '🔊 Anhören' }).count()) === 1);
+  await verdeckteBenannt(pruefe, 'Zeitformen Level 4: jedes verdeckte Wort trägt sein deutsches Wort im Namen', page, 4);
+  pruefe('Zeitformen Level 4: die Namen der verdeckten Wörter sind verschieden', await page.getByLabel(/verdeckt/).evaluateAll((l) => new Set(l.map((e) => e.getAttribute('aria-label'))).size > 1));
   await zurueck();
 
   await oeffne('Schreiben · Lesen');
@@ -975,6 +1027,11 @@ async function uebungen(engine, pruefe) {
   await level(2);
   await los();
   pruefe('Gefühle: Bild und Satz', await page.getByText('😊').first().isVisible());
+  await zurueck();
+  await oeffne('Gefühle · Sprechen');
+  await level(3);
+  await los();
+  await verdeckteBenannt(pruefe, 'Gefühle Level 3: jedes verdeckte Wort trägt sein deutsches Wort im Namen', page, 1);
   await zurueck();
 
   // Gespräche: choose a line, read it, then the other role answers — a bubble per line.
@@ -1219,6 +1276,7 @@ async function uebungen(engine, pruefe) {
     await los();
     const unten = await page.locator('span[lang="de"]').allTextContents();
     pruefe(`${stueck.split(' ')[0]}: Rechnung mit „${zeichen}“, Ergebnis verdeckt`, unten.includes(zeichen) && (await page.getByLabel(/verdeckt/).count()) === 1);
+    await verdeckteBenannt(pruefe, `${stueck.split(' ')[0]}: der Name des verdeckten Ergebnisses verrät die Zahl nicht`, page, 1);
     tonPruefen(`${stueck.split(' ')[0]}: Frage anhören`, await anhoeren());
     await page.getByRole('button', { name: 'Aufdecken', exact: true }).click();
     pruefe(`${stueck.split(' ')[0]}: aufgedeckt`, (await page.getByLabel(/verdeckt/).count()) === 0);
@@ -1247,6 +1305,7 @@ async function uebungen(engine, pruefe) {
   await los();
   pruefe('Basis Level 3: Englisch verdeckt, noch nichts zu hören', (await page.getByLabel(/verdeckt/).count()) === 1
     && (await page.getByRole('button', { name: '🔊 Anhören' }).count()) === 0);
+  await verdeckteBenannt(pruefe, 'Basis Level 3: das verdeckte Wort trägt sein deutsches Wort im Namen', page, 1);
   await page.getByRole('button', { name: 'Aufdecken', exact: true }).click();
   tonPruefen('Basis Level 3: aufgedeckt und anhören', await anhoeren());
   await zurueck();
@@ -1255,6 +1314,7 @@ async function uebungen(engine, pruefe) {
   await level(2);
   await los();
   pruefe('Verben: eine Form sichtbar', (await page.getByLabel(/verdeckt/).count()) === 2);
+  await verdeckteBenannt(pruefe, 'Verben: die verdeckten Formen tragen ihr deutsches Wort im Namen', page, 2);
   tonPruefen('Verben: alle drei anhören', await anhoeren('🔊 Alle drei anhören'));
   await zurueck();
   // Full-page changes by keyboard: the whole page tree is swapped, the focus must still land on a real element.
@@ -1610,10 +1670,8 @@ async function namenAllerSeiten(engine, pruefe) {
   const pruefeSeite = async (titel) => {
     const l = await ohneName(page);
     pruefe(`Alle Seiten: ${titel} – jedes Bedienelement hat einen Namen`, l.length === 0, l.join(' | '));
-    // Still open: „Anhören“ and word buttons repeat in Geschichten, Zeitformen and Erklären; English level names and
-    // tense labels have no lang in Geschichten, Gespräche and Zeitformen.
-    if (!/^(Geschichten|Zeitformen|Erklären) /.test(titel)) await ohneDoppelteNamen(pruefe, `Alle Seiten: ${titel} – keine zwei gleich benannten Knöpfe außerhalb verschiedener benannter Gruppen`, page);
-    if (!/^(Geschichten|Zeitformen|Gespräche) /.test(titel)) await englischMitLang(pruefe, `Alle Seiten: ${titel} – englische Wörter stehen in lang="en"`, page);
+    await ohneDoppelteNamen(pruefe, `Alle Seiten: ${titel} – keine zwei gleich benannten Knöpfe außerhalb verschiedener benannter Gruppen`, page);
+    await englischMitLang(pruefe, `Alle Seiten: ${titel} – englische Wörter stehen in lang="en"`, page);
     const ue = await ueberschriften(page);
     pruefe(`Alle Seiten: ${titel} – Überschriften ohne Sprung (h1 zuerst, nie mehr als eine Stufe tiefer)`, ue.mess.length === 0, ue.mess.join(' | ') || ue.stufen.join(','));
   };

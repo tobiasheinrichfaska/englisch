@@ -60,7 +60,7 @@ INHALT_LISTE = {"verben": "verben", "erklaeren": "karten", "zeitformen": "saetze
 LISTEN_ARTEN = ("wortliste", "satzliste", "dialog")
 # Kinds whose cards come shuffled unless the level says `mischen: false` (stories and tenses keep their order).
 GEMISCHT = {"rechnen", "vokabeln", "verben", "erklaeren", "wortliste", "satzliste", "dialog"}
-ZEITFORMEN = (("past", "Past · Vergangenheit"), ("present", "Present · Gegenwart"), ("future", "Future · Zukunft"))
+ZEITFORMEN = (("past", "{Past} · Vergangenheit"), ("present", "{Present} · Gegenwart"), ("future", "{Future} · Zukunft"))
 VERB_SPALTEN = ("Infinitive", "Simple Past", "Past Participle")
 RICHTUNGEN = ("en-de", "de-en")
 VERBEN_MODI = ("eines", "alle", "deutsch")
@@ -169,7 +169,10 @@ def satzzeile(text: str, verdecken: str | None = None, label: str | None = None)
     tokens = _tokens(text)
     zeile = {"tokens": _verdeckt(tokens, verdecken), "sprechen": sprech_text(tokens)}
     if label:
-        zeile["label"] = label
+        # English parts of a label stand in braces, as in level names: the app puts lang="en" on them.
+        zeile["label"], teile = name_teile(label)
+        if teile:
+            zeile["labelTeile"] = teile
     return zeile
 
 
@@ -1045,6 +1048,8 @@ def _validate_uebung(uebung: dict, docs_by_id: dict[str, dict], vocab: dict[str,
         # Stories and conversations are named by their title.
         if len(liste) > 1 and stufe.get("art", "lesen") not in ("lesen", "gespraech") and not _text(stufe.get("name")):
             errors.append(f"{wo}: needs 'name'")
+        if isinstance(stufe.get("name"), str) and not re.fullmatch(r"[^{}]*(\{[^{}]+\}[^{}]*)*", stufe["name"]):
+            errors.append(f"{wo}: 'name' marks English parts with {{braces}}, each pair closed and not nested")
         errors += _validate_stufe(stufe, wo, docs_by_id, vocab, inhalte, geschichten)
     return list(dict.fromkeys(errors))  # levels sharing a file would repeat its faults
 
@@ -1127,16 +1132,33 @@ def schreib_daten(inhalt: dict, hilfen: str, woerter: list[dict]) -> dict:
     return daten
 
 
+def name_teile(roh: str) -> tuple[str, list[dict]]:
+    """A level name from the menu: English parts stand in braces („{Where is Bobo?} – mit 2 Entscheidungen“).
+    Returns the plain name and its parts `{"t": text, "en": True}` (the app puts lang="en" on the English ones);
+    no parts when nothing is English. The marks are the data's, never guessed from the words."""
+    teile = [{"t": t, **({"en": True} if i % 2 else {})} for i, t in enumerate(re.split(r"[{}]", roh)) if t]
+    return "".join(t["t"] for t in teile), (teile if any(t.get("en") for t in teile) else [])
+
+
+def _mit_teilen(stufe_name: str | None, standard: str, englisch: bool = False) -> dict:
+    """`name` (and `nameTeile` when part of it is English) of a level: the menu's name, else the default
+    (a story's or conversation's title is English)."""
+    if stufe_name is None:
+        return {"name": standard, **({"nameTeile": [{"t": standard, "en": True}]} if englisch else {})}
+    name, teile = name_teile(stufe_name)
+    return {"name": name, **({"nameTeile": teile} if teile else {})}
+
+
 def _stufe(stufe: dict, uebung_name: str | None, docs_by_id: dict, vocab: dict, inhalte: dict,
            geschichten: dict) -> dict:
     art = stufe.get("art", "lesen")
     kopf = {"verb": VERB[art]}
     if art == "gespraech":
         daten = gespraech_daten(geschichten[stufe["gespraech"]], inhalte.get("bilder"))
-        return {"name": stufe.get("name") or satz_text(daten["titel"]), **kopf, **daten}
+        return {**_mit_teilen(stufe.get("name"), satz_text(daten["titel"]), True), **kopf, **daten}
     if art == "schreiben":
         woerter = [item for set_id in stufe.get("sets", []) for item in vocab[set_id]["items"]]
-        return {"name": stufe.get("name") or uebung_name, **kopf, "art": "schreiben",
+        return {**_mit_teilen(stufe.get("name"), uebung_name), **kopf, "art": "schreiben",
                 **schreib_daten(inhalte[stufe["datei"]], stufe.get("hilfen", "anfaenge"), woerter)}
     if art == "lesen":
         if "geschichte" in stufe:
@@ -1147,18 +1169,18 @@ def _stufe(stufe: dict, uebung_name: str | None, docs_by_id: dict, vocab: dict, 
             daten = {"art": "karten", "titel": _tokens(story["title"]),
                      "karten": _lese_karten(story, stufe.get("verdecken"))}
             titel = story["plainTitle"]
-        return {"name": stufe.get("name") or titel, **kopf, **daten}
+        return {**_mit_teilen(stufe.get("name"), titel, True), **kopf, **daten}
     if art == "dreistufen":
-        return {"name": stufe.get("name") or uebung_name, **kopf, "art": "begriffe",
+        return {**_mit_teilen(stufe.get("name"), uebung_name), **kopf, "art": "begriffe",
                 "begriffe": dreistufenwoerter(stufe["sets"], vocab), "anzahl": stufe.get("anzahl", 3)}
     if art == "preise":
-        return {"name": stufe.get("name") or uebung_name, "verb": PREIS_VERB.get(stufe["modus"], VERB[art]),
+        return {**_mit_teilen(stufe.get("name"), uebung_name), "verb": PREIS_VERB.get(stufe["modus"], VERB[art]),
                 "art": "muenzen", "modus": stufe["modus"],
                 **({"muenzen": list(stufe["muenzen"])} if stufe["modus"] in ("ziehen", "tippen") else {}),
                 "aufgaben": preisaufgaben(stufe), **({"anzahl": stufe["anzahl"]} if stufe.get("anzahl") else {})}
     mischen = stufe.get("mischen", art in GEMISCHT)
     mehr = {"anzahl": stufe["anzahl"]} if mischen and stufe.get("anzahl") else {}
-    return {"name": stufe.get("name") or uebung_name, **kopf, "art": "karten",
+    return {**_mit_teilen(stufe.get("name"), uebung_name), **kopf, "art": "karten",
             "karten": _karten(stufe, vocab, inhalte), **mehr, **({"mischen": True} if mischen else {}),
             # Tabu: the card names the word to guess, so only the child who explains may see it.
             **({"geheim": True} if art == "erklaeren" else {})}

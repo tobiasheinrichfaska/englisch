@@ -50,7 +50,10 @@ export function NeuAnfangen({
       <button
         ref={knopfRef}
         type="button"
-        aria-expanded={offen}
+        // The button starts the level afresh (at once, or after the question): the name says so. Never a state the
+        // name says as well (no aria-pressed); „expanded“ only while the question is open.
+        aria-label={`Level ${levelNr + 1} – neu anfangen`}
+        aria-expanded={offen ? true : undefined}
         data-fokus-nie=""
         onClick={() => (neuAnfangenFragen(index, beruehrt) ? setOffen(true) : onNeu())}
         style={{ ...knopf, padding: '6px 12px', fontSize: 15, minHeight: 44 }}
