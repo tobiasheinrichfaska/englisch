@@ -7,6 +7,20 @@ export const FOKUS_BEREICH = 'data-fokus-bereich';
 /** Attribute of a region that puts the focus back itself (the lesson's bottom bar): the rescue leaves it alone. */
 export const FOKUS_EIGEN = 'data-fokus-eigen';
 
+/**
+ * Attribute of a control that is never an automatic focus target: it goes backwards or ends or discards something
+ * („◀ Zurück“, „Neu anfangen“, the header's level and „Namen ändern“, „Geschichte beenden“). The next Enter on it would
+ * do harm, so when no forward control is left the area takes the focus instead.
+ */
+export const FOKUS_NIE = 'data-fokus-nie';
+
+/** Moves the focus to an area of the page (made focusable, no ring), e.g. when the focused control goes away. */
+export function bereichFokussieren(bereich: HTMLElement) {
+  if (!bereich.hasAttribute('tabindex')) bereich.tabIndex = -1;
+  bereich.style.outline = 'none';
+  bereich.focus({ preventScroll: true });
+}
+
 const STEUERUNG = 'button, [role="button"], summary';
 
 interface Beobachtung {
@@ -57,13 +71,14 @@ function steuerungen(wurzel: ParentNode) {
  *     still has its place;
  *  3. only in a group of equal choices or a list (picture or number choices, the names' „✕“): the nearest usable
  *     one before it. Elsewhere controls before it are other actions (header, „◀ Zurück“) and never take it;
+ *  Controls marked FOKUS_NIE (backwards or ending ones) are skipped by every step above.
  *  4. else undefined: the area takes it.
  */
 function nachbarVon(b: Beobachtung, bereich: HTMLElement | undefined): HTMLElement | undefined {
   const jetzt = steuerungen(bereich ?? document);
   const neu = neuFreigegeben(
     jetzt.map((e) => b.danach.get(e)),
-    jetzt.map((e) => !gesperrt(e)),
+    jetzt.map((e) => !gesperrt(e) && !e.hasAttribute(FOKUS_NIE)),
   );
   if (neu !== undefined) return jetzt[neu];
   let stufe = 0;
@@ -73,7 +88,7 @@ function nachbarVon(b: Beobachtung, bereich: HTMLElement | undefined): HTMLEleme
     const alle = b.ebenen.get(vorfahr);
     if (!alle) break;
     const i = naechsteFreie(
-      alle.map((e) => sichtbar(e) && !gesperrt(e)),
+      alle.map((e) => sichtbar(e) && !gesperrt(e) && !e.hasAttribute(FOKUS_NIE)),
       alle.indexOf(b.knopf),
       vorfahr.matches(GRUPPE),
     );
@@ -132,9 +147,7 @@ export function useFokusRettung() {
         if (nachbar) {
           nachbar.focus({ preventScroll: true });
         } else if (bereich) {
-          if (!bereich.hasAttribute('tabindex')) bereich.tabIndex = -1;
-          bereich.style.outline = 'none';
-          bereich.focus({ preventScroll: true });
+          bereichFokussieren(bereich);
         }
         beenden();
       };

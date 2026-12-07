@@ -38,6 +38,7 @@ export function NeuAnfangen({
         ref={knopfRef}
         type="button"
         aria-expanded={offen}
+        data-fokus-nie=""
         onClick={() => (neuAnfangenFragen(index, beruehrt) ? setOffen(true) : onNeu())}
         style={{ ...knopf, padding: '6px 12px', fontSize: 15, minHeight: 44 }}
       >

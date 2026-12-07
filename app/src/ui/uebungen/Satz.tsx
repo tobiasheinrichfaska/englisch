@@ -64,6 +64,7 @@ export function Satz({
               wortKnoepfe.current[t] = e;
             }}
             aria-label={enVerdeckt ? 'verdeckt – antippen zum Aufdecken' : undefined}
+            lang={enVerdeckt ? 'de' : undefined}
             onClick={() => (enVerdeckt ? onAufdecken(t) : onWort(token))}
             style={{
               ...rahmen,
@@ -117,6 +118,7 @@ export function Satz({
           {deVerdeckt && (
             // A sibling button, not inside the word button (buttons must not nest; this one is keyboard reachable).
             <button
+              lang="de"
               type="button"
               aria-label="Deutsch aufdecken"
               onClick={() => {

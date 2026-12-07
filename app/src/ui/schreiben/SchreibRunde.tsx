@@ -113,7 +113,7 @@ export function SchreibRunde({
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
       <span>
         {phase !== 'start' && levelNamen.length > 1 && (
-          <button type="button" onClick={() => gehe('start')} style={kopfknopf}>
+          <button type="button" onClick={() => gehe('start')} data-fokus-nie="" style={kopfknopf}>
             Level {levelNr + 1}
           </button>
         )}
@@ -124,6 +124,7 @@ export function SchreibRunde({
           gehe();
           onNamen();
         }}
+        data-fokus-nie=""
         style={kopfknopf}
       >
         Namen ändern
@@ -299,14 +300,14 @@ export function SchreibRunde({
           Fertig ✓ – weiter: {danach} ▶
         </button>
         {stand.eintraege.length > 0 && (
-          <button type="button" style={knopf} onClick={() => {
+          <button type="button" data-fokus-nie="" style={knopf} onClick={() => {
               setFehler(undefined);
               speichern({ ...stand, eintraege: stand.eintraege.slice(0, -1) });
             }}>
             ↩ Letzten Teil zurücknehmen
           </button>
         )}
-        <button type="button" style={knopf} onClick={() => gehe('ende')}>
+        <button type="button" data-fokus-nie="" style={knopf} onClick={() => gehe('ende')}>
           Geschichte beenden
         </button>
       </div>

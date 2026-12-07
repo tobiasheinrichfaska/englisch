@@ -702,6 +702,14 @@ async function uebungen(engine, pruefe) {
   await fokusNichtBody('Fokus: Runde „Los ▶“ (Geschichten)');
   await fokusGenau('Fokus: „Los ▶“ (Geschichten) – der Knopf ist weg, der Fokus liegt auf der Runde, nicht auf „Level 1“', 'DIV|Geschichten');
   await tippe(page.getByRole('button', { name: /^Weiter/ }));
+  await page.getByRole('button', { name: /Anhören/ }).first().click();
+  await page.waitForTimeout(1500);
+  const falschKnopf = page.getByRole('button', { name: /^Aussprache von/ });
+  if ((await falschKnopf.count()) > 0) {
+    await tippe(falschKnopf.first());
+    const nachFalsch = await fokusZeichen();
+    pruefe('Fokus: „Klingt falsch?“ ab Schritt 2 – der Fokus liegt auf „Weiter“, nicht auf „◀ Zurück“', /^BUTTON\|(Weiter: .* ▶|Fertig ✓)$/.test(nachFalsch), `Fokus: ${nachFalsch}`);
+  } else pruefe('Fokus: „Klingt falsch?“ ab Schritt 2 da', false);
   await tippe(page.getByRole('button', { name: /^◀ Zurück/ }));
   await fokusNichtBody('Fokus: „◀ Zurück“ zum ersten Schritt (Knopf gesperrt)');
   await zurueck();
@@ -715,6 +723,11 @@ async function uebungen(engine, pruefe) {
   await fokusNichtBody('Fokus: „Aufdecken“ (alles) verschwindet');
   const nachAufdecken = await fokusZeichen();
   pruefe('Fokus: „Aufdecken“ (alles) – der Fokus liegt auf „Weiter“ der Karte, nicht auf „Level 1“', /^BUTTON\|(Weiter: .* ▶|Fertig ✓)$/.test(nachAufdecken), `Fokus: ${nachAufdecken}`);
+  // From the second step on „◀ Zurück“ sits before „Weiter“ in the bottom bar: it must never take the focus.
+  await tippe(page.getByRole('button', { name: /^Weiter/ }));
+  await tippe(page.getByRole('button', { name: 'Aufdecken', exact: true }));
+  const nachAufdecken1 = await fokusZeichen();
+  pruefe('Fokus: „Aufdecken“ ab Schritt 2 – der Fokus liegt auf „Weiter“, nicht auf „◀ Zurück“', /^BUTTON\|(Weiter: .* ▶|Fertig ✓)$/.test(nachAufdecken1), `Fokus: ${nachAufdecken1}`);
   await zurueck();
 
   await oeffne('Gespräche · Sprechen');
@@ -755,6 +768,25 @@ async function uebungen(engine, pruefe) {
   await tippe(page.getByRole('button', { name: '1 Pfund Münze' }));
   await tippe(page.getByRole('button', { name: 'Leeren' }));
   await fokusNichtBody('Fokus: „Leeren“ (danach gesperrt)');
+  await zurueck();
+
+  // Schreiben: never on an ending or backwards control (the next Enter would end the story or step back).
+  await oeffne('Schreiben · Lesen');
+  await losTaste();
+  for (const text of ['It is a dog.', 'It is a cat.']) {
+    await page.getByLabel('Text auf Englisch').fill(text);
+    await page.getByRole('button', { name: /^Fertig ✓/ }).click();
+  }
+  await tippe(page.getByRole('button', { name: /^Level 1/ }));
+  await fokusGenau('Fokus: Schreiben „Level 1“ → Startseite – der Fokus liegt auf der Runde, nicht auf „Namen ändern“', 'DIV|Schreiben');
+  await tippe(page.getByRole('button', { name: 'Weiterschreiben ▶' }));
+  while ((await page.getByRole('button', { name: /Letzten Teil/ }).count()) > 0) {
+    await tippe(page.getByRole('button', { name: /Letzten Teil/ }));
+    if ((await page.getByRole('button', { name: /Letzten Teil/ }).count()) > 0) await fokusNichtBody('Fokus: Schreiben „Letzten Teil zurücknehmen“ (weitere Teile)');
+  }
+  const nachUndo = await fokusZeichen();
+  pruefe('Fokus: Schreiben letzter Teil zurückgenommen – der Fokus liegt nicht auf „Geschichte beenden“ und nicht auf der Seite',
+    !/Geschichte beenden|Namen ändern|^BODY/.test(nachUndo), `Fokus: ${nachUndo}`);
   await zurueck();
 
   // A WRONG choice is disabled; the focus moves on to another still enabled number of the group, not to the whole
