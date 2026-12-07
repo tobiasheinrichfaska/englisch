@@ -4,7 +4,7 @@
   "label": "Freizeit",
   "color": "purple",
   "items": [
-    {"emoji": "🧑‍🤝‍🧑", "en": "friend", "de": "Freund", "find": ["friend"]},
+    {"emoji": "🧑‍🤝‍🧑", "en": "friend", "de": "Freund", "nah": ["freund"], "find": ["friend"]},
     {"emoji": "🚲", "en": "bike", "de": "Fahrrad", "find": ["bike"]},
     {"emoji": "🏊", "en": "swim", "de": "schwimmen", "nah": ["sport"], "find": ["swim"]},
     {"emoji": "💃", "en": "dance", "de": "tanzen", "find": ["dance"]},

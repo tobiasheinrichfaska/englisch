@@ -188214,7 +188214,8 @@
          "sprechen": "sun",
          "nah": [
           "wetter",
-          "heiss"
+          "heiss",
+          "sonne"
          ]
         },
         {
@@ -188480,7 +188481,10 @@
          "en": "headphones",
          "de": "Kopfhörer",
          "bild": "🎧",
-         "sprechen": "headphones"
+         "sprechen": "headphones",
+         "nah": [
+          "hoeren"
+         ]
         },
         {
          "en": "map",
@@ -188512,7 +188516,8 @@
          "bild": "🎵",
          "sprechen": "music",
          "nah": [
-          "singen"
+          "singen",
+          "hoeren"
          ]
         },
         {
@@ -188595,7 +188600,10 @@
          "en": "listen",
          "de": "zuhören",
          "bild": "👂",
-         "sprechen": "listen"
+         "sprechen": "listen",
+         "nah": [
+          "hoeren"
+         ]
         },
         {
          "en": "talk",
@@ -188726,7 +188734,8 @@
          "bild": "👭",
          "sprechen": "sister",
          "nah": [
-          "familie"
+          "familie",
+          "freund"
          ]
         },
         {
@@ -188735,7 +188744,8 @@
          "bild": "👬",
          "sprechen": "brother",
          "nah": [
-          "familie"
+          "familie",
+          "freund"
          ]
         },
         {
@@ -188944,7 +188954,10 @@
          "en": "morning",
          "de": "Morgen",
          "bild": "🌅",
-         "sprechen": "morning"
+         "sprechen": "morning",
+         "nah": [
+          "sonne"
+         ]
         },
         {
          "en": "car",
@@ -189251,7 +189264,10 @@
          "en": "friend",
          "de": "Freund",
          "bild": "🧑‍🤝‍🧑",
-         "sprechen": "friend"
+         "sprechen": "friend",
+         "nah": [
+          "freund"
+         ]
         },
         {
          "en": "bike",
@@ -189653,7 +189669,8 @@
          "sprechen": "sun",
          "nah": [
           "wetter",
-          "heiss"
+          "heiss",
+          "sonne"
          ]
         },
         {
@@ -189903,7 +189920,10 @@
          "en": "headphones",
          "de": "Kopfhörer",
          "bild": "🎧",
-         "sprechen": "headphones"
+         "sprechen": "headphones",
+         "nah": [
+          "hoeren"
+         ]
         },
         {
          "en": "map",
@@ -189935,7 +189955,8 @@
          "bild": "🎵",
          "sprechen": "music",
          "nah": [
-          "singen"
+          "singen",
+          "hoeren"
          ]
         },
         {
@@ -190018,7 +190039,10 @@
          "en": "listen",
          "de": "zuhören",
          "bild": "👂",
-         "sprechen": "listen"
+         "sprechen": "listen",
+         "nah": [
+          "hoeren"
+         ]
         },
         {
          "en": "talk",
@@ -190141,7 +190165,8 @@
          "bild": "👭",
          "sprechen": "sister",
          "nah": [
-          "familie"
+          "familie",
+          "freund"
          ]
         },
         {
@@ -190150,7 +190175,8 @@
          "bild": "👬",
          "sprechen": "brother",
          "nah": [
-          "familie"
+          "familie",
+          "freund"
          ]
         },
         {
@@ -190359,7 +190385,10 @@
          "en": "morning",
          "de": "Morgen",
          "bild": "🌅",
-         "sprechen": "morning"
+         "sprechen": "morning",
+         "nah": [
+          "sonne"
+         ]
         },
         {
          "en": "car",
@@ -190650,7 +190679,10 @@
          "en": "friend",
          "de": "Freund",
          "bild": "🧑‍🤝‍🧑",
-         "sprechen": "friend"
+         "sprechen": "friend",
+         "nah": [
+          "freund"
+         ]
         },
         {
          "en": "bike",
