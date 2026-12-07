@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { anhalten, ortSetzen, vorlesen, vorlesenFehler } from '../../io/vorlesen';
 import { kartenVerborgen, meldungZu } from '../../logic/stunde/anzeige';
 import { rundenLevel } from '../../logic/stunde/ablauf';
@@ -12,6 +12,7 @@ import { GespraechVerlauf } from '../uebungen/GespraechVerlauf';
 import { WahlKarte } from '../uebungen/WahlKarte';
 import { FARBE, ZIEL, hauptknopf, knopf, kopfknopf } from '../uebungen/stil';
 import { Fuss } from './Fuss';
+import { endeDurchMeinenTipp } from './fussTipp';
 import { Steuerung } from './Steuerung';
 import { useStunde } from './stunde';
 import { WeitereAufgabe } from './WeitereAufgabe';
@@ -25,6 +26,18 @@ import { WeitereAufgabe } from './WeitereAufgabe';
  * task sees a card nobody has yet (the children see what comes). Hidden words stay on this
  * device; the step itself, the turns and the choices come from the host.
  */
+/**
+ * The end of the round. The bottom bar is gone, so the focus would be on the page: after this device's own
+ * „Fertig ✓“ the heading takes it (as at the end of a single-device task); never after another device's finish.
+ */
+function Geschafft({ letzteKarte }: { letzteKarte: number }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (endeDurchMeinenTipp(letzteKarte)) ref.current?.focus({ preventScroll: true });
+  }, [letzteKarte]);
+  return <h2 ref={ref} tabIndex={-1} style={{ margin: 0, fontSize: 34, outline: 'none' }}>Geschafft! 🎉</h2>;
+}
+
 /** „🔊 Für alle“ stays as the teacher left it, from card to card (this page only). */
 let fuerAlleGemerkt = false;
 
@@ -225,7 +238,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
           </p>
         ) : fertig ? (
           <>
-            <h2 style={{ margin: 0, fontSize: 34 }}>Geschafft! 🎉</h2>
+            <Geschafft letzteKarte={u.karten - 1} />
             {gastgeber ? (
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                 {naechstes !== undefined && (

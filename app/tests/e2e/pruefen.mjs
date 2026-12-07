@@ -957,6 +957,21 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   // „◀ Zurück“ while „Vorgelesen ✓“ waits; it ends on „Weiter ▶“ (the bar's own focus handling).
   const vorgelesen = ipad2.getByRole('button', { name: 'Vorgelesen ✓', exact: true });
   await vorgelesen.waitFor({ timeout: 5000 });
+  // The host does not answer at all: the button must keep the focus while it waits and after „bitte noch einmal tippen“ appears.
+  await ipad2.evaluate(() => {
+    window.__sendEcht = RTCDataChannel.prototype.send;
+    RTCDataChannel.prototype.send = function () {};
+  });
+  await vorgelesen.focus();
+  await vorgelesen.press('Enter');
+  await ipad2.waitForTimeout(500);
+  const wartend = await ipad2.evaluate(() => document.activeElement?.getAttribute('data-fuss') ?? document.activeElement?.tagName);
+  pruefe('Karte 3: während „Vorgelesen ✓“ wartet, bleibt der Fokus auf dem Knopf', wartend === 'vorgelesen', `Fokus: ${wartend}`);
+  await ipad2.getByText(/Das Lehrergerät hat nicht geantwortet/).waitFor({ timeout: 8000 });
+  await ipad2.waitForTimeout(100);
+  const ohneAntwort = await ipad2.evaluate(() => document.activeElement?.getAttribute('data-fuss') ?? document.activeElement?.tagName);
+  pruefe('Karte 3: ohne Antwort des Lehrergeräts liegt der Fokus weiter auf „Vorgelesen ✓“', ohneAntwort === 'vorgelesen', `Fokus: ${ohneAntwort}`);
+  await ipad2.evaluate(() => { RTCDataChannel.prototype.send = window.__sendEcht; });
   await ipad2.evaluate(() => {
     const echt = RTCDataChannel.prototype.send;
     RTCDataChannel.prototype.send = function (d) { window.setTimeout(() => echt.call(this, d), 250); };
@@ -996,10 +1011,27 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   await ipad2.getByRole('button', { name: /^A wählen$/ }).click();
   await gastgeber.getByRole('button', { name: 'A gewählt ✓' }).waitFor({ timeout: 5000 });
   pruefe('Wahl erscheint auf allen Geräten der Aufgabe', true);
+  // The device that taps the last „Fertig ✓“ (the iPad of the child on turn, else the teacher's) gets the focus on „Geschafft!“.
+  let tipper = gastgeber;
+  let anderer = ipad2;
   for (let i = 0; i < 30 && (await gastgeber.getByRole('heading', { name: 'Geschafft! 🎉' }).count()) === 0; i += 1) {
-    await gastgeber.getByRole('button', { name: /^(Weiter ▶|Fertig ✓)$/ }).click();
+    const ipadFertig = ipad2.getByRole('button', { name: 'Fertig ✓' });
+    if ((await ipadFertig.count()) > 0 && (await ipadFertig.isEnabled())) {
+      tipper = ipad2;
+      anderer = gastgeber;
+      await ipadFertig.click();
+    } else {
+      await gastgeber.getByRole('button', { name: /^(Weiter ▶|Fertig ✓)$/ }).click();
+    }
     await gastgeber.waitForTimeout(150);
   }
+  await ipad2.getByRole('heading', { name: 'Geschafft! 🎉' }).waitFor({ timeout: 5000 });
+  await gastgeber.waitForTimeout(300);
+  const aktiv = (seite) => seite.evaluate(() => `${document.activeElement?.tagName}|${document.activeElement?.textContent?.slice(0, 12)}`);
+  const hostFokus = await aktiv(tipper);
+  const ipadFokus = await aktiv(anderer);
+  pruefe('Ende der gemeinsamen Runde: das Gerät mit dem eigenen „Fertig ✓“ (' + (tipper === ipad2 ? 'iPad 2' : 'Lehrergerät') + ') hat den Fokus auf „Geschafft!“', hostFokus.startsWith('H2|Geschafft'), hostFokus);
+  pruefe('Ende der gemeinsamen Runde: das andere Gerät (Fremdänderung) bekommt keinen Fokus geschenkt', !ipadFokus.startsWith('H2|'), ipadFokus);
   await ipad2.getByRole('button', { name: 'Zurück zu den Übungen' }).click();
   pruefe('Nach „Geschafft!“: iPad 2 geht zurück und arbeitet normal weiter',
     await ipad2.getByText('Dieses Gerät heißt jetzt „iPad 2“.').waitFor({ timeout: 5000 }).then(() => true, () => false));

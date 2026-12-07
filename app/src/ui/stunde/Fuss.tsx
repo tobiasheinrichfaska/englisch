@@ -2,39 +2,21 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { anhalten } from '../../io/vorlesen';
 import { ichTue, mitGeraet } from '../../logic/stunde/anzeige';
 import { darfBlaettern, dranBei, istGastgeber, kinderAn, kinderDerAufgabe, leserBei, schnappenDarf, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
-import { tippWirkt, type FussKnopf, type FussLage, type Tipp } from '../../logic/fokus/tipp';
+import { tippWirkt, type FussLage } from '../../logic/fokus/tipp';
 import { rundenSchritte } from '../../logic/uebungen/runde';
 import type { RundenLevel } from '../../logic/uebungen/typen';
 import { FARBE, hauptknopf, knopf } from '../uebungen/stil';
 import { LeserWahl } from './LeserWahl';
 import { useStunde } from './stunde';
+import { ANTWORT_MS, tippHolen, tippMerken as merkeTipp, tippVergessen as vergissTipp } from './fussTipp';
 
-/** How long „Vorgelesen ✓“ waits for the teacher's device before it says so (instead of seeming to hang). */
-const ANTWORT_MS = 4000;
-
-/**
- * Which button of the bottom bar was tapped last. The next card re-mounts the bar (its key holds the card), and
- * „Vorgelesen ✓“ and „Ich lese!“ disappear: the focus would fall to the page. The bar puts it on the same-named
- * button of the new state, else on a neighbour, else on itself — but only when it really got lost, and only for
- * a tap of this device (a change made by another device never moves the focus).
- */
-let zuletztGetippt: Tipp | undefined;
-const merkeTipp = (knopf: FussKnopf, vorher: FussLage) => {
-  zuletztGetippt = { knopf, bis: Date.now() + 2 * ANTWORT_MS, vorher };
-};
-/** The tap's request was refused: a later change is none of this device's doing. */
-const vergissTipp = () => {
-  zuletztGetippt = undefined;
-};
-
-
-/** After the state changed: puts the focus back into the bar when this device's tap lost it (see above). */
+/** After the state changed (see fussTipp.ts): puts the focus back into the bar when this device's tap lost it (see above). */
 function fokusNachTipp(fuss: HTMLElement, jetzt: FussLage) {
-  const tipp = zuletztGetippt;
+  const tipp = tippHolen();
   const aktiv = document.activeElement;
   if (!tipp || (aktiv && aktiv !== document.body && document.contains(aktiv))) return;
   if (tipp.bis < Date.now()) {
-    zuletztGetippt = undefined;
+    vergissTipp();
     return;
   }
   // Only the change this tap causes counts: not one of another device, not a refused request.
@@ -43,7 +25,7 @@ function fokusNachTipp(fuss: HTMLElement, jetzt: FussLage) {
     .map((k) => fuss.querySelector<HTMLElement>(`button[data-fuss="${k}"]:not(:disabled)`))
     .find((e) => e) ?? fuss;
   ziel.focus({ preventScroll: true });
-  zuletztGetippt = undefined;
+  vergissTipp();
 }
 
 
@@ -129,9 +111,11 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
                 key={k.id}
                 type="button"
                 style={{ ...hauptknopf, fontSize: 24, opacity: geschnappt ? 0.5 : 1 }}
-                disabled={geschnappt}
+                // aria-disabled, not disabled: a disabled button drops the focus to the page while it waits.
+                aria-disabled={geschnappt || undefined}
                 data-fuss="schnappen"
                 onClick={() => {
+                  if (geschnappt) return;
                   merkeTipp('schnappen', lage);
                   setGeschnappt(true);
                   if (!anfragen({ typ: 'schnappen', aufgabe: u.aufgabe, karte: u.karte, kind: k.id })) vergissTipp();
@@ -152,9 +136,10 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
         <button
           type="button"
           style={{ ...hauptknopf, alignSelf: 'flex-start', opacity: gesendet ? 0.5 : 1 }}
-          disabled={gesendet}
+          aria-disabled={gesendet || undefined}
           data-fuss="vorgelesen"
           onClick={() => {
+            if (gesendet) return;
             merkeTipp('vorgelesen', lage);
             setGesendet(true);
             setKeineAntwort(false);
