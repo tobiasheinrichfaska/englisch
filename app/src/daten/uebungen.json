@@ -43603,7 +43603,7 @@
               },
               {
                "en": "home.",
-               "de": "zuhause.",
+               "de": "nach Hause.",
                "wort": "home",
                "verdeckt": "de"
               }
@@ -102243,7 +102243,7 @@
               },
               {
                "en": "lost?",
-               "de": "verloren?",
+               "de": "verirrt?",
                "wort": "lost"
               }
              ],
@@ -188178,7 +188178,10 @@
          "en": "penguin",
          "de": "Pinguin",
          "bild": "🐧",
-         "sprechen": "penguin"
+         "sprechen": "penguin",
+         "nah": [
+          "vogel"
+         ]
         },
         {
          "en": "photo",
@@ -188516,7 +188519,10 @@
          "en": "sport",
          "de": "Sport",
          "bild": "🤸",
-         "sprechen": "sport"
+         "sprechen": "sport",
+         "nah": [
+          "sport"
+         ]
         },
         {
          "en": "homework",
@@ -189257,7 +189263,10 @@
          "en": "swim",
          "de": "schwimmen",
          "bild": "🏊",
-         "sprechen": "swim"
+         "sprechen": "swim",
+         "nah": [
+          "sport"
+         ]
         },
         {
          "en": "dance",
@@ -189390,7 +189399,10 @@
          "en": "bird",
          "de": "Vogel",
          "bild": "🐦",
-         "sprechen": "bird"
+         "sprechen": "bird",
+         "nah": [
+          "vogel"
+         ]
         },
         {
          "en": "horse",
@@ -189416,7 +189428,8 @@
          "bild": "🎾",
          "sprechen": "tennis",
          "nah": [
-          "ball"
+          "ball",
+          "sport"
          ]
         },
         {
@@ -189425,7 +189438,8 @@
          "bild": "🏀",
          "sprechen": "basketball",
          "nah": [
-          "ball"
+          "ball",
+          "sport"
          ]
         },
         {
@@ -189438,7 +189452,10 @@
          "en": "climb",
          "de": "klettern",
          "bild": "🧗",
-         "sprechen": "climb"
+         "sprechen": "climb",
+         "nah": [
+          "sport"
+         ]
         },
         {
          "en": "guitar",
@@ -189600,7 +189617,10 @@
          "en": "penguin",
          "de": "Pinguin",
          "bild": "🐧",
-         "sprechen": "penguin"
+         "sprechen": "penguin",
+         "nah": [
+          "vogel"
+         ]
         },
         {
          "en": "photo",
@@ -189922,7 +189942,10 @@
          "en": "sport",
          "de": "Sport",
          "bild": "🤸",
-         "sprechen": "sport"
+         "sprechen": "sport",
+         "nah": [
+          "sport"
+         ]
         },
         {
          "en": "homework",
@@ -190639,7 +190662,10 @@
          "en": "swim",
          "de": "schwimmen",
          "bild": "🏊",
-         "sprechen": "swim"
+         "sprechen": "swim",
+         "nah": [
+          "sport"
+         ]
         },
         {
          "en": "dance",
@@ -190772,7 +190798,10 @@
          "en": "bird",
          "de": "Vogel",
          "bild": "🐦",
-         "sprechen": "bird"
+         "sprechen": "bird",
+         "nah": [
+          "vogel"
+         ]
         },
         {
          "en": "horse",
@@ -190798,7 +190827,8 @@
          "bild": "🎾",
          "sprechen": "tennis",
          "nah": [
-          "ball"
+          "ball",
+          "sport"
          ]
         },
         {
@@ -190807,7 +190837,8 @@
          "bild": "🏀",
          "sprechen": "basketball",
          "nah": [
-          "ball"
+          "ball",
+          "sport"
          ]
         },
         {
@@ -190820,7 +190851,10 @@
          "en": "climb",
          "de": "klettern",
          "bild": "🧗",
-         "sprechen": "climb"
+         "sprechen": "climb",
+         "nah": [
+          "sport"
+         ]
         },
         {
          "en": "guitar",
