@@ -173,6 +173,6 @@
 6. **Geschichten** öffnen, Level **8** „A Dragon in the Park – Deutsch verdeckt“ und „Los ▶“.
    Danach: Unter jedem Wort steht „Deutsch?“; ein Tipp zeigt das deutsche Wort. Nach den ersten Zeilen kommt eine Wahl mit zwei Reaktionen.
 7. **Gespräche** öffnen, Level **7** „At the market“.
-   Danach: Wer dran ist, wählt einen Satz („A sagen“); die Preise bleiben auf jedem Weg gleich (z. B. Brot £2 / „two pounds“).
+   Danach: Wer dran ist, wählt einen Satz („A sagen“); die üblichen Preise bleiben auf jedem Weg gleich (z. B. Brot £2 / „two pounds“); Scherzzeilen dürfen einen Rabatt geben.
 8. **Basiswortschatz** öffnen, Level **14** „Alle 200 Wörter: Deutsch → Englisch“.
    Danach: Wörter aus allen sechs Sets, auch Essen (z. B. „Brot“) und Freizeit (z. B. „Drachen“); das Englische ist verdeckt.

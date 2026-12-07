@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import roh from '../../../src/daten/uebungen.json';
 import { uebungMitId } from '../../../src/logic/uebungen/menue';
-import { datenLesen, levelZeilen, type BegriffeLevel } from '../../../src/logic/uebungen/typen';
+import { datenLesen, levelZeilen, type Begriff, type BegriffeLevel } from '../../../src/logic/uebungen/typen';
 import { rundenLevel } from '../../../src/logic/stunde/ablauf';
 import { STUFEN_NAMEN, wortGruppen, wortRunde } from '../../../src/logic/woerter/dreistufen';
 
@@ -75,6 +75,44 @@ describe('Wörter in drei Schritten', () => {
       const gruppen = wortGruppen(level, seed);
       expect(gruppen).toHaveLength(1);
       expect(wortRunde(level, seed).schritte).toHaveLength(9);
+    }
+  });
+
+  it('never puts two near-synonyms in one group, so only one of the three pictures fits the heard word (regression)', () => {
+    // house/home, drink/juice/water, tea/coffee, book/read, … are marked `nah` in the data.
+    const nahe = (a: Begriff, b: Begriff): boolean => (a.nah ?? []).some((n) => (b.nah ?? []).includes(n));
+    let gruppenGesamt = 0;
+    for (const l of levels) {
+      if (l.art !== 'begriffe') continue;
+      const gruppenZahl = Math.floor((l.anzahl ?? 3) / 3);
+      for (let seed = 0; seed < 400; seed++) {
+        const gruppen = wortGruppen(l, seed);
+        expect(gruppen.length, `${l.name}, Seed ${seed}`).toBe(gruppenZahl);
+        for (const g of gruppen) {
+          gruppenGesamt++;
+          for (let i = 0; i < g.length; i++) {
+            for (let j = i + 1; j < g.length; j++) {
+              const [a, b] = [g[i] as Begriff, g[j] as Begriff];
+              expect(nahe(a, b), `${l.name}, Seed ${seed}: ${a.en} / ${b.en}`).toBe(false);
+            }
+          }
+        }
+      }
+    }
+    expect(gruppenGesamt).toBeGreaterThan(1000);
+    // The data really mark the cases that were found.
+    const zuhause = levels.find((l) => l.name === 'Zuhause');
+    const nah = (en: string) => (zuhause?.art === 'begriffe' ? zuhause.begriffe.find((b) => b.en === en)?.nah : undefined) ?? [];
+    expect(nah('house').some((n) => nah('home').includes(n))).toBe(true);
+  });
+
+  it('a triple needs words of different near-sets: it is built when one exists and left out when none does', () => {
+    const b = (en: string, bild: string, nah?: string[]): Begriff => ({ en, de: en, bild, sprechen: en, ...(nah ? { nah } : {}) });
+    const level = (begriffe: Begriff[]): BegriffeLevel => ({ art: 'begriffe', name: 'x', verb: 'y', begriffe });
+    for (let seed = 0; seed < 100; seed++) {
+      expect(wortGruppen(level([b('a', '1', ['s']), b('b', '2', ['s']), b('c', '3')]), seed)).toHaveLength(0);
+      expect(wortGruppen(level([b('a', '1', ['s']), b('b', '2', ['s']), b('c', '3', ['s']), b('d', '4', ['t'])]), seed)).toHaveLength(0);
+      expect(wortGruppen(level([b('a', '1', ['s']), b('b', '2', ['s']), b('c', '3'), b('d', '4', ['t'])]), seed)).toHaveLength(1);
     }
   });
 });

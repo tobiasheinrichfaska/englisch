@@ -188112,7 +188112,10 @@
          "en": "drink",
          "de": "trinken",
          "bild": "🥤",
-         "sprechen": "drink"
+         "sprechen": "drink",
+         "nah": [
+          "getraenk"
+         ]
         },
         {
          "en": "elephant",
@@ -188154,7 +188157,10 @@
          "en": "juice",
          "de": "Saft",
          "bild": "🧃",
-         "sprechen": "juice"
+         "sprechen": "juice",
+         "nah": [
+          "getraenk"
+         ]
         },
         {
          "en": "kangaroo",
@@ -188202,7 +188208,10 @@
          "en": "photo",
          "de": "Foto",
          "bild": "📸",
-         "sprechen": "photo"
+         "sprechen": "photo",
+         "nah": [
+          "foto"
+         ]
         },
         {
          "en": "queen",
@@ -188220,7 +188229,10 @@
          "en": "sun",
          "de": "Sonne",
          "bild": "☀️",
-         "sprechen": "sun"
+         "sprechen": "sun",
+         "nah": [
+          "wetter"
+         ]
         },
         {
          "en": "tiger",
@@ -188244,7 +188256,10 @@
          "en": "water",
          "de": "Wasser",
          "bild": "💧",
-         "sprechen": "water"
+         "sprechen": "water",
+         "nah": [
+          "getraenk"
+         ]
         },
         {
          "en": "six",
@@ -188398,25 +188413,37 @@
          "en": "book",
          "de": "Buch",
          "bild": "📕",
-         "sprechen": "book"
+         "sprechen": "book",
+         "nah": [
+          "buch"
+         ]
         },
         {
          "en": "exercise book",
          "de": "Heft",
          "bild": "📓",
-         "sprechen": "exercise book"
+         "sprechen": "exercise book",
+         "nah": [
+          "buch"
+         ]
         },
         {
          "en": "pencil",
          "de": "Bleistift",
          "bild": "✏️",
-         "sprechen": "pencil"
+         "sprechen": "pencil",
+         "nah": [
+          "stift"
+         ]
         },
         {
          "en": "pen",
          "de": "Kuli",
          "bild": "🖊️",
-         "sprechen": "pen"
+         "sprechen": "pen",
+         "nah": [
+          "stift"
+         ]
         },
         {
          "en": "ruler",
@@ -188482,7 +188509,10 @@
          "en": "music",
          "de": "Musik",
          "bild": "🎵",
-         "sprechen": "music"
+         "sprechen": "music",
+         "nah": [
+          "singen"
+         ]
         },
         {
          "en": "sport",
@@ -188536,13 +188566,20 @@
          "en": "read",
          "de": "lesen",
          "bild": "📖",
-         "sprechen": "read"
+         "sprechen": "read",
+         "nah": [
+          "buch",
+          "stift"
+         ]
         },
         {
          "en": "write",
          "de": "schreiben",
          "bild": "✍️",
-         "sprechen": "write"
+         "sprechen": "write",
+         "nah": [
+          "stift"
+         ]
         },
         {
          "en": "listen",
@@ -188560,7 +188597,10 @@
          "en": "sing",
          "de": "singen",
          "bild": "🎤",
-         "sprechen": "sing"
+         "sprechen": "sing",
+         "nah": [
+          "singen"
+         ]
         },
         {
          "en": "English",
@@ -188602,7 +188642,10 @@
          "en": "draw",
          "de": "zeichnen",
          "bild": "🖍️",
-         "sprechen": "draw"
+         "sprechen": "draw",
+         "nah": [
+          "stift"
+         ]
         },
         {
          "en": "bus",
@@ -188640,25 +188683,37 @@
          "en": "mum",
          "de": "Mama",
          "bild": "👩",
-         "sprechen": "mum"
+         "sprechen": "mum",
+         "nah": [
+          "familie"
+         ]
         },
         {
          "en": "dad",
          "de": "Papa",
          "bild": "👨",
-         "sprechen": "dad"
+         "sprechen": "dad",
+         "nah": [
+          "familie"
+         ]
         },
         {
          "en": "sister",
          "de": "Schwester",
          "bild": "👭",
-         "sprechen": "sister"
+         "sprechen": "sister",
+         "nah": [
+          "familie"
+         ]
         },
         {
          "en": "brother",
          "de": "Bruder",
          "bild": "👬",
-         "sprechen": "brother"
+         "sprechen": "brother",
+         "nah": [
+          "familie"
+         ]
         },
         {
          "en": "baby",
@@ -188670,13 +188725,19 @@
          "en": "grandma",
          "de": "Oma",
          "bild": "👵",
-         "sprechen": "grandma"
+         "sprechen": "grandma",
+         "nah": [
+          "familie"
+         ]
         },
         {
          "en": "grandpa",
          "de": "Opa",
          "bild": "👴",
-         "sprechen": "grandpa"
+         "sprechen": "grandpa",
+         "nah": [
+          "familie"
+         ]
         },
         {
          "en": "dog",
@@ -188700,13 +188761,19 @@
          "en": "house",
          "de": "Haus",
          "bild": "🏠",
-         "sprechen": "house"
+         "sprechen": "house",
+         "nah": [
+          "haus"
+         ]
         },
         {
          "en": "home",
          "de": "Zuhause",
          "bild": "🏡",
-         "sprechen": "home"
+         "sprechen": "home",
+         "nah": [
+          "haus"
+         ]
         },
         {
          "en": "kitchen",
@@ -188724,7 +188791,10 @@
          "en": "bathroom",
          "de": "Badezimmer",
          "bild": "🛁",
-         "sprechen": "bathroom"
+         "sprechen": "bathroom",
+         "nah": [
+          "bad"
+         ]
         },
         {
          "en": "living room",
@@ -188736,13 +188806,19 @@
          "en": "toilet",
          "de": "Toilette",
          "bild": "🚽",
-         "sprechen": "toilet"
+         "sprechen": "toilet",
+         "nah": [
+          "bad"
+         ]
         },
         {
          "en": "shower",
          "de": "Dusche",
          "bild": "🚿",
-         "sprechen": "shower"
+         "sprechen": "shower",
+         "nah": [
+          "bad"
+         ]
         },
         {
          "en": "door",
@@ -188778,7 +188854,10 @@
          "en": "picture",
          "de": "Bild",
          "bild": "🖼️",
-         "sprechen": "picture"
+         "sprechen": "picture",
+         "nah": [
+          "foto"
+         ]
         },
         {
          "en": "TV",
@@ -188888,7 +188967,10 @@
          "en": "milk",
          "de": "Milch",
          "bild": "🥛",
-         "sprechen": "milk"
+         "sprechen": "milk",
+         "nah": [
+          "getraenk"
+         ]
         },
         {
          "en": "cheese",
@@ -188960,13 +189042,19 @@
          "en": "tea",
          "de": "Tee",
          "bild": "🍵",
-         "sprechen": "tea"
+         "sprechen": "tea",
+         "nah": [
+          "heissgetraenk"
+         ]
         },
         {
          "en": "coffee",
          "de": "Kaffee",
          "bild": "☕",
-         "sprechen": "coffee"
+         "sprechen": "coffee",
+         "nah": [
+          "heissgetraenk"
+         ]
         },
         {
          "en": "salad",
@@ -189118,19 +189206,29 @@
          "en": "weather",
          "de": "Wetter",
          "bild": "🌦️",
-         "sprechen": "weather"
+         "sprechen": "weather",
+         "nah": [
+          "wetter"
+         ]
         },
         {
          "en": "rain",
          "de": "Regen",
          "bild": "🌧️",
-         "sprechen": "rain"
+         "sprechen": "rain",
+         "nah": [
+          "wetter"
+         ]
         },
         {
          "en": "snow",
          "de": "Schnee",
          "bild": "❄️",
-         "sprechen": "snow"
+         "sprechen": "snow",
+         "nah": [
+          "wetter",
+          "kalt"
+         ]
         },
         {
          "en": "hot",
@@ -189142,19 +189240,28 @@
          "en": "cold",
          "de": "kalt",
          "bild": "🥶",
-         "sprechen": "cold"
+         "sprechen": "cold",
+         "nah": [
+          "kalt"
+         ]
         },
         {
          "en": "cloud",
          "de": "Wolke",
          "bild": "☁️",
-         "sprechen": "cloud"
+         "sprechen": "cloud",
+         "nah": [
+          "wetter"
+         ]
         },
         {
          "en": "wind",
          "de": "Wind",
          "bild": "🌬️",
-         "sprechen": "wind"
+         "sprechen": "wind",
+         "nah": [
+          "wetter"
+         ]
         },
         {
          "en": "rainbow",
@@ -189226,7 +189333,10 @@
          "en": "paint",
          "de": "malen",
          "bild": "🖌️",
-         "sprechen": "paint"
+         "sprechen": "paint",
+         "nah": [
+          "stift"
+         ]
         },
         {
          "en": "kite",
@@ -189276,7 +189386,10 @@
          "en": "drink",
          "de": "trinken",
          "bild": "🥤",
-         "sprechen": "drink"
+         "sprechen": "drink",
+         "nah": [
+          "getraenk"
+         ]
         },
         {
          "en": "elephant",
@@ -189318,7 +189431,10 @@
          "en": "juice",
          "de": "Saft",
          "bild": "🧃",
-         "sprechen": "juice"
+         "sprechen": "juice",
+         "nah": [
+          "getraenk"
+         ]
         },
         {
          "en": "kangaroo",
@@ -189366,7 +189482,10 @@
          "en": "photo",
          "de": "Foto",
          "bild": "📸",
-         "sprechen": "photo"
+         "sprechen": "photo",
+         "nah": [
+          "foto"
+         ]
         },
         {
          "en": "queen",
@@ -189384,7 +189503,10 @@
          "en": "sun",
          "de": "Sonne",
          "bild": "☀️",
-         "sprechen": "sun"
+         "sprechen": "sun",
+         "nah": [
+          "wetter"
+         ]
         },
         {
          "en": "tiger",
@@ -189408,7 +189530,10 @@
          "en": "water",
          "de": "Wasser",
          "bild": "💧",
-         "sprechen": "water"
+         "sprechen": "water",
+         "nah": [
+          "getraenk"
+         ]
         },
         {
          "en": "six",
@@ -189546,25 +189671,37 @@
          "en": "book",
          "de": "Buch",
          "bild": "📕",
-         "sprechen": "book"
+         "sprechen": "book",
+         "nah": [
+          "buch"
+         ]
         },
         {
          "en": "exercise book",
          "de": "Heft",
          "bild": "📓",
-         "sprechen": "exercise book"
+         "sprechen": "exercise book",
+         "nah": [
+          "buch"
+         ]
         },
         {
          "en": "pencil",
          "de": "Bleistift",
          "bild": "✏️",
-         "sprechen": "pencil"
+         "sprechen": "pencil",
+         "nah": [
+          "stift"
+         ]
         },
         {
          "en": "pen",
          "de": "Kuli",
          "bild": "🖊️",
-         "sprechen": "pen"
+         "sprechen": "pen",
+         "nah": [
+          "stift"
+         ]
         },
         {
          "en": "ruler",
@@ -189630,7 +189767,10 @@
          "en": "music",
          "de": "Musik",
          "bild": "🎵",
-         "sprechen": "music"
+         "sprechen": "music",
+         "nah": [
+          "singen"
+         ]
         },
         {
          "en": "sport",
@@ -189684,13 +189824,20 @@
          "en": "read",
          "de": "lesen",
          "bild": "📖",
-         "sprechen": "read"
+         "sprechen": "read",
+         "nah": [
+          "buch",
+          "stift"
+         ]
         },
         {
          "en": "write",
          "de": "schreiben",
          "bild": "✍️",
-         "sprechen": "write"
+         "sprechen": "write",
+         "nah": [
+          "stift"
+         ]
         },
         {
          "en": "listen",
@@ -189708,7 +189855,10 @@
          "en": "sing",
          "de": "singen",
          "bild": "🎤",
-         "sprechen": "sing"
+         "sprechen": "sing",
+         "nah": [
+          "singen"
+         ]
         },
         {
          "en": "English",
@@ -189750,7 +189900,10 @@
          "en": "draw",
          "de": "zeichnen",
          "bild": "🖍️",
-         "sprechen": "draw"
+         "sprechen": "draw",
+         "nah": [
+          "stift"
+         ]
         },
         {
          "en": "bus",
@@ -189780,25 +189933,37 @@
          "en": "mum",
          "de": "Mama",
          "bild": "👩",
-         "sprechen": "mum"
+         "sprechen": "mum",
+         "nah": [
+          "familie"
+         ]
         },
         {
          "en": "dad",
          "de": "Papa",
          "bild": "👨",
-         "sprechen": "dad"
+         "sprechen": "dad",
+         "nah": [
+          "familie"
+         ]
         },
         {
          "en": "sister",
          "de": "Schwester",
          "bild": "👭",
-         "sprechen": "sister"
+         "sprechen": "sister",
+         "nah": [
+          "familie"
+         ]
         },
         {
          "en": "brother",
          "de": "Bruder",
          "bild": "👬",
-         "sprechen": "brother"
+         "sprechen": "brother",
+         "nah": [
+          "familie"
+         ]
         },
         {
          "en": "baby",
@@ -189810,13 +189975,19 @@
          "en": "grandma",
          "de": "Oma",
          "bild": "👵",
-         "sprechen": "grandma"
+         "sprechen": "grandma",
+         "nah": [
+          "familie"
+         ]
         },
         {
          "en": "grandpa",
          "de": "Opa",
          "bild": "👴",
-         "sprechen": "grandpa"
+         "sprechen": "grandpa",
+         "nah": [
+          "familie"
+         ]
         },
         {
          "en": "dog",
@@ -189840,13 +190011,19 @@
          "en": "house",
          "de": "Haus",
          "bild": "🏠",
-         "sprechen": "house"
+         "sprechen": "house",
+         "nah": [
+          "haus"
+         ]
         },
         {
          "en": "home",
          "de": "Zuhause",
          "bild": "🏡",
-         "sprechen": "home"
+         "sprechen": "home",
+         "nah": [
+          "haus"
+         ]
         },
         {
          "en": "kitchen",
@@ -189864,7 +190041,10 @@
          "en": "bathroom",
          "de": "Badezimmer",
          "bild": "🛁",
-         "sprechen": "bathroom"
+         "sprechen": "bathroom",
+         "nah": [
+          "bad"
+         ]
         },
         {
          "en": "living room",
@@ -189876,13 +190056,19 @@
          "en": "toilet",
          "de": "Toilette",
          "bild": "🚽",
-         "sprechen": "toilet"
+         "sprechen": "toilet",
+         "nah": [
+          "bad"
+         ]
         },
         {
          "en": "shower",
          "de": "Dusche",
          "bild": "🚿",
-         "sprechen": "shower"
+         "sprechen": "shower",
+         "nah": [
+          "bad"
+         ]
         },
         {
          "en": "door",
@@ -189918,7 +190104,10 @@
          "en": "picture",
          "de": "Bild",
          "bild": "🖼️",
-         "sprechen": "picture"
+         "sprechen": "picture",
+         "nah": [
+          "foto"
+         ]
         },
         {
          "en": "TV",
@@ -190020,7 +190209,10 @@
          "en": "milk",
          "de": "Milch",
          "bild": "🥛",
-         "sprechen": "milk"
+         "sprechen": "milk",
+         "nah": [
+          "getraenk"
+         ]
         },
         {
          "en": "cheese",
@@ -190092,13 +190284,19 @@
          "en": "tea",
          "de": "Tee",
          "bild": "🍵",
-         "sprechen": "tea"
+         "sprechen": "tea",
+         "nah": [
+          "heissgetraenk"
+         ]
         },
         {
          "en": "coffee",
          "de": "Kaffee",
          "bild": "☕",
-         "sprechen": "coffee"
+         "sprechen": "coffee",
+         "nah": [
+          "heissgetraenk"
+         ]
         },
         {
          "en": "salad",
@@ -190242,19 +190440,29 @@
          "en": "weather",
          "de": "Wetter",
          "bild": "🌦️",
-         "sprechen": "weather"
+         "sprechen": "weather",
+         "nah": [
+          "wetter"
+         ]
         },
         {
          "en": "rain",
          "de": "Regen",
          "bild": "🌧️",
-         "sprechen": "rain"
+         "sprechen": "rain",
+         "nah": [
+          "wetter"
+         ]
         },
         {
          "en": "snow",
          "de": "Schnee",
          "bild": "❄️",
-         "sprechen": "snow"
+         "sprechen": "snow",
+         "nah": [
+          "wetter",
+          "kalt"
+         ]
         },
         {
          "en": "hot",
@@ -190266,19 +190474,28 @@
          "en": "cold",
          "de": "kalt",
          "bild": "🥶",
-         "sprechen": "cold"
+         "sprechen": "cold",
+         "nah": [
+          "kalt"
+         ]
         },
         {
          "en": "cloud",
          "de": "Wolke",
          "bild": "☁️",
-         "sprechen": "cloud"
+         "sprechen": "cloud",
+         "nah": [
+          "wetter"
+         ]
         },
         {
          "en": "wind",
          "de": "Wind",
          "bild": "🌬️",
-         "sprechen": "wind"
+         "sprechen": "wind",
+         "nah": [
+          "wetter"
+         ]
         },
         {
          "en": "rainbow",
@@ -190350,7 +190567,10 @@
          "en": "paint",
          "de": "malen",
          "bild": "🖌️",
-         "sprechen": "paint"
+         "sprechen": "paint",
+         "nah": [
+          "stift"
+         ]
         },
         {
          "en": "kite",

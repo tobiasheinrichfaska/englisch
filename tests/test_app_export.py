@@ -6,7 +6,7 @@ from functools import cache
 import pytest
 
 from build import APP_MENU, load_app_inhalte, load_documents, load_geschichten, load_vocab_store
-from src.logic.app_export import (antwort_bild, ALLEIN_GESPROCHEN, RECHENARTEN, app_daten, dialogkarte, gespraech_daten, schreib_daten, erklaerkarte, geschichte_daten, level_zeilen,
+from src.logic.app_export import (antwort_bild, nah_fehler, ALLEIN_GESPROCHEN, RECHENARTEN, app_daten, dialogkarte, gespraech_daten, schreib_daten, erklaerkarte, geschichte_daten, level_zeilen,
                                   dreistufenwoerter, preis_sprechen, preisaufgaben, rechenaufgaben, rechenkarte, satz_text, satzzeile, sprech_text, sprechtexte, validate_menu, verbkarte,
                                   verboten_anzahl, vokabelkarte, wort_text, zahlwort, zeitformenkarte)
 
@@ -1269,3 +1269,36 @@ def test_three_period_words_need_no_new_clip_and_the_real_levels_follow_the_voca
     assert [lv["name"] for lv in levels][:6] == ["Start-Wörter", "Satz-Wörter", "Schule", "Zuhause", "Essen", "Freizeit"]
     assert all(lv["art"] == "begriffe" for lv in levels)
     assert all("karten" not in lv for lv in levels)
+
+
+# --- near-sets: words whose pictures both fit either heard word (house/home, drink/juice/water, …) ---
+
+def test_near_sets_of_the_real_vocabulary_are_valid_and_carried_into_the_lesson_words():
+    assert nah_fehler(VOCAB) == []  # every id on at least two words, lists of unique non-empty ids
+    ids = {n for s in VOCAB.values() for i in s["items"] for n in i.get("nah", [])}
+    assert {"haus", "getraenk", "heissgetraenk", "buch", "bad", "wetter", "kalt", "stift", "familie"} <= ids
+    nah = {w["en"]: w.get("nah", []) for u in daten()["bereiche"] for x in u["uebungen"] if x["id"] == "dreistufen"
+           for l in x["level"] for w in l["begriffe"]}
+    assert set(nah["house"]) & set(nah["home"]) and set(nah["tea"]) & set(nah["coffee"])
+    assert set(nah["drink"]) & set(nah["juice"]) & set(nah["water"])
+    assert not set(nah["house"]) & set(nah["kitchen"])
+
+
+def test_near_set_faults_are_reported():
+    def vocab(*nah):
+        return {"X": {"items": [{"emoji": "🍎", "en": f"w{i}", "de": "x", **({"nah": n} if n is not None else {})}
+                                for i, n in enumerate(nah)]}}
+    assert nah_fehler(vocab(["a"], ["a", "b"], ["b"])) == []
+    assert any("only one word" in m for m in nah_fehler(vocab(["a"], None)))
+    assert any("unique near-set ids" in m for m in nah_fehler(vocab([], ["a"], ["a"])))
+    assert any("unique near-set ids" in m for m in nah_fehler(vocab("a", ["a"], ["a"])))
+    assert any("unique near-set ids" in m for m in nah_fehler(vocab(["a", "a"], ["a"])))
+
+
+def test_three_period_level_needs_three_words_outside_one_near_set():
+    store = {"X": {"id": "X", "items": [{"emoji": f"e{i}", "en": f"w{i}", "de": "x", "nah": ["s"]} for i in range(3)]}}
+    menu = menu_mit({"id": "d", "name": "Drei", "art": "dreistufen", "level": [{"name": "L", "sets": ["X"]}]})
+    assert any("no three words" in m for m in validate_menu(menu, DOCS, {**VOCAB, **store}, INHALTE))
+    store["X"]["items"][2].pop("nah")
+    store["X"]["items"].append({"emoji": "e9", "en": "w9", "de": "x"})
+    assert not any("no three words" in m for m in validate_menu(menu, DOCS, {**VOCAB, **store}, INHALTE))
