@@ -19,7 +19,7 @@ const ZIEL: Ziel = { zone: 'zone-x', adresse: 'beispiel.b-cdn.net', passwort: 'g
 const FREI = 'camera=(self), microphone=(self), geolocation=()';
 
 /** A storage zone in memory, with the public address in front of it. */
-function bunny(start: Record<string, string> = {}, opts: { policy?: string; putStatus?: number } = {}) {
+function bunny(start: Record<string, string> = {}, opts: { policy?: string; putStatus?: number; keepOld?: boolean; served?: Record<string, string> } = {}) {
   const speicher = new Map<string, Uint8Array>(
     Object.entries(start).map(([pfad, text]) => [pfad, bytes(text)]),
   );
@@ -34,7 +34,8 @@ function bunny(start: Record<string, string> = {}, opts: { policy?: string; putS
       if (init?.method === 'PUT') {
         if (opts.putStatus) return new Response(null, { status: opts.putStatus });
         abgelegt.push(pfad);
-        speicher.set(pfad, init.body as Uint8Array);
+        // keepOld: the zone says 201 but keeps what it had.
+        if (!opts.keepOld) speicher.set(pfad, init.body as Uint8Array);
         return new Response(null, { status: 201 });
       }
       const eintraege = [...speicher]
@@ -46,7 +47,8 @@ function bunny(start: Record<string, string> = {}, opts: { policy?: string; putS
         }));
       return Response.json(eintraege);
     }
-    const inhalt = speicher.get(u.pathname.slice(1));
+    const verfaelscht = opts.served?.[u.pathname.slice(1)];
+    const inhalt = verfaelscht === undefined ? speicher.get(u.pathname.slice(1)) : bytes(verfaelscht);
     if (!inhalt) return new Response(null, { status: 404 });
     return new Response(inhalt as Uint8Array<ArrayBuffer>, {
       headers: { 'Permissions-Policy': opts.policy ?? FREI },
@@ -131,6 +133,19 @@ describe('publishing the built app', () => {
   it('fails when the page does not allow the microphone', async () => {
     const b = bunny({}, { policy: 'camera=(self), microphone=()' });
     await expect(veroeffentlichen(build(), ZIEL, b.umgebung)).rejects.toThrow('microphone nicht frei');
+  });
+
+  it('reads the storage back and fails when the zone accepted the upload but kept the old content', async () => {
+    const alt = Object.fromEntries(build().map((d) => [d.pfad, `alt ${d.pfad}`]));
+    const b = bunny(alt, { keepOld: true });
+    await expect(veroeffentlichen(build(), ZIEL, b.umgebung)).rejects.toThrow('liegen nicht wie gebaut im Speicher');
+  });
+
+  it('reads the public address back and fails when it serves other bytes than were uploaded', async () => {
+    const b = bunny({}, { served: { 'index.html': 'veraltete Seite' } });
+    await expect(veroeffentlichen(build(), ZIEL, b.umgebung)).rejects.toThrow(
+      'online nicht wie gebaut — index.html: anderer Inhalt',
+    );
   });
 });
 

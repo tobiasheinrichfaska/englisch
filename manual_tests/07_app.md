@@ -46,10 +46,15 @@
    Danach: Rot: „„mia“ ist schon dabei.“ Die Liste bleibt bei zwei Namen. **Nicht offensichtlich:** Groß- und Kleinschreibung zählen nicht.
 5. Das Feld leeren und auf **„Dazu“** tippen.
    Danach: Rot: „Bitte einen Namen eintippen.“
+5a. `Ida` eintippen, aber **nicht** auf „Dazu“ tippen.
+   Danach: Die Liste bleibt bei zwei Namen, der Knopf heißt aber schon „Los geht's mit 3 Personen ▶“ – ein getippter, noch nicht übernommener Name zählt mit. **Nicht offensichtlich:** Tippt man jetzt auf „Los geht's mit 3 Personen ▶“, nimmt der Knopf den Namen selbst mit auf (Schritt 8 prüft das mit Tom). Hier stattdessen das Feld leeren; der Knopf heißt wieder „Los geht's mit 2 Personen ▶“.
+5b. `mia` eintippen (der Name ist schon da) und auf **„Los geht's mit 2 Personen ▶“** tippen.
+   Danach: Die Runde startet nicht. Der Knopf behielt die alte Zahl („… 2 Personen ▶“), und rot steht: „„mia“ ist schon dabei.“ Das Feld leeren.
 6. Bei „Tom“ auf **✕** tippen.
    Danach: Tom ist weg; der Knopf heißt „Los geht's mit 1 Person ▶“.
 7. `Tom` eintippen und auf **„Dazu“** tippen.
    Danach: „2. Tom“ ist wieder da.
+7a. Das Feld bleibt leer. Auf dem Knopf steht „Los geht's mit 2 Personen ▶“.
 8. Auf **„Los geht's mit 2 Personen ▶“** tippen.
    Danach: Die Startseite der Runde: die Level-Reihe 1 bis 8 mit „Level 1: A Day at the Zoo“, der Titel „A Day at the Zoo“ mit „Ein Tag in dem Zoo“ darunter, „Es fängt an: **Mia**“, der Knopf „Los ▶“, oben rechts „Namen ändern“. **Nicht offensichtlich:** Die Namen sind jetzt auf diesem iPad gespeichert – die nächste Übung fragt nicht mehr (MT-45).
 
@@ -546,3 +551,19 @@
    Danach: Es liegt nichts Neues auf dem Tablett, und die Seite wechselt **nicht**.
 3. Mit dem Finger auf einer **leeren Fläche** (neben den Münzen und dem Tablett) kräftig waagerecht wischen.
    Danach: Die Seite wechselt wie gewohnt zur Nachbarseite („‹ Geteilt“); die Aufgabe der Runde bleibt dieselbe. **Nicht offensichtlich:** Das Wischen auf freier Fläche darf durch den Schutz der Münzen nicht gesperrt sein.
+
+## MT-UE: Versteckte Überschriften mit dem VoiceOver-Rotor
+
+**Voraussetzungen:** Ein echtes iPad mit eingeschaltetem VoiceOver (Einstellungen › Bedienungshilfen). Namen sind eingetragen (MT-21). Für Teil B zusätzlich ein zweites iPad, das der Stunde beigetreten ist (08_netz.md).
+
+**Schritte:**
+1. Teil A, allein: **Lesen › Geschichten**, Level 1, „Los ▶“ tippen. Den Rotor mit zwei Fingern drehen, bis „Überschriften“ gewählt ist, und mit einem Finger nach unten streichen.
+   Danach: VoiceOver nennt zuerst die Überschrift der Ebene 1 mit dem Namen der Übung („Geschichten“), dann eine Überschrift der Ebene 2: „Karte 1 von 26“. Auf dem Bildschirm sind diese beiden Überschriften nicht zu sehen.
+2. Auf **„Weiter: Tom ▶“** tippen und den Rotor wieder auf „Überschriften“ stellen.
+   Danach: Die Überschrift der Ebene 2 heißt „Karte 2 von 26“. **Nicht offensichtlich:** Es gibt je Seite genau eine Überschrift der Ebene 1 und eine Karten-Überschrift, keine alte „Karte 1 von 26“ daneben.
+3. Dasselbe in einer zweiten Übung, z. B. **Rechnen › Plus**.
+   Danach: Die Überschrift der Ebene 1 heißt „Plus“, darunter „Karte 1 von …“ mit der Kartenzahl der Übung.
+4. Teil B, gemeinsame Runde: Auf dem Lehrer-iPad eine Aufgabe an das zweite iPad schicken; auf dem zweiten iPad mit dem Rotor „Überschriften“ durchstreichen.
+   Danach: Auch hier eine Überschrift der Ebene 1 mit dem Namen der Übung und eine der Ebene 2 „Karte N von M“; nach „Weiter“ des Lehrers zählt N mit.
+
+**Ergebnis:** Der Rotor findet auf jeder Seite einen Namen der Übung und die Nummer der Karte; sichtbar ändert sich nichts.
