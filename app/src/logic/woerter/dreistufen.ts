@@ -2,7 +2,7 @@
 // 1 „Das ist …“ (see and hear it), 2 „Zeig mir …“ (hear it, tap its picture among three), 3 „Was ist das?“ (say it).
 // Nothing has to be read: the words are heard, the pictures do the work.
 import { zufall } from '../uebungen/runde';
-import type { Begriff, BegriffeLevel } from '../uebungen/typen';
+import { verwechselbar, type Begriff, type BegriffeLevel } from '../uebungen/typen';
 
 export type Stufe = 1 | 2 | 3;
 
@@ -32,7 +32,7 @@ function mischen<T>(liste: readonly T[], r: () => number): T[] {
 
 /**
  * The words of a round: `anzahl` of the level's words, in groups of three whose pictures and words all differ
- * (two words with one picture could not be told apart), taken in a shuffled order. Fewer if the level has no more
+ * (two words with one picture could not be told apart) and that share no near-set (house/home: both pictures fit either word), taken in a shuffled order. Fewer if the level has no more
  * words that differ.
  */
 export function wortGruppen(level: BegriffeLevel, seed: number): Begriff[][] {
@@ -51,14 +51,14 @@ export function wortGruppen(level: BegriffeLevel, seed: number): Begriff[][] {
 
 const MAX_VERSUCHE = 60;
 
-/** Groups of three that differ in picture and word, taken greedily in the given order (a word that fits no group stays for the next one). */
+/** Groups of three that differ in picture, word and near-set, taken greedily in the given order (a word that fits no group stays for the next one). */
 function gierig(rest: Begriff[], gruppenZahl: number): Begriff[][] {
   const gruppen: Begriff[][] = [];
   while (gruppen.length < gruppenZahl) {
     const gruppe: Begriff[] = [];
     for (let i = 0; i < rest.length && gruppe.length < 3; ) {
       const b = rest[i] as Begriff;
-      if (gruppe.every((g) => g.bild !== b.bild && g.en !== b.en)) {
+      if (gruppe.every((g) => !verwechselbar(g, b))) {
         gruppe.push(b);
         rest.splice(i, 1);
       } else i += 1;

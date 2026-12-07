@@ -132,6 +132,8 @@ export interface Begriff {
   readonly de: string;
   readonly bild: string;
   readonly sprechen: string;
+  /** Near-sets (ids from the data): two words sharing one are never in one group (both pictures would fit either word). */
+  readonly nah?: readonly string[];
 }
 
 /** Wörter in drei Schritten: „Das ist …“, „Zeig mir …“, „Was ist das?“ — three words at a time, without reading. */
@@ -311,15 +313,20 @@ function muenzLevel(x: Roh, ort: string): Omit<MuenzLevel, 'name' | 'verb' | 'ti
   return { art: 'muenzen', modus, muenzen, aufgaben, ...(typeof x.anzahl === 'number' ? { anzahl: x.anzahl } : {}) };
 }
 
+/** Two words that cannot stand in one group: one picture, one word or a shared near-set. */
+export function verwechselbar(a: Begriff, b: Begriff): boolean {
+  return a.bild === b.bild || a.en === b.en || (a.nah ?? []).some((n) => (b.nah ?? []).includes(n));
+}
+
 function dreiVerschieden(w: readonly Begriff[]): boolean {
   for (let i = 0; i < w.length; i++) {
     for (let j = i + 1; j < w.length; j++) {
       const a = w[i] as Begriff;
       const b = w[j] as Begriff;
-      if (a.bild === b.bild || a.en === b.en) continue;
+      if (verwechselbar(a, b)) continue;
       for (let k = j + 1; k < w.length; k++) {
         const c = w[k] as Begriff;
-        if (c.bild !== a.bild && c.bild !== b.bild && c.en !== a.en && c.en !== b.en) return true;
+        if (!verwechselbar(a, c) && !verwechselbar(b, c)) return true;
       }
     }
   }
@@ -332,7 +339,8 @@ function begriffeLevel(x: Roh, ort: string): Omit<BegriffeLevel, 'name' | 'verb'
     if (!istObjekt(b) || !istText(b.en) || !istText(b.de) || !istText(b.bild) || !istText(b.sprechen)) {
       throw new Error(`${ort}, Wort ${i + 1}: en, de, bild oder sprechen fehlt`);
     }
-    return { en: b.en, de: b.de, bild: b.bild, sprechen: b.sprechen };
+    const nah = Array.isArray(b.nah) && b.nah.every(istText) ? (b.nah as string[]) : [];
+    return { en: b.en, de: b.de, bild: b.bild, sprechen: b.sprechen, ...(nah.length > 0 ? { nah } : {}) };
   });
   if (x.anzahl !== undefined && (typeof x.anzahl !== 'number' || !Number.isInteger(x.anzahl) || x.anzahl < 3 || x.anzahl % 3 !== 0)) {
     throw new Error(`${ort}: anzahl ist 3, 6, 9 …`);

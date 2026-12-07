@@ -670,9 +670,33 @@ def dreistufenwoerter(sets: list[str], vocab: dict) -> list[dict]:
             if item["en"].lower() in FUNKTIONSWOERTER:
                 continue
             karte = vokabelkarte(item)
-            woerter.append({"en": item["en"], "de": item["de"], "bild": karte["bild"],
-                            "sprechen": karte["zeilen"][0]["sprechen"]})
+            wort = {"en": item["en"], "de": item["de"], "bild": karte["bild"],
+                    "sprechen": karte["zeilen"][0]["sprechen"]}
+            if item.get("nah"):
+                wort["nah"] = list(item["nah"])
+            woerter.append(wort)
     return woerter
+
+
+def nah_fehler(vocab: dict) -> list[str]:
+    """Problems of the `nah` lists of vocabulary words: a near-set (e.g. house/home, whose pictures both fit either
+    word) is an id listed on its words; the three-period lesson never puts two words of one near-set in a group."""
+    fehler, wo = [], {}
+    for set_id, s in vocab.items():
+        items = s.get("items")
+        for i in items if isinstance(items, list) else []:
+            if not isinstance(i, dict) or "nah" not in i:
+                continue
+            nah = i["nah"]
+            if not (isinstance(nah, list) and nah and all(_text(n) and n == n.strip() for n in nah)
+                    and len(set(nah)) == len(nah)):
+                fehler.append(f"vocabulary set '{set_id}', word '{i.get('en')}': 'nah' lists unique near-set ids")
+                continue
+            for n in nah:
+                wo.setdefault(n, []).append(f"{set_id}/{i.get('en')}")
+    fehler += [f"near-set '{n}' has only one word ({w[0]}) — it needs two or it does nothing"
+               for n, w in wo.items() if len(w) < 2]
+    return fehler
 
 
 def _drei_verschieden(woerter: list[dict]) -> bool:
@@ -680,11 +704,16 @@ def _drei_verschieden(woerter: list[dict]) -> bool:
     for i, a in enumerate(woerter):
         for j in range(i + 1, len(woerter)):
             b = woerter[j]
-            if a["bild"] == b["bild"] or a["en"] == b["en"]:
+            if _gleich(a, b):
                 continue
-            if any(c["bild"] not in (a["bild"], b["bild"]) and c["en"] not in (a["en"], b["en"]) for c in woerter[j + 1:]):
+            if any(not _gleich(a, c) and not _gleich(b, c) for c in woerter[j + 1:]):
                 return True
     return False
+
+
+def _gleich(a: dict, b: dict) -> bool:
+    """Whether two words cannot stand in one group: same picture, same word or a shared near-set."""
+    return a["bild"] == b["bild"] or a["en"] == b["en"] or bool(set(a.get("nah", ())) & set(b.get("nah", ())))
 
 
 def _validate_dreistufen(stufe: dict, wo: str, vocab: dict) -> list[str]:
@@ -976,7 +1005,7 @@ def _validate_vocab(vocab: dict[str, dict]) -> list[str]:
             continue
         errors += [f"{wo}, entry {nr}: needs 'emoji', 'en' and 'de'" for nr, item in enumerate(items, 1)
                    if not (isinstance(item, dict) and all(_text(item.get(k)) for k in ("emoji", "en", "de")))]
-    return errors
+    return errors + nah_fehler(vocab)
 
 
 def validate_menu(menu: dict, docs_by_id: dict[str, dict], vocab: dict[str, dict] | None = None,
