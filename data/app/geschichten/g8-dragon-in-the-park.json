@@ -209,7 +209,7 @@
         "frage": "Where=Wo do=tun they=sie look?=schauen?",
         "optionen": [
           { "text": "They=Sie look=schauen in=in the=dem zoo.=Zoo.", "ziel": "zoo" },
-          { "text": "They=Sie look=schauen at=an the=der school.=Schule.", "ziel": "schule" }
+          { "text": "They=Sie look=schauen at=an the=die school.=Schule.", "ziel": "schule" }
         ]
       }
     },
