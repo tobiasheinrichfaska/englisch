@@ -36,7 +36,9 @@ export function Satz({
   // A word that stands twice in a row („is“ … „is“) has the same name twice: its place is added („2. von 2“).
   const schluessel = (token: Token, t: number) => {
     const { enVerdeckt, deVerdeckt } = zustand(t);
-    return enVerdeckt ? null : `${token.en}\u0000${deVerdeckt ? '' : token.de}`;
+    // A covered word is keyed by its visible German gloss (or by nothing when that is hidden too), never by the English.
+    if (enVerdeckt) return `\u0001${!deVerdeckt && token.verdeckt !== 'beide' ? token.de : ''}`;
+    return `${token.en}\u0000${deVerdeckt ? '' : token.de}`;
   };
   const schluesselAlle = tokens.map(schluessel);
   return (
@@ -55,9 +57,9 @@ export function Satz({
         // The German word under a covered „?“ is on show (Gestern → say „yesterday“) unless it would give the answer
         // away (`beide`: a hidden sum, a tense said without German); then it is not in the name either.
         const glosseSichtbar = !deVerdeckt && !(enVerdeckt && token.verdeckt === 'beide');
-        const gleiche = schluesselAlle[t] === null ? [] : schluesselAlle.flatMap((k, i) => (k === schluesselAlle[t] ? [i] : []));
-        const wortName =
-          gleiche.length > 1 ? `${token.en}${deVerdeckt ? '' : ` ${token.de}`} – ${gleiche.indexOf(t) + 1}. von ${gleiche.length}` : undefined;
+        const gleiche = schluesselAlle.flatMap((k, i) => (k === schluesselAlle[t] ? [i] : []));
+        const platz = gleiche.length > 1 ? ` – ${gleiche.indexOf(t) + 1}. von ${gleiche.length}` : '';
+        const wortName = platz ? `${token.en}${deVerdeckt ? '' : ` ${token.de}`}${platz}` : undefined;
         const rahmen = liste
           ? {
               border: `2px solid ${verboten ? FARBE.fehler : FARBE.feld}`,
@@ -76,7 +78,7 @@ export function Satz({
               wortKnoepfe.current[t] = e;
             }}
             aria-label={
-              enVerdeckt ? `verdeckt${glosseSichtbar ? `: ${token.de}` : ''} – antippen zum Aufdecken` : wortName
+              enVerdeckt ? `verdeckt${glosseSichtbar ? `: ${token.de}` : ''} – antippen zum Aufdecken${platz}` : wortName
             }
             lang={enVerdeckt ? 'de' : undefined}
             onClick={() => (enVerdeckt ? onAufdecken(t) : onWort(token))}
