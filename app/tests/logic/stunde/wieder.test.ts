@@ -19,6 +19,7 @@ import {
   anmeldung,
   anspruchPruefen,
   ausweisLesen,
+  namenMerken,
   namenSenden,
   namenUebernommen,
   sicherungLesen,
@@ -28,6 +29,15 @@ import {
 } from '../../../src/logic/stunde/wieder';
 
 describe('names stored on an iPad (regression)', () => {
+  it('a „Kind n“ the host made up does not replace the real name stored; a suffixed or hand-chosen name does', () => {
+    expect(namenMerken(['Maximilian-Josef', 'Ida'], ['Kind 2', 'Ida'])).toEqual(['Maximilian-Josef', 'Ida']);
+    expect(namenMerken(['Maximilian-Josef'], ['Maximilian-J (iPad 2)'])).toEqual(['Maximilian-J (iPad 2)']);
+    expect(namenMerken(['Ida'], ['Ben'])).toEqual(['Ben']);
+    expect(namenMerken(['Ida'], ['Kind 3', 'Kind 4'])).toEqual(['Ida', 'Kind 4']);
+    expect(namenMerken(['Kind 2'], ['Kind 2'])).toEqual(['Kind 2']);
+    expect(namenMerken([], ['Kind 2'])).toEqual(['Kind 2']);
+  });
+
   it('go to the teacher only into a lesson the iPad was not part of — coming back, the host is right', () => {
     const vorher = { kennung: 'stunde-1', ich: 'ipad-1' };
     expect(namenSenden(undefined, 'stunde-1', 'ipad-1')).toBe(true);

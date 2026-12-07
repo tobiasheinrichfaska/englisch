@@ -24,11 +24,11 @@ import {
   standText,
 } from '../../logic/stunde/nachrichten';
 import { geraetDazu, geraeteDerAufgabe, geraetWeg, keinPlatz, kinderAn, neueAufgabeId, stundeNeu, uebungBeenden, uebungStarten, type Ergebnis } from '../../logic/stunde/stunde';
-import { VOLL_TEXT, verbindungLesen, verbindungText, type Verbindungsnachricht } from '../../logic/stunde/verbindung';
+import { vollText, verbindungLesen, verbindungText, type Verbindungsnachricht, type VollGrund } from '../../logic/stunde/verbindung';
 import { ortszeit, probeDazu, versatz, VORLAUF_MS, type Probe } from '../../logic/stunde/uhr';
 import { ANMELDE_MS, VOLL_SCHLIESSEN_MS, eimerNehmen, eimerNeu } from '../../logic/stunde/drossel';
 import { anAlle, endeSenden, nachholen } from '../../logic/stunde/nachholen';
-import { anmeldung, anspruchPruefen, MAX_IPADS, namenSenden, namenUebernommen, nachNeustart, wiederkehrer, type Ausweis } from '../../logic/stunde/wieder';
+import { anmeldung, anspruchPruefen, MAX_IPADS, namenMerken, namenSenden, namenUebernommen, nachNeustart, wiederkehrer, type Ausweis } from '../../logic/stunde/wieder';
 import { BEENDEN_SPERRE_MS, meldungZu } from '../../logic/stunde/anzeige';
 import type { AppDaten } from '../../logic/uebungen/typen';
 import { Kontext, type Sitzung, type StundeApi, type Verbunden } from './stunde';
@@ -216,15 +216,15 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
             return undefined;
           }
           // Refused before anything is noted: an iPad the lesson has no place for must not count as connected.
-          const voll = zurueck
-            ? undefined
-            : zaehler.current >= MAX_IPADS
-              ? `Mehr als ${MAX_IPADS} iPads gehen in einer Stunde nicht – bitte „Stunde beenden“ und neu einladen.`
-              : keinPlatz(s.stand);
-          if (voll) {
-            setMeldung(voll);
+          const grund: VollGrund | undefined = zurueck ? undefined : zaehler.current >= MAX_IPADS ? 'zaehler' : keinPlatz(s.stand) ? 'platz' : undefined;
+          if (grund) {
+            setMeldung(
+              grund === 'zaehler'
+                ? `Mehr als ${MAX_IPADS} iPads gehen in einer Stunde nicht – bitte „Stunde beenden“ und neu einladen.`
+                : keinPlatz(s.stand),
+            );
             // Tell the iPad why, then close after a moment (a close right behind the send may drop it).
-            kanal.senden(verbindungText({ t: 'voll' }));
+            kanal.senden(verbindungText({ t: 'voll', grund }));
             window.setTimeout(() => kanal.schliessen(), VOLL_SCHLIESSEN_MS);
             return undefined;
           }
@@ -333,7 +333,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
             else if (v.t === 'voll') {
               if (sitzungRef.current?.rolle === 'geraet') return; // only a refused newcomer takes it; a seated iPad ignores it
               // Refused: no place left. Not a lost connection, so no rejoin attempt (beiEnde below ignores it).
-              vomGastgeberGetrennt(VOLL_TEXT);
+              vomGastgeberGetrennt(vollText(v.grund));
               kanal.schliessen();
             } else if (v.t === 'ende') {
               ausweisRef.current = undefined;
@@ -374,7 +374,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
             const wartet = namenAusstehend.current !== undefined;
             if (!wartet && (hier.length > 0 || hatteKinder.current)) {
               hatteKinder.current = hier.length > 0 || hatteKinder.current;
-              namenSpeichern(hier);
+              namenSpeichern(namenMerken(namenLaden(), hier));
             }
             // Its place in this lesson, for a reload (kept on the device only; the screen shows it after one).
             const a = { kennung: e.stand.kennung, ich: s.ich, name: s.name, gastgeber: s.gastgeber, zeit: Date.now() };

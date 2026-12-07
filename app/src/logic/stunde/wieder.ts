@@ -8,6 +8,7 @@
 import { gleicheIdentitaet, identitaetLesen, identitaetText, type Identitaet } from '../netz/identitaet';
 import { hostNachrichtLesen, standText } from './nachrichten';
 import { ganzeZahl, istKennung, type Geraet, type Stand } from './stunde';
+import { gleicherName } from './typen';
 import { istPlatzCode, type Verbindungsnachricht } from './verbindung';
 
 /** After this long a stored lesson or device place counts as gone (far longer than a lesson). */
@@ -145,6 +146,23 @@ export const namenSenden = (vorher: Pick<Ausweis, 'kennung' | 'ich'> | undefined
  */
 export const namenUebernommen = (gesendet: readonly string[], hier: readonly string[]): boolean =>
   gesendet.length === 0 || hier.length > 0;
+
+/** A name the host gave as a last resort when no better one fitted: „Kind 2“. */
+const NOTNAME = /^Kind \d+$/;
+
+/**
+ * The names a device remembers for itself: what the host shows at it (`hier`), except that a „Kind n“ the host
+ * made up for a child whose real name it could not keep stands for the stored name nobody at the device has any
+ * more (in order). So a refused long name is not lost from the device; a name the teacher chose by hand differs
+ * from the pattern or from the stored ones and is taken over as it is.
+ */
+export function namenMerken(gespeichert: readonly string[], hier: readonly string[]): string[] {
+  const vermisst = gespeichert.filter((g) => !hier.some((h) => gleicherName(g, h) || h.startsWith(`${g} (`)));
+  return hier.map((h) => {
+    if (!NOTNAME.test(h) || gespeichert.some((g) => gleicherName(g, h))) return h;
+    return vermisst.shift() ?? h;
+  });
+}
 
 /**
  * The place an iPad claims when it joins again: its old device of this lesson — if the lesson is the same and

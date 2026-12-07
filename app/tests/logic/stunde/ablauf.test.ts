@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import roh from '../../../src/daten/uebungen.json';
 import { ablaufAus, rundenLevel, zuhoerenVoreingestellt } from '../../../src/logic/stunde/ablauf';
 import { stundeNeu, geraetDazu, kindNeu, uebungStarten, vorgelesen, waehlen, weiter, type Ergebnis, type Stand } from '../../../src/logic/stunde/stunde';
-import { VOLL_TEXT, verbindungLesen, verbindungText } from '../../../src/logic/stunde/verbindung';
+import { VOLL_TEXT, ZAEHLER_TEXT, verbindungLesen, vollText, verbindungText } from '../../../src/logic/stunde/verbindung';
 import { MAX_GERAETE } from '../../../src/logic/stunde/typen';
 import { rundenSchritte } from '../../../src/logic/uebungen/runde';
 import { datenLesen } from '../../../src/logic/uebungen/typen';
@@ -71,6 +71,8 @@ describe('Verbindungsnachrichten', () => {
       { t: 'anmelden', id: 'ipad-2', kennung: 's1abc' },
       { t: 'ende' },
       { t: 'voll' },
+      { t: 'voll', grund: 'platz' },
+      { t: 'voll', grund: 'zaehler' },
     ] as const) {
       expect(verbindungLesen(verbindungText(n))).toEqual(n);
     }
@@ -90,6 +92,10 @@ describe('Verbindungsnachrichten', () => {
       '{"t":"ende","grund":"x"}',
       '{"t":"voll","text":"x"}',
       '{"t":"voll","n":1}',
+      '{"t":"voll","grund":"x"}',
+      '{"t":"voll","grund":1}',
+      '{"t":"voll","grund":null}',
+      '{"t":"voll","grund":"platz","n":1}',
       '{"t":"Voll"}',
       JSON.stringify({ t: 'ping', n: 1, z: 'x'.repeat(400) }),
     ]) {
@@ -100,5 +106,14 @@ describe('Verbindungsnachrichten', () => {
   it('the refusal text names the real limit (the host holds MAX_GERAETE devices, itself included)', () => {
     expect(VOLL_TEXT).toContain(`höchstens ${MAX_GERAETE - 1} iPads`);
     expect(VOLL_TEXT).toContain('Die Stunde ist voll');
+  });
+
+  it('each refusal reason has its own true text; a „voll“ without reason means no place', () => {
+    expect(vollText('platz')).toBe(VOLL_TEXT);
+    expect(vollText(undefined)).toBe(VOLL_TEXT);
+    expect(vollText('zaehler')).toBe(ZAEHLER_TEXT);
+    expect(ZAEHLER_TEXT).toContain('neu starten und neu einladen');
+    expect(ZAEHLER_TEXT).not.toContain('höchstens');
+    expect(VOLL_TEXT).not.toContain('neu einladen');
   });
 });

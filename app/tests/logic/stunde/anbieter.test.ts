@@ -10,7 +10,7 @@ import { BEENDEN_SPERRE_MS } from '../../../src/logic/stunde/anzeige';
 import { MAX_GERAETE } from '../../../src/logic/stunde/stunde';
 import { verbindungText } from '../../../src/logic/stunde/verbindung';
 import { ANMELDE_MS, VOLL_SCHLIESSEN_MS } from '../../../src/logic/stunde/drossel';
-import { anmeldung, VERSION_SPRUNG } from '../../../src/logic/stunde/wieder';
+import { anmeldung, MAX_IPADS, VERSION_SPRUNG } from '../../../src/logic/stunde/wieder';
 import { datenLesen } from '../../../src/logic/uebungen/typen';
 import { StundeAnbieter } from '../../../src/ui/stunde/StundeKontext';
 import { useStunde, type StundeApi } from '../../../src/ui/stunde/stunde';
@@ -75,10 +75,43 @@ describe('a full lesson (regression)', () => {
       expect(drin.zu.geschlossen).toBe(false);
     }
     const zuViel = ipad(api);
-    expect(zuViel.gesendet).toEqual([verbindungText({ t: 'voll' })]);
+    expect(zuViel.gesendet).toEqual([verbindungText({ t: 'voll', grund: 'platz' })]);
     expect(zuViel.zu.geschlossen).toBe(false); // closed a moment later, so the message arrives first
     vi.advanceTimersByTime(VOLL_SCHLIESSEN_MS);
     expect(zuViel.zu.geschlossen).toBe(true);
+  });
+
+  it('after 99 joins in total an iPad is refused with the reason „zaehler“ although few iPads are present', () => {
+    const api = anbieter();
+    api.eroeffnen();
+    for (let i = 1; i <= MAX_IPADS; i += 1) {
+      expect(ipad(api).gesendet[0]).toContain('hallo');
+      api.geraetEntfernen(`ipad-${i}`);
+    }
+    const zuViel = ipad(api);
+    expect(zuViel.gesendet).toEqual([verbindungText({ t: 'voll', grund: 'zaehler' })]);
+  });
+
+  it('an iPad told „voll“ with either reason closes its channel and does not rejoin', () => {
+    for (const grund of ['platz', 'zaehler', undefined] as const) {
+      const api = anbieter();
+      const gesendet: string[] = [];
+      let empfangen: (text: string) => void = () => undefined;
+      let ende: () => void = () => undefined;
+      const zu = { geschlossen: false };
+      api.beitreten({
+        weg: 'Test',
+        gegenueber: undefined,
+        senden: (t) => gesendet.push(t) > 0,
+        schliessen: () => void (zu.geschlossen = true),
+        beiNachricht: (f) => void (empfangen = f),
+        beiEnde: (f) => void (ende = f),
+      });
+      empfangen(verbindungText(grund ? { t: 'voll', grund } : { t: 'voll' }));
+      ende();
+      expect(zu.geschlossen).toBe(true);
+      expect(gesendet).toHaveLength(1);
+    }
   });
 
   it('an iPad that is told „voll“ closes its channel itself and sends nothing more (no rejoin)', () => {

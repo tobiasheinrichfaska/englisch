@@ -576,3 +576,15 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
    Danach: Das Kind ist weg.
 4. Ein neues Kind an dasselbe iPad setzen (zum Beispiel `Neu`).
    Danach: Das neue Kind hat den Haken und zählt bei „Für … Kindern starten ▶“ mit. **Nicht offensichtlich:** Das herausgenommene Kind hinterlässt keine Abwahl; sonst käme das neue Kind ohne Haken.
+
+## MT-85: Ein iPad wird abgewiesen – und sieht den richtigen Grund
+
+**Voraussetzungen:** MT-31: ein Lehrergerät mit offener Stunde; so viele iPads, dass die Stunde voll ist (19 iPads), oder – zum Probieren mit weniger Geräten – dieselben iPads mehrfach nacheinander beigetreten (siehe Schritt 3).
+
+**Schritte:**
+1. Die Stunde mit 19 iPads füllen (Lehrergerät eingerechnet 20 Geräte). Ein weiteres iPad per Einladung beitreten lassen.
+   Danach: Das iPad zeigt **„Die Stunde ist voll – es passen höchstens 19 iPads. Bitte beim Lehrergerät nachfragen.“**; es versucht nicht von selbst, wieder beizutreten. Das Lehrergerät zeigt „Mehr als 20 Geräte gehen nicht.“
+2. Auf dem Lehrergerät ein iPad mit **„✕“** aus der Stunde nehmen und dasselbe weitere iPad neu beitreten lassen.
+   Danach: Es kommt in die Stunde.
+3. Nur mit viel Geduld von Hand zu prüfen: In derselben Stunde 99 Mal ein iPad beitreten lassen und jedes wieder herausnehmen, dann ein weiteres einladen.
+   Danach: Das iPad zeigt **„Diese Stunde hat schon sehr viele iPads gesehen. Das Lehrergerät muss die Stunde neu starten und neu einladen.“** (nicht den Satz von Schritt 1, denn es sind nur wenige iPads da); das Lehrergerät zeigt „Mehr als 99 iPads gehen in einer Stunde nicht – bitte „Stunde beenden“ und neu einladen.“ Dieser Schritt ist von einem Test mit 99 Beitritten abgedeckt (`tests/logic/stunde/anbieter.test.ts`) und darf bei der Handprüfung ausgelassen werden.
