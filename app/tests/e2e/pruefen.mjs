@@ -318,7 +318,7 @@ async function uebungen(engine, pruefe) {
   await entfernen('Zora');
   await fokusGenau('Namen: nach „Zora entfernen“ (letzter Name der Liste) liegt der Fokus auf „Max entfernen“', 'BUTTON|Max entfernen');
   await entfernen('Max');
-  await fokusGenau('Namen: nach dem Entfernen des letzten Namens liegt der Fokus auf der Namen-Seite', 'DIV|Wer macht mit?');
+  await fokusGenau('Namen: nach dem Entfernen des letzten Namens liegt der Fokus auf dem Feld „Name“', 'INPUT|Name');
   for (const name of ['Max', 'Moritz']) {
     await page.getByLabel('Name').fill(name);
     await page.getByRole('button', { name: 'Dazu' }).click();
@@ -555,7 +555,7 @@ async function uebungen(engine, pruefe) {
   for (let i = 0; i < 15 && !(await page.getByText('Geschafft! 🎉').isVisible()); i += 1) {
     await page.getByRole('button', { name: /^A sagen$/ }).click();
     await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).click();
-    verlauf ||= await page.getByLabel('Gespräch bisher').isVisible();
+    verlauf ||= await page.getByRole('log', { name: 'Gespräch bisher' }).isVisible();
     // The next step or the end must show before the loop looks again (else a slow run can hang here).
     await page.getByRole('button', { name: /^A sagen$/ }).or(page.getByText('Geschafft! 🎉')).first().waitFor({ timeout: 10000 });
     if (textBleibt === undefined && !(await page.getByText('Geschafft! 🎉').isVisible())) {
@@ -626,6 +626,29 @@ async function uebungen(engine, pruefe) {
   pruefe('Preise: ein kurzes Antippen legt auch eine Münze (wer nicht ziehen kann)', await page.getByText('Auf dem Tablett: £2.00').isVisible());
   await page.getByRole('button', { name: 'Leeren' }).click();
   pruefe('Preise: Leeren räumt das Tablett', await page.getByText('Auf dem Tablett: 0p').isVisible());
+  // Keyboard: the last coin taken off the tray, and „Leeren“, hand the focus to the first coin of „Münzen“, not to the round.
+  const ersteMuenze = await page.evaluate(() => document.querySelector('[role="group"][aria-label="Münzen"] button')?.getAttribute('aria-label') ?? '');
+  const ziel = `BUTTON|${ersteMuenze}`;
+  await pfund.focus();
+  await pfund.press('Enter');
+  const weg = page.getByRole('button', { name: /wieder wegnehmen$/ });
+  await weg.first().focus();
+  await weg.first().press('Enter');
+  await page.waitForTimeout(300);
+  await fokusGenau('Preise: nach dem Wegnehmen der letzten Münze liegt der Fokus auf der ersten Münze der Gruppe „Münzen“', ziel);
+  await pfund.press('Enter');
+  await pfund.press('Enter');
+  await weg.first().focus();
+  await weg.first().press('Enter');
+  await page.waitForTimeout(300);
+  await weg.first().waitFor();
+  pruefe('Preise: nach dem Wegnehmen einer von zwei Münzen liegt der Fokus auf der Münze, die auf dem Tablett bleibt', (await fokusZeichen()).endsWith('wieder wegnehmen'), await fokusZeichen());
+  const leeren = page.getByRole('button', { name: 'Leeren' });
+  await leeren.focus();
+  await leeren.press('Enter');
+  await page.waitForTimeout(300);
+  await fokusGenau('Preise: nach „Leeren“ liegt der Fokus auf der ersten Münze der Gruppe „Münzen“', ziel);
+  pruefe('Preise: das Tablett ist nach „Leeren“ leer', await page.getByText('Auf dem Tablett: 0p').isVisible());
   await pfund.click({ button: 'right' });
   pruefe('Preise: ein Rechtsklick legt keine Münze', await page.getByText('Auf dem Tablett: 0p').isVisible());
   await pfund.click();
@@ -675,7 +698,7 @@ async function uebungen(engine, pruefe) {
   await level(6);
   await los();
   pruefe('Preise Level 6: Preisschild zum Sagen, „Weiter“ gleich frei',
-    (await page.getByLabel('Preisschild').isVisible()) && (await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).isEnabled()));
+    (await page.getByRole('img', { name: /^Preisschild: / }).isVisible()) && (await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).isEnabled()));
   for (let i = 0; i < 40 && !(await page.getByText('Geschafft! 🎉').isVisible()); i += 1) {
     await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).click();
   }

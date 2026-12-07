@@ -11,6 +11,8 @@ import { useFokusBei, useNachObenBei } from './fokus';
 import { FARBE, hauptknopf, knopf, kopfknopf } from './stil';
 
 /** How far a finger may move and still count as a tap (px). */
+/** Where the focus goes when the tray has nothing left to take off: the first usable coin of the coin group. */
+const MUENZEN_ZIEL = '[role="group"][aria-label="Münzen"] button';
 const TIPP = 10;
 const GROESSE: Readonly<Record<number, number>> = { 5: 56, 10: 64, 20: 62, 50: 72, 100: 78, 200: 86 };
 
@@ -169,7 +171,8 @@ function Aufgabe({
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <p style={{ margin: 0, fontSize: 22 }}>Sag den Preis laut auf Englisch.</p>
         <div
-          aria-label="Preisschild"
+          role="img"
+          aria-label={`Preisschild: ${betragAnzeige(aufgabe.betrag)}`}
           style={{ alignSelf: 'flex-start', border: `4px solid ${FARBE.text}`, borderRadius: 16, padding: '12px 36px', fontSize: 72, fontWeight: 800, background: '#fff8c5' }}
         >
           {betragAnzeige(aufgabe.betrag)}
@@ -222,6 +225,7 @@ function Aufgabe({
         ref={tablett}
         role="group"
         aria-label="Tablett"
+        data-fokus-weiter={MUENZEN_ZIEL}
         style={{
           minHeight: 120,
           border: `4px dashed ${ueber ? FARBE.gruen : FARBE.rand}`,
@@ -256,7 +260,7 @@ function Aufgabe({
         <button type="button" style={{ ...hauptknopf, opacity: gelegt.length === 0 || richtig ? 0.4 : 1 }} disabled={gelegt.length === 0 || richtig} onClick={pruefen}>
           Prüfen
         </button>
-        <button type="button" style={{ ...knopf, opacity: gelegt.length === 0 || richtig ? 0.4 : 1 }} disabled={gelegt.length === 0 || richtig} onClick={() => {
+        <button type="button" data-fokus-weiter={MUENZEN_ZIEL} style={{ ...knopf, opacity: gelegt.length === 0 || richtig ? 0.4 : 1 }} disabled={gelegt.length === 0 || richtig} onClick={() => {
             setGelegt([]);
             setHinweis(undefined);
           }}>

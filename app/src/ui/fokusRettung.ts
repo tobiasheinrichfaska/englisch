@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { fokusEntscheid, FRIST_MS, naechsteFreie, neuFreigegeben } from '../logic/fokus/rettung';
+import { ersteFreie, fokusEntscheid, FRIST_MS, naechsteFreie, neuFreigegeben } from '../logic/fokus/rettung';
 
 /** Attribute of an area of a page that takes the focus when a pressed button disappears (give it a label). */
 export const FOKUS_BEREICH = 'data-fokus-bereich';
@@ -20,6 +20,14 @@ export function bereichFokussieren(bereich: HTMLElement) {
   bereich.style.outline = 'none';
   bereich.focus({ preventScroll: true });
 }
+
+/**
+ * Attribute of a control or one of its ancestors (read at the press, so it still counts when that element is gone
+ * from the page afterwards): a CSS selector naming where the focus goes when no neighbour of the pressed control is
+ * left in its group (the last coin taken off the tray, „Leeren“, the last name removed): the first usable match on
+ * the page, before the area itself. Neighbours always win; the target may be anything focusable (an input too).
+ */
+export const FOKUS_WEITER = 'data-fokus-weiter';
 
 const STEUERUNG = 'button, [role="button"], summary';
 
@@ -72,7 +80,8 @@ function steuerungen(wurzel: ParentNode) {
  *  3. only in a group of equal choices or a list (picture or number choices, the names' „✕“): the nearest usable
  *     one before it. Elsewhere controls before it are other actions (header, „◀ Zurück“) and never take it;
  *  Controls marked FOKUS_NIE (backwards or ending ones) are skipped by every step above.
- *  4. else undefined: the area takes it.
+ *  4. else the explicit target (FOKUS_WEITER) of the pressed control or an ancestor, when it names one;
+ *  5. else undefined: the area takes it.
  */
 function nachbarVon(b: Beobachtung, bereich: HTMLElement | undefined): HTMLElement | undefined {
   const jetzt = steuerungen(bereich ?? document);
@@ -95,7 +104,17 @@ function nachbarVon(b: Beobachtung, bereich: HTMLElement | undefined): HTMLEleme
     if (i !== undefined) return alle[i];
     if (vorfahr.getAttribute('role') === 'group') break;
   }
-  return undefined;
+  return weiterZiel(b);
+}
+
+/** The explicit fallback (FOKUS_WEITER) of the pressed control or its nearest ancestor that names one. */
+function weiterZiel(b: Beobachtung): HTMLElement | undefined {
+  const quelle = [b.knopf, ...b.kette].find((e) => e.hasAttribute(FOKUS_WEITER));
+  const waehler = quelle?.getAttribute(FOKUS_WEITER);
+  if (!waehler) return undefined;
+  const treffer = [...document.querySelectorAll<HTMLElement>(waehler)];
+  const i = ersteFreie(treffer.map((e) => sichtbar(e) && !gesperrt(e) && !e.hasAttribute(FOKUS_NIE)));
+  return i === undefined ? undefined : treffer[i];
 }
 
 /**

@@ -84,7 +84,7 @@ export function Teilnehmer({
         </p>
       )}
       {namen.length > 0 && (
-        <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: 14 }}>
+        <ol data-fokus-weiter='input[aria-label="Name"]' style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: 14 }}>
           {namen.map((name, i) => (
             <li
               key={name}

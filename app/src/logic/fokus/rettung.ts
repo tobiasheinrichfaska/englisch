@@ -53,3 +53,9 @@ export function neuFreigegeben(vorher: readonly (boolean | undefined)[], jetzt: 
   for (let i = 0; i < jetzt.length; i++) if (vorher[i] === false && jetzt[i]) return i;
   return undefined;
 }
+
+/** The first free candidate (explicit fallback targets, document order), or undefined when none is usable. */
+export function ersteFreie(frei: readonly boolean[]): number | undefined {
+  const i = frei.indexOf(true);
+  return i < 0 ? undefined : i;
+}
