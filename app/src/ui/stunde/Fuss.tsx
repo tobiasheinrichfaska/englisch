@@ -6,6 +6,7 @@ import { tippWirkt, type FussLage } from '../../logic/fokus/tipp';
 import { rundenSchritte } from '../../logic/uebungen/runde';
 import type { RundenLevel } from '../../logic/uebungen/typen';
 import { FARBE, hauptknopf, knopf } from '../uebungen/stil';
+import { FOKUS_NIE } from '../fokusRettung';
 import { LeserWahl } from './LeserWahl';
 import { useStunde } from './stunde';
 import { ANTWORT_MS, tippHolen, tippMerken as merkeTipp, tippVergessen as vergissTipp } from './fussTipp';
@@ -21,9 +22,11 @@ function fokusNachTipp(fuss: HTMLElement, jetzt: FussLage) {
   }
   // Only the change this tap causes counts: not one of another device, not a refused request.
   if (!tippWirkt(tipp, jetzt, Date.now())) return;
+  // The tapped button first, then „Weiter“; a backwards control (FOKUS_NIE, „◀ Zurück“) is never the fallback of a
+  // forward tap: its next Enter would go back a card. Nothing usable left → the bar itself holds the focus.
   const ziel = [tipp.knopf, 'weiter', 'zurueck']
     .map((k) => fuss.querySelector<HTMLElement>(`button[data-fuss="${k}"]:not(:disabled)`))
-    .find((e) => e) ?? fuss;
+    .find((e) => e && (e.dataset.fuss === tipp.knopf || !e.hasAttribute(FOKUS_NIE))) ?? fuss;
   ziel.focus({ preventScroll: true });
   vergissTipp();
 }
@@ -49,26 +52,32 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
   const duerfen = schnappenDarf(stand, u.aufgabe);
   const hier = gastgeber ? [] : kinderAn(stand, ich).filter((k) => kinderDerAufgabe(stand, u.aufgabe).some((x) => x.id === k.id));
   // „Ich lese!“ was tapped: wait for the host — the grab wins (a new state) or is refused (then tap again).
-  const [geschnappt, setGeschnappt] = useState(false);
+  // The waiting flags remember the reader they were set for: the bar is not remounted when the reader of the card
+  // changes (that would drop the focus of the teacher's chooser), so a flag of another reader simply does not count.
+  const leserId = leser?.id;
+  const lesernr = leserId ?? '';
+  const [geschnapptBei, setGeschnapptBei] = useState<string | null>(null);
+  const geschnappt = geschnapptBei === lesernr;
   useEffect(() => {
-    if (!geschnappt) return undefined;
-    const t = window.setTimeout(() => setGeschnappt(false), ANTWORT_MS);
+    if (geschnapptBei === null) return undefined;
+    const t = window.setTimeout(() => setGeschnapptBei(null), ANTWORT_MS);
     return () => window.clearTimeout(t);
-  }, [geschnappt]);
+  }, [geschnapptBei]);
   // „Vorgelesen ✓“ was tapped: until the host's state says so the button waits; no answer in time → say it.
-  const [gesendet, setGesendet] = useState(false);
-  const [keineAntwort, setKeineAntwort] = useState(false);
+  const [gesendetBei, setGesendetBei] = useState<string | null>(null);
+  const [keineAntwortBei, setKeineAntwortBei] = useState<string | null>(null);
+  const gesendet = gesendetBei === lesernr;
+  const keineAntwort = keineAntwortBei === lesernr;
   useEffect(() => {
-    if (!gesendet || u.vorgelesen) return undefined;
+    if (gesendetBei === null || u.vorgelesen) return undefined;
     const t = window.setTimeout(() => {
-      setGesendet(false);
-      setKeineAntwort(true);
+      setGesendetBei(null);
+      setKeineAntwortBei(gesendetBei);
     }, ANTWORT_MS);
     return () => window.clearTimeout(t);
-  }, [gesendet, u.vorgelesen]);
+  }, [gesendetBei, u.vorgelesen]);
   const fuss = useRef<HTMLDivElement>(null);
   const lage: FussLage = { karte: u.karte, vorgelesen: u.vorgelesen, leser: leser?.id };
-  const leserId = leser?.id;
   useEffect(() => {
     if (fuss.current) fokusNachTipp(fuss.current, { karte: u.karte, vorgelesen: u.vorgelesen, leser: leserId });
   }, [u.karte, u.vorgelesen, u.wahlen, leserId]);
@@ -117,7 +126,7 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
                 onClick={() => {
                   if (geschnappt) return;
                   merkeTipp('schnappen', lage);
-                  setGeschnappt(true);
+                  setGeschnapptBei(lesernr);
                   if (!anfragen({ typ: 'schnappen', aufgabe: u.aufgabe, karte: u.karte, kind: k.id })) vergissTipp();
                 }}
               >
@@ -141,8 +150,8 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
           onClick={() => {
             if (gesendet) return;
             merkeTipp('vorgelesen', lage);
-            setGesendet(true);
-            setKeineAntwort(false);
+            setGesendetBei(lesernr);
+            setKeineAntwortBei(null);
             if (!anfragen({ typ: 'vorgelesen', aufgabe: u.aufgabe, karte: u.karte, leser: leser?.id ?? null })) vergissTipp();
           }}
         >
@@ -161,6 +170,7 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
             style={{ ...knopf, opacity: u.karte === 0 ? 0.4 : 1 }}
             disabled={u.karte === 0}
             data-fuss="zurueck"
+            data-fokus-nie=""
             onClick={() => { merkeTipp('zurueck', lage); anhalten(); if (!anfragen({ typ: 'zurueck', aufgabe: u.aufgabe, karte: u.karte, leser: leser?.id ?? null })) vergissTipp(); }}
           >
             ◀ Zurück

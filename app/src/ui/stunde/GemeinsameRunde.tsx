@@ -288,7 +288,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
             <Schritt key={`${u.aufgabe}:${u.id}:${u.level}:${u.seed}:${u.karte}:${u.wahlen.join(',')}:${leser?.id ?? ''}`} stand={stand} u={u} level={level} ich={ich} hoeren={hoeren} onHoeren={setHoeren} />
             {gastgeber && <Steuerung stand={stand} u={u} verb={level.verb} />}
             <div style={{ flex: 1 }} />
-            <Fuss key={`${u.aufgabe}:${u.seed}:${u.karte}:${u.wahlen.join(',')}:${leser?.id ?? ''}`} stand={stand} u={u} level={level} ich={ich} />
+            <Fuss key={`${u.aufgabe}:${u.seed}:${u.karte}:${u.wahlen.join(',')}`} stand={stand} u={u} level={level} ich={ich} />
           </>
         )}
       </div>
