@@ -15,9 +15,12 @@ export function meldungZu(ergebnis: 'mp3' | 'fehlt' | 'fehler', text: string): s
  */
 export const BEENDEN_SPERRE_MS = 800;
 
-/** The join page's step: an iPad that is back by itself needs the camera, or an old error, no longer. */
+/**
+ * The join page's step: an iPad that is back by itself needs the camera, an old error or a pending answer
+ * (QR code, waiting text) no longer.
+ */
 export const phaseNach = <P extends string>(phase: P, inStunde: boolean): P | 'verbunden' =>
-  inStunde && (phase === 'scannen' || phase === 'hoeren' || phase === 'fehler') ? 'verbunden' : phase;
+  inStunde && ['scannen', 'hoeren', 'fehler', 'antwort', 'warten', 'bereit'].includes(phase) ? 'verbunden' : phase;
 
 /** „Mia (iPad 1)“ — a child with the device it sits at. */
 export function mitGeraet(stand: Stand, kind: Kind): string {
