@@ -119,6 +119,16 @@ describe('Wörter in drei Schritten', () => {
     }
   });
 
+  it('marks art/draw/paint, party/birthday/present and night/sleep as near (regression)', () => {
+    const alle = levels.flatMap((l) => (l.art === 'begriffe' ? l.begriffe : []));
+    const nah = (en: string) => alle.find((b) => b.en === en)?.nah ?? [];
+    const gleich = (x: string, y: string) => nah(x).some((n) => nah(y).includes(n));
+    for (const [x, y] of [['art', 'draw'], ['art', 'paint'], ['party', 'birthday'], ['birthday', 'present'], ['party', 'present'], ['night', 'sleep']]) {
+      expect(gleich(x as string, y as string), `${x} / ${y}`).toBe(true);
+    }
+    expect(gleich('happy', 'hungry')).toBe(false);
+  });
+
   it('a triple needs words of different near-sets: it is built when one exists and left out when none does', () => {
     const b = (en: string, bild: string, nah?: string[]): Begriff => ({ en, de: en, bild, sprechen: en, ...(nah ? { nah } : {}) });
     const level = (begriffe: Begriff[]): BegriffeLevel => ({ art: 'begriffe', name: 'x', verb: 'y', begriffe });
