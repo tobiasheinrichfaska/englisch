@@ -41,7 +41,12 @@ const netz = await dienen();
 const NETZ_SEITE = netz.seite;
 const nurEine = process.argv[2];
 const engines = ['chromium', 'webkit'].filter((e) => !nurEine || e === nurEine);
+if (engines.length === 0) {
+  console.error(`Unbekannte Engine „${nurEine}“ – erlaubt: chromium, webkit (oder ohne Argument beide).`);
+  process.exit(1);
+}
 let fehlgeschlagen = 0;
+let geprueft = 0;
 
 // WebKit opened from file:// refuses the manifest across the null origin (harmless, online the
 // manifest comes from the same origin) — the only console error allowed, and only on file://.
@@ -1746,6 +1751,7 @@ async function verlaufErweitert(engine, pruefe) {
 for (const engine of engines) {
   const zeilen = [];
   const pruefe = (titel, ok, info = '') => {
+    geprueft += 1;
     if (!ok) fehlgeschlagen += 1;
     zeilen.push(`${ok ? '✓' : '✗'} ${titel}${info ? ` – ${info}` : ''}`);
   };
@@ -1762,6 +1768,10 @@ for (const engine of engines) {
   console.log(`== ${engine}\n${zeilen.join('\n')}`);
 }
 netz.server.close();
+if (geprueft === 0) {
+  console.error('Keine einzige Prüfung ist gelaufen.');
+  process.exit(1);
+}
 console.log(fehlgeschlagen === 0 ? 'ALLE PRÜFUNGEN BESTANDEN' : `${fehlgeschlagen} PRÜFUNG(EN) FEHLGESCHLAGEN`);
 process.exit(fehlgeschlagen === 0 ? 0 : 1);
 export const pfad = fileURLToPath(import.meta.url);
