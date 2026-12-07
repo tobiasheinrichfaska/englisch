@@ -136,6 +136,22 @@ async function uebungen(engine, pruefe) {
   const browser = await playwright[engine].launch();
   const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
   const { page, fehler } = await seiteMitTon(context);
+  // A round ignores a second step change within 350 ms (a double tap must not skip a step). The checks below tap
+  // „Weiter“, „Los ▶“ and the end buttons one after the other faster than any person: space those clicks out, except
+  // in the double-tap checks, which use dblclick on purpose.
+  {
+    const proto = Object.getPrototypeOf(page.locator('body'));
+    const klick = proto.click;
+    let letzter = 0;
+    proto.click = async function (...args) {
+      if (/Weiter|Fertig ✓|Los ▶|Zurück|Neue |Nächstes|Noch einmal|Nein, weiter/.test(String(this))) {
+        const warte = 420 - (Date.now() - letzter);
+        if (warte > 0) await new Promise((r) => setTimeout(r, warte));
+        letzter = Date.now();
+      }
+      return klick.apply(this, args);
+    };
+  }
   // Wait for what must show, not only a fixed time: on a slow run 700–800 ms can be too short and the next
   // click hangs.
   const rad = () => page.getByRole('button', { name: 'Per QR aufnehmen' });
@@ -253,6 +269,16 @@ async function uebungen(engine, pruefe) {
     await page.getByRole('button', { name: new RegExp(`^Level ${n}:`) }).click();
     await page.waitForTimeout(200);
   };
+  // A double tap on „Weiter“ moves exactly one step: the new step's own „Weiter“ sits at the same place and is
+  // already enabled, so without the guard the second tap of the pair skips a step (checked on the counter or the speaker).
+  // The counter „2 von 9“ stands on a line of its own (its element also holds the „Level“ button, so no getByText).
+  const zaehler2 = () => page.evaluate(() => /^2 von \d+$/m.test(document.body.innerText));
+  const doppeltipp = async (titel, anzeige, erwartet) => {
+    await page.waitForTimeout(450); // „Los ▶“ just changed the step: a tap within 350 ms of it is ignored on purpose
+    await page.getByRole('button', { name: /^Weiter: .* ▶$/ }).dblclick();
+    await page.waitForTimeout(700);
+    pruefe(titel, await anzeige(), `erwartet: ${erwartet}`);
+  };
   const los = async () => {
     try {
       await page.getByRole('button', { name: 'Los ▶' }).click({ timeout: 15000 });
@@ -354,7 +380,8 @@ async function uebungen(engine, pruefe) {
     && gemeldet.length === 1 && /^[0-9a-f]{40}\.mp3$/.test(gemeldet[0]?.datei ?? '') && gemeldet[0]?.wo === 'Geschichten · Level 1',
   JSON.stringify(gemeldet));
   pruefe('Klingt falsch?: „Gemeldet ✓“ steht in einer Statusmeldung (Sprachausgabe)', await page.getByRole('status').filter({ hasText: /Gemeldet ✓/ }).isVisible());
-  await page.getByRole('button', { name: /Weiter: Moritz/ }).click();
+  await doppeltipp('Doppeltipp auf „Weiter“ (Geschichten): genau ein Schritt, Moritz ist dran',
+    async () => (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0, 'Moritz');
   pruefe('Zoo: dann Moritz', (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0);
   // „Level 1“ in the middle of a round asks first: „Nein, weiter“ keeps the progress, „Ja, neu“ resets.
   await page.getByRole('button', { name: 'Level 1' }).click();
@@ -419,6 +446,7 @@ async function uebungen(engine, pruefe) {
   pruefe('Namen bleiben nach dem Neuladen', (await page.getByText('Wer macht mit?').count()) === 0);
   await los();
   pruefe('Zeitformen: drei Zeilen', (await page.getByText(/^(Past|Present|Future) · /).count()) === 3);
+  await doppeltipp('Doppeltipp auf „Weiter“ (Zeitformen): genau ein Schritt, „2 von“', zaehler2, '2 von N');
   tonPruefen('Zeitformen: Zeile anhören', await anhoeren('🔊 Anhören', 2));
   await mindestens44('Zeitformen: „🔊 Anhören“ jeder Zeile ist mindestens 44 px hoch', page.getByRole('button', { name: '🔊 Anhören' }));
   {
@@ -699,6 +727,7 @@ async function uebungen(engine, pruefe) {
   await los();
   pruefe('Preise Level 6: Preisschild zum Sagen, „Weiter“ gleich frei',
     (await page.getByRole('img', { name: /^Preisschild: / }).isVisible()) && (await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).isEnabled()));
+  await doppeltipp('Doppeltipp auf „Weiter“ (Zahlen und Preise): genau ein Schritt, „2 von“', zaehler2, '2 von N');
   for (let i = 0; i < 40 && !(await page.getByText('Geschafft! 🎉').isVisible()); i += 1) {
     await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).click();
   }
@@ -718,7 +747,8 @@ async function uebungen(engine, pruefe) {
   await page.getByRole('button', { name: 'Wort zeigen' }).click();
   pruefe('Drei Schritte: „Wort zeigen“ zeigt das Wort', await page.getByRole('button', { name: 'Wort verbergen' }).isVisible());
   const weiter = () => page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ });
-  for (let i = 0; i < 3; i += 1) await weiter().click();
+  await doppeltipp('Doppeltipp auf „Weiter“ (Wörter in drei Schritten): genau ein Schritt, „2 von“', zaehler2, '2 von N');
+  for (let i = 0; i < 2; i += 1) await weiter().click();
   pruefe('Drei Schritte: Schritt 2 „Zeig mir …“, erst nach dem richtigen Bild geht es weiter',
     (await page.getByRole('heading', { name: '2 · Zeig mir …' }).isVisible()) && (await weiter().count()) === 0);
   pruefe('Drei Schritte: Fokus liegt nach dem Schrittwechsel auf der Überschrift',
@@ -828,7 +858,7 @@ async function uebungen(engine, pruefe) {
   const tippe = async (knopf) => {
     await knopf.focus();
     await knopf.press('Enter');
-    await page.waitForTimeout(250);
+    await page.waitForTimeout(400); // the rounds ignore a second step change within 350 ms (double tap)
   };
   const fokusNichtBody = async (titel) => {
     const aktiv = await page.evaluate(() => `${document.activeElement?.tagName}|${(document.activeElement?.textContent ?? '').slice(0, 30)}`);

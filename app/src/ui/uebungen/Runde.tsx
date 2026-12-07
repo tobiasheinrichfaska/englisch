@@ -23,6 +23,7 @@ import { NeuAnfangen } from './NeuAnfangen';
 import { Satz } from './Satz';
 import { WahlKarte } from './WahlKarte';
 import { useFokusBei, useNachObenBei } from './fokus';
+import { useSchrittSperre } from './entprellen';
 import { FARBE, hauptknopf, klein, knopf, kopfknopf } from './stil';
 
 function meldungZu(ergebnis: VorlesErgebnis, text: string): string | undefined {
@@ -140,7 +141,9 @@ export function Runde({
   const endeUeberschrift = useFokusBei<HTMLHeadingElement>(!aktuell && index >= 0);
   // The pressed button of the end page (or of the names page) is gone: focus goes to „Los ▶“ of the start page.
   const losKnopf = useFokusBei<HTMLButtonElement>(!aktuell && index < 0);
+  const schrittFrei = useSchrittSperre(); // a double tap must not move two steps
   const gehe = (ziel: number) => {
+    if (!schrittFrei(ziel >= 0)) return;
     anhalten();
     setMeldung(undefined);
     setIndex(ziel);
