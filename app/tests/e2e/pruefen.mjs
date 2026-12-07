@@ -78,6 +78,7 @@ async function seiteMitTon(context) {
     HTMLMediaElement.prototype.play = function () {
       if (!gesehen.has(this)) {
         gesehen.add(this);
+        window.__tonElement = this;
         this.addEventListener('ended', () => window.__ton.push('ended'));
         this.addEventListener('error', () => window.__ton.push(`error ${this.error ? this.error.code : '?'}`));
         this.addEventListener('playing', () => {
@@ -472,6 +473,33 @@ async function uebungen(engine, pruefe) {
   pruefe('Namen bleiben nach dem Neuladen', (await page.getByText('Wer macht mit?').count()) === 0);
   await los();
   pruefe('Zeitformen: drei Zeilen', (await page.getByText(/^(Past|Present|Future) · /).count()) === 3);
+  {
+    // Leaving the page stops a clip that is still sounding (UebungSeite unmount). The clip is slowed to 1/16 so
+    // that it cannot end by itself during the check.
+    await page.evaluate(() => {
+      const play = HTMLMediaElement.prototype.play;
+      window.__playOrig = play;
+      HTMLMediaElement.prototype.play = function () {
+        this.playbackRate = 1 / 16;
+        return play.call(this);
+      };
+    });
+    const spielt = async () => page.evaluate(() => window.__ton.at(-1) === 'play');
+    await page.evaluate(() => (window.__ton = []));
+    await page.getByRole('button', { name: /Anhören/ }).first().click();
+    await page.waitForFunction(() => window.__beginn.length > 0, null, { timeout: 8000 }).catch(() => undefined);
+    const vorher = await spielt();
+    await page.getByRole('button', { name: /^Zurück zu / }).first().click();
+    await page.waitForTimeout(700);
+    const weiter = await page.evaluate(() => new Promise((ok) => {
+      const e = window.__tonElement;
+      ok(e ? !e.paused : 'kein Element');
+    }));
+    await page.evaluate(() => { HTMLMediaElement.prototype.play = window.__playOrig; });
+    pruefe('Seite verlassen: ein laufender Clip wird angehalten', vorher && weiter === false, `lief: ${vorher}, danach: ${weiter}`);
+    await oeffne('Zeitformen · Lesen');
+    await los();
+  }
   await doppeltipp('Doppeltipp auf „Weiter“ (Zeitformen): genau ein Schritt, der Zähler wächst um 1');
   {
     // A held Enter on „Weiter“ (key repeat) moves exactly one step: the repeats are dropped, not only slowed to one per 350 ms.
