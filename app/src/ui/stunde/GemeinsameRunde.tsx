@@ -227,7 +227,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
               <button type="button" style={kopfknopf} onClick={onAufnehmen}>
                 iPad aufnehmen
               </button>
-              <button type="button" disabled={beendenGesperrt} style={{ ...kopfknopf, opacity: beendenGesperrt ? 0.5 : 1 }} onClick={() => { anhalten(); beenden(u.aufgabe); }}>
+              <button type="button" data-fokus-nie="" disabled={beendenGesperrt} style={{ ...kopfknopf, opacity: beendenGesperrt ? 0.5 : 1 }} onClick={() => { anhalten(); beenden(u.aufgabe); }}>
                 Aufgabe beenden
               </button>
             </span>
@@ -255,7 +255,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
                 <button type="button" style={knopf} onClick={() => nochmal(u.level)}>
                   Noch einmal ▶
                 </button>
-                <button type="button" disabled={beendenGesperrt} style={{ ...knopf, opacity: beendenGesperrt ? 0.5 : 1 }} onClick={() => beenden(u.aufgabe)}>
+                <button type="button" data-fokus-nie="" disabled={beendenGesperrt} style={{ ...knopf, opacity: beendenGesperrt ? 0.5 : 1 }} onClick={() => beenden(u.aufgabe)}>
                   Aufgabe beenden
                 </button>
               </div>

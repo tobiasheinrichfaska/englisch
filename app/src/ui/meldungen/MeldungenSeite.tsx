@@ -68,6 +68,7 @@ export function MeldungenSeite({ onZurueck }: { onZurueck: () => void }) {
               </button>
               <button
                 type="button"
+                data-fokus-nie=""
                 style={knopf}
                 onClick={() => {
                   if (window.confirm('Alle Meldungen auf diesem Gerät löschen?')) meldungenLeeren();

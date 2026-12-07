@@ -860,6 +860,27 @@ async function uebungen(engine, pruefe) {
   await fokusNichtBody('Fokus: „Leeren“ (danach gesperrt)');
   await zurueck();
 
+  // After a clip was played the „⚑ Klingt falsch?“ button exists: the rescue must never hand it the focus (Enter would report).
+  const nichtAufMelden = (titel) => fokusZeichen().then((z) => pruefe(titel, !z.includes('Aussprache von') && !z.startsWith('BODY|'), `Fokus: ${z}`));
+  await oeffne('Zeitformen · Lesen');
+  await level(3);
+  await losTaste();
+  await page.getByRole('button', { name: /Anhören/ }).first().click();
+  await page.getByRole('button', { name: /^Aussprache von/ }).waitFor({ timeout: 8000 });
+  await tippe(page.getByRole('button', { name: 'Aufdecken', exact: true }));
+  await nichtAufMelden('Fokus: „Aufdecken“ nach „Anhören“ – der Fokus liegt nie auf „Klingt falsch?“ (Zeitformen)');
+  await zurueck();
+  await oeffne('Zahlen und Preise · Rechnen');
+  await level(4);
+  await losTaste();
+  await page.getByRole('button', { name: /Betrag anhören/ }).click();
+  await page.getByRole('button', { name: /^Aussprache von/ }).waitFor({ timeout: 8000 });
+  await page.getByRole('button', { name: /Münze$/ }).first().click();
+  await page.getByRole('button', { name: /Münze$/ }).first().click();
+  await tippe(page.getByRole('button', { name: 'Leeren' }));
+  await nichtAufMelden('Fokus: „Leeren“ nach „Betrag anhören“ – der Fokus liegt nie auf „Klingt falsch?“ (Preise)');
+  await zurueck();
+
   // Schreiben: never on an ending or backwards control (the next Enter would end the story or step back).
   await oeffne('Schreiben · Lesen');
   await losTaste();
