@@ -291,8 +291,9 @@ export function ReibNavi({
     deckung,
     markiert: BEREICH_UMRANDET && !stand && i === bereichJetzt,
     waehlen: () => lage.gleiten(einrastenSeite(zuGruppe(gl, i, lage.jetzt.current))),
-    zeigen: () => {
-      if (!stand) lage.gleiten(einrastenSeite(zuGruppe(gl, i, lage.jetzt.current)));
+    zeigen: (sichtbar) => {
+      // A glide under way still moves the piece: it counts as visible only once the wheel rests.
+      if (!stand && !(sichtbar && !lage.bewegt())) lage.gleiten(einrastenSeite(zuGruppe(gl, i, lage.jetzt.current)));
     },
   }));
   const seiten: Ringstueck[] = gl.seiten.map((s, k) => ({
@@ -303,8 +304,8 @@ export function ReibNavi({
     deckung: k === bewegt ? 0 : deckung,
     markiert: !stand && k === seiteJetzt,
     waehlen: () => seiteOeffnen(k),
-    zeigen: () => {
-      if (stand) return;
+    zeigen: (sichtbar) => {
+      if (stand || (sichtbar && !lage.bewegt())) return;
       const n = gl.seiten.length;
       lage.gleiten(k + Math.round((lage.jetzt.current - k) / n) * n);
     },
