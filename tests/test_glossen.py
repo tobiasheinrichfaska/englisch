@@ -15,6 +15,8 @@ VERBOTEN = [
     (re.compile(r"\bat=an\s+(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b", re.I), "clock time glossed an (use um)"),
     # "at" before a place or time noun is not "an" (at the zoo = im Zoo, at Easter = zu Ostern); "look at" stays "an".
     (re.compile(r"(?:^|\b(?!looks?=)[\w']+=\S+\s+)at=an\s+(?:[\w']+=\S+\s+)?(?:the=\S+\s+)?(?:zoo|school|bakery|house|home|Easter|market|supermarket|shop)\b", re.I), "at=an before a place/time noun (use in/zu/at_the=am)"),
+    # "look at" takes the accusative: never the=der/dem after it (look at the=die school).
+    (re.compile(r"\blooks?=\S+\s+at=an\s+the=(?:der|dem)\b", re.I), "look at=an the=der/dem (accusative: den/die/das)"),
     (re.compile(r"\bSee=Sehe\b"), "See=Sehe you=dich (use See_you=Bis_bald)"),
     (re.compile(r"\bHappy=\W*Fr.hlichen\b"), "Happy=Fröhlichen birthday (use Happy_birthday=Alles_Gute_zum_Geburtstag)"),
     (re.compile(r"\bAt=An\s+night\b|\bat=an\s+night\b"), "at=an night (use at_night)"),

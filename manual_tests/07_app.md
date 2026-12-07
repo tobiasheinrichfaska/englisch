@@ -51,7 +51,7 @@
 7. `Tom` eintippen und auf **„Dazu“** tippen.
    Danach: „2. Tom“ ist wieder da.
 8. Auf **„Los geht's mit 2 Personen ▶“** tippen.
-   Danach: Die Startseite der Runde: die Level-Reihe 1 bis 8 mit „Level 1: A Day at the Zoo“, der Titel „A Day at the Zoo“ mit „Ein Tag an dem Zoo“ darunter, „Es fängt an: **Mia**“, der Knopf „Los ▶“, oben rechts „Namen ändern“. **Nicht offensichtlich:** Die Namen sind jetzt auf diesem iPad gespeichert – die nächste Übung fragt nicht mehr (MT-45).
+   Danach: Die Startseite der Runde: die Level-Reihe 1 bis 8 mit „Level 1: A Day at the Zoo“, der Titel „A Day at the Zoo“ mit „Ein Tag in dem Zoo“ darunter, „Es fängt an: **Mia**“, der Knopf „Los ▶“, oben rechts „Namen ändern“. **Nicht offensichtlich:** Die Namen sind jetzt auf diesem iPad gespeichert – die nächste Übung fragt nicht mehr (MT-45).
 
 ## MT-22: Geschichte reihum lesen (Geschichten, Level 1: Im Zoo)
 
@@ -235,7 +235,7 @@
 6. Auf **„Aufdecken“** tippen.
    Danach: Das deutsche Wort erscheint.
 7. Mit „Weiter: … ▶“ bis „15 von 15“ tippen.
-   Danach: 15 verschiedene Startwörter (z. B. apple, zoo, lion). **Nicht offensichtlich:** Die Satzwörter (I, you, am …) kommen in Level 2; abstrakte haben nur ein Zeichen als Bild (🟰 für am, is und are; 🙋 für I und my; 🫵 für you und your).
+   Danach: 15 verschiedene Startwörter (z. B. apple, zoo, lion). **Nicht offensichtlich:** Die Satzwörter (I, you, am …) kommen in Level 2; abstrakte haben nur ein Zeichen als Bild (⚖️ für am, is und are; 🙋 für I und my; 👉 für you und your).
 8. Auf **„Fertig ✓“** tippen.
    Danach: „Geschafft! 🎉“ mit „Nächstes Level ▶“ und „Neue Karten ▶“. **Nicht offensichtlich:** Aus den 30 Startwörtern kommen je Runde 15, jede Runde neu gemischt.
 
@@ -415,7 +415,7 @@
 
 **Schritte:**
 1. **Sprechen › Gespräche**, Level 1 öffnen und auf **„Los ▶“** tippen.
-   Danach: Statt der Sätze stehen bei A, B und C je ein großer Knopf **„🔊 A anhören“** und ein Knopf **„Text zeigen“**; oben steht **„📖 Text zeigen“** (der Hörmodus ist aktiv), darunter der Hinweis zum gemeinsamen Nachsprechen.
+   Danach: Statt der Sätze stehen bei A und B je ein großer Knopf **„🔊 A anhören“** und ein Knopf **„Text zeigen“**; oben steht **„📖 Text zeigen“** (der Hörmodus ist aktiv), darunter der Hinweis zum gemeinsamen Nachsprechen.
 2. **„🔊 B anhören“** tippen, alle Kinder sprechen den Satz zusammen nach, dann **„B sagen“**.
    Danach: Der Satz klingt, die Sprechblase zeigt ihn nach der Wahl.
    Dann **„👥 Alle zusammen“** tippen. Danach: Der Satz klingt, darunter steht „Alle sprechen den Satz jetzt zusammen nach!“ – die Kinder sprechen im Chor.

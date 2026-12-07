@@ -151,7 +151,7 @@
 3. Auf **„Weiter: Tom ▶“** tippen.
    Danach: Oben links eine Sprechblase mit 🐱 und dem gewählten Satz; „Jetzt spricht: **Tom**“ steht **unten direkt über „Weiter“**, darüber 🐶 und zwei Antworten, die zum Satz passen (z. B. „Hello! How are you?“). **Nicht offensichtlich:** Wird das Gespräch länger als der Bildschirm, rollt die Seite bei jedem Schritt so, dass „Jetzt spricht“ und „Weiter“ zu sehen sind.
 4. Abwechselnd wählen und weitertippen, bis „Fertig ✓“ erscheint, und darauf tippen.
-   Danach: „Geschafft! 🎉“. **Nicht offensichtlich:** Die Sprechblasen stehen für Rolle A links, für Rolle B rechts; manche Sätze beenden das Gespräch früher („Goodbye!“), andere führen weiter – jedes Gespräch hat 6 bis 10 Sätze.
+   Danach: „Geschafft! 🎉“. **Nicht offensichtlich:** Die Sprechblasen stehen für Rolle A links, für Rolle B rechts; manche Sätze beenden das Gespräch früher („Goodbye!“), andere führen weiter – jedes Gespräch hat 3 bis 10 Sätze.
 5. Auf **„Noch einmal ▶“** tippen und diesmal immer **„B sagen“** wählen.
    Danach: Das Gespräch nimmt einen anderen Verlauf.
 
