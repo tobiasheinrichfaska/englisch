@@ -73,6 +73,13 @@ const allesWasVorgelesenWird = (): string[] =>
     ),
   );
 
+describe('no endless loops', () => {
+  it('a shuffled level without cards gives an empty round', () => {
+    const l = { ...kartenLevel('einmaleins'), karten: [], anzahl: 5 };
+    expect(kartenFuerRunde(l, 1)).toEqual([]);
+  });
+});
+
 describe('Übungsdaten (from python build.py)', () => {
   it('the real file reads: Lesen, Sprechen, Rechnen, Vokabeln with their exercises and levels', () => {
     expect(daten.bereiche.map((b) => [b.name, b.uebungen.map((u) => u.name)])).toEqual([
