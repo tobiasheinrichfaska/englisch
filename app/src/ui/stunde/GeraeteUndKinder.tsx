@@ -25,6 +25,13 @@ function KindZeile({
 }) {
   const { anfragen } = useStunde();
   const [name, setName] = useState(kind.name);
+  // The row stays mounted (focus survives a rename), so the field follows the name it is given: a new child that
+  // reuses an id or a rename from elsewhere shows at once and no stale value is sent back on blur.
+  const [gesehen, setGesehen] = useState(kind.name);
+  if (gesehen !== kind.name) {
+    setGesehen(kind.name);
+    setName(kind.name);
+  }
   const platz = stand.sitzt[kind.id] ?? '';
   const umbenennen = () => {
     const gewollt = name.trim() !== '' && name !== kind.name;
@@ -136,7 +143,7 @@ export function GeraeteUndKinder({ abgewaehlt, onAbgewaehlt }: { abgewaehlt: Rea
             {kinder.length === 0 && <p style={{ margin: 0, color: FARBE.leise }}>Niemand an diesem iPad.</p>}
             {kinder.map((k) => (
               <KindZeile
-                key={`${k.id}:${k.name}`}
+                key={k.id}
                 stand={stand}
                 kind={k}
                 gewaehlt={!abgewaehlt.has(k.id)}
@@ -174,7 +181,7 @@ export function GeraeteUndKinder({ abgewaehlt, onAbgewaehlt }: { abgewaehlt: Rea
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, borderTop: `1px solid ${FARBE.rand}`, paddingTop: 10 }}>
           <h3 style={{ margin: 0, fontSize: 18, color: FARBE.leise }}>Ohne Gerät</h3>
           {ohne.map((k) => (
-            <KindZeile key={`${k.id}:${k.name}`} stand={stand} kind={k} />
+            <KindZeile key={k.id} stand={stand} kind={k} />
           ))}
         </div>
       )}
