@@ -13,14 +13,19 @@ export const FALSCHE_ZEICHEN = 'Im Namen stehen Zeichen, die nicht gehen.';
  * Characters that must not be in a name: control characters, lone surrogates, format characters (zero-width,
  * bidi controls, soft hyphen, …) and blank-looking fillers. Kept: the zero-width joiner U+200D, the variation
  * selector U+FE0F and the tag characters U+E0020–E007F, which emoji sequences (family, flags) are made of.
+ * (The zero-width NON-joiner U+200C stays refused on purpose.) This list is only a first filter; what makes a
+ * name usable is the positive rule below.
  */
 export const UNSICHTBAR = /[\p{Cc}\p{Cs}\u2800\u115F\u1160\u3164\uFFA0]|(?!\u200D|[\u{E0020}-\u{E007F}])\p{Cf}/u;
-const NUR_ZUSATZ = /\u200D|\uFE0F|[\u{E0020}-\u{E007F}]/gu;
+/** Emoji glue and marks that show nothing by themselves (joiner, variation selectors, Khmer/Mongolian invisibles). */
+const NUR_ZUSATZ = /\u200D|[\uFE00-\uFE0F]|\u034F|[\u17B4\u17B5]|[\u180B-\u180D]|[\u{E0020}-\u{E007F}]/gu;
+/** Something to see on its own: a letter, digit, symbol (emoji), or punctuation. Marks (\p{M}) never count. */
+const SICHTBAR = /[\p{L}\p{N}\p{S}\p{P}\p{Extended_Pictographic}]/u;
 
-/** A name usable at all: nothing invisible, and something to see besides emoji glue. */
-export const nameSauber = (name: string): boolean => !UNSICHTBAR.test(name) && name.replace(NUR_ZUSATZ, '').trim() !== '';
+/** A name usable at all: nothing invisible, and at least one visible base character besides glue and marks. */
+export const nameSauber = (name: string): boolean => !UNSICHTBAR.test(name) && SICHTBAR.test(name.replace(NUR_ZUSATZ, ''));
 
-/** The name by which two names count as the same: any case, without emoji glue that shows nothing by itself. */
+/** The name by which two names count as the same: any case, without glue and marks that show nothing by themselves. */
 export const namenSchluessel = (name: string): string => name.replace(NUR_ZUSATZ, '').toLocaleLowerCase('de');
 
 export type NamenErgebnis =
