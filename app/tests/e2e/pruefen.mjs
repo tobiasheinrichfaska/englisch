@@ -267,7 +267,7 @@ async function uebungen(engine, pruefe) {
   };
   const level = async (n) => {
     await page.getByRole('button', { name: new RegExp(`^Level ${n}:`) }).click();
-    await page.waitForTimeout(200);
+    await page.waitForTimeout(450); // a level jump stamps the step guard: „Los ▶“ within 350 ms of it is ignored on purpose
   };
   // A double tap on „Weiter“ moves exactly one step: the new step's own „Weiter“ sits at the same place and is
   // already enabled, so without the guard the second tap of the pair skips a step (checked on the counter or the speaker).
@@ -436,7 +436,20 @@ async function uebungen(engine, pruefe) {
   pruefe('Geschichte mit Wahl bis zum Ende', gewaehlt && (await page.getByText('Geschafft! 🎉').isVisible()));
   pruefe('Ende: „Nächstes Level ▶“', await page.getByRole('button', { name: 'Nächstes Level ▶' }).isVisible());
   await fokusAuf('Ende der Runde: Fokus liegt auf der Überschrift, nicht auf der Seite', 'H2');
-  await page.getByRole('button', { name: 'Nächstes Level ▶' }).click();
+  {
+    // A second tap 120 ms after „Nächstes Level ▶“ that lands on the new page's „Los ▶“ (wherever it sits): the new
+    // round mounted with the first tap, but the stamp of the step changes outlives the round, so the start page stays.
+    await page.waitForTimeout(450);
+    const kante = await page.getByRole('button', { name: 'Nächstes Level ▶' }).boundingBox();
+    await page.touchscreen.tap(kante.x + 20, kante.y + kante.height - 8);
+    await page.waitForTimeout(40);
+    const losKante = await page.getByRole('button', { name: 'Los ▶' }).boundingBox();
+    await page.waitForTimeout(40);
+    await page.touchscreen.tap(losKante.x + losKante.width / 2, losKante.y + losKante.height / 2);
+    await page.waitForTimeout(500);
+    pruefe('Doppeltipp auf „Nächstes Level ▶“: die Startseite des neuen Levels bleibt stehen',
+      (await page.getByRole('button', { name: 'Los ▶' }).isVisible()) && (await page.getByText('Es fängt an').isVisible()));
+  }
   await fokusAuf('Ende der Runde: nach „Nächstes Level“ liegt der Fokus nicht auf der Seite', 'BUTTON');
   await zurueck();
 
@@ -447,6 +460,20 @@ async function uebungen(engine, pruefe) {
   await los();
   pruefe('Zeitformen: drei Zeilen', (await page.getByText(/^(Past|Present|Future) · /).count()) === 3);
   await doppeltipp('Doppeltipp auf „Weiter“ (Zeitformen): genau ein Schritt, „2 von“', zaehler2, '2 von N');
+  {
+    // A held Enter on „Weiter“ (key repeat) moves exactly one step: the repeats are dropped, not only slowed to one per 350 ms.
+    await page.waitForTimeout(450);
+    const weiter = page.getByRole('button', { name: /^Weiter/ });
+    await weiter.focus();
+    await page.keyboard.down('Enter');
+    for (let i = 0; i < 45; i += 1) {
+      await page.keyboard.down('Enter');
+      await page.waitForTimeout(33);
+    }
+    await page.keyboard.up('Enter');
+    await page.waitForTimeout(300);
+    pruefe('Enter gehalten auf „Weiter“ (Zeitformen): genau ein Schritt, „3 von“', await page.evaluate(() => /^3 von \d+$/m.test(document.body.innerText)));
+  }
   tonPruefen('Zeitformen: Zeile anhören', await anhoeren('🔊 Anhören', 2));
   await mindestens44('Zeitformen: „🔊 Anhören“ jeder Zeile ist mindestens 44 px hoch', page.getByRole('button', { name: '🔊 Anhören' }));
   {
@@ -494,6 +521,21 @@ async function uebungen(engine, pruefe) {
   await page.getByRole('button', { name: /^Fertig ✓ – weiter: Moritz/ }).click();
   pruefe('Schreiben: Satzanfang eingefügt, dann Moritz', (await page.getByText('It is a sunny day.').isVisible())
     && (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0);
+  {
+    // Enter twice 60 ms apart on „Fertig ✓“: the first saves and clears the text, the second must not show the
+    // „Bitte zuerst etwas …“ alert to the next child. The entry is taken back afterwards (the checks below expect Moritz).
+    await page.waitForTimeout(450);
+    await page.getByLabel('Text auf Englisch').fill('Doppelt gedrückt.');
+    await page.getByRole('button', { name: /^Fertig ✓/ }).focus();
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(60);
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(300);
+    pruefe('Schreiben: Enter zweimal auf „Fertig ✓“: ein Eintrag, keine Fehlermeldung für das nächste Kind',
+      (await page.getByRole('alert').count()) === 0 && (await page.getByText('Doppelt gedrückt.').count()) === 1);
+    await page.getByRole('button', { name: /Letzten Teil zurücknehmen/ }).click();
+    await page.waitForTimeout(450);
+  }
   await page.getByRole('button', { name: '💬 Jemand sagt etwas' }).click();
   await page.getByRole('button', { name: /^Fertig ✓/ }).click();
   pruefe('Schreiben: leer geht nicht', await page.getByText('Bitte zuerst etwas auf Englisch schreiben.').isVisible());

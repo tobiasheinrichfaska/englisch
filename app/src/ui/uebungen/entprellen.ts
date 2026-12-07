@@ -1,19 +1,27 @@
-import { useRef } from 'react';
-import { schrittErlaubt } from '../../logic/navigation/entprellen';
+import { createContext, useContext, useRef, type RefObject } from 'react';
+import { schrittVersuch, wiederholteTaste, type Stempel } from '../../logic/navigation/entprellen';
+
+/**
+ * The stamp of the step changes lives per exercise page (UebungSeite), not in the round: a jump to the next level
+ * or to new words mounts a fresh round, which must still know that a change has just happened. Without a provider
+ * (a round on its own) every round keeps its own stamp.
+ */
+export const StempelKontext = createContext<RefObject<Stempel> | null>(null);
 
 /**
  * Guard for the step changes of a round. Every change stamps the time; one with `pruefen` is refused while the
- * previous change is younger than `SCHRITT_SPERRE_MS` (a double tap or a held key then moves one step, not two).
- * Call it first in the function that changes the step. Pass `false` for a jump back to the start page („Level“
- * button, „Noch einmal“): that one is wanted at any time, but still stamps, so a second tap landing on „Los ▶“
- * is refused.
+ * previous change is younger than `SCHRITT_SPERRE_MS` (a double tap then moves one step, not two; a held key is
+ * cut off earlier, see `wiederholteTaste`). Call it first in the function that changes the step. Pass `false`
+ * for a jump back to the start page („Level“ button, „Noch einmal“): that one is wanted at any time, but still
+ * stamps, so a second tap landing on „Los ▶“ is refused.
  */
 export function useSchrittSperre(): (pruefen: boolean) => boolean {
-  const letzte = useRef<number | null>(null);
-  return (pruefen) => {
-    const jetzt = performance.now();
-    if (pruefen && !schrittErlaubt(letzte.current, jetzt)) return false;
-    letzte.current = jetzt;
-    return true;
-  };
+  const eigener = useRef<Stempel>({ letzte: null });
+  const stempel = useContext(StempelKontext) ?? eigener;
+  return (pruefen) => schrittVersuch(stempel.current, pruefen, performance.now());
+}
+
+/** Capture-phase key handler for the root of a round: drops the auto-repeat of Enter/Space on its buttons. */
+export function ohneTastenwiederholung(e: { repeat: boolean; key: string; target: EventTarget; preventDefault: () => void }): void {
+  if (wiederholteTaste(e) && e.target instanceof HTMLButtonElement) e.preventDefault();
 }

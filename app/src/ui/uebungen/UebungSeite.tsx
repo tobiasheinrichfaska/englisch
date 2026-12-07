@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
+import type { Stempel } from '../../logic/navigation/entprellen';
 import { levelLaden, levelSpeichern } from '../../io/level';
 import { ortSetzen } from '../../io/vorlesen';
 import { losGehts, namenAendern, namenGeaendert, seiteStart, seitenAnsicht } from '../../logic/uebungen/seite';
 import type { Uebung } from '../../logic/uebungen/typen';
 import { SchreibRunde } from '../schreiben/SchreibRunde';
 import { MuenzRunde } from './MuenzRunde';
+import { StempelKontext, ohneTastenwiederholung } from './entprellen';
 import { Runde } from './Runde';
 import { WortRunde } from './WortRunde';
 import { Teilnehmer } from './Teilnehmer';
@@ -55,7 +57,17 @@ export function UebungSeite({
     }
     warNamen.current = ansicht.namen;
   }, [ansicht.namen]);
+  // The stamp of the last step change outlives the round: a level or seed jump mounts a new one (key below).
+  const stempel = useRef<Stempel>({ letzte: null });
+  const sprung = () => {
+    stempel.current.letzte = performance.now();
+  };
+  const neueRunde = () => {
+    sprung();
+    setSeed(neuerSeed());
+  };
   const waehleLevel = (neu: number) => {
+    sprung();
     setNr(neu);
     levelSpeichern(uebung.id, neu);
     setSeed(neuerSeed());
@@ -63,12 +75,12 @@ export function UebungSeite({
   const zuDenNamen = () => setSeite(namenAendern);
   // The round stays mounted behind „Wer macht mit?“: unmounting it would lose where it stands.
   return (
-    <>
+    <StempelKontext.Provider value={stempel}>
       {ansicht.namen && (
         <Teilnehmer uebung={uebung.name} namen={namen} onNamen={onNamen} onLos={() => setSeite(losGehts())} hinweis={hinweis} />
       )}
       {ansicht.runde && level && (
-        <div ref={rundeRef} tabIndex={-1} data-fokus-bereich="" role="group" aria-label={uebung.name} hidden={ansicht.namen} style={{ outline: 'none' }}>
+        <div ref={rundeRef} onKeyDownCapture={ohneTastenwiederholung} tabIndex={-1} data-fokus-bereich="" role="group" aria-label={uebung.name} hidden={ansicht.namen} style={{ outline: 'none' }}>
           {level.art === 'schreiben' ? (
             <SchreibRunde
               key={`${nr}:${gruppe.nr}`}
@@ -89,7 +101,7 @@ export function UebungSeite({
               namen={namen}
               seed={seed}
               onNamen={zuDenNamen}
-              onNeu={() => setSeed(neuerSeed())}
+              onNeu={neueRunde}
             />
           ) : level.art === 'begriffe' ? (
             <WortRunde
@@ -101,7 +113,7 @@ export function UebungSeite({
               namen={namen}
               seed={seed}
               onNamen={zuDenNamen}
-              onNeu={() => setSeed(neuerSeed())}
+              onNeu={neueRunde}
             />
           ) : (
             <Runde
@@ -113,11 +125,11 @@ export function UebungSeite({
               namen={namen}
               seed={seed}
               onNamen={zuDenNamen}
-              onNeu={() => setSeed(neuerSeed())}
+              onNeu={neueRunde}
             />
           )}
         </div>
       )}
-    </>
+    </StempelKontext.Provider>
   );
 }
