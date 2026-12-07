@@ -8,7 +8,7 @@ import type { Kanal } from '../../../src/io/netz';
 import { sicherungLaden } from '../../../src/io/stundeSpeicher';
 import { BEENDEN_SPERRE_MS } from '../../../src/logic/stunde/anzeige';
 import { MAX_GERAETE } from '../../../src/logic/stunde/stunde';
-import { verbindungText } from '../../../src/logic/stunde/verbindung';
+import { VOLL_TEXT, ZAEHLER_TEXT, verbindungText } from '../../../src/logic/stunde/verbindung';
 import { ANMELDE_MS, VOLL_SCHLIESSEN_MS } from '../../../src/logic/stunde/drossel';
 import { anmeldung, MAX_IPADS, VERSION_SPRUNG } from '../../../src/logic/stunde/wieder';
 import { datenLesen } from '../../../src/logic/uebungen/typen';
@@ -16,10 +16,20 @@ import { StundeAnbieter } from '../../../src/ui/stunde/StundeKontext';
 import { useStunde, type StundeApi } from '../../../src/ui/stunde/stunde';
 
 // The server renderer has no snapshot for the browser-only store; the client's one will do.
-vi.mock('react', async (original) => ({
-  ...(await original<typeof import('react')>()),
-  useSyncExternalStore: (_abonnieren: unknown, lesen: () => unknown) => lesen(),
-}));
+// Every string a state setter receives is noted (the message line is the only string state), so a test can
+// tell what the provider put on the screen without a browser.
+const angezeigt: string[] = [];
+vi.mock('react', async (original) => {
+  const echt = await original<typeof import('react')>();
+  return {
+    ...echt,
+    useState: (start: unknown) => {
+      const [wert, setzer] = echt.useState(start);
+      return [wert, (neu: unknown) => (typeof neu === 'string' && angezeigt.push(neu), setzer(neu as never))];
+    },
+    useSyncExternalStore: (_abonnieren: unknown, lesen: () => unknown) => lesen(),
+  };
+});
 
 function anbieter(): StundeApi {
   let api: StundeApi | undefined;
@@ -51,6 +61,7 @@ function ipad(api: StundeApi) {
 }
 
 beforeEach(() => {
+  angezeigt.length = 0;
   vi.useFakeTimers();
   vi.stubGlobal('window', globalThis);
   const speicher = new Map<string, string>();
@@ -90,6 +101,46 @@ describe('a full lesson (regression)', () => {
     }
     const zuViel = ipad(api);
     expect(zuViel.gesendet).toEqual([verbindungText({ t: 'voll', grund: 'zaehler' })]);
+  });
+
+  it('a refused iPad shows the reason it was told: „platz“ and no reason say the lesson is full, „zaehler“ says to restart', () => {
+    const zeigt = (grund?: 'platz' | 'zaehler') => {
+      const api = anbieter();
+      let empfangen: (text: string) => void = () => undefined;
+      api.beitreten({
+        weg: 'Test',
+        gegenueber: undefined,
+        senden: () => true,
+        schliessen: () => undefined,
+        beiNachricht: (f) => void (empfangen = f),
+        beiEnde: () => undefined,
+      });
+      angezeigt.length = 0;
+      empfangen(verbindungText(grund ? { t: 'voll', grund } : { t: 'voll' }));
+      return [...angezeigt];
+    };
+    expect(zeigt('platz')).toEqual([VOLL_TEXT]);
+    expect(zeigt(undefined)).toEqual([VOLL_TEXT]);
+    expect(zeigt('zaehler')).toEqual([ZAEHLER_TEXT]);
+  });
+
+  it('a stray „voll“ does not end the session of an iPad that already has its place', () => {
+    const api = anbieter();
+    const zu = { geschlossen: false };
+    let empfangen: (text: string) => void = () => undefined;
+    api.beitreten({
+      weg: 'Test',
+      gegenueber: undefined,
+      senden: () => true,
+      schliessen: () => void (zu.geschlossen = true),
+      beiNachricht: (f) => void (empfangen = f),
+      beiEnde: () => undefined,
+    });
+    empfangen(verbindungText({ t: 'hallo', name: 'iPad 1', id: 'ipad-1', gastgeber: 'haupt' }));
+    angezeigt.length = 0;
+    for (const grund of [undefined, 'platz', 'zaehler'] as const) empfangen(verbindungText(grund ? { t: 'voll', grund } : { t: 'voll' }));
+    expect(zu.geschlossen).toBe(false);
+    expect(angezeigt).toEqual([]);
   });
 
   it('an iPad told „voll“ with either reason closes its channel and does not rejoin', () => {
