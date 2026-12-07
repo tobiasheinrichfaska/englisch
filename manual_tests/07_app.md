@@ -207,13 +207,13 @@
 1. Auf die **3** tippen.
    Danach: „Level 3: Nur Hilfswörter“, „Es fängt an: **Mia**“ und „Los ▶“.
 2. Auf **„Los ▶“** tippen.
-   Danach: „1 von 12“, „Jetzt erklärt: **Mia**“. Groß ein Bild (z. B. 🐘), darunter sehr groß das Wort (z. B. „elephant“) mit dem deutschen Wort darunter („Elefant“) und dem Knopf „🔊 Anhören“. Darunter die graue Überschrift „Hilfswörter“ und 9 oder 10 Kärtchen, jedes mit einem englischen Wort und dem deutschen darunter (z. B. „big / groß“, „grey / grau“, „nose / Nase“). Kein Knopf „Aufdecken“. **Nicht offensichtlich:** Nichts ist verdeckt – Wort und Hilfswörter sind sofort zu sehen (umgedrehtes Tabu: die Hilfswörter darf man benutzen).
+   Danach: „1 von 12“, „Jetzt erklärt: **Mia**“. Groß ein Bild (z. B. 🐘), darunter sehr groß das Wort (z. B. „elephant“) mit dem deutschen Wort darunter („Elefant“) und dem Knopf „🔊 Anhören“. Darunter die graue Überschrift „Hilfswörter“ und je nach Karte etwa 9 bis 12 Kärtchen, jedes mit einem englischen Wort und dem deutschen darunter (z. B. „big / groß“, „grey / grau“, „nose / Nase“). Kein Knopf „Aufdecken“. **Nicht offensichtlich:** Nichts ist verdeckt – Wort und Hilfswörter sind sofort zu sehen (umgedrehtes Tabu: die Hilfswörter darf man benutzen).
 3. Auf ein Hilfswort-Kärtchen tippen (z. B. „nose“).
    Danach: Nur dieses Wort wird gelesen.
 4. Auf **„🔊 Anhören“** tippen.
    Danach: Nur das große Wort wird gelesen (z. B. „elephant“).
 5. Mit „Weiter: … ▶“ bis „12 von 12“ tippen.
-   Danach: Zwölf von 40 Wörtern (Tiere, Essen, Schule, Zuhause, Wetter …) in gemischter Reihenfolge; das Wort selbst steht nie unter seinen eigenen Hilfswörtern.
+   Danach: Zwölf von 46 Wörtern (Tiere, Essen, Schule, Zuhause, Wetter …) in gemischter Reihenfolge; das Wort selbst steht nie unter seinen eigenen Hilfswörtern.
 6. Auf **„Fertig ✓“** tippen.
    Danach: „Geschafft! 🎉“ mit „Nächstes Level ▶“ und „Neue Karten ▶“. Die anderen Tabu-Varianten (ganze Sätze, rote verbotene Wörter): MT-52 in `09_level.md`.
 

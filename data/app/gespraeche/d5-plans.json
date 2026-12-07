@@ -57,7 +57,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "In=In the=dem park,=Park, at=um four.=vier.", "ziel": "zeit" },
-        { "text": "At=An school,=Schule, now!=jetzt!", "ziel": "jetzt" }
+        { "text": "At=In school,=der_Schule, now!=jetzt!", "ziel": "jetzt" }
       ]
     },
     {
