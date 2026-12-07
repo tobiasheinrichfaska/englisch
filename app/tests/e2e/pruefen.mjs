@@ -2275,6 +2275,57 @@ async function wiederverbinden(gastgeber, ipad1, ipad2, pruefe) {
     await gastgeber.getByLabel('Name von Zoe', { exact: true }).waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
   }
 
+  // (b4) A committed rename keeps the row mounted: focus stays where the teacher put it (the row was once keyed by
+  // id and name, so Enter dropped focus to the body and a tap on the Gerät select after typing was lost).
+  {
+    const neuesKind4 = gastgeber.getByLabel('Neues Kind an iPad 2', { exact: true });
+    await neuesKind4.fill('Kai');
+    await neuesKind4.press('Enter');
+    const kai = gastgeber.getByLabel('Name von Kai', { exact: true });
+    await kai.waitFor({ timeout: 5000 });
+    const fokus = () => gastgeber.evaluate(() => ({ tag: document.activeElement?.tagName ?? '', label: document.activeElement?.getAttribute('aria-label') ?? '' }));
+    await kai.fill('Karl');
+    await kai.press('Enter');
+    await gastgeber.getByLabel('Name von Karl', { exact: true }).waitFor({ timeout: 5000 });
+    const nachEnter = await fokus();
+    pruefe('Enter im Namensfeld: der Fokus bleibt im Feld, das nun den neuen Namen trägt', nachEnter.tag === 'INPUT' && nachEnter.label === 'Name von Karl', JSON.stringify(nachEnter));
+    const karl = gastgeber.getByLabel('Name von Karl', { exact: true });
+    await karl.fill('Kim');
+    await gastgeber.keyboard.press('Tab');
+    await gastgeber.getByLabel('Name von Kim', { exact: true }).waitFor({ timeout: 5000 });
+    const nachTab = await fokus();
+    pruefe('Tab aus dem Namensfeld: der Fokus liegt auf dem nächsten Bedienelement (dem Gerät), nicht auf der Seite', nachTab.tag === 'SELECT' && nachTab.label === 'Gerät von Kim', JSON.stringify(nachTab));
+    const kim = gastgeber.getByLabel('Name von Kim', { exact: true });
+    await kim.fill('Kurt');
+    await gastgeber.getByLabel('Gerät von Kim', { exact: true }).click();
+    await gastgeber.getByLabel('Name von Kurt', { exact: true }).waitFor({ timeout: 5000 });
+    const nachTipp = await fokus();
+    pruefe('Tippen auf das Gerät nach dem Tippen eines Namens: der Name gilt und das Gerät hat den Fokus (kein zweites Tippen nötig)',
+      nachTipp.tag === 'SELECT' && nachTipp.label === 'Gerät von Kurt', JSON.stringify(nachTipp));
+    await gastgeber.keyboard.press('Escape');
+    // The name changes from elsewhere (an iPad swaps it): the field shows it and a blur sends nothing back.
+    await ipad2.getByRole('button', { name: 'Schreiben · Lesen' }).click();
+    await ipad2.getByRole('button', { name: 'Namen ändern' }).click();
+    await ipad2.getByRole('button', { name: 'Kurt entfernen' }).click();
+    await ipad2.getByLabel('Name', { exact: true }).fill('Udo');
+    await ipad2.getByRole('button', { name: 'Dazu' }).click();
+    await ipad2.getByRole('button', { name: /Los geht's/ }).click();
+    await ipad2.getByRole('button', { name: /Zurück/ }).last().click();
+    const udo = gastgeber.getByLabel('Name von Udo', { exact: true });
+    const udoDa = await udo.waitFor({ timeout: 10000 }).then(() => true, () => false);
+    if (udoDa) {
+      await udo.focus();
+      await gastgeber.keyboard.press('Tab');
+      await gastgeber.waitForTimeout(1000);
+    }
+    pruefe('Name von außen geändert: das Feld zeigt den neuen Namen und ein Tab darüber benennt nicht zurück',
+      udoDa && (await udo.inputValue()) === 'Udo' && (await gastgeber.getByLabel('Name von Kurt', { exact: true }).count()) === 0);
+    if (udoDa) {
+      await gastgeber.getByRole('button', { name: 'Udo aus der Stunde nehmen' }).click();
+      await udo.waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
+    }
+  }
+
   // (c) The teacher's device reloads: the places the iPads keep are gone with its page.
   const vorher1 = await ipad1.evaluate(() => window.__verbindungen.length);
   await gastgeber.reload();
