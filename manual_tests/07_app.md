@@ -531,12 +531,12 @@
 
 ## MT-MZ: Münze ziehen blättert nicht um (Zahlen und Preise)
 
-**Voraussetzungen:** Ein echtes iPad. **Rechnen › Zahlen und Preise**, Level 1 („Pfund legen“), mit mindestens zwei Aufgaben, „Los ▶“ ist getippt.
+**Voraussetzungen:** Ein echtes iPad. **Rechnen › Zahlen und Preise**, Level 1 („Pfund legen“), „Los ▶“ ist getippt.
 
 **Schritte:**
 1. Eine **£1-Münze** mit dem Finger auf das Tablett ziehen, dabei **waagerecht** (nach links oder rechts) über das Tablett fahren und loslassen.
-   Danach: Die Münze liegt auf dem Tablett. Die Seite wechselt **nicht** zur nächsten oder vorigen Aufgabe.
+   Danach: Die Münze liegt auf dem Tablett. Die Seite wechselt **nicht** zur Nachbarseite („‹ Geteilt“).
 2. Eine Münze weit nach links oder rechts aus dem Tablett herausziehen und neben dem Tablett loslassen.
    Danach: Es liegt nichts Neues auf dem Tablett, und die Seite wechselt **nicht**.
 3. Mit dem Finger auf einer **leeren Fläche** (neben den Münzen und dem Tablett) kräftig waagerecht wischen.
-   Danach: Die Seite wechselt wie gewohnt zur nächsten (bzw. vorigen) Aufgabe. **Nicht offensichtlich:** Das Wischen auf freier Fläche darf durch den Schutz der Münzen nicht gesperrt sein.
+   Danach: Die Seite wechselt wie gewohnt zur Nachbarseite („‹ Geteilt“); die Aufgabe der Runde bleibt dieselbe. **Nicht offensichtlich:** Das Wischen auf freier Fläche darf durch den Schutz der Münzen nicht gesperrt sein.
