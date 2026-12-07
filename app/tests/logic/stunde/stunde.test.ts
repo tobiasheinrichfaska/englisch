@@ -373,6 +373,31 @@ describe('Namen eines iPads (it brings its stored names; the host takes them ove
     expect(freierName(s, 'Mia', B)).toBeUndefined();
   });
 
+  it('a long clashing name is shortened so the addition fits, never split inside an emoji or accent', () => {
+    const ende = ' (iPad 2)';
+    for (const lang of ['Maximilian-Josef', 'Maximilian-Josefine!', 'q\u0301'.repeat(10), '👨‍👩‍👧'.repeat(4), 'a'.repeat(20)]) {
+      let s = ok(geraetDazu(beispiel(), C));
+      s = ok(kindNeu(s, lang, A.id));
+      const frei = freierName(s, lang, B);
+      expect(frei).toBeDefined();
+      expect([...(frei ?? '')].length).toBeLessThanOrEqual(20);
+      expect(frei).toMatch(/ \(iPad 2\)$/);
+      expect(frei?.endsWith(ende)).toBe(true);
+      const basis = (frei ?? '').slice(0, -ende.length);
+      expect(lang.startsWith(basis)).toBe(true);
+      if (lang.startsWith('q')) expect(basis.endsWith('\u0301')).toBe(true);
+      if (lang.startsWith('👨')) expect(basis.length % '👨‍👩‍👧'.length).toBe(0);
+      expect(basis).not.toBe('');
+    }
+  });
+
+  it('two iPads with the same long name: the second child keeps its name in a shortened form, not „Kind n“', () => {
+    let s = ok(geraetDazu(beispiel(), C));
+    s = ok(namenAmGeraet(s, B.id, ['Maximilian-Josef']));
+    s = ok(namenAmGeraet(s, C.id, ['Maximilian-Josef']));
+    expect(namen(kinderAn(s, C.id))).toEqual(['Maximilian- (iPad 3)']);
+  });
+
   it('a name another iPad has comes as „Mia (iPad 3)“ for the host to rename — nobody is taken away', () => {
     const s = ok(geraetDazu(beispiel(), C));
     const t = ok(namenAmGeraet(s, C.id, ['Mia', 'Ida']));

@@ -172,6 +172,23 @@ export const namenSenden = (vorher: Pick<Ausweis, 'kennung' | 'ich'> | undefined
 export const namenUebernommen = (gesendet: readonly string[], hier: readonly string[]): boolean =>
   gesendet.length === 0 || hier.length > 0;
 
+/** A name the host gave as a last resort when no better one fitted: „Kind 2“. */
+const NOTNAME = /^Kind \d+$/;
+
+/**
+ * The names a device remembers for itself: what the host shows at it (`hier`), except that a „Kind n“ the host
+ * made up for a child whose real name it could not keep stands for the stored name nobody at the device has any
+ * more (in order). So a refused long name is not lost from the device; a name the teacher chose by hand differs
+ * from the pattern or from the stored ones and is taken over as it is.
+ */
+export function namenMerken(gespeichert: readonly string[], hier: readonly string[]): string[] {
+  const vermisst = gespeichert.filter((g) => !hier.some((h) => gleicherName(g, h) || h.startsWith(`${g} (`)));
+  return hier.map((h) => {
+    if (!NOTNAME.test(h) || gespeichert.some((g) => gleicherName(g, h))) return h;
+    return vermisst.shift() ?? h;
+  });
+}
+
 /**
  * The place an iPad claims when it joins again: its old device of this lesson — if the lesson is the same and
  * the device is still in it (not the host). A connection that still seems to hold it is taken over: after a

@@ -153,9 +153,32 @@ export function kindWeg(stand: Stand, kindId: string): Ergebnis {
   );
 }
 
-/** A name for a child the device brought whose name another child of the lesson already has: „Mia (iPad 2)“. */
+/**
+ * `name` cut down (whole characters as the eye sees them, so no emoji sequence or accent is split) until it and
+ * `ende` fit into MAX_NAME code points together.
+ */
+function gekuerzt(name: string, ende: string): string {
+  const platz = MAX_NAME - [...ende].length;
+  if ([...name].length <= platz) return name;
+  const teile: string[] =
+    typeof Intl.Segmenter === 'function' ? Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(name), (t) => t.segment) : [...name];
+  let kurz = '';
+  for (const t of teile) {
+    if ([...kurz].length + [...t].length > platz) break;
+    kurz += t;
+  }
+  return normal(kurz);
+}
+
+/**
+ * A name for a child the device brought whose name another child of the lesson already has: „Mia (iPad 2)“.
+ * A long name is shortened so the addition still fits (the real name would be refused for its length otherwise).
+ */
 export function freierName(stand: Stand, name: string, geraet: Geraet): string | undefined {
-  for (const vorschlag of [`${name} (${geraet.name})`, `${name} ${geraet.name}`, `Kind ${stand.kinder.length + 1}`]) {
+  for (const ende of [` (${geraet.name})`, ` ${geraet.name}`]) {
+    const basis = gekuerzt(name, ende);
+    if (basis === '') continue;
+    const vorschlag = `${basis}${ende}`;
     if (kindName(stand.kinder, vorschlag).ok) return normal(vorschlag);
   }
   // Last resort: the first „Kind n“ no child has („Kind 3“ may have been typed by hand). Bounded: among
