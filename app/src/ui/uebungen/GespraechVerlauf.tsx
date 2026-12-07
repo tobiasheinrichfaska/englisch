@@ -27,7 +27,7 @@ export function GespraechVerlauf({
   });
   if (zeilen.length === 0) return null;
   return (
-    <div aria-label="Gespräch bisher" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+    <div role="log" aria-label="Gespräch bisher" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
       {zeilen.map(({ rolle, zeile }, i) => (
         <div
           key={i}

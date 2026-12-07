@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FRIST_MS, fokusEntscheid, naechsteFreie, neuFreigegeben, type FokusLage } from '../../../src/logic/fokus/rettung';
+import { FRIST_MS, ersteFreie, fokusEntscheid, naechsteFreie, neuFreigegeben, type FokusLage } from '../../../src/logic/fokus/rettung';
 
 const lage = (teil: Partial<FokusLage>): FokusLage => ({
   vergangenMs: 40,
@@ -70,5 +70,17 @@ describe('neuFreigegeben', () => {
     expect(neuFreigegeben([true, false], [true, false])).toBeUndefined();
     expect(neuFreigegeben([true, true], [true, true])).toBeUndefined();
     expect(neuFreigegeben([undefined, undefined], [true, true])).toBeUndefined();
+  });
+});
+
+describe('ersteFreie', () => {
+  it('takes the first usable explicit target (the first coin of the coin group, the name field)', () => {
+    expect(ersteFreie([true, true])).toBe(0);
+    expect(ersteFreie([false, true, true])).toBe(1);
+  });
+
+  it('is undefined when no target is usable or there is none: the area takes the focus', () => {
+    expect(ersteFreie([false, false])).toBeUndefined();
+    expect(ersteFreie([])).toBeUndefined();
   });
 });
