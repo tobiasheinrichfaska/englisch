@@ -13,6 +13,7 @@ import { useNachObenBei } from '../uebungen/fokus';
 import { WahlKarte } from '../uebungen/WahlKarte';
 import { FARBE, ZIEL, hauptknopf, knopf, kopfknopf } from '../uebungen/stil';
 import { Fuss } from './Fuss';
+import { useSchrittSperre } from '../uebungen/entprellen';
 import { VersionHinweis } from './VersionHinweis';
 import { schrittFehlt, unterRand } from '../../logic/stunde/passung';
 import { endeDurchMeinenTipp } from './fussTipp';
@@ -163,6 +164,8 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
   const { sitzung, beenden, beendenGesperrt, starten, meldung, verbunden, ansicht, ansehen } = useStunde();
   const [weitere, setWeitere] = useState(false);
   const [hoeren, setHoeren] = useState(true);
+  // Held here, not in Fuss: the bar is remounted with every card (see Fuss).
+  const schrittFrei = useSchrittSperre();
   const stand = sitzung?.stand;
   const gastgeber = !!sitzung && !!stand && istGastgeber(stand, sitzung.ich);
   const u = !sitzung || !stand ? undefined : gastgeber ? (stand.aufgaben.find((a) => a.aufgabe === ansicht) ?? stand.aufgaben[0]) : aufgabeVon(stand, sitzung.ich);
@@ -298,7 +301,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
             <Schritt key={`${u.aufgabe}:${u.id}:${u.level}:${u.seed}:${u.karte}:${leser?.id ?? ''}`} stand={stand} u={u} level={level} ich={ich} hoeren={hoeren} onHoeren={setHoeren} />
             {gastgeber && <Steuerung stand={stand} u={u} verb={level.verb} />}
             <div style={{ flex: 1 }} />
-            <Fuss key={`${u.aufgabe}:${u.seed}:${u.karte}`} stand={stand} u={u} level={level} ich={ich} />
+            <Fuss key={`${u.aufgabe}:${u.seed}:${u.karte}`} stand={stand} u={u} level={level} ich={ich} schrittFrei={schrittFrei} />
           </>
         )}
       </div>

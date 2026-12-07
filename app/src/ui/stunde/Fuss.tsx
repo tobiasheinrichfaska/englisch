@@ -38,8 +38,10 @@ function fokusNachTipp(fuss: HTMLElement, jetzt: FussLage) {
  * conversation the bubbles would push it out of view): who reads now
  * (on the teacher's device a chooser to give the card to another child), „Ich lese!“ while a card is open to
  * grab, „Vorgelesen ✓“ and the buttons to turn.
+ * `schrittFrei` is the double-tap guard (ui/uebungen/entprellen.ts) of the PARENT: the bar is remounted with every
+ * card, and the new „Weiter“ sits where the old one was, so a stamp held in here would not survive the second tap.
  */
-export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung; level: RundenLevel; ich: string }) {
+export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: LaufendeUebung; level: RundenLevel; ich: string; schrittFrei: (pruefen: boolean) => boolean }) {
   const { anfragen, meldung } = useStunde();
   const gastgeber = istGastgeber(stand, ich);
   const platz = dranBei(stand, u.karte, u.aufgabe);
@@ -149,7 +151,7 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
           aria-disabled={gesendet || undefined}
           data-fuss="vorgelesen"
           onClick={() => {
-            if (gesendet) return;
+            if (gesendet || !schrittFrei(true)) return;
             merkeTipp('vorgelesen', lage);
             setGesendetBei(lesernr);
             setKeineAntwortBei(null);
@@ -172,7 +174,7 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
             disabled={u.karte === 0}
             data-fuss="zurueck"
             data-fokus-nie=""
-            onClick={() => { merkeTipp('zurueck', lage); anhalten(); if (!anfragen({ typ: 'zurueck', aufgabe: u.aufgabe, karte: u.karte, leser: leser?.id ?? null })) vergissTipp(); }}
+            onClick={() => { if (!schrittFrei(true)) return; merkeTipp('zurueck', lage); anhalten(); if (!anfragen({ typ: 'zurueck', aufgabe: u.aufgabe, karte: u.karte, leser: leser?.id ?? null })) vergissTipp(); }}
           >
             ◀ Zurück
           </button>
@@ -181,7 +183,7 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
             style={{ ...hauptknopf, opacity: wartet || offeneWahl ? 0.4 : 1 }}
             disabled={wartet || offeneWahl}
             data-fuss="weiter"
-            onClick={() => { merkeTipp('weiter', lage); anhalten(); if (!anfragen({ typ: 'weiter', aufgabe: u.aufgabe, karte: u.karte, leser: leser?.id ?? null })) vergissTipp(); }}
+            onClick={() => { if (!schrittFrei(true)) return; merkeTipp('weiter', lage); anhalten(); if (!anfragen({ typ: 'weiter', aufgabe: u.aufgabe, karte: u.karte, leser: leser?.id ?? null })) vergissTipp(); }}
           >
             {offeneWahl ? 'Erst wählen' : wartet ? 'Erst „Vorgelesen ✓“' : u.karte === u.karten - 1 ? 'Fertig ✓' : 'Weiter ▶'}
           </button>

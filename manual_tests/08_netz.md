@@ -100,7 +100,7 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
    Danach: iPad 2 zeigt „Du bist dran, Tom!“; iPad 1 zeigt „Hör zu – Tom liest vor“. **Nicht offensichtlich:** Vor „Vorgelesen ✓“ heißt der Knopf am lesenden iPad „Erst „Vorgelesen ✓““ und ist gesperrt; das Lehrergerät darf trotzdem weiterblättern.
 7. Tom liest vor; diesmal auf dem **Lehrergerät** „Vorgelesen ✓“ tippen.
    Danach: iPad 1 zeigt sofort Toms Zeile. **Nicht offensichtlich:** Das Lehrergerät sieht immer, was das vorlesende Kind sieht.
-8. Auf dem Lehrergerät zweimal **„Weiter ▶“** tippen.
+8. Auf dem Lehrergerät zweimal **„Weiter ▶“** tippen, mit etwa einer Sekunde Pause dazwischen (zwei Tipps in weniger als einer halben Sekunde zählen als einer, siehe MT-82).
    Danach: Erst „Du bist dran, Ben!“ auf iPad 2, dann wieder „Du bist dran, Mia!“ auf iPad 1.
 9. Auf dem Lehrergerät **„Aufgabe beenden“** tippen.
    Danach: Die iPads zeigen wieder, was sie vorher zeigten; das Lehrergerät „Geräte und Kinder“ und „Aufgabe zuteilen“.
@@ -227,7 +227,7 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
    Danach: iPad 2 zeigt „Du bist dran, Ben!“.
 4. **„◀ Zurück“** tippen.
    Danach: Wieder ist Mia dran. **Nicht offensichtlich:** Wer eine Karte schon gelesen hat, behält sie – auch nach dem Umstellen.
-5. Zweimal **„Weiter ▶“** tippen.
+5. Zweimal **„Weiter ▶“** tippen, mit etwa einer Sekunde Pause dazwischen (siehe MT-82).
    Danach: Erst Ben, dann „Du bist dran, Tom!“ auf iPad 2; oben auf dem Lehrergerät „3 von 26“.
 
 ## MT-63: Eine Karte einem anderen Kind geben
@@ -534,3 +534,27 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
    Danach: Es klingt nur auf dem Lehrergerät, auf den anderen iPads bleibt es still.
 5. Auf dem Lehrergerät **„Weiter ▶“** tippen.
    Danach: Das nächste Kind erklärt; die Karte ist jetzt auf seinem iPad zu sehen, auf allen anderen verborgen.
+
+## MT-82: Doppeltipp auf „Weiter ▶“ blättert nur eine Karte
+
+**Voraussetzungen:** MT-34. Eine Aufgabe mit mehreren Karten läuft (zum Beispiel Lesen › Geschichten, Level 1, „Erst zuhören“ aus). Oben auf dem Lehrergerät steht „… · 2 von 26“.
+
+**Schritte:**
+1. Auf dem Lehrergerät **zweimal schnell hintereinander** auf **„Weiter ▶“** tippen (wie ein Doppelklick).
+   Danach: Oben steht „3 von 26“, nicht „4 von 26“. **Nicht offensichtlich:** Der neue „Weiter ▶“-Knopf sitzt an derselben Stelle wie der alte; ein zweiter Tipp unter 350 Millisekunden wird bewusst ignoriert.
+2. Auf iPad 2 (ein Kind ist dran und hat „Vorgelesen ✓“ getippt) **zweimal schnell** auf **„Weiter ▶“** tippen.
+   Danach: Genau eine Karte weiter, kein Kind wird übersprungen.
+3. Auf dem Lehrergerät bei einer Karte, bei der „Vorgelesen ✓“ noch fehlt, **zweimal schnell** auf **„Vorgelesen ✓“** tippen.
+   Danach: Die Karte bleibt; „◀ Zurück“ wurde nicht mitgetippt. **Nicht offensichtlich:** Sobald „Vorgelesen ✓“ gilt, rutscht die Knopfreihe nach oben unter den Finger.
+4. Eine Sekunde warten und **einmal** „Weiter ▶“ tippen.
+   Danach: Es geht normal weiter.
+
+## MT-83: Hinweis „Bitte die Seite neu laden“ bei einer anderen App-Version
+
+**Voraussetzungen:** MT-34. iPad 2 hat noch eine ältere App-Version offen (zum Beispiel nach einer Veröffentlichung, ohne neu zu laden), die Übung auf dem Lehrergerät hat dort eine andere Zahl an Karten oder Schritten.
+
+**Schritte:**
+1. Auf dem Lehrergerät die Aufgabe starten und bis zu einer Karte blättern, die es auf iPad 2 nicht gibt.
+   Danach: Auf iPad 2 steht rot „Diese Aufgabe passt nicht zur App-Version dieses iPads. Bitte die Seite neu laden.“ mit dem Knopf **„Neu laden“**, keine leere Seite. Der Hinweis wird nicht vorgelesen. Fehlt die Übung auf dem iPad ganz, steht „Diese Übung gibt es auf diesem Gerät nicht – bitte die Seite neu laden.“
+2. Auf iPad 2 **„Neu laden“** tippen.
+   Danach: Die aktuelle App wird geladen; iPad 2 kommt ohne Scan wieder in die Stunde (MT-67) und zeigt die Karte.

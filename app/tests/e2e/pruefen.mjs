@@ -270,14 +270,23 @@ async function uebungen(engine, pruefe) {
     await page.waitForTimeout(200);
   };
   // A double tap on „Weiter“ moves exactly one step: the new step's own „Weiter“ sits at the same place and is
-  // already enabled, so without the guard the second tap of the pair skips a step (checked on the counter or the speaker).
-  // The counter „2 von 9“ stands on a line of its own (its element also holds the „Level“ button, so no getByText).
-  const zaehler2 = () => page.evaluate(() => /^2 von \d+$/m.test(document.body.innerText));
-  const doppeltipp = async (titel, anzeige, erwartet) => {
+  // already enabled, so without the guard the second tap of the pair skips a step. Checked on the exact counter
+  // („N von M“ on a line of its own; its element also holds the „Level“ button, so no getByText): it must grow by
+  // exactly 1, so a skip (or no move at all) fails; with the window set to 0 this fails.
+  const zaehlerNr = () => page.evaluate(() => {
+    const m = /^(\d+) von \d+$/m.exec(document.body.innerText);
+    return m ? Number(m[1]) : null;
+  });
+  // Only a step whose „Weiter“ sits where the next step's „Weiter“ does can be skipped (the second tap lands on the
+  // same spot): call it where the layout of two neighbouring steps matches, or the check could not fail.
+  const doppeltipp = async (titel) => {
     await page.waitForTimeout(450); // „Los ▶“ just changed the step: a tap within 350 ms of it is ignored on purpose
-    await page.getByRole('button', { name: /^Weiter: .* ▶$/ }).dblclick();
+    const weiterKnopf = page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ });
+    const vorher = await zaehlerNr();
+    await weiterKnopf.dblclick();
     await page.waitForTimeout(700);
-    pruefe(titel, await anzeige(), `erwartet: ${erwartet}`);
+    const nachher = await zaehlerNr();
+    pruefe(titel, vorher !== null && nachher === vorher + 1, `Zähler vorher ${vorher}, nachher ${nachher}`);
   };
   const los = async () => {
     try {
@@ -380,9 +389,13 @@ async function uebungen(engine, pruefe) {
     && gemeldet.length === 1 && /^[0-9a-f]{40}\.mp3$/.test(gemeldet[0]?.datei ?? '') && gemeldet[0]?.wo === 'Geschichten · Level 1',
   JSON.stringify(gemeldet));
   pruefe('Klingt falsch?: „Gemeldet ✓“ steht in einer Statusmeldung (Sprachausgabe)', await page.getByRole('status').filter({ hasText: /Gemeldet ✓/ }).isVisible());
-  await doppeltipp('Doppeltipp auf „Weiter“ (Geschichten): genau ein Schritt, Moritz ist dran',
-    async () => (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0, 'Moritz');
+  await page.getByRole('button', { name: /^Weiter: .* ▶$/ }).click();
   pruefe('Zoo: dann Moritz', (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0);
+  // From the second card on the next card's „Weiter“ sits at the same spot (the first card's does not).
+  await doppeltipp('Doppeltipp auf „Weiter“ (Geschichten): genau ein Schritt, der Zähler wächst um 1');
+  await page.waitForTimeout(450);
+  await page.getByRole('button', { name: /^Weiter: .* ▶$/ }).click();
+  pruefe('Zoo: nach Doppeltipp und einem Tipp wieder Moritz', (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0);
   // „Level 1“ in the middle of a round asks first: „Nein, weiter“ keeps the progress, „Ja, neu“ resets.
   await page.getByRole('button', { name: 'Level 1' }).click();
   const frage = page.getByRole('group', { name: 'Neu anfangen?' });
@@ -446,7 +459,7 @@ async function uebungen(engine, pruefe) {
   pruefe('Namen bleiben nach dem Neuladen', (await page.getByText('Wer macht mit?').count()) === 0);
   await los();
   pruefe('Zeitformen: drei Zeilen', (await page.getByText(/^(Past|Present|Future) · /).count()) === 3);
-  await doppeltipp('Doppeltipp auf „Weiter“ (Zeitformen): genau ein Schritt, „2 von“', zaehler2, '2 von N');
+  await doppeltipp('Doppeltipp auf „Weiter“ (Zeitformen): genau ein Schritt, der Zähler wächst um 1');
   tonPruefen('Zeitformen: Zeile anhören', await anhoeren('🔊 Anhören', 2));
   await mindestens44('Zeitformen: „🔊 Anhören“ jeder Zeile ist mindestens 44 px hoch', page.getByRole('button', { name: '🔊 Anhören' }));
   {
@@ -727,7 +740,7 @@ async function uebungen(engine, pruefe) {
   await los();
   pruefe('Preise Level 6: Preisschild zum Sagen, „Weiter“ gleich frei',
     (await page.getByRole('img', { name: /^Preisschild: / }).isVisible()) && (await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).isEnabled()));
-  await doppeltipp('Doppeltipp auf „Weiter“ (Zahlen und Preise): genau ein Schritt, „2 von“', zaehler2, '2 von N');
+  await doppeltipp('Doppeltipp auf „Weiter“ (Zahlen und Preise): genau ein Schritt, der Zähler wächst um 1');
   for (let i = 0; i < 40 && !(await page.getByText('Geschafft! 🎉').isVisible()); i += 1) {
     await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).click();
   }
@@ -747,7 +760,8 @@ async function uebungen(engine, pruefe) {
   await page.getByRole('button', { name: 'Wort zeigen' }).click();
   pruefe('Drei Schritte: „Wort zeigen“ zeigt das Wort', await page.getByRole('button', { name: 'Wort verbergen' }).isVisible());
   const weiter = () => page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ });
-  await doppeltipp('Doppeltipp auf „Weiter“ (Wörter in drei Schritten): genau ein Schritt, „2 von“', zaehler2, '2 von N');
+  await page.getByRole('button', { name: 'Wort verbergen' }).click(); // the layout of step 1 as at the start, like step 2's
+  await doppeltipp('Doppeltipp auf „Weiter“ (Wörter in drei Schritten): genau ein Schritt, der Zähler wächst um 1');
   for (let i = 0; i < 2; i += 1) await weiter().click();
   pruefe('Drei Schritte: Schritt 2 „Zeig mir …“, erst nach dem richtigen Bild geht es weiter',
     (await page.getByRole('heading', { name: '2 · Zeig mir …' }).isVisible()) && (await weiter().count()) === 0);
@@ -1257,6 +1271,7 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
     && (await ipad2.getByRole('button', { name: /Aufdecken/ }).count()) === 0);
   pruefe('Leser kommt erst nach „Vorgelesen ✓“ weiter', await ipad1.getByRole('button', { name: 'Erst „Vorgelesen ✓“' }).isDisabled());
   await ipad1.getByRole('button', { name: 'Vorgelesen ✓', exact: true }).click();
+  await ipad1.waitForTimeout(450); // a „Weiter ▶“ within 350 ms of „Vorgelesen ✓“ is ignored on purpose (double tap)
   await fokusNichtAufSeite(pruefe, 'Nach „Vorgelesen ✓“ liegt der Fokus nicht auf der Seite', ipad1);
   const offen = await ipad2.getByRole('button', { name: /^hot/ }).first().waitFor({ timeout: 5000 }).then(() => true, () => false);
   pruefe('Nach „Vorgelesen ✓“ zeigen alle den Text – ohne Aufdecken',
@@ -1334,9 +1349,48 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   const danach = await ipad2.evaluate(() => document.activeElement?.getAttribute('data-fuss') ?? document.activeElement?.tagName);
   pruefe('Karte 3: nach der Antwort liegt der Fokus auf „Weiter ▶“, nicht auf „◀ Zurück“', danach === 'weiter', `Fokus: ${danach}`);
   await ipad2.evaluate(() => { RTCDataChannel.prototype.send = window.__sendEcht; });
-  await gastgeber.getByRole('button', { name: 'Weiter ▶' }).click();
+  // A double tap on the host's „Weiter ▶“ moves exactly one card: the host applies its own request at once, the bar is
+  // remounted for the new card and its „Weiter ▶“ sits at the same place, already enabled (the stamp lives above the bar).
+  const kartenZaehler = (seite) => seite.evaluate(() => /· (\d+ von \d+)/.exec(document.body.innerText)?.[1]);
+  const vorDoppel = await kartenZaehler(gastgeber);
+  await gastgeber.getByRole('button', { name: 'Weiter ▶' }).dblclick();
+  await gastgeber.waitForTimeout(700);
+  const nachDoppel = await kartenZaehler(gastgeber);
+  pruefe('Doppeltipp auf „Weiter ▶“ am Lehrergerät (gemeinsame Runde): genau eine Karte weiter, „4 von N“',
+    /^4 von \d+$/.test(nachDoppel ?? '') && /^3 von \d+$/.test(vorDoppel ?? ''), `vorher: ${vorDoppel}, nachher: ${nachDoppel}`);
   pruefe('Abwechselnd je Gerät: Mia (iPad 1), Tom (iPad 2), Ben (iPad 2), dann wieder Mia',
     await ipad1.getByText('Du bist dran, Mia!').waitFor({ timeout: 5000 }).then(() => true, () => false));
+  // „Vorgelesen ✓“ of the host: once it is applied the row of buttons moves up under the finger — a double tap
+  // must not land on „◀ Zurück“.
+  await gastgeber.waitForTimeout(450);
+  await gastgeber.getByRole('button', { name: 'Vorgelesen ✓', exact: true }).dblclick();
+  await gastgeber.waitForTimeout(700);
+  const nachVorgelesen = await kartenZaehler(gastgeber);
+  pruefe('Doppeltipp auf „Vorgelesen ✓“ am Lehrergerät: die Karte bleibt („4 von N“), „◀ Zurück“ wird nicht mitgetroffen',
+    /^4 von \d+$/.test(nachVorgelesen ?? '') && (await gastgeber.getByRole('button', { name: 'Vorgelesen ✓', exact: true }).count()) === 0, `Zähler: ${nachVorgelesen}`);
+  // Another app version on iPad 2: the host's state names a card this device has no step for (here: the host's
+  // outgoing states are rewritten to card 40 of 60). iPad 2 must say so and offer „Neu laden“ instead of a blank page.
+  await gastgeber.evaluate(() => {
+    window.__sendOrig = RTCDataChannel.prototype.send;
+    RTCDataChannel.prototype.send = function (d) {
+      try {
+        const m = JSON.parse(d);
+        if (m?.typ === 'stand') {
+          for (const a of m.stand.aufgaben) { a.karten = 60; a.karte = 40; a.rundeAb = 0; a.vergeben = {}; }
+          return window.__sendOrig.call(this, JSON.stringify(m));
+        }
+      } catch { /* not JSON: send as it is */ }
+      return window.__sendOrig.call(this, d);
+    };
+  });
+  await gastgeber.getByRole('button', { name: 'Zurück', exact: false }).first().waitFor({ timeout: 5000 });
+  await gastgeber.waitForTimeout(450);
+  await gastgeber.getByRole('button', { name: 'Weiter ▶' }).click(); // any change makes the host send its state
+  const hinweis = ipad2.getByRole('alert').filter({ hasText: 'App-Version' });
+  const hinweisDa = await hinweis.waitFor({ timeout: 5000 }).then(() => true, () => false);
+  pruefe('Karte fehlt auf diesem iPad (andere App-Version): Hinweis „bitte neu laden“ mit dem Knopf „Neu laden“ statt einer leeren Seite',
+    hinweisDa && (await hinweis.getByRole('button', { name: 'Neu laden' }).isVisible()));
+  await gastgeber.evaluate(() => { RTCDataChannel.prototype.send = window.__sendOrig; });
 
   await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
   await gastgeber.getByLabel('Level', { exact: true }).waitFor({ timeout: 5000 });
@@ -1350,7 +1404,7 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
     (await ipad1.getByText(/Du bist dran|liest$/).count()) === 0 && (await ipad1.getByText('Dieses Gerät heißt jetzt „iPad 1“.').isVisible()));
   for (let i = 0; i < 20 && (await gastgeber.getByRole('button', { name: /^A wählen$/ }).count()) === 0; i += 1) {
     await gastgeber.getByRole('button', { name: /^(Weiter ▶|Fertig ✓)$/ }).click();
-    await gastgeber.waitForTimeout(150);
+    await gastgeber.waitForTimeout(400);
   }
   await ipad2.getByRole('button', { name: /^A wählen$/ }).waitFor({ timeout: 5000 });
   pruefe('Wahl: das iPad des Kindes, das dran ist, und das Lehrergerät können wählen',
@@ -1361,9 +1415,16 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
     const e = document.activeElement;
     return `${e?.tagName}|${e?.getAttribute('data-fuss') ?? ''}|${(e?.textContent ?? '').trim().slice(0, 30)}`;
   });
+  // A choice made on ANOTHER device must not remount the bar of this one (the focus inside it would fall to the page):
+  // the teacher's focus rests on „◀ Zurück“ while iPad 2 chooses.
+  await gastgeber.getByRole('button', { name: /^◀ Zurück$/ }).focus();
   await ipad2.getByRole('button', { name: /^A wählen$/ }).focus();
   await ipad2.keyboard.press('Enter');
   await gastgeber.getByRole('button', { name: 'A gewählt ✓' }).waitFor({ timeout: 5000 });
+  await gastgeber.waitForTimeout(500);
+  const fremdFokus = await fokusText(gastgeber);
+  pruefe('Wahl am anderen Gerät: der Fokus des Lehrergeräts in der Leiste bleibt auf „◀ Zurück“ (die Leiste wird nicht neu aufgebaut)',
+    fremdFokus === 'BUTTON|zurueck|◀ Zurück', `Fokus: ${fremdFokus}`);
   await ipad2.waitForTimeout(500);
   const leserFokus = await fokusText(ipad2);
   pruefe('Wahl mit Tastatur: auf dem iPad des Lesers bleibt der Fokus auf dem Knopf oder geht auf „Weiter ▶“ (nicht auf die Seite)',
@@ -1391,7 +1452,7 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
     } else {
       await gastgeber.getByRole('button', { name: /^(Weiter ▶|Fertig ✓)$/ }).click();
     }
-    await gastgeber.waitForTimeout(150);
+    await gastgeber.waitForTimeout(400);
   }
   await ipad2.getByRole('heading', { name: 'Geschafft! 🎉' }).waitFor({ timeout: 5000 });
   await gastgeber.waitForTimeout(300);
@@ -1675,6 +1736,7 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
     && (await ipad1.getByRole('button', { name: /^Ich lese!/ }).count()) === 0
     && (await gastgeber.getByText('Tom liest').isVisible()));
   await ipad2.getByRole('button', { name: 'Vorgelesen ✓', exact: true }).click();
+  await ipad2.waitForTimeout(450); // see above: „Weiter ▶“ right after „Vorgelesen ✓“ would be taken for a double tap
   await ipad2.getByRole('button', { name: 'Weiter ▶' }).click();
   await ipad2.getByRole('button', { name: 'Ich lese! (Ben)' }).waitFor({ timeout: 5000 });
   await fokusNichtAufSeite(pruefe, 'Nach „Weiter ▶“ (Schnappen) liegt der Fokus nicht auf der Seite', ipad2);
