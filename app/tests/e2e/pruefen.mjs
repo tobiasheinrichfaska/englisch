@@ -1295,9 +1295,9 @@ async function uebungen(engine, pruefe) {
   await los();
   tonPruefen('Basis: Anhören trotz verdecktem Deutsch', await anhoeren());
   pruefe('Basis: „Deutsch?“ ist ein eigener Knopf von mindestens 44 px Höhe',
-    await page.getByLabel('Deutsch aufdecken').evaluate((e) => e.tagName === 'BUTTON' && !e.parentElement?.closest('button') && e.getBoundingClientRect().height >= 43.5));
-  await page.getByLabel('Deutsch aufdecken').click();
-  pruefe('Basis: Deutsch aufgedeckt', (await page.getByLabel('Deutsch aufdecken').count()) === 0);
+    await page.getByRole('button', { name: /^Deutsch\? zu .* aufdecken/ }).evaluate((e) => e.tagName === 'BUTTON' && !e.parentElement?.closest('button') && e.getBoundingClientRect().height >= 43.5));
+  await page.getByRole('button', { name: /^Deutsch\? zu .* aufdecken/ }).click();
+  pruefe('Basis: Deutsch aufgedeckt', (await page.getByRole('button', { name: /^Deutsch\? zu .* aufdecken/ }).count()) === 0);
   pruefe('Basis: nach „Deutsch?“ liegt der Fokus auf einem Wortknopf, nicht auf der Seite',
     await page.evaluate(() => document.activeElement?.tagName === 'BUTTON' && !!document.activeElement.closest('[lang="en"]')));
   await levelKnopf('Level 1');
