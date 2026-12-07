@@ -64,3 +64,51 @@ describe('ids of removed children', () => {
     expect(abgewaehltBereinigt(s, marke)).toBe(marke);
   });
 });
+
+/** All code points of the given Unicode property, as single-character strings (BMP and astral). */
+const alle = (re: RegExp): string[] => {
+  const out: string[] = [];
+  for (let c = 0; c <= 0x10ffff; c++) {
+    if (c >= 0xd800 && c <= 0xdfff) continue;
+    const z = String.fromCodePoint(c);
+    if (re.test(z)) out.push(z);
+  }
+  return out;
+};
+
+describe('a name needs a visible base character', () => {
+  const NUR = [
+    ...alle(/^\p{M}$/u),
+    ...alle(/^\p{Cf}$/u),
+    ...alle(/^\p{Zs}$/u),
+    ...alle(/^[︀-️]$/u),
+    '͏', '឴', '឵', '᠋', '᠌', '᠍',
+  ];
+
+  it('covers the interesting classes', () => {
+    expect(NUR.length).toBeGreaterThan(2000);
+    for (const z of ['͏', '︀', '︎', '឴', '᠋', '́', '‌']) expect(NUR).toContain(z);
+  });
+
+  it('refuses a name made only of marks, format characters, spaces or selectors', () => {
+    // Note: U+200C (ZWNJ) stays refused, as decided earlier, even between letters.
+    const falsch = NUR.filter((z) => nameHinzufuegen([], z).ok || nameHinzufuegen([], z + z).ok || istName(z));
+    expect(falsch.map((z) => z.codePointAt(0)?.toString(16))).toEqual([]);
+    const falsch2 = NUR.filter((z) => kindNeu(start(), z, 'g2').ok);
+    expect(falsch2.length).toBe(0);
+  });
+
+  it('accepts names with marks on a visible base', () => {
+    for (const n of ['Zoë', 'José', 'Zoë', 'محمد', 'مُحَمَّد', 'हिन्दी', 'ไทย', 'กิ', '田中', '김민', 'ខ្មែរ', 'ᠮᠣᠩᠭᠣᠯ', '...', '7']) {
+      expect(nameHinzufuegen([], n).ok, n).toBe(true);
+      expect(istName(n), n).toBe(true);
+    }
+  });
+
+  it('counts names that differ only by invisible marks as the same', () => {
+    for (const z of ['͏', '︀', '︎', '឴', '឵', '᠋', '᠍']) {
+      expect(nameHinzufuegen(['Mia'], `Mi${z}a`).ok, z).toBe(false);
+    }
+    expect(nameHinzufuegen(['Jose'], 'José').ok).toBe(true);
+  });
+});
