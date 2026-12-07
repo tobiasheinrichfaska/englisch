@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FRIST_MS, fokusEntscheid, naechsteFreie, type FokusLage } from '../../../src/logic/fokus/rettung';
+import { FRIST_MS, fokusEntscheid, naechsteFreie, neuFreigegeben, type FokusLage } from '../../../src/logic/fokus/rettung';
 
 const lage = (teil: Partial<FokusLage>): FokusLage => ({
   vergangenMs: 40,
@@ -34,43 +34,41 @@ describe('fokusEntscheid', () => {
   });
 });
 
-describe('naechsteFreie', () => {
-  it('takes the next free control after the pressed one', () => {
-    expect(naechsteFreie([true, false, true, true], 1)).toBe(2);
-    expect(naechsteFreie([true, true, true], 0)).toBe(1);
-  });
-
-  it('falls back to the nearest free one before it, then to nothing', () => {
-    expect(naechsteFreie([true, false, true, false], 3)).toBe(2);
-    expect(naechsteFreie([false, false], 1)).toBeUndefined();
-    expect(naechsteFreie([], 0)).toBeUndefined();
-  });
-
-  it('takes the first free control when the pressed one is gone', () => {
-    expect(naechsteFreie([false, true, true], -1)).toBe(1);
-  });
-});
 
 describe('naechsteFreie', () => {
   it('takes the next free control after the pressed one', () => {
-    expect(naechsteFreie([true, false, true, true], 1)).toBe(2);
-    expect(naechsteFreie([true, true, true], 0)).toBe(1);
+    expect(naechsteFreie([true, false, true, true], 1, true)).toBe(2);
+    expect(naechsteFreie([true, true, true], 0, false)).toBe(1);
   });
 
-  it('falls back to the nearest free one before it, then to nothing', () => {
-    expect(naechsteFreie([true, false, true, false], 3)).toBe(2);
-    expect(naechsteFreie([false, false], 1)).toBeUndefined();
-    expect(naechsteFreie([], 0)).toBeUndefined();
+  it('in a group of choices falls back to the nearest free one before it, then to nothing', () => {
+    expect(naechsteFreie([true, false, true, false], 3, true)).toBe(2);
+    expect(naechsteFreie([true, true, false], 2, true)).toBe(1); // wrong last picture: an earlier choice
+    expect(naechsteFreie([false, false], 1, true)).toBeUndefined();
+    expect(naechsteFreie([], 0, true)).toBeUndefined();
   });
 
-  it('takes the first free control when the pressed one is gone', () => {
-    expect(naechsteFreie([false, true, true], -1)).toBe(1);
+  it('elsewhere never goes back to a control before the pressed one', () => {
+    expect(naechsteFreie([true, false], 1, false)).toBeUndefined(); // „◀ Zurück“ before a disabled „Weiter“
+    expect(naechsteFreie([true, false, true], 1, false)).toBe(2);
+    expect(naechsteFreie([true, false, false], 1, false)).toBeUndefined(); // „Level 1“ before a vanished „Los ▶“
+  });
+
+  it('a vanished button keeps its place in the group as it stood at the press', () => {
+    expect(naechsteFreie([true, false, true], 1, true)).toBe(2); // middle name removed: the next one
+    expect(naechsteFreie([true, true, false], 2, true)).toBe(1); // last name removed: the one before
   });
 });
 
-describe('naechsteFreie with nurDanach', () => {
-  it('never goes back to a control before the pressed one that stayed in place', () => {
-    expect(naechsteFreie([true, false], 1, true)).toBeUndefined();
-    expect(naechsteFreie([true, false, true], 1, true)).toBe(2);
+describe('neuFreigegeben', () => {
+  it('finds a control that could not be used at the press and can now', () => {
+    expect(neuFreigegeben([true, false, false], [false, false, true])).toBe(2);
+    expect(neuFreigegeben([false, true], [true, true])).toBe(0);
+  });
+
+  it('ignores controls that stay unusable, were usable before, or are new', () => {
+    expect(neuFreigegeben([true, false], [true, false])).toBeUndefined();
+    expect(neuFreigegeben([true, true], [true, true])).toBeUndefined();
+    expect(neuFreigegeben([undefined, undefined], [true, true])).toBeUndefined();
   });
 });
