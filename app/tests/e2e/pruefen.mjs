@@ -393,6 +393,44 @@ async function uebungen(engine, pruefe) {
     await page.mouse.up();
     pruefe('Fokus: ein Tipp auf ein Radstück zeichnet keinen Rand', fokussiert && st.markiert === 0, `${st.markiert} markiert, fokussiert ${fokussiert}`);
   }
+  // Tab across the whole wheel page: a piece the screen cuts off turns into view when the keyboard focuses it, so every
+  // focused piece's centre lies inside the window and carries the stroke (WCAG 2.4.7). Every piece stays reachable.
+  for (const [b, h] of [[1180, 820], [820, 1180], [1024, 680]]) {
+    await page.setViewportSize({ width: b, height: h });
+    await page.waitForTimeout(400);
+    await page.evaluate(() => { (document.activeElement instanceof HTMLElement) && document.activeElement.blur(); });
+    const gesamt = await page.locator('svg g[role=button]').count();
+    const gesehen = new Set();
+    const schlecht = [];
+    for (let i = 0; i < gesamt + 25 && gesehen.size < gesamt; i++) {
+      await page.keyboard.press('Tab');
+      await page.waitForTimeout(380); // the wheel glides for 200 ms
+      const st = await page.evaluate(() => {
+        const a = document.activeElement;
+        if (a?.getAttribute('role') !== 'button' || a.tagName.toLowerCase() !== 'g') return null;
+        const r = a.getBoundingClientRect();
+        const m = a.querySelector('path, circle');
+        return {
+          name: a.getAttribute('aria-label'),
+          x: r.left + r.width / 2,
+          y: r.top + r.height / 2,
+          strich: m ? getComputedStyle(m).strokeWidth : null,
+          b: document.documentElement.clientWidth,
+          h: document.documentElement.clientHeight,
+        };
+      });
+      if (!st) continue;
+      gesehen.add(st.name);
+      if (!(st.x >= 0 && st.x <= st.b && st.y >= 0 && st.y <= st.h && st.strich === '3.5px')) {
+        schlecht.push(`${st.name} (${Math.round(st.x)},${Math.round(st.y)}) Strich ${st.strich}`);
+      }
+    }
+    pruefe(`Fokus ${b}x${h}: jedes per Tab erreichte Radstück liegt mit der Mitte im Fenster und zeigt den Rand`,
+      schlecht.length === 0 && gesehen.size > 0, schlecht.slice(0, 4).join('; '));
+    pruefe(`Fokus ${b}x${h}: alle ${gesamt} Radstücke bleiben per Tastatur erreichbar`, gesehen.size === gesamt, `${gesehen.size} von ${gesamt}`);
+  }
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await page.waitForTimeout(400);
   pruefe('Rad: „QR aufnehmen“ sichtbar', await page.getByRole('button', { name: 'Per QR aufnehmen' }).isVisible());
   // The system's back on the page „Gerät aufnehmen“ goes to the wheel, not out of the app.
   await rad().click();
@@ -1400,6 +1438,41 @@ function verbindungenMerken() {
  * summary or field is without an accessible name — first and last page of an area included (no empty
  * „Nebenan“ button there).
  */
+/** The status line of the frame („Namen werden auf diesem Gerät nicht gespeichert“) shows its whole text on a phone. */
+async function statusLesbar(engine, pruefe) {
+  const browser = await playwright[engine].launch();
+  const context = await browser.newContext({ viewport: { width: 384, height: 512 }, hasTouch: true });
+  const { page } = await seiteMitTon(context);
+  // Storage refuses the names: the app then says so in the frame's status line.
+  await page.addInitScript(() => {
+    const setze = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (k, v) {
+      if (k === 'englisch-namen') throw new Error('voll');
+      return setze.call(this, k, v);
+    };
+  });
+  await page.goto(SEITE);
+  const rad = page.getByRole('button', { name: 'Per QR aufnehmen' });
+  await rad.waitFor({ timeout: 10000 });
+  const g = page.getByRole('button', { name: 'Gefühle · Sprechen', exact: true });
+  await g.focus();
+  await g.press('Enter');
+  await rad.waitFor({ state: 'detached', timeout: 10000 }).catch(() => undefined);
+  await page.waitForTimeout(600);
+  await page.getByLabel('Name', { exact: true }).fill('Max');
+  await page.getByRole('button', { name: 'Dazu' }).click();
+  await page.waitForTimeout(300);
+  const st = page.getByRole('status').filter({ hasText: 'nicht gespeichert' });
+  pruefe('Status 384x512: „Namen werden auf diesem Gerät nicht gespeichert“ steht da', (await st.count()) === 1);
+  const m = await st.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    return { abgeschnitten: el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1, links: r.left, rechts: r.right, b: document.documentElement.clientWidth, zeilen: Math.round(r.height / parseFloat(getComputedStyle(el).lineHeight)) };
+  }).catch(() => undefined);
+  pruefe('Status 384x512: der ganze Text ist lesbar (nicht abgeschnitten, im Fenster)',
+    !!m && !m.abgeschnitten && m.links >= 0 && m.rechts <= m.b, JSON.stringify(m));
+  await browser.close();
+}
+
 async function namenAllerSeiten(engine, pruefe) {
   const browser = await playwright[engine].launch();
   const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
@@ -2494,6 +2567,7 @@ for (const engine of engines) {
   try {
     await uebungen(engine, pruefe);
     await namenAllerSeiten(engine, pruefe);
+    await statusLesbar(engine, pruefe);
     await verbindung(engine, pruefe);
     await tonBeitritt(engine, pruefe);
     await antwortOhneVerbindung(engine, pruefe);

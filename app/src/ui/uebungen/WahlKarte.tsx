@@ -77,6 +77,8 @@ export function WahlKarte({
         return (
           <div
             key={i}
+            role="group"
+            aria-label={`Antwort ${BUCHSTABE[i] ?? i + 1}`}
             style={{
               display: 'flex',
               flexDirection: 'column',
