@@ -554,33 +554,37 @@ function Nachbarn({
   f: Flaechen;
 }) {
   if (!vorige && !naechste) return null;
-  const knopf = (k: Knoten | undefined, text: string, rechts: boolean) => (
-    <button
-      type="button"
-      disabled={!k}
-      aria-label={k ? `Nebenan: ${k.name}` : undefined}
-      onClick={() => k && onWechseln(k)}
-      onFocus={(e) => fokusMarke(e.currentTarget, true, f.text)}
-      onBlur={(e) => fokusMarke(e.currentTarget, false, f.text)}
-      style={{
-        ...OHNE_KASTEN,
-        background: 'none',
-        border: 'none',
-        color: k ? f.text : 'transparent',
-        fontSize: 14,
-        padding: '6px 4px',
-        minHeight: ZIEL,
-        textAlign: rechts ? 'right' : 'left',
-        flex: 1,
-        minWidth: 0,
-        whiteSpace: 'nowrap',
-        overflow: 'hidden',
-        textOverflow: 'ellipsis',
-      }}
-    >
-      {text}
-    </button>
-  );
+  // No neighbour on this side (first or last page of the area): a spacer of the same size, not an unnamed
+  // disabled button.
+  const knopf = (k: Knoten | undefined, text: string, rechts: boolean) => {
+    if (!k) return <div aria-hidden="true" style={{ flex: 1, minWidth: 0, minHeight: ZIEL }} />;
+    return (
+      <button
+        type="button"
+        aria-label={`Nebenan: ${k.name}`}
+        onClick={() => onWechseln(k)}
+        onFocus={(e) => fokusMarke(e.currentTarget, true, f.text)}
+        onBlur={(e) => fokusMarke(e.currentTarget, false, f.text)}
+        style={{
+          ...OHNE_KASTEN,
+          background: 'none',
+          border: 'none',
+          color: f.text,
+          fontSize: 14,
+          padding: '6px 4px',
+          minHeight: ZIEL,
+          textAlign: rechts ? 'right' : 'left',
+          flex: 1,
+          minWidth: 0,
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+        }}
+      >
+        {text}
+      </button>
+    );
+  };
   return (
     <div style={{ display: 'flex', maxWidth: 680, width: '100%', margin: '0 auto', flexShrink: 0 }}>
       {knopf(vorige, vorige ? `‹ ${vorige.name}` : '', false)}

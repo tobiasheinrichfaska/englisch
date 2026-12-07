@@ -53,6 +53,9 @@ function KindZeile({
         }}
         aria-label={`Name von ${kind.name}`}
         autoComplete="off"
+        autoCapitalize="words"
+        autoCorrect="off"
+        spellCheck={false}
         style={{ ...feld, width: 180 }}
       />
       <select
@@ -155,6 +158,9 @@ export function GeraeteUndKinder({ abgewaehlt, onAbgewaehlt }: { abgewaehlt: Rea
                 aria-label={`Neues Kind an ${g.name}`}
                 placeholder={`＋ Kind an ${g.name}`}
                 autoComplete="off"
+                autoCapitalize="words"
+                autoCorrect="off"
+                spellCheck={false}
                 style={{ ...feld, flex: 1 }}
               />
               <button type="submit" style={hauptknopf}>

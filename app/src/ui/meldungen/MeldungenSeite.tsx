@@ -62,7 +62,7 @@ export function MeldungenSeite({ onZurueck }: { onZurueck: () => void }) {
                 </li>
               ))}
             </ul>
-            <textarea id="meldungen-text" readOnly value={text} rows={Math.min(12, liste.length + 2)} style={{ width: '100%', fontSize: 16, boxSizing: 'border-box' }} />
+            <textarea id="meldungen-text" aria-label="Gemeldete Aussprachen als Text" readOnly value={text} rows={Math.min(12, liste.length + 2)} style={{ width: '100%', fontSize: 16, boxSizing: 'border-box' }} />
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
               <button type="button" style={hauptknopf} onClick={() => void kopieren()}>
                 {stand === 'kopiert' ? 'Kopiert ✓' : 'Text kopieren'}
