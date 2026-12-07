@@ -137,6 +137,26 @@ async function zuKlein(page, wurzel = 'body') {
     return mess;
   }, wurzel);
 }
+/**
+ * Sweep over the feedback texts of the exercises (right, not quite, too little / too much, everyone repeats): every
+ * visible element showing one must sit inside a live region (role=status or aria-live), and at least one must be there.
+ */
+const RUECKMELDUNG = /Richtig! 🎉|Nicht ganz|Noch nicht genug|Das ist zu viel|Alle sprechen den Satz jetzt/;
+const rueckmeldungLive = async (pruefe, titel, page) => {
+  const r = await page.evaluate((quelle) => {
+    const muster = new RegExp(quelle);
+    const treffer = [...document.querySelectorAll('body *')].filter((e) => {
+      if (e.children.length > 0 || !muster.test(e.textContent ?? '')) return false;
+      const box = e.getBoundingClientRect();
+      return box.width > 0 && box.height > 0;
+    });
+    return {
+      anzahl: treffer.length,
+      ohne: treffer.filter((e) => !e.closest('[role="status"],[aria-live="polite"],[aria-live="assertive"]')).map((e) => e.textContent?.slice(0, 40)),
+    };
+  }, RUECKMELDUNG.source);
+  pruefe(titel, r.anzahl > 0 && r.ohne.length === 0, `gefunden: ${r.anzahl}, ohne Live-Region: ${r.ohne.join(' | ')}`);
+};
 /** After a tap that removed or re-mounted the pressed button the focus is on a real element of the page, not on body. */
 const fokusNichtAufSeite = async (pruefe, titel, page) => {
   await page.waitForTimeout(300);
@@ -685,6 +705,7 @@ async function uebungen(engine, pruefe) {
   await mindestens44('Gespräch: „Alle zusammen“ ist mindestens 44 px hoch', page.getByRole('button', { name: '👥 Alle zusammen' }));
   await page.getByRole('button', { name: '👥 Alle zusammen' }).first().click();
   pruefe('Gespräch: „Alle zusammen“ sagt, dass alle nachsprechen', await page.getByText('Alle sprechen den Satz jetzt zusammen nach!').isVisible());
+  await rueckmeldungLive(pruefe, 'Gespräch: „Alle zusammen“ steht in einer Live-Region', page);
   await page.getByRole('button', { name: '📖 Text zeigen' }).click();
   pruefe('Gespräch: „📖 Text zeigen“ zeigt die Sätze, „👂 Nur hören“ verdeckt sie wieder',
     (await page.getByRole('button', { name: 'Text zeigen', exact: true }).count()) === 0 && (await page.getByRole('button', { name: '👂 Nur hören' }).count()) === 1);
@@ -793,6 +814,10 @@ async function uebungen(engine, pruefe) {
   pruefe('Preise: das Tablett ist nach „Leeren“ leer', await page.getByText('Auf dem Tablett: 0p').isVisible());
   await pfund.click({ button: 'right' });
   pruefe('Preise: ein Rechtsklick legt keine Münze', await page.getByText('Auf dem Tablett: 0p').isVisible());
+  await page.getByRole('group', { name: 'Münzen' }).getByRole('button').last().click(); // the smallest coin (listed last) alone is hardly the amount
+  await page.getByRole('button', { name: 'Prüfen' }).click();
+  await rueckmeldungLive(pruefe, 'Preise: „Noch nicht genug“ steht in einer Live-Region', page);
+  await page.getByRole('button', { name: 'Leeren' }).click();
   await pfund.click();
   await page.getByRole('button', { name: 'Prüfen' }).click();
   const hinweisText = page.getByText(/Noch nicht genug|Das ist zu viel/);
@@ -808,6 +833,7 @@ async function uebungen(engine, pruefe) {
     richtig = await page.getByText(/^Richtig! 🎉/).isVisible();
   }
   pruefe('Preise: mit Pfund-Münzen ist der Betrag zu legen, die Zahl erscheint erst nach „Prüfen“', richtig);
+  await rueckmeldungLive(pruefe, 'Preise: „Richtig“ (Münzen legen) steht in einer Live-Region', page);
   pruefe('Preise: erst nach „Richtig“ geht es weiter', await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).isEnabled());
   await zurueck();
 
@@ -1138,6 +1164,7 @@ async function uebungen(engine, pruefe) {
         if (await page.getByText(/^Richtig! 🎉/).isVisible()) {
           const z = await fokusZeichen();
           pruefe(`${titel}: richtige Wahl ${k + 1} – der Fokus liegt auf „Weiter“`, /^BUTTON\|(Weiter: .* ▶|Fertig ✓)$/.test(z), `Fokus: ${z}`);
+          await rueckmeldungLive(pruefe, `${titel}: „Richtig“ steht in einer Live-Region`, page);
           richtigGesehen = true;
           break;
         }
@@ -1149,6 +1176,7 @@ async function uebungen(engine, pruefe) {
           return knoepfe.indexOf(document.activeElement);
         }, gruppe);
         pruefe(`${titel}: falsche Wahl ${k + 1} – der Fokus liegt auf Wahl ${soll + 1}`, ist === soll, `Fokus auf Wahl ${ist + 1}`);
+        await rueckmeldungLive(pruefe, `${titel}: der Hinweis nach einer falschen Wahl steht in einer Live-Region`, page);
         if (runde === 0) letzteFalsch = true;
       }
       await zurueck();
