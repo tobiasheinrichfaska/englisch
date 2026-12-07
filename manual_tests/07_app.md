@@ -503,7 +503,7 @@
 
 ## MT-FR: Fokus bleibt in der Übung (Tastatur und VoiceOver)
 
-**Voraussetzungen:** iPad mit externer Tastatur; für Schritt 4 bis 6 zusätzlich VoiceOver (Einstellungen → Bedienungshilfen). Die veröffentlichte App ist offen.
+**Voraussetzungen:** iPad mit externer Tastatur; für Schritt 4 bis 6 und 10 zusätzlich VoiceOver (Einstellungen → Bedienungshilfen). Für Schritt 8 und 9 laufen zwei iPads in einer gemeinsamen Runde (MT-21). Die veröffentlichte App ist offen.
 
 **Schritte:**
 1. Mit der externen Tastatur in **Geschichten** eine Geschichte öffnen und mit Tab zu **„Los ▶“** gehen, dann Leertaste oder Eingabe drücken.
@@ -518,3 +518,25 @@
    Danach: VoiceOver bleibt auf der Namensseite und springt nicht zum Seitenanfang.
 6. **Nur mit VoiceOver:** Schritt 3 wiederholen (falsche Zahl doppeltippen).
    Danach: VoiceOver bleibt in der Aufgabe. **Nicht offensichtlich:** Ohne Rettung des Fokus liest VoiceOver nach dem Sperren des Knopfes plötzlich den Seitenanfang.
+7. Mit der externen Tastatur in einer Übung mit mehreren Seiten (z. B. eine Geschichte) mit Tab zu **„Weiter“** gehen und drücken.
+   Danach: Die nächste Seite erscheint, der Fokus bleibt **innerhalb** der Übung (sichtbarer Fokusrahmen, z. B. auf der neuen Seite oder ihrer Überschrift), nicht am Seitenanfang. Die nächste Tab-Taste geht in der Übung weiter. Mit **„Zurück“** ebenso.
+8. In einer gemeinsamen Runde: Auf **einem** iPad bei der letzten Karte **„Fertig ✓“** drücken (Tastatur), das andere iPad ist noch nicht fertig.
+   Danach: Auf dem iPad, das gerade fertig wurde, steht „Geschafft! 🎉“ und der Fokus liegt auf dieser Überschrift (die nächste Tab-Taste geht von dort weiter). Auf dem **anderen** iPad springt der Fokus **nicht** weg; er bleibt, wo er war.
+9. Das andere iPad drückt nun ebenfalls bei der letzten Karte **„Fertig ✓“**.
+   Danach: Erst jetzt landet auch dort der Fokus auf „Geschafft! 🎉“. **Nicht offensichtlich:** Wenn ein Gerät fertig wird, darf es dem anderen den Fokus nicht wegnehmen, während dieses noch liest oder tippt.
+10. **Nur mit VoiceOver:** Schritt 7 und 8 wiederholen (doppeltippen).
+    Danach: VoiceOver liest nach dem Seitenwechsel ein Element der Übung, nicht den Seitenkopf; nach dem eigenen letzten „Fertig ✓“ liest es „Geschafft!“, auf dem anderen iPad wird nichts Neues angesagt.
+11. In einer gemeinsamen Geschichtenrunde (Tastatur): Als lesendes Kind **„Vorgelesen ✓“** drücken, und als wartendes Kind **„Ich lese!“** drücken, solange die Lehrkraft noch nicht geantwortet hat.
+    Danach: Der Fokus bleibt auf dem gedrückten Knopf (sichtbarer Fokusrahmen), auch während das iPad auf die Lehrkraft wartet. Er springt nicht an den Seitenanfang. Wird der Zug abgelehnt, kann derselbe Knopf gleich noch einmal gedrückt werden.
+
+## MT-MZ: Münze ziehen blättert nicht um (Zahlen und Preise)
+
+**Voraussetzungen:** Ein echtes iPad. **Rechnen › Zahlen und Preise**, Level 1 („Pfund legen“), mit mindestens zwei Aufgaben, „Los ▶“ ist getippt.
+
+**Schritte:**
+1. Eine **£1-Münze** mit dem Finger auf das Tablett ziehen, dabei **waagerecht** (nach links oder rechts) über das Tablett fahren und loslassen.
+   Danach: Die Münze liegt auf dem Tablett. Die Seite wechselt **nicht** zur nächsten oder vorigen Aufgabe.
+2. Eine Münze weit nach links oder rechts aus dem Tablett herausziehen und neben dem Tablett loslassen.
+   Danach: Es liegt nichts Neues auf dem Tablett, und die Seite wechselt **nicht**.
+3. Mit dem Finger auf einer **leeren Fläche** (neben den Münzen und dem Tablett) kräftig waagerecht wischen.
+   Danach: Die Seite wechselt wie gewohnt zur nächsten (bzw. vorigen) Aufgabe. **Nicht offensichtlich:** Das Wischen auf freier Fläche darf durch den Schutz der Münzen nicht gesperrt sein.
