@@ -215,6 +215,16 @@ async function uebungen(engine, pruefe) {
     await page.keyboard.press('Tab');
     st = await stand();
     pruefe('Fokus: nach dem Weitertabben wandert die Markierung mit', st.markiert === 1, `${st.markiert} markiert`);
+    // A press with the mouse focuses the piece too, but draws nothing (fokusMarke: a tap is not keyboard focus).
+    // Released elsewhere, so the press does not become a click that leaves the wheel.
+    const stueck = page.locator('g[role=button]').first();
+    await stueck.hover();
+    await page.mouse.down();
+    st = await stand();
+    const fokussiert = await page.evaluate(() => document.activeElement?.getAttribute('role') === 'button');
+    await page.mouse.move(2, 2);
+    await page.mouse.up();
+    pruefe('Fokus: ein Tipp auf ein Radstück zeichnet keinen Rand', fokussiert && st.markiert === 0, `${st.markiert} markiert, fokussiert ${fokussiert}`);
   }
   pruefe('Rad: „QR aufnehmen“ sichtbar', await page.getByRole('button', { name: 'Per QR aufnehmen' }).isVisible());
   // The system's back on the page „Gerät aufnehmen“ goes to the wheel, not out of the app.
@@ -257,7 +267,14 @@ async function uebungen(engine, pruefe) {
     await page.keyboard.press('Tab');
     const mit = await kontur();
     pruefe('Fokus: „Nebenan“ zeigt den Tastaturfokus als Rahmen', ohne === 'none' && mit === 'solid', `ohne ${ohne}, mit ${mit}`);
+    // Focus leaves the button first: a press on an already keyboard-focused button keeps :focus-visible.
     await page.keyboard.press('Tab');
+    await nb.hover();
+    await page.mouse.down();
+    const getippt = await kontur();
+    await page.mouse.move(2, 2);
+    await page.mouse.up();
+    pruefe('Fokus: ein Tipp auf „Nebenan“ zeichnet keinen Rahmen', getippt === 'none', `Rahmen ${getippt}`);
   }
   for (const name of ['Max', 'Moritz']) {
     await page.getByLabel('Name').fill(name);
