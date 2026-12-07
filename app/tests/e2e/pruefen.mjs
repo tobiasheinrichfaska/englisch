@@ -1391,11 +1391,20 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
   // bottom, the name of who is dran stays there, in sight.
   for (const seite of [ipad2, gastgeber]) await seite.setViewportSize({ width: 820, height: 640 });
   await ipad2.getByRole('button', { name: '📖 Text zeigen' }).click();
+  const sprung = [];
   for (let i = 0; i < 5 && (await ipad2.getByRole('button', { name: /^A sagen$/ }).count()) > 0; i += 1) {
     await ipad2.getByRole('button', { name: /^A sagen$/ }).click();
     await ipad2.getByRole('button', { name: /^(Weiter ▶|Fertig ✓)$/ }).click();
     await ipad2.getByRole('button', { name: /^A sagen$/ }).or(ipad2.getByText('Geschafft! 🎉')).first().waitFor({ timeout: 5000 });
+    await ipad2.waitForTimeout(400);
+    sprung.push(await ipad2.evaluate(() => ({
+      fuss: document.activeElement?.getAttribute('data-fuss') ?? document.activeElement?.tagName,
+      weiterGesperrt: document.querySelector('button[data-fuss="weiter"]')?.disabled ?? null,
+    })));
   }
+  // After „Weiter ▶“ onto a card with a choice („Erst wählen“) the focus never lands on „◀ Zurück“: the next Enter would go back.
+  pruefe('Gespräch: nach „Weiter ▶“ auf eine Wahl-Karte liegt der Fokus nie auf „◀ Zurück“ (je Durchgang)',
+    sprung.length >= 2 && sprung.every((x) => x.fuss !== 'zurueck') && sprung.some((x) => x.weiterGesperrt === true), JSON.stringify(sprung));
   pruefe('Gespräch (gemeinsame Runde): „Text zeigen“ gilt auf diesem iPad auch für die nächsten Schritte',
     (await ipad2.getByRole('button', { name: 'Text zeigen', exact: true }).count()) === 0
     && (await ipad2.getByRole('button', { name: '👂 Nur hören' }).count()) === 1);
@@ -1447,6 +1456,18 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
     .waitFor({ timeout: 5000 }).then(() => true, () => false);
   pruefe('Karte an ein anderes Kind gegeben: Lea liest jetzt, iPad 2 hört zu',
     lea && hoert && leaUnten && (await werDranImBild(ipad2)).text === 'Jetzt liest: Lea (iPad 1)');
+  // Changing the reader of the card in view must not drop the focus of the chooser itself (the bar is not remounted).
+  const kartenWahl = gastgeber.getByLabel('Wer liest Karte 2', { exact: true });
+  const wahlFokus = [];
+  for (const wert of ['', 'Lea (iPad 1)', '', 'Lea (iPad 1)']) {
+    await kartenWahl.focus();
+    await kartenWahl.selectOption(wert === '' ? { index: 0 } : { label: wert });
+    await gastgeber.waitForTimeout(500);
+    wahlFokus.push(await gastgeber.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.tagName));
+  }
+  pruefe('Leserwahl am Lehrergerät: nach jedem Wechsel bleibt der Fokus auf „Wer liest Karte 2“ (vier Wechsel)',
+    wahlFokus.every((f) => f === 'Wer liest Karte 2'), wahlFokus.join(' | '));
+  await ipad1.getByText('Du bist dran, Lea!').waitFor({ timeout: 5000 });
   // A later card: card 3 to Mia.
   await gastgeber.getByLabel('Wer liest Karte 3', { exact: true }).selectOption({ label: 'Mia (iPad 1)' });
   await gastgeber.getByLabel('Wer liest Karte 3', { exact: true }).filter({ has: gastgeber.locator('option:checked', { hasText: 'Mia (iPad 1)' }) }).waitFor({ timeout: 5000 });
