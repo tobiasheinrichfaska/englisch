@@ -22,6 +22,7 @@ import {
 } from '../../logic/navigation/ring';
 import {
   OHNE_KASTEN,
+  fokusMarke,
   farbeIn,
   flaechen,
   getriebeFarben,
@@ -384,6 +385,8 @@ export function ReibNavi({
               tabIndex={0}
               aria-label={obenMitte.name}
               style={OHNE_KASTEN}
+              onFocus={(e) => fokusMarke(e.currentTarget, true, f.text)}
+              onBlur={(e) => fokusMarke(e.currentTarget, false, f.text)}
               opacity={deckung}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -427,6 +430,8 @@ export function ReibNavi({
             tabIndex={0}
             aria-label={`${mitte} – Übung öffnen`}
             style={OHNE_KASTEN}
+            onFocus={(e) => fokusMarke(e.currentTarget, true, f.text)}
+            onBlur={(e) => fokusMarke(e.currentTarget, false, f.text)}
             opacity={deckung}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
@@ -554,6 +559,8 @@ function Nachbarn({
       disabled={!k}
       aria-label={k ? `Nebenan: ${k.name}` : undefined}
       onClick={() => k && onWechseln(k)}
+      onFocus={(e) => fokusMarke(e.currentTarget, true, f.text)}
+      onBlur={(e) => fokusMarke(e.currentTarget, false, f.text)}
       style={{
         ...OHNE_KASTEN,
         background: 'none',

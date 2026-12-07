@@ -2,7 +2,7 @@ import type { KeyboardEvent } from 'react';
 import type { Knoten } from '../../logic/navigation/baum';
 import { keilPfad, type Keil } from '../../logic/navigation/rad';
 import { schriftFuerStrahl, strahlSchrift } from '../../logic/navigation/ring';
-import { OHNE_KASTEN, type Flaechen } from './farben';
+import { OHNE_KASTEN, fokusMarke, type Flaechen } from './farben';
 import { punkt } from './radZeichnung';
 
 /** A page growing out of its piece over the wheel, or shrinking back into it (no name, no taps). */
@@ -83,6 +83,8 @@ export function Ring({
               role: 'button',
               tabIndex: 0,
               style: OHNE_KASTEN,
+              onFocus: (e: { currentTarget: Element }) => fokusMarke(e.currentTarget, true, f.text),
+              onBlur: (e: { currentTarget: Element }) => fokusMarke(e.currentTarget, false, f.text),
               'aria-label': `${s.bezeichnung ?? s.knoten.name}${s.knoten.geplant ? ' (geplant)' : ''}`,
               onKeyDown: (e: KeyboardEvent) => {
                 if (e.key === 'Enter' || e.key === ' ') {

@@ -191,6 +191,26 @@ async function uebungen(engine, pruefe) {
   const mp3 = await page.evaluate(() => new Audio().canPlayType('audio/mpeg'));
   console.log(`  (MP3 in ${engine}: canPlayType = „${mp3}“${mp3 ? '' : ' – kann hier kein MP3 abspielen; unter Windows Server fehlt dann die Media Foundation'})`);
   pruefe('Rad: vier Bereiche', (await page.getByRole('button', { name: /^(Lesen|Sprechen|Rechnen|Vokabeln)$/ }).count()) === 4);
+  // Keyboard focus on a wheel piece is visible (WCAG 2.4.7): its shape gets a stroke; a tap draws nothing.
+  {
+    // Stroke width of the focused piece's shape, and how many pieces carry the mark at all.
+    const stand = () => page.evaluate(() => {
+      const a = document.activeElement;
+      const form = a?.getAttribute('role') === 'button' ? a.querySelector('path') : null;
+      const weit = [...document.querySelectorAll('g[role=button] > path')].filter((p) => getComputedStyle(p).strokeWidth === '3.5px').length;
+      return { fokus: form ? getComputedStyle(form).strokeWidth : null, markiert: weit };
+    });
+    let st = { fokus: null, markiert: 0 };
+    for (let i = 0; i < 12 && st.fokus === null; i++) {
+      await page.keyboard.press('Tab');
+      st = await stand();
+    }
+    pruefe('Fokus: ein Radstück zeigt den Tastaturfokus als Rand', st.fokus === '3.5px', `Strichbreite ${st.fokus}`);
+    pruefe('Fokus: nur das fokussierte Radstück ist markiert', st.markiert === 1, `${st.markiert} markiert`);
+    await page.keyboard.press('Tab');
+    st = await stand();
+    pruefe('Fokus: nach dem Weitertabben wandert die Markierung mit', st.markiert === 1, `${st.markiert} markiert`);
+  }
   pruefe('Rad: „QR aufnehmen“ sichtbar', await page.getByRole('button', { name: 'Per QR aufnehmen' }).isVisible());
   // The system's back on the page „Gerät aufnehmen“ goes to the wheel, not out of the app.
   await rad().click();
@@ -222,6 +242,18 @@ async function uebungen(engine, pruefe) {
   await oeffne('Geschichten · Lesen');
   pruefe('Ohne Namen: „Wer macht mit?“', await page.getByText('Wer macht mit?').isVisible());
   await bedienbar(pruefe, 'Namen-Seite mit Weg und „Nebenan“: alles mindestens 44 px hoch, Felder mindestens 16 px', page);
+  {
+    // „Nebenan“ buttons: a keyboard focus draws an outline, a mouse click does not.
+    const nb = page.getByRole('button', { name: /^Nebenan:/ }).first();
+    const kontur = () => nb.evaluate((e) => getComputedStyle(e).outlineStyle);
+    const ohne = await kontur();
+    await nb.focus();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    const mit = await kontur();
+    pruefe('Fokus: „Nebenan“ zeigt den Tastaturfokus als Rahmen', ohne === 'none' && mit === 'solid', `ohne ${ohne}, mit ${mit}`);
+    await page.keyboard.press('Tab');
+  }
   for (const name of ['Max', 'Moritz']) {
     await page.getByLabel('Name').fill(name);
     await page.getByRole('button', { name: 'Dazu' }).click();
