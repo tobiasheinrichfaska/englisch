@@ -10,6 +10,7 @@ import { StempelKontext, ohneTastenwiederholung } from './entprellen';
 import { Runde } from './Runde';
 import { WortRunde } from './WortRunde';
 import { Teilnehmer } from './Teilnehmer';
+import { NUR_VORLESEN } from './stil';
 
 const neuerSeed = () => Math.floor(Math.random() * 2 ** 31);
 
@@ -78,6 +79,7 @@ export function UebungSeite({
   // The round stays mounted behind „Wer macht mit?“: unmounting it would lose where it stands.
   return (
     <StempelKontext.Provider value={stempel}>
+      <h1 style={NUR_VORLESEN}>{uebung.name}</h1>
       {ansicht.namen && (
         <Teilnehmer uebung={uebung.name} namen={namen} onNamen={onNamen} onLos={() => setSeite(losGehts())} hinweis={hinweis} />
       )}

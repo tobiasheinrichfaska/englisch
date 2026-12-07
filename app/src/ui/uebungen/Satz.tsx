@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { Token } from '../../logic/uebungen/typen';
 import type { WortZustand } from '../../logic/uebungen/runde';
-import { FARBE, ZIEL } from './stil';
+import { FARBE, GLOSSE, ZIEL } from './stil';
 
 /**
  * A row word by word: the English word big and tappable (it is read aloud), under it its German word
@@ -48,7 +48,7 @@ export function Satz({
         const { enVerdeckt, deVerdeckt } = zustand(t);
         const rahmen = liste
           ? {
-              border: `2px solid ${verboten ? FARBE.fehler : FARBE.rand}`,
+              border: `2px solid ${verboten ? FARBE.fehler : FARBE.feld}`,
               borderRadius: 12,
               padding: '6px 12px',
               background: verboten ? FARBE.fehlerHell : '#fff',
@@ -84,7 +84,7 @@ export function Satz({
                   fontWeight: 800,
                   lineHeight: 1.1,
                   color: FARBE.leise,
-                  border: `2px dashed ${FARBE.rand}`,
+                  border: `2px dashed ${FARBE.feld}`,
                   borderRadius: 10,
                   padding: '0 14px',
                 }}
@@ -100,9 +100,8 @@ export function Satz({
               <span
                 lang="de"
                 style={{
-                  fontSize: Math.max(15, groesse * 0.5),
+                  fontSize: Math.max(GLOSSE, groesse * 0.5),
                   color: FARBE.deutsch,
-                  fontStyle: 'italic',
                   marginTop: 2,
                   whiteSpace: 'nowrap',
                   // A hidden result hides its number too (12 under „twelve“, `beide`; also a tense to be said
@@ -126,9 +125,9 @@ export function Satz({
                 onAufdecken(t);
               }}
               style={{
-                fontSize: Math.max(15, groesse * 0.5),
+                fontSize: Math.max(GLOSSE, groesse * 0.5),
                 color: FARBE.leise,
-                border: `1px dashed ${FARBE.rand}`,
+                border: `1px dashed ${FARBE.feld}`,
                 borderRadius: 8,
                 background: 'none',
                 padding: '0 10px',

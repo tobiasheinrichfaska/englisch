@@ -7,7 +7,7 @@ import type { SchreibLevel, Token } from '../../logic/uebungen/typen';
 import { LevelWahl } from '../uebungen/LevelWahl';
 import { useSchrittSperre } from '../uebungen/entprellen';
 import { useFokusBei, useNachObenBei } from '../uebungen/fokus';
-import { FARBE, ZIEL, hauptknopf, klein, knopf, kopfknopf } from '../uebungen/stil';
+import { FARBE, GLOSSE, NUR_VORLESEN, ZIEL, hauptknopf, klein, knopf, kopfknopf } from '../uebungen/stil';
 
 const englisch = (tokens: readonly Token[]) => tokens.map((t) => t.en).join(' ');
 
@@ -18,7 +18,7 @@ function Chip({ tokens, onTippen }: { tokens: readonly Token[]; onTippen: () => 
       type="button"
       onClick={onTippen}
       style={{
-        border: `2px solid ${FARBE.rand}`,
+        border: `2px solid ${FARBE.feld}`,
         borderRadius: 12,
         padding: '6px 12px',
         minHeight: ZIEL,
@@ -35,7 +35,7 @@ function Chip({ tokens, onTippen }: { tokens: readonly Token[]; onTippen: () => 
       <span lang="en" style={{ fontSize: 20, fontWeight: 800 }}>
         {englisch(tokens)}
       </span>
-      <span lang="de" style={{ fontSize: 14, color: FARBE.deutsch, fontStyle: 'italic' }}>
+      <span lang="de" style={{ fontSize: GLOSSE, color: FARBE.deutsch }}>
         {tokens.map((t) => t.de).join(' ')}
       </span>
     </button>
@@ -254,6 +254,7 @@ export function SchreibRunde({
   return (
     <div ref={wurzel} style={{ display: 'flex', flexDirection: 'column', gap: 16, color: FARBE.text }}>
       {kopf}
+      <h2 style={NUR_VORLESEN}>Geschichte schreiben</h2>
       <div role="status" style={{ alignSelf: 'flex-start', background: FARBE.gruenHell, color: FARBE.gruen, borderRadius: 999, padding: '8px 18px', fontSize: 24 }}>
         Jetzt schreibt: <strong>{wer}</strong>
       </div>
@@ -313,7 +314,7 @@ export function SchreibRunde({
           rows={3}
           autoCapitalize="sentences"
           aria-labelledby={textId}
-          style={{ fontSize: 22, padding: 10, borderRadius: 10, border: `2px solid ${FARBE.rand}`, fontFamily: 'inherit' }}
+          style={{ fontSize: 22, padding: 10, borderRadius: 10, border: `2px solid ${FARBE.feld}`, fontFamily: 'inherit' }}
         />
       </label>
       {hinweis}

@@ -4,7 +4,7 @@ import { kinderDerAufgabe, type LaufendeUebung, type Stand } from '../../logic/s
 import { FARBE, ZIEL } from '../uebungen/stil';
 import { useStunde } from './stunde';
 
-const feld: CSSProperties = { fontSize: 18, padding: 6, minHeight: ZIEL, borderRadius: 8, border: `2px solid ${FARBE.rand}`, maxWidth: '100%' };
+const feld: CSSProperties = { fontSize: 18, padding: 6, minHeight: ZIEL, borderRadius: 8, border: `2px solid ${FARBE.feld}`, maxWidth: '100%' };
 
 /**
  * The children of the task to choose from for card `karte` on the teacher's device — '' = by the order, or open.

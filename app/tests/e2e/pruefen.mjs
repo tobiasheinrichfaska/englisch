@@ -433,6 +433,29 @@ async function uebungen(engine, pruefe) {
   await fokusGenau('Namen: nach „Zora entfernen“ (letzter Name der Liste) liegt der Fokus auf „Max entfernen“', 'BUTTON|Max entfernen');
   await entfernen('Max');
   await fokusGenau('Namen: nach dem Entfernen des letzten Namens liegt der Fokus auf dem Feld „Name“', 'INPUT|Name');
+  // A name typed but not yet added with „Dazu“ takes part when „Los geht's“ is pressed (never lost without a word).
+  pruefe('Namen: genau eine Überschrift der Ebene 1 auf der Namen-Seite', (await page.locator('h1').count()) === 1);
+  await page.getByLabel('Name').fill('Max');
+  await page.getByRole('button', { name: 'Dazu' }).click();
+  await page.getByLabel('Name').fill('Moritz');
+  pruefe('Namen: ein getippter Name zählt im Knopf „Los geht\'s“ mit', (await page.getByRole('button', { name: /Los geht's mit 2 Personen/ }).count()) === 1);
+  await page.getByLabel('Name').fill('max');
+  await page.getByRole('button', { name: /Los geht's/ }).click();
+  pruefe('Namen: ein abgelehnter getippter Name hält „Los geht\'s“ an und nennt den Grund',
+    (await page.getByText('„max“ ist schon dabei.').isVisible()) && (await page.getByText('Wer macht mit?').isVisible()));
+  await page.getByLabel('Name').fill('Moritz');
+  await page.getByRole('button', { name: /Los geht's mit 2 Personen/ }).click();
+  await page.waitForTimeout(300);
+  pruefe('Namen: „Los geht\'s“ nimmt den getippten Namen mit', await page.getByText('Es fängt an:').isVisible());
+  pruefe('Übung: genau eine Überschrift der Ebene 1 in der Runde', (await page.locator('h1').count()) === 1);
+  await page.getByRole('button', { name: 'Namen ändern' }).click();
+  await page.waitForTimeout(300);
+  pruefe('Namen: beide Namen stehen in der Liste', (await page.locator('ol > li').count()) === 2 && (await page.locator('ol').innerText()).includes('Moritz'));
+  await entfernen('Moritz');
+  await entfernen('Max');
+  // A fresh page for the checks below (they start the first round of a page).
+  await zurueck();
+  await oeffne('Geschichten · Lesen');
   for (const name of ['Max', 'Moritz']) {
     await page.getByLabel('Name').fill(name);
     await page.getByRole('button', { name: 'Dazu' }).click();

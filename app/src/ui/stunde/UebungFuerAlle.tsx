@@ -5,7 +5,7 @@ import type { AppDaten } from '../../logic/uebungen/typen';
 import { FARBE, hauptknopf, ZIEL } from '../uebungen/stil';
 import { useStunde } from './stunde';
 
-const feld = { fontSize: 18, minHeight: ZIEL, padding: 8, borderRadius: 10, border: `2px solid ${FARBE.rand}`, maxWidth: '100%' };
+const feld = { fontSize: 18, minHeight: ZIEL, padding: 8, borderRadius: 10, border: `2px solid ${FARBE.feld}`, maxWidth: '100%' };
 /** A tick box or radio with its text: the whole label is the tap area, 44 px high. */
 const wahl = { display: 'flex', gap: 10, alignItems: 'center', fontSize: 18, minHeight: ZIEL } as const;
 
