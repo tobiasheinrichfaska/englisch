@@ -406,6 +406,31 @@ async function uebungen(engine, pruefe) {
   await fokusAuf('Schreiben: nach „Ja, Geschichte löschen“ liegt der Fokus nicht auf der Seite', 'BUTTON');
   await zurueck();
 
+  // With the last name gone the story goes too: the still-mounted round must not keep (or write back) it.
+  await oeffne('Schreiben · Lesen');
+  await los();
+  await page.getByLabel('Text auf Englisch').pressSequentially('Old line of the removed child.');
+  await page.getByRole('button', { name: /^Fertig ✓/ }).click();
+  await page.getByRole('button', { name: 'Namen ändern' }).click();
+  for (const name of ['Max', 'Moritz']) await page.getByRole('button', { name: `${name} entfernen` }).click();
+  await page.getByLabel('Name').fill('Zoe');
+  await page.getByRole('button', { name: 'Dazu' }).click();
+  await page.getByRole('button', { name: /Los geht's/ }).click();
+  pruefe('Schreiben: nach dem letzten Namen ist die Geschichte der neuen Kinder leer',
+    (await page.getByText('Old line of the removed child.').count()) === 0 && (await page.getByText('Eure Geschichte hat schon').count()) === 0);
+  await los();
+  await page.getByLabel('Text auf Englisch').pressSequentially('New line.');
+  await page.getByRole('button', { name: /^Fertig ✓/ }).click();
+  pruefe('Schreiben: nichts vom entfernten Kind wird wieder gespeichert',
+    !(await page.evaluate(() => localStorage.getItem('englisch-geschichte') ?? '')).match(/Max|Moritz|Old line/));
+  await zurueck();
+  await page.evaluate(() => {
+    localStorage.removeItem('englisch-geschichte');
+    localStorage.setItem('englisch-namen', JSON.stringify(['Max', 'Moritz']));
+  });
+  await page.reload();
+  await page.waitForTimeout(700);
+
   await oeffne('Gefühle · Sprechen');
   await level(2);
   await los();
