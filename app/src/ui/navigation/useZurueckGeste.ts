@@ -4,6 +4,7 @@
 // A view open inside the page (innereEbenen) closes first.
 import { useEffect, useRef } from 'react';
 import { seiteneintragAnlegen, vorwaertsAufSeitenEintrag } from '../../logic/navigation/zurueckSeite';
+import { fokusNachRueckgeste } from '../fokusRettung';
 import { innereEbeneSchliessen } from './innereEbenen';
 
 // `history.back()` calls of the hooks whose popstate has not come yet. Several hooks listen (the wheel's and
@@ -112,6 +113,8 @@ export function useZurueckGeste(offen: string | null, zurueck: () => unknown): v
       if (aktuell.current() === false) {
         seiteneintragAnlegen(window);
         eintrag.current = true;
+      } else {
+        fokusNachRueckgeste();
       }
     };
     window.addEventListener('popstate', zurueckGeste);

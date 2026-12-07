@@ -61,6 +61,24 @@ function bereichVon(b: Beobachtung): HTMLElement | undefined {
   );
 }
 
+/**
+ * After the system's back closed a page (no button was pressed, so the rescue below never runs): when the focus fell
+ * to the page, it goes to the same area the rescue picks for a vanished button of a swapped page. Waits for the
+ * commit and the new page's own focus effects; a focus the page set itself stays.
+ */
+export function fokusNachRueckgeste() {
+  window.setTimeout(() => {
+    const aktiv = document.activeElement;
+    if (aktiv && aktiv !== document.body && aktiv !== document.documentElement) return;
+    const bereich =
+      document.querySelector<HTMLElement>(`[${FOKUS_BEREICH}]`) ??
+      document.querySelector<HTMLElement>('main') ??
+      document.querySelector<HTMLElement>('[role="dialog"]') ??
+      document.querySelector<HTMLElement>('h1');
+    if (bereich) bereichFokussieren(bereich);
+  }, 60);
+}
+
 const GRUPPE = '[role="group"], [role="radiogroup"], [role="list"], ol, ul';
 
 const sichtbar = (e: HTMLElement) => e.isConnected && e.getClientRects().length > 0;
