@@ -210,6 +210,18 @@ def test_a_single_word_has_a_believable_length():
     assert vorlesen.einzelwort_grenze("") is None
 
 
+def test_a_phrase_has_a_believable_length():
+    """„TV man“ was committed at 2.70 s (a normal two-word take is 1.0–1.4 s) because phrases were never checked."""
+    assert vorlesen.phrasen_grenze("TV man") == pytest.approx(1.4)
+    assert vorlesen.phrasen_grenze("five pounds sixty") == pytest.approx(2.6)
+    assert vorlesen.phrasen_grenze("bed") is None and vorlesen.phrasen_grenze("Tom laughs.") is None
+    sprich, gesagt = _stimme([2.7, 1.2])
+    pcm, rate, passt = vorlesen.sprich_bis_passend(sprich, "TV man")
+    assert passt and len(pcm) / 2 / rate == 1.2 and gesagt == ["TV man", "TV man"]  # spoken as it stands
+    sprich, _ = _stimme([2.7] * 6)
+    assert not vorlesen.sprich_bis_passend(sprich, "TV man")[2]
+
+
 def test_a_single_word_is_tried_with_a_comma_first():
     assert vorlesen.einzelwort_varianten("bed") == ["bed,"] * 4 + ["bed"] * 4 + ["bed!"] * 4
     assert vorlesen.einzelwort_varianten("Mrs.") == ["Mrs."] * 4  # already ends in a mark
@@ -315,6 +327,22 @@ def test_a_list_of_words_is_spoken_word_by_word():
     assert len(pcm) / 2 / rate == pytest.approx(0.5 + 0.6 + 0.5 + 2 * stille / 1000)
     sprich, _ = _stimme([0.5] + [5.0] * 12 + [0.5])
     assert not vorlesen.sprich_bis_passend(sprich, "say, said, said")[2]  # one word did not fit
+
+
+# Phrases whose clip is a little over the limit: „TV“ is spelled out, the best of 13 takes is 1.51 s (limit 1.4 + 0.1).
+PHRASE_LANG_ANGENOMMEN = {"TV man"}
+
+
+def test_no_committed_phrase_is_stretched():
+    """Every committed clip of a phrase (two or more words, no mark) fits `phrasen_grenze`, with LAME's padding."""
+    inhalt = json.loads((ROOT / "app" / "src" / "daten" / "vorlesen.json").read_text(encoding="utf-8"))
+    ablage = ROOT / "app" / "public" / "vorlesen"
+    zu_lang = {text for text, name in inhalt["dateien"].items() if vorlesen.phrasen_grenze(text)
+               and vorlesen.mp3_dauer((ablage / name).read_bytes())
+               > vorlesen.phrasen_grenze(text) + vorlesen.MP3_POLSTER}
+    assert zu_lang <= PHRASE_LANG_ANGENOMMEN, f"zu lang: {sorted(zu_lang - PHRASE_LANG_ANGENOMMEN)}"
+    tv = vorlesen.mp3_dauer((ablage / inhalt["dateien"]["TV man"]).read_bytes())
+    assert tv < 1.6, tv  # it was 2.70 s
 
 
 # Single words whose clip may be longer than their letters (none).

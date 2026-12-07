@@ -1,5 +1,5 @@
 {
-  "Five plus five is": 2,
+  "Five plus five is": 3,
   "Ninety minus ten is eighty": 3,
   "Seventy-six divided by four is nineteen": 2,
   "Five times six is thirty": 2,
@@ -131,5 +131,10 @@
   "Two times five is": 2,
   "Jump": 2,
   "Thirty-three plus forty-five is": 2,
-  "Africa": 2
+  "Africa": 2,
+  "TV man": 13,
+  "on TV": 2,
+  "Twenty-five plus thirty-six is": 3,
+  "sixty-five pence": 2,
+  "five pounds sixty": 2
 }

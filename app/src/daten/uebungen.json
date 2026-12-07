@@ -188142,13 +188142,19 @@
          "en": "king",
          "de": "König",
          "bild": "👑",
-         "sprechen": "king"
+         "sprechen": "king",
+         "nah": [
+          "krone"
+         ]
         },
         {
          "en": "lion",
          "de": "Löwe",
          "bild": "🦁",
-         "sprechen": "lion"
+         "sprechen": "lion",
+         "nah": [
+          "grosskatze"
+         ]
         },
         {
          "en": "monkey",
@@ -188187,7 +188193,10 @@
          "en": "queen",
          "de": "Königin",
          "bild": "👸",
-         "sprechen": "queen"
+         "sprechen": "queen",
+         "nah": [
+          "krone"
+         ]
         },
         {
          "en": "run",
@@ -188209,7 +188218,10 @@
          "en": "tiger",
          "de": "Tiger",
          "bild": "🐯",
-         "sprechen": "tiger"
+         "sprechen": "tiger",
+         "nah": [
+          "grosskatze"
+         ]
         },
         {
          "en": "up",
@@ -188292,7 +188304,10 @@
          "en": "he",
          "de": "er",
          "bild": "👦",
-         "sprechen": "he"
+         "sprechen": "he",
+         "nah": [
+          "person"
+         ]
         },
         {
          "en": "I",
@@ -188328,7 +188343,10 @@
          "en": "she",
          "de": "sie (eine)",
          "bild": "👧",
-         "sprechen": "she"
+         "sprechen": "she",
+         "nah": [
+          "person"
+         ]
         },
         {
          "en": "small",
@@ -188378,7 +188396,10 @@
          "en": "teacher",
          "de": "Lehrer",
          "bild": "🧑‍🏫",
-         "sprechen": "teacher"
+         "sprechen": "teacher",
+         "nah": [
+          "lehrer"
+         ]
         },
         {
          "en": "book",
@@ -188589,19 +188610,28 @@
          "en": "English",
          "de": "Englisch",
          "bild": "🇬🇧",
-         "sprechen": "English"
+         "sprechen": "English",
+         "nah": [
+          "sprache"
+         ]
         },
         {
          "en": "German",
          "de": "Deutsch",
          "bild": "🇩🇪",
-         "sprechen": "German"
+         "sprechen": "German",
+         "nah": [
+          "sprache"
+         ]
         },
         {
          "en": "pupil",
          "de": "Schüler",
          "bild": "🧑‍🎓",
-         "sprechen": "pupil"
+         "sprechen": "pupil",
+         "nah": [
+          "lehrer"
+         ]
         },
         {
          "en": "think",
@@ -188661,7 +188691,10 @@
          "en": "family",
          "de": "Familie",
          "bild": "👪",
-         "sprechen": "family"
+         "sprechen": "family",
+         "nah": [
+          "familie"
+         ]
         },
         {
          "en": "mum",
@@ -188703,7 +188736,10 @@
          "en": "baby",
          "de": "Baby",
          "bild": "👶",
-         "sprechen": "baby"
+         "sprechen": "baby",
+         "nah": [
+          "kind"
+         ]
         },
         {
          "en": "grandma",
@@ -188739,7 +188775,10 @@
          "en": "rabbit",
          "de": "Kaninchen",
          "bild": "🐰",
-         "sprechen": "rabbit"
+         "sprechen": "rabbit",
+         "nah": [
+          "kleintier"
+         ]
         },
         {
          "en": "house",
@@ -188890,7 +188929,10 @@
          "en": "child",
          "de": "Kind",
          "bild": "🧒",
-         "sprechen": "child"
+         "sprechen": "child",
+         "nah": [
+          "kind"
+         ]
         },
         {
          "en": "morning",
@@ -188947,7 +188989,10 @@
          "en": "hamster",
          "de": "Hamster",
          "bild": "🐹",
-         "sprechen": "hamster"
+         "sprechen": "hamster",
+         "nah": [
+          "kleintier"
+         ]
         }
        ],
        "anzahl": 3
@@ -188961,7 +189006,10 @@
          "en": "bread",
          "de": "Brot",
          "bild": "🍞",
-         "sprechen": "bread"
+         "sprechen": "bread",
+         "nah": [
+          "brot"
+         ]
         },
         {
          "en": "milk",
@@ -188988,7 +189036,10 @@
          "en": "pizza",
          "de": "Pizza",
          "bild": "🍕",
-         "sprechen": "pizza"
+         "sprechen": "pizza",
+         "nah": [
+          "fastfood"
+         ]
         },
         {
          "en": "pasta",
@@ -189000,19 +189051,28 @@
          "en": "chips",
          "de": "Pommes",
          "bild": "🍟",
-         "sprechen": "chips"
+         "sprechen": "chips",
+         "nah": [
+          "fastfood"
+         ]
         },
         {
          "en": "burger",
          "de": "Burger",
          "bild": "🍔",
-         "sprechen": "burger"
+         "sprechen": "burger",
+         "nah": [
+          "fastfood"
+         ]
         },
         {
          "en": "sandwich",
          "de": "Sandwich",
          "bild": "🥪",
-         "sprechen": "sandwich"
+         "sprechen": "sandwich",
+         "nah": [
+          "brot"
+         ]
         },
         {
          "en": "cake",
@@ -189020,7 +189080,8 @@
          "bild": "🍰",
          "sprechen": "cake",
          "nah": [
-          "feier"
+          "feier",
+          "suess"
          ]
         },
         {
@@ -189045,7 +189106,10 @@
          "en": "biscuit",
          "de": "Keks",
          "bild": "🍪",
-         "sprechen": "biscuit"
+         "sprechen": "biscuit",
+         "nah": [
+          "suess"
+         ]
         },
         {
          "en": "tea",
@@ -189119,7 +189183,10 @@
          "en": "strawberry",
          "de": "Erdbeere",
          "bild": "🍓",
-         "sprechen": "strawberry"
+         "sprechen": "strawberry",
+         "nah": [
+          "rotfrucht"
+         ]
         },
         {
          "en": "pear",
@@ -189143,7 +189210,10 @@
          "en": "cherry",
          "de": "Kirsche",
          "bild": "🍒",
-         "sprechen": "cherry"
+         "sprechen": "cherry",
+         "nah": [
+          "rotfrucht"
+         ]
         },
         {
          "en": "honey",
@@ -189299,7 +189369,10 @@
          "en": "rainbow",
          "de": "Regenbogen",
          "bild": "🌈",
-         "sprechen": "rainbow"
+         "sprechen": "rainbow",
+         "nah": [
+          "wetter"
+         ]
         },
         {
          "en": "tree",
@@ -189323,25 +189396,37 @@
          "en": "horse",
          "de": "Pferd",
          "bild": "🐴",
-         "sprechen": "horse"
+         "sprechen": "horse",
+         "nah": [
+          "pferd"
+         ]
         },
         {
          "en": "playground",
          "de": "Spielplatz",
          "bild": "🎠",
-         "sprechen": "playground"
+         "sprechen": "playground",
+         "nah": [
+          "pferd"
+         ]
         },
         {
          "en": "tennis",
          "de": "Tennis",
          "bild": "🎾",
-         "sprechen": "tennis"
+         "sprechen": "tennis",
+         "nah": [
+          "ball"
+         ]
         },
         {
          "en": "basketball",
          "de": "Basketball",
          "bild": "🏀",
-         "sprechen": "basketball"
+         "sprechen": "basketball",
+         "nah": [
+          "ball"
+         ]
         },
         {
          "en": "skateboard",
@@ -189479,13 +189564,19 @@
          "en": "king",
          "de": "König",
          "bild": "👑",
-         "sprechen": "king"
+         "sprechen": "king",
+         "nah": [
+          "krone"
+         ]
         },
         {
          "en": "lion",
          "de": "Löwe",
          "bild": "🦁",
-         "sprechen": "lion"
+         "sprechen": "lion",
+         "nah": [
+          "grosskatze"
+         ]
         },
         {
          "en": "monkey",
@@ -189524,7 +189615,10 @@
          "en": "queen",
          "de": "Königin",
          "bild": "👸",
-         "sprechen": "queen"
+         "sprechen": "queen",
+         "nah": [
+          "krone"
+         ]
         },
         {
          "en": "run",
@@ -189546,7 +189640,10 @@
          "en": "tiger",
          "de": "Tiger",
          "bild": "🐯",
-         "sprechen": "tiger"
+         "sprechen": "tiger",
+         "nah": [
+          "grosskatze"
+         ]
         },
         {
          "en": "up",
@@ -189621,7 +189718,10 @@
          "en": "he",
          "de": "er",
          "bild": "👦",
-         "sprechen": "he"
+         "sprechen": "he",
+         "nah": [
+          "person"
+         ]
         },
         {
          "en": "I",
@@ -189657,7 +189757,10 @@
          "en": "she",
          "de": "sie (eine)",
          "bild": "👧",
-         "sprechen": "she"
+         "sprechen": "she",
+         "nah": [
+          "person"
+         ]
         },
         {
          "en": "small",
@@ -189699,7 +189802,10 @@
          "en": "teacher",
          "de": "Lehrer",
          "bild": "🧑‍🏫",
-         "sprechen": "teacher"
+         "sprechen": "teacher",
+         "nah": [
+          "lehrer"
+         ]
         },
         {
          "en": "book",
@@ -189910,19 +190016,28 @@
          "en": "English",
          "de": "Englisch",
          "bild": "🇬🇧",
-         "sprechen": "English"
+         "sprechen": "English",
+         "nah": [
+          "sprache"
+         ]
         },
         {
          "en": "German",
          "de": "Deutsch",
          "bild": "🇩🇪",
-         "sprechen": "German"
+         "sprechen": "German",
+         "nah": [
+          "sprache"
+         ]
         },
         {
          "en": "pupil",
          "de": "Schüler",
          "bild": "🧑‍🎓",
-         "sprechen": "pupil"
+         "sprechen": "pupil",
+         "nah": [
+          "lehrer"
+         ]
         },
         {
          "en": "think",
@@ -189974,7 +190089,10 @@
          "en": "family",
          "de": "Familie",
          "bild": "👪",
-         "sprechen": "family"
+         "sprechen": "family",
+         "nah": [
+          "familie"
+         ]
         },
         {
          "en": "mum",
@@ -190016,7 +190134,10 @@
          "en": "baby",
          "de": "Baby",
          "bild": "👶",
-         "sprechen": "baby"
+         "sprechen": "baby",
+         "nah": [
+          "kind"
+         ]
         },
         {
          "en": "grandma",
@@ -190052,7 +190173,10 @@
          "en": "rabbit",
          "de": "Kaninchen",
          "bild": "🐰",
-         "sprechen": "rabbit"
+         "sprechen": "rabbit",
+         "nah": [
+          "kleintier"
+         ]
         },
         {
          "en": "house",
@@ -190203,7 +190327,10 @@
          "en": "child",
          "de": "Kind",
          "bild": "🧒",
-         "sprechen": "child"
+         "sprechen": "child",
+         "nah": [
+          "kind"
+         ]
         },
         {
          "en": "morning",
@@ -190260,13 +190387,19 @@
          "en": "hamster",
          "de": "Hamster",
          "bild": "🐹",
-         "sprechen": "hamster"
+         "sprechen": "hamster",
+         "nah": [
+          "kleintier"
+         ]
         },
         {
          "en": "bread",
          "de": "Brot",
          "bild": "🍞",
-         "sprechen": "bread"
+         "sprechen": "bread",
+         "nah": [
+          "brot"
+         ]
         },
         {
          "en": "milk",
@@ -190293,7 +190426,10 @@
          "en": "pizza",
          "de": "Pizza",
          "bild": "🍕",
-         "sprechen": "pizza"
+         "sprechen": "pizza",
+         "nah": [
+          "fastfood"
+         ]
         },
         {
          "en": "pasta",
@@ -190305,19 +190441,28 @@
          "en": "chips",
          "de": "Pommes",
          "bild": "🍟",
-         "sprechen": "chips"
+         "sprechen": "chips",
+         "nah": [
+          "fastfood"
+         ]
         },
         {
          "en": "burger",
          "de": "Burger",
          "bild": "🍔",
-         "sprechen": "burger"
+         "sprechen": "burger",
+         "nah": [
+          "fastfood"
+         ]
         },
         {
          "en": "sandwich",
          "de": "Sandwich",
          "bild": "🥪",
-         "sprechen": "sandwich"
+         "sprechen": "sandwich",
+         "nah": [
+          "brot"
+         ]
         },
         {
          "en": "cake",
@@ -190325,7 +190470,8 @@
          "bild": "🍰",
          "sprechen": "cake",
          "nah": [
-          "feier"
+          "feier",
+          "suess"
          ]
         },
         {
@@ -190350,7 +190496,10 @@
          "en": "biscuit",
          "de": "Keks",
          "bild": "🍪",
-         "sprechen": "biscuit"
+         "sprechen": "biscuit",
+         "nah": [
+          "suess"
+         ]
         },
         {
          "en": "tea",
@@ -190424,7 +190573,10 @@
          "en": "strawberry",
          "de": "Erdbeere",
          "bild": "🍓",
-         "sprechen": "strawberry"
+         "sprechen": "strawberry",
+         "nah": [
+          "rotfrucht"
+         ]
         },
         {
          "en": "pear",
@@ -190448,7 +190600,10 @@
          "en": "cherry",
          "de": "Kirsche",
          "bild": "🍒",
-         "sprechen": "cherry"
+         "sprechen": "cherry",
+         "nah": [
+          "rotfrucht"
+         ]
         },
         {
          "en": "honey",
@@ -190596,7 +190751,10 @@
          "en": "rainbow",
          "de": "Regenbogen",
          "bild": "🌈",
-         "sprechen": "rainbow"
+         "sprechen": "rainbow",
+         "nah": [
+          "wetter"
+         ]
         },
         {
          "en": "tree",
@@ -190620,25 +190778,37 @@
          "en": "horse",
          "de": "Pferd",
          "bild": "🐴",
-         "sprechen": "horse"
+         "sprechen": "horse",
+         "nah": [
+          "pferd"
+         ]
         },
         {
          "en": "playground",
          "de": "Spielplatz",
          "bild": "🎠",
-         "sprechen": "playground"
+         "sprechen": "playground",
+         "nah": [
+          "pferd"
+         ]
         },
         {
          "en": "tennis",
          "de": "Tennis",
          "bild": "🎾",
-         "sprechen": "tennis"
+         "sprechen": "tennis",
+         "nah": [
+          "ball"
+         ]
         },
         {
          "en": "basketball",
          "de": "Basketball",
          "bild": "🏀",
-         "sprechen": "basketball"
+         "sprechen": "basketball",
+         "nah": [
+          "ball"
+         ]
         },
         {
          "en": "skateboard",
