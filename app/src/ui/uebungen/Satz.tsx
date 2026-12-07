@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import type { Token } from '../../logic/uebungen/typen';
 import type { WortZustand } from '../../logic/uebungen/runde';
 import { FARBE, GLOSSE, ZIEL } from './stil';
@@ -41,6 +41,13 @@ export function Satz({
     return `${token.en}\u0000${deVerdeckt ? '' : token.de}`;
   };
   const schluesselAlle = tokens.map(schluessel);
+  // The „Deutsch?“ buttons: named after their word („Deutsch? zu cat aufdecken“), twins with their place. A covered
+  // English word is not named (the name must not give it away), so those are told apart by their place only.
+  const idBasis = useId();
+  const deutschSchluessel = tokens.map((token, t) => {
+    const { enVerdeckt, deVerdeckt } = zustand(t);
+    return deVerdeckt ? (enVerdeckt ? '\u0001' : token.en) : null;
+  });
   return (
     <div
       lang="en"
@@ -60,6 +67,9 @@ export function Satz({
         const gleiche = schluesselAlle.flatMap((k, i) => (k === schluesselAlle[t] ? [i] : []));
         const platz = gleiche.length > 1 ? ` – ${gleiche.indexOf(t) + 1}. von ${gleiche.length}` : '';
         const wortName = platz ? `${token.en}${deVerdeckt ? '' : ` ${token.de}`}${platz}` : undefined;
+        const gleicheDe = deutschSchluessel.flatMap((k, i) => (k === deutschSchluessel[t] ? [i] : []));
+        const platzDe = gleicheDe.length > 1 ? ` – ${gleicheDe.indexOf(t) + 1}. von ${gleicheDe.length}` : '';
+        const id = `${idBasis}-de${t}`;
         const rahmen = liste
           ? {
               border: `2px solid ${verboten ? FARBE.fehler : FARBE.feld}`,
@@ -135,7 +145,8 @@ export function Satz({
             <button
               lang="de"
               type="button"
-              aria-label="Deutsch aufdecken"
+              // Name: the visible „Deutsch?“ (label in name), then the word (marked as English), then the rest.
+              aria-labelledby={`${id}-v ${id}-a ${id}-b ${id}-c`}
               onClick={() => {
                 fokusNach.current = t;
                 onAufdecken(t);
@@ -153,7 +164,16 @@ export function Satz({
                 touchAction: 'manipulation',
               }}
             >
-              Deutsch?
+              <span id={`${id}-v`}>Deutsch?</span>
+              <span id={`${id}-a`} hidden lang="de">
+                zu
+              </span>
+              <span id={`${id}-b`} hidden lang={enVerdeckt ? 'de' : 'en'}>
+                {enVerdeckt ? 'verdecktem Wort' : token.en}
+              </span>
+              <span id={`${id}-c`} hidden lang="de">
+                {`aufdecken${platzDe}`}
+              </span>
             </button>
           )}
           </div>

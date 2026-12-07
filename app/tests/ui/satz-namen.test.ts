@@ -16,12 +16,20 @@ function zeilen(x: unknown, aus: (readonly Token[])[] = []): (readonly Token[])[
   return aus;
 }
 
-// The names of the word buttons of one rendered row (the „Deutsch aufdecken“ helpers are named by their group).
+// The names of the buttons of one rendered row, word buttons and „Deutsch?“ helpers alike (aria-labelledby resolved
+// as a browser does: a button named by itself takes its visible text, hidden spans their text).
 function namen(tokens: readonly Token[], zustand: (t: number) => { enVerdeckt: boolean; deVerdeckt: boolean }): string[] {
   const html = renderToStaticMarkup(createElement(Satz, { tokens, zustand, onWort: () => undefined, onAufdecken: () => undefined }));
-  return [...html.matchAll(/<button([^>]*)>(.*?)<\/button>/g)]
-    .filter((m) => !(m[1] ?? '').includes('aria-label="Deutsch aufdecken"'))
-    .map((m) => /aria-label="([^"]*)"/.exec(m[1] ?? '')?.[1] ?? (m[2] ?? '').replace(/<[^>]*>/g, ''));
+  const nurText = (h: string) => h.replace(/<[^>]*>/g, '');
+  const text = (id: string): string => {
+    const m = new RegExp(`<(span)[^>]*id="${id}"[^>]*>(.*?)</\\1>`).exec(html);
+    return nurText((m?.[2] ?? '').replace(/<span[^>]*hidden[^>]*>.*?<\/span>/g, ''));
+  };
+  return [...html.matchAll(/<button([^>]*)>(.*?)<\/button>/g)].map((m) => {
+    const bez = /aria-labelledby="([^"]*)"/.exec(m[1] ?? '')?.[1];
+    if (bez) return bez.split(' ').map(text).join(' ').trim();
+    return /aria-label="([^"]*)"/.exec(m[1] ?? '')?.[1] ?? nurText(m[2] ?? '');
+  });
 }
 
 describe('Satz: accessible names inside one row', () => {
@@ -44,4 +52,13 @@ describe('Satz: accessible names inside one row', () => {
       expect(fehler.slice(0, 10)).toEqual([]);
     });
   }
+  it('a „Deutsch?“ button is named after its word and keeps its visible text in the name', () => {
+    const tokens: Token[] = [
+      { en: 'cat', de: 'Katze', verdeckt: 'de' },
+      { en: 'dog', de: 'Hund', verdeckt: 'de' },
+    ];
+    expect(namen(tokens, () => ({ enVerdeckt: false, deVerdeckt: true }))).toEqual([
+      'cat', 'Deutsch? zu cat aufdecken', 'dog', 'Deutsch? zu dog aufdecken',
+    ]);
+  });
 });
