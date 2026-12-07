@@ -325,7 +325,7 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
               <QrAnzeige text={einladung.link} beschriftung="Einladung" breite={420} />
               <span style={{ color: FARBE.leise }}>Einladung für das {stunde.naechste}. iPad</span>
               <Textfeld wert={einladung.link} testid="einladung-link" />
-              <button type="button" style={{ ...knopf, alignSelf: 'flex-start' }} aria-pressed={tonAn} onClick={tonSchalten}>
+              <button type="button" style={{ ...knopf, alignSelf: 'flex-start' }} onClick={tonSchalten}>
                 {tonAn ? '🔇 Ton aus' : '🔊 Einladung als Ton senden'}
               </button>
               {tonAn && !zuLang && (
