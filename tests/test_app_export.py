@@ -1280,7 +1280,9 @@ def test_near_sets_of_the_real_vocabulary_are_valid_and_carried_into_the_lesson_
     nah = {w["en"]: w.get("nah", []) for u in daten()["bereiche"] for x in u["uebungen"] if x["id"] == "dreistufen"
            for l in x["level"] for w in l["begriffe"]}
     assert set(nah["house"]) & set(nah["home"]) and set(nah["tea"]) & set(nah["coffee"])
-    assert set(nah["drink"]) & set(nah["juice"]) & set(nah["water"])
+    assert set(nah["drink"]) & set(nah["juice"]) & set(nah["water"]) & set(nah["milk"]) & set(nah["tea"]) & set(nah["coffee"])
+    assert set(nah["game"]) & set(nah["video game"]) and set(nah["birthday"]) & set(nah["cake"])
+    assert set(nah["hot"]) & set(nah["sun"]) and set(nah["meat"]) & set(nah["chicken"])
     assert not set(nah["house"]) & set(nah["kitchen"])
 
 
@@ -1293,6 +1295,7 @@ def test_near_set_faults_are_reported():
     assert any("unique near-set ids" in m for m in nah_fehler(vocab([], ["a"], ["a"])))
     assert any("unique near-set ids" in m for m in nah_fehler(vocab("a", ["a"], ["a"])))
     assert any("unique near-set ids" in m for m in nah_fehler(vocab(["a", "a"], ["a"])))
+    assert any("unique near-set ids" in m for m in nah_fehler(vocab([" a"], ["a"], ["a"])))  # whitespace in an id
 
 
 def test_three_period_level_needs_three_words_outside_one_near_set():
@@ -1302,3 +1305,14 @@ def test_three_period_level_needs_three_words_outside_one_near_set():
     store["X"]["items"][2].pop("nah")
     store["X"]["items"].append({"emoji": "e9", "en": "w9", "de": "x"})
     assert not any("no three words" in m for m in validate_menu(menu, DOCS, {**VOCAB, **store}, INHALTE))
+
+
+def test_three_period_group_needs_the_second_and_third_word_to_differ_too():
+    # a differs from b and c, but b and c share a picture (or a near-set): no group of three exists.
+    def meldungen(b, c):
+        items = [{"emoji": "🍎", "en": "a1", "de": "x"}, {"en": "b2", "de": "x", **b}, {"en": "c3", "de": "x", **c}]
+        menu = menu_mit({"id": "d", "name": "Drei", "art": "dreistufen", "level": [{"name": "L", "sets": ["X"]}]})
+        return validate_menu(menu, DOCS, {**VOCAB, "X": {"id": "X", "items": items}}, INHALTE)
+    assert any("no three words" in m for m in meldungen({"emoji": "🍌"}, {"emoji": "🍌"}))
+    assert any("no three words" in m for m in meldungen({"emoji": "🍌", "nah": ["s"]}, {"emoji": "🍇", "nah": ["s"]}))
+    assert not any("no three words" in m for m in meldungen({"emoji": "🍌"}, {"emoji": "🍇"}))

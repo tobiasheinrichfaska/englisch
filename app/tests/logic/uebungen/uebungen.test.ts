@@ -108,6 +108,10 @@ describe('Übungsdaten (from python build.py)', () => {
     expect(() => datenLesen(begriffe([wort('a', '🍎'), wort('b', '🍎'), wort('c', '🍎')]))).toThrow('keine drei Wörter mit verschiedenen Bildern');
     expect(() => datenLesen(begriffe([wort('a', '🍎'), wort('b', '🍎'), wort('c', '🍌')]))).toThrow('keine drei Wörter');
     expect(() => datenLesen(begriffe([wort('a', '🍎'), wort('b', '🍌'), wort('c', '🍇')]))).not.toThrow();
+    // a differs from b and c, but b and c are one picture or one near-set: still no group of three
+    expect(() => datenLesen(begriffe([wort('a', '🍎'), wort('b', '🍌'), wort('c', '🍌')]))).toThrow('keine drei Wörter');
+    const nah = (en: string, bild: string) => ({ ...wort(en, bild), nah: ['s'] });
+    expect(() => datenLesen(begriffe([wort('a', '🍎'), nah('b', '🍌'), nah('c', '🍇')]))).toThrow('keine drei Wörter');
     expect(() => datenLesen(mitLevel([{ name: 'L', verb: 'schreibt', art: 'schreiben', figuren: [] }]))).toThrow('keine Figuren');
   });
 

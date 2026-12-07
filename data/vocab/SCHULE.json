@@ -28,7 +28,7 @@
     {"emoji": "🕐", "en": "clock", "de": "Uhr", "find": ["clock"]},
     {"emoji": "🔢", "en": "number", "de": "Zahl", "nah": ["zahl"], "find": ["number"]},
     {"emoji": "🔤", "en": "letter", "de": "Buchstabe", "find": ["letter"]},
-    {"emoji": "🎲", "en": "game", "de": "Spiel", "find": ["game"]},
+    {"emoji": "🎲", "en": "game", "de": "Spiel", "nah": ["spiel"], "find": ["game"]},
     {"emoji": "📖", "en": "read", "de": "lesen", "nah": ["buch", "stift"], "find": ["read"]},
     {"emoji": "✍️", "en": "write", "de": "schreiben", "nah": ["stift"], "find": ["write"]},
     {"emoji": "👂", "en": "listen", "de": "zuhören", "find": ["listen"]},
