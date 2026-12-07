@@ -181,11 +181,12 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
   /** The page was left: an invitation still being made is closed again, none is started. */
   const weg = useRef(false);
   const [einladungFehlt, setEinladungFehlt] = useState(false);
-  const neueEinladung = async () => {
+  /** `hinweisBehalten`: after a failed answer the reason stays next to the fresh invitation. */
+  const neueEinladung = async (hinweisBehalten = false) => {
     if (weg.current) return;
     setEinladung(undefined);
     setEinladungFehlt(false);
-    setHinweis(undefined);
+    if (!hinweisBehalten) setHinweis(undefined);
     try {
       const angebot = await anbieten();
       const id = neueId();
@@ -268,15 +269,17 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
     setEinladung(undefined); // used up: neither shown nor played any more
     setVerbindet(true);
     setHinweis(undefined);
+    let gescheitert = false;
     try {
       const kanal = await e.verbinden(n.sdp);
       stunde.aufnehmen(kanal);
       setEingabe('');
     } catch (err) {
+      gescheitert = true;
       setHinweis(nachFehlschlag(meldung(err)));
     } finally {
       setVerbindet(false);
-      void neueEinladung(); // the next iPad gets a fresh invitation at once
+      void neueEinladung(gescheitert); // the next iPad gets a fresh invitation at once
     }
     return true;
   };

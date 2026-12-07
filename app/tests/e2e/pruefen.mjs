@@ -1734,6 +1734,41 @@ async function tonBeitritt(engine, pruefe) {
 }
 
 /**
+ * An answer whose iPad is gone (no connection comes about): the teacher must see the reason together with the
+ * fresh invitation, not only the new code (the new invitation used to clear the hint again).
+ */
+async function antwortOhneVerbindung(engine, pruefe) {
+  const browser = await playwright[engine].launch();
+  const gContext = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
+  const iContext = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
+  const gastgeber = (await seiteMitTon(gContext)).page;
+  const ipad = (await seiteMitTon(iContext)).page;
+  await gastgeber.goto(NETZ_SEITE);
+  await gastgeber.waitForTimeout(500);
+  if (!(await gastgeber.evaluate(() => typeof RTCPeerConnection === 'function'))) {
+    await browser.close();
+    return;
+  }
+  const box = await gastgeber.getByRole('button', { name: 'Per QR aufnehmen' }).boundingBox();
+  await gastgeber.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await gastgeber.getByRole('button', { name: 'Einladen (Lehrergerät)' }).click();
+  await gastgeber.getByRole('img', { name: 'Einladung' }).waitFor({ timeout: 10000 });
+  const alt = await gastgeber.getByTestId('einladung-link').inputValue();
+  await einladungOeffnen(ipad, alt);
+  const antwort = await ipad.getByTestId('antwort-text').inputValue();
+  await ipad.close(); // the iPad vanishes before the host reads its answer
+  await iContext.close();
+  await gastgeber.getByTestId('antwort-eingabe').fill(antwort);
+  await gastgeber.getByRole('button', { name: 'Verbinden' }).click();
+  const grund = await gastgeber.getByRole('alert').filter({ hasText: 'Noch einmal scannen' }).waitFor({ timeout: 40000 }).then(() => true, () => false);
+  pruefe('Antwort ohne Verbindung: der Grund bleibt neben der neuen Einladung stehen', grund);
+  await gastgeber.getByRole('img', { name: 'Einladung' }).waitFor({ timeout: 10000 });
+  const neu = await gastgeber.getByTestId('einladung-link').inputValue();
+  pruefe('Antwort ohne Verbindung: die Einladung ist neu', neu !== alt);
+  await browser.close();
+}
+
+/**
  * An invitation link used up by „Zurück zum Rad“ must leave no #fragment on the entry the user ends on (a
  * reload would open the used-up invitation again), and opening and closing must not grow the history.
  */
@@ -1840,6 +1875,7 @@ for (const engine of engines) {
     await uebungen(engine, pruefe);
     await verbindung(engine, pruefe);
     await tonBeitritt(engine, pruefe);
+    await antwortOhneVerbindung(engine, pruefe);
     await einladungVerbraucht(engine, pruefe);
     await neuladenVerlauf(engine, pruefe);
     await verlaufErweitert(engine, pruefe);
