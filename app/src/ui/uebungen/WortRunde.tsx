@@ -169,6 +169,7 @@ export function WortRunde({
           anhalten();
           onNamen();
         }}
+        data-fokus-nie=""
         style={kopfknopf}
       >
         Namen ändern

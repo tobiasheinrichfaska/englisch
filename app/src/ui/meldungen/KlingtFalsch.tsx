@@ -2,6 +2,7 @@ import { useContext, useEffect, useRef, useState } from 'react';
 import { meldungSpeichern } from '../../io/meldungen';
 import { beimAbspielen, type Gespielt } from '../../io/vorlesen';
 import { EIGENES, gesperrt, type Meldung } from '../../logic/meldungen/meldungen';
+import { bereichFokussieren } from '../fokusRettung';
 import { Kontext } from '../stunde/stunde';
 import { FARBE, klein } from '../uebungen/stil';
 
@@ -18,6 +19,7 @@ export function KlingtFalsch() {
   const imUnterricht = stunde?.sitzung?.rolle === 'geraet';
   const [zuletzt, setZuletzt] = useState<Gespielt | undefined>();
   const letzter = useRef(-Infinity);
+  const knopfRef = useRef<HTMLButtonElement>(null);
   const [gemeldet, setGemeldet] = useState<string | undefined>();
   useEffect(() => {
     let frist: number | undefined;
@@ -25,7 +27,15 @@ export function KlingtFalsch() {
       setZuletzt(g);
       setGemeldet(undefined);
       window.clearTimeout(frist);
-      frist = window.setTimeout(() => setZuletzt(undefined), OFFEN_MS);
+      frist = window.setTimeout(() => {
+        // The button vanishes without a press: a person focused on it keeps a place (the card's area), not the page.
+        const knopf = knopfRef.current;
+        if (knopf && document.activeElement === knopf) {
+          const bereich = knopf.closest<HTMLElement>('[data-fokus-bereich]') ?? knopf.closest<HTMLElement>('main');
+          if (bereich) bereichFokussieren(bereich);
+        }
+        setZuletzt(undefined);
+      }, OFFEN_MS);
     });
     return () => {
       weg();
@@ -50,6 +60,7 @@ export function KlingtFalsch() {
   };
   return (
     <button
+      ref={knopfRef}
       type="button"
       onClick={melden}
       style={{ ...klein, alignSelf: 'flex-start', fontSize: 15, fontWeight: 600, color: FARBE.leise }}

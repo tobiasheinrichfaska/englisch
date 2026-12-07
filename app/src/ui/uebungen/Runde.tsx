@@ -166,6 +166,7 @@ export function Runde({
           anhalten();
           onNamen();
         }}
+        data-fokus-nie=""
         style={kopfknopf}
       >
         Namen ändern
@@ -293,6 +294,7 @@ export function Runde({
         <div style={{ display: 'flex', gap: 10, justifyContent: 'space-between' }}>
           <button
             type="button"
+            data-fokus-nie=""
             style={{ ...knopf, opacity: index === 0 ? 0.4 : 1 }}
             disabled={index === 0}
             onClick={() => gehe(schritt(index, schritte.length, -1))}

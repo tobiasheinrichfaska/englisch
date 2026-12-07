@@ -332,6 +332,7 @@ export function MuenzRunde({
           anhalten();
           onNamen();
         }}
+        data-fokus-nie=""
         style={kopfknopf}
       >
         Namen ändern
