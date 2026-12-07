@@ -129,7 +129,7 @@ function Verbindung({ v, onEntfernen, wiederLink }: { v: Verbunden; onEntfernen?
               Die Kinder bleiben an {v.name}: tritt es wieder bei (dieselbe Einladung wie für ein neues iPad), hat es seinen alten Platz.
             </p>
           )}
-          <button type="button" style={{ ...klein, alignSelf: 'flex-start' }} onClick={onEntfernen}>
+          <button type="button" data-fokus-nie="" style={{ ...klein, alignSelf: 'flex-start' }} onClick={onEntfernen}>
             {v.name} entfernen
           </button>
         </>
@@ -392,7 +392,7 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
         {beendenFragen ? (
           <>
             <span style={{ fontSize: 18 }}>Die Stunde auf allen Geräten beenden? Kinder und Plätze werden vergessen.</span>
-            <button type="button" style={knopf} onClick={() => { aktuell.current?.abbrechen(); aktuell.current = undefined; stunde.stundeBeenden(); onBeendet(); }}>
+            <button type="button" data-fokus-nie="" style={knopf} onClick={() => { aktuell.current?.abbrechen(); aktuell.current = undefined; stunde.stundeBeenden(); onBeendet(); }}>
               Ja, Stunde beenden
             </button>
             <button type="button" style={knopf} onClick={() => setBeendenFragen(false)}>
@@ -400,7 +400,7 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
             </button>
           </>
         ) : (
-          <button type="button" style={knopf} onClick={() => setBeendenFragen(true)}>
+          <button type="button" data-fokus-nie="" style={knopf} onClick={() => setBeendenFragen(true)}>
             Stunde beenden
           </button>
         )}
@@ -837,6 +837,7 @@ export function NetzSeite({
             </p>
             <button
               type="button"
+              data-fokus-nie=""
               style={{ ...knopf, alignSelf: 'flex-start' }}
               onClick={() => {
                 stundeBeenden();

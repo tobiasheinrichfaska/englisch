@@ -49,7 +49,7 @@ export function WiederBeitreten({ onScannen }: { onScannen: () => void }) {
                   Noch einmal versuchen
                 </button>
               )}
-              <button type="button" style={knopf} onClick={ohneStunde}>
+              <button type="button" data-fokus-nie="" style={knopf} onClick={ohneStunde}>
                 Nicht mehr in der Stunde
               </button>
             </div>

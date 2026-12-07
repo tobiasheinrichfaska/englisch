@@ -60,6 +60,7 @@ export function KlingtFalsch() {
           ref={knopfRef}
           type="button"
           onClick={melden}
+          data-fokus-nie=""
           style={{ ...klein, alignSelf: 'flex-start', fontSize: 15, fontWeight: 600, color: FARBE.leise }}
           aria-label={`Aussprache von „${zuletzt.text}“ melden`}
         >
