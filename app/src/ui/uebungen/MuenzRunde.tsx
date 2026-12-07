@@ -158,7 +158,7 @@ function Aufgabe({
   );
   const ergebnis = (
     <p role="status" style={{ margin: 0, fontSize: 26, fontWeight: 700, color: FARBE.gruen }}>
-      Richtig! 🎉 {betragAnzeige(aufgabe.betrag)} – <span lang="en">{aufgabe.sprechen}</span>
+      Richtig! 🎉 {betragAnzeige(aufgabe.betrag)} – {aufgabe.sprechen}
     </p>
   );
   const rueckmeldung = hinweis && (
