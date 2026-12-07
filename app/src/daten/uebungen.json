@@ -78355,7 +78355,7 @@
              "sprechen": "Oh no! Drink water!"
             },
             "ziel": "wasser",
-            "bild": "😮 ❌ 🥤 💧"
+            "bild": "😟 🥤 💧"
            },
            {
             "zeile": {
@@ -78394,7 +78394,7 @@
              "sprechen": "Oh no! What is your name?"
             },
             "ziel": "name",
-            "bild": "😮 ❌ ❓ 🏷️"
+            "bild": "😟 ❓ 🏷️"
            }
           ]
          }
@@ -82184,7 +82184,7 @@
              "sprechen": "Oh no! Where is my rubber?"
             },
             "ziel": "wo",
-            "bild": "😮 ❌ ❓ ✏️❌"
+            "bild": "😟 ❓ ✏️❌"
            }
           ]
          }
@@ -82580,7 +82580,7 @@
              "sprechen": "Oh no! I have no pencil!"
             },
             "ziel": "keiner",
-            "bild": "😮 ❌ ✏️"
+            "bild": "😟 ❌ ✏️"
            }
           ]
          }
@@ -82923,7 +82923,7 @@
              "sprechen": "Psst! The teacher is here!"
             },
             "ziel": "lehrerin",
-            "bild": "🤫 🧑‍🏫 🤲"
+            "bild": "🤫 🧑‍🏫 📍"
            }
           ]
          }
@@ -83000,7 +83000,7 @@
              "sprechen": "No! Psst, the teacher is here!"
             },
             "ziel": "lehrerin",
-            "bild": "❌ 🤫 🧑‍🏫 🤲"
+            "bild": "❌ 🤫 🧑‍🏫 📍"
            }
           ]
          }
@@ -83087,7 +83087,7 @@
              "sprechen": "Oh no! Psst, the teacher is here!"
             },
             "ziel": "lehrerin",
-            "bild": "😮 ❌ 🤫 🧑‍🏫"
+            "bild": "😟 🤫 🧑‍🏫 📍"
            }
           ]
          }
@@ -83179,7 +83179,7 @@
              "sprechen": "Ha ha! Psst, the teacher is here!"
             },
             "ziel": "lehrerin",
-            "bild": "😂 🤫 🧑‍🏫 🤲"
+            "bild": "😂 🤫 🧑‍🏫 📍"
            }
           ]
          }
@@ -83468,7 +83468,7 @@
              "sprechen": "Oh no! Where is my book?"
             },
             "ziel": "buch",
-            "bild": "😮 ❌ ❓ 📖"
+            "bild": "😟 ❓ 📖"
            },
            {
             "zeile": {
@@ -83683,7 +83683,7 @@
              "sprechen": "OK. Psst, the teacher is here!"
             },
             "ziel": "lehrerin",
-            "bild": "👍 🤫 🧑‍🏫 🤲"
+            "bild": "👍 🤫 🧑‍🏫 📍"
            }
           ]
          }
@@ -83765,7 +83765,7 @@
              "sprechen": "No! Psst, the teacher is here!"
             },
             "ziel": "leise",
-            "bild": "❌ 🤫 🧑‍🏫 🤲"
+            "bild": "❌ 🤫 🧑‍🏫 📍"
            }
           ]
          }
@@ -85109,7 +85109,7 @@
              "sprechen": "Oh no! What do you have?"
             },
             "ziel": "sorten",
-            "bild": "😮 ❌ ❓"
+            "bild": "😟 ❓"
            },
            {
             "zeile": {
@@ -85205,7 +85205,7 @@
              "sprechen": "Oh no! Where is my money?"
             },
             "ziel": "geld",
-            "bild": "😮 ❌ ❓ 💰"
+            "bild": "😟 ❓ 💰"
            }
           ]
          }
@@ -86298,7 +86298,7 @@
              ],
              "sprechen": "What? Oh no!"
             },
-            "bild": "❓ 😮 ❌"
+            "bild": "❓ 😟"
            },
            {
             "zeile": {
@@ -88442,7 +88442,7 @@
              "sprechen": "Oh no! OK, bye!"
             },
             "ziel": "tschuess",
-            "bild": "😮 ❌ 👍 👋"
+            "bild": "😟 👍 👋"
            },
            {
             "zeile": {
@@ -89685,7 +89685,7 @@
              "sprechen": "Oh no! I do not like cats."
             },
             "ziel": "keine-katzen",
-            "bild": "😮 ❌ 🐱"
+            "bild": "😟 ❌ 🐱"
            }
           ]
          }
@@ -89849,7 +89849,7 @@
              "sprechen": "Oh no! Are you not bored?"
             },
             "ziel": "bored",
-            "bild": "😮 ❌ 🥱"
+            "bild": "😟 ❌ 🥱"
            }
           ]
          }
@@ -90748,7 +90748,7 @@
              "sprechen": "I do my homework. Oh no!"
             },
             "ziel": "hausaufgaben",
-            "bild": "📝 😮 ❌"
+            "bild": "📝 😟"
            }
           ]
          }
@@ -91626,7 +91626,7 @@
              "sprechen": "Oh no! Poor you!"
             },
             "ziel": "armer",
-            "bild": "😮 ❌ 😢"
+            "bild": "😟 😢"
            },
            {
             "zeile": {
@@ -92090,7 +92090,7 @@
              "sprechen": "Oh no! OK, bye!"
             },
             "ziel": "tschuess-a",
-            "bild": "😮 ❌ 👍 👋"
+            "bild": "😟 👍 👋"
            },
            {
             "zeile": {
@@ -93048,7 +93048,7 @@
              ],
              "sprechen": "Oh no! OK, bye!"
             },
-            "bild": "😮 ❌ 👍 👋"
+            "bild": "😟 👍 👋"
            },
            {
             "zeile": {
@@ -97192,7 +97192,7 @@
              "sprechen": "Yes! Oh no, I have no money!"
             },
             "ziel": "kein-geld",
-            "bild": "✅ 😮 ❌ 💰"
+            "bild": "✅ 😟 ❌ 💰"
            }
           ]
          }
@@ -97264,7 +97264,7 @@
              "sprechen": "Oh no! I have no money!"
             },
             "ziel": "kein-geld",
-            "bild": "😮 ❌ 💰"
+            "bild": "😟 ❌ 💰"
            },
            {
             "zeile": {
@@ -97687,7 +97687,7 @@
              "sprechen": "Oh no! Look in your bag!"
             },
             "ziel": "in-tasche",
-            "bild": "😮 ❌ 👀 👜"
+            "bild": "😟 👀 👜"
            },
            {
             "zeile": {
@@ -97905,7 +97905,7 @@
              ],
              "sprechen": "Yes! Here it is! Here you are. Thank you!"
             },
-            "bild": "✅ 🤲 🙏"
+            "bild": "✅ 🤲 📍 🙏"
            },
            {
             "zeile": {
@@ -99511,7 +99511,7 @@
              "sprechen": "Next to the school? Oh no! I do not like school!"
             },
             "ziel": "keine-schule",
-            "bild": "🏫 😮 ❌"
+            "bild": "🏫 😟 ❌"
            }
           ]
          }
@@ -103792,7 +103792,7 @@
              "sprechen": "Okay. Please pay here."
             },
             "ziel": "b8",
-            "bild": "👍 🙏 🤲"
+            "bild": "👍 🙏 💳"
            },
            {
             "zeile": {

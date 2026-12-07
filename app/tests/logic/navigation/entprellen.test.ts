@@ -22,6 +22,12 @@ describe('schrittErlaubt', () => {
   it('does not block for good when the clock went backwards', () => {
     expect(schrittErlaubt(5000, 100)).toBe(true);
   });
+  // Pinned: 0 would let a double tap skip a step again; far more would swallow real taps (one per card, > 1 s apart).
+  it('uses a window of 350 ms by default', () => {
+    expect(SCHRITT_SPERRE_MS).toBe(350);
+    expect(schrittErlaubt(0, 349)).toBe(false);
+    expect(schrittErlaubt(0, 350)).toBe(true);
+  });
 });
 
 describe('schrittVersuch', () => {
