@@ -503,13 +503,13 @@
 
 ## MT-FR: Fokus bleibt in der Übung (Tastatur und VoiceOver)
 
-**Voraussetzungen:** iPad mit externer Tastatur; für Schritt 4 bis 6 und 10 zusätzlich VoiceOver (Einstellungen → Bedienungshilfen). Für Schritt 8 bis 10 laufen zwei iPads in einer gemeinsamen Runde (Einrichten: MT-30 bis MT-32 in `08_netz.md`); für Schritt 11 eine gemeinsame Geschichtenrunde mit „Erst zuhören“ (für „Vorgelesen ✓“) bzw. „Schnappen“ (für „Ich lese!“). Die veröffentlichte App ist offen.
+**Voraussetzungen:** iPad mit externer Tastatur; für Schritt 4 bis 6 und 10 (und optional 12) zusätzlich VoiceOver (Einstellungen → Bedienungshilfen). Für Schritt 8 bis 10 laufen zwei iPads in einer gemeinsamen Runde (Einrichten: MT-30 bis MT-32 in `08_netz.md`); für Schritt 11 eine gemeinsame Geschichtenrunde mit „Erst zuhören“ (für „Vorgelesen ✓“) bzw. „Schnappen“ (für „Ich lese!“). Die veröffentlichte App ist offen.
 
 **Schritte:**
 1. Mit der externen Tastatur in **Geschichten** eine Geschichte öffnen und mit Tab zu **„Los ▶“** gehen, dann Leertaste oder Eingabe drücken.
    Danach: Der Knopf verschwindet, der Fokus liegt auf der Übung selbst (ein Bereich ohne sichtbaren Fokusrahmen; VoiceOver nennt die Übung), nicht am Seitenanfang. Die nächste Tab-Taste geht in der Übung weiter.
 2. Die Seite **„Wer macht mit?“** öffnen (sie erscheint nur, wenn auf dem iPad noch keine Namen gespeichert sind, oder über **„Namen ändern“**), mit Tab zu **„Mia entfernen“** (Beschriftung „<Name> entfernen“, mit dem Namen, der dort steht) gehen und drücken.
-   Danach: Der Fokus bleibt auf der Namensseite (z. B. beim nächsten Namen oder Eingabefeld), nicht oben auf der Seite.
+   Danach: Der Fokus bleibt auf der Namensseite, nicht oben auf der Seite: Bleiben weitere Namen stehen, liegt er auf einem Knopf dieser Liste (z. B. beim nächsten Namen). Wird der **letzte** Name mit **„✕“** entfernt (Beschriftung „<Name> entfernen“), liegt er auf dem Eingabefeld **„Name“**.
 3. In **Zahlen und Preise**, Level 5 **„Welche Zahl ist es?“** (nur dort gibt es eine falsche Zahl zur Wahl), eine **falsche** Zahl wählen, sodass der Knopf gesperrt wird.
    Danach: Der Fokus bleibt in der Aufgabe; Tab erreicht weiter die anderen Antworten.
 4. **Nur mit VoiceOver:** Schritt 1 mit Wischen und Doppeltippen auf **„Los ▶“** wiederholen.
@@ -528,6 +528,8 @@
     Danach: VoiceOver liest nach dem Seitenwechsel ein Element der Übung, nicht den Seitenkopf; auf dem Gerät mit dem „Fertig ✓“ liest es „Geschafft!“, auf dem anderen iPad wird der Fokus nicht auf die Überschrift gesetzt.
 11. In einer gemeinsamen Geschichtenrunde (Tastatur): Als lesendes Kind **„Vorgelesen ✓“** drücken (Modus „Erst zuhören“), und in einer Runde im Modus „Schnappen“ als wartendes Kind **„Ich lese!“** drücken, solange die Lehrkraft noch nicht geantwortet hat.
     Danach: Der Fokus bleibt auf dem gedrückten Knopf (sichtbarer Fokusrahmen), auch während das iPad auf die Lehrkraft wartet. Er springt nicht an den Seitenanfang. Ein wartender Knopf ist nur „aria-disabled“ (nicht gesperrt), deshalb bleibt der Fokus darauf. Wird „Ich lese!“ abgelehnt, bleibt der Knopf bis zu 4 Sekunden ausgegraut und kann danach erneut gedrückt werden; kommt auf „Vorgelesen ✓“ 4 Sekunden lang keine Antwort, erscheint „Das Lehrergerät hat nicht geantwortet …“. **Nicht offensichtlich:** Nach einem angenommenen „Vorgelesen ✓“ bzw. „Ich lese!“ verschwindet der Knopf; der Fokus wandert dann nach der Regel der Fußleiste (auf den gleichnamigen Knopf des neuen Zustands, sonst auf „Weiter“, sonst auf die Fußleiste selbst; nie auf „◀ Zurück“), nicht an den Seitenanfang.
+12. In **Zahlen und Preise** ein Münz-Level (z. B. Level 1 „Pfund legen“) öffnen, mit der Tastatur eine Münze aus der Gruppe **„Münzen“** auf das Tablett legen (Tab zur Münze, Eingabe), dann mit Tab zu **„… wieder wegnehmen“** gehen und die **einzige** Münze wegnehmen. Danach noch einmal zwei Münzen legen und **„Leeren“** drücken.
+    Danach: Nach dem Wegnehmen der letzten Münze und nach „Leeren“ liegt der Fokus auf der **ersten Münze der Gruppe „Münzen“** (nicht auf dem Tablett oder der Übung, nicht am Seitenanfang); Eingabe legt dort gleich die nächste Münze. Wird von zwei Münzen nur eine weggenommen, bleibt der Fokus auf der Münze, die auf dem Tablett bleibt („… wieder wegnehmen“). Mit VoiceOver (Doppeltippen) liest VoiceOver als Nächstes die erste Münze, nicht den Seitenkopf.
 
 ## MT-MZ: Münze ziehen blättert nicht um (Zahlen und Preise)
 
