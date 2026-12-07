@@ -507,7 +507,7 @@
 
 **Schritte:**
 1. Mit der externen Tastatur in **Geschichten** eine Geschichte öffnen und mit Tab zu **„Los ▶“** gehen, dann Leertaste oder Eingabe drücken.
-   Danach: Der Knopf verschwindet, der Fokus springt auf eine Stelle **innerhalb** der Übung (sichtbarer Fokusrahmen), nicht an den Seitenanfang. Die nächste Tab-Taste geht in der Übung weiter.
+   Danach: Der Knopf verschwindet, der Fokus liegt auf der Übung selbst (ein Bereich ohne sichtbaren Fokusrahmen; VoiceOver nennt die Übung), nicht am Seitenanfang. Die nächste Tab-Taste geht in der Übung weiter.
 2. Die Seite **„Wer macht mit?“** öffnen (sie erscheint nur, wenn auf dem iPad noch keine Namen gespeichert sind, oder über **„Namen ändern“**), mit Tab zu **„Mia entfernen“** (Beschriftung „<Name> entfernen“, mit dem Namen, der dort steht) gehen und drücken.
    Danach: Der Fokus bleibt auf der Namensseite (z. B. beim nächsten Namen oder Eingabefeld), nicht oben auf der Seite.
 3. In **Zahlen und Preise**, Level 5 **„Welche Zahl ist es?“** (nur dort gibt es eine falsche Zahl zur Wahl), eine **falsche** Zahl wählen, sodass der Knopf gesperrt wird.
@@ -519,7 +519,7 @@
 6. **Nur mit VoiceOver:** Schritt 3 wiederholen (falsche Zahl doppeltippen).
    Danach: VoiceOver bleibt in der Aufgabe. **Nicht offensichtlich:** Ohne Rettung des Fokus liest VoiceOver nach dem Sperren des Knopfes plötzlich den Seitenanfang.
 7. Mit der externen Tastatur in einer Übung mit mehreren Seiten (z. B. eine Geschichte) mit Tab zu **„Weiter: … ▶“** (in der gemeinsamen Runde **„Weiter ▶“**) gehen und drücken.
-   Danach: Die nächste Seite erscheint, der Fokus bleibt **innerhalb** der Übung (sichtbarer Fokusrahmen, z. B. auf der neuen Seite oder ihrer Überschrift), nicht am Seitenanfang. Die nächste Tab-Taste geht in der Übung weiter.
+   Danach: Die nächste Seite erscheint, der Knopf „Weiter: … ▶“ bleibt bestehen und behält den Fokus (sichtbarer Fokusrahmen, nur der Beschriftungstext wechselt), der Fokus springt nicht an den Seitenanfang. Die nächste Tab-Taste geht in der Übung weiter.
 8. In einer gemeinsamen Runde (zwei iPads in derselben Aufgabe): Bis zur letzten Karte weiterblättern. **Einmal „Fertig ✓“** drücken, und zwar auf dem Gerät, das blättern darf (das Kind am Zug bzw. das Lehrergerät); das andere iPad hat diesen Knopf nicht.
    Danach: Der Zustand der Aufgabe ist geteilt, ein einziges „Fertig ✓“ beendet die Runde auf **allen** iPads dieser Aufgabe: Überall steht „Geschafft! 🎉“. Der Fokus liegt nur auf dem Gerät, auf dem gedrückt wurde, auf dieser Überschrift (die nächste Tab-Taste geht von dort weiter).
 9. Das andere iPad beobachten.

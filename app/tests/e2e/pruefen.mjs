@@ -831,18 +831,28 @@ async function uebungen(engine, pruefe) {
   });
 
   // „Prüfen“ with Enter: a wrong amount keeps the focus on „Prüfen“; the right one disables it and the focus takes „Weiter“.
-  await oeffne('Zahlen und Preise · Rechnen');
-  await level(1);
-  await losTaste();
-  for (let i = 0; i < 11 && !(await page.getByText(/^Richtig! 🎉/).isVisible()); i += 1) {
-    await tippe(page.getByRole('button', { name: '1 Pfund Münze' }));
-    await tippe(page.getByRole('button', { name: 'Prüfen' }));
-    if (await page.getByText(/^Richtig! 🎉/).isVisible()) {
-      const z = await fokusZeichen();
-      pruefe('Fokus: „Prüfen“ mit dem richtigen Betrag – der Fokus liegt auf „Weiter“', /^BUTTON\|(Weiter: .* ▶|Fertig ✓)$/.test(z), `Fokus: ${z}`);
-    } else await fokusGenau('Fokus: „Prüfen“ mit falschem Betrag – der Fokus bleibt auf „Prüfen“', 'BUTTON|Prüfen');
+  // The task order is random, so a round may start with £1 (right at once): open rounds until both branches ran.
+  let betragFalsch = false;
+  let betragRichtig = false;
+  for (let versuch = 0; versuch < 10 && !(betragFalsch && betragRichtig); versuch += 1) {
+    await oeffne('Zahlen und Preise · Rechnen');
+    await level(1);
+    await losTaste();
+    for (let i = 0; i < 11 && !(await page.getByText(/^Richtig! 🎉/).isVisible()); i += 1) {
+      await tippe(page.getByRole('button', { name: '1 Pfund Münze' }));
+      await tippe(page.getByRole('button', { name: 'Prüfen' }));
+      if (await page.getByText(/^Richtig! 🎉/).isVisible()) {
+        const z = await fokusZeichen();
+        pruefe('Fokus: „Prüfen“ mit dem richtigen Betrag – der Fokus liegt auf „Weiter“', /^BUTTON\|(Weiter: .* ▶|Fertig ✓)$/.test(z), `Fokus: ${z}`);
+        betragRichtig = true;
+      } else {
+        await fokusGenau('Fokus: „Prüfen“ mit falschem Betrag – der Fokus bleibt auf „Prüfen“', 'BUTTON|Prüfen');
+        betragFalsch = true;
+      }
+    }
+    await zurueck();
   }
-  await zurueck();
+  pruefe('Fokus: „Prüfen“ mit Enter – ein falscher und ein richtiger Betrag wurden beide geprüft', betragFalsch && betragRichtig, `falsch: ${betragFalsch}, richtig: ${betragRichtig}`);
 
   await oeffne('Wörter in drei Schritten · Vokabeln');
   await level(1);
