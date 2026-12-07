@@ -28,7 +28,12 @@ describe('anzeige', () => {
   it('phaseNach: the camera of the join page closes once the iPad is back by itself (regression)', () => {
     expect(phaseNach('scannen', true)).toBe('verbunden');
     expect(phaseNach('scannen', false)).toBe('scannen');
-    expect(phaseNach('antwort', true)).toBe('antwort');
+    expect(phaseNach('antwort', true)).toBe('verbunden'); // an answer QR must not stay once the rejoin worked
+    expect(phaseNach('warten', true)).toBe('verbunden');
+    expect(phaseNach('bereit', true)).toBe('verbunden');
+    expect(phaseNach('antwort', false)).toBe('antwort');
+    expect(phaseNach('warten', false)).toBe('warten');
+    expect(phaseNach('wieder', true)).toBe('wieder');
     expect(phaseNach('fehler', true)).toBe('verbunden'); // an old error view must not hide that it is back
     expect(phaseNach('fehler', false)).toBe('fehler');
     expect(phaseNach('hoeren', true)).toBe('verbunden'); // the microphone view goes like the camera

@@ -586,8 +586,16 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
       },
     );
   };
+  // A still pending answer is dropped once the iPad is in the lesson (rejoin worked): it must not join a second time.
+  const inStunde = stunde.sitzung?.rolle === 'geraet';
+  useEffect(() => {
+    if (!inStunde) return;
+    versuch.current += 1;
+    aufgeben.current?.();
+    aufgeben.current = undefined;
+  }, [inStunde]);
   // Back by itself (a retry, a way back) while the camera was on: the camera view goes (adjusted while rendering).
-  if (phaseNach(phase, stunde.sitzung?.rolle === 'geraet') !== phase) {
+  if (phaseNach(phase, inStunde) !== phase) {
     setPhase('verbunden');
     setFehler(undefined);
   }
