@@ -21,7 +21,7 @@ export function useSchrittSperre(): (pruefen: boolean) => boolean {
   return (pruefen) => schrittVersuch(stempel.current, pruefen, performance.now());
 }
 
-/** Capture-phase key handler for the root of a round: drops the auto-repeat of Enter/Space on its buttons. */
+/** Capture-phase key handler for the root of a round: drops the auto-repeat of Enter/Space on its buttons and summaries (a held Enter would toggle a <details> again and again). */
 export function ohneTastenwiederholung(e: { repeat: boolean; key: string; target: EventTarget; preventDefault: () => void }): void {
-  if (wiederholteTaste(e) && e.target instanceof HTMLButtonElement) e.preventDefault();
+  if (wiederholteTaste(e) && e.target instanceof Element && e.target.closest('button, summary, [role=button]')) e.preventDefault();
 }

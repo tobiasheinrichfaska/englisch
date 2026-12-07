@@ -532,6 +532,8 @@
     Danach: Nach dem Wegnehmen der letzten Münze und nach „Leeren“ liegt der Fokus auf der **ersten Münze der Gruppe „Münzen“** (nicht auf dem Tablett oder der Übung, nicht am Seitenanfang); Eingabe legt dort gleich die nächste Münze. Wird von zwei Münzen nur eine weggenommen, bleibt der Fokus auf der Münze, die auf dem Tablett bleibt („… wieder wegnehmen“). Mit VoiceOver (Doppeltippen) liest VoiceOver als Nächstes die erste Münze, nicht den Seitenkopf.
 13. In einer gemeinsamen Geschichtenrunde mit Wahl (Tastatur): Auf dem iPad des lesenden Kindes mit Tab zu **„A wählen“** gehen und Eingabe drücken; danach auf dem Lehrergerät zu **„B wählen“** gehen und Eingabe drücken.
     Danach: Auf beiden Geräten bleibt der Fokus auf dem gedrückten Knopf (er heißt jetzt „… gewählt ✓“); „Weiter ▶“ ist freigeschaltet und mit Tab erreichbar. Der Fokus fällt nicht an den Seitenanfang und liegt auf dem Lehrergerät nie auf „später“ der Steuerung (eine weitere Eingabe dort würde die Kinder umsortieren).
+14. In einer gemeinsamen Runde auf dem Lehrergerät (Tastatur, kurzes Fenster oder iPad quer) mit **Tab** durch die ganze Seite gehen, bis wieder der Seitenanfang kommt.
+    Danach: Jedes Steuerelement, das den Fokus bekommt, liegt über der unteren Leiste mit „Weiter ▶“ (die Seite rollt nach, nichts verschwindet dahinter). Das Halten von Eingabe auf einem Knopf blättert nur einen Schritt (siehe MT-82 in `08_netz.md`).
 
 ## MT-MZ: Münze ziehen blättert nicht um (Zahlen und Preise)
 

@@ -522,6 +522,21 @@ async function uebungen(engine, pruefe) {
     page.getByRole('button', { name: /^(Namen ändern|Level \d)$/ }));
   await mindestens44('Schreiben: Satzanfang-Chips sind mindestens 44 px hoch', page.getByRole('button', { name: /^(It is …|Hello!)/ }));
   await mindestens44('Schreiben: „Wörter zum Einfügen“ ist mindestens 44 px hoch', page.locator('summary'));
+  {
+    // A held Enter on the summary toggles the <details> once, not on every key repeat (six presses would toggle it back to where it began).
+    const zusammen = page.locator('summary').first();
+    await zusammen.focus();
+    const vorher = await zusammen.evaluate((e) => e.parentElement.open);
+    await page.keyboard.down('Enter');
+    for (let i = 0; i < 5; i += 1) {
+      await page.keyboard.down('Enter');
+      await page.waitForTimeout(33);
+    }
+    await page.keyboard.up('Enter');
+    const nachher = await zusammen.evaluate((e) => e.parentElement.open);
+    pruefe('Enter gehalten auf „Wörter zum Einfügen“: die Liste wechselt genau einmal', nachher === !vorher, `vorher ${vorher}, nachher ${nachher}`);
+    if (nachher !== vorher) { await page.keyboard.press('Enter'); }
+  }
   await page.locator('summary').click();
   await bedienbar(pruefe, 'Schreiben: Wörter-Chips (auch kurze wie „it“) und alle Knöpfe der Runde sind mindestens 44 px hoch und breit', page);
   await mindestens44('Schreiben: „Erzählen“ / „Jemand sagt etwas“ sind mindestens 44 px hoch', page.getByRole('group', { name: 'Was schreibst du?' }).getByRole('button'));
@@ -1405,11 +1420,39 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   // „Vorgelesen ✓“ of the host: once it is applied the row of buttons moves up under the finger — a double tap
   // must not land on „◀ Zurück“.
   await gastgeber.waitForTimeout(450);
-  await gastgeber.getByRole('button', { name: 'Vorgelesen ✓', exact: true }).dblclick();
+  // Two separate taps 150 ms apart at the same spot (not dblclick: its two clicks come within ms, which the old button's
+  // own „gesendet“ flag refuses anyway). The second one lands on „◀ Zurück“ once the row has moved up; only the step stamp refuses it.
+  const vorgelesenKante = await gastgeber.getByRole('button', { name: 'Vorgelesen ✓', exact: true }).boundingBox();
+  await gastgeber.mouse.click(vorgelesenKante.x + vorgelesenKante.width / 2, vorgelesenKante.y + vorgelesenKante.height / 2);
+  await gastgeber.waitForTimeout(150);
+  // The finger stays where it was; if „◀ Zurück“ does not sit exactly there, aim at it (the stamp is what is pinned).
+  const zurueckKante = await gastgeber.getByRole('button', { name: '◀ Zurück' }).boundingBox();
+  const unterFinger = vorgelesenKante.x + vorgelesenKante.width / 2 >= zurueckKante.x && vorgelesenKante.x + vorgelesenKante.width / 2 <= zurueckKante.x + zurueckKante.width
+    && vorgelesenKante.y + vorgelesenKante.height / 2 >= zurueckKante.y && vorgelesenKante.y + vorgelesenKante.height / 2 <= zurueckKante.y + zurueckKante.height;
+  await gastgeber.mouse.click(unterFinger ? vorgelesenKante.x + vorgelesenKante.width / 2 : zurueckKante.x + zurueckKante.width / 2,
+    unterFinger ? vorgelesenKante.y + vorgelesenKante.height / 2 : zurueckKante.y + zurueckKante.height / 2);
   await gastgeber.waitForTimeout(700);
   const nachVorgelesen = await kartenZaehler(gastgeber);
   pruefe('Doppeltipp auf „Vorgelesen ✓“ am Lehrergerät: die Karte bleibt („4 von N“), „◀ Zurück“ wird nicht mitgetroffen',
     /^4 von \d+$/.test(nachVorgelesen ?? '') && (await gastgeber.getByRole('button', { name: 'Vorgelesen ✓', exact: true }).count()) === 0, `Zähler: ${nachVorgelesen}`);
+  {
+    // A held Enter on the host's „Weiter ▶“ (key repeat) moves exactly one card: the repeats are dropped, not only slowed to one per 350 ms.
+    await gastgeber.waitForTimeout(450);
+    const vorHalten = await kartenZaehler(gastgeber);
+    await gastgeber.getByRole('button', { name: 'Weiter ▶' }).focus();
+    // Playwright keeps Enter marked as held after an earlier press on this page; release it so the first press is a fresh one.
+    await gastgeber.keyboard.up('Enter');
+    await gastgeber.keyboard.down('Enter');
+    for (let i = 0; i < 45; i += 1) {
+      await gastgeber.keyboard.down('Enter');
+      await gastgeber.waitForTimeout(33);
+    }
+    await gastgeber.keyboard.up('Enter');
+    await gastgeber.waitForTimeout(500);
+    const nachHalten = await kartenZaehler(gastgeber);
+    pruefe('Enter gehalten auf „Weiter ▶“ am Lehrergerät (gemeinsame Runde): genau eine Karte weiter',
+      /^4 von \d+$/.test(vorHalten ?? '') && /^5 von \d+$/.test(nachHalten ?? ''), `vorher: ${vorHalten}, nachher: ${nachHalten}`);
+  }
   // Another app version on iPad 2: the host's state names a card this device has no step for (here: the host's
   // outgoing states are rewritten to card 40 of 60). iPad 2 must say so and offer „Neu laden“ instead of a blank page.
   await gastgeber.evaluate(() => {
