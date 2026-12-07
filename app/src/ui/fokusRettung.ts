@@ -48,6 +48,7 @@ function nachbarVon(b: Beobachtung, bereich: HTMLElement | undefined): HTMLEleme
     const i = naechsteFreie(
       alle.map((e) => !gesperrt(e)),
       alle.indexOf(b.knopf),
+      b.knopf.isConnected, // it stayed and turned disabled: never step back onto the control before it
     );
     if (i !== undefined) return alle[i];
     if (vorfahr.getAttribute('role') === 'group') break;
@@ -57,7 +58,7 @@ function nachbarVon(b: Beobachtung, bereich: HTMLElement | undefined): HTMLEleme
 
 /**
  * App-wide: when the button a person has just pressed (focused at the press) disappears or becomes disabled and
- * the focus falls to the page, it moves to the next enabled control of its group, else to the nearest area
+ * the focus falls to the page, it moves to the next enabled control after it in its group (before it only when it is gone), else to the nearest area
  * ([data-fokus-bereich], else <main>, else the dialog) that still exists. Only within a second of the person's own press, so an update from another device never takes the focus;
  * a button the page handles itself (focus moved on) is left alone. A tap that focuses nothing changes nothing.
  */
