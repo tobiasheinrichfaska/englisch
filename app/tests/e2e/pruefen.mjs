@@ -514,6 +514,41 @@ async function uebungen(engine, pruefe) {
       schlecht.length === 0 && gesehen.size > 0, schlecht.slice(0, 4).join('; '));
     pruefe(`Fokus ${b}x${h}: alle ${gesamt} Radstücke bleiben per Tastatur erreichbar`, gesehen.size === gesamt, `${gesehen.size} von ${gesamt}`);
   }
+  // Rapid Tab: the next Tab arrives while the wheel still glides to the previous piece, so a piece may look visible only
+  // mid-glide and the old glide would end on its own target. Where the wheel ends depends on the whole run of keys, so
+  // each piece gets its own fresh page: n quick Tabs, then the glide settles and the piece the focus ended on — its box
+  // including the focus stroke — lies wholly inside the window, whatever the rhythm of the keys.
+  for (const [b, h, luecken] of [[820, 1180, [0, 30, 40, 60]], [1180, 820, [0, 30, 60]], [1024, 680, [0, 30, 60]], [390, 700, [0, 30, 60]]]) {
+    await page.setViewportSize({ width: b, height: h });
+    for (const luecke of luecken) {
+      const schlecht = [];
+      let gesamt = 0;
+      for (let n = 1; n <= (gesamt || 40); n++) {
+        await page.goto('about:blank');
+        await page.goto(SEITE);
+        await rad().waitFor({ timeout: 5000 });
+        gesamt = await page.locator('svg g[role=button]').count();
+        for (let i = 0; i < n; i++) {
+          await page.keyboard.press('Tab');
+          if (luecke > 0) await page.waitForTimeout(luecke);
+        }
+        await page.waitForTimeout(320); // the wheel glides for 200 ms
+        const st = await page.evaluate(() => {
+          const a = document.activeElement;
+          if (a?.getAttribute('role') !== 'button' || a.tagName.toLowerCase() !== 'g') return null;
+          const r = a.getBoundingClientRect();
+          const rand = 2; // half the 3.5 px focus stroke, rounded up
+          return {
+            name: a.getAttribute('aria-label'),
+            ueber: Math.round(Math.max(rand - r.left, rand - r.top, r.right + rand - document.documentElement.clientWidth, r.bottom + rand - document.documentElement.clientHeight)),
+          };
+        });
+        if (st && st.ueber > 0) schlecht.push(`Tab ${n} „${st.name}“ ragt ${st.ueber} px hinaus`);
+      }
+      pruefe(`Fokus ${b}x${h}, Tab im Abstand von ${luecke} ms: nach dem Gleiten liegt jedes Radstück samt Rand ganz im Fenster`,
+        schlecht.length === 0 && gesamt > 0, schlecht.slice(0, 3).join('; '));
+    }
+  }
   await page.setViewportSize({ width: 820, height: 1180 });
   await page.waitForTimeout(400);
   pruefe('Rad: „QR aufnehmen“ sichtbar', await page.getByRole('button', { name: 'Per QR aufnehmen' }).isVisible());

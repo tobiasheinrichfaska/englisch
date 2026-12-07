@@ -19,6 +19,17 @@ describe('Navigation: keyboard focus stays visible', () => {
   });
 });
 
+describe('Navigation: a piece focused mid-glide is still turned into view', () => {
+  it('the wheel pieces ask the wheel whether it still moves, not only whether the piece looks visible', () => {
+    // A piece can look wholly visible while the wheel still glides to the previous key's piece: the glide would then end
+    // on its own target and leave the focused piece cut off.
+    const navi = quelle('ReibNavi.tsx');
+    expect(quelle('Ring.tsx')).toMatch(/zeigen\(ganzSichtbar\(el\)\)/);
+    expect(quelle('lage.ts')).toMatch(/const bewegt = \(\) => lauf\.current !== undefined/);
+    expect((navi.match(/sichtbar && !lage\.bewegt\(\)/g) ?? []).length).toBe(2);
+  });
+});
+
 describe('Navigation: no boxes around fields', () => {
   it('the shared style switches off tap highlight and focus ring', () => {
     expect(OHNE_KASTEN).toEqual({ WebkitTapHighlightColor: 'transparent', outline: 'none' });

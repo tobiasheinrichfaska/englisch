@@ -160,7 +160,10 @@ export function useLage(wenigBewegung: boolean, anfang = 0) {
     lauf.current = requestAnimationFrame(schritt);
   };
 
-  return { t, jetzt, setT, anhalten, gleiten, auslaufen };
+  /** The wheel is gliding or running on: where a piece stands now is not where it will rest. */
+  const bewegt = () => lauf.current !== undefined;
+
+  return { t, jetzt, setT, anhalten, gleiten, auslaufen, bewegt };
 }
 
 /** A change between page and wheel in progress: what `m` describes, how far (`p`, 0 … 1). */

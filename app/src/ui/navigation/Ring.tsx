@@ -46,21 +46,25 @@ export interface Ringstueck {
   readonly bezeichnung?: string;
   /** Keyboard and screen readers open it (pointer taps go through the wheel). */
   readonly waehlen?: () => void;
-  /** Turns the wheel so this piece stands at the contact (keyboard focus on a piece that is clipped by the screen). */
-  readonly zeigen?: () => void;
+  /**
+   * Turns the wheel so this piece stands at the contact (keyboard focus). `sichtbar`: the piece looks wholly inside the
+   * window right now — which a wheel still gliding from the previous key cannot vouch for.
+   */
+  readonly zeigen?: (sichtbar: boolean) => void;
 }
 
 /** Keyboard focus only (a tap is not): a piece the screen cuts off turns into view, so the focus is seen. */
-function zeigenWennNoetig(el: Element, zeigen: (() => void) | undefined): void {
-  if (zeigen && tastaturFokus(el) && !ganzSichtbar(el)) zeigen();
+function zeigenWennNoetig(el: Element, zeigen: ((sichtbar: boolean) => void) | undefined): void {
+  if (zeigen && tastaturFokus(el)) zeigen(ganzSichtbar(el));
 }
 
-/** A piece's box lies wholly inside the visible window (a piece cut off by the screen edge is not). */
+/** A piece's box, with room for its focus stroke, lies wholly inside the visible window (one cut off by the edge is not). */
 function ganzSichtbar(el: Element): boolean {
   const r = el.getBoundingClientRect();
   const b = document.documentElement.clientWidth;
   const h = document.documentElement.clientHeight;
-  return r.top >= 0 && r.left >= 0 && r.bottom <= h && r.right <= b;
+  const rand = 2; // half the 3.5 px focus stroke, rounded up
+  return r.top >= rand && r.left >= rand && r.bottom <= h - rand && r.right <= b - rand;
 }
 
 /**
