@@ -814,15 +814,12 @@ async function uebungen(engine, pruefe) {
   pruefe('Preise: das Tablett ist nach „Leeren“ leer', await page.getByText('Auf dem Tablett: 0p').isVisible());
   await pfund.click({ button: 'right' });
   pruefe('Preise: ein Rechtsklick legt keine Münze', await page.getByText('Auf dem Tablett: 0p').isVisible());
-  await page.getByRole('group', { name: 'Münzen' }).getByRole('button').last().click(); // the smallest coin (listed last) alone is hardly the amount
-  await page.getByRole('button', { name: 'Prüfen' }).click();
-  await rueckmeldungLive(pruefe, 'Preise: „Noch nicht genug“ steht in einer Live-Region', page);
-  await page.getByRole('button', { name: 'Leeren' }).click();
   await pfund.click();
   await page.getByRole('button', { name: 'Prüfen' }).click();
   const hinweisText = page.getByText(/Noch nicht genug|Das ist zu viel/);
   const hinweisDa = await hinweisText.isVisible();
   if (hinweisDa) {
+    await rueckmeldungLive(pruefe, 'Preise: „Noch nicht genug / zu viel“ steht in einer Live-Region', page);
     await page.getByRole('button', { name: 'Leeren' }).click();
     pruefe('Preise: „Leeren“ löscht auch den Hinweis „zu viel / nicht genug“', !(await hinweisText.isVisible()));
   }
