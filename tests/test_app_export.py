@@ -1139,6 +1139,16 @@ def test_a_set_without_a_word_list_is_reported(items):
     assert validate_menu(MENU, DOCS, vocab, INHALTE, GESCHICHTEN) == ["vocabulary set 'ESSEN': needs a list 'items'"]
 
 
+@pytest.mark.parametrize("value", [None, 5, ["bread"]], ids=["none", "number", "list"])
+def test_a_set_word_with_a_non_text_english_is_reported_for_a_three_period_lesson(value):
+    """`.lower()` ran on the 'en' of every word before its type was checked: AttributeError, not a message."""
+    vocab = copy.deepcopy(VOCAB)
+    vocab["ZUHAUSE"]["items"][7]["en"] = value
+    menu = copy.deepcopy(MENU)
+    fehler = validate_menu(menu, DOCS, vocab, INHALTE, GESCHICHTEN)
+    assert "vocabulary set 'ZUHAUSE', entry 8: needs 'emoji', 'en' and 'de'" in fehler
+
+
 def test_a_word_that_is_not_an_object_is_reported():
     vocab = {**VOCAB, "ESSEN": {**VOCAB["ESSEN"], "items": ["bread"]}}
     assert validate_menu(MENU, DOCS, vocab, INHALTE, GESCHICHTEN) == [

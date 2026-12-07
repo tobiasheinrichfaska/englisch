@@ -784,7 +784,7 @@ def _validate_dreistufen(stufe: dict, wo: str, vocab: dict) -> list[str]:
         errors.append(f"{wo}: 'anzahl' is 3, 6, 9 … 30 (groups of three words)")
     elif all(isinstance(vocab[x].get("items"), list) and vocab[x]["items"]
              and all(isinstance(i, dict) for i in vocab[x]["items"]) for x in sets) \
-            and sum(1 for x in sets for i in vocab[x]["items"] if i.get("en", "").lower() not in FUNKTIONSWOERTER) < anzahl:  # a broken set is reported with the vocabulary
+            and sum(1 for x in sets for i in vocab[x]["items"] if not (_text(i.get("en")) and i["en"].lower() in FUNKTIONSWOERTER)) < anzahl:  # a broken set is reported with the vocabulary
         errors.append(f"{wo}: the sets have fewer than {anzahl} words")
     elif not errors and all(isinstance(vocab[x].get("items"), list) and vocab[x]["items"] for x in sets) \
             and all(isinstance(i, dict) and _text(i.get("en")) and _text(i.get("de")) and _text(i.get("emoji") or i.get("bild"))

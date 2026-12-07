@@ -23538,12 +23538,12 @@
               },
               {
                "en": "This",
-               "de": "Dies",
+               "de": "Das",
                "wort": "This"
               },
               {
                "en": "is",
-               "de": "ist",
+               "de": "sind",
                "wort": "is"
               },
               {
@@ -37508,15 +37508,9 @@
             {
              "tokens": [
               {
-               "en": "On",
-               "de": "Auf",
-               "wort": "On",
-               "verdeckt": "de"
-              },
-              {
-               "en": "TV",
-               "de": "Fernsehen",
-               "wort": "TV",
+               "en": "On TV",
+               "de": "Im Fernsehen",
+               "wort": "On TV",
                "verdeckt": "de"
               },
               {
@@ -37642,15 +37636,9 @@
                "verdeckt": "de"
               },
               {
-               "en": "on",
-               "de": "auf",
-               "wort": "on",
-               "verdeckt": "de"
-              },
-              {
-               "en": "TV",
-               "de": "Fernsehen",
-               "wort": "TV",
+               "en": "on TV",
+               "de": "im Fernsehen",
+               "wort": "on TV",
                "verdeckt": "de"
               },
               {
@@ -37885,15 +37873,9 @@
                "verdeckt": "de"
               },
               {
-               "en": "TV",
-               "de": "Fernseher",
-               "wort": "TV",
-               "verdeckt": "de"
-              },
-              {
-               "en": "man",
-               "de": "Mann",
-               "wort": "man",
+               "en": "TV man",
+               "de": "Fernsehmann",
+               "wort": "TV man",
                "verdeckt": "de"
               },
               {
@@ -38135,15 +38117,9 @@
                "verdeckt": "de"
               },
               {
-               "en": "on",
-               "de": "auf",
-               "wort": "on",
-               "verdeckt": "de"
-              },
-              {
-               "en": "TV!",
-               "de": "Fernsehen!",
-               "wort": "TV",
+               "en": "on TV!",
+               "de": "im Fernsehen!",
+               "wort": "on TV",
                "verdeckt": "de"
               }
              ],
@@ -42399,15 +42375,9 @@
                "verdeckt": "de"
               },
               {
-               "en": "under",
-               "de": "unter",
-               "wort": "under",
-               "verdeckt": "de"
-              },
-              {
-               "en": "it!",
+               "en": "under it!",
                "de": "darunter!",
-               "wort": "it",
+               "wort": "under it",
                "verdeckt": "de"
               }
              ],

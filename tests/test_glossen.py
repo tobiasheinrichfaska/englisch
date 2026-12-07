@@ -22,6 +22,9 @@ VERBOTEN = [
     (re.compile(r"\bAt=An\s+night\b|\bat=an\s+night\b"), "at=an night (use at_night)"),
     (re.compile(r"\bIn=In\s+the=dem\s+end\b"), "In=In the=dem end (use In_the_end=Am_Ende)"),
     (re.compile(r"\bin=in\s+the=der\s+morning\b", re.I), "in=in the=der morning (use in_the_morning=am_Morgen)"),
+    # "on TV" is "im Fernsehen" (one unit), "the TV man" is "der Fernsehmann".
+    (re.compile(r"\bon=auf\s+TV!?=Fernsehen", re.I), "on=auf TV=Fernsehen (use on_TV=im_Fernsehen)"),
+    (re.compile(r"\bTV=Fernseher\s+man=Mann\b"), "TV=Fernseher man=Mann (use TV_man=Fernsehmann)"),
 ]
 
 
@@ -170,3 +173,31 @@ def test_homework_is_plural_in_the_gloss():
     text = (DATA / "app" / "geschichten" / "g7-robot-in-the-class.json").read_text(encoding="utf-8")
     assert not re.search(r"[Hh]omework=Hausaufgaben is=ist", text)
     assert not re.search(r"homework\.=Hausaufgaben\.\s+It=Es", text)
+    # Any text with "homework" glossed "Hausaufgaben" must not pair it with a singular verb gloss
+    # (this=Dies is=ist my=meine homework!=Hausaufgaben! slipped through the patterns above).
+    treffer = []
+    for satz in strings(json.loads(text)):
+        if re.search(r"homework[.!?”]*=Hausaufgaben", satz) and re.search(r"\bis=ist\b|\bIt=Es\b|=Dies\b", satz):
+            treffer.append(satz)
+    assert not treffer, "\n".join(treffer)
+
+
+def _wort(s):
+    return re.sub(r"[^\w]", "", s).lower()
+
+
+def test_no_doubled_german_word_in_a_gloss():
+    # Two neighbouring units of different English words must not end/start with the same German word
+    # (under=unter it=darunter), nor may the second be "da" + the first (a preposition glossed twice).
+    # A repeated English word (beep, beep) is a legitimate repetition.
+    treffer = []
+    for path in sorted(DATA.rglob("*.json")):
+        for text in strings(json.loads(path.read_text(encoding="utf-8"))):
+            einheiten = [e.split("=", 1) for e in text.split() if "=" in e]
+            for (en1, de1), (en2, de2) in zip(einheiten, einheiten[1:]):
+                a, b = _wort(de1).split("_")[-1], _wort(de2).split("_")[0]
+                doppelt = a == b and _wort(en1) != _wort(en2)
+                da_praep = len(a) > 2 and b.startswith("da") and b.endswith(a)
+                if a and (doppelt or da_praep):
+                    treffer.append(f"{path.relative_to(DATA)}: {en1}={de1} {en2}={de2}: {text}")
+    assert not treffer, "\n".join(treffer)

@@ -79,7 +79,7 @@
         "frage": "What=Was does=tut Robo=Robo say?=sagen?",
         "optionen": [
           { "text": "“Beep!=“Piep! I=Ich do=mache the=die homework=Hausaufgaben for=für the=die class!”=Klasse!”", "ziel": "ehrlich" },
-          { "text": "“Beep!=“Piep! This=Dies is=ist my=meine homework!”=Hausaufgaben!”", "ziel": "schueler" }
+          { "text": "“Beep!=“Piep! This=Das is=sind my=meine homework!”=Hausaufgaben!”", "ziel": "schueler" }
         ]
       }
     },
