@@ -1,5 +1,5 @@
-import { MAX_NAME, MAX_TEILNEHMER, nameHinzufuegen } from '../uebungen/runde';
-import { AM_LEHRERGERAET, type Ergebnis, FALSCHE_ZEICHEN, type Geraet, type Kind, MAX_GERAETE, type Name, type Stand, UNBEKANNTES_GERAET, UNBEKANNTES_KIND, UNSICHTBAR, aufgabeName, gleicherName, istKennung, ja, nein, normal } from './typen';
+import { MAX_NAME, MAX_TEILNEHMER, nameHinzufuegen, nameSauber } from '../uebungen/runde';
+import { AM_LEHRERGERAET, type Ergebnis, FALSCHE_ZEICHEN, type Geraet, type Kind, MAX_GERAETE, type Name, type Stand, UNBEKANNTES_GERAET, UNBEKANNTES_KIND, aufgabeName, gleicherName, istKennung, ja, nein, normal } from './typen';
 import { aufgabeDesKindes, aufgabeVon, geraetMitId, geraetVon, istGastgeber, kindMitId, kinderAn } from './abfragen';
 import { geaendert, sitzOhne } from './aenderung';
 import { aufgabeOhne } from './aufgaben';
@@ -8,7 +8,7 @@ export function geraeteName(andere: readonly Geraet[], eingabe: string): Name {
   const name = normal(eingabe);
   if (name === '') return { ok: false, fehler: 'Bitte einen Namen für das Gerät eintippen.' };
   if ([...name].length > MAX_NAME) return { ok: false, fehler: `Höchstens ${MAX_NAME} Zeichen für den Gerätenamen.` };
-  if (UNSICHTBAR.test(name)) return { ok: false, fehler: FALSCHE_ZEICHEN };
+  if (!nameSauber(name)) return { ok: false, fehler: FALSCHE_ZEICHEN };
   if (andere.some((g) => gleicherName(g.name, name))) {
     return { ok: false, fehler: `Ein Gerät „${name}“ gibt es schon – bitte einen anderen Namen.` };
   }
@@ -20,7 +20,7 @@ export function kindName(kinder: readonly Kind[], eingabe: string): Name {
   const r = nameHinzufuegen(kinder.map((k) => k.name), eingabe);
   if (!r.ok) return r;
   const name = r.namen.at(-1) ?? '';
-  return UNSICHTBAR.test(name) ? { ok: false, fehler: FALSCHE_ZEICHEN } : { ok: true, name };
+  return { ok: true, name };
 }
 
 /** A device a child may sit at: one of the lesson, never the teacher's device. */

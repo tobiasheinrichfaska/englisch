@@ -118,6 +118,16 @@ export function ausgewaehlt(stand: Stand, abgewaehlt: ReadonlySet<string>): read
     .flatMap((g) => kinderAn(stand, g.id).map((k) => k.id).filter((id) => !abgewaehlt.has(id)));
 }
 
+/**
+ * The unticked children that are still in the lesson. A child id may come back for another child
+ * (`neueKindId`), so a mark of a child taken out must not stay.
+ */
+export function abgewaehltBereinigt(stand: Stand, abgewaehlt: ReadonlySet<string>): ReadonlySet<string> {
+  const da = new Set(stand.kinder.map((k) => k.id));
+  const rest = [...abgewaehlt].filter((id) => da.has(id));
+  return rest.length === abgewaehlt.size ? abgewaehlt : new Set(rest);
+}
+
 /** The reader a card was given by hand (`vergeben`), if any. */
 export function festerLeser(u: LaufendeUebung, karte: number): string | undefined {
   const k = String(karte);
