@@ -18,6 +18,7 @@ import { useStunde, type Verbunden } from '../stunde/stunde';
 import { useWiederaufnahme } from '../stunde/wiederaufnahme';
 import { unterRand } from '../../logic/stunde/passung';
 import { FARBE, hauptknopf, klein, knopf, ZIEL } from '../uebungen/stil';
+import { abstandErreicht } from '../../logic/meldungen/meldungen';
 
 /** The line of a „details“ opener: a 44 px tap target (24 px line + 2 × 10 px). */
 const summe = (extra: CSSProperties): CSSProperties => ({ cursor: 'pointer', lineHeight: '24px', padding: '10px 0', ...extra });
@@ -431,7 +432,7 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
   const [fehler, setFehler] = useState<string>();
   const [ohneKamera, setOhneKamera] = useState(false);
   const laeuft = useRef(schonDabei);
-  const fehlgeschlagen = useRef<{ text: string; bis: number }>(undefined);
+  const fehlgeschlagen = useRef<{ text: string; von: number }>(undefined);
   /** The running attempt's number and how to give its connection up („Noch einmal scannen“). */
   const versuch = useRef(0);
   /** The camera hold of an answer still being made, so leaving the page can release it. */
@@ -641,19 +642,19 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
             onText={(text) => {
               const bytes = ausFragment(text);
               const zuletzt = fehlgeschlagen.current;
-              if (!bytes || laeuft.current || (zuletzt?.text === text && Date.now() < zuletzt.bis)) return;
+              if (!bytes || laeuft.current || (zuletzt?.text === text && !abstandErreicht(zuletzt.von, Date.now(), NICHT_NOCHMAL_MS))) return;
               laeuft.current = true;
               if (platzCodeLesen(bytes)) {
                 setPhase('wieder');
                 void wiederAnnehmen(bytes, true).then((ok) => {
-                  if (!ok) fehlgeschlagen.current = { text, bis: Date.now() + NICHT_NOCHMAL_MS };
+                  if (!ok) fehlgeschlagen.current = { text, von: Date.now() };
                 });
                 return;
               }
               setPhase('warten');
               // A code that is no invitation would else be read again at once, round and round.
               void annehmen(bytes).then((ok) => {
-                if (!ok) fehlgeschlagen.current = { text, bis: Date.now() + NICHT_NOCHMAL_MS };
+                if (!ok) fehlgeschlagen.current = { text, von: Date.now() };
               });
             }}
             onFehler={(text) => {

@@ -126,8 +126,10 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
 ## MT-37: Ein iPad lädt neu und behält seinen Platz
 
 > iPad 2 kommt nach Schritt 1 meist **von selbst** zurück („Verbinde wieder …“, MT-67) – dann endet MT-37
-> dort. Die Schritte 2–8 (zwei Codes) gelten, wenn es von selbst nicht klappt: rot „Von selbst ging es nicht zurück in
-> die Stunde.“ In Schritt 3 steht dann bei iPad 2 auch sein Code „iPad 2 wieder aufnehmen“ (MT-68); für diesen Test die
+> dort. Die Schritte 2–8 (zwei Codes) gelten, wenn es von selbst nicht klappt: nach dem ersten misslungenen Versuch
+> steht „Noch nicht zurück – das iPad versucht es gleich noch einmal.“; erst nach allen 11 Versuchen (etwa 7 Minuten)
+> „Von selbst ging es nicht zurück in die Stunde.“ Die Knöpfe „Code scannen“ und „Noch einmal versuchen“ sind schon
+> vorher da. In Schritt 3 steht dann bei iPad 2 auch sein Code „iPad 2 wieder aufnehmen“ (MT-68); für diesen Test die
 > Einladung scannen.
 
 **Voraussetzungen:** MT-34 (Mia und Lea an iPad 1, Tom und Ben an iPad 2), eine Aufgabe für alle vier läuft (wie MT-35 Schritt 2–3, Lea mit Haken).
@@ -317,7 +319,7 @@ vergangen; eine Aufgabe für alle vier läuft (wie MT-35).
 
 **Schritte:**
 1. Auf iPad 2 das WLAN ausschalten (Kontrollzentrum), 15 Sekunden warten.
-   Danach: Auf dem Lehrergerät nach spätestens etwa 12 Sekunden „Getrennt: iPad 2 …“. Auf iPad 2 „Wieder in die Stunde?“ mit „Verbinde wieder mit dem Lehrergerät …“, nach höchstens 8 Sekunden „Von selbst ging es nicht zurück in die Stunde.“ und „Noch einmal versuchen“. **Nicht offensichtlich:** Eine schweigende Verbindung gilt nicht lange als „verbunden“, sie endet nach wenigen Sekunden.
+   Danach: Auf dem Lehrergerät nach spätestens etwa 12 Sekunden „Getrennt: iPad 2 …“. Auf iPad 2 „Wieder in die Stunde?“ mit „Verbinde wieder mit dem Lehrergerät …“, nach höchstens 8 Sekunden (erster Versuch) grau „Noch nicht zurück – das iPad versucht es gleich noch einmal.“ mit dem Knopf „Noch einmal versuchen“; das iPad versucht es weiter mit wachsenden Pausen (etwa 5, 10, 20, 40, dann 60 Sekunden). „Von selbst ging es nicht zurück in die Stunde.“ steht erst nach allen 11 Versuchen (etwa 7 Minuten). **Nicht offensichtlich:** Eine schweigende Verbindung gilt nicht lange als „verbunden“, sie endet nach wenigen Sekunden.
 2. Das WLAN wieder einschalten und warten, bis das WLAN-Symbol da ist.
    Danach: iPad 2 versucht es von selbst noch einmal (beim Wieder-Online); sonst **„Noch einmal versuchen“** tippen. Nach wenigen Sekunden zeigt iPad 2 wieder die laufende Übung, oben „… · iPad 2“ – **ohne** Code. Auf dem Lehrergerät verschwindet „Getrennt: iPad 2“; Tom und Ben sitzen weiter an iPad 2.
 3. Auf iPad 1 Safari 20 Sekunden in den Hintergrund schicken (zum Home-Bildschirm), dann zurück.

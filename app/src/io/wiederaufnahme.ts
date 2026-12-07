@@ -10,6 +10,7 @@ import { eigeneIdentitaet } from './identitaet';
 import { platzBereiten, platzNehmen, type Kanal, type Platz } from './netz';
 import { rueckwegLaden, rueckwegSpeichern, rueckwegVergessen } from './stundeSpeicher';
 import { hoechstens } from './zeit';
+import { abstandErreicht } from '../logic/meldungen/meldungen';
 import { EREIGNIS_MIN_MS, GEHALTEN_MS, LANGE_WEG_MS, MACHEN_MS, MACHEN_WIEDER_MS, MAX_VERSUCHE, NEU_MS, WIEDER_MS, streuen } from '../logic/stunde/wiederzeiten';
 import { ausBase64url, base64url } from '../logic/netz/einladung';
 import { fuerMich, gleicheIdentitaet, nurVerdeckt, platzCode, platzCodeLesen, type Identitaet } from '../logic/netz/identitaet';
@@ -106,7 +107,8 @@ export class Wiederaufnahme {
   /** When the last try began (events within EREIGNIS_MIN_MS of it are dropped). */
   private letzterStart = -Infinity;
   /** Before this moment an event-driven try does not use up the counter (the backoff pause is still running). */
-  private zaehlenAb = 0;
+  private zaehlenStart = -Infinity; // start of the pause an event waits for (a clock set back counts it as over)
+  private zaehlenPause = 0;
 
   constructor(
     identitaeten: ReadonlyMap<string, Identitaet>,
@@ -146,7 +148,7 @@ export class Wiederaufnahme {
         verstecktSeit = Date.now();
         return;
       }
-      if (verstecktSeit !== undefined && Date.now() - verstecktSeit >= LANGE_WEG_MS) this.erneuern();
+      if (verstecktSeit !== undefined && abstandErreicht(verstecktSeit, Date.now(), LANGE_WEG_MS)) this.erneuern();
       verstecktSeit = undefined;
       this.draussen(true);
     };
@@ -405,7 +407,7 @@ export class Wiederaufnahme {
   zurueck(ausEreignis = false): void {
     if (!imBild()) return; // when it is shown again (beobachten)
     if (this.versuche >= MAX_VERSUCHE) this.setzen({});
-    else void this.versuchen(ausEreignis ? Date.now() >= this.zaehlenAb : true);
+    else void this.versuchen(ausEreignis ? abstandErreicht(this.zaehlenStart, Date.now(), this.zaehlenPause) : true);
   }
 
   /**
@@ -415,7 +417,7 @@ export class Wiederaufnahme {
    */
   private draussen(ausEreignis = false): void {
     if (!this.v?.ausweis() || this.v.verbunden()) return;
-    if (ausEreignis && Date.now() - this.letzterStart < EREIGNIS_MIN_MS) return;
+    if (ausEreignis && !abstandErreicht(this.letzterStart, Date.now(), EREIGNIS_MIN_MS)) return;
     this.zurueck(ausEreignis);
   }
 
@@ -456,7 +458,10 @@ export class Wiederaufnahme {
       const pause = basis === undefined ? undefined : streuen(basis, this.zufall);
       this.setzen({ verbindet: false, hinweis: pause === undefined ? VON_SELBST_NICHT : GLEICH_NOCHMAL });
       if (pause !== undefined) {
-        if (zaehlen) this.zaehlenAb = Date.now() + pause; // only a counted try starts the pause an event waits for
+        if (zaehlen) {
+          this.zaehlenStart = Date.now();
+          this.zaehlenPause = pause;
+        } // only a counted try starts the pause an event waits for
         this.wieder = window.setTimeout(() => this.draussen(), pause);
       }
     }

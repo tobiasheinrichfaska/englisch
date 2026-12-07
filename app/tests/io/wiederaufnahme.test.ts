@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PLATZ_MS, VERBRAUCHT_MS } from '../../src/io/netz';
 import { EREIGNIS_MIN_MS, GEHALTEN_MS, Wiederaufnahme, kommtZurueck, streuen, type Verbund } from '../../src/io/wiederaufnahme';
+import { LANGE_WEG_MS } from '../../src/logic/stunde/wiederzeiten';
 import { anspruchPruefen, type Rueckweg } from '../../src/logic/stunde/wieder';
 
 const bereiten = vi.hoisted(() => vi.fn());
@@ -115,6 +116,44 @@ describe('Wiederaufnahme: tries of an iPad', () => {
     online();
     await machen(0);
     expect(nehmen).toHaveBeenCalledTimes(2);
+  });
+
+  it('clock stepped back: an event is not dropped for as long as the step (regression)', async () => {
+    w.beobachten(false);
+    w.zurueck();
+    await machen(0);
+    expect(nehmen).toHaveBeenCalledTimes(1);
+    await machen(3000);
+    vi.setSystemTime(Date.now() - 10 * 60 * 1000);
+    online();
+    await machen(0);
+    expect(nehmen.mock.calls.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('clock stepped back: an event counts again although the pause end lies in the "future" (regression)', async () => {
+    const versuche = () => (w as unknown as { versuche: number }).versuche;
+    w.beobachten(false);
+    w.zurueck();
+    await machen(0);
+    expect(versuche()).toBe(1);
+    await machen(3000); // inside the first pause of 5 s
+    vi.setSystemTime(Date.now() - 10 * 60 * 1000);
+    online();
+    await machen(0);
+    expect(versuche()).toBe(2);
+  });
+
+  it('clock stepped back while hidden: the host still renews its places after a long hide (regression)', async () => {
+    const erneuern = vi.fn();
+    (w as unknown as { erneuern: typeof erneuern }).erneuern = erneuern;
+    w.beobachten(false);
+    seite.visibilityState = 'hidden';
+    seite.ereignisse.get('visibilitychange')?.();
+    await machen(LANGE_WEG_MS + 1000);
+    vi.setSystemTime(Date.now() - 10 * 60 * 1000);
+    seite.visibilityState = 'visible';
+    seite.ereignisse.get('visibilitychange')?.();
+    expect(erneuern).toHaveBeenCalledTimes(1);
   });
 
   it('events during the backoff pause do not use up the counter, after it they do', async () => {
