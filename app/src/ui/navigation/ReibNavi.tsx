@@ -519,10 +519,13 @@ function Wischflaeche({
   );
 }
 
-/** The target scrolls sideways itself or is a field to type in: its own gesture. */
+/**
+ * The target scrolls sideways itself, is a field to type in, or marks its own drag (`data-ohne-wisch`, e.g. the coins
+ * of „Zahlen und Preise“, which also set touch-action: none): its own gesture.
+ */
 function eigeneGeste(ziel: EventTarget, bis: Element): boolean {
   for (let el = ziel instanceof Element ? ziel : null; el && el !== bis; el = el.parentElement) {
-    if (el.matches('input, textarea, select, canvas, video, [aria-label="Kind wählen"]'))
+    if (el.matches('input, textarea, select, canvas, video, [aria-label="Kind wählen"], [data-ohne-wisch]'))
       return true;
     // the page's own scroll box scrolls up and down only
     if (el.hasAttribute('data-seitenscroll')) continue;

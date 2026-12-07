@@ -471,6 +471,23 @@ async function uebungen(engine, pruefe) {
     await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 8 });
     await page.mouse.up();
   };
+  let wischeSeite;
+  if (engine === 'chromium') {
+    // A coin dragged sideways with a real touch (CDP) is the coin's gesture, not the page swipe to the next exercise.
+    const cdp = await context.newCDPSession(page);
+    const beruehre = async (art, x, y) =>
+      cdp.send('Input.dispatchTouchEvent', { type: art, touchPoints: art === 'touchEnd' ? [] : [{ x, y }] });
+    const wisch = async (von, nach) => {
+      await beruehre('touchStart', von.x, von.y);
+      for (let i = 1; i <= 8; i += 1) await beruehre('touchMove', von.x + ((nach.x - von.x) * i) / 8, von.y + ((nach.y - von.y) * i) / 8);
+      await beruehre('touchEnd', nach.x, nach.y);
+      await page.waitForTimeout(500);
+    };
+    const m = await pfund.boundingBox();
+    await wisch({ x: m.x + m.width / 2, y: m.y + m.height / 2 }, { x: 790, y: m.y + m.height / 2 + 143 });
+    pruefe('Preise: eine seitlich gezogene Münze wischt nicht zur Nachbarseite (Runde bleibt)', await page.getByText('Auf dem Tablett:').isVisible());
+    wischeSeite = wisch;
+  }
   pruefe('Preise: ohne Münze steht 0 auf dem Tablett', await page.getByText('Auf dem Tablett: 0p').isVisible());
   await ziehe(pfund, tablett);
   pruefe('Preise: eine Münze auf das Tablett gezogen', await page.getByText('Auf dem Tablett: £1.00').isVisible());
@@ -499,6 +516,16 @@ async function uebungen(engine, pruefe) {
   pruefe('Preise: mit Pfund-Münzen ist der Betrag zu legen, die Zahl erscheint erst nach „Prüfen“', richtig);
   pruefe('Preise: erst nach „Richtig“ geht es weiter', await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).isEnabled());
   await zurueck();
+
+  if (wischeSeite) {
+    // A real page swipe on an empty area still goes to the neighbouring exercise.
+    await oeffne('Zahlen und Preise · Rechnen');
+    const hier = () => page.evaluate(() => /Rechnen\s*›\s*Zahlen und Preise/.test(document.body.innerText));
+    const sicht = await hier();
+    await wischeSeite({ x: 150, y: 1100 }, { x: 700, y: 1110 });
+    pruefe('Preise: ein echtes Wischen auf freier Fläche wechselt die Seite', sicht && !(await hier()));
+    await zurueck();
+  }
 
   await oeffne('Zahlen und Preise · Rechnen');
   await levelKnopf('Level 1').catch(() => undefined);

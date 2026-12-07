@@ -134,6 +134,8 @@ function Aufgabe({
         type="button"
         aria-label={`${pence(wert)} Münze`}
         disabled={richtig}
+        // A dragged coin is not the page swipe to the neighbouring exercise (see Wischflaeche).
+        data-ohne-wisch={ziehen ? '' : undefined}
         {...handler}
         // A mouse or touch is handled by the pointer events when dragging; Enter and Space (detail 0) lay one.
         onClick={(e) => {
