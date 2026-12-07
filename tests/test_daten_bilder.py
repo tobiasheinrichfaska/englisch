@@ -111,3 +111,35 @@ def test_affirmative_i_know_option_does_not_use_the_shrug_picture():
                     gepruefte += 1
                     assert "🤷" not in antwort_bild(o, bilder), (pfad.name, o["text"])
     assert gepruefte >= 1
+
+
+def _gespraech_optionen():
+    szenen = [s for u in uebung_mit("gespraeche")["level"] for s in u["szenen"]]
+    return [o for s in szenen for o in s["wahl"]["optionen"]]
+
+
+def _woerter(option):
+    return re.findall(r"[a-z']+", option["zeile"]["sprechen"].lower())
+
+
+def test_oh_no_is_an_exclamation_not_a_negation_in_the_pictures():
+    # "Oh no! Drink water!" must not read as "do not drink water": the cross belongs only to a real "no/not/don't"
+    optionen = [o for o in _gespraech_optionen() if "oh no" in " ".join(_woerter(o))]
+    assert len(optionen) >= 15
+    for o in optionen:
+        woerter = _woerter(o)
+        i = next(k for k in range(len(woerter) - 1) if woerter[k:k + 2] == ["oh", "no"])
+        rest = woerter[:i] + woerter[i + 2:]
+        if not {"no", "not", "don't"} & set(rest):
+            assert "\u274c" not in o["bild"].split(), (o["zeile"]["sprechen"], o["bild"])
+
+
+def test_here_as_place_is_not_the_handing_over_hand():
+    # "Here you are" hands something over (the open hands); "The teacher is here" does not
+    optionen = _gespraech_optionen()
+    ort = [o for o in optionen if re.search(r"\b(is|are) here\b|\bpay here\b", o["zeile"]["sprechen"].lower())]
+    assert len(ort) >= 6
+    assert all("\U0001f932" not in o["bild"] for o in ort), [(o["zeile"]["sprechen"], o["bild"]) for o in ort]
+    # (an option at the four-picture limit may have lost its last picture, that is a different matter)
+    geben = [o for o in optionen if "here you are" in o["zeile"]["sprechen"].lower() and len(o["bild"].split()) < 4]
+    assert geben and all("\U0001f932" in o["bild"] for o in geben)
