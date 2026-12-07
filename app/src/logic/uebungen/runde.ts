@@ -79,7 +79,8 @@ export function kartenFuerRunde(level: KartenLevel, seed: number): Karte[] {
   const r = zufall(seed);
   const anzahl = level.anzahl ?? level.karten.length;
   const ergebnis: Karte[] = [];
-  while (ergebnis.length < anzahl) {
+  // No cards: nothing can fill the round (the loop would never end).
+  while (level.karten.length > 0 && ergebnis.length < anzahl) {
     const runde = [...level.karten];
     for (let i = runde.length - 1; i > 0; i--) {
       const j = Math.floor(r() * (i + 1));

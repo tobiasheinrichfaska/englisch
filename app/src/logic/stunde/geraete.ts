@@ -1,4 +1,4 @@
-import { MAX_NAME, nameHinzufuegen } from '../uebungen/runde';
+import { MAX_NAME, MAX_TEILNEHMER, nameHinzufuegen } from '../uebungen/runde';
 import { AM_LEHRERGERAET, type Ergebnis, FALSCHE_ZEICHEN, type Geraet, type Kind, MAX_GERAETE, type Name, type Stand, UNBEKANNTES_GERAET, UNBEKANNTES_KIND, UNSICHTBAR, aufgabeName, gleicherName, istKennung, ja, nein, normal } from './typen';
 import { aufgabeDesKindes, aufgabeVon, geraetMitId, geraetVon, istGastgeber, kindMitId, kinderAn } from './abfragen';
 import { geaendert, sitzOhne } from './aenderung';
@@ -154,14 +154,16 @@ export function kindWeg(stand: Stand, kindId: string): Ergebnis {
 }
 
 /** A name for a child the device brought whose name another child of the lesson already has: „Mia (iPad 2)“. */
-export function freierName(stand: Stand, name: string, geraet: Geraet): string {
+export function freierName(stand: Stand, name: string, geraet: Geraet): string | undefined {
   for (const vorschlag of [`${name} (${geraet.name})`, `${name} ${geraet.name}`, `Kind ${stand.kinder.length + 1}`]) {
     if (kindName(stand.kinder, vorschlag).ok) return normal(vorschlag);
   }
-  // Last resort: the first „Kind n“ no child has („Kind 3“ may have been typed by hand).
-  for (let n = stand.kinder.length + 1; ; n += 1) {
+  // Last resort: the first „Kind n“ no child has („Kind 3“ may have been typed by hand). Bounded: among
+  // kinder.length + 1 numbers from there one is free, unless the lesson is full (then nobody can be added at all).
+  for (let n = stand.kinder.length + 1; n <= 2 * stand.kinder.length + 1; n += 1) {
     if (kindName(stand.kinder, `Kind ${n}`).ok) return `Kind ${n}`;
   }
+  return undefined;
 }
 
 /**
@@ -194,7 +196,9 @@ export function namenAmGeraet(stand: Stand, geraetId: string, namen: readonly st
       bleiben.add(gleich.id);
       continue;
     }
-    const r = kindNeu(s, gleich ? freierName(s, name, geraet) : name, geraetId);
+    const frei = gleich ? freierName(s, name, geraet) : name;
+    if (frei === undefined) return nein(`Mehr als ${MAX_TEILNEHMER} Personen gehen nicht.`);
+    const r = kindNeu(s, frei, geraetId);
     if (!r.ok) return r;
     s = r.stand;
     const neu = s.kinder.at(-1);

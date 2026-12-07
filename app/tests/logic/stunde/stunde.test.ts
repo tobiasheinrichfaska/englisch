@@ -36,6 +36,7 @@ import {
   kinderDerAufgabe,
   geraeteDerAufgabe,
   leserBei,
+  freierName,
   namenAmGeraet,
   ohneGeraet,
   reiheFuer,
@@ -361,6 +362,15 @@ describe('Namen eines iPads (it brings its stored names; the host takes them ove
     const t = ok(namenAmGeraet(s, C.id, ['lea']));
     expect(geraetVon(t, kid(t, 'Lea'))).toEqual(C);
     expect(t.kinder).toHaveLength(4);
+  });
+
+  it('a full lesson refuses a duplicate name from a device instead of searching for a free one forever', () => {
+    let s = ok(geraetDazu(neu(), A));
+    s = ok(geraetDazu(s, B));
+    for (let i = 1; i <= MAX_TEILNEHMER; i += 1) s = ok(kindNeu(s, i === 1 ? 'Mia' : `K${i}`, A.id));
+    expect(s.kinder).toHaveLength(MAX_TEILNEHMER);
+    expect(nein(namenAmGeraet(s, B.id, ['Mia']))).toContain(`${MAX_TEILNEHMER}`);
+    expect(freierName(s, 'Mia', B)).toBeUndefined();
   });
 
   it('a name another iPad has comes as „Mia (iPad 3)“ for the host to rename — nobody is taken away', () => {
