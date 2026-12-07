@@ -5,7 +5,7 @@ import { zuPhase, type Phase, type SchreibSeite } from '../../logic/schreiben/se
 import { sprecher } from '../../logic/uebungen/runde';
 import type { SchreibLevel, Token } from '../../logic/uebungen/typen';
 import { LevelWahl } from '../uebungen/LevelWahl';
-import { useFokusBei } from '../uebungen/fokus';
+import { useFokusBei, useNachObenBei } from '../uebungen/fokus';
 import { FARBE, ZIEL, hauptknopf, klein, knopf, kopfknopf } from '../uebungen/stil';
 
 const englisch = (tokens: readonly Token[]) => tokens.map((t) => t.en).join(' ');
@@ -105,9 +105,18 @@ export function SchreibRunde({
   const neinRef = useRef<HTMLButtonElement>(null);
   // After „Ja, Geschichte löschen“ the pressed button and „Nein“ are gone: focus goes to the main button („Los ▶“).
   const losKnopf = useFokusBei<HTMLButtonElement>(phase !== 'schreiben' && stand.eintraege.length === 0);
+  // „Nein“ is gone after its press: focus goes back to „Neue Geschichte“, the button that opened the question (not a
+  // „Level N“ / „Namen ändern“ control: those are data-fokus-nie). „Ja“ is not handled here: see „Los ▶“ above.
+  const neuRef = useRef<HTMLButtonElement>(null);
+  const nachNein = useRef(false);
   useEffect(() => {
     if (loeschen) neinRef.current?.focus({ preventScroll: true });
+    else if (nachNein.current) {
+      nachNein.current = false;
+      neuRef.current?.focus({ preventScroll: true });
+    }
   }, [loeschen]);
+  const wurzel = useNachObenBei<HTMLDivElement>(phase);
   const gehe = (neu?: Phase) => setSeite((s) => zuPhase(s, neu));
   const kopf = (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
@@ -146,12 +155,20 @@ export function SchreibRunde({
       <button type="button" style={{ ...knopf, background: FARBE.fehlerHell, color: FARBE.fehler }} onClick={neuAnfangen}>
         Ja, Geschichte löschen
       </button>
-      <button ref={neinRef} type="button" style={knopf} onClick={() => setLoeschen(false)}>
+      <button
+        ref={neinRef}
+        type="button"
+        style={knopf}
+        onClick={() => {
+          nachNein.current = true;
+          setLoeschen(false);
+        }}
+      >
         Nein
       </button>
     </>
   ) : (
-    <button type="button" style={knopf} onClick={() => setLoeschen(true)}>
+    <button ref={neuRef} type="button" style={knopf} onClick={() => setLoeschen(true)}>
       Neue Geschichte
     </button>
   );
@@ -159,7 +176,7 @@ export function SchreibRunde({
   if (phase !== 'schreiben') {
     const ende = phase === 'ende';
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
+      <div ref={wurzel} style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
         {kopf}
         {ende ? <h2 ref={endeUeberschrift} tabIndex={-1} style={{ margin: 0, fontSize: 34, outline: 'none' }}>Unsere Geschichte 🎉</h2> : <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />}
         {!ende && (
@@ -230,7 +247,7 @@ export function SchreibRunde({
   };
   const letzte = alleZeigen ? stand.eintraege : stand.eintraege.slice(-4);
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, color: FARBE.text }}>
+    <div ref={wurzel} style={{ display: 'flex', flexDirection: 'column', gap: 16, color: FARBE.text }}>
       {kopf}
       <div role="status" style={{ alignSelf: 'flex-start', background: FARBE.gruenHell, color: FARBE.gruen, borderRadius: 999, padding: '8px 18px', fontSize: 24 }}>
         Jetzt schreibt: <strong>{wer}</strong>

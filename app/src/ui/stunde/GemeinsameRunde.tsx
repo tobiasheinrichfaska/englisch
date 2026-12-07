@@ -9,6 +9,7 @@ import type { AppDaten, RundenLevel, Token } from '../../logic/uebungen/typen';
 import { KlingtFalsch } from '../meldungen/KlingtFalsch';
 import { KartenAnsicht } from '../uebungen/Runde';
 import { GespraechVerlauf } from '../uebungen/GespraechVerlauf';
+import { useNachObenBei } from '../uebungen/fokus';
 import { WahlKarte } from '../uebungen/WahlKarte';
 import { FARBE, ZIEL, hauptknopf, knopf, kopfknopf } from '../uebungen/stil';
 import { Fuss } from './Fuss';
@@ -168,6 +169,10 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
   // A new card, another task or its end stops a clip still sounding here — also one „🔊 Für alle“ started or set for
   // a moment just ahead (regression: the iPads read the old card on).
   useEffect(() => () => anhalten(), [u?.aufgabe, u?.karte]);
+  // A new card or another task starts at the top of the page, not at the scroll position of the previous one.
+  // (A conversation grows downwards and stays where it is.)
+  const lv = u ? rundenLevel(daten, u.id, u.level) : undefined;
+  const wurzel = useNachObenBei<HTMLElement>(`${u?.aufgabe}:${u?.karte}`, lv?.art === 'geschichte' && lv.rollen !== undefined);
   if (!sitzung || !stand || !u) return null;
   const ich = sitzung.ich;
   const level = rundenLevel(daten, u.id, u.level);
@@ -183,6 +188,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
 
   return (
     <main
+      ref={wurzel}
       style={{ position: 'fixed', inset: 0, overflowY: 'auto', background: '#fff', color: FARBE.text, fontFamily: 'system-ui, sans-serif', padding: '16px 16px 0', boxSizing: 'border-box' }}
     >
       <div style={{ maxWidth: 820, margin: '0 auto', minHeight: '100%', display: 'flex', flexDirection: 'column', gap: 18 }}>
