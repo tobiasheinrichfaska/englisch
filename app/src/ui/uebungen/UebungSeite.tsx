@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Stempel } from '../../logic/navigation/entprellen';
 import { levelLaden, levelSpeichern } from '../../io/level';
-import { ortSetzen } from '../../io/vorlesen';
+import { anhalten, ortSetzen } from '../../io/vorlesen';
 import { losGehts, namenAendern, namenGeaendert, seiteStart, seitenAnsicht } from '../../logic/uebungen/seite';
 import type { Uebung } from '../../logic/uebungen/typen';
 import { SchreibRunde } from '../schreiben/SchreibRunde';
@@ -40,6 +40,8 @@ export function UebungSeite({
     ortSetzen(`${uebung.name} · Level ${nr + 1}`);
     return () => ortSetzen('');
   }, [uebung.name, nr]);
+  // Leaving the page (wheel, breadcrumb, swipe) ends a clip that is still sounding.
+  useEffect(() => anhalten, []);
   // With the last name gone the stored story is gone too (io/namen.ts): every round starts afresh, so no
   // in-memory state of the removed children survives to be written back or shown to the next ones.
   const [gruppe, setGruppe] = useState({ nr: 0, leer: namen.length === 0 });
