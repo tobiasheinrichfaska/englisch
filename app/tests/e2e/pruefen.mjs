@@ -1325,7 +1325,28 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   await ipad2.getByRole('button', { name: /^A wählen$/ }).waitFor({ timeout: 5000 });
   pruefe('Wahl: das iPad des Kindes, das dran ist, und das Lehrergerät können wählen',
     (await gastgeber.getByRole('button', { name: /^A wählen$/ }).count()) === 1);
-  await ipad2.getByRole('button', { name: /^A wählen$/ }).click();
+  // With the KEYBOARD (focus + Enter, as MT-FR): the choice must not remount the step, so the focus never falls to the page
+  // (iPad of the reader) nor lands on „Tom später“ of the steering (teacher's device).
+  const fokusText = (seite) => seite.evaluate(() => {
+    const e = document.activeElement;
+    return `${e?.tagName}|${e?.getAttribute('data-fuss') ?? ''}|${(e?.textContent ?? '').trim().slice(0, 30)}`;
+  });
+  await ipad2.getByRole('button', { name: /^A wählen$/ }).focus();
+  await ipad2.keyboard.press('Enter');
+  await gastgeber.getByRole('button', { name: 'A gewählt ✓' }).waitFor({ timeout: 5000 });
+  await ipad2.waitForTimeout(500);
+  const leserFokus = await fokusText(ipad2);
+  pruefe('Wahl mit Tastatur: auf dem iPad des Lesers bleibt der Fokus auf dem Knopf oder geht auf „Weiter ▶“ (nicht auf die Seite)',
+    leserFokus === 'BUTTON||A gewählt ✓' || leserFokus === 'BUTTON|weiter|Weiter ▶', `Fokus: ${leserFokus}`);
+  await gastgeber.getByRole('button', { name: /^B wählen$/ }).focus();
+  await gastgeber.keyboard.press('Enter');
+  await gastgeber.getByRole('button', { name: 'B gewählt ✓' }).waitFor({ timeout: 5000 });
+  await gastgeber.waitForTimeout(500);
+  const lehrerFokus = await fokusText(gastgeber);
+  pruefe('Wahl mit Tastatur: auf dem Lehrergerät bleibt der Fokus auf dem gewählten Knopf oder geht auf „Weiter ▶“ (nie auf „später“ der Steuerung)',
+    lehrerFokus === 'BUTTON||B gewählt ✓' || lehrerFokus === 'BUTTON|weiter|Weiter ▶', `Fokus: ${lehrerFokus}`);
+  await gastgeber.getByRole('button', { name: /^A wählen$/ }).focus();
+  await gastgeber.keyboard.press('Enter');
   await gastgeber.getByRole('button', { name: 'A gewählt ✓' }).waitFor({ timeout: 5000 });
   pruefe('Wahl erscheint auf allen Geräten der Aufgabe', true);
   // The device that taps the last „Fertig ✓“ (the iPad of the child on turn, else the teacher's) gets the focus on „Geschafft!“.
