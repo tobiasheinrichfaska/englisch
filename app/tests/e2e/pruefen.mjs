@@ -2243,6 +2243,38 @@ async function wiederverbinden(gastgeber, ipad1, ipad2, pruefe) {
     uebernommen && (await geraetVon('Benno')) === 'ipad-2' && (await gastgeber.getByLabel('Name von Ben', { exact: true }).count()) === 0);
   if (uebernommen) await benennen('Benno', 'Ben');
 
+  // (b3) An iPad swaps the name of its child with the highest id (the teacher just added „Zed“) in „Namen ändern“:
+  // the teacher's field shows the new name and a Tab through it sends nothing back (the field once kept the old
+  // name when the child's id came back; the pure rule is tested in stunde.test.ts, this checks what the teacher sees).
+  const neuesKind3 = gastgeber.getByLabel('Neues Kind an iPad 2', { exact: true });
+  await neuesKind3.fill('Zed');
+  await neuesKind3.press('Enter');
+  await gastgeber.getByLabel('Name von Zed', { exact: true }).waitFor({ timeout: 5000 });
+  await ipad2.getByText(/Zed/).first().waitFor({ timeout: 5000 }).catch(() => {});
+  await ipad2.getByRole('button', { name: 'Schreiben · Lesen' }).click();
+  await ipad2.getByRole('button', { name: 'Namen ändern' }).click();
+  await ipad2.getByRole('button', { name: 'Zed entfernen' }).click();
+  await ipad2.getByLabel('Name', { exact: true }).fill('Zoe');
+  await ipad2.getByRole('button', { name: 'Dazu' }).click();
+  await ipad2.getByRole('button', { name: /Los geht's/ }).click();
+  await ipad2.getByRole('button', { name: /Zurück/ }).last().click();
+  const zoe = gastgeber.getByLabel('Name von Zoe', { exact: true });
+  const zoeDa = await zoe.waitFor({ timeout: 10000 }).then(() => true, () => false);
+  const zoeWert = zoeDa ? await zoe.inputValue() : '';
+  if (zoeDa) {
+    await zoe.focus();
+    await gastgeber.keyboard.press('Tab');
+    await gastgeber.waitForTimeout(1000);
+  }
+  pruefe('iPad tauscht den Namen seines jüngsten Kindes: das Namensfeld des Lehrergeräts zeigt ihn, ein Tab darüber benennt nicht zurück',
+    zoeDa && zoeWert === 'Zoe' && (await zoe.inputValue()) === 'Zoe' && (await gastgeber.getByLabel('Name von Zed', { exact: true }).count()) === 0
+    && (await ipad2.evaluate(() => localStorage.getItem('englisch-namen') ?? '')).includes('Zoe'),
+    `da=${zoeDa} wert=${zoeWert}`);
+  if (zoeDa) {
+    await gastgeber.getByRole('button', { name: 'Zoe aus der Stunde nehmen' }).click();
+    await gastgeber.getByLabel('Name von Zoe', { exact: true }).waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
+  }
+
   // (c) The teacher's device reloads: the places the iPads keep are gone with its page.
   const vorher1 = await ipad1.evaluate(() => window.__verbindungen.length);
   await gastgeber.reload();

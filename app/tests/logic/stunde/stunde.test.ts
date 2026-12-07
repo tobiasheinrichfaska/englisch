@@ -14,6 +14,7 @@ import {
   MAX_VERGEBEN,
   aufgabeMitId,
   aufgabeVon,
+  abgewaehltBereinigt,
   ausgewaehlt,
   darfBlaettern,
   dran,
@@ -482,6 +483,52 @@ describe('Namen eines iPads (it brings its stored names; the host takes them ove
         const nach = r.ok ? r.stand : s;
         expect(nach.kinder.length).toBeLessThanOrEqual(MAX_TEILNEHMER);
         expect(hostNachrichtLesen(standText(nach)).ok).toBe(true);
+      }
+    });
+  });
+
+  describe('a child id never goes to another child within one change', () => {
+    it('a one-for-one swap (the only child renamed on the iPad) gives the new child a fresh id', () => {
+      let s = ok(geraetDazu(neu(), A));
+      s = ok(kindNeu(s, 'Mia', A.id));
+      expect(kid(s, 'Mia')).toBe('k1');
+      const t = ok(namenAmGeraet(s, A.id, ['Mie']));
+      expect(t.kinder).toEqual([{ id: 'k2', name: 'Mie' }]);
+      expect(geraetVon(t, 'k2')).toEqual(A);
+    });
+
+    it('the unticked mark of the old child does not carry over to the renamed one', () => {
+      let s = ok(geraetDazu(neu(), A));
+      s = ok(kindNeu(s, 'Mia', A.id));
+      const marke: ReadonlySet<string> = new Set(['k1']);
+      const t = ok(namenAmGeraet(s, A.id, ['Mie']));
+      const rest = abgewaehltBereinigt(t, marke);
+      expect(rest.size).toBe(0);
+      expect(ausgewaehlt(t, rest)).toEqual([kid(t, 'Mie')]);
+    });
+
+    it('property: no id of a child removed in a call appears among the children added in it; ids stay unique', () => {
+      const r = zufall(77);
+      const pool = ['Anna', 'Berta', 'Mia', 'Mie', 'Ben', 'Zoe', 'Ida'];
+      const wahl = (n: number) => Math.floor(r() * n);
+      for (let runde = 0; runde < 300; runde += 1) {
+        let s = ok(geraetDazu(ok(geraetDazu(neu(), A)), B));
+        for (let schritt = 0; schritt < 8; schritt += 1) {
+          const dev = wahl(2) === 0 ? A.id : B.id;
+          const liste = Array.from({ length: wahl(4) }, () => pool[wahl(pool.length)] ?? 'Anna');
+          if (wahl(4) === 0 && s.kinder.length > 0) {
+            const gest = uebungStarten(s, 'zoo', 26, 7, { kinder: [s.kinder[0]?.id ?? 'k1'] });
+            if (gest.ok) s = gest.stand;
+          }
+          const res = namenAmGeraet(s, dev, liste);
+          if (!res.ok) continue;
+          const gleich = (x: Kind, y: Kind) => x.id === y.id && x.name === y.name;
+          const weg = s.kinder.filter((k) => !res.stand.kinder.some((x) => gleich(x, k)));
+          const dazu = res.stand.kinder.filter((k) => !s.kinder.some((x) => gleich(x, k)));
+          for (const k of dazu) expect(weg.map((x) => x.id)).not.toContain(k.id);
+          expect(new Set(res.stand.kinder.map((k) => k.id)).size).toBe(res.stand.kinder.length);
+          s = res.stand;
+        }
       }
     });
   });
