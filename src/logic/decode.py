@@ -13,6 +13,13 @@ import re
 from dataclasses import dataclass
 
 SPACE_MARK = "_"
+# The data writes the German gloss with the English quotation marks; German sets „opening“ and closing “.
+GERMAN_QUOTES = str.maketrans({"\u201c": "\u201e", "\u201d": "\u201c"})
+
+
+def german_quotes(text: str) -> str:
+    """English “ ” to German „ “ (apostrophes and single quotes stay)."""
+    return text.translate(GERMAN_QUOTES)
 
 
 @dataclass(frozen=True)
@@ -29,7 +36,7 @@ def parse_decoded(text: str) -> list[Token]:
             de = en
         if not en or not de:
             raise ValueError(f"incomplete token {raw!r} in {text!r}")
-        tokens.append(Token(en.replace(SPACE_MARK, " "), de.replace(SPACE_MARK, " ")))
+        tokens.append(Token(en.replace(SPACE_MARK, " "), german_quotes(de.replace(SPACE_MARK, " "))))
     return tokens
 
 
