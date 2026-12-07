@@ -1406,9 +1406,62 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
   await gastgeber.getByLabel('iPad 1 macht mit', { exact: true }).check();
   pruefe('Aufgabe beendet: das Lehrergerät teilt wieder zu', await gastgeber.getByLabel('Level', { exact: true }).isVisible());
+  await fussVerdeckt(gastgeber, ipad1, ipad2, pruefe);
   await paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe);
   await wiederverbinden(gastgeber, ipad1, ipad2, pruefe);
   await neuLaden(gastgeber, ipad1, ipad2, pruefe);
+}
+
+/**
+ * Keyboard Tab walk on a short screen (1024×480) in a conversation: the sticky bottom bar must never cover the control
+ * that holds the focus (WCAG 2.4.11) — the card controls scroll above the bar.
+ */
+async function fussVerdeckt(gastgeber, ipad1, ipad2, pruefe) {
+  await gastgeber.getByLabel('Übung', { exact: true }).selectOption({ label: 'Sprechen › Gespräche' });
+  await gastgeber.getByLabel('Level', { exact: true }).selectOption({ index: 0 });
+  await gastgeber.getByRole('button', { name: /^Für \d+ Kinder starten ▶$/ }).click();
+  const geraete = [ipad1, ipad2];
+  await gastgeber.waitForTimeout(1500);
+  const dran = async () => {
+    for (const p of geraete) if ((await p.getByText(/Du bist dran/).count()) > 0) return p;
+    return gastgeber;
+  };
+  for (let i = 0; i < 3; i += 1) {
+    const d = await dran();
+    const sagen = d.getByRole('button', { name: /^A (wählen|sagen)$/ });
+    await sagen.focus();
+    await d.keyboard.press('Enter');
+    await d.waitForTimeout(450);
+    const weiter = d.getByRole('button', { name: /^Weiter ▶$/ });
+    await weiter.focus();
+    await d.keyboard.press('Enter');
+    await d.waitForTimeout(450);
+  }
+  const d = await dran();
+  await d.setViewportSize({ width: 1024, height: 480 });
+  await d.evaluate(() => {
+    const m = document.querySelector('main');
+    m.scrollTop = 0;
+    m.querySelector('button, a, input, select, [tabindex="0"]')?.focus();
+  });
+  const verdeckt = [];
+  for (let i = 0; i < 30; i += 1) {
+    if (i > 0) await d.keyboard.press('Tab');
+    await d.waitForTimeout(80);
+    const v = await d.evaluate(() => {
+      const e = document.activeElement;
+      const f = document.querySelector('[data-testid=fuss]');
+      if (!e || e === document.body || !f || f.contains(e)) return '';
+      const r = e.getBoundingClientRect();
+      const fr = f.getBoundingClientRect();
+      return r.bottom > fr.top && r.top < fr.bottom ? (e.textContent ?? '').trim().slice(0, 20) : '';
+    });
+    if (v) verdeckt.push(v);
+  }
+  pruefe('Gemeinsame Runde (Gespräch), 1024×480: beim Tab-Gang liegt kein Steuerelement hinter der unteren Leiste', verdeckt.length === 0, verdeckt.join(' | '));
+  await d.setViewportSize({ width: 820, height: 1180 });
+  await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
+  await gastgeber.getByLabel('Level', { exact: true }).waitFor({ timeout: 5000 });
 }
 
 /** The app's newest peer connection on this page is connected — and it is not the one before `seit`. */

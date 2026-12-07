@@ -82,6 +82,22 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
   useEffect(() => {
     if (fuss.current) fokusNachTipp(fuss.current, { karte: u.karte, vorgelesen: u.vorgelesen, leser: leserId });
   }, [u.karte, u.vorgelesen, u.wahlen, leserId]);
+  // The bar sits inside the scroll container (sticky) and covers its bottom: tell the container its height, so keyboard
+  // focus and scrollIntoView keep a focused control above the bar (WCAG 2.4.11). Set through the CSSOM (CSP: no style tags).
+  useEffect(() => {
+    const leiste = fuss.current;
+    const behaelter = leiste?.parentElement?.closest('main');
+    if (!leiste || !behaelter) return undefined;
+    const setzen = () => { behaelter.style.scrollPaddingBottom = `${leiste.offsetHeight}px`; };
+    setzen();
+    if (typeof ResizeObserver === 'undefined') return () => { behaelter.style.scrollPaddingBottom = ''; };
+    const beobachter = new ResizeObserver(setzen);
+    beobachter.observe(leiste);
+    return () => {
+      beobachter.disconnect();
+      behaelter.style.scrollPaddingBottom = '';
+    };
+  }, []);
   const zeile: CSSProperties = { margin: 0, fontSize: 22, fontWeight: 700, color: meinZug ? FARBE.gruen : FARBE.text };
 
   return (
