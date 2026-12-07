@@ -20,7 +20,8 @@ import { anhalten, vorlesen, vorlesenFehler, type VorlesErgebnis } from '../../i
 import { scrollVerhalten } from '../../logic/uebungen/bewegung';
 import { useWenigBewegung } from '../navigation/farben';
 import { GespraechVerlauf } from './GespraechVerlauf';
-import { LevelWahl } from './LevelWahl';
+import { NamenText } from './NamenText';
+import { LevelWahl, type LevelName } from './LevelWahl';
 import { NeuAnfangen } from './NeuAnfangen';
 import { Satz } from './Satz';
 import { WahlKarte } from './WahlKarte';
@@ -59,9 +60,14 @@ export function KartenAnsicht({
       {karte.zeilen.map((zeile, z) => {
         const text = zeilenText(karte, stand, z);
         return (
-          <div key={z} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          // Rows of one card each get a named group: five „Anhören“ buttons are one choice per row, not five of the same.
+          <div
+            key={z}
+            {...(mehrereZeilen ? { role: 'group', 'aria-label': zeile.label ?? `Satz ${z + 1}` } : {})}
+            style={{ display: 'flex', flexDirection: 'column', gap: 8 }}
+          >
             {zeile.label && (
-              <span style={{ fontSize: 16, color: zeile.verboten ? FARBE.fehler : FARBE.leise, fontWeight: 700 }}>{zeile.label}</span>
+              <span style={{ fontSize: 16, color: zeile.verboten ? FARBE.fehler : FARBE.leise, fontWeight: 700 }}><NamenText teile={zeile.labelTeile} text={zeile.label} /></span>
             )}
             <Satz
               tokens={zeile.tokens}
@@ -111,7 +117,7 @@ export function Runde({
 }: {
   level: RundenLevel;
   levelNr: number;
-  levelNamen: readonly string[];
+  levelNamen: readonly LevelName[];
   onLevel: (nr: number) => void;
   namen: readonly string[];
   seed: number;

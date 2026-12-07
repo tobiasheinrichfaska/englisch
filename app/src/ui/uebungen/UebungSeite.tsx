@@ -50,7 +50,7 @@ export function UebungSeite({
   const nachgefuehrt = namenGeaendert(seite, namen.length);
   if (nachgefuehrt !== seite) setSeite(nachgefuehrt);
   const ansicht = seitenAnsicht(nachgefuehrt, namen.length);
-  const levelNamen = uebung.level.map((l) => l.name);
+  const levelNamen = uebung.level;
   // „Los geht's“ closes the names page, which holds the focus: it goes to the round (unless the round took it already).
   const rundeRef = useRef<HTMLDivElement>(null);
   const warNamen = useRef(ansicht.namen);

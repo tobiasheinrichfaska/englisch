@@ -4,7 +4,7 @@ import { uebernehmen, eintragPruefen, einfuegen, type Eintrag, type Gespeichert 
 import { zuPhase, type Phase, type SchreibSeite } from '../../logic/schreiben/seite';
 import { sprecher } from '../../logic/uebungen/runde';
 import type { SchreibLevel, Token } from '../../logic/uebungen/typen';
-import { LevelWahl } from '../uebungen/LevelWahl';
+import { LevelWahl, type LevelName } from '../uebungen/LevelWahl';
 import { useSchrittSperre } from '../uebungen/entprellen';
 import { useFokusBei, useNachObenBei } from '../uebungen/fokus';
 import { FARBE, GLOSSE, NUR_VORLESEN, ZIEL, hauptknopf, klein, knopf, kopfknopf } from '../uebungen/stil';
@@ -77,7 +77,7 @@ export function SchreibRunde({
 }: {
   level: SchreibLevel;
   levelNr: number;
-  levelNamen: readonly string[];
+  levelNamen: readonly LevelName[];
   onLevel: (nr: number) => void;
   namen: readonly string[];
   onNamen: () => void;

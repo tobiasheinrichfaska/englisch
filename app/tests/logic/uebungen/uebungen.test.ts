@@ -483,3 +483,21 @@ describe('Gespräche: ein geführter Dialog, das Gegenüber bekommt auch wieder 
   });
 });
 
+
+describe('Level names with English parts', () => {
+  const geladen = datenLesen(roh);
+  const alle = geladen.bereiche.flatMap((b) => b.uebungen.flatMap((u) => u.level));
+  it('the parts joined are the name, and a story or conversation is named in English', () => {
+    for (const l of alle) if (l.nameTeile) expect(l.nameTeile.map((t) => t.t).join('')).toBe(l.name);
+    const bobo = alle.find((l) => l.name === 'Where is Bobo? – mit 2 Entscheidungen');
+    expect(bobo?.nameTeile).toEqual([{ t: 'Where is Bobo?', en: true }, { t: ' – mit 2 Entscheidungen' }]);
+    expect(alle.find((l) => l.name === 'Hello!')?.nameTeile).toEqual([{ t: 'Hello!', en: true }]);
+  });
+  it('parts that do not give the name are refused', () => {
+    const kaputt = structuredClone(roh) as typeof roh;
+    const erstes = kaputt.bereiche[0]?.uebungen[0]?.level[0] as { nameTeile?: unknown } | undefined;
+    if (!erstes) throw new Error('kein Level');
+    erstes.nameTeile = [{ t: 'anders', en: true }];
+    expect(() => datenLesen(kaputt)).toThrow(/nameTeile/);
+  });
+});

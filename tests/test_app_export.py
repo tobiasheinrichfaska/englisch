@@ -6,7 +6,7 @@ from functools import cache
 import pytest
 
 from build import APP_MENU, load_app_inhalte, load_documents, load_geschichten, load_vocab_store
-from src.logic.app_export import (antwort_bild, nah_fehler, ALLEIN_GESPROCHEN, RECHENARTEN, app_daten, dialogkarte, gespraech_daten, schreib_daten, erklaerkarte, geschichte_daten, level_zeilen,
+from src.logic.app_export import (name_teile, antwort_bild, nah_fehler, ALLEIN_GESPROCHEN, RECHENARTEN, app_daten, dialogkarte, gespraech_daten, schreib_daten, erklaerkarte, geschichte_daten, level_zeilen,
                                   dreistufenwoerter, preis_sprechen, preisaufgaben, rechenaufgaben, rechenkarte, satz_text, satzzeile, sprech_text, sprechtexte, validate_menu, verbkarte,
                                   verboten_anzahl, vokabelkarte, wort_text, zahlwort, zeitformenkarte)
 
@@ -64,7 +64,7 @@ def test_reading_exercise_one_card_per_line_with_picture_and_what_to_read():
     uebung = erste(menu_mit(lesen("g", "feelings")))
     assert set(uebung) == {"id", "name", "level"}
     level = uebung["level"][0]
-    assert set(level) == {"name", "verb", "art", "titel", "karten"}
+    assert set(level) == {"name", "nameTeile", "verb", "art", "titel", "karten"}
     assert level["verb"] == "liest" and level["art"] == "karten"
     assert level["karten"][0] == {"bild": "😊", "zeilen": [{"sprechen": "I am happy.", "tokens": [
         {"en": "I", "de": "Ich", "wort": "I"},
@@ -1355,3 +1355,33 @@ def test_three_period_group_needs_the_second_and_third_word_to_differ_too():
     assert any("no three words" in m for m in meldungen({"emoji": "🍌"}, {"emoji": "🍌"}))
     assert any("no three words" in m for m in meldungen({"emoji": "🍌", "nah": ["s"]}, {"emoji": "🍇", "nah": ["s"]}))
     assert not any("no three words" in m for m in meldungen({"emoji": "🍌"}, {"emoji": "🍇"}))
+
+
+# English parts of a level name carry lang="en" in the app: the data says which ones (never a guess from " – ").
+def test_name_teile_marks_english_parts_in_braces():
+    assert name_teile("{Where is Bobo?} – mit 2 Entscheidungen") == (
+        "Where is Bobo? – mit 2 Entscheidungen",
+        [{"t": "Where is Bobo?", "en": True}, {"t": " – mit 2 Entscheidungen"}])
+    assert name_teile("{Present} gegeben – {Past} und {Future}")[1][-1] == {"t": "Future", "en": True}
+    assert name_teile("Zahlen 1 bis 5") == ("Zahlen 1 bis 5", [])
+
+
+def test_level_names_of_stories_and_conversations_are_english_parts():
+    for uebung in ("geschichten", "gespraeche"):
+        for level in next(u for b in daten()["bereiche"]
+                          for u in b["uebungen"] if u["id"] == uebung)["level"]:
+            assert level["nameTeile"][0] == {"t": level["nameTeile"][0]["t"], "en": True}
+            assert "".join(t["t"] for t in level["nameTeile"]) == level["name"]
+
+
+def test_mixed_level_name_splits_english_title_from_german_suffix():
+    stufen = next(u for b in daten()["bereiche"]
+                  for u in b["uebungen"] if u["id"] == "geschichten")["level"]
+    bobo = next(l for l in stufen if l["name"].startswith("Where is Bobo?"))
+    assert bobo["name"] == "Where is Bobo? – mit 2 Entscheidungen"
+    assert bobo["nameTeile"] == [{"t": "Where is Bobo?", "en": True}, {"t": " – mit 2 Entscheidungen"}]
+
+
+def test_level_name_with_unclosed_brace_is_refused():
+    menu = menu_mit({**lesen(), "level": [{"quelle": "day-at-the-zoo", "name": "{Zoo – kaputt"}]})
+    assert any("braces" in f for f in validate_menu(menu, DOCS))
