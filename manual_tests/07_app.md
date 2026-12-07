@@ -518,8 +518,8 @@
    Danach: VoiceOver bleibt auf der Namensseite und springt nicht zum Seitenanfang.
 6. **Nur mit VoiceOver:** Schritt 3 wiederholen (falsche Zahl doppeltippen).
    Danach: VoiceOver bleibt in der Aufgabe. **Nicht offensichtlich:** Ohne Rettung des Fokus liest VoiceOver nach dem Sperren des Knopfes plötzlich den Seitenanfang.
-7. Mit der externen Tastatur in einer Übung mit mehreren Seiten (z. B. eine Geschichte) mit Tab zu **„Weiter“** gehen und drücken.
-   Danach: Die nächste Seite erscheint, der Fokus bleibt **innerhalb** der Übung (sichtbarer Fokusrahmen, z. B. auf der neuen Seite oder ihrer Überschrift), nicht am Seitenanfang. Die nächste Tab-Taste geht in der Übung weiter. Mit **„Zurück“** ebenso.
+7. Mit der externen Tastatur in einer Übung mit mehreren Seiten (z. B. eine Geschichte) mit Tab zu **„Weiter: … ▶“** (in der gemeinsamen Runde **„Weiter ▶“**) gehen und drücken.
+   Danach: Die nächste Seite erscheint, der Fokus bleibt **innerhalb** der Übung (sichtbarer Fokusrahmen, z. B. auf der neuen Seite oder ihrer Überschrift), nicht am Seitenanfang. Die nächste Tab-Taste geht in der Übung weiter.
 8. In einer gemeinsamen Runde: Auf **einem** iPad bei der letzten Karte **„Fertig ✓“** drücken (Tastatur), das andere iPad ist noch nicht fertig.
    Danach: Auf dem iPad, das gerade fertig wurde, steht „Geschafft! 🎉“ und der Fokus liegt auf dieser Überschrift (die nächste Tab-Taste geht von dort weiter). Auf dem **anderen** iPad springt der Fokus **nicht** weg; er bleibt, wo er war.
 9. Das andere iPad drückt nun ebenfalls bei der letzten Karte **„Fertig ✓“**.
