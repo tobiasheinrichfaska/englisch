@@ -5,6 +5,7 @@ import { darfBlaettern, dranBei, istGastgeber, kinderAn, kinderDerAufgabe, leser
 import { tippWirkt, type FussLage } from '../../logic/fokus/tipp';
 import { rundenSchritte } from '../../logic/uebungen/runde';
 import type { RundenLevel } from '../../logic/uebungen/typen';
+import { unterRand } from '../../logic/stunde/passung';
 import { FARBE, hauptknopf, knopf } from '../uebungen/stil';
 import { FOKUS_NIE } from '../fokusRettung';
 import { LeserWahl } from './LeserWahl';
@@ -90,7 +91,7 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
       data-testid="fuss"
       // fokusNachTipp puts the focus back once the host's state arrives; the global rescue would pick „Zurück“ early.
       data-fokus-eigen=""
-      style={{ outline: 'none', position: 'sticky', bottom: 0, zIndex: 1, background: '#fff', borderTop: `2px solid ${FARBE.rand}`, padding: '10px 0 16px', display: 'flex', flexDirection: 'column', gap: 10 }}
+      style={{ outline: 'none', position: 'sticky', bottom: 0, zIndex: 1, background: '#fff', borderTop: `2px solid ${FARBE.rand}`, padding: `10px 0 ${unterRand(16)}`, display: 'flex', flexDirection: 'column', gap: 10 }}
     >
       {gastgeber ? (
         <label data-testid="wer-dran" style={{ ...zeile, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>

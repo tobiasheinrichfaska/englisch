@@ -17,6 +17,8 @@ import {
 } from '../../logic/uebungen/runde';
 import type { Karte, RundenLevel, Token } from '../../logic/uebungen/typen';
 import { anhalten, vorlesen, vorlesenFehler, type VorlesErgebnis } from '../../io/vorlesen';
+import { scrollVerhalten } from '../../logic/uebungen/bewegung';
+import { useWenigBewegung } from '../navigation/farben';
 import { GespraechVerlauf } from './GespraechVerlauf';
 import { LevelWahl } from './LevelWahl';
 import { NeuAnfangen } from './NeuAnfangen';
@@ -128,9 +130,10 @@ export function Runde({
   const dranZeile = useRef<HTMLDivElement>(null);
   const gespraech = level.art === 'geschichte' && level.rollen !== undefined;
   const wurzel = useNachObenBei<HTMLDivElement>(index, gespraech);
+  const wenigBewegung = useWenigBewegung();
   useEffect(() => {
-    if (gespraech) dranZeile.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
-  }, [gespraech, index, wahlen]);
+    if (gespraech) dranZeile.current?.scrollIntoView?.({ block: 'nearest', behavior: scrollVerhalten(wenigBewegung) });
+  }, [gespraech, index, wahlen, wenigBewegung]);
   const abspielen = (text: string | undefined) => {
     if (!text) return;
     void vorlesen(text).then((r) => setMeldung(meldungZu(r, text)));

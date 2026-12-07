@@ -13,6 +13,8 @@ import { useNachObenBei } from '../uebungen/fokus';
 import { WahlKarte } from '../uebungen/WahlKarte';
 import { FARBE, ZIEL, hauptknopf, knopf, kopfknopf } from '../uebungen/stil';
 import { Fuss } from './Fuss';
+import { VersionHinweis } from './VersionHinweis';
+import { schrittFehlt, unterRand } from '../../logic/stunde/passung';
 import { endeDurchMeinenTipp } from './fussTipp';
 import { Steuerung } from './Steuerung';
 import { useStunde } from './stunde';
@@ -79,7 +81,8 @@ function Schritt({
     void (gastgeber && alle && !geheim ? fuerAlle(u.aufgabe, text) : vorlesen(text)).then((r) => setMeldung(meldungZu(r, text)));
   };
   const wort = (t: Token) => abspielen(t.wort);
-  if (!schritt) return null;
+  // Another app version on this iPad: no card to draw, so say so instead of leaving the page blank.
+  if (!schritt || schrittFehlt(schritte, u.karte)) return <VersionHinweis />;
   // Tabu: the guessers' iPads show nothing of the card — no word, no forbidden words, no picture.
   const verborgen = kartenVerborgen(level, meinZug, gastgeber);
   const zuhoeren = u.zuhoeren && !meinZug && !gastgeber && !u.vorgelesen && !offen && !verborgen;
@@ -185,11 +188,13 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
   const getrennte = verbunden.filter((v) => v.getrennt).map((v) => v.name);
   const nochmal = (level: number) => starten(u.id, level, u.zuhoeren, u.reihe, { modus: u.modus, ersetzt: u.aufgabe });
   const offen = u.modus === 'schnappen' && !leser;
+  // The sticky bottom bar (Fuss) carries the safe-area padding itself; without it the page does.
+  const mitFuss = !!level && !fertig;
 
   return (
     <main
       ref={wurzel}
-      style={{ position: 'fixed', inset: 0, overflowY: 'auto', background: '#fff', color: FARBE.text, fontFamily: 'system-ui, sans-serif', padding: '16px 16px 0', boxSizing: 'border-box' }}
+      style={{ position: 'fixed', inset: 0, overflowY: 'auto', background: '#fff', color: FARBE.text, fontFamily: 'system-ui, sans-serif', padding: `16px 16px ${mitFuss ? 0 : unterRand(16)}`, boxSizing: 'border-box' }}
     >
       <div style={{ maxWidth: 820, margin: '0 auto', minHeight: '100%', display: 'flex', flexDirection: 'column', gap: 18 }}>
         {gastgeber && (
@@ -239,9 +244,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
           </p>
         )}
         {!level ? (
-          <p role="alert" style={{ color: FARBE.fehler, fontSize: 20 }}>
-            Diese Übung gibt es auf diesem Gerät nicht – bitte die Seite neu laden.
-          </p>
+          <VersionHinweis text="Diese Übung gibt es auf diesem Gerät nicht – bitte die Seite neu laden." />
         ) : fertig ? (
           <>
             <Geschafft letzteKarte={u.karten - 1} />

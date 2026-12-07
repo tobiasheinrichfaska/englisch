@@ -16,6 +16,7 @@ import { AmGeraet, GeraeteUndKinder } from '../stunde/GeraeteUndKinder';
 import { UebungFuerAlle } from '../stunde/UebungFuerAlle';
 import { useStunde, type Verbunden } from '../stunde/stunde';
 import { useWiederaufnahme } from '../stunde/wiederaufnahme';
+import { unterRand } from '../../logic/stunde/passung';
 import { FARBE, hauptknopf, klein, knopf, ZIEL } from '../uebungen/stil';
 
 /** The line of a „details“ opener: a 44 px tap target (24 px line + 2 × 10 px). */
@@ -809,7 +810,7 @@ export function NetzSeite({
         background: '#fff',
         color: FARBE.text,
         fontFamily: 'system-ui, sans-serif',
-        padding: '16px 16px 40px',
+        padding: `16px 16px ${unterRand(40)}`,
         boxSizing: 'border-box',
       }}
     >
