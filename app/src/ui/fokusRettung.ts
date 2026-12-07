@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { fokusEntscheid, FRIST_MS, naechsteFreie } from '../logic/fokus/rettung';
+import { fokusEntscheid, FRIST_MS, naechsteFreie, neuFreigegeben } from '../logic/fokus/rettung';
 
 /** Attribute of an area of a page that takes the focus when a pressed button disappears (give it a label). */
 export const FOKUS_BEREICH = 'data-fokus-bereich';
@@ -13,6 +13,10 @@ interface Beobachtung {
   readonly knopf: HTMLElement;
   /** The button's ancestors at the time of the press: the button itself may be gone from the page later. */
   readonly kette: readonly HTMLElement[];
+  /** The controls of each ancestor as they were at the press, in document order: a vanished button keeps its place. */
+  readonly ebenen: ReadonlyMap<HTMLElement, readonly HTMLElement[]>;
+  /** The controls after the pressed one at the press (document order): whether each could be used then. */
+  readonly danach: ReadonlyMap<HTMLElement, boolean>;
   readonly start: number;
 }
 
@@ -35,20 +39,43 @@ function bereichVon(b: Beobachtung): HTMLElement | undefined {
   );
 }
 
+const GRUPPE = '[role="group"], [role="radiogroup"], [role="list"], ol, ul';
+
+const sichtbar = (e: HTMLElement) => e.isConnected && e.getClientRects().length > 0;
+
+/** Controls of a container in document order (visible ones only). */
+function steuerungen(wurzel: ParentNode) {
+  return [...wurzel.querySelectorAll<HTMLElement>(STEUERUNG)].filter((e) => e.getClientRects().length > 0);
+}
+
 /**
- * The control that should take the focus from the pressed one: the next enabled one in the same group (the
- * button's parent, then at most two levels up, up to the first role=group), else undefined (the area takes it).
+ * The control that should take the focus from the pressed one. One rule for button gone and button disabled:
+ *  1. a control after it that could not be used at the press and can now („Weiter“ after the right answer), in
+ *     the area (one before it that woke up, like „◀ Zurück“ on the next step, is a side effect, not the way on);
+ *  2. the next usable control after the pressed one in its group (the button's parent, then at most two levels
+ *     up, up to the area or the first role=group), the group as it stood at the press so a vanished button
+ *     still has its place;
+ *  3. only in a group of equal choices or a list (picture or number choices, the names' „✕“): the nearest usable
+ *     one before it. Elsewhere controls before it are other actions (header, „◀ Zurück“) and never take it;
+ *  4. else undefined: the area takes it.
  */
 function nachbarVon(b: Beobachtung, bereich: HTMLElement | undefined): HTMLElement | undefined {
+  const jetzt = steuerungen(bereich ?? document);
+  const neu = neuFreigegeben(
+    jetzt.map((e) => b.danach.get(e)),
+    jetzt.map((e) => !gesperrt(e)),
+  );
+  if (neu !== undefined) return jetzt[neu];
   let stufe = 0;
   for (const vorfahr of b.kette) {
     if (!vorfahr.isConnected) continue;
     if (vorfahr === bereich || stufe++ > 2) break;
-    const alle = [...vorfahr.querySelectorAll<HTMLElement>(STEUERUNG)].filter((e) => e.getClientRects().length > 0);
+    const alle = b.ebenen.get(vorfahr);
+    if (!alle) break;
     const i = naechsteFreie(
-      alle.map((e) => !gesperrt(e)),
+      alle.map((e) => sichtbar(e) && !gesperrt(e)),
       alle.indexOf(b.knopf),
-      b.knopf.isConnected, // it stayed and turned disabled: never step back onto the control before it
+      vorfahr.matches(GRUPPE),
     );
     if (i !== undefined) return alle[i];
     if (vorfahr.getAttribute('role') === 'group') break;
@@ -73,7 +100,14 @@ export function useFokusRettung() {
       laufend?.();
       const kette: HTMLElement[] = [];
       for (let p = ziel.parentElement; p; p = p.parentElement) kette.push(p);
-      const b: Beobachtung = { knopf: ziel, kette, start: performance.now() };
+      const ebenen = new Map<HTMLElement, readonly HTMLElement[]>();
+      for (const vorfahr of kette.slice(0, 8)) {
+        ebenen.set(vorfahr, steuerungen(vorfahr));
+        if (vorfahr.hasAttribute(FOKUS_BEREICH)) break;
+      }
+      const alle = steuerungen(document);
+      const danach = new Map(alle.slice(alle.indexOf(ziel) + 1).map((e) => [e, !gesperrt(e)] as const));
+      const b: Beobachtung = { knopf: ziel, kette, ebenen, danach, start: performance.now() };
       let timer: number | undefined;
       const beobachter = new MutationObserver(() => planen());
       const beenden = () => {

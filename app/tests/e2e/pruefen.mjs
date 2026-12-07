@@ -170,6 +170,16 @@ async function uebungen(engine, pruefe) {
     const aktiv = await page.evaluate(() => `${document.activeElement?.tagName}|${document.activeElement?.textContent ?? ''}`);
     pruefe(titel, aktiv.startsWith(`${tag}|`) && !aktiv.startsWith('BODY|'), `Fokus: ${aktiv}`);
   };
+  // The exact control that holds the focus: tag|accessible name (aria-label, else text). A round's area is its DIV.
+  const fokusZeichen = () =>
+    page.evaluate(() => {
+      const a = document.activeElement;
+      return `${a?.tagName}|${(a?.getAttribute('aria-label') ?? a?.textContent ?? '').trim().slice(0, 60)}`;
+    });
+  const fokusGenau = async (titel, soll) => {
+    const ist = await fokusZeichen();
+    pruefe(titel, ist === soll, `Fokus: ${ist}, erwartet: ${soll}`);
+  };
   const ohneUeberlauf = async (titel) =>
     pruefe(titel, await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth && document.body.scrollWidth <= window.innerWidth));
 
@@ -238,11 +248,14 @@ async function uebungen(engine, pruefe) {
     await k.press('Enter');
     await page.waitForTimeout(300);
   };
-  await entfernen('Zora');
-  await fokusAuf('Namen: nach „Zora entfernen“ liegt der Fokus auf einem Knopf der Seite, nicht auf body', 'BUTTON');
+  // Max, Moritz, Zora: a name from the middle goes, the focus takes the NEXT name's „✕“ (the pressed button is gone,
+  // so its place is remembered), then the last name goes: the one before it; the last of all: the names page.
   await entfernen('Moritz');
+  await fokusGenau('Namen: nach „Moritz entfernen“ liegt der Fokus auf „Zora entfernen“', 'BUTTON|Zora entfernen');
+  await entfernen('Zora');
+  await fokusGenau('Namen: nach „Zora entfernen“ (letzter Name der Liste) liegt der Fokus auf „Max entfernen“', 'BUTTON|Max entfernen');
   await entfernen('Max');
-  await fokusAuf('Namen: nach dem Entfernen des letzten Namens liegt der Fokus auf der Namen-Seite, nicht auf body', 'DIV');
+  await fokusGenau('Namen: nach dem Entfernen des letzten Namens liegt der Fokus auf der Namen-Seite', 'DIV|Wer macht mit?');
   for (const name of ['Max', 'Moritz']) {
     await page.getByLabel('Name').fill(name);
     await page.getByRole('button', { name: 'Dazu' }).click();
@@ -687,6 +700,7 @@ async function uebungen(engine, pruefe) {
   await level(1);
   await losTaste();
   await fokusNichtBody('Fokus: Runde „Los ▶“ (Geschichten)');
+  await fokusGenau('Fokus: „Los ▶“ (Geschichten) – der Knopf ist weg, der Fokus liegt auf der Runde, nicht auf „Level 1“', 'DIV|Geschichten');
   await tippe(page.getByRole('button', { name: /^Weiter/ }));
   await tippe(page.getByRole('button', { name: /^◀ Zurück/ }));
   await fokusNichtBody('Fokus: „◀ Zurück“ zum ersten Schritt (Knopf gesperrt)');
@@ -696,18 +710,23 @@ async function uebungen(engine, pruefe) {
   await level(1);
   await losTaste();
   await fokusNichtBody('Fokus: „Los ▶“ (Gefühle)');
+  await fokusGenau('Fokus: „Los ▶“ (Gefühle) – der Fokus liegt auf der Runde, nicht auf „Level 1“', 'DIV|Gefühle');
   await tippe(page.getByRole('button', { name: 'Aufdecken', exact: true }));
   await fokusNichtBody('Fokus: „Aufdecken“ (alles) verschwindet');
+  const nachAufdecken = await fokusZeichen();
+  pruefe('Fokus: „Aufdecken“ (alles) – der Fokus liegt auf „Weiter“ der Karte, nicht auf „Level 1“', /^BUTTON\|(Weiter: .* ▶|Fertig ✓)$/.test(nachAufdecken), `Fokus: ${nachAufdecken}`);
   await zurueck();
 
   await oeffne('Gespräche · Sprechen');
   await losTaste();
   await fokusNichtBody('Fokus: „Los ▶“ (Gespräche)');
+  await fokusGenau('Fokus: „Los ▶“ (Gespräche) – der Fokus liegt auf der Runde, nicht auf „Level 1“', 'DIV|Gespräche');
   // „Weiter: X ▶“ turns into the disabled „Erst wählen“ on a choice step: the focus must not fall back onto „◀ Zurück“.
   await page.getByRole('button', { name: /^A sagen$/ }).first().click();
   await tippe(page.getByRole('button', { name: /^Weiter: .* ▶$/ }));
   const nachWeiter = await page.evaluate(() => `${document.activeElement?.tagName}|${(document.activeElement?.textContent ?? '').slice(0, 30)}`);
   pruefe('Fokus: „Weiter“ → „Erst wählen“ schickt den Fokus nicht auf „◀ Zurück“', nachWeiter !== 'BUTTON|◀ Zurück' && !nachWeiter.startsWith('BODY|'), `Fokus: ${nachWeiter}`);
+  await fokusGenau('Fokus: „Weiter“ → „Erst wählen“ – der Fokus liegt auf der Runde (kein Knopf davor, keiner danach)', 'DIV|Gespräche');
   const textZeigen = page.getByRole('button', { name: 'Text zeigen', exact: true });
   for (let i = 0; i < 5 && (await textZeigen.count()) === 0; i += 1) await tippe(page.getByRole('button', { name: /^Weiter/ }));
   if ((await textZeigen.count()) > 0) {
@@ -729,6 +748,7 @@ async function uebungen(engine, pruefe) {
   await level(1);
   await losTaste();
   await fokusNichtBody('Fokus: „Los ▶“ (Preise)');
+  await fokusGenau('Fokus: „Los ▶“ (Preise) – der Fokus liegt auf der Runde', 'DIV|Zahlen und Preise');
   await tippe(page.getByRole('button', { name: '1 Pfund Münze' }));
   await tippe(page.getByRole('button', { name: /wieder wegnehmen$/ }).first());
   await fokusNichtBody('Fokus: eine Münze vom Tablett genommen (Knopf weg)');
@@ -759,6 +779,69 @@ async function uebungen(engine, pruefe) {
     if (falscheGedrueckt === 0) await zurueck();
   }
   pruefe('Fokus: mindestens eine falsche Zahl wurde gedrückt', falscheGedrueckt > 0);
+  await zurueck();
+
+  // A choice group (numbers, pictures), pressed with Enter: the LAST choice first, then the first enabled one until the
+  // right one is hit. After a wrong choice the focus takes the next enabled choice after it, else the nearest one before
+  // it (also when the wrong one was the last of the group); after the right one it takes the newly enabled „Weiter“.
+  // Rounds are repeated until the last choice was wrong at least once (the right one is not known beforehand).
+  const wahlGruppe = async (titel, gruppe, neueRunde) => {
+    let letzteFalsch = false;
+    let richtigGesehen = false;
+    for (let versuch = 0; versuch < 10 && !(letzteFalsch && richtigGesehen); versuch += 1) {
+      await neueRunde();
+      const wahl = page.getByRole('group', { name: gruppe }).getByRole('button');
+      for (let runde = 0; runde < 6; runde += 1) {
+        const frei = await wahl.evaluateAll((l) => l.map((e) => !e.disabled));
+        const k = runde === 0 ? frei.length - 1 : frei.indexOf(true);
+        if (k < 0) break;
+        await tippe(wahl.nth(k));
+        if (await page.getByText(/^Richtig! 🎉/).isVisible()) {
+          const z = await fokusZeichen();
+          pruefe(`${titel}: richtige Wahl ${k + 1} – der Fokus liegt auf „Weiter“`, /^BUTTON\|(Weiter: .* ▶|Fertig ✓)$/.test(z), `Fokus: ${z}`);
+          richtigGesehen = true;
+          break;
+        }
+        const rest = frei.map((f, i) => f && i !== k);
+        const danach = rest.indexOf(true, k + 1);
+        const soll = danach >= 0 ? danach : rest.lastIndexOf(true, k);
+        const ist = await page.evaluate((g) => {
+          const knoepfe = [...document.querySelectorAll(`[role="group"][aria-label="${g}"] button`)];
+          return knoepfe.indexOf(document.activeElement);
+        }, gruppe);
+        pruefe(`${titel}: falsche Wahl ${k + 1} – der Fokus liegt auf Wahl ${soll + 1}`, ist === soll, `Fokus auf Wahl ${ist + 1}`);
+        if (runde === 0) letzteFalsch = true;
+      }
+      await zurueck();
+    }
+    pruefe(`${titel}: die letzte Wahl war einmal falsch`, letzteFalsch);
+    pruefe(`${titel}: die richtige Wahl wurde einmal gedrückt`, richtigGesehen);
+  };
+  await wahlGruppe('Fokus Zahlen', 'Zahlen zur Wahl', async () => {
+    await oeffne('Zahlen und Preise · Rechnen');
+    await levelKnopf('Level 1').catch(() => undefined);
+    await level(5);
+    await losTaste();
+  });
+  await wahlGruppe('Fokus Bilder', 'Bilder zur Wahl', async () => {
+    await oeffne('Wörter in drei Schritten · Vokabeln');
+    await level(1);
+    await losTaste();
+    for (let i = 0; i < 3; i += 1) await tippe(page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }));
+  });
+
+  // „Prüfen“ with Enter: a wrong amount keeps the focus on „Prüfen“; the right one disables it and the focus takes „Weiter“.
+  await oeffne('Zahlen und Preise · Rechnen');
+  await level(1);
+  await losTaste();
+  for (let i = 0; i < 11 && !(await page.getByText(/^Richtig! 🎉/).isVisible()); i += 1) {
+    await tippe(page.getByRole('button', { name: '1 Pfund Münze' }));
+    await tippe(page.getByRole('button', { name: 'Prüfen' }));
+    if (await page.getByText(/^Richtig! 🎉/).isVisible()) {
+      const z = await fokusZeichen();
+      pruefe('Fokus: „Prüfen“ mit dem richtigen Betrag – der Fokus liegt auf „Weiter“', /^BUTTON\|(Weiter: .* ▶|Fertig ✓)$/.test(z), `Fokus: ${z}`);
+    } else await fokusGenau('Fokus: „Prüfen“ mit falschem Betrag – der Fokus bleibt auf „Prüfen“', 'BUTTON|Prüfen');
+  }
   await zurueck();
 
   await oeffne('Wörter in drei Schritten · Vokabeln');

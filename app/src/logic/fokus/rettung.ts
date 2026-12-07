@@ -31,14 +31,25 @@ export function fokusEntscheid(l: FokusLage): FokusEntscheid {
 
 /**
  * Which control of a group takes the focus when the pressed one is gone or disabled. `frei[i]` says whether the
- * i-th control (document order) can take it; `pos` is where the pressed one sat (-1 when it is gone from the
- * page). The next free control after it wins, else the nearest free one before it; undefined when none is free.
- * `nurDanach`: the pressed control stays in place (it only turned disabled, e.g. „Weiter“ → „Erst wählen“), so
- * going back to a control before it would land on a different action (usually „◀ Zurück“): only later ones count.
+ * i-th control (document order, as at the press) can take it now; `pos` is where the pressed one sat. The next
+ * free control after it wins. A control before it counts only when `rueckwaerts` (a group of equal choices or a
+ * list: the nearest free one before it); elsewhere the controls before the pressed one are other actions
+ * (a header's „Level 1“, „◀ Zurück“), and landing there would trigger them by the next Enter. Undefined: the
+ * area of the page takes the focus.
  */
-export function naechsteFreie(frei: readonly boolean[], pos: number, nurDanach = false): number | undefined {
+export function naechsteFreie(frei: readonly boolean[], pos: number, rueckwaerts: boolean): number | undefined {
   for (let i = Math.max(pos + 1, 0); i < frei.length; i++) if (frei[i]) return i;
-  if (nurDanach) return undefined;
+  if (!rueckwaerts) return undefined;
   for (let i = Math.min(pos, frei.length) - 1; i >= 0; i--) if (frei[i]) return i;
+  return undefined;
+}
+
+/**
+ * A control that could not be used at the press and can now („Weiter“ after the right answer): it is what the
+ * person wants next, so it comes before any neighbour. `vorher[i]` is undefined for a control that did not exist
+ * at the press (new content never counts). Returns the first such index.
+ */
+export function neuFreigegeben(vorher: readonly (boolean | undefined)[], jetzt: readonly boolean[]): number | undefined {
+  for (let i = 0; i < jetzt.length; i++) if (vorher[i] === false && jetzt[i]) return i;
   return undefined;
 }
