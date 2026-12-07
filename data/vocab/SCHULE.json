@@ -19,7 +19,7 @@
     {"emoji": "🎧", "en": "headphones", "de": "Kopfhörer", "find": ["headphones"]},
     {"emoji": "🗺️", "en": "map", "de": "Landkarte", "find": ["map"]},
     {"emoji": "🧮", "en": "maths", "de": "Mathe", "nah": ["zahl"], "find": ["maths"]},
-    {"emoji": "🎨", "en": "art", "de": "Kunst", "find": ["art"]},
+    {"emoji": "🎨", "en": "art", "de": "Kunst", "nah": ["kunst"], "find": ["art"]},
     {"emoji": "🎵", "en": "music", "de": "Musik", "nah": ["singen"], "find": ["music"]},
     {"emoji": "🤸", "en": "sport", "de": "Sport", "find": ["sport"]},
     {"emoji": "📝", "en": "homework", "de": "Hausaufgaben", "find": ["homework"]},
@@ -40,7 +40,7 @@
     {"emoji": "🤔", "en": "think", "de": "denken", "find": ["think"]},
     {"emoji": "🤫", "en": "quiet", "de": "leise", "find": ["quiet"]},
     {"emoji": "🔁", "en": "repeat", "de": "wiederholen", "find": ["repeat"]},
-    {"emoji": "🖍️", "en": "draw", "de": "zeichnen", "nah": ["stift"], "find": ["draw"]},
+    {"emoji": "🖍️", "en": "draw", "de": "zeichnen", "nah": ["stift", "kunst"], "find": ["draw"]},
     {"emoji": "🚌", "en": "bus", "de": "Bus", "find": ["bus"]},
     {"emoji": "🗑️", "en": "bin", "de": "Mülleimer", "find": ["bin"]},
     {"emoji": "📁", "en": "folder", "de": "Ordner", "find": ["folder"]}

@@ -188506,7 +188506,10 @@
          "en": "art",
          "de": "Kunst",
          "bild": "🎨",
-         "sprechen": "art"
+         "sprechen": "art",
+         "nah": [
+          "kunst"
+         ]
         },
         {
          "en": "music",
@@ -188650,7 +188653,8 @@
          "bild": "🖍️",
          "sprechen": "draw",
          "nah": [
-          "stift"
+          "stift",
+          "kunst"
          ]
         },
         {
@@ -188895,14 +188899,18 @@
          "bild": "🛌",
          "sprechen": "sleep",
          "nah": [
-          "schlafen"
+          "schlafen",
+          "nacht"
          ]
         },
         {
          "en": "night",
          "de": "Nacht",
          "bild": "🌙",
-         "sprechen": "night"
+         "sprechen": "night",
+         "nah": [
+          "nacht"
+         ]
         },
         {
          "en": "child",
@@ -189218,19 +189226,28 @@
          "en": "party",
          "de": "Party",
          "bild": "🎉",
-         "sprechen": "party"
+         "sprechen": "party",
+         "nah": [
+          "feier"
+         ]
         },
         {
          "en": "birthday",
          "de": "Geburtstag",
          "bild": "🎂",
-         "sprechen": "birthday"
+         "sprechen": "birthday",
+         "nah": [
+          "feier"
+         ]
         },
         {
          "en": "present",
          "de": "Geschenk",
          "bild": "🎁",
-         "sprechen": "present"
+         "sprechen": "present",
+         "nah": [
+          "feier"
+         ]
         },
         {
          "en": "weather",
@@ -189365,7 +189382,8 @@
          "bild": "🖌️",
          "sprechen": "paint",
          "nah": [
-          "stift"
+          "stift",
+          "kunst"
          ]
         },
         {
@@ -189794,7 +189812,10 @@
          "en": "art",
          "de": "Kunst",
          "bild": "🎨",
-         "sprechen": "art"
+         "sprechen": "art",
+         "nah": [
+          "kunst"
+         ]
         },
         {
          "en": "music",
@@ -189938,7 +189959,8 @@
          "bild": "🖍️",
          "sprechen": "draw",
          "nah": [
-          "stift"
+          "stift",
+          "kunst"
          ]
         },
         {
@@ -190175,14 +190197,18 @@
          "bild": "🛌",
          "sprechen": "sleep",
          "nah": [
-          "schlafen"
+          "schlafen",
+          "nacht"
          ]
         },
         {
          "en": "night",
          "de": "Nacht",
          "bild": "🌙",
-         "sprechen": "night"
+         "sprechen": "night",
+         "nah": [
+          "nacht"
+         ]
         },
         {
          "en": "child",
@@ -190482,19 +190508,28 @@
          "en": "party",
          "de": "Party",
          "bild": "🎉",
-         "sprechen": "party"
+         "sprechen": "party",
+         "nah": [
+          "feier"
+         ]
         },
         {
          "en": "birthday",
          "de": "Geburtstag",
          "bild": "🎂",
-         "sprechen": "birthday"
+         "sprechen": "birthday",
+         "nah": [
+          "feier"
+         ]
         },
         {
          "en": "present",
          "de": "Geschenk",
          "bild": "🎁",
-         "sprechen": "present"
+         "sprechen": "present",
+         "nah": [
+          "feier"
+         ]
         },
         {
          "en": "weather",
@@ -190629,7 +190664,8 @@
          "bild": "🖌️",
          "sprechen": "paint",
          "nah": [
-          "stift"
+          "stift",
+          "kunst"
          ]
         },
         {
