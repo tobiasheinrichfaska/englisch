@@ -446,7 +446,8 @@ export function ReibNavi({
             <circle
               cx={cx}
               cy={untenY}
-              r={Math.max(16, rUnten * 0.14)}
+              // at least a 44 px target (r 22); the hub (innenUnten >= 37 px) still holds it
+              r={Math.max(22, rUnten * 0.14)}
               fill={f.grund}
               opacity={0.9}
             />
