@@ -82,20 +82,21 @@ export function geraetWeg(stand: Stand, geraetId: string): Ergebnis {
 
 /**
  * The next child id: one more than any id the lesson knows — also those a task still names after the child
- * was taken out, so a new child never takes over another's turns.
+ * was taken out, so a new child never takes over another's turns. `auch` names further ids to count
+ * (children taken out earlier in the same change).
  */
-export function neueKindId(stand: Stand): string {
-  const ids = [...stand.kinder.map((k) => k.id), ...stand.aufgaben.flatMap((u) => [...u.reihe, ...Object.values(u.vergeben)])];
+export function neueKindId(stand: Stand, auch: readonly string[] = []): string {
+  const ids = [...auch, ...stand.kinder.map((k) => k.id), ...stand.aufgaben.flatMap((u) => [...u.reihe, ...Object.values(u.vergeben)])];
   return `k${Math.max(0, ...ids.map((id) => Number(id.slice(1)))) + 1}`;
 }
 
 /** A new child at the end of the list; with `anGeraet` it sits there at once (never at the teacher's device). */
-export function kindNeu(stand: Stand, name: string, anGeraet?: string): Ergebnis {
+export function kindNeu(stand: Stand, name: string, anGeraet?: string, auch: readonly string[] = []): Ergebnis {
   const k = kindName(stand.kinder, name);
   if (!k.ok) return k;
   const grund = anGeraet === undefined ? undefined : kinderGeraet(stand, anGeraet);
   if (grund) return nein(grund);
-  const id = neueKindId(stand);
+  const id = neueKindId(stand, auch);
   return ja(
     geaendert(stand, {
       kinder: [...stand.kinder, { id, name: k.name }],
@@ -203,6 +204,8 @@ export function namenAmGeraet(stand: Stand, geraetId: string, namen: readonly st
   const geraet = geraetMitId(stand, geraetId);
   if (!geraet) return nein(UNBEKANNTES_GERAET);
   const gewollt = namen.map(normal);
+  // Ids of the children before any leaver goes: a new child never takes the id of a child that left in this call.
+  const vorher = stand.kinder.map((k) => k.id);
   // The leavers go first: a leaver in no task leaves the lesson before new names are added, so a swap in a
   // full lesson (one name for one) fits; one in a task stays in the lesson, without a device, and keeps counting.
   const gehen = kinderAn(stand, geraetId).filter((k) => !gewollt.some((n) => gleicherName(k.name, n)));
@@ -232,7 +235,7 @@ export function namenAmGeraet(stand: Stand, geraetId: string, namen: readonly st
     }
     const frei = gleich ? freierName(s, name, geraet) : name;
     if (frei === undefined) return nein(`Mehr als ${MAX_TEILNEHMER} Personen gehen nicht.`);
-    const r = kindNeu(s, frei, geraetId);
+    const r = kindNeu(s, frei, geraetId, vorher);
     if (!r.ok) return r;
     s = r.stand;
     const neu = s.kinder.at(-1);
