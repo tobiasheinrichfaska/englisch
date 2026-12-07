@@ -7,6 +7,21 @@ import type { GeschichtsLevel, Karte, KartenLevel, KartenZeile, Rolle, RundenLev
 
 export const MAX_NAME = 20;
 export const MAX_TEILNEHMER = 30;
+export const FALSCHE_ZEICHEN = 'Im Namen stehen Zeichen, die nicht gehen.';
+
+/**
+ * Characters that must not be in a name: control characters, lone surrogates, format characters (zero-width,
+ * bidi controls, soft hyphen, …) and blank-looking fillers. Kept: the zero-width joiner U+200D, the variation
+ * selector U+FE0F and the tag characters U+E0020–E007F, which emoji sequences (family, flags) are made of.
+ */
+export const UNSICHTBAR = /[\p{Cc}\p{Cs}\u2800\u115F\u1160\u3164\uFFA0]|(?!\u200D|[\u{E0020}-\u{E007F}])\p{Cf}/u;
+const NUR_ZUSATZ = /\u200D|\uFE0F|[\u{E0020}-\u{E007F}]/gu;
+
+/** A name usable at all: nothing invisible, and something to see besides emoji glue. */
+export const nameSauber = (name: string): boolean => !UNSICHTBAR.test(name) && name.replace(NUR_ZUSATZ, '').trim() !== '';
+
+/** The name by which two names count as the same: any case, without emoji glue that shows nothing by itself. */
+export const namenSchluessel = (name: string): string => name.replace(NUR_ZUSATZ, '').toLocaleLowerCase('de');
 
 export type NamenErgebnis =
   | { readonly ok: true; readonly namen: readonly string[] }
@@ -19,7 +34,8 @@ export function nameHinzufuegen(namen: readonly string[], eingabe: string): Name
   if ([...name].length > MAX_NAME) {
     return { ok: false, fehler: `Höchstens ${MAX_NAME} Zeichen – ein Vorname oder Spitzname reicht.` };
   }
-  if (namen.some((n) => n.toLocaleLowerCase('de') === name.toLocaleLowerCase('de'))) {
+  if (!nameSauber(name)) return { ok: false, fehler: FALSCHE_ZEICHEN };
+  if (namen.some((n) => namenSchluessel(n) === namenSchluessel(name))) {
     return { ok: false, fehler: `„${name}“ ist schon dabei.` };
   }
   if (namen.length >= MAX_TEILNEHMER) {

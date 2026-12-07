@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { aufgabeName, aufgabeVon, kinderAn, ohneGeraet, type Kind, type Stand } from '../../logic/stunde/stunde';
+import { useEffect, useState } from 'react';
+import { abgewaehltBereinigt, aufgabeName, aufgabeVon, kinderAn, ohneGeraet, type Kind, type Stand } from '../../logic/stunde/stunde';
 import { FARBE, ZIEL, hauptknopf, klein } from '../uebungen/stil';
 import { useStunde } from './stunde';
 
@@ -87,6 +87,12 @@ export function GeraeteUndKinder({ abgewaehlt, onAbgewaehlt }: { abgewaehlt: Rea
   const { sitzung, verbunden, anfragen, meldung } = useStunde();
   const [neu, setNeu] = useState<Readonly<Record<string, string>>>({});
   const stand = sitzung?.rolle === 'gastgeber' ? sitzung.stand : undefined;
+  // A child taken out leaves no mark behind: its id may be given to the next child.
+  useEffect(() => {
+    if (!stand) return;
+    const rest = abgewaehltBereinigt(stand, abgewaehlt);
+    if (rest !== abgewaehlt) onAbgewaehlt(rest);
+  }, [stand, abgewaehlt, onAbgewaehlt]);
   if (!stand) return null;
   const ipads = stand.geraete.slice(1);
   const ohne = ohneGeraet(stand);

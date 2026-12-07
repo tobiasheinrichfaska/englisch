@@ -1,0 +1,66 @@
+import { describe, expect, it } from 'vitest';
+import { abgewaehltBereinigt, kindNeu, kindWeg, stundeNeu } from '../../../src/logic/stunde/stunde';
+import { geraetDazu } from '../../../src/logic/stunde/geraete';
+import { istName } from '../../../src/logic/stunde/typen';
+import { nameHinzufuegen, namenLesen } from '../../../src/logic/uebungen/runde';
+import type { Stand } from '../../../src/logic/stunde/typen';
+
+const start = (): Stand => {
+  const r = stundeNeu({ id: 'g1', name: 'Lehrer' }, 'abc');
+  if (!r.ok) throw new Error(r.fehler);
+  const d = geraetDazu(r.stand, { id: 'g2', name: 'iPad 1' });
+  if (!d.ok) throw new Error(d.fehler);
+  return d.stand;
+};
+
+const UNSICHTBARE = ['​', '‎', '‮', '⁠', '­', '⠀', 'ㅤ'];
+
+describe('invisible and look-alike names', () => {
+  it.each(UNSICHTBARE)('refuses %j on every path', (z) => {
+    expect(nameHinzufuegen([], z).ok).toBe(false);
+    expect(nameHinzufuegen([], `M${z}ia`).ok).toBe(false);
+    expect(kindNeu(start(), `Mi${z}a`, 'g2').ok).toBe(false);
+    expect(istName(`Mi${z}a`)).toBe(false);
+    expect(namenLesen([z, `Mi${z}a`, 'Tom'])).toEqual(['Tom']);
+    expect(geraetDazu(start(), { id: 'g3', name: `P${z}ad` }).ok).toBe(false);
+  });
+
+  it('keeps emoji made with ZWJ, variation selector and tags', () => {
+    for (const e of ['👨‍👩‍👧', '❤️', '🏴󠁧󠁢󠁥󠁮󠁧󠁿', '🇩🇪', '👩🏽‍💻']) {
+      expect(nameHinzufuegen([], e).ok, e).toBe(true);
+      expect(istName(e), e).toBe(true);
+    }
+  });
+
+  it('refuses a name of emoji glue alone', () => {
+    expect(nameHinzufuegen([], '‍').ok).toBe(false);
+    expect(nameHinzufuegen([], '️').ok).toBe(false);
+  });
+
+  it('counts names that differ only by emoji glue as the same', () => {
+    expect(nameHinzufuegen(['Mia'], 'M‍ia').ok).toBe(false);
+    const s = kindNeu(start(), 'Mia', 'g2');
+    if (!s.ok) throw new Error(s.fehler);
+    expect(kindNeu(s.stand, 'M‍ia', 'g2').ok).toBe(false);
+  });
+});
+
+describe('ids of removed children', () => {
+  it('a mark of a removed child does not pass to the next child with the same id', () => {
+    let s = start();
+    for (const n of ['Anna', 'Ben', 'Mia']) {
+      const r = kindNeu(s, n, 'g2');
+      if (!r.ok) throw new Error(r.fehler);
+      s = r.stand;
+    }
+    const mia = s.kinder.at(-1)?.id ?? '';
+    const marke = new Set([mia]);
+    const w = kindWeg(s, mia);
+    if (!w.ok) throw new Error(w.fehler);
+    const t = kindNeu(w.stand, 'Tom', 'g2');
+    if (!t.ok) throw new Error(t.fehler);
+    expect(t.stand.kinder.at(-1)?.id).toBe(mia);
+    expect(abgewaehltBereinigt(w.stand, marke).size).toBe(0);
+    expect(abgewaehltBereinigt(s, marke)).toBe(marke);
+  });
+});
