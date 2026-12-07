@@ -1379,6 +1379,17 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   const gespeichert = await ipad2.evaluate(() => localStorage.getItem('englisch-namen'));
   pruefe('Das Lehrergerät benennt um: iPad 2 zeigt und speichert Tom, Ben', gespeichert === JSON.stringify(['Tom', 'Ben']), gespeichert ?? 'nichts');
 
+  // Ben has the highest child id and no task names him: untick, take out, add a new child — it gets the same id
+  // and must not inherit the „unticked“ mark.
+  await gastgeber.getByLabel('Ben macht mit', { exact: true }).uncheck();
+  await gastgeber.getByRole('button', { name: 'Ben aus der Stunde nehmen' }).click();
+  await gastgeber.getByLabel('Name von Ben', { exact: true }).waitFor({ state: 'detached', timeout: 5000 });
+  const neuesKind = gastgeber.getByLabel('Neues Kind an iPad 2', { exact: true });
+  await neuesKind.fill('Ben');
+  await neuesKind.press('Enter');
+  await gastgeber.getByLabel('Ben macht mit', { exact: true }).waitFor({ timeout: 5000 });
+  pruefe('Kind nach dem Abwählen herausgenommen: das nächste Kind mit derselben Kennung ist angehakt',
+    await gastgeber.getByLabel('Ben macht mit', { exact: true }).isChecked());
   await gastgeber.getByLabel('Lea macht mit', { exact: true }).uncheck();
   await gastgeber.getByLabel('Übung', { exact: true }).selectOption({ label: 'Lesen › Geschichten' });
   pruefe('„Erst zuhören“ beim Lesen voreingestellt', await gastgeber.getByLabel(/Erst zuhören/).isChecked());

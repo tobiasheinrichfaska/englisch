@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { abgewaehltBereinigt, kindNeu, kindWeg, stundeNeu } from '../../../src/logic/stunde/stunde';
 import { geraetDazu } from '../../../src/logic/stunde/geraete';
 import { istName } from '../../../src/logic/stunde/typen';
-import { nameHinzufuegen, namenLesen } from '../../../src/logic/uebungen/runde';
+import { nameHinzufuegen, nameSauber, namenLesen } from '../../../src/logic/uebungen/runde';
 import type { Stand } from '../../../src/logic/stunde/typen';
 
 const start = (): Stand => {
@@ -13,7 +13,7 @@ const start = (): Stand => {
   return d.stand;
 };
 
-const UNSICHTBARE = ['​', '‎', '‮', '⁠', '­', '⠀', 'ㅤ'];
+const UNSICHTBARE = ['​', '‎', '‮', '⁠', '­', '⠀', 'ㅤ', '\u115F', '\u1160', '\uFFA0'];
 
 describe('invisible and look-alike names', () => {
   it.each(UNSICHTBARE)('refuses %j on every path', (z) => {
@@ -35,6 +35,13 @@ describe('invisible and look-alike names', () => {
   it('refuses a name of emoji glue alone', () => {
     expect(nameHinzufuegen([], '‍').ok).toBe(false);
     expect(nameHinzufuegen([], '️').ok).toBe(false);
+  });
+
+  it('refuses a name of tag characters or blanks alone', () => {
+    expect(nameHinzufuegen([], '\u{E0067}\u{E0062}').ok).toBe(false);
+    expect(nameSauber('\u{E0067}')).toBe(false);
+    expect(nameSauber(' ')).toBe(false);
+    expect(nameSauber('Mia')).toBe(true);
   });
 
   it('counts names that differ only by emoji glue as the same', () => {

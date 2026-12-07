@@ -71,6 +71,12 @@ describe('loops without a bound', () => {
     expect(funde).toEqual([]);
   });
 
+  it('keeps no entry whose loop is gone', () => {
+    const wurzel = join(__dirname, '../../src');
+    const veraltet = Object.keys(ERLAUBT).filter((rel) => unbegrenzteSchleifen(readFileSync(join(wurzel, rel), 'utf8')).length === 0);
+    expect(veraltet).toEqual([]);
+  });
+
   it('flags the shapes a text search missed', () => {
     const faelle = [
       'for (;;) {}',
