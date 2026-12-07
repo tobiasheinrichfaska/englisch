@@ -548,6 +548,8 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
    Danach: Die Karte bleibt; „◀ Zurück“ wurde nicht mitgetippt. **Nicht offensichtlich:** Sobald „Vorgelesen ✓“ gilt, rutscht die Knopfreihe nach oben unter den Finger.
 4. Eine Sekunde warten und **einmal** „Weiter ▶“ tippen.
    Danach: Es geht normal weiter.
+5. Mit der externen Tastatur auf dem Lehrergerät mit Tab zu **„Weiter ▶“** gehen und **Eingabe bzw. Leertaste gedrückt halten** (zwei bis drei Sekunden), dann loslassen. Dasselbe bei **„◀ Zurück“** und **„Vorgelesen ✓“**.
+   Danach: Es geht genau eine Karte weiter (bzw. zurück); „Vorgelesen ✓“ wird einmal gesendet. **Nicht offensichtlich:** Die Tastenwiederholung beginnt nach etwa einer halben Sekunde, später als die Sperre von 350 Millisekunden; sie wird deshalb auf allen Knöpfen der gemeinsamen Runde verworfen, nicht nur verlangsamt. In den Feldern der Steuerung (Namen, Auswahl) wirkt Halten weiter normal.
 
 ## MT-83: Hinweis „Bitte die Seite neu laden“ bei einer anderen App-Version
 

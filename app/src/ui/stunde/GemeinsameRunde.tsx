@@ -13,7 +13,7 @@ import { useNachObenBei } from '../uebungen/fokus';
 import { WahlKarte } from '../uebungen/WahlKarte';
 import { FARBE, ZIEL, hauptknopf, knopf, kopfknopf } from '../uebungen/stil';
 import { Fuss } from './Fuss';
-import { useSchrittSperre } from '../uebungen/entprellen';
+import { ohneTastenwiederholung, useSchrittSperre } from '../uebungen/entprellen';
 import { VersionHinweis } from './VersionHinweis';
 import { schrittFehlt, unterRand } from '../../logic/stunde/passung';
 import { endeDurchMeinenTipp } from './fussTipp';
@@ -197,6 +197,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
   return (
     <main
       ref={wurzel}
+      onKeyDownCapture={ohneTastenwiederholung}
       style={{ position: 'fixed', inset: 0, overflowY: 'auto', background: '#fff', color: FARBE.text, fontFamily: 'system-ui, sans-serif', padding: `16px 16px ${mitFuss ? 0 : unterRand(16)}`, boxSizing: 'border-box' }}
     >
       <div style={{ maxWidth: 820, margin: '0 auto', minHeight: '100%', display: 'flex', flexDirection: 'column', gap: 18 }}>
