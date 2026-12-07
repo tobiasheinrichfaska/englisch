@@ -24,9 +24,9 @@ import {
   standText,
 } from '../../logic/stunde/nachrichten';
 import { geraetDazu, geraeteDerAufgabe, geraetWeg, keinPlatz, kinderAn, neueAufgabeId, stundeNeu, uebungBeenden, uebungStarten, type Ergebnis } from '../../logic/stunde/stunde';
-import { verbindungLesen, verbindungText, type Verbindungsnachricht } from '../../logic/stunde/verbindung';
+import { VOLL_TEXT, verbindungLesen, verbindungText, type Verbindungsnachricht } from '../../logic/stunde/verbindung';
 import { ortszeit, probeDazu, versatz, VORLAUF_MS, type Probe } from '../../logic/stunde/uhr';
-import { ANMELDE_MS, eimerNehmen, eimerNeu } from '../../logic/stunde/drossel';
+import { ANMELDE_MS, VOLL_SCHLIESSEN_MS, eimerNehmen, eimerNeu } from '../../logic/stunde/drossel';
 import { anAlle, endeSenden, nachholen } from '../../logic/stunde/nachholen';
 import { anmeldung, anspruchPruefen, MAX_IPADS, namenSenden, namenUebernommen, nachNeustart, wiederkehrer, type Ausweis } from '../../logic/stunde/wieder';
 import { BEENDEN_SPERRE_MS, meldungZu } from '../../logic/stunde/anzeige';
@@ -223,7 +223,9 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
               : keinPlatz(s.stand);
           if (voll) {
             setMeldung(voll);
-            kanal.schliessen();
+            // Tell the iPad why, then close after a moment (a close right behind the send may drop it).
+            kanal.senden(verbindungText({ t: 'voll' }));
+            window.setTimeout(() => kanal.schliessen(), VOLL_SCHLIESSEN_MS);
             return undefined;
           }
           if (!zurueck) zaehlerSetzen(zaehler.current + 1);
@@ -328,7 +330,12 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
                 if (hinweis) setMeldung(hinweis);
               });
             }
-            else if (v.t === 'ende') {
+            else if (v.t === 'voll') {
+              if (sitzungRef.current?.rolle === 'geraet') return; // only a refused newcomer takes it; a seated iPad ignores it
+              // Refused: no place left. Not a lost connection, so no rejoin attempt (beiEnde below ignores it).
+              vomGastgeberGetrennt(VOLL_TEXT);
+              kanal.schliessen();
+            } else if (v.t === 'ende') {
               ausweisRef.current = undefined;
               namenAusstehend.current = undefined;
               ausweisVergessen();
