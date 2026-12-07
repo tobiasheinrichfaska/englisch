@@ -615,6 +615,24 @@ async function uebungen(engine, pruefe) {
   pruefe('Verben: eine Form sichtbar', (await page.getByLabel(/verdeckt/).count()) === 2);
   tonPruefen('Verben: alle drei anhören', await anhoeren('🔊 Alle drei anhören'));
   await zurueck();
+  // Full-page changes by keyboard: the whole page tree is swapped, the focus must still land on a real element.
+  const seitenwechsel = async (titel, knopf) => {
+    await knopf.focus();
+    await knopf.press('Enter');
+    await page.waitForTimeout(400);
+    const aktiv = await page.evaluate(() => `${document.activeElement?.tagName}|${(document.activeElement?.textContent ?? '').slice(0, 30)}`);
+    pruefe(titel, !aktiv.startsWith('BODY|') && !aktiv.startsWith('HTML|'), `Fokus: ${aktiv}`);
+  };
+  await seitenwechsel('Seitenwechsel: Rad → „Per QR aufnehmen“ (Tastatur) lässt den Fokus nicht auf der Seite', rad());
+  await seitenwechsel('Seitenwechsel: „⚑ Gemeldete Aussprachen“ (Tastatur) lässt den Fokus nicht auf der Seite',
+    page.getByRole('button', { name: '⚑ Gemeldete Aussprachen' }));
+  await seitenwechsel('Seitenwechsel: Meldungen → zurück (Tastatur) lässt den Fokus nicht auf der Seite',
+    page.getByRole('button', { name: /Zurück/ }).last());
+  await seitenwechsel('Seitenwechsel: Netzseite → zurück zum Rad (Tastatur) lässt den Fokus nicht auf der Seite',
+    page.getByRole('button', { name: /Zurück/ }).last());
+  await seitenwechsel('Seitenwechsel: Rad → Übung öffnen (Tastatur) lässt den Fokus nicht auf der Seite',
+    page.getByRole('button', { name: 'Geschichten · Lesen' }));
+  await zurueck();
   // The reports on „Gemeldete Aussprachen“, as one text to copy.
   await page.getByRole('button', { name: 'Per QR aufnehmen' }).click();
   await bedienbar(pruefe, 'Gerät aufnehmen (Auswahl): Knöpfe mindestens 44 px hoch', page);
@@ -935,6 +953,25 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
     .then(() => true, () => false));
   await gastgeber.getByRole('button', { name: 'Weiter ▶' }).click();
   await ipad2.getByText('Du bist dran, Ben!').waitFor({ timeout: 5000 });
+  // Card 3 (Ben on iPad 2): „◀ Zurück“ is enabled. With a slow answer from the host (250 ms) the keyboard focus must not drift to
+  // „◀ Zurück“ while „Vorgelesen ✓“ waits; it ends on „Weiter ▶“ (the bar's own focus handling).
+  const vorgelesen = ipad2.getByRole('button', { name: 'Vorgelesen ✓', exact: true });
+  await vorgelesen.waitFor({ timeout: 5000 });
+  await ipad2.evaluate(() => {
+    const echt = RTCDataChannel.prototype.send;
+    RTCDataChannel.prototype.send = function (d) { window.setTimeout(() => echt.call(this, d), 250); };
+    window.__sendEcht = echt;
+  });
+  await vorgelesen.focus();
+  await vorgelesen.press('Enter');
+  await ipad2.waitForTimeout(150);
+  const waehrend = await ipad2.evaluate(() => document.activeElement?.getAttribute('data-fuss') ?? document.activeElement?.tagName);
+  pruefe('Karte 3: während das Lehrergerät antwortet, liegt der Fokus nicht auf „◀ Zurück“', waehrend !== 'zurueck', `Fokus: ${waehrend}`);
+  await ipad2.getByRole('button', { name: 'Weiter ▶' }).waitFor({ timeout: 5000 });
+  await ipad2.waitForTimeout(600);
+  const danach = await ipad2.evaluate(() => document.activeElement?.getAttribute('data-fuss') ?? document.activeElement?.tagName);
+  pruefe('Karte 3: nach der Antwort liegt der Fokus auf „Weiter ▶“, nicht auf „◀ Zurück“', danach === 'weiter', `Fokus: ${danach}`);
+  await ipad2.evaluate(() => { RTCDataChannel.prototype.send = window.__sendEcht; });
   await gastgeber.getByRole('button', { name: 'Weiter ▶' }).click();
   pruefe('Abwechselnd je Gerät: Mia (iPad 1), Tom (iPad 2), Ben (iPad 2), dann wieder Mia',
     await ipad1.getByText('Du bist dran, Mia!').waitFor({ timeout: 5000 }).then(() => true, () => false));

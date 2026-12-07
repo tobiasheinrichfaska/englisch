@@ -97,6 +97,8 @@ export function Fuss({ stand, u, level, ich }: { stand: Stand; u: LaufendeUebung
       ref={fuss}
       tabIndex={-1}
       data-testid="fuss"
+      // fokusNachTipp puts the focus back once the host's state arrives; the global rescue would pick „Zurück“ early.
+      data-fokus-eigen=""
       style={{ outline: 'none', position: 'sticky', bottom: 0, zIndex: 1, background: '#fff', borderTop: `2px solid ${FARBE.rand}`, padding: '10px 0 16px', display: 'flex', flexDirection: 'column', gap: 10 }}
     >
       {gastgeber ? (
