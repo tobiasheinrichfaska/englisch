@@ -204,3 +204,47 @@ def test_no_doubled_german_word_in_a_gloss():
                 if a and (doppelt or da_praep):
                     treffer.append(f"{path.relative_to(DATA)}: {en1}={de1} {en2}={de2}: {text}")
     assert not treffer, "\n".join(treffer)
+
+
+def test_german_gloss_never_carries_english_quotes_in_app_data_or_sheets():
+    """Every German UI text uses „…“; the gloss line must too (the English line keeps “…”)."""
+    from build import load_documents, load_vocab_store
+    from src.logic.decode import parse_decoded
+    from src.render.html_page import interlinear
+
+    app = json.loads((DATA.parent / "app/src/daten/uebungen.json").read_text(encoding="utf-8"))
+    tokens = []
+
+    def sammle(node):
+        if isinstance(node, dict):
+            if "en" in node and "de" in node and isinstance(node["de"], str):
+                tokens.append(node)
+            for x in node.values():
+                sammle(x)
+        elif isinstance(node, list):
+            for x in node:
+                sammle(x)
+
+    sammle(app)
+    assert tokens
+    assert not [t for t in tokens if "”" in t["de"]], "closing English quote in a de gloss"
+    assert not [t for t in tokens if t["de"].startswith("“")], "opening English quote in a de gloss"
+    assert any("„" in t["de"] for t in tokens)
+    assert any("“" in t["en"] for t in tokens) and any("”" in t["en"] for t in tokens)
+
+    for seite in sorted((DATA.parent / "stunden").glob("*.html")):
+        html = seite.read_text(encoding="utf-8")
+        for de in re.findall(r'<span class="de">(.*?)</span>', html):
+            assert "”" not in de and not de.startswith("“"), f"{seite.name}: {de}"
+
+    quellen = 0
+    for path in sorted(DATA.rglob("*.json")):
+        for text in strings(json.loads(path.read_text(encoding="utf-8"))):
+            if "=" in text and re.search("[“”]", text):
+                quellen += 1
+                html = interlinear(text)
+                for de in re.findall(r'<span class="de">(.*?)</span>', html):
+                    assert "”" not in de and not de.startswith("“"), f"{path.name}: {text}"
+                for t in parse_decoded(text):
+                    assert "”" not in t.de and not t.de.startswith("“")
+    assert quellen

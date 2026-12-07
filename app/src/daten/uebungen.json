@@ -574,7 +574,7 @@
             },
             {
              "en": "“Now",
-             "de": "“Jetzt",
+             "de": "„Jetzt",
              "wort": "Now"
             },
             {
@@ -594,7 +594,7 @@
             },
             {
              "en": "Tom!”",
-             "de": "Tom!”",
+             "de": "Tom!“",
              "wort": "Tom"
             }
            ],
@@ -980,7 +980,7 @@
            "tokens": [
             {
              "en": "“No,",
-             "de": "“Nein,",
+             "de": "„Nein,",
              "wort": "No"
             },
             {
@@ -1000,7 +1000,7 @@
             },
             {
              "en": "ice cream!”",
-             "de": "Eis!”",
+             "de": "Eis!“",
              "wort": "ice cream"
             }
            ],
@@ -1078,7 +1078,7 @@
             },
             {
              "en": "“Look,",
-             "de": "“Schau,",
+             "de": "„Schau,",
              "wort": "Look"
             },
             {
@@ -1103,7 +1103,7 @@
             },
             {
              "en": "video!”",
-             "de": "Video!”",
+             "de": "Video!“",
              "wort": "video"
             }
            ],
@@ -1137,7 +1137,7 @@
             },
             {
              "en": "“Is",
-             "de": "“Ist",
+             "de": "„Ist",
              "wort": "Is"
             },
             {
@@ -1157,7 +1157,7 @@
             },
             {
              "en": "day?”",
-             "de": "Tag?”",
+             "de": "Tag?“",
              "wort": "day"
             }
            ],
@@ -1994,7 +1994,7 @@
             },
             {
              "en": "“No,",
-             "de": "“Nein,",
+             "de": "„Nein,",
              "wort": "No"
             },
             {
@@ -2014,7 +2014,7 @@
             },
             {
              "en": "ball!”",
-             "de": "Ball!”",
+             "de": "Ball!“",
              "wort": "ball"
             }
            ],
@@ -2292,12 +2292,12 @@
             },
             {
              "en": "“My",
-             "de": "“Mein",
+             "de": "„Mein",
              "wort": "My"
             },
             {
              "en": "juice!”",
-             "de": "Saft!”",
+             "de": "Saft!“",
              "wort": "juice"
             }
            ],
@@ -2321,7 +2321,7 @@
             },
             {
              "en": "“Tom,",
-             "de": "“Tom,",
+             "de": "„Tom,",
              "wort": "Tom"
             },
             {
@@ -2351,7 +2351,7 @@
             },
             {
              "en": "you.”",
-             "de": "dich.”",
+             "de": "dich.“",
              "wort": "you"
             }
            ],
@@ -2376,7 +2376,7 @@
             },
             {
              "en": "“Thank",
-             "de": "“Danke",
+             "de": "„Danke",
              "wort": "Thank"
             },
             {
@@ -2386,7 +2386,7 @@
             },
             {
              "en": "Mia!”",
-             "de": "Mia!”",
+             "de": "Mia!“",
              "wort": "Mia"
             }
            ],
@@ -2528,7 +2528,7 @@
             },
             {
              "en": "“Look,",
-             "de": "“Schau,",
+             "de": "„Schau,",
              "wort": "Look"
             },
             {
@@ -2548,7 +2548,7 @@
             },
             {
              "en": "dog!”",
-             "de": "Hund!”",
+             "de": "Hund!“",
              "wort": "dog"
             }
            ],
@@ -2672,7 +2672,7 @@
             },
             {
              "en": "“Oh,",
-             "de": "“Oh,",
+             "de": "„Oh,",
              "wort": "Oh"
             },
             {
@@ -2692,7 +2692,7 @@
             },
             {
              "en": "dog!”",
-             "de": "Hund!”",
+             "de": "Hund!“",
              "wort": "dog"
             }
            ],
@@ -2717,7 +2717,7 @@
             },
             {
              "en": "“Your",
-             "de": "“Dein",
+             "de": "„Dein",
              "wort": "Your"
             },
             {
@@ -2737,7 +2737,7 @@
             },
             {
              "en": "picnic!”",
-             "de": "Picknick!”",
+             "de": "Picknick!“",
              "wort": "picnic"
             }
            ],
@@ -2767,7 +2767,7 @@
             },
             {
              "en": "“My",
-             "de": "“Mein",
+             "de": "„Mein",
              "wort": "My"
             },
             {
@@ -2792,7 +2792,7 @@
             },
             {
              "en": "juice!”",
-             "de": "Saft!”",
+             "de": "Saft!“",
              "wort": "juice"
             }
            ],
@@ -2817,7 +2817,7 @@
             },
             {
              "en": "“Lea,",
-             "de": "“Lea,",
+             "de": "„Lea,",
              "wort": "Lea"
             },
             {
@@ -2842,7 +2842,7 @@
             },
             {
              "en": "us!”",
-             "de": "uns!”",
+             "de": "uns!“",
              "wort": "us"
             }
            ],
@@ -3071,7 +3071,7 @@
             },
             {
              "en": "“I",
-             "de": "“Ich",
+             "de": "„Ich",
              "wort": "I"
             },
             {
@@ -3091,7 +3091,7 @@
             },
             {
              "en": "cake!”",
-             "de": "Kuchen!”",
+             "de": "Kuchen!“",
              "wort": "cake"
             }
            ],
@@ -3265,7 +3265,7 @@
             },
             {
              "en": "“I",
-             "de": "“Ich",
+             "de": "„Ich",
              "wort": "I"
             },
             {
@@ -3280,7 +3280,7 @@
             },
             {
              "en": "you!”",
-             "de": "dir!”",
+             "de": "dir!“",
              "wort": "you"
             }
            ],
@@ -3494,7 +3494,7 @@
             },
             {
              "en": "for",
-             "de": "für",
+             "de": "–",
              "wort": "for"
             },
             {
@@ -3569,7 +3569,7 @@
             },
             {
              "en": "“It",
-             "de": "“Er",
+             "de": "„Er",
              "wort": "It"
             },
             {
@@ -3594,7 +3594,7 @@
             },
             {
              "en": "Mia!”",
-             "de": "Mia!”",
+             "de": "Mia!“",
              "wort": "Mia"
             }
            ],
@@ -3733,12 +3733,12 @@
             },
             {
              "en": "“Happy birthday,",
-             "de": "“Alles Gute zum Geburtstag,",
+             "de": "„Alles Gute zum Geburtstag,",
              "wort": "Happy birthday"
             },
             {
              "en": "Tom!”",
-             "de": "Tom!”",
+             "de": "Tom!“",
              "wort": "Tom"
             }
            ],
@@ -3793,7 +3793,7 @@
             },
             {
              "en": "“Wow!",
-             "de": "“Wow!",
+             "de": "„Wow!",
              "wort": "Wow"
             },
             {
@@ -3808,7 +3808,7 @@
             },
             {
              "en": "chocolate?”",
-             "de": "Schokolade?”",
+             "de": "Schokolade?“",
              "wort": "chocolate"
             }
            ],
@@ -3823,7 +3823,7 @@
            "tokens": [
             {
              "en": "“No,",
-             "de": "“Nein,",
+             "de": "„Nein,",
              "wort": "No"
             },
             {
@@ -3848,7 +3848,7 @@
             },
             {
              "en": "cake!”",
-             "de": "Kuchen!”",
+             "de": "Kuchen!“",
              "wort": "cake"
             },
             {
@@ -3893,7 +3893,7 @@
             },
             {
              "en": "“I",
-             "de": "“Ich",
+             "de": "„Ich",
              "wort": "I"
             },
             {
@@ -3903,7 +3903,7 @@
             },
             {
              "en": "bananas!”",
-             "de": "Bananen!”",
+             "de": "Bananen!“",
              "wort": "bananas"
             }
            ],
@@ -4111,7 +4111,7 @@
             },
             {
              "en": "“No,",
-             "de": "“Nein,",
+             "de": "„Nein,",
              "wort": "No"
             },
             {
@@ -4136,7 +4136,7 @@
             },
             {
              "en": "cake!”",
-             "de": "Kuchen!”",
+             "de": "Kuchen!“",
              "wort": "cake"
             }
            ],
@@ -4161,7 +4161,7 @@
             },
             {
              "en": "“Kitty",
-             "de": "“Kitty",
+             "de": "„Kitty",
              "wort": "Kitty"
             },
             {
@@ -4176,7 +4176,7 @@
             },
             {
              "en": "too!”",
-             "de": "auch!”",
+             "de": "auch!“",
              "wort": "too"
             }
            ],
@@ -4549,7 +4549,7 @@
             },
             {
              "en": "“This",
-             "de": "“Dies",
+             "de": "„Dies",
              "wort": "This"
             },
             {
@@ -4574,7 +4574,7 @@
             },
             {
              "en": "birthday!”",
-             "de": "Geburtstag!”",
+             "de": "Geburtstag!“",
              "wort": "birthday"
             }
            ],
@@ -4901,7 +4901,7 @@
               },
               {
                "en": "“I",
-               "de": "“Ich",
+               "de": "„Ich",
                "wort": "I"
               },
               {
@@ -4916,7 +4916,7 @@
               },
               {
                "en": "hungry!”",
-               "de": "hungrig!”",
+               "de": "hungrig!“",
                "wort": "hungry"
               }
              ],
@@ -5125,7 +5125,7 @@
               },
               {
                "en": "“Tom!",
-               "de": "“Tom!",
+               "de": "„Tom!",
                "wort": "Tom"
               },
               {
@@ -5140,7 +5140,7 @@
               },
               {
                "en": "this?”",
-               "de": "dies?”",
+               "de": "dies?“",
                "wort": "this"
               }
              ],
@@ -5165,7 +5165,7 @@
               },
               {
                "en": "“I",
-               "de": "“Ich",
+               "de": "„Ich",
                "wort": "I"
               },
               {
@@ -5180,7 +5180,7 @@
               },
               {
                "en": "know.”",
-               "de": "wissen.”",
+               "de": "wissen.“",
                "wort": "know"
               }
              ],
@@ -5656,7 +5656,7 @@
               },
               {
                "en": "“The",
-               "de": "“Der",
+               "de": "„Der",
                "wort": "The"
               },
               {
@@ -5671,7 +5671,7 @@
               },
               {
                "en": "hungry!”",
-               "de": "hungrig!”",
+               "de": "hungrig!“",
                "wort": "hungry"
               }
              ],
@@ -5695,7 +5695,7 @@
               },
               {
                "en": "“It",
-               "de": "“Es",
+               "de": "„Es",
                "wort": "It"
               },
               {
@@ -5710,7 +5710,7 @@
               },
               {
                "en": "hedgehog!”",
-               "de": "Igel!”",
+               "de": "Igel!“",
                "wort": "hedgehog"
               }
              ],
@@ -5739,7 +5739,7 @@
               },
               {
                "en": "“It",
-               "de": "“Es",
+               "de": "„Es",
                "wort": "It"
               },
               {
@@ -5759,7 +5759,7 @@
               },
               {
                "en": "monster!”",
-               "de": "Monster!”",
+               "de": "Monster!“",
                "wort": "monster"
               }
              ],
@@ -5853,7 +5853,7 @@
               },
               {
                "en": "“Tom,",
-               "de": "“Tom,",
+               "de": "„Tom,",
                "wort": "Tom"
               },
               {
@@ -5878,7 +5878,7 @@
               },
               {
                "en": "tree!”",
-               "de": "Baum!”",
+               "de": "Baum!“",
                "wort": "tree"
               }
              ],
@@ -5942,7 +5942,7 @@
               },
               {
                "en": "“It",
-               "de": "“Es",
+               "de": "„Es",
                "wort": "It"
               },
               {
@@ -5962,7 +5962,7 @@
               },
               {
                "en": "family!”",
-               "de": "Familie!”",
+               "de": "Familie!“",
                "wort": "family"
               }
              ],
@@ -6071,7 +6071,7 @@
               },
               {
                "en": "“This",
-               "de": "“Dies",
+               "de": "„Dies",
                "wort": "This"
               },
               {
@@ -6091,7 +6091,7 @@
               },
               {
                "en": "Grandpa!”",
-               "de": "Opa!”",
+               "de": "Opa!“",
                "wort": "Grandpa"
               }
              ],
@@ -6300,7 +6300,7 @@
               },
               {
                "en": "“A",
-               "de": "“Eine",
+               "de": "„Eine",
                "wort": "A"
               },
               {
@@ -6325,7 +6325,7 @@
               },
               {
                "en": "garden!”",
-               "de": "Garten!”",
+               "de": "Garten!“",
                "wort": "garden"
               }
              ],
@@ -6440,7 +6440,7 @@
               },
               {
                "en": "“Good",
-               "de": "“Gute",
+               "de": "„Gute",
                "wort": "Good"
               },
               {
@@ -6450,7 +6450,7 @@
               },
               {
                "en": "hedgehogs!”",
-               "de": "Igel!”",
+               "de": "Igel!“",
                "wort": "hedgehogs"
               }
              ],
@@ -6518,7 +6518,7 @@
               },
               {
                "en": "“La,",
-               "de": "“La,",
+               "de": "„La,",
                "wort": "La"
               },
               {
@@ -6528,7 +6528,7 @@
               },
               {
                "en": "la!”",
-               "de": "la!”",
+               "de": "la!“",
                "wort": "la"
               }
              ],
@@ -6613,12 +6613,12 @@
               },
               {
                "en": "“Woof!",
-               "de": "“Wuff!",
+               "de": "„Wuff!",
                "wort": "Woof"
               },
               {
                "en": "Woof!”",
-               "de": "Wuff!”",
+               "de": "Wuff!“",
                "wort": "Woof"
               }
              ],
@@ -6643,7 +6643,7 @@
               },
               {
                "en": "“Tom,",
-               "de": "“Tom,",
+               "de": "„Tom,",
                "wort": "Tom"
               },
               {
@@ -6668,7 +6668,7 @@
               },
               {
                "en": "song!”",
-               "de": "Lied!”",
+               "de": "Lied!“",
                "wort": "song"
               }
              ],
@@ -6867,7 +6867,7 @@
               },
               {
                "en": "“Hello,",
-               "de": "“Hallo,",
+               "de": "„Hallo,",
                "wort": "Hello"
               },
               {
@@ -6892,7 +6892,7 @@
               },
               {
                "en": "concert?”",
-               "de": "Konzert?”",
+               "de": "Konzert?“",
                "wort": "concert"
               }
              ],
@@ -6916,7 +6916,7 @@
               },
               {
                "en": "“Grandpa,",
-               "de": "“Opa,",
+               "de": "„Opa,",
                "wort": "Grandpa"
               },
               {
@@ -6936,7 +6936,7 @@
               },
               {
                "en": "noise!”",
-               "de": "Geräusch!”",
+               "de": "Geräusch!“",
                "wort": "noise"
               }
              ],
@@ -6966,7 +6966,7 @@
               },
               {
                "en": "“Come",
-               "de": "“Kommt",
+               "de": "„Kommt",
                "wort": "Come"
               },
               {
@@ -6986,7 +6986,7 @@
               },
               {
                "en": "please!”",
-               "de": "bitte!”",
+               "de": "bitte!“",
                "wort": "please"
               }
              ],
@@ -7256,7 +7256,7 @@
               },
               {
                "en": "“Good",
-               "de": "“Gute",
+               "de": "„Gute",
                "wort": "Good"
               },
               {
@@ -7266,7 +7266,7 @@
               },
               {
                "en": "singers!”",
-               "de": "Sänger!”",
+               "de": "Sänger!“",
                "wort": "singers"
               }
              ],
@@ -7440,7 +7440,7 @@
               },
               {
                "en": "“A",
-               "de": "“Ein",
+               "de": "„Ein",
                "wort": "A"
               },
               {
@@ -7465,7 +7465,7 @@
               },
               {
                "en": "noise!”",
-               "de": "Geräusch!”",
+               "de": "Geräusch!“",
                "wort": "noise"
               }
              ],
@@ -7563,7 +7563,7 @@
               },
               {
                "en": "“Now",
-               "de": "“Jetzt",
+               "de": "„Jetzt",
                "wort": "Now"
               },
               {
@@ -7588,7 +7588,7 @@
               },
               {
                "en": "hedgehog!”",
-               "de": "Igel!”",
+               "de": "Igel!“",
                "wort": "hedgehog"
               }
              ],
@@ -7612,7 +7612,7 @@
               },
               {
                "en": "“Then",
-               "de": "“Dann",
+               "de": "„Dann",
                "wort": "Then"
               },
               {
@@ -7637,7 +7637,7 @@
               },
               {
                "en": "house!”",
-               "de": "Haus!”",
+               "de": "Haus!“",
                "wort": "house"
               }
              ],
@@ -8108,7 +8108,7 @@
               },
               {
                "en": "“Oh",
-               "de": "“Oh",
+               "de": "„Oh",
                "wort": "Oh"
               },
               {
@@ -8143,7 +8143,7 @@
               },
               {
                "en": "minutes!”",
-               "de": "Minuten!”",
+               "de": "Minuten!“",
                "wort": "minutes"
               }
              ],
@@ -8168,7 +8168,7 @@
               },
               {
                "en": "“We",
-               "de": "“Wir",
+               "de": "„Wir",
                "wort": "We"
               },
               {
@@ -8183,7 +8183,7 @@
               },
               {
                "en": "Bobo!”",
-               "de": "Bobo!”",
+               "de": "Bobo!“",
                "wort": "Bobo"
               }
              ],
@@ -8398,7 +8398,7 @@
               },
               {
                "en": "“Tom,",
-               "de": "“Tom,",
+               "de": "„Tom,",
                "wort": "Tom"
               },
               {
@@ -8418,7 +8418,7 @@
               },
               {
                "en": "banana?”",
-               "de": "Banane?”",
+               "de": "Banane?“",
                "wort": "banana"
               }
              ],
@@ -8443,7 +8443,7 @@
               },
               {
                "en": "“Yes,",
-               "de": "“Ja,",
+               "de": "„Ja,",
                "wort": "Yes"
               },
               {
@@ -8463,7 +8463,7 @@
               },
               {
                "en": "banana!”",
-               "de": "Banane!”",
+               "de": "Banane!“",
                "wort": "banana"
               }
              ],
@@ -8690,7 +8690,7 @@
               },
               {
                "en": "“Psst!",
-               "de": "“Pst!",
+               "de": "„Pst!",
                "wort": "Psst"
               },
               {
@@ -8705,7 +8705,7 @@
               },
               {
                "en": "Bobo!”",
-               "de": "Bobo!”",
+               "de": "Bobo!“",
                "wort": "Bobo"
               }
              ],
@@ -8730,7 +8730,7 @@
               },
               {
                "en": "“Bobo,",
-               "de": "“Bobo,",
+               "de": "„Bobo,",
                "wort": "Bobo"
               },
               {
@@ -8745,7 +8745,7 @@
               },
               {
                "en": "please!”",
-               "de": "bitte!”",
+               "de": "bitte!“",
                "wort": "please"
               }
              ],
@@ -9134,7 +9134,7 @@
               },
               {
                "en": "“Bobo!",
-               "de": "“Bobo!",
+               "de": "„Bobo!",
                "wort": "Bobo"
               },
               {
@@ -9164,7 +9164,7 @@
               },
               {
                "en": "biscuit!”",
-               "de": "Keks!”",
+               "de": "Keks!“",
                "wort": "biscuit"
               }
              ],
@@ -9289,7 +9289,7 @@
               },
               {
                "en": "“Tom,",
-               "de": "“Tom,",
+               "de": "„Tom,",
                "wort": "Tom"
               },
               {
@@ -9304,7 +9304,7 @@
               },
               {
                "en": "this?”",
-               "de": "dies?”",
+               "de": "dies?“",
                "wort": "this"
               }
              ],
@@ -9329,7 +9329,7 @@
               },
               {
                "en": "“Sorry,",
-               "de": "“Entschuldigung,",
+               "de": "„Entschuldigung,",
                "wort": "Sorry"
               },
               {
@@ -9354,7 +9354,7 @@
               },
               {
                "en": "Bobo!”",
-               "de": "Bobo!”",
+               "de": "Bobo!“",
                "wort": "Bobo"
               }
              ],
@@ -9428,7 +9428,7 @@
               },
               {
                "en": "“OK,",
-               "de": "“OK,",
+               "de": "„OK,",
                "wort": "OK"
               },
               {
@@ -9458,7 +9458,7 @@
               },
               {
                "en": "you!”",
-               "de": "dich!”",
+               "de": "dich!“",
                "wort": "you"
               }
              ],
@@ -9832,7 +9832,7 @@
               },
               {
                "en": "“He",
-               "de": "“Er",
+               "de": "„Er",
                "wort": "He"
               },
               {
@@ -9847,7 +9847,7 @@
               },
               {
                "en": "carrot!”",
-               "de": "Karotte!”",
+               "de": "Karotte!“",
                "wort": "carrot"
               }
              ],
@@ -9997,12 +9997,12 @@
               },
               {
                "en": "“Good",
-               "de": "“Guten",
+               "de": "„Guten",
                "wort": "Good"
               },
               {
                "en": "morning!”",
-               "de": "Morgen!”",
+               "de": "Morgen!“",
                "wort": "morning"
               }
              ],
@@ -10037,7 +10037,7 @@
               },
               {
                "en": "“Good",
-               "de": "“Guten",
+               "de": "„Guten",
                "wort": "Good"
               },
               {
@@ -10052,7 +10052,7 @@
               },
               {
                "en": "Green!”",
-               "de": "Green!”",
+               "de": "Green!“",
                "wort": "Green"
               }
              ],
@@ -10076,7 +10076,7 @@
               },
               {
                "en": "“Is",
-               "de": "“Ist",
+               "de": "„Ist",
                "wort": "Is"
               },
               {
@@ -10086,7 +10086,7 @@
               },
               {
                "en": "OK?”",
-               "de": "OK?”",
+               "de": "OK?“",
                "wort": "OK"
               }
              ],
@@ -10120,7 +10120,7 @@
               },
               {
                "en": "“Yes!",
-               "de": "“Ja!",
+               "de": "„Ja!",
                "wort": "Yes"
               },
               {
@@ -10140,7 +10140,7 @@
               },
               {
                "en": "happy!”",
-               "de": "glücklich!”",
+               "de": "glücklich!“",
                "wort": "happy"
               }
              ],
@@ -10170,7 +10170,7 @@
               },
               {
                "en": "“Thank",
-               "de": "“Danke",
+               "de": "„Danke",
                "wort": "Thank"
               },
               {
@@ -10190,7 +10190,7 @@
               },
               {
                "en": "Tom!”",
-               "de": "Tom!”",
+               "de": "Tom!“",
                "wort": "Tom"
               }
              ],
@@ -10388,7 +10388,7 @@
               },
               {
                "en": "“Tom!",
-               "de": "“Tom!",
+               "de": "„Tom!",
                "wort": "Tom"
               },
               {
@@ -10413,7 +10413,7 @@
               },
               {
                "en": "old!”",
-               "de": "alt!”",
+               "de": "alt!“",
                "wort": "old"
               }
              ],
@@ -10443,7 +10443,7 @@
               },
               {
                "en": "“Sorry!",
-               "de": "“Entschuldigung!",
+               "de": "„Entschuldigung!",
                "wort": "Sorry"
               },
               {
@@ -10463,7 +10463,7 @@
               },
               {
                "en": "Bobo?”",
-               "de": "Bobo?”",
+               "de": "Bobo?“",
                "wort": "Bobo"
               }
              ],
@@ -10583,7 +10583,7 @@
               },
               {
                "en": "“Tom,",
-               "de": "“Tom,",
+               "de": "„Tom,",
                "wort": "Tom"
               },
               {
@@ -10603,7 +10603,7 @@
               },
               {
                "en": "fast!”",
-               "de": "schnell!”",
+               "de": "schnell!“",
                "wort": "fast"
               }
              ],
@@ -10700,7 +10700,7 @@
              "tokens": [
               {
                "en": "“Please",
-               "de": "“Bitte",
+               "de": "„Bitte",
                "wort": "Please"
               },
               {
@@ -10725,7 +10725,7 @@
               },
               {
                "en": "Green!”",
-               "de": "Green!”",
+               "de": "Green!“",
                "wort": "Green"
               }
              ],
@@ -10738,7 +10738,7 @@
              "tokens": [
               {
                "en": "“Mrs",
-               "de": "“Frau",
+               "de": "„Frau",
                "wort": "Mrs"
               },
               {
@@ -10768,7 +10768,7 @@
               },
               {
                "en": "student!”",
-               "de": "Schüler!”",
+               "de": "Schüler!“",
                "wort": "student"
               }
              ],
@@ -10833,7 +10833,7 @@
               },
               {
                "en": "“What",
-               "de": "“Was",
+               "de": "„Was",
                "wort": "What"
               },
               {
@@ -10848,7 +10848,7 @@
               },
               {
                "en": "Mia?”",
-               "de": "Mia?”",
+               "de": "Mia?“",
                "wort": "Mia"
               }
              ],
@@ -11117,7 +11117,7 @@
               },
               {
                "en": "“Well",
-               "de": "“Gut",
+               "de": "„Gut",
                "wort": "Well"
               },
               {
@@ -11147,7 +11147,7 @@
               },
               {
                "en": "hero!”",
-               "de": "Held!”",
+               "de": "Held!“",
                "wort": "hero"
               }
              ],
@@ -11177,7 +11177,7 @@
               },
               {
                "en": "“Bobo,",
-               "de": "“Bobo,",
+               "de": "„Bobo,",
                "wort": "Bobo"
               },
               {
@@ -11197,7 +11197,7 @@
               },
               {
                "en": "fast!”",
-               "de": "schnell!”",
+               "de": "schnell!“",
                "wort": "fast"
               }
              ],
@@ -11287,7 +11287,7 @@
               },
               {
                "en": "“Now",
-               "de": "“Jetzt",
+               "de": "„Jetzt",
                "wort": "Now"
               },
               {
@@ -11307,7 +11307,7 @@
               },
               {
                "en": "cage!”",
-               "de": "Käfig!”",
+               "de": "Käfig!“",
                "wort": "cage"
               }
              ],
@@ -11417,7 +11417,7 @@
               },
               {
                "en": "“A",
-               "de": "“Ein",
+               "de": "„Ein",
                "wort": "A"
               },
               {
@@ -11432,7 +11432,7 @@
               },
               {
                "en": "Where?”",
-               "de": "Wo?”",
+               "de": "Wo?“",
                "wort": "Where"
               }
              ],
@@ -11457,7 +11457,7 @@
               },
               {
                "en": "“Look",
-               "de": "“Schau",
+               "de": "„Schau",
                "wort": "Look"
               },
               {
@@ -11472,7 +11472,7 @@
               },
               {
                "en": "shoe!”",
-               "de": "Schuh!”",
+               "de": "Schuh!“",
                "wort": "shoe"
               }
              ],
@@ -11591,7 +11591,7 @@
               },
               {
                "en": "“Hello,",
-               "de": "“Hallo,",
+               "de": "„Hallo,",
                "wort": "Hello"
               },
               {
@@ -11616,7 +11616,7 @@
               },
               {
                "en": "English?”",
-               "de": "Englisch?”",
+               "de": "Englisch?“",
                "wort": "English"
               }
              ],
@@ -11685,7 +11685,7 @@
               },
               {
                "en": "“He",
-               "de": "“Er",
+               "de": "„Er",
                "wort": "He"
               },
               {
@@ -11700,7 +11700,7 @@
               },
               {
                "en": "hamster!”",
-               "de": "Hamster!”",
+               "de": "Hamster!“",
                "wort": "hamster"
               }
              ],
@@ -11805,7 +11805,7 @@
               },
               {
                "en": "“OK,",
-               "de": "“OK,",
+               "de": "„OK,",
                "wort": "OK"
               },
               {
@@ -11830,7 +11830,7 @@
               },
               {
                "en": "Tom!”",
-               "de": "Tom!”",
+               "de": "Tom!“",
                "wort": "Tom"
               }
              ],
@@ -11855,7 +11855,7 @@
               },
               {
                "en": "“Bobo,",
-               "de": "“Bobo,",
+               "de": "„Bobo,",
                "wort": "Bobo"
               },
               {
@@ -11880,7 +11880,7 @@
               },
               {
                "en": "friend!”",
-               "de": "Freund!”",
+               "de": "Freund!“",
                "wort": "friend"
               }
              ],
@@ -12205,7 +12205,7 @@
               },
               {
                "en": "“This",
-               "de": "“Dies",
+               "de": "„Dies",
                "wort": "This"
               },
               {
@@ -12235,7 +12235,7 @@
               },
               {
                "en": "London.”",
-               "de": "London.”",
+               "de": "London.“",
                "wort": "London"
               }
              ],
@@ -12260,7 +12260,7 @@
               },
               {
                "en": "“Hello,",
-               "de": "“Hallo,",
+               "de": "„Hallo,",
                "wort": "Hello"
               },
               {
@@ -12275,7 +12275,7 @@
               },
               {
                "en": "Oliver.”",
-               "de": "Oliver.”",
+               "de": "Oliver.“",
                "wort": "Oliver"
               }
              ],
@@ -12484,7 +12484,7 @@
               },
               {
                "en": "“We",
-               "de": "“Wir",
+               "de": "„Wir",
                "wort": "We"
               },
               {
@@ -12509,7 +12509,7 @@
               },
               {
                "en": "him!”",
-               "de": "ihm!”",
+               "de": "ihm!“",
                "wort": "him"
               }
              ],
@@ -12595,7 +12595,7 @@
              "tokens": [
               {
                "en": "“Oliver,",
-               "de": "“Oliver,",
+               "de": "„Oliver,",
                "wort": "Oliver"
               },
               {
@@ -12615,7 +12615,7 @@
               },
               {
                "en": "football?”",
-               "de": "Fußball?”",
+               "de": "Fußball?“",
                "wort": "football"
               }
              ],
@@ -12628,7 +12628,7 @@
              "tokens": [
               {
                "en": "“Oliver,",
-               "de": "“Oliver,",
+               "de": "„Oliver,",
                "wort": "Oliver"
               },
               {
@@ -12658,7 +12658,7 @@
               },
               {
                "en": "you!”",
-               "de": "dich!”",
+               "de": "dich!“",
                "wort": "you"
               }
              ],
@@ -12688,7 +12688,7 @@
               },
               {
                "en": "“Yes,",
-               "de": "“Ja,",
+               "de": "„Ja,",
                "wort": "Yes"
               },
               {
@@ -12718,7 +12718,7 @@
               },
               {
                "en": "goalkeeper!”",
-               "de": "Torwart!”",
+               "de": "Torwart!“",
                "wort": "goalkeeper"
               }
              ],
@@ -12946,7 +12946,7 @@
               },
               {
                "en": "“You",
-               "de": "“Du",
+               "de": "„Du",
                "wort": "You"
               },
               {
@@ -12966,7 +12966,7 @@
               },
               {
                "en": "goalkeeper!”",
-               "de": "Torwart!”",
+               "de": "Torwart!“",
                "wort": "goalkeeper"
               }
              ],
@@ -12990,7 +12990,7 @@
               },
               {
                "en": "“I",
-               "de": "“Ich",
+               "de": "„Ich",
                "wort": "I"
               },
               {
@@ -13000,7 +13000,7 @@
               },
               {
                "en": "football!”",
-               "de": "Fußball!”",
+               "de": "Fußball!“",
                "wort": "football"
               }
              ],
@@ -13208,7 +13208,7 @@
               },
               {
                "en": "“Oh",
-               "de": "“Oh",
+               "de": "„Oh",
                "wort": "Oh"
               },
               {
@@ -13248,7 +13248,7 @@
               },
               {
                "en": "grandma!”",
-               "de": "Oma!”",
+               "de": "Oma!“",
                "wort": "grandma"
               }
              ],
@@ -13423,7 +13423,7 @@
               },
               {
                "en": "“Oliver,",
-               "de": "“Oliver,",
+               "de": "„Oliver,",
                "wort": "Oliver"
               },
               {
@@ -13443,7 +13443,7 @@
               },
               {
                "en": "you!”",
-               "de": "dir!”",
+               "de": "dir!“",
                "wort": "you"
               }
              ],
@@ -13617,7 +13617,7 @@
               },
               {
                "en": "“Thank",
-               "de": "“Danke",
+               "de": "„Danke",
                "wort": "Thank"
               },
               {
@@ -13627,7 +13627,7 @@
               },
               {
                "en": "Tom!”",
-               "de": "Tom!”",
+               "de": "Tom!“",
                "wort": "Tom"
               }
              ],
@@ -13746,7 +13746,7 @@
               },
               {
                "en": "“Now",
-               "de": "“Jetzt",
+               "de": "„Jetzt",
                "wort": "Now"
               },
               {
@@ -13771,7 +13771,7 @@
               },
               {
                "en": "there!”",
-               "de": "da!”",
+               "de": "da!“",
                "wort": "there"
               }
              ],
@@ -14084,7 +14084,7 @@
               },
               {
                "en": "“Mr",
-               "de": "“Herr",
+               "de": "„Herr",
                "wort": "Mr"
               },
               {
@@ -14114,7 +14114,7 @@
               },
               {
                "en": "goalkeeper!”",
-               "de": "Torwart!”",
+               "de": "Torwart!“",
                "wort": "goalkeeper"
               }
              ],
@@ -14143,7 +14143,7 @@
               },
               {
                "en": "“Super!",
-               "de": "“Super!",
+               "de": "„Super!",
                "wort": "Super"
               },
               {
@@ -14173,7 +14173,7 @@
               },
               {
                "en": "team?”",
-               "de": "Team?”",
+               "de": "Team?“",
                "wort": "team"
               }
              ],
@@ -14198,12 +14198,12 @@
               },
               {
                "en": "“Yes,",
-               "de": "“Ja,",
+               "de": "„Ja,",
                "wort": "Yes"
               },
               {
                "en": "please!”",
-               "de": "bitte!”",
+               "de": "bitte!“",
                "wort": "please"
               }
              ],
@@ -14427,12 +14427,12 @@
               },
               {
                "en": "“Oliver!",
-               "de": "“Oliver!",
+               "de": "„Oliver!",
                "wort": "Oliver"
               },
               {
                "en": "Oliver!”",
-               "de": "Oliver!”",
+               "de": "Oliver!“",
                "wort": "Oliver"
               }
              ],
@@ -14501,7 +14501,7 @@
               },
               {
                "en": "“Oliver,",
-               "de": "“Oliver,",
+               "de": "„Oliver,",
                "wort": "Oliver"
               },
               {
@@ -14521,7 +14521,7 @@
               },
               {
                "en": "hero!”",
-               "de": "Held!”",
+               "de": "Held!“",
                "wort": "hero"
               }
              ],
@@ -14546,7 +14546,7 @@
               },
               {
                "en": "“I",
-               "de": "“Ich",
+               "de": "„Ich",
                "wort": "I"
               },
               {
@@ -14566,7 +14566,7 @@
               },
               {
                "en": "team!”",
-               "de": "Team!”",
+               "de": "Team!“",
                "wort": "team"
               }
              ],
@@ -14784,7 +14784,7 @@
               },
               {
                "en": "“Oliver,",
-               "de": "“Oliver,",
+               "de": "„Oliver,",
                "wort": "Oliver"
               },
               {
@@ -14814,7 +14814,7 @@
               },
               {
                "en": "tree!”",
-               "de": "Baum!”",
+               "de": "Baum!“",
                "wort": "tree"
               }
              ],
@@ -14982,7 +14982,7 @@
               },
               {
                "en": "“Oliver!",
-               "de": "“Oliver!",
+               "de": "„Oliver!",
                "wort": "Oliver"
               },
               {
@@ -15002,7 +15002,7 @@
               },
               {
                "en": "shoe?”",
-               "de": "Schuh?”",
+               "de": "Schuh?“",
                "wort": "shoe"
               }
              ],
@@ -15027,7 +15027,7 @@
               },
               {
                "en": "“It",
-               "de": "“Er",
+               "de": "„Er",
                "wort": "It"
               },
               {
@@ -15047,7 +15047,7 @@
               },
               {
                "en": "tree!”",
-               "de": "Baum!”",
+               "de": "Baum!“",
                "wort": "tree"
               }
              ],
@@ -15120,7 +15120,7 @@
               },
               {
                "en": "“I",
-               "de": "“Ich",
+               "de": "„Ich",
                "wort": "I"
               },
               {
@@ -15135,7 +15135,7 @@
               },
               {
                "en": "school!”",
-               "de": "Schule!”",
+               "de": "Schule!“",
                "wort": "school"
               }
              ],
@@ -15265,7 +15265,7 @@
               },
               {
                "en": "“Thank",
-               "de": "“Danke",
+               "de": "„Danke",
                "wort": "Thank"
               },
               {
@@ -15280,7 +15280,7 @@
               },
               {
                "en": "Brown!”",
-               "de": "Brown!”",
+               "de": "Brown!“",
                "wort": "Brown"
               }
              ],
@@ -15607,7 +15607,7 @@
               },
               {
                "en": "“Oh,",
-               "de": "“Oh,",
+               "de": "„Oh,",
                "wort": "Oh"
               },
               {
@@ -15632,7 +15632,7 @@
               },
               {
                "en": "small!”",
-               "de": "klein!”",
+               "de": "klein!“",
                "wort": "small"
               }
              ],
@@ -15674,7 +15674,7 @@
              "tokens": [
               {
                "en": "“The",
-               "de": "“Der",
+               "de": "„Der",
                "wort": "The"
               },
               {
@@ -15699,7 +15699,7 @@
               },
               {
                "en": "cap!”",
-               "de": "Mütze!”",
+               "de": "Mütze!“",
                "wort": "cap"
               }
              ],
@@ -15712,7 +15712,7 @@
              "tokens": [
               {
                "en": "“Mr",
-               "de": "“Herr",
+               "de": "„Herr",
                "wort": "Mr"
               },
               {
@@ -15732,7 +15732,7 @@
               },
               {
                "en": "please!”",
-               "de": "bitte!”",
+               "de": "bitte!“",
                "wort": "please"
               }
              ],
@@ -15806,7 +15806,7 @@
               },
               {
                "en": "“Oliver,",
-               "de": "“Oliver,",
+               "de": "„Oliver,",
                "wort": "Oliver"
               },
               {
@@ -15826,7 +15826,7 @@
               },
               {
                "en": "nice!”",
-               "de": "nett!”",
+               "de": "nett!“",
                "wort": "nice"
               }
              ],
@@ -16011,12 +16011,12 @@
               },
               {
                "en": "“Tweet,",
-               "de": "“Piep,",
+               "de": "„Piep,",
                "wort": "Tweet"
               },
               {
                "en": "tweet!”",
-               "de": "piep!”",
+               "de": "piep!“",
                "wort": "tweet"
               }
              ],
@@ -16080,7 +16080,7 @@
               },
               {
                "en": "“They",
-               "de": "“Sie",
+               "de": "„Sie",
                "wort": "They"
               },
               {
@@ -16110,7 +16110,7 @@
               },
               {
                "en": "loud!”",
-               "de": "laut!”",
+               "de": "laut!“",
                "wort": "loud"
               }
              ],
@@ -16378,7 +16378,7 @@
               },
               {
                "en": "“Now",
-               "de": "“Jetzt",
+               "de": "„Jetzt",
                "wort": "Now"
               },
               {
@@ -16403,7 +16403,7 @@
               },
               {
                "en": "cap!”",
-               "de": "Mütze!”",
+               "de": "Mütze!“",
                "wort": "cap"
               }
              ],
@@ -16488,12 +16488,12 @@
               },
               {
                "en": "“Sorry,",
-               "de": "“Entschuldigung,",
+               "de": "„Entschuldigung,",
                "wort": "Sorry"
               },
               {
                "en": "bird!”",
-               "de": "Vogel!”",
+               "de": "Vogel!“",
                "wort": "bird"
               },
               {
@@ -16682,7 +16682,7 @@
               },
               {
                "en": "“Thank",
-               "de": "“Danke",
+               "de": "„Danke",
                "wort": "Thank"
               },
               {
@@ -16697,7 +16697,7 @@
               },
               {
                "en": "Brown!”",
-               "de": "Brown!”",
+               "de": "Brown!“",
                "wort": "Brown"
               }
              ],
@@ -16797,12 +16797,12 @@
               },
               {
                "en": "“For",
-               "de": "“Für",
+               "de": "„Für",
                "wort": "For"
               },
               {
                "en": "you!”",
-               "de": "dich!”",
+               "de": "dich!“",
                "wort": "you"
               }
              ],
@@ -17070,7 +17070,7 @@
               },
               {
                "en": "“Look!",
-               "de": "“Schau!",
+               "de": "„Schau!",
                "wort": "Look"
               },
               {
@@ -17090,7 +17090,7 @@
               },
               {
                "en": "London!”",
-               "de": "London!”",
+               "de": "London!“",
                "wort": "London"
               }
              ],
@@ -17212,12 +17212,12 @@
               },
               {
                "en": "“Thank",
-               "de": "“Danke",
+               "de": "„Danke",
                "wort": "Thank"
               },
               {
                "en": "you!”",
-               "de": "dir!”",
+               "de": "dir!“",
                "wort": "you"
               }
              ],
@@ -17242,7 +17242,7 @@
               },
               {
                "en": "“It",
-               "de": "“Er",
+               "de": "„Er",
                "wort": "It"
               },
               {
@@ -17257,7 +17257,7 @@
               },
               {
                "en": "good!”",
-               "de": "gut!”",
+               "de": "gut!“",
                "wort": "good"
               }
              ],
@@ -17445,7 +17445,7 @@
               },
               {
                "en": "“Tom,",
-               "de": "“Tom,",
+               "de": "„Tom,",
                "wort": "Tom"
               },
               {
@@ -17470,7 +17470,7 @@
               },
               {
                "en": "monster!”",
-               "de": "Monster!”",
+               "de": "Monster!“",
                "wort": "monster"
               }
              ],
@@ -17499,7 +17499,7 @@
               },
               {
                "en": "“Oh",
-               "de": "“Oh",
+               "de": "„Oh",
                "wort": "Oh"
               },
               {
@@ -17534,7 +17534,7 @@
               },
               {
                "en": "grandma!”",
-               "de": "Oma!”",
+               "de": "Oma!“",
                "wort": "grandma"
               }
              ],
@@ -17549,7 +17549,7 @@
              "tokens": [
               {
                "en": "“It",
-               "de": "“Es",
+               "de": "„Es",
                "wort": "It"
               },
               {
@@ -17569,7 +17569,7 @@
               },
               {
                "en": "today!”",
-               "de": "heute!”",
+               "de": "heute!“",
                "wort": "today"
               },
               {
@@ -17609,12 +17609,12 @@
               },
               {
                "en": "“Sorry,",
-               "de": "“Entschuldigung,",
+               "de": "„Entschuldigung,",
                "wort": "Sorry"
               },
               {
                "en": "Oliver!”",
-               "de": "Oliver!”",
+               "de": "Oliver!“",
                "wort": "Oliver"
               }
              ],
@@ -17638,7 +17638,7 @@
               },
               {
                "en": "“It",
-               "de": "“Es",
+               "de": "„Es",
                "wort": "It"
               },
               {
@@ -17653,7 +17653,7 @@
               },
               {
                "en": "Tom.”",
-               "de": "Tom.”",
+               "de": "Tom.“",
                "wort": "Tom"
               }
              ],
@@ -17695,7 +17695,7 @@
              "tokens": [
               {
                "en": "“We",
-               "de": "“Wir",
+               "de": "„Wir",
                "wort": "We"
               },
               {
@@ -17715,7 +17715,7 @@
               },
               {
                "en": "biscuits!”",
-               "de": "Kekse!”",
+               "de": "Kekse!“",
                "wort": "biscuits"
               }
              ],
@@ -17728,7 +17728,7 @@
              "tokens": [
               {
                "en": "“We",
-               "de": "“Wir",
+               "de": "„Wir",
                "wort": "We"
               },
               {
@@ -17753,7 +17753,7 @@
               },
               {
                "en": "grandma!”",
-               "de": "Oma!”",
+               "de": "Oma!“",
                "wort": "grandma"
               }
              ],
@@ -17873,7 +17873,7 @@
               },
               {
                "en": "“Biscuits?",
-               "de": "“Kekse?",
+               "de": "„Kekse?",
                "wort": "Biscuits"
               },
               {
@@ -17898,7 +17898,7 @@
               },
               {
                "en": "you!”",
-               "de": "euch!”",
+               "de": "euch!“",
                "wort": "you"
               }
              ],
@@ -18097,7 +18097,7 @@
               },
               {
                "en": "“Tom,",
-               "de": "“Tom,",
+               "de": "„Tom,",
                "wort": "Tom"
               },
               {
@@ -18122,7 +18122,7 @@
               },
               {
                "en": "boy!”",
-               "de": "Junge!”",
+               "de": "Junge!“",
                "wort": "boy"
               }
              ],
@@ -18451,7 +18451,7 @@
               },
               {
                "en": "“Happy birthday!”",
-               "de": "“Alles Gute zum Geburtstag!”",
+               "de": "„Alles Gute zum Geburtstag!“",
                "wort": "Happy birthday"
               }
              ],
@@ -18550,7 +18550,7 @@
               },
               {
                "en": "“I",
-               "de": "“Ich",
+               "de": "„Ich",
                "wort": "I"
               },
               {
@@ -18565,7 +18565,7 @@
               },
               {
                "en": "biscuits!”",
-               "de": "Kekse!”",
+               "de": "Kekse!“",
                "wort": "biscuits"
               }
              ],
@@ -18645,7 +18645,7 @@
               },
               {
                "en": "“Thank",
-               "de": "“Danke",
+               "de": "„Danke",
                "wort": "Thank"
               },
               {
@@ -18665,7 +18665,7 @@
               },
               {
                "en": "Tom!”",
-               "de": "Tom!”",
+               "de": "Tom!“",
                "wort": "Tom"
               }
              ],
@@ -18690,7 +18690,7 @@
               },
               {
                "en": "“Sorry,",
-               "de": "“Entschuldigung,",
+               "de": "„Entschuldigung,",
                "wort": "Sorry"
               },
               {
@@ -18720,7 +18720,7 @@
               },
               {
                "en": "monster.”",
-               "de": "Monster.”",
+               "de": "Monster.“",
                "wort": "monster"
               }
              ],
@@ -18744,7 +18744,7 @@
               },
               {
                "en": "“Then",
-               "de": "“Dann",
+               "de": "„Dann",
                "wort": "Then"
               },
               {
@@ -18774,7 +18774,7 @@
               },
               {
                "en": "monster!”",
-               "de": "Monster!”",
+               "de": "Monster!“",
                "wort": "monster"
               }
              ],
@@ -19031,7 +19031,7 @@
               },
               {
                "en": "“Happy birthday!",
-               "de": "“Alles Gute zum Geburtstag!",
+               "de": "„Alles Gute zum Geburtstag!",
                "wort": "Happy birthday"
               },
               {
@@ -19051,7 +19051,7 @@
               },
               {
                "en": "biscuits!”",
-               "de": "Kekse!”",
+               "de": "Kekse!“",
                "wort": "biscuits"
               }
              ],
@@ -19076,7 +19076,7 @@
               },
               {
                "en": "“Football?",
-               "de": "“Fußball?",
+               "de": "„Fußball?",
                "wort": "Football"
               },
               {
@@ -19091,7 +19091,7 @@
               },
               {
                "en": "football!”",
-               "de": "Fußball!”",
+               "de": "Fußball!“",
                "wort": "football"
               }
              ],
@@ -19115,7 +19115,7 @@
               },
               {
                "en": "“Grandma,",
-               "de": "“Oma,",
+               "de": "„Oma,",
                "wort": "Grandma"
               },
               {
@@ -19135,7 +19135,7 @@
               },
               {
                "en": "football?”",
-               "de": "Fußball?”",
+               "de": "Fußball?“",
                "wort": "football"
               }
              ],
@@ -19273,7 +19273,7 @@
               },
               {
                "en": "“Grandma,",
-               "de": "“Oma,",
+               "de": "„Oma,",
                "wort": "Grandma"
               },
               {
@@ -19293,7 +19293,7 @@
               },
               {
                "en": "good!”",
-               "de": "gut!”",
+               "de": "gut!“",
                "wort": "good"
               }
              ],
@@ -19318,7 +19318,7 @@
               },
               {
                "en": "“My",
-               "de": "“Meine",
+               "de": "„Meine",
                "wort": "My"
               },
               {
@@ -19343,7 +19343,7 @@
               },
               {
                "en": "goalkeeper!”",
-               "de": "Torwartin!”",
+               "de": "Torwartin!“",
                "wort": "goalkeeper"
               }
              ],
@@ -19417,7 +19417,7 @@
               },
               {
                "en": "“Football",
-               "de": "“Fußball",
+               "de": "„Fußball",
                "wort": "Football"
               },
               {
@@ -19437,7 +19437,7 @@
               },
               {
                "en": "best!”",
-               "de": "besten!”",
+               "de": "besten!“",
                "wort": "best"
               }
              ],
@@ -19527,7 +19527,7 @@
               },
               {
                "en": "“Can",
-               "de": "“Kann",
+               "de": "„Kann",
                "wort": "Can"
               },
               {
@@ -19557,7 +19557,7 @@
               },
               {
                "en": "grandma?”",
-               "de": "Oma?”",
+               "de": "Oma?“",
                "wort": "grandma"
               }
              ],
@@ -19587,12 +19587,12 @@
               },
               {
                "en": "“Yes!",
-               "de": "“Ja!",
+               "de": "„Ja!",
                "wort": "Yes"
               },
               {
                "en": "Super!”",
-               "de": "Super!”",
+               "de": "Super!“",
                "wort": "Super"
               }
              ],
@@ -19651,7 +19651,7 @@
               },
               {
                "en": "“Happy birthday”",
-               "de": "“Alles Gute zum Geburtstag”",
+               "de": "„Alles Gute zum Geburtstag“",
                "wort": "Happy birthday"
               },
               {
@@ -19769,7 +19769,7 @@
               },
               {
                "en": "“Tom,",
-               "de": "“Tom,",
+               "de": "„Tom,",
                "wort": "Tom"
               },
               {
@@ -19789,7 +19789,7 @@
               },
               {
                "en": "please!”",
-               "de": "bitte!”",
+               "de": "bitte!“",
                "wort": "please"
               }
              ],
@@ -19836,7 +19836,7 @@
              "tokens": [
               {
                "en": "“We",
-               "de": "“Wir",
+               "de": "„Wir",
                "wort": "We"
               },
               {
@@ -19856,7 +19856,7 @@
               },
               {
                "en": "video!”",
-               "de": "Video!”",
+               "de": "Video!“",
                "wort": "video"
               }
              ],
@@ -19869,7 +19869,7 @@
              "tokens": [
               {
                "en": "“We",
-               "de": "“Wir",
+               "de": "„Wir",
                "wort": "We"
               },
               {
@@ -19894,7 +19894,7 @@
               },
               {
                "en": "house!”",
-               "de": "Haus!”",
+               "de": "Haus!“",
                "wort": "house"
               }
              ],
@@ -19984,12 +19984,12 @@
               },
               {
                "en": "“Happy birthday,",
-               "de": "“Alles Gute zum Geburtstag,",
+               "de": "„Alles Gute zum Geburtstag,",
                "wort": "Happy birthday"
               },
               {
                "en": "Grandma!”",
-               "de": "Oma!”",
+               "de": "Oma!“",
                "wort": "Grandma"
               }
              ],
@@ -20312,7 +20312,7 @@
               },
               {
                "en": "“Thank",
-               "de": "“Danke",
+               "de": "„Danke",
                "wort": "Thank"
               },
               {
@@ -20332,7 +20332,7 @@
               },
               {
                "en": "song!”",
-               "de": "Lied!”",
+               "de": "Lied!“",
                "wort": "song"
               }
              ],
@@ -20356,7 +20356,7 @@
               },
               {
                "en": "“And",
-               "de": "“Und",
+               "de": "„Und",
                "wort": "And"
               },
               {
@@ -20381,7 +20381,7 @@
               },
               {
                "en": "boy?”",
-               "de": "Junge?”",
+               "de": "Junge?“",
                "wort": "boy"
               }
              ],
@@ -20406,7 +20406,7 @@
               },
               {
                "en": "“I",
-               "de": "“Ich",
+               "de": "„Ich",
                "wort": "I"
               },
               {
@@ -20426,7 +20426,7 @@
               },
               {
                "en": "boy!”",
-               "de": "Junge!”",
+               "de": "Junge!“",
                "wort": "boy"
               }
              ],
@@ -20668,7 +20668,7 @@
               },
               {
                "en": "“Oliver,",
-               "de": "“Oliver,",
+               "de": "„Oliver,",
                "wort": "Oliver"
               },
               {
@@ -20688,7 +20688,7 @@
               },
               {
                "en": "friends?”",
-               "de": "Freunde?”",
+               "de": "Freunde?“",
                "wort": "friends"
               }
              ],
@@ -20733,7 +20733,7 @@
               },
               {
                "en": "“Happy birthday!”",
-               "de": "“Alles Gute zum Geburtstag!”",
+               "de": "„Alles Gute zum Geburtstag!“",
                "wort": "Happy birthday"
               }
              ],
@@ -20813,12 +20813,12 @@
               },
               {
                "en": "“Woof!",
-               "de": "“Wuff!",
+               "de": "„Wuff!",
                "wort": "Woof"
               },
               {
                "en": "Woof!”",
-               "de": "Wuff!”",
+               "de": "Wuff!“",
                "wort": "Woof"
               }
              ],
@@ -20843,7 +20843,7 @@
               },
               {
                "en": "“The",
-               "de": "“Der",
+               "de": "„Der",
                "wort": "The"
               },
               {
@@ -20863,7 +20863,7 @@
               },
               {
                "en": "us!”",
-               "de": "uns!”",
+               "de": "uns!“",
                "wort": "us"
               }
              ],
@@ -20917,7 +20917,7 @@
               },
               {
                "en": "“This",
-               "de": "“Dies",
+               "de": "„Dies",
                "wort": "This"
               },
               {
@@ -20937,7 +20937,7 @@
               },
               {
                "en": "birthday!”",
-               "de": "Geburtstag!”",
+               "de": "Geburtstag!“",
                "wort": "birthday"
               }
              ],
@@ -21007,7 +21007,7 @@
               },
               {
                "en": "“I",
-               "de": "“Ich",
+               "de": "„Ich",
                "wort": "I"
               },
               {
@@ -21027,7 +21027,7 @@
               },
               {
                "en": "class!”",
-               "de": "Klasse!”",
+               "de": "Klasse!“",
                "wort": "class"
               }
              ],
@@ -21485,7 +21485,7 @@
               },
               {
                "en": "“Robo",
-               "de": "“Robo",
+               "de": "„Robo",
                "wort": "Robo"
               },
               {
@@ -21515,7 +21515,7 @@
               },
               {
                "en": "sing.”",
-               "de": "singen.”",
+               "de": "singen.“",
                "wort": "sing"
               }
              ],
@@ -21540,7 +21540,7 @@
               },
               {
                "en": "“Beep!",
-               "de": "“Piep!",
+               "de": "„Piep!",
                "wort": "Beep"
               },
               {
@@ -21565,7 +21565,7 @@
               },
               {
                "en": "school!”",
-               "de": "Schule!”",
+               "de": "Schule!“",
                "wort": "school"
               }
              ],
@@ -21590,7 +21590,7 @@
               },
               {
                "en": "“Robo,",
-               "de": "“Robo,",
+               "de": "„Robo,",
                "wort": "Robo"
               },
               {
@@ -21610,7 +21610,7 @@
               },
               {
                "en": "cool!”",
-               "de": "cool!”",
+               "de": "cool!“",
                "wort": "cool"
               }
              ],
@@ -21670,7 +21670,7 @@
               },
               {
                "en": "“Robo,",
-               "de": "“Robo,",
+               "de": "„Robo,",
                "wort": "Robo"
               },
               {
@@ -21690,7 +21690,7 @@
               },
               {
                "en": "class!”",
-               "de": "Klasse!”",
+               "de": "Klasse!“",
                "wort": "class"
               }
              ],
@@ -21714,7 +21714,7 @@
               },
               {
                "en": "“Beep,",
-               "de": "“Piep,",
+               "de": "„Piep,",
                "wort": "Beep"
               },
               {
@@ -21729,7 +21729,7 @@
               },
               {
                "en": "Green!”",
-               "de": "Green!”",
+               "de": "Green!“",
                "wort": "Green"
               }
              ],
@@ -21837,7 +21837,7 @@
               },
               {
                "en": "“Beep!",
-               "de": "“Piep!",
+               "de": "„Piep!",
                "wort": "Beep"
               },
               {
@@ -21862,7 +21862,7 @@
               },
               {
                "en": "teacher!”",
-               "de": "Lehrer!”",
+               "de": "Lehrer!“",
                "wort": "teacher"
               }
              ],
@@ -21887,7 +21887,7 @@
               },
               {
                "en": "“Beep,",
-               "de": "“Piep,",
+               "de": "„Piep,",
                "wort": "Beep"
               },
               {
@@ -21907,7 +21907,7 @@
               },
               {
                "en": "books!”",
-               "de": "Bücher!”",
+               "de": "Bücher!“",
                "wort": "books"
               }
              ],
@@ -22037,7 +22037,7 @@
               },
               {
                "en": "“Mrs",
-               "de": "“Frau",
+               "de": "„Frau",
                "wort": "Mrs"
               },
               {
@@ -22062,7 +22062,7 @@
               },
               {
                "en": "minutes!”",
-               "de": "Minuten!”",
+               "de": "Minuten!“",
                "wort": "minutes"
               }
              ],
@@ -22104,7 +22104,7 @@
              "tokens": [
               {
                "en": "“Robo,",
-               "de": "“Robo,",
+               "de": "„Robo,",
                "wort": "Robo"
               },
               {
@@ -22129,7 +22129,7 @@
               },
               {
                "en": "homework?”",
-               "de": "Hausaufgaben?”",
+               "de": "Hausaufgaben?“",
                "wort": "homework"
               }
              ],
@@ -22142,7 +22142,7 @@
              "tokens": [
               {
                "en": "“Robo,",
-               "de": "“Robo,",
+               "de": "„Robo,",
                "wort": "Robo"
               },
               {
@@ -22172,7 +22172,7 @@
               },
               {
                "en": "us?”",
-               "de": "uns?”",
+               "de": "uns?“",
                "wort": "us"
               }
              ],
@@ -22202,7 +22202,7 @@
               },
               {
                "en": "“Beep!",
-               "de": "“Piep!",
+               "de": "„Piep!",
                "wort": "Beep"
               },
               {
@@ -22222,7 +22222,7 @@
               },
               {
                "en": "homework!”",
-               "de": "Hausaufgaben!”",
+               "de": "Hausaufgaben!“",
                "wort": "homework"
               }
              ],
@@ -22466,7 +22466,7 @@
               },
               {
                "en": "“Wow!",
-               "de": "“Wow!",
+               "de": "„Wow!",
                "wort": "Wow"
               },
               {
@@ -22481,7 +22481,7 @@
               },
               {
                "en": "Robo!”",
-               "de": "Robo!”",
+               "de": "Robo!“",
                "wort": "Robo"
               }
              ],
@@ -22655,7 +22655,7 @@
               },
               {
                "en": "“Beep,",
-               "de": "“Piep,",
+               "de": "„Piep,",
                "wort": "Beep"
               },
               {
@@ -22680,7 +22680,7 @@
               },
               {
                "en": "hot!”",
-               "de": "heiß!”",
+               "de": "heiß!“",
                "wort": "hot"
               }
              ],
@@ -22759,7 +22759,7 @@
               },
               {
                "en": "“Oh",
-               "de": "“Oh",
+               "de": "„Oh",
                "wort": "Oh"
               },
               {
@@ -22784,7 +22784,7 @@
               },
               {
                "en": "hot!”",
-               "de": "heiß!”",
+               "de": "heiß!“",
                "wort": "hot"
               }
              ],
@@ -22809,7 +22809,7 @@
               },
               {
                "en": "“What",
-               "de": "“Was",
+               "de": "„Was",
                "wort": "What"
               },
               {
@@ -22824,7 +22824,7 @@
               },
               {
                "en": "do?”",
-               "de": "tun?”",
+               "de": "tun?“",
                "wort": "do"
               }
              ],
@@ -23109,7 +23109,7 @@
               },
               {
                "en": "“Beep!",
-               "de": "“Piep!",
+               "de": "„Piep!",
                "wort": "Beep"
               },
               {
@@ -23134,7 +23134,7 @@
               },
               {
                "en": "Mia!”",
-               "de": "Mia!”",
+               "de": "Mia!“",
                "wort": "Mia"
               }
              ],
@@ -23159,7 +23159,7 @@
               },
               {
                "en": "“It",
-               "de": "“Es",
+               "de": "„Es",
                "wort": "It"
               },
               {
@@ -23179,7 +23179,7 @@
               },
               {
                "en": "now!”",
-               "de": "jetzt!”",
+               "de": "jetzt!“",
                "wort": "now"
               }
              ],
@@ -23399,7 +23399,7 @@
               },
               {
                "en": "“Robo!",
-               "de": "“Robo!",
+               "de": "„Robo!",
                "wort": "Robo"
               },
               {
@@ -23414,7 +23414,7 @@
               },
               {
                "en": "this?”",
-               "de": "dies?”",
+               "de": "dies?“",
                "wort": "this"
               }
              ],
@@ -23485,7 +23485,7 @@
              "tokens": [
               {
                "en": "“Beep!",
-               "de": "“Piep!",
+               "de": "„Piep!",
                "wort": "Beep"
               },
               {
@@ -23520,7 +23520,7 @@
               },
               {
                "en": "class!”",
-               "de": "Klasse!”",
+               "de": "Klasse!“",
                "wort": "class"
               }
              ],
@@ -23533,7 +23533,7 @@
              "tokens": [
               {
                "en": "“Beep!",
-               "de": "“Piep!",
+               "de": "„Piep!",
                "wort": "Beep"
               },
               {
@@ -23553,7 +23553,7 @@
               },
               {
                "en": "homework!”",
-               "de": "Hausaufgaben!”",
+               "de": "Hausaufgaben!“",
                "wort": "homework"
               }
              ],
@@ -23648,7 +23648,7 @@
               },
               {
                "en": "“Homework",
-               "de": "“Hausaufgaben",
+               "de": "„Hausaufgaben",
                "wort": "Homework"
               },
               {
@@ -23678,7 +23678,7 @@
               },
               {
                "en": "Robo!”",
-               "de": "Robo!”",
+               "de": "Robo!“",
                "wort": "Robo"
               }
              ],
@@ -23702,7 +23702,7 @@
               },
               {
                "en": "“Sorry,",
-               "de": "“Entschuldigung,",
+               "de": "„Entschuldigung,",
                "wort": "Sorry"
               },
               {
@@ -23732,7 +23732,7 @@
               },
               {
                "en": "idea.”",
-               "de": "Idee.”",
+               "de": "Idee.“",
                "wort": "idea"
               }
              ],
@@ -23767,7 +23767,7 @@
               },
               {
                "en": "“Sorry,",
-               "de": "“Entschuldigung,",
+               "de": "„Entschuldigung,",
                "wort": "Sorry"
               },
               {
@@ -23777,7 +23777,7 @@
               },
               {
                "en": "Green!”",
-               "de": "Green!”",
+               "de": "Green!“",
                "wort": "Green"
               }
              ],
@@ -23807,7 +23807,7 @@
               },
               {
                "en": "“OK.",
-               "de": "“OK.",
+               "de": "„OK.",
                "wort": "OK"
               },
               {
@@ -23837,7 +23837,7 @@
               },
               {
                "en": "too!”",
-               "de": "auch!”",
+               "de": "auch!“",
                "wort": "too"
               }
              ],
@@ -23862,7 +23862,7 @@
               },
               {
                "en": "“Beep,",
-               "de": "“Piep,",
+               "de": "„Piep,",
                "wort": "Beep"
               },
               {
@@ -23882,7 +23882,7 @@
               },
               {
                "en": "homework?”",
-               "de": "Hausaufgaben?”",
+               "de": "Hausaufgaben?“",
                "wort": "homework"
               }
              ],
@@ -23897,7 +23897,7 @@
              "tokens": [
               {
                "en": "“Robo,",
-               "de": "“Robo,",
+               "de": "„Robo,",
                "wort": "Robo"
               },
               {
@@ -23932,7 +23932,7 @@
               },
               {
                "en": "class!”",
-               "de": "Klasse!”",
+               "de": "Klasse!“",
                "wort": "class"
               }
              ],
@@ -23956,7 +23956,7 @@
               },
               {
                "en": "“Beep,",
-               "de": "“Piep,",
+               "de": "„Piep,",
                "wort": "Beep"
               },
               {
@@ -23976,7 +23976,7 @@
               },
               {
                "en": "beep!”",
-               "de": "piep!”",
+               "de": "piep!“",
                "wort": "beep"
               }
              ],
@@ -24106,7 +24106,7 @@
               },
               {
                "en": "“Beep,",
-               "de": "“Piep,",
+               "de": "„Piep,",
                "wort": "Beep"
               },
               {
@@ -24121,7 +24121,7 @@
               },
               {
                "en": "la!”",
-               "de": "la!”",
+               "de": "la!“",
                "wort": "la"
               }
              ],
@@ -24180,7 +24180,7 @@
               },
               {
                "en": "“This",
-               "de": "“Dies",
+               "de": "„Dies",
                "wort": "This"
               },
               {
@@ -24200,7 +24200,7 @@
               },
               {
                "en": "class!”",
-               "de": "Klasse!”",
+               "de": "Klasse!“",
                "wort": "class"
               }
              ],
@@ -24285,7 +24285,7 @@
               },
               {
                "en": "“Your",
-               "de": "“Deine",
+               "de": "„Deine",
                "wort": "Your"
               },
               {
@@ -24320,7 +24320,7 @@
               },
               {
                "en": "now!”",
-               "de": "jetzt!”",
+               "de": "jetzt!“",
                "wort": "now"
               }
              ],
@@ -24355,7 +24355,7 @@
               },
               {
                "en": "“Beep!",
-               "de": "“Piep!",
+               "de": "„Piep!",
                "wort": "Beep"
               },
               {
@@ -24375,7 +24375,7 @@
               },
               {
                "en": "pupil!”",
-               "de": "Schüler!”",
+               "de": "Schüler!“",
                "wort": "pupil"
               }
              ],
@@ -24734,7 +24734,7 @@
               },
               {
                "en": "“Robo,",
-               "de": "“Robo,",
+               "de": "„Robo,",
                "wort": "Robo"
               },
               {
@@ -24759,7 +24759,7 @@
               },
               {
                "en": "goalkeeper!”",
-               "de": "Torwart!”",
+               "de": "Torwart!“",
                "wort": "goalkeeper"
               }
              ],
@@ -24783,7 +24783,7 @@
               },
               {
                "en": "“Beep,",
-               "de": "“Piep,",
+               "de": "„Piep,",
                "wort": "Beep"
               },
               {
@@ -24798,7 +24798,7 @@
               },
               {
                "en": "football!”",
-               "de": "Fußball!”",
+               "de": "Fußball!“",
                "wort": "football"
               }
              ],
@@ -24868,7 +24868,7 @@
               },
               {
                "en": "“Beep!",
-               "de": "“Piep!",
+               "de": "„Piep!",
                "wort": "Beep"
               },
               {
@@ -24888,7 +24888,7 @@
               },
               {
                "en": "cool!”",
-               "de": "cool!”",
+               "de": "cool!“",
                "wort": "cool"
               }
              ],
@@ -24913,7 +24913,7 @@
               },
               {
                "en": "“Now",
-               "de": "“Jetzt",
+               "de": "„Jetzt",
                "wort": "Now"
               },
               {
@@ -24943,7 +24943,7 @@
               },
               {
                "en": "Robo!”",
-               "de": "Robo!”",
+               "de": "Robo!“",
                "wort": "Robo"
               }
              ],
@@ -25118,7 +25118,7 @@
               },
               {
                "en": "“Is",
-               "de": "“Ist",
+               "de": "„Ist",
                "wort": "Is"
               },
               {
@@ -25138,7 +25138,7 @@
               },
               {
                "en": "OK?”",
-               "de": "OK?”",
+               "de": "OK?“",
                "wort": "OK"
               }
              ],
@@ -25163,7 +25163,7 @@
               },
               {
                "en": "“Beep,",
-               "de": "“Piep,",
+               "de": "„Piep,",
                "wort": "Beep"
               },
               {
@@ -25173,7 +25173,7 @@
               },
               {
                "en": "beep!”",
-               "de": "piep!”",
+               "de": "piep!“",
                "wort": "beep"
               }
              ],
@@ -25198,7 +25198,7 @@
               },
               {
                "en": "“Robo",
-               "de": "“Robo",
+               "de": "„Robo",
                "wort": "Robo"
               },
               {
@@ -25213,7 +25213,7 @@
               },
               {
                "en": "beep!”",
-               "de": "piep!”",
+               "de": "piep!“",
                "wort": "beep"
               }
              ],
@@ -25238,7 +25238,7 @@
               },
               {
                "en": "“Robo,",
-               "de": "“Robo,",
+               "de": "„Robo,",
                "wort": "Robo"
               },
               {
@@ -25258,7 +25258,7 @@
               },
               {
                "en": "name?”",
-               "de": "Name?”",
+               "de": "Name?“",
                "wort": "name"
               }
              ],
@@ -25282,7 +25282,7 @@
               },
               {
                "en": "“Beep,",
-               "de": "“Piep,",
+               "de": "„Piep,",
                "wort": "Beep"
               },
               {
@@ -25292,7 +25292,7 @@
               },
               {
                "en": "beep!”",
-               "de": "piep!”",
+               "de": "piep!“",
                "wort": "beep"
               }
              ],
@@ -25317,7 +25317,7 @@
               },
               {
                "en": "“Robo,",
-               "de": "“Robo,",
+               "de": "„Robo,",
                "wort": "Robo"
               },
               {
@@ -25332,7 +25332,7 @@
               },
               {
                "en": "English!”",
-               "de": "Englisch!”",
+               "de": "Englisch!“",
                "wort": "English"
               }
              ],
@@ -25356,7 +25356,7 @@
               },
               {
                "en": "“Beep?",
-               "de": "“Piep?",
+               "de": "„Piep?",
                "wort": "Beep"
               },
               {
@@ -25366,7 +25366,7 @@
               },
               {
                "en": "beep!”",
-               "de": "piep!”",
+               "de": "piep!“",
                "wort": "beep"
               }
              ],
@@ -25651,12 +25651,12 @@
               },
               {
                "en": "“Meow!",
-               "de": "“Miau!",
+               "de": "„Miau!",
                "wort": "Meow"
               },
               {
                "en": "Meow!”",
-               "de": "Miau!”",
+               "de": "Miau!“",
                "wort": "Meow"
               }
              ],
@@ -25731,7 +25731,7 @@
               },
               {
                "en": "“Robo",
-               "de": "“Robo",
+               "de": "„Robo",
                "wort": "Robo"
               },
               {
@@ -25751,7 +25751,7 @@
               },
               {
                "en": "now!”",
-               "de": "jetzt!”",
+               "de": "jetzt!“",
                "wort": "now"
               }
              ],
@@ -25831,7 +25831,7 @@
               },
               {
                "en": "“Robo,",
-               "de": "“Robo,",
+               "de": "„Robo,",
                "wort": "Robo"
               },
               {
@@ -25856,7 +25856,7 @@
               },
               {
                "en": "here!”",
-               "de": "hier!”",
+               "de": "hier!“",
                "wort": "here"
               }
              ],
@@ -26016,7 +26016,7 @@
               },
               {
                "en": "“Meow!”",
-               "de": "“Miau!”",
+               "de": "„Miau!“",
                "wort": "Meow"
               },
               {
@@ -26036,7 +26036,7 @@
               },
               {
                "en": "“Robo?",
-               "de": "“Robo?",
+               "de": "„Robo?",
                "wort": "Robo"
               },
               {
@@ -26051,7 +26051,7 @@
               },
               {
                "en": "Robo?”",
-               "de": "Robo?”",
+               "de": "Robo?“",
                "wort": "Robo"
               }
              ],
@@ -26136,7 +26136,7 @@
               },
               {
                "en": "“Beep!",
-               "de": "“Piep!",
+               "de": "„Piep!",
                "wort": "Beep"
               },
               {
@@ -26166,7 +26166,7 @@
               },
               {
                "en": "Robo!”",
-               "de": "Robo!”",
+               "de": "Robo!“",
                "wort": "Robo"
               }
              ],
@@ -26196,7 +26196,7 @@
               },
               {
                "en": "“Hello,",
-               "de": "“Hallo,",
+               "de": "„Hallo,",
                "wort": "Hello"
               },
               {
@@ -26211,7 +26211,7 @@
               },
               {
                "en": "cat!”",
-               "de": "Katze!”",
+               "de": "Katze!“",
                "wort": "cat"
               }
              ],
@@ -26326,7 +26326,7 @@
               },
               {
                "en": "“Look,",
-               "de": "“Schau,",
+               "de": "„Schau,",
                "wort": "Look"
               },
               {
@@ -26356,7 +26356,7 @@
               },
               {
                "en": "Apple!”",
-               "de": "Apfel!”",
+               "de": "Apfel!“",
                "wort": "Apple"
               }
              ],
@@ -26381,12 +26381,12 @@
               },
               {
                "en": "“Beep!",
-               "de": "“Piep!",
+               "de": "„Piep!",
                "wort": "Beep"
               },
               {
                "en": "Apple!”",
-               "de": "Apfel!”",
+               "de": "Apfel!“",
                "wort": "Apple"
               }
              ],
@@ -26415,7 +26415,7 @@
               },
               {
                "en": "“This",
-               "de": "“Dies",
+               "de": "„Dies",
                "wort": "This"
               },
               {
@@ -26435,7 +26435,7 @@
               },
               {
                "en": "Elephant!”",
-               "de": "Elefant!”",
+               "de": "Elefant!“",
                "wort": "Elephant"
               }
              ],
@@ -26460,12 +26460,12 @@
               },
               {
                "en": "“Beep!",
-               "de": "“Piep!",
+               "de": "„Piep!",
                "wort": "Beep"
               },
               {
                "en": "Elephant!”",
-               "de": "Elefant!”",
+               "de": "Elefant!“",
                "wort": "Elephant"
               }
              ],
@@ -26489,7 +26489,7 @@
               },
               {
                "en": "“This",
-               "de": "“Dies",
+               "de": "„Dies",
                "wort": "This"
               },
               {
@@ -26509,7 +26509,7 @@
               },
               {
                "en": "Robo.”",
-               "de": "Robo.”",
+               "de": "Robo.“",
                "wort": "Robo"
               }
              ],
@@ -26534,7 +26534,7 @@
               },
               {
                "en": "“This",
-               "de": "“Dies",
+               "de": "„Dies",
                "wort": "This"
               },
               {
@@ -26549,7 +26549,7 @@
               },
               {
                "en": "banana!”",
-               "de": "Banane!”",
+               "de": "Banane!“",
                "wort": "banana"
               }
              ],
@@ -26773,7 +26773,7 @@
               },
               {
                "en": "“Beep!",
-               "de": "“Piep!",
+               "de": "„Piep!",
                "wort": "Beep"
               },
               {
@@ -26808,7 +26808,7 @@
               },
               {
                "en": "English!”",
-               "de": "Englisch!”",
+               "de": "Englisch!“",
                "wort": "English"
               }
              ],
@@ -26823,7 +26823,7 @@
              "tokens": [
               {
                "en": "“The",
-               "de": "“Die",
+               "de": "„Die",
                "wort": "The"
               },
               {
@@ -26843,7 +26843,7 @@
               },
               {
                "en": "teacher!”",
-               "de": "Lehrer!”",
+               "de": "Lehrer!“",
                "wort": "teacher"
               }
              ],
@@ -26872,7 +26872,7 @@
               },
               {
                "en": "“Super,",
-               "de": "“Super,",
+               "de": "„Super,",
                "wort": "Super"
               },
               {
@@ -26897,7 +26897,7 @@
               },
               {
                "en": "teachers!”",
-               "de": "Lehrer!”",
+               "de": "Lehrer!“",
                "wort": "teachers"
               }
              ],
@@ -26922,7 +26922,7 @@
               },
               {
                "en": "“Beep,",
-               "de": "“Piep,",
+               "de": "„Piep,",
                "wort": "Beep"
               },
               {
@@ -26937,7 +26937,7 @@
               },
               {
                "en": "English!”",
-               "de": "Englisch!”",
+               "de": "Englisch!“",
                "wort": "English"
               }
              ],
@@ -26967,7 +26967,7 @@
               },
               {
                "en": "“Beep!",
-               "de": "“Piep!",
+               "de": "„Piep!",
                "wort": "Beep"
               },
               {
@@ -26987,7 +26987,7 @@
               },
               {
                "en": "music!”",
-               "de": "Musik!”",
+               "de": "Musik!“",
                "wort": "music"
               }
              ],
@@ -27092,7 +27092,7 @@
               },
               {
                "en": "“Robo,",
-               "de": "“Robo,",
+               "de": "„Robo,",
                "wort": "Robo"
               },
               {
@@ -27112,7 +27112,7 @@
               },
               {
                "en": "super!”",
-               "de": "super!”",
+               "de": "super!“",
                "wort": "super"
               }
              ],
@@ -27182,7 +27182,7 @@
               },
               {
                "en": "“I",
-               "de": "“Ich",
+               "de": "„Ich",
                "wort": "I"
               },
               {
@@ -27197,7 +27197,7 @@
               },
               {
                "en": "song!”",
-               "de": "Lied!”",
+               "de": "Lied!“",
                "wort": "song"
               }
              ],
@@ -27371,7 +27371,7 @@
               },
               {
                "en": "“Mia,",
-               "de": "“Mia,",
+               "de": "„Mia,",
                "wort": "Mia"
               },
               {
@@ -27396,7 +27396,7 @@
               },
               {
                "en": "penguin!”",
-               "de": "Pinguin!”",
+               "de": "Pinguin!“",
                "wort": "penguin"
               }
              ],
@@ -27441,12 +27441,12 @@
               },
               {
                "en": "“Beep!",
-               "de": "“Piep!",
+               "de": "„Piep!",
                "wort": "Beep"
               },
               {
                "en": "Beep!”",
-               "de": "Piep!”",
+               "de": "Piep!“",
                "wort": "Beep"
               }
              ],
@@ -27670,7 +27670,7 @@
               },
               {
                "en": "“Dance,",
-               "de": "“Tanz,",
+               "de": "„Tanz,",
                "wort": "Dance"
               },
               {
@@ -27680,7 +27680,7 @@
               },
               {
                "en": "dance!”",
-               "de": "tanz!”",
+               "de": "tanz!“",
                "wort": "dance"
               }
              ],
@@ -27760,7 +27760,7 @@
               },
               {
                "en": "“This",
-               "de": "“Dies",
+               "de": "„Dies",
                "wort": "This"
               },
               {
@@ -27780,7 +27780,7 @@
               },
               {
                "en": "video!”",
-               "de": "Video!”",
+               "de": "Video!“",
                "wort": "video"
               }
              ],
@@ -28165,7 +28165,7 @@
               },
               {
                "en": "“Robo,",
-               "de": "“Robo,",
+               "de": "„Robo,",
                "wort": "Robo"
               },
               {
@@ -28185,7 +28185,7 @@
               },
               {
                "en": "maths!”",
-               "de": "Mathe!”",
+               "de": "Mathe!“",
                "wort": "maths"
               }
              ],
@@ -28255,7 +28255,7 @@
               },
               {
                "en": "“Mrs",
-               "de": "“Frau",
+               "de": "„Frau",
                "wort": "Mrs"
               },
               {
@@ -28270,7 +28270,7 @@
               },
               {
                "en": "dance!”",
-               "de": "tanzen!”",
+               "de": "tanzen!“",
                "wort": "dance"
               }
              ],
@@ -28375,7 +28375,7 @@
               },
               {
                "en": "“Beep!",
-               "de": "“Piep!",
+               "de": "„Piep!",
                "wort": "Beep"
               },
               {
@@ -28395,7 +28395,7 @@
               },
               {
                "en": "Green!”",
-               "de": "Green!”",
+               "de": "Green!“",
                "wort": "Green"
               }
              ],
@@ -28499,7 +28499,7 @@
               },
               {
                "en": "“Ben!",
-               "de": "“Ben!",
+               "de": "„Ben!",
                "wort": "Ben"
               },
               {
@@ -28514,7 +28514,7 @@
               },
               {
                "en": "please!”",
-               "de": "bitte!”",
+               "de": "bitte!“",
                "wort": "please"
               }
              ],
@@ -28544,7 +28544,7 @@
               },
               {
                "en": "“OK.",
-               "de": "“OK.",
+               "de": "„OK.",
                "wort": "OK"
               },
               {
@@ -28564,7 +28564,7 @@
               },
               {
                "en": "class!”",
-               "de": "Klasse!”",
+               "de": "Klasse!“",
                "wort": "class"
               }
              ],
@@ -28588,7 +28588,7 @@
               },
               {
                "en": "“OK,",
-               "de": "“OK,",
+               "de": "„OK,",
                "wort": "OK"
               },
               {
@@ -28618,7 +28618,7 @@
               },
               {
                "en": "class.”",
-               "de": "Klasse.”",
+               "de": "Klasse.“",
                "wort": "class"
               }
              ],
@@ -28738,7 +28738,7 @@
               },
               {
                "en": "“Beep,",
-               "de": "“Piep,",
+               "de": "„Piep,",
                "wort": "Beep"
               },
               {
@@ -28758,7 +28758,7 @@
               },
               {
                "en": "dance!”",
-               "de": "tanzt!”",
+               "de": "tanzt!“",
                "wort": "dance"
               }
              ],
@@ -28788,7 +28788,7 @@
               },
               {
                "en": "“Beep!",
-               "de": "“Piep!",
+               "de": "„Piep!",
                "wort": "Beep"
               },
               {
@@ -28813,7 +28813,7 @@
               },
               {
                "en": "music!”",
-               "de": "Musik!”",
+               "de": "Musik!“",
                "wort": "music"
               }
              ],
@@ -28888,7 +28888,7 @@
               },
               {
                "en": "“Two",
-               "de": "“Zwei",
+               "de": "„Zwei",
                "wort": "Two"
               },
               {
@@ -28898,7 +28898,7 @@
               },
               {
                "en": "three?”",
-               "de": "drei?”",
+               "de": "drei?“",
                "wort": "three"
               }
              ],
@@ -29007,7 +29007,7 @@
               },
               {
                "en": "“Beep!",
-               "de": "“Piep!",
+               "de": "„Piep!",
                "wort": "Beep"
               },
               {
@@ -29027,7 +29027,7 @@
               },
               {
                "en": "five!”",
-               "de": "fünf!”",
+               "de": "fünf!“",
                "wort": "five"
               }
              ],
@@ -29056,7 +29056,7 @@
               },
               {
                "en": "“Ten",
-               "de": "“Zehn",
+               "de": "„Zehn",
                "wort": "Ten"
               },
               {
@@ -29066,7 +29066,7 @@
               },
               {
                "en": "ten?”",
-               "de": "zehn?”",
+               "de": "zehn?“",
                "wort": "ten"
               }
              ],
@@ -29090,7 +29090,7 @@
               },
               {
                "en": "“It",
-               "de": "“Es",
+               "de": "„Es",
                "wort": "It"
               },
               {
@@ -29100,7 +29100,7 @@
               },
               {
                "en": "twenty!”",
-               "de": "zwanzig!”",
+               "de": "zwanzig!“",
                "wort": "twenty"
               }
              ],
@@ -29124,7 +29124,7 @@
               },
               {
                "en": "“Oh",
-               "de": "“Oh",
+               "de": "„Oh",
                "wort": "Oh"
               },
               {
@@ -29139,7 +29139,7 @@
               },
               {
                "en": "jumps!”",
-               "de": "Sprünge!”",
+               "de": "Sprünge!“",
                "wort": "jumps"
               }
              ],
@@ -29219,7 +29219,7 @@
               },
               {
                "en": "“Eighteen,",
-               "de": "“Achtzehn,",
+               "de": "„Achtzehn,",
                "wort": "Eighteen"
               },
               {
@@ -29229,7 +29229,7 @@
               },
               {
                "en": "twenty!”",
-               "de": "zwanzig!”",
+               "de": "zwanzig!“",
                "wort": "twenty"
               }
              ],
@@ -29314,7 +29314,7 @@
               },
               {
                "en": "“Maths",
-               "de": "“Mathe",
+               "de": "„Mathe",
                "wort": "Maths"
               },
               {
@@ -29334,7 +29334,7 @@
               },
               {
                "en": "cool!”",
-               "de": "cool!”",
+               "de": "cool!“",
                "wort": "cool"
               }
              ],
@@ -29359,7 +29359,7 @@
               },
               {
                "en": "“Beep,",
-               "de": "“Piep,",
+               "de": "„Piep,",
                "wort": "Beep"
               },
               {
@@ -29384,7 +29384,7 @@
               },
               {
                "en": "again?”",
-               "de": "wieder?”",
+               "de": "wieder?“",
                "wort": "again"
               }
              ],
@@ -29414,7 +29414,7 @@
               },
               {
                "en": "“No,",
-               "de": "“Nein,",
+               "de": "„Nein,",
                "wort": "No"
               },
               {
@@ -29429,7 +29429,7 @@
               },
               {
                "en": "Robo!”",
-               "de": "Robo!”",
+               "de": "Robo!“",
                "wort": "Robo"
               }
              ],
@@ -29628,7 +29628,7 @@
               },
               {
                "en": "“Wow!",
-               "de": "“Wow!",
+               "de": "„Wow!",
                "wort": "Wow"
               },
               {
@@ -29643,7 +29643,7 @@
               },
               {
                "en": "fly!”",
-               "de": "fliegen!”",
+               "de": "fliegen!“",
                "wort": "fly"
               }
              ],
@@ -29668,7 +29668,7 @@
               },
               {
                "en": "“Beep,",
-               "de": "“Piep,",
+               "de": "„Piep,",
                "wort": "Beep"
               },
               {
@@ -29688,7 +29688,7 @@
               },
               {
                "en": "bird!”",
-               "de": "Vogel!”",
+               "de": "Vogel!“",
                "wort": "bird"
               }
              ],
@@ -29882,7 +29882,7 @@
               },
               {
                "en": "“Oh",
-               "de": "“Oh",
+               "de": "„Oh",
                "wort": "Oh"
               },
               {
@@ -29917,7 +29917,7 @@
               },
               {
                "en": "minutes!”",
-               "de": "Minuten!”",
+               "de": "Minuten!“",
                "wort": "minutes"
               }
              ],
@@ -29969,7 +29969,7 @@
               },
               {
                "en": "“Robo,",
-               "de": "“Robo,",
+               "de": "„Robo,",
                "wort": "Robo"
               },
               {
@@ -29984,7 +29984,7 @@
               },
               {
                "en": "here!”",
-               "de": "hierher!”",
+               "de": "hierher!“",
                "wort": "here"
               }
              ],
@@ -30057,7 +30057,7 @@
               },
               {
                "en": "“Robo,",
-               "de": "“Robo,",
+               "de": "„Robo,",
                "wort": "Robo"
               },
               {
@@ -30072,7 +30072,7 @@
               },
               {
                "en": "here!”",
-               "de": "hierher!”",
+               "de": "hierher!“",
                "wort": "here"
               }
              ],
@@ -30191,7 +30191,7 @@
               },
               {
                "en": "“Thank",
-               "de": "“Danke",
+               "de": "„Danke",
                "wort": "Thank"
               },
               {
@@ -30201,7 +30201,7 @@
               },
               {
                "en": "Robo!”",
-               "de": "Robo!”",
+               "de": "Robo!“",
                "wort": "Robo"
               }
              ],
@@ -30280,12 +30280,12 @@
               },
               {
                "en": "“Tweet,",
-               "de": "“Piep,",
+               "de": "„Piep,",
                "wort": "Tweet"
               },
               {
                "en": "tweet!”",
-               "de": "piep!”",
+               "de": "piep!“",
                "wort": "tweet"
               }
              ],
@@ -30353,12 +30353,12 @@
               },
               {
                "en": "“Beep,",
-               "de": "“Piep,",
+               "de": "„Piep,",
                "wort": "Beep"
               },
               {
                "en": "beep!”",
-               "de": "piep!”",
+               "de": "piep!“",
                "wort": "beep"
               }
              ],
@@ -30383,7 +30383,7 @@
               },
               {
                "en": "“Now",
-               "de": "“Jetzt",
+               "de": "„Jetzt",
                "wort": "Now"
               },
               {
@@ -30403,7 +30403,7 @@
               },
               {
                "en": "friend!”",
-               "de": "Freund!”",
+               "de": "Freund!“",
                "wort": "friend"
               }
              ],
@@ -30493,7 +30493,7 @@
               },
               {
                "en": "“Robo!",
-               "de": "“Robo!",
+               "de": "„Robo!",
                "wort": "Robo"
               },
               {
@@ -30518,7 +30518,7 @@
               },
               {
                "en": "head?”",
-               "de": "Kopf?”",
+               "de": "Kopf?“",
                "wort": "head"
               }
              ],
@@ -30542,7 +30542,7 @@
               },
               {
                "en": "“Beep!",
-               "de": "“Piep!",
+               "de": "„Piep!",
                "wort": "Beep"
               },
               {
@@ -30582,7 +30582,7 @@
               },
               {
                "en": "Tweet!”",
-               "de": "Tweet!”",
+               "de": "Tweet!“",
                "wort": "Tweet"
               }
              ],
@@ -30612,7 +30612,7 @@
               },
               {
                "en": "“Tweet,",
-               "de": "“Tweet,",
+               "de": "„Tweet,",
                "wort": "Tweet"
               },
               {
@@ -30637,7 +30637,7 @@
               },
               {
                "en": "us!”",
-               "de": "uns!”",
+               "de": "uns!“",
                "wort": "us"
               }
              ],
@@ -31145,7 +31145,7 @@
               },
               {
                "en": "“Robo!",
-               "de": "“Robo!",
+               "de": "„Robo!",
                "wort": "Robo"
               },
               {
@@ -31175,7 +31175,7 @@
               },
               {
                "en": "break!”",
-               "de": "Pause!”",
+               "de": "Pause!“",
                "wort": "break"
               }
              ],
@@ -31200,7 +31200,7 @@
               },
               {
                "en": "“Beep!",
-               "de": "“Piep!",
+               "de": "„Piep!",
                "wort": "Beep"
               },
               {
@@ -31230,7 +31230,7 @@
               },
               {
                "en": "children!”",
-               "de": "Kinder!”",
+               "de": "Kinder!“",
                "wort": "children"
               }
              ],
@@ -31359,7 +31359,7 @@
               },
               {
                "en": "“OK,",
-               "de": "“OK,",
+               "de": "„OK,",
                "wort": "OK"
               },
               {
@@ -31374,7 +31374,7 @@
               },
               {
                "en": "minutes!”",
-               "de": "Minuten!”",
+               "de": "Minuten!“",
                "wort": "minutes"
               }
              ],
@@ -31399,7 +31399,7 @@
               },
               {
                "en": "“Beep,",
-               "de": "“Piep,",
+               "de": "„Piep,",
                "wort": "Beep"
               },
               {
@@ -31419,7 +31419,7 @@
               },
               {
                "en": "Green!”",
-               "de": "Green!”",
+               "de": "Green!“",
                "wort": "Green"
               }
              ],
@@ -31794,7 +31794,7 @@
               },
               {
                "en": "“Mia,",
-               "de": "“Mia,",
+               "de": "„Mia,",
                "wort": "Mia",
                "verdeckt": "de"
               },
@@ -31824,7 +31824,7 @@
               },
               {
                "en": "tree?”",
-               "de": "Baum?”",
+               "de": "Baum?“",
                "wort": "tree",
                "verdeckt": "de"
               }
@@ -32046,7 +32046,7 @@
               },
               {
                "en": "“Hello,",
-               "de": "“Hallo,",
+               "de": "„Hallo,",
                "wort": "Hello",
                "verdeckt": "de"
               },
@@ -32058,7 +32058,7 @@
               },
               {
                "en": "dragon!”",
-               "de": "Drache!”",
+               "de": "Drache!“",
                "wort": "dragon",
                "verdeckt": "de"
               }
@@ -32184,7 +32184,7 @@
               },
               {
                "en": "“Now",
-               "de": "“Jetzt",
+               "de": "„Jetzt",
                "wort": "Now",
                "verdeckt": "de"
               },
@@ -32208,7 +32208,7 @@
               },
               {
                "en": "bananas!”",
-               "de": "Bananen!”",
+               "de": "Bananen!“",
                "wort": "bananas",
                "verdeckt": "de"
               }
@@ -32235,7 +32235,7 @@
               },
               {
                "en": "“You",
-               "de": "“Du",
+               "de": "„Du",
                "wort": "You",
                "verdeckt": "de"
               },
@@ -32253,7 +32253,7 @@
               },
               {
                "en": "hungry!”",
-               "de": "hungrig!”",
+               "de": "hungrig!“",
                "wort": "hungry",
                "verdeckt": "de"
               }
@@ -32299,7 +32299,7 @@
               },
               {
                "en": "“Where",
-               "de": "“Wo",
+               "de": "„Wo",
                "wort": "Where",
                "verdeckt": "de"
               },
@@ -32317,7 +32317,7 @@
               },
               {
                "en": "mum?”",
-               "de": "Mama?”",
+               "de": "Mama?“",
                "wort": "mum",
                "verdeckt": "de"
               }
@@ -32345,7 +32345,7 @@
               },
               {
                "en": "“Is",
-               "de": "“Ist",
+               "de": "„Ist",
                "wort": "Is",
                "verdeckt": "de"
               },
@@ -32375,7 +32375,7 @@
               },
               {
                "en": "dragon?”",
-               "de": "Drache?”",
+               "de": "Drache?“",
                "wort": "dragon",
                "verdeckt": "de"
               }
@@ -32408,7 +32408,7 @@
               },
               {
                "en": "“Yes,",
-               "de": "“Ja,",
+               "de": "„Ja,",
                "wort": "Yes",
                "verdeckt": "de"
               },
@@ -32432,7 +32432,7 @@
               },
               {
                "en": "big!”",
-               "de": "groß!”",
+               "de": "groß!“",
                "wort": "big",
                "verdeckt": "de"
               }
@@ -32475,7 +32475,7 @@
              "tokens": [
               {
                "en": "“Come",
-               "de": "“Komm",
+               "de": "„Komm",
                "wort": "Come"
               },
               {
@@ -32490,7 +32490,7 @@
               },
               {
                "en": "house!”",
-               "de": "Haus!”",
+               "de": "Haus!“",
                "wort": "house"
               }
              ],
@@ -32503,7 +32503,7 @@
              "tokens": [
               {
                "en": "“We",
-               "de": "“Wir",
+               "de": "„Wir",
                "wort": "We"
               },
               {
@@ -32528,7 +32528,7 @@
               },
               {
                "en": "mum!”",
-               "de": "Mama!”",
+               "de": "Mama!“",
                "wort": "mum"
               }
              ],
@@ -32716,7 +32716,7 @@
               },
               {
                "en": "“Grandma,",
-               "de": "“Oma,",
+               "de": "„Oma,",
                "wort": "Grandma",
                "verdeckt": "de"
               },
@@ -32740,7 +32740,7 @@
               },
               {
                "en": "dragon!”",
-               "de": "Drache!”",
+               "de": "Drache!“",
                "wort": "dragon",
                "verdeckt": "de"
               }
@@ -32853,7 +32853,7 @@
              "tokens": [
               {
                "en": "“A",
-               "de": "“Ein",
+               "de": "„Ein",
                "wort": "A",
                "verdeckt": "de"
               },
@@ -32889,7 +32889,7 @@
               },
               {
                "en": "dragons!”",
-               "de": "Drachen!”",
+               "de": "Drachen!“",
                "wort": "dragons",
                "verdeckt": "de"
               }
@@ -32917,7 +32917,7 @@
               },
               {
                "en": "“Dragon,",
-               "de": "“Drache,",
+               "de": "„Drache,",
                "wort": "Dragon",
                "verdeckt": "de"
               },
@@ -32935,7 +32935,7 @@
               },
               {
                "en": "hungry?”",
-               "de": "hungrig?”",
+               "de": "hungrig?“",
                "wort": "hungry",
                "verdeckt": "de"
               }
@@ -32969,7 +32969,7 @@
               },
               {
                "en": "“Yes,",
-               "de": "“Ja,",
+               "de": "„Ja,",
                "wort": "Yes",
                "verdeckt": "de"
               },
@@ -32993,7 +32993,7 @@
               },
               {
                "en": "hungry!”",
-               "de": "hungrig!”",
+               "de": "hungrig!“",
                "wort": "hungry",
                "verdeckt": "de"
               }
@@ -33124,13 +33124,13 @@
               },
               {
                "en": "“Bye,",
-               "de": "“Tschüss,",
+               "de": "„Tschüss,",
                "wort": "Bye",
                "verdeckt": "de"
               },
               {
                "en": "dragon!”",
-               "de": "Drache!”",
+               "de": "Drache!“",
                "wort": "dragon",
                "verdeckt": "de"
               }
@@ -33222,7 +33222,7 @@
               },
               {
                "en": "“The",
-               "de": "“Der",
+               "de": "„Der",
                "wort": "The",
                "verdeckt": "de"
               },
@@ -33246,7 +33246,7 @@
               },
               {
                "en": "here.”",
-               "de": "hier.”",
+               "de": "hier.“",
                "wort": "here",
                "verdeckt": "de"
               }
@@ -33610,7 +33610,7 @@
              "tokens": [
               {
                "en": "“Mum?",
-               "de": "“Mama?",
+               "de": "„Mama?",
                "wort": "Mum",
                "verdeckt": "de"
               },
@@ -33634,7 +33634,7 @@
               },
               {
                "en": "you?”",
-               "de": "du?”",
+               "de": "du?“",
                "wort": "you",
                "verdeckt": "de"
               }
@@ -33752,7 +33752,7 @@
               },
               {
                "en": "“Little",
-               "de": "“Kleiner",
+               "de": "„Kleiner",
                "wort": "Little",
                "verdeckt": "de"
               },
@@ -33788,7 +33788,7 @@
               },
               {
                "en": "mum.”",
-               "de": "Mama.”",
+               "de": "Mama.“",
                "wort": "mum",
                "verdeckt": "de"
               }
@@ -34380,7 +34380,7 @@
               },
               {
                "en": "“Mum!”",
-               "de": "“Mama!”",
+               "de": "„Mama!“",
                "wort": "Mum",
                "verdeckt": "de"
               }
@@ -34414,7 +34414,7 @@
               },
               {
                "en": "“I",
-               "de": "“Ich",
+               "de": "„Ich",
                "wort": "I",
                "verdeckt": "de"
               },
@@ -34450,7 +34450,7 @@
               },
               {
                "en": "you!”",
-               "de": "dir!”",
+               "de": "dir!“",
                "wort": "you",
                "verdeckt": "de"
               }
@@ -34562,7 +34562,7 @@
               },
               {
                "en": "“Two",
-               "de": "“Zwei",
+               "de": "„Zwei",
                "wort": "Two",
                "verdeckt": "de"
               },
@@ -34586,7 +34586,7 @@
               },
               {
                "en": "garden!”",
-               "de": "Garten!”",
+               "de": "Garten!“",
                "wort": "garden",
                "verdeckt": "de"
               }
@@ -34863,7 +34863,7 @@
               },
               {
                "en": "“Mum,",
-               "de": "“Mama,",
+               "de": "„Mama,",
                "wort": "Mum",
                "verdeckt": "de"
               },
@@ -34881,7 +34881,7 @@
               },
               {
                "en": "you?”",
-               "de": "du?”",
+               "de": "du?“",
                "wort": "you",
                "verdeckt": "de"
               }
@@ -35145,7 +35145,7 @@
               },
               {
                "en": "“Mia!",
-               "de": "“Mia!",
+               "de": "„Mia!",
                "wort": "Mia",
                "verdeckt": "de"
               },
@@ -35169,7 +35169,7 @@
               },
               {
                "en": "video!”",
-               "de": "Video!”",
+               "de": "Video!“",
                "wort": "video",
                "verdeckt": "de"
               }
@@ -35185,7 +35185,7 @@
              "tokens": [
               {
                "en": "“And",
-               "de": "“Und",
+               "de": "„Und",
                "wort": "And",
                "verdeckt": "de"
               },
@@ -35239,7 +35239,7 @@
               },
               {
                "en": "garden!”",
-               "de": "Garten!”",
+               "de": "Garten!“",
                "wort": "garden",
                "verdeckt": "de"
               }
@@ -35464,13 +35464,13 @@
               },
               {
                "en": "“Mum!",
-               "de": "“Mama!",
+               "de": "„Mama!",
                "wort": "Mum",
                "verdeckt": "de"
               },
               {
                "en": "Mum!”",
-               "de": "Mama!”",
+               "de": "Mama!“",
                "wort": "Mum",
                "verdeckt": "de"
               }
@@ -35562,7 +35562,7 @@
               },
               {
                "en": "“She",
-               "de": "“Sie",
+               "de": "„Sie",
                "wort": "She",
                "verdeckt": "de"
               },
@@ -35616,7 +35616,7 @@
               },
               {
                "en": "apples!”",
-               "de": "Äpfel!”",
+               "de": "Äpfel!“",
                "wort": "apples",
                "verdeckt": "de"
               }
@@ -35754,7 +35754,7 @@
               },
               {
                "en": "“It",
-               "de": "“Es",
+               "de": "„Es",
                "wort": "It",
                "verdeckt": "de"
               },
@@ -35784,7 +35784,7 @@
               },
               {
                "en": "dragons!”",
-               "de": "Drachen!”",
+               "de": "Drachen!“",
                "wort": "dragons",
                "verdeckt": "de"
               }
@@ -35881,7 +35881,7 @@
               },
               {
                "en": "“Good",
-               "de": "“Gute",
+               "de": "„Gute",
                "wort": "Good",
                "verdeckt": "de"
               },
@@ -35899,7 +35899,7 @@
               },
               {
                "en": "dragon!”",
-               "de": "Drache!”",
+               "de": "Drache!“",
                "wort": "dragon",
                "verdeckt": "de"
               }
@@ -36775,7 +36775,7 @@
               },
               {
                "en": "“Where",
-               "de": "“Wo",
+               "de": "„Wo",
                "wort": "Where",
                "verdeckt": "de"
               },
@@ -36793,7 +36793,7 @@
               },
               {
                "en": "cake?”",
-               "de": "Kuchen?”",
+               "de": "Kuchen?“",
                "wort": "cake",
                "verdeckt": "de"
               }
@@ -36995,7 +36995,7 @@
               },
               {
                "en": "“Now",
-               "de": "“Jetzt",
+               "de": "„Jetzt",
                "wort": "Now",
                "verdeckt": "de"
               },
@@ -37031,7 +37031,7 @@
               },
               {
                "en": "mum!”",
-               "de": "Mama!”",
+               "de": "Mama!“",
                "wort": "mum",
                "verdeckt": "de"
               }
@@ -37128,7 +37128,7 @@
               },
               {
                "en": "“Wow,",
-               "de": "“Wow,",
+               "de": "„Wow,",
                "wort": "Wow",
                "verdeckt": "de"
               },
@@ -37146,7 +37146,7 @@
               },
               {
                "en": "fly!”",
-               "de": "fliegen!”",
+               "de": "fliegen!“",
                "wort": "fly",
                "verdeckt": "de"
               }
@@ -37308,7 +37308,7 @@
               },
               {
                "en": "“Wow!",
-               "de": "“Wow!",
+               "de": "„Wow!",
                "wort": "Wow",
                "verdeckt": "de"
               },
@@ -37344,7 +37344,7 @@
               },
               {
                "en": "now!”",
-               "de": "jetzt!”",
+               "de": "jetzt!“",
                "wort": "now",
                "verdeckt": "de"
               }
@@ -37649,7 +37649,7 @@
               },
               {
                "en": "“Where",
-               "de": "“Wo",
+               "de": "„Wo",
                "wort": "Where",
                "verdeckt": "de"
               },
@@ -37667,7 +37667,7 @@
               },
               {
                "en": "baby?”",
-               "de": "Baby?”",
+               "de": "Baby?“",
                "wort": "baby",
                "verdeckt": "de"
               }
@@ -37707,7 +37707,7 @@
               },
               {
                "en": "“Mum!",
-               "de": "“Mama!",
+               "de": "„Mama!",
                "wort": "Mum",
                "verdeckt": "de"
               },
@@ -37731,7 +37731,7 @@
               },
               {
                "en": "mum!”",
-               "de": "Mama!”",
+               "de": "Mama!“",
                "wort": "mum",
                "verdeckt": "de"
               }
@@ -37782,13 +37782,13 @@
               },
               {
                "en": "“Come!",
-               "de": "“Kommt!",
+               "de": "„Kommt!",
                "wort": "Come",
                "verdeckt": "de"
               },
               {
                "en": "Come!”",
-               "de": "Kommt!”",
+               "de": "Kommt!“",
                "wort": "Come",
                "verdeckt": "de"
               }
@@ -37938,13 +37938,13 @@
               },
               {
                "en": "“Mum!",
-               "de": "“Mama!",
+               "de": "„Mama!",
                "wort": "Mum",
                "verdeckt": "de"
               },
               {
                "en": "Mum!”",
-               "de": "Mama!”",
+               "de": "Mama!“",
                "wort": "Mum",
                "verdeckt": "de"
               }
@@ -38036,7 +38036,7 @@
               },
               {
                "en": "“Thank",
-               "de": "“Danke",
+               "de": "„Danke",
                "wort": "Thank",
                "verdeckt": "de"
               },
@@ -38060,7 +38060,7 @@
               },
               {
                "en": "Grandma!”",
-               "de": "Oma!”",
+               "de": "Oma!“",
                "wort": "Grandma",
                "verdeckt": "de"
               }
@@ -38146,7 +38146,7 @@
               },
               {
                "en": "“Hello,",
-               "de": "“Hallo,",
+               "de": "„Hallo,",
                "wort": "Hello",
                "verdeckt": "de"
               },
@@ -38170,7 +38170,7 @@
               },
               {
                "en": "dragons!”",
-               "de": "Drachen!”",
+               "de": "Drachen!“",
                "wort": "dragons",
                "verdeckt": "de"
               }
@@ -38319,7 +38319,7 @@
               },
               {
                "en": "“Your",
-               "de": "“Deine",
+               "de": "„Deine",
                "wort": "Your",
                "verdeckt": "de"
               },
@@ -38361,7 +38361,7 @@
               },
               {
                "en": "her!”",
-               "de": "sie!”",
+               "de": "sie!“",
                "wort": "her",
                "verdeckt": "de"
               }
@@ -38446,7 +38446,7 @@
               },
               {
                "en": "“Mum,",
-               "de": "“Mama,",
+               "de": "„Mama,",
                "wort": "Mum",
                "verdeckt": "de"
               },
@@ -38464,7 +38464,7 @@
               },
               {
                "en": "you?”",
-               "de": "du?”",
+               "de": "du?“",
                "wort": "you",
                "verdeckt": "de"
               }
@@ -38653,7 +38653,7 @@
               },
               {
                "en": "“Where",
-               "de": "“Wo",
+               "de": "„Wo",
                "wort": "Where",
                "verdeckt": "de"
               },
@@ -38671,7 +38671,7 @@
               },
               {
                "en": "mum?”",
-               "de": "Mama?”",
+               "de": "Mama?“",
                "wort": "mum",
                "verdeckt": "de"
               }
@@ -38784,7 +38784,7 @@
               },
               {
                "en": "“Dragon,",
-               "de": "“Drache,",
+               "de": "„Drache,",
                "wort": "Dragon",
                "verdeckt": "de"
               },
@@ -38802,7 +38802,7 @@
               },
               {
                "en": "fly?”",
-               "de": "fliegen?”",
+               "de": "fliegen?“",
                "wort": "fly",
                "verdeckt": "de"
               }
@@ -38835,7 +38835,7 @@
               },
               {
                "en": "“Yes,",
-               "de": "“Ja,",
+               "de": "„Ja,",
                "wort": "Yes",
                "verdeckt": "de"
               },
@@ -38871,7 +38871,7 @@
               },
               {
                "en": "high.”",
-               "de": "hoch.”",
+               "de": "hoch.“",
                "wort": "high",
                "verdeckt": "de"
               }
@@ -38962,7 +38962,7 @@
               },
               {
                "en": "“I",
-               "de": "“Ich",
+               "de": "„Ich",
                "wort": "I",
                "verdeckt": "de"
               },
@@ -38998,7 +38998,7 @@
               },
               {
                "en": "school!”",
-               "de": "Schule!”",
+               "de": "Schule!“",
                "wort": "school",
                "verdeckt": "de"
               }
@@ -39025,7 +39025,7 @@
               },
               {
                "en": "“The",
-               "de": "“Der",
+               "de": "„Der",
                "wort": "The",
                "verdeckt": "de"
               },
@@ -39049,7 +39049,7 @@
               },
               {
                "en": "school?”",
-               "de": "Schule?”",
+               "de": "Schule?“",
                "wort": "school",
                "verdeckt": "de"
               }
@@ -39350,7 +39350,7 @@
               },
               {
                "en": "“Where",
-               "de": "“Wo",
+               "de": "„Wo",
                "wort": "Where",
                "verdeckt": "de"
               },
@@ -39368,7 +39368,7 @@
               },
               {
                "en": "mum?”",
-               "de": "Mama?”",
+               "de": "Mama?“",
                "wort": "mum",
                "verdeckt": "de"
               }
@@ -39448,7 +39448,7 @@
               },
               {
                "en": "“It",
-               "de": "“Es",
+               "de": "„Es",
                "wort": "It",
                "verdeckt": "de"
               },
@@ -39472,7 +39472,7 @@
               },
               {
                "en": "today!”",
-               "de": "heute!”",
+               "de": "heute!“",
                "wort": "today",
                "verdeckt": "de"
               }
@@ -39551,7 +39551,7 @@
               },
               {
                "en": "“Little",
-               "de": "“Kleiner",
+               "de": "„Kleiner",
                "wort": "Little",
                "verdeckt": "de"
               },
@@ -39575,7 +39575,7 @@
               },
               {
                "en": "OK?”",
-               "de": "OK?”",
+               "de": "OK?“",
                "wort": "OK",
                "verdeckt": "de"
               }
@@ -39911,7 +39911,7 @@
               },
               {
                "en": "“Cold!",
-               "de": "“Kalt!",
+               "de": "„Kalt!",
                "wort": "Cold",
                "verdeckt": "de"
               },
@@ -39935,7 +39935,7 @@
               },
               {
                "en": "good!”",
-               "de": "gut!”",
+               "de": "gut!“",
                "wort": "good",
                "verdeckt": "de"
               }
@@ -40026,7 +40026,7 @@
               },
               {
                "en": "“Six",
-               "de": "“Sechs",
+               "de": "„Sechs",
                "wort": "Six",
                "verdeckt": "de"
               },
@@ -40062,7 +40062,7 @@
               },
               {
                "en": "monster!”",
-               "de": "Monster!”",
+               "de": "Monster!“",
                "wort": "monster",
                "verdeckt": "de"
               }
@@ -40108,7 +40108,7 @@
               },
               {
                "en": "“Ha,",
-               "de": "“Ha,",
+               "de": "„Ha,",
                "wort": "Ha",
                "verdeckt": "de"
               },
@@ -40120,7 +40120,7 @@
               },
               {
                "en": "ha!”",
-               "de": "ha!”",
+               "de": "ha!“",
                "wort": "ha",
                "verdeckt": "de"
               }
@@ -40270,7 +40270,7 @@
               },
               {
                "en": "“My",
-               "de": "“Mein",
+               "de": "„Mein",
                "wort": "My",
                "verdeckt": "de"
               },
@@ -40294,7 +40294,7 @@
               },
               {
                "en": "you!”",
-               "de": "dich!”",
+               "de": "dich!“",
                "wort": "you",
                "verdeckt": "de"
               }
@@ -40385,7 +40385,7 @@
               },
               {
                "en": "“Mum!",
-               "de": "“Mama!",
+               "de": "„Mama!",
                "wort": "Mum",
                "verdeckt": "de"
               },
@@ -40409,7 +40409,7 @@
               },
               {
                "en": "cool!”",
-               "de": "cool!”",
+               "de": "cool!“",
                "wort": "cool",
                "verdeckt": "de"
               }
@@ -40455,7 +40455,7 @@
               },
               {
                "en": "“Yummy!",
-               "de": "“Lecker!",
+               "de": "„Lecker!",
                "wort": "Yummy",
                "verdeckt": "de"
               },
@@ -40467,7 +40467,7 @@
               },
               {
                "en": "cool!”",
-               "de": "cool!”",
+               "de": "cool!“",
                "wort": "cool",
                "verdeckt": "de"
               }
@@ -40507,7 +40507,7 @@
               },
               {
                "en": "“Two",
-               "de": "“Zwei",
+               "de": "„Zwei",
                "wort": "Two",
                "verdeckt": "de"
               },
@@ -40531,7 +40531,7 @@
               },
               {
                "en": "zoo?”",
-               "de": "Zoo?”",
+               "de": "Zoo?“",
                "wort": "zoo",
                "verdeckt": "de"
               }
@@ -40650,7 +40650,7 @@
               },
               {
                "en": "“Where",
-               "de": "“Wo",
+               "de": "„Wo",
                "wort": "Where",
                "verdeckt": "de"
               },
@@ -40674,7 +40674,7 @@
               },
               {
                "en": "mum?”",
-               "de": "Mama?”",
+               "de": "Mama?“",
                "wort": "mum",
                "verdeckt": "de"
               }
@@ -41025,7 +41025,7 @@
               },
               {
                "en": "“It",
-               "de": "“Es",
+               "de": "„Es",
                "wort": "It",
                "verdeckt": "de"
               },
@@ -41061,7 +41061,7 @@
               },
               {
                "en": "sun!”",
-               "de": "Sonne!”",
+               "de": "Sonne!“",
                "wort": "sun",
                "verdeckt": "de"
               }
@@ -41119,13 +41119,13 @@
               },
               {
                "en": "“Mum!",
-               "de": "“Mama!",
+               "de": "„Mama!",
                "wort": "Mum",
                "verdeckt": "de"
               },
               {
                "en": "Mum!”",
-               "de": "Mama!”",
+               "de": "Mama!“",
                "wort": "Mum",
                "verdeckt": "de"
               }
@@ -41159,7 +41159,7 @@
               },
               {
                "en": "“Thank",
-               "de": "“Danke",
+               "de": "„Danke",
                "wort": "Thank",
                "verdeckt": "de"
               },
@@ -41195,7 +41195,7 @@
               },
               {
                "en": "too!”",
-               "de": "auch!”",
+               "de": "auch!“",
                "wort": "too",
                "verdeckt": "de"
               }
@@ -41274,7 +41274,7 @@
               },
               {
                "en": "“It",
-               "de": "“Es",
+               "de": "„Es",
                "wort": "It",
                "verdeckt": "de"
               },
@@ -41292,7 +41292,7 @@
               },
               {
                "en": "cold!”",
-               "de": "kalt!”",
+               "de": "kalt!“",
                "wort": "cold",
                "verdeckt": "de"
               }
@@ -41539,7 +41539,7 @@
               },
               {
                "en": "“There",
-               "de": "“Da",
+               "de": "„Da",
                "wort": "There",
                "verdeckt": "de"
               },
@@ -41563,7 +41563,7 @@
               },
               {
                "en": "today.”",
-               "de": "heute.”",
+               "de": "heute.“",
                "wort": "today",
                "verdeckt": "de"
               }
@@ -41878,7 +41878,7 @@
               },
               {
                "en": "“Mum?",
-               "de": "“Mama?",
+               "de": "„Mama?",
                "wort": "Mum",
                "verdeckt": "de"
               },
@@ -41902,7 +41902,7 @@
               },
               {
                "en": "mum?”",
-               "de": "Mama?”",
+               "de": "Mama?“",
                "wort": "mum",
                "verdeckt": "de"
               }
@@ -41930,7 +41930,7 @@
               },
               {
                "en": "“I",
-               "de": "“Ich",
+               "de": "„Ich",
                "wort": "I",
                "verdeckt": "de"
               },
@@ -41948,7 +41948,7 @@
               },
               {
                "en": "know.”",
-               "de": "wissen.”",
+               "de": "wissen.“",
                "wort": "know",
                "verdeckt": "de"
               }
@@ -42455,7 +42455,7 @@
               },
               {
                "en": "“Hello!",
-               "de": "“Hallo!",
+               "de": "„Hallo!",
                "wort": "Hello",
                "verdeckt": "de"
               },
@@ -42479,7 +42479,7 @@
               },
               {
                "en": "baby!”",
-               "de": "Baby!”",
+               "de": "Baby!“",
                "wort": "baby",
                "verdeckt": "de"
               }
@@ -42536,7 +42536,7 @@
               },
               {
                "en": "“Mum!”",
-               "de": "“Mama!”",
+               "de": "„Mama!“",
                "wort": "Mum",
                "verdeckt": "de"
               }
@@ -42633,7 +42633,7 @@
               },
               {
                "en": "“Thank",
-               "de": "“Danke",
+               "de": "„Danke",
                "wort": "Thank",
                "verdeckt": "de"
               },
@@ -42657,7 +42657,7 @@
               },
               {
                "en": "Tom!”",
-               "de": "Tom!”",
+               "de": "Tom!“",
                "wort": "Tom",
                "verdeckt": "de"
               }
@@ -42871,7 +42871,7 @@
               },
               {
                "en": "“Tom!",
-               "de": "“Tom!",
+               "de": "„Tom!",
                "wort": "Tom",
                "verdeckt": "de"
               },
@@ -42895,7 +42895,7 @@
               },
               {
                "en": "dragon?”",
-               "de": "Drache?”",
+               "de": "Drache?“",
                "wort": "dragon",
                "verdeckt": "de"
               }
@@ -42922,7 +42922,7 @@
               },
               {
                "en": "“Yes,",
-               "de": "“Ja,",
+               "de": "„Ja,",
                "wort": "Yes",
                "verdeckt": "de"
               },
@@ -42940,7 +42940,7 @@
               },
               {
                "en": "dragons!”",
-               "de": "Drachen!”",
+               "de": "Drachen!“",
                "wort": "dragons",
                "verdeckt": "de"
               }
@@ -42974,7 +42974,7 @@
               },
               {
                "en": "“Then",
-               "de": "“Dann",
+               "de": "„Dann",
                "wort": "Then",
                "verdeckt": "de"
               },
@@ -43004,7 +43004,7 @@
               },
               {
                "en": "cake!”",
-               "de": "Kuchen!”",
+               "de": "Kuchen!“",
                "wort": "cake",
                "verdeckt": "de"
               }
@@ -43372,7 +43372,7 @@
               },
               {
                "en": "“Where",
-               "de": "“Wo",
+               "de": "„Wo",
                "wort": "Where",
                "verdeckt": "de"
               },
@@ -43390,7 +43390,7 @@
               },
               {
                "en": "baby?”",
-               "de": "Baby?”",
+               "de": "Baby?“",
                "wort": "baby",
                "verdeckt": "de"
               }
@@ -43429,7 +43429,7 @@
               },
               {
                "en": "“Mum!",
-               "de": "“Mama!",
+               "de": "„Mama!",
                "wort": "Mum",
                "verdeckt": "de"
               },
@@ -43447,7 +43447,7 @@
               },
               {
                "en": "am!”",
-               "de": "bin!”",
+               "de": "bin!“",
                "wort": "am",
                "verdeckt": "de"
               }
@@ -43533,7 +43533,7 @@
               },
               {
                "en": "“Thank",
-               "de": "“Danke",
+               "de": "„Danke",
                "wort": "Thank",
                "verdeckt": "de"
               },
@@ -43557,7 +43557,7 @@
               },
               {
                "en": "Tom!”",
-               "de": "Tom!”",
+               "de": "Tom!“",
                "wort": "Tom",
                "verdeckt": "de"
               }
@@ -43643,7 +43643,7 @@
               },
               {
                "en": "“Bye,",
-               "de": "“Tschüss,",
+               "de": "„Tschüss,",
                "wort": "Bye",
                "verdeckt": "de"
               },
@@ -43655,7 +43655,7 @@
               },
               {
                "en": "dragon!”",
-               "de": "Drache!”",
+               "de": "Drache!“",
                "wort": "dragon",
                "verdeckt": "de"
               }
@@ -43820,7 +43820,7 @@
               },
               {
                "en": "“Wow!",
-               "de": "“Wow!",
+               "de": "„Wow!",
                "wort": "Wow",
                "verdeckt": "de"
               },
@@ -43862,7 +43862,7 @@
               },
               {
                "en": "this?”",
-               "de": "dies?”",
+               "de": "dies?“",
                "wort": "this",
                "verdeckt": "de"
               }
