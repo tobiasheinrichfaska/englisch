@@ -80,7 +80,8 @@ export function farbeIn(baum: Knoten, knoten: Knoten): string {
 
 /**
  * Fields are shapes, not boxes: Safari's tap highlight and the focus ring both draw the element's box — a rectangle
- * around a wheel piece. Both off; a field reached by keyboard shows it in its own outline instead.
+ * around a wheel piece. Both off; a field reached by keyboard shows it in its own outline instead
+ * (`fokusMarke`).
  */
 export const OHNE_KASTEN = { WebkitTapHighlightColor: 'transparent', outline: 'none' } as const;
 
@@ -90,6 +91,37 @@ export function tastaturFokus(el: Element): boolean {
     return el.matches(':focus-visible');
   } catch {
     return false;
+  }
+}
+
+/**
+ * Marks (or unmarks) the keyboard focus on a field. Only a focus from the keyboard shows anything, so a tap leaves no
+ * ring. An SVG piece gets a stroke on its own shape (not a box), a real button an outline. Written through the CSSOM
+ * (`el.style`), which the CSP allows; removing the property restores what the element's attributes say.
+ */
+export function fokusMarke(el: Element, an: boolean, farbe: string): void {
+  const stil = (el as HTMLElement | SVGElement).style;
+  if (!stil) return;
+  if (an && !tastaturFokus(el)) return;
+  if (el instanceof SVGElement) {
+    const form = el.querySelector('path, circle');
+    const f = (form as SVGElement | null)?.style;
+    if (!f) return;
+    if (an) {
+      f.stroke = farbe;
+      f.strokeOpacity = '1';
+      f.strokeWidth = '3.5';
+    } else {
+      f.removeProperty('stroke');
+      f.removeProperty('stroke-opacity');
+      f.removeProperty('stroke-width');
+    }
+  } else if (an) {
+    stil.outline = `2px solid ${farbe}`;
+    stil.outlineOffset = '-2px';
+  } else {
+    stil.outline = 'none';
+    stil.removeProperty('outline-offset');
   }
 }
 

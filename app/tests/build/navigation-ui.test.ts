@@ -7,6 +7,18 @@ import { OHNE_KASTEN } from '../../src/ui/navigation/farben';
 const quelle = (name: string) =>
   readFileSync(new URL(`../../src/ui/navigation/${name}`, import.meta.url), 'utf8');
 
+describe('Navigation: keyboard focus stays visible', () => {
+  it('every field that switches the browser ring off marks keyboard focus itself', () => {
+    for (const name of ['Ring.tsx', 'ReibNavi.tsx']) {
+      const text = quelle(name);
+      const ohne = (text.match(/(style[:=]\s*\{?|\.\.\.)OHNE_KASTEN/g) ?? []).length;
+      const marke = (text.match(/onFocus[^\n]*fokusMarke/g) ?? []).length;
+      expect(ohne, name).toBeGreaterThan(0);
+      expect(marke, name).toBeGreaterThanOrEqual(ohne);
+    }
+  });
+});
+
 describe('Navigation: no boxes around fields', () => {
   it('the shared style switches off tap highlight and focus ring', () => {
     expect(OHNE_KASTEN).toEqual({ WebkitTapHighlightColor: 'transparent', outline: 'none' });
