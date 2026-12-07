@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { beiMeldungen, meldungenLaden, meldungenLeeren } from '../../io/meldungen';
 import { kopierStand, meldungenText, zeitText } from '../../logic/meldungen/meldungen';
+import { unterRand } from '../../logic/stunde/passung';
 import { FARBE, hauptknopf, klein, knopf } from '../uebungen/stil';
 
 /**
@@ -33,7 +34,7 @@ export function MeldungenSeite({ onZurueck }: { onZurueck: () => void }) {
         background: '#fff',
         color: FARBE.text,
         fontFamily: 'system-ui, sans-serif',
-        padding: '16px 16px 40px',
+        padding: `16px 16px ${unterRand(40)}`,
         boxSizing: 'border-box',
       }}
     >

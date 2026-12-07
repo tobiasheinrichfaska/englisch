@@ -1,10 +1,11 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { unterRand } from '../logic/stunde/passung';
 import { FARBE, hauptknopf } from './uebungen/stil';
 
 /** What stands instead of a page that failed to render. Nothing is deleted: names and places stay stored. */
 export function FehlerSeite({ onNeuLaden }: { onNeuLaden: () => void }) {
   return (
-    <main style={{ padding: 24, fontFamily: 'system-ui, sans-serif', color: FARBE.text, maxWidth: 640, margin: '0 auto' }}>
+    <main style={{ padding: `24px 24px ${unterRand(24)}`, fontFamily: 'system-ui, sans-serif', color: FARBE.text, maxWidth: 640, margin: '0 auto' }}>
       <h1 style={{ fontSize: 28 }}>Hier ist etwas schiefgegangen</h1>
       <p role="alert" style={{ fontSize: 20 }}>
         Das ist nicht deine Schuld. Lade die Seite neu – deine Namen bleiben erhalten.

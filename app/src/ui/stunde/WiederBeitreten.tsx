@@ -1,3 +1,4 @@
+import { unterRand } from '../../logic/stunde/passung';
 import { FARBE, hauptknopf, knopf } from '../uebungen/stil';
 import { useStunde } from './stunde';
 import { useWiederaufnahme } from './wiederaufnahme';
@@ -14,7 +15,7 @@ export function WiederBeitreten({ onScannen }: { onScannen: () => void }) {
   if (!ausweis) return null;
   return (
     <main
-      style={{ position: 'fixed', inset: 0, overflowY: 'auto', background: '#fff', color: FARBE.text, fontFamily: 'system-ui, sans-serif', padding: '16px 16px 40px', boxSizing: 'border-box' }}
+      style={{ position: 'fixed', inset: 0, overflowY: 'auto', background: '#fff', color: FARBE.text, fontFamily: 'system-ui, sans-serif', padding: `16px 16px ${unterRand(40)}`, boxSizing: 'border-box' }}
     >
       <div style={{ maxWidth: 820, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
         <h1 style={{ margin: 0, fontSize: 30 }}>Wieder in die Stunde?</h1>
