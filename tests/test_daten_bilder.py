@@ -1,5 +1,6 @@
 """Data audit 5: consistent prices, fitting pictures and no duplicate Tabu cards."""
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -95,3 +96,18 @@ def test_banana_prices_are_consistent_on_every_path():
             if o.get("ziel") in ("koenig", "affe-a") and s["id"] not in ("affe", "bananen-ja"):
                 raise AssertionError(s["id"])
     assert all("Ten=Zehn bananas" in o["text"] for o in schritte["bananen-ja"]["optionen"])
+
+
+def test_affirmative_i_know_option_does_not_use_the_shrug_picture():
+    # bilder.json maps `know` to the shrug, which only fits "I do not know"
+    from src.logic.app_export import antwort_bild
+    bilder = INHALTE["bilder"]
+    gepruefte = 0
+    for pfad in sorted((ROOT / "data/app/gespraeche").glob("*.json")):
+        for schritt in _json(pfad.relative_to(ROOT)).get("schritte", []):
+            for o in schritt.get("optionen", []):
+                en = " ".join(t.split("=")[0] for t in o["text"].split()).lower()
+                if re.search(r"\bknow\b", en) and not re.search(r"\b(not|don't)\b", en):
+                    gepruefte += 1
+                    assert "🤷" not in antwort_bild(o, bilder), (pfad.name, o["text"])
+    assert gepruefte >= 1

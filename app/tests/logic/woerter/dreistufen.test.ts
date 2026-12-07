@@ -106,6 +106,19 @@ describe('Wörter in drei Schritten', () => {
     expect(nah('house').some((n) => nah('home').includes(n))).toBe(true);
   });
 
+  it('marks the confusable pairs found in review, so they are never in one group (regression)', () => {
+    const paare = [['chicken', 'meat'], ['cook', 'kitchen'], ['sleep', 'bedroom'], ['maths', 'number'], ['sweets', 'chocolate']];
+    const alle = levels.flatMap((l) => (l.art === 'begriffe' ? l.begriffe : []));
+    for (const [x, y] of paare) {
+      const nah = (en: string) => alle.find((b) => b.en === en)?.nah ?? [];
+      expect(nah(x as string).some((n) => nah(y as string).includes(n)), `${x} / ${y}`).toBe(true);
+    }
+    for (const [x, y] of [['happy', 'hungry']]) {
+      const nah = (en: string) => alle.find((b) => b.en === en)?.nah ?? [];
+      expect(nah(x as string).some((n) => nah(y as string).includes(n)), `${x} / ${y}`).toBe(false);
+    }
+  });
+
   it('a triple needs words of different near-sets: it is built when one exists and left out when none does', () => {
     const b = (en: string, bild: string, nah?: string[]): Begriff => ({ en, de: en, bild, sprechen: en, ...(nah ? { nah } : {}) });
     const level = (begriffe: Begriff[]): BegriffeLevel => ({ art: 'begriffe', name: 'x', verb: 'y', begriffe });
