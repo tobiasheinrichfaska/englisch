@@ -243,6 +243,20 @@ const bedienbar = async (pruefe, titel, page, wurzel) => {
   pruefe(`${titel} – jedes Bedienelement hat einen Namen`, namenlos.length === 0, namenlos.join(' | '));
 };
 
+/**
+ * Every text field that takes a person's name must switch autocorrect and spell check off (#113): iOS would
+ * „correct“ a name into a word. Checks the fields whose label is „Name“, „Name von …“ or „Neues Kind an …“ and
+ * insists on finding at least `mindestens` of them, so a renamed label cannot empty the sweep.
+ */
+async function namenfelderOhneKorrektur(pruefe, titel, page, mindestens) {
+  const felder = await page.evaluate(() =>
+    [...document.querySelectorAll('input, textarea')]
+      .filter((e) => /^(Name|Name von .*|Neues Kind an .*)$/.test(e.getAttribute('aria-label') ?? ''))
+      .map((e) => ({ label: e.getAttribute('aria-label'), korrektur: e.getAttribute('autocorrect'), pruefung: e.spellcheck, voll: e.getAttribute('autocomplete') })));
+  const falsch = felder.filter((f) => f.korrektur !== 'off' || f.pruefung !== false || f.voll !== 'off').map((f) => JSON.stringify(f));
+  pruefe(`${titel} – Namensfelder ohne Autokorrektur und Rechtschreibprüfung (${felder.length})`, felder.length >= mindestens && falsch.length === 0, falsch.join(' | ') || `nur ${felder.length} gefunden`);
+}
+
 async function uebungen(engine, pruefe) {
   const browser = await playwright[engine].launch();
   const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
@@ -467,6 +481,7 @@ async function uebungen(engine, pruefe) {
   await fokusGenau('Namen: nach dem Entfernen des letzten Namens liegt der Fokus auf dem Feld „Name“', 'INPUT|Name');
   // A name typed but not yet added with „Dazu“ takes part when „Los geht's“ is pressed (never lost without a word).
   pruefe('Namen: genau eine Überschrift der Ebene 1 auf der Namen-Seite', (await page.locator('h1').count()) === 1);
+  await namenfelderOhneKorrektur(pruefe, 'Namen-Seite', page, 1);
   await page.getByLabel('Name').fill('Max');
   await page.getByRole('button', { name: 'Dazu' }).click();
   await page.getByLabel('Name').fill('Moritz');
@@ -1522,6 +1537,7 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
     (await gastgeber.getByLabel('Gerät von Lea', { exact: true }).inputValue()) === 'ipad-1'
     && (await gastgeber.getByLabel('Gerät von Tom', { exact: true }).inputValue()) === 'ipad-2'
     && (await gastgeber.getByLabel('Gerät von Mia', { exact: true }).inputValue()) === 'ipad-1');
+  await namenfelderOhneKorrektur(pruefe, 'Lehrergerät', gastgeber, 6);
   await doppelt.fill('Ben');
   await doppelt.press('Enter');
   await ipad2.getByText('Tom, Ben', { exact: true }).waitFor({ timeout: 5000 });
