@@ -137,6 +137,19 @@ def einzelwort_grenze(text: str) -> float | None:
     return 0.55 + 0.07 * max(sum(ch.isalpha() for ch in text), 1)
 
 
+PHRASE = re.compile(r"[A-Za-z'-]+(?: [A-Za-z'-]+)+")
+
+
+def phrasen_grenze(text: str) -> float | None:
+    """The longest believable clip of a PHRASE — two or more words, no mark at all („TV man“, „five pounds sixty“):
+    the one-word limit plus 0.5 s for every further word. Calibrated on the committed phrases: a take over it was a
+    stretched one („TV man“ 2.70 s, a normal take is 1.0–1.4 s); 6 of 2050 clips exceed it. None for one word and
+    for a text with a mark (a sentence: only its pauses are checked)."""
+    if not PHRASE.fullmatch(text):
+        return None
+    return 0.55 + 0.07 * sum(ch.isalpha() for ch in text) + 0.5 * (len(text.split()) - 1)
+
+
 def einzelwort_varianten(text: str) -> list[str]:
     """What Piper is given for one word, in order: with „,“, then the word itself, then with „!“ (a mark steadies
     the voice), each VERSUCHE_EINZELWORT times (every run of the voice differs a little). A word that ends in a
@@ -154,11 +167,28 @@ def pause_grenze(text: str) -> float:
     return PAUSE_GRENZE if INNERE_ZEICHEN.search(text.rstrip(",.!?:;…”\"' ")) else PAUSE_GRENZE_OHNE_ZEICHEN
 
 
+def beurteilen(text: str, pcm: bytes, rate: int) -> tuple[float, bool]:
+    """(badness, fits) of one take: one word is judged by its length, a phrase by its length AND its longest pause,
+    a sentence by its longest pause. Of two takes the lower badness is the better."""
+    dauer = len(pcm) / 2 / rate  # 16-bit mono
+    wort = einzelwort_grenze(text)
+    if wort:
+        return dauer, dauer <= wort
+    pause = laengste_pause(pcm, rate)
+    phrase = phrasen_grenze(text)
+    if phrase is None:
+        return pause, pause <= pause_grenze(text)
+    zu_lang = max(dauer - phrase, 0.0)
+    return zu_lang * 10 + pause, zu_lang == 0 and pause <= pause_grenze(text)
+
+
 def sprich_bis_passend(sprich, text: str) -> tuple[bytes, int, bool]:
     """`sprich(eingabe) -> (pcm, rate)`. Returns the take to keep and whether it fits:
     - one word: its variants until a try fits `einzelwort_grenze`, else the shortest try;
     - a list of words (`ist_wortliste`): each word on its own like one word, joined so that LISTEN_PAUSE_MS lie
       between them; it fits when every word fits;
+    - a phrase (`phrasen_grenze`): up to VERSUCHE_SATZ times until it fits its length and holds no pause longer
+      than `pause_grenze(text)`, else the best take;
     - a sentence: up to VERSUCHE_SATZ times until no pause inside is longer than `pause_grenze(text)`, else the
       take with the shortest such pause;
     - a text of IN_TEILEN: each part as it stands (one word up to VERSUCHE_SATZ times until its length fits, a
@@ -167,18 +197,17 @@ def sprich_bis_passend(sprich, text: str) -> tuple[bytes, int, bool]:
     if text in IN_TEILEN:
         teile, raten, passt = [], set(), True
         for teil in IN_TEILEN[text]:
-            grenze = einzelwort_grenze(teil)
             bester = None
             for _ in range(VERSUCHE_SATZ):
                 pcm, rate = sprich(teil)
-                mass = len(pcm) / 2 / rate if grenze else laengste_pause(pcm, rate)
+                mass, passt_teil = beurteilen(teil, pcm, rate)
                 if bester is None or mass < bester[2]:
-                    bester = (pcm, rate, mass)
-                if mass <= (grenze or pause_grenze(teil)):
+                    bester = (pcm, rate, mass, passt_teil)
+                if passt_teil:
                     break
             teile.append(bester[0])
             raten.add(bester[1])
-            passt = passt and bester[2] <= (grenze or pause_grenze(teil))
+            passt = passt and bester[3]
         if len(raten) != 1:
             raise ValueError("die Teile kamen in verschiedenen Abtastraten")
         rate = raten.pop()
@@ -195,14 +224,13 @@ def sprich_bis_passend(sprich, text: str) -> tuple[bytes, int, bool]:
             raise ValueError("die Wörter kamen in verschiedenen Abtastraten")
         stille = b"\x00\x00" * (rate * max(LISTEN_PAUSE_MS - 2 * RAND_MS, 0) // 1000)
         return stille.join(teile), rate, passt
-    grenze = einzelwort_grenze(text)
     bester = None
-    for eingabe in (einzelwort_varianten(text) if grenze else [text] * VERSUCHE_SATZ):
+    for eingabe in (einzelwort_varianten(text) if einzelwort_grenze(text) else [text] * VERSUCHE_SATZ):
         pcm, rate = sprich(eingabe)
-        mass = len(pcm) / 2 / rate if grenze else laengste_pause(pcm, rate)  # 16-bit mono
+        mass, passt_take = beurteilen(text, pcm, rate)
         if bester is None or mass < bester[2]:
             bester = (pcm, rate, mass)
-        if mass <= (grenze or pause_grenze(text)):
+        if passt_take:
             return pcm, rate, True
     return bester[0], bester[1], False
 
@@ -448,7 +476,7 @@ def main(argv: list[str] | None = None) -> int:
                 mp3 = mp3_kodieren(pcm, rate)
                 if not ende_vollstaendig(mp3, len(pcm) // 2, rate):
                     raise ValueError("die MP3 ist kürzer als der Ton – das Ende fehlt")
-                if not passt and einzelwort_grenze(text):
+                if not passt and (einzelwort_grenze(text) or phrasen_grenze(text)):
                     passt_nicht.append(f"„{text}“ {mp3_dauer(mp3):.1f} s")
                 elif not passt and ist_wortliste(text):
                     passt_nicht.append(f"„{text}“ (ein Wort zu lang)")

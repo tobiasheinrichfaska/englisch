@@ -4,17 +4,17 @@
   "label": "Zuhause",
   "color": "blue",
   "items": [
-    {"emoji": "👪", "en": "family", "de": "Familie", "find": ["family"]},
+    {"emoji": "👪", "en": "family", "de": "Familie", "nah": ["familie"], "find": ["family"]},
     {"emoji": "👩", "en": "mum", "de": "Mama", "nah": ["familie"], "find": ["mum"]},
     {"emoji": "👨", "en": "dad", "de": "Papa", "nah": ["familie"], "find": ["dad"]},
     {"emoji": "👭", "en": "sister", "de": "Schwester", "nah": ["familie"], "find": ["sister"]},
     {"emoji": "👬", "en": "brother", "de": "Bruder", "nah": ["familie"], "find": ["brother"]},
-    {"emoji": "👶", "en": "baby", "de": "Baby", "find": ["baby"]},
+    {"emoji": "👶", "en": "baby", "de": "Baby", "nah": ["kind"], "find": ["baby"]},
     {"emoji": "👵", "en": "grandma", "de": "Oma", "nah": ["familie"], "find": ["grandma"]},
     {"emoji": "👴", "en": "grandpa", "de": "Opa", "nah": ["familie"], "find": ["grandpa"]},
     {"emoji": "🐶", "en": "dog", "de": "Hund", "find": ["dog"]},
     {"emoji": "🐱", "en": "cat", "de": "Katze", "find": ["cat"]},
-    {"emoji": "🐰", "en": "rabbit", "de": "Kaninchen", "find": ["rabbit"]},
+    {"emoji": "🐰", "en": "rabbit", "de": "Kaninchen", "nah": ["kleintier"], "find": ["rabbit"]},
     {"emoji": "🏠", "en": "house", "de": "Haus", "nah": ["haus"], "find": ["house"]},
     {"emoji": "🏡", "en": "home", "de": "Zuhause", "nah": ["haus"], "find": ["home"]},
     {"emoji": "🍳", "en": "kitchen", "de": "Küche", "nah": ["kochen"], "find": ["kitchen"]},
@@ -34,7 +34,7 @@
     {"emoji": "🍽️", "en": "eat", "de": "essen", "find": ["eat"]},
     {"emoji": "🛌", "en": "sleep", "de": "schlafen", "nah": ["schlafen", "nacht"], "find": ["sleep"]},
     {"emoji": "🌙", "en": "night", "de": "Nacht", "nah": ["nacht"], "find": ["night"]},
-    {"emoji": "🧒", "en": "child", "de": "Kind", "find": ["child"]},
+    {"emoji": "🧒", "en": "child", "de": "Kind", "nah": ["kind"], "find": ["child"]},
     {"emoji": "🌅", "en": "morning", "de": "Morgen", "find": ["morning"]},
     {"emoji": "🚗", "en": "car", "de": "Auto", "find": ["car"]},
     {"emoji": "🍲", "en": "cook", "de": "kochen", "nah": ["kochen"], "find": ["cook"]},
@@ -43,6 +43,6 @@
     {"emoji": "🪥", "en": "toothbrush", "de": "Zahnbürste", "find": ["toothbrush"]},
     {"emoji": "🧼", "en": "soap", "de": "Seife", "find": ["soap"]},
     {"emoji": "🪞", "en": "mirror", "de": "Spiegel", "find": ["mirror"]},
-    {"emoji": "🐹", "en": "hamster", "de": "Hamster", "find": ["hamster"]}
+    {"emoji": "🐹", "en": "hamster", "de": "Hamster", "nah": ["kleintier"], "find": ["hamster"]}
   ]
 }

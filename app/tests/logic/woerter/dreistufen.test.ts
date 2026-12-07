@@ -129,6 +129,17 @@ describe('Wörter in drei Schritten', () => {
     expect(gleich('happy', 'hungry')).toBe(false);
   });
 
+  it('marks king/queen, horse/playground and other look-alike pairs as near (regression)', () => {
+    const alle = levels.flatMap((l) => (l.art === 'begriffe' ? l.begriffe : []));
+    const nah = (en: string) => alle.find((b) => b.en === en)?.nah ?? [];
+    const gleich = (x: string, y: string) => nah(x).some((n) => nah(y).includes(n));
+    for (const [x, y] of [['king', 'queen'], ['horse', 'playground'], ['lion', 'tiger'], ['rabbit', 'hamster'], ['teacher', 'pupil'],
+      ['English', 'German'], ['baby', 'child'], ['tennis', 'basketball'], ['strawberry', 'cherry'], ['bread', 'sandwich'],
+      ['pizza', 'burger'], ['he', 'she']]) {
+      expect(gleich(x as string, y as string), `${x} / ${y}`).toBe(true);
+    }
+  });
+
   it('a triple needs words of different near-sets: it is built when one exists and left out when none does', () => {
     const b = (en: string, bild: string, nah?: string[]): Begriff => ({ en, de: en, bild, sprechen: en, ...(nah ? { nah } : {}) });
     const level = (begriffe: Begriff[]): BegriffeLevel => ({ art: 'begriffe', name: 'x', verb: 'y', begriffe });
