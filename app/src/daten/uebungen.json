@@ -188231,7 +188231,8 @@
          "bild": "☀️",
          "sprechen": "sun",
          "nah": [
-          "wetter"
+          "wetter",
+          "heiss"
          ]
         },
         {
@@ -188569,7 +188570,10 @@
          "en": "game",
          "de": "Spiel",
          "bild": "🎲",
-         "sprechen": "game"
+         "sprechen": "game",
+         "nah": [
+          "spiel"
+         ]
         },
         {
          "en": "read",
@@ -189044,7 +189048,10 @@
          "en": "cake",
          "de": "Kuchen",
          "bild": "🍰",
-         "sprechen": "cake"
+         "sprechen": "cake",
+         "nah": [
+          "feier"
+         ]
         },
         {
          "en": "chocolate",
@@ -189076,6 +189083,7 @@
          "bild": "🍵",
          "sprechen": "tea",
          "nah": [
+          "getraenk",
           "heissgetraenk"
          ]
         },
@@ -189085,6 +189093,7 @@
          "bild": "☕",
          "sprechen": "coffee",
          "nah": [
+          "getraenk",
           "heissgetraenk"
          ]
         },
@@ -189220,7 +189229,10 @@
          "en": "video game",
          "de": "Videospiel",
          "bild": "🎮",
-         "sprechen": "video game"
+         "sprechen": "video game",
+         "nah": [
+          "spiel"
+         ]
         },
         {
          "en": "party",
@@ -189281,7 +189293,10 @@
          "en": "hot",
          "de": "heiß",
          "bild": "🥵",
-         "sprechen": "hot"
+         "sprechen": "hot",
+         "nah": [
+          "heiss"
+         ]
         },
         {
          "en": "cold",
@@ -189553,7 +189568,8 @@
          "bild": "☀️",
          "sprechen": "sun",
          "nah": [
-          "wetter"
+          "wetter",
+          "heiss"
          ]
         },
         {
@@ -189875,7 +189891,10 @@
          "en": "game",
          "de": "Spiel",
          "bild": "🎲",
-         "sprechen": "game"
+         "sprechen": "game",
+         "nah": [
+          "spiel"
+         ]
         },
         {
          "en": "read",
@@ -190334,7 +190353,10 @@
          "en": "cake",
          "de": "Kuchen",
          "bild": "🍰",
-         "sprechen": "cake"
+         "sprechen": "cake",
+         "nah": [
+          "feier"
+         ]
         },
         {
          "en": "chocolate",
@@ -190366,6 +190388,7 @@
          "bild": "🍵",
          "sprechen": "tea",
          "nah": [
+          "getraenk",
           "heissgetraenk"
          ]
         },
@@ -190375,6 +190398,7 @@
          "bild": "☕",
          "sprechen": "coffee",
          "nah": [
+          "getraenk",
           "heissgetraenk"
          ]
         },
@@ -190502,7 +190526,10 @@
          "en": "video game",
          "de": "Videospiel",
          "bild": "🎮",
-         "sprechen": "video game"
+         "sprechen": "video game",
+         "nah": [
+          "spiel"
+         ]
         },
         {
          "en": "party",
@@ -190563,7 +190590,10 @@
          "en": "hot",
          "de": "heiß",
          "bild": "🥵",
-         "sprechen": "hot"
+         "sprechen": "hot",
+         "nah": [
+          "heiss"
+         ]
         },
         {
          "en": "cold",
