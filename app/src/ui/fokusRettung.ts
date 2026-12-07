@@ -4,6 +4,9 @@ import { fokusEntscheid, FRIST_MS, naechsteFreie } from '../logic/fokus/rettung'
 /** Attribute of an area of a page that takes the focus when a pressed button disappears (give it a label). */
 export const FOKUS_BEREICH = 'data-fokus-bereich';
 
+/** Attribute of a region that puts the focus back itself (the lesson's bottom bar): the rescue leaves it alone. */
+export const FOKUS_EIGEN = 'data-fokus-eigen';
+
 const STEUERUNG = 'button, [role="button"], summary';
 
 interface Beobachtung {
@@ -22,7 +25,13 @@ function bereichVon(b: Beobachtung): HTMLElement | undefined {
   return (
     verbunden.find((e) => e.hasAttribute(FOKUS_BEREICH)) ??
     verbunden.find((e) => e.tagName === 'MAIN') ??
-    verbunden.find((e) => e.getAttribute('role') === 'dialog')
+    verbunden.find((e) => e.getAttribute('role') === 'dialog') ??
+    // The whole page was swapped (wheel to the join page): no ancestor is left, so the new page's area takes it.
+    document.querySelector<HTMLElement>(`[${FOKUS_BEREICH}]`) ??
+    document.querySelector<HTMLElement>('main') ??
+    document.querySelector<HTMLElement>('[role="dialog"]') ??
+    document.querySelector<HTMLElement>('h1') ??
+    undefined
   );
 }
 
@@ -55,9 +64,11 @@ function nachbarVon(b: Beobachtung, bereich: HTMLElement | undefined): HTMLEleme
 export function useFokusRettung() {
   useEffect(() => {
     let laufend: (() => void) | undefined;
-    const beachten = (e: MouseEvent) => {
+    const beachten = (e: MouseEvent | KeyboardEvent) => {
+      // A control that acts on the key itself (and cancels the click, like the wheel's „Per QR aufnehmen“) gives no click.
+      if (e instanceof KeyboardEvent && e.key !== 'Enter' && e.key !== ' ') return;
       const ziel = e.target instanceof Element ? e.target.closest<HTMLElement>(STEUERUNG) : null;
-      if (!ziel || document.activeElement !== ziel) return;
+      if (!ziel || document.activeElement !== ziel || ziel.closest(`[${FOKUS_EIGEN}]`)) return;
       laufend?.();
       const kette: HTMLElement[] = [];
       for (let p = ziel.parentElement; p; p = p.parentElement) kette.push(p);
@@ -108,8 +119,10 @@ export function useFokusRettung() {
       planen();
     };
     document.addEventListener('click', beachten, true);
+    document.addEventListener('keydown', beachten, true);
     return () => {
       document.removeEventListener('click', beachten, true);
+      document.removeEventListener('keydown', beachten, true);
       laufend?.();
     };
   }, []);
