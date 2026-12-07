@@ -9,7 +9,7 @@ import { sicherungLaden } from '../../../src/io/stundeSpeicher';
 import { BEENDEN_SPERRE_MS } from '../../../src/logic/stunde/anzeige';
 import { MAX_GERAETE } from '../../../src/logic/stunde/stunde';
 import { verbindungText } from '../../../src/logic/stunde/verbindung';
-import { ANMELDE_MS } from '../../../src/logic/stunde/drossel';
+import { ANMELDE_MS, VOLL_SCHLIESSEN_MS } from '../../../src/logic/stunde/drossel';
 import { anmeldung, VERSION_SPRUNG } from '../../../src/logic/stunde/wieder';
 import { datenLesen } from '../../../src/logic/uebungen/typen';
 import { StundeAnbieter } from '../../../src/ui/stunde/StundeKontext';
@@ -66,7 +66,7 @@ afterEach(() => {
 });
 
 describe('a full lesson (regression)', () => {
-  it('the iPad too many gets no greeting and its connection is closed', () => {
+  it('the iPad too many gets no greeting but a „voll“ message, then its connection is closed', () => {
     const api = anbieter();
     api.eroeffnen();
     for (let i = 1; i < MAX_GERAETE; i += 1) {
@@ -75,8 +75,29 @@ describe('a full lesson (regression)', () => {
       expect(drin.zu.geschlossen).toBe(false);
     }
     const zuViel = ipad(api);
-    expect(zuViel.gesendet).toEqual([]);
+    expect(zuViel.gesendet).toEqual([verbindungText({ t: 'voll' })]);
+    expect(zuViel.zu.geschlossen).toBe(false); // closed a moment later, so the message arrives first
+    vi.advanceTimersByTime(VOLL_SCHLIESSEN_MS);
     expect(zuViel.zu.geschlossen).toBe(true);
+  });
+
+  it('an iPad that is told „voll“ closes its channel itself and sends nothing more (no rejoin)', () => {
+    const api = anbieter();
+    const zu = { geschlossen: false };
+    const gesendet: string[] = [];
+    let empfangen: (text: string) => void = () => undefined;
+    api.beitreten({
+      weg: 'Test',
+      gegenueber: undefined,
+      senden: (text) => gesendet.push(text) > 0,
+      schliessen: () => void (zu.geschlossen = true),
+      beiNachricht: (f) => void (empfangen = f),
+      beiEnde: () => undefined,
+    });
+    expect(gesendet).toHaveLength(1); // „anmelden“
+    empfangen(verbindungText({ t: 'voll' }));
+    expect(zu.geschlossen).toBe(true);
+    expect(gesendet).toHaveLength(1);
   });
 });
 

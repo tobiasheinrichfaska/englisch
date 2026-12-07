@@ -25,3 +25,6 @@ export function eimerNehmen(e: Eimer, jetzt: number): { readonly erlaubt: boolea
 
 /** A connection that has said nothing by then (no „anmelden“, no message) is closed by the host. */
 export const ANMELDE_MS = 15000;
+
+/** A refused iPad's channel is closed this long after „voll“ was sent, so the message arrives first. */
+export const VOLL_SCHLIESSEN_MS = 1500;
