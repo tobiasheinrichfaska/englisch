@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 import config from '../../vite.config';
+import { mitLizenzen } from '../../src/build/lizenzen.ts';
 
 const APP = fileURLToPath(new URL('../../', import.meta.url));
 const TMP = fileURLToPath(new URL('../../../.tmp/', import.meta.url));
@@ -49,5 +50,15 @@ describe('licence notices in the built page', () => {
     expect(html.indexOf('<!--')).toBeGreaterThan(html.indexOf('</html>'));
     expect(hinweise.indexOf('-->')).toBe(hinweise.trimEnd().length - 3);
     expect(html).toContain('<script>1</script></body></html>');
+  });
+});
+
+describe('the comment guard of mitLizenzen', () => {
+  it.each(['text --> more', 'text --!> more'])('refuses a licence text that would end the comment: %s', (text) => {
+    expect(() => mitLizenzen('<html></html>', text)).toThrow('would end the HTML comment');
+  });
+
+  it('accepts a text with dashes that do not end a comment', () => {
+    expect(mitLizenzen('<html></html>', 'a -- b - c')).toContain('a -- b - c');
   });
 });

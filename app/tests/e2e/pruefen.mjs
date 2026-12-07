@@ -1452,6 +1452,22 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
     const nachHalten = await kartenZaehler(gastgeber);
     pruefe('Enter gehalten auf „Weiter ▶“ am Lehrergerät (gemeinsame Runde): genau eine Karte weiter',
       /^4 von \d+$/.test(vorHalten ?? '') && /^5 von \d+$/.test(nachHalten ?? ''), `vorher: ${vorHalten}, nachher: ${nachHalten}`);
+    // The „＋ Weitere Aufgabe“ toggle has no step lock: only the root's key guard keeps a held Enter from toggling it again and again.
+    const weitere = gastgeber.getByRole('button', { name: /Weitere Aufgabe/ });
+    const offen = () => weitere.getAttribute('aria-expanded');
+    const vorWeitere = await offen();
+    await weitere.focus();
+    await gastgeber.keyboard.up('Enter');
+    for (let i = 0; i < 10; i += 1) {
+      await gastgeber.keyboard.down('Enter');
+      await gastgeber.waitForTimeout(33);
+    }
+    await gastgeber.keyboard.up('Enter');
+    await gastgeber.waitForTimeout(200);
+    const nachWeitere = await offen();
+    pruefe('Enter gehalten auf „＋ Weitere Aufgabe“ am Lehrergerät: das Feld wechselt genau einmal',
+      vorWeitere === 'false' && nachWeitere === 'true', `vorher: ${vorWeitere}, nachher: ${nachWeitere}`);
+    if (nachWeitere === 'true') await weitere.click();
   }
   // Another app version on iPad 2: the host's state names a card this device has no step for (here: the host's
   // outgoing states are rewritten to card 40 of 60). iPad 2 must say so and offer „Neu laden“ instead of a blank page.
@@ -1591,20 +1607,22 @@ async function fussVerdeckt(gastgeber, ipad1, ipad2, pruefe) {
     m.querySelector('button, a, input, select, [tabindex="0"]')?.focus();
   });
   const verdeckt = [];
+  let tiefster = 0;
   for (let i = 0; i < 30; i += 1) {
     if (i > 0) await d.keyboard.press('Tab');
     await d.waitForTimeout(80);
     const v = await d.evaluate(() => {
       const e = document.activeElement;
       const f = document.querySelector('[data-testid=fuss]');
-      if (!e || e === document.body || !f || f.contains(e)) return '';
+      if (!e || e === document.body || !f || f.contains(e)) return { v: '', y: 0 };
       const r = e.getBoundingClientRect();
       const fr = f.getBoundingClientRect();
-      return r.bottom > fr.top && r.top < fr.bottom ? (e.textContent ?? '').trim().slice(0, 20) : '';
+      return { v: r.bottom > fr.top && r.top < fr.bottom ? (e.textContent ?? '').trim().slice(0, 20) : '', y: document.querySelector('main').scrollTop };
     });
-    if (v) verdeckt.push(v);
+    tiefster = Math.max(tiefster, v.y);
+    if (v.v) verdeckt.push(v.v);
   }
-  pruefe('Gemeinsame Runde (Gespräch), 1024×480: beim Tab-Gang liegt kein Steuerelement hinter der unteren Leiste', verdeckt.length === 0, verdeckt.join(' | '));
+  pruefe('Gemeinsame Runde (Gespräch), 1024×480: beim Tab-Gang liegt kein Steuerelement hinter der unteren Leiste', verdeckt.length === 0 && tiefster > 0, `verdeckt: ${verdeckt.join(' | ')}, tiefster Scroll: ${tiefster}`);
   await d.setViewportSize({ width: 820, height: 1180 });
   await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
   await gastgeber.getByLabel('Level', { exact: true }).waitFor({ timeout: 5000 });
