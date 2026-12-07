@@ -102,6 +102,21 @@ async function seiteMitTon(context) {
  * fields — a checkbox or radio counts by its label (the tap area) — must be 44 px high; a field's text must be
  * at least 16 px (iOS zooms into a smaller one on focus). Returns what falls short, one line each.
  */
+/**
+ * A toggle must say its state in ONE way (#94): either its name changes or aria-pressed/-checked/-selected does,
+ * never both (VoiceOver would read „A gewählt ✓, Umschalttaste, ein“). Returns every visible control of the page that
+ * carries such an aria state AND a state word in its name (chosen/on/off/show/hide/tick).
+ */
+async function zustandDoppelt(page) {
+  return page.evaluate(() => {
+    const wort = /gewählt|✓|✔|\b(an|aus|ein)\b|verbergen|zeigen|ausgewählt|aktiv/i;
+    const name = (e) => (e.getAttribute('aria-label') ?? e.textContent ?? '').trim();
+    return [...document.querySelectorAll('[aria-pressed], [aria-checked], [aria-selected]')]
+      .filter((e) => e.getClientRects().length && wort.test(name(e)))
+      .map((e) => `${e.tagName.toLowerCase()}„${name(e).slice(0, 40)}“`);
+  });
+}
+
 async function zuKlein(page, wurzel = 'body') {
   return page.evaluate((wurzel) => {
     const beschreibe = (e) => `${e.tagName.toLowerCase()}„${(e.getAttribute('aria-label') ?? e.textContent ?? e.value ?? '').trim().slice(0, 30)}“`;
@@ -846,6 +861,7 @@ async function uebungen(engine, pruefe) {
   await page.getByRole('button', { name: 'Wort zeigen' }).click();
   pruefe('Drei Schritte: „Wort zeigen“ zeigt das Wort', await page.getByRole('button', { name: 'Wort verbergen' }).isVisible());
   pruefe('Drei Schritte: „Wort verbergen“ meldet seinen Zustand nur im Namen, nicht auch als „gedrückt“', (await page.getByRole('button', { name: 'Wort verbergen' }).getAttribute('aria-pressed')) === null);
+  pruefe('Drei Schritte: kein Knopf meldet seinen Zustand doppelt (Name und „gedrückt“)', (await zustandDoppelt(page)).length === 0, (await zustandDoppelt(page)).join(', '));
   const weiter = () => page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ });
   await page.getByRole('button', { name: 'Wort verbergen' }).click(); // the layout of step 1 as at the start, like step 2's
   await doppeltipp('Doppeltipp auf „Weiter“ (Wörter in drei Schritten): genau ein Schritt, der Zähler wächst um 1');
@@ -1553,6 +1569,10 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   await ipad2.keyboard.press('Enter');
   await gastgeber.getByRole('button', { name: 'A gewählt ✓' }).waitFor({ timeout: 5000 });
   await gastgeber.waitForTimeout(500);
+  for (const [wer, seite] of [['Lehrergerät', gastgeber], ['iPad 2', ipad2]]) {
+    const doppelt = await zustandDoppelt(seite);
+    pruefe(`Wahl: der Zustand „gewählt“ steht nur im Namen, nicht auch als „gedrückt“ (${wer})`, doppelt.length === 0, doppelt.join(', '));
+  }
   const fremdFokus = await fokusText(gastgeber);
   pruefe('Wahl am anderen Gerät: der Fokus des Lehrergeräts in der Leiste bleibt auf „◀ Zurück“ (die Leiste wird nicht neu aufgebaut)',
     fremdFokus === 'BUTTON|zurueck|◀ Zurück', `Fokus: ${fremdFokus}`);
