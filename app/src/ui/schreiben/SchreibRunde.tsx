@@ -5,6 +5,7 @@ import { zuPhase, type Phase, type SchreibSeite } from '../../logic/schreiben/se
 import { sprecher } from '../../logic/uebungen/runde';
 import type { SchreibLevel, Token } from '../../logic/uebungen/typen';
 import { LevelWahl } from '../uebungen/LevelWahl';
+import { useSchrittSperre } from '../uebungen/entprellen';
 import { useFokusBei, useNachObenBei } from '../uebungen/fokus';
 import { FARBE, ZIEL, hauptknopf, klein, knopf, kopfknopf } from '../uebungen/stil';
 
@@ -117,6 +118,7 @@ export function SchreibRunde({
     }
   }, [loeschen]);
   const wurzel = useNachObenBei<HTMLDivElement>(phase);
+  const schrittFrei = useSchrittSperre();
   const gehe = (neu?: Phase) => setSeite((s) => zuPhase(s, neu));
   const kopf = (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
@@ -229,6 +231,8 @@ export function SchreibRunde({
   }
 
   const fertig = () => {
+    // A double press: the first saves and clears the text, the second would find it empty and show the alert.
+    if (!schrittFrei(true)) return;
     const r = eintragPruefen(art, text, wer, figur, figuren);
     if (!r.ok) {
       setFehler(r.fehler);
