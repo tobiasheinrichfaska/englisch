@@ -746,6 +746,7 @@ async function uebungen(engine, pruefe) {
   pruefe('Preise: ohne Münze steht 0 auf dem Tablett', await page.getByText('Auf dem Tablett: 0p').isVisible());
   await ziehe(pfund, tablett);
   pruefe('Preise: eine Münze auf das Tablett gezogen', await page.getByText('Auf dem Tablett: £1.00').isVisible());
+  pruefe('Preise: die Summe auf dem Tablett ist eine Statusmeldung (wird vorgelesen)', (await page.locator('p[role="status"]', { hasText: 'Auf dem Tablett: £1.00' }).count()) === 1);
   await ziehe(pfund, page.getByText('Preise', { exact: false }).first()); // dropped beside the tray: nothing is laid
   pruefe('Preise: neben dem Tablett losgelassen legt nichts', await page.getByText('Auf dem Tablett: £1.00').isVisible());
   await pfund.click();
@@ -844,6 +845,7 @@ async function uebungen(engine, pruefe) {
   await mindestens44('Drei Schritte: „Wort zeigen“ ist mindestens 44 px hoch', page.getByRole('button', { name: 'Wort zeigen' }));
   await page.getByRole('button', { name: 'Wort zeigen' }).click();
   pruefe('Drei Schritte: „Wort zeigen“ zeigt das Wort', await page.getByRole('button', { name: 'Wort verbergen' }).isVisible());
+  pruefe('Drei Schritte: „Wort verbergen“ meldet seinen Zustand nur im Namen, nicht auch als „gedrückt“', (await page.getByRole('button', { name: 'Wort verbergen' }).getAttribute('aria-pressed')) === null);
   const weiter = () => page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ });
   await page.getByRole('button', { name: 'Wort verbergen' }).click(); // the layout of step 1 as at the start, like step 2's
   await doppeltipp('Doppeltipp auf „Weiter“ (Wörter in drei Schritten): genau ein Schritt, der Zähler wächst um 1');
@@ -2053,6 +2055,7 @@ async function tonBeitritt(engine, pruefe) {
     return;
   }
   await gastgeber.getByRole('button', { name: '🔊 Einladung als Ton senden' }).click({ timeout: 15000 });
+  pruefe('Ton-Einladung: „Ton aus“ meldet seinen Zustand nur im Namen, nicht auch als „gedrückt“', (await gastgeber.getByRole('button', { name: '🔇 Ton aus' }).getAttribute('aria-pressed')) === null);
   await gastgeber.waitForFunction(() => window.__ton, null, { timeout: 10000 });
   const ton = await gastgeber.evaluate(() => window.__ton);
 

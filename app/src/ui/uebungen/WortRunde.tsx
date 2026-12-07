@@ -41,7 +41,7 @@ function Schritt({
   );
   const wortZeigen = (
     <>
-      <button type="button" style={{ ...klein, alignSelf: 'flex-start' }} aria-pressed={text} onClick={() => setText((t) => !t)}>
+      <button type="button" style={{ ...klein, alignSelf: 'flex-start' }} onClick={() => setText((t) => !t)}>
         {text ? 'Wort verbergen' : 'Wort zeigen'}
       </button>
       {text && (

@@ -256,7 +256,7 @@ function Aufgabe({
           </button>
         ))}
       </div>
-      <p style={{ margin: 0, fontSize: 26, fontWeight: 700 }}>Auf dem Tablett: {betragAnzeige(summe(gelegt))}</p>
+      <p role="status" style={{ margin: 0, fontSize: 26, fontWeight: 700 }}>Auf dem Tablett: {betragAnzeige(summe(gelegt))}</p>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
         <button type="button" style={{ ...hauptknopf, opacity: gelegt.length === 0 || richtig ? 0.4 : 1 }} disabled={gelegt.length === 0 || richtig} onClick={pruefen}>
           Prüfen
