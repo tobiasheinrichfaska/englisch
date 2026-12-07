@@ -503,7 +503,7 @@
 
 ## MT-FR: Fokus bleibt in der Übung (Tastatur und VoiceOver)
 
-**Voraussetzungen:** iPad mit externer Tastatur; für Schritt 4 bis 6 und 10 zusätzlich VoiceOver (Einstellungen → Bedienungshilfen). Für Schritt 8 bis 10 laufen zwei iPads in einer gemeinsamen Runde (MT-21); für Schritt 11 eine gemeinsame Geschichtenrunde mit „Erst zuhören“ (für „Vorgelesen ✓“) bzw. „Schnappen“ (für „Ich lese!“). Die veröffentlichte App ist offen.
+**Voraussetzungen:** iPad mit externer Tastatur; für Schritt 4 bis 6 und 10 zusätzlich VoiceOver (Einstellungen → Bedienungshilfen). Für Schritt 8 bis 10 laufen zwei iPads in einer gemeinsamen Runde (Einrichten: MT-30 bis MT-32 in `08_netz.md`); für Schritt 11 eine gemeinsame Geschichtenrunde mit „Erst zuhören“ (für „Vorgelesen ✓“) bzw. „Schnappen“ (für „Ich lese!“). Die veröffentlichte App ist offen.
 
 **Schritte:**
 1. Mit der externen Tastatur in **Geschichten** eine Geschichte öffnen und mit Tab zu **„Los ▶“** gehen, dann Leertaste oder Eingabe drücken.
@@ -527,7 +527,7 @@
 10. **Nur mit VoiceOver:** Schritt 7 und 8 wiederholen (doppeltippen).
     Danach: VoiceOver liest nach dem Seitenwechsel ein Element der Übung, nicht den Seitenkopf; auf dem Gerät mit dem „Fertig ✓“ liest es „Geschafft!“, auf dem anderen iPad wird der Fokus nicht auf die Überschrift gesetzt.
 11. In einer gemeinsamen Geschichtenrunde (Tastatur): Als lesendes Kind **„Vorgelesen ✓“** drücken (Modus „Erst zuhören“), und in einer Runde im Modus „Schnappen“ als wartendes Kind **„Ich lese!“** drücken, solange die Lehrkraft noch nicht geantwortet hat.
-    Danach: Der Fokus bleibt auf dem gedrückten Knopf (sichtbarer Fokusrahmen), auch während das iPad auf die Lehrkraft wartet. Er springt nicht an den Seitenanfang. Ein wartender Knopf ist nur „aria-disabled“ (nicht gesperrt), deshalb bleibt der Fokus darauf. Wird „Ich lese!“ abgelehnt, bleibt der Knopf bis zu 4 Sekunden ausgegraut und kann danach erneut gedrückt werden; kommt auf „Vorgelesen ✓“ 4 Sekunden lang keine Antwort, erscheint „Das Lehrergerät hat nicht geantwortet …“. **Nicht offensichtlich:** Nach einem angenommenen „Vorgelesen ✓“ bzw. „Ich lese!“ verschwindet der Knopf; der Fokus wandert dann nach der Regel der Fußleiste (auf den gleichnamigen Knopf des neuen Zustands, sonst auf einen Nachbarn), nicht an den Seitenanfang.
+    Danach: Der Fokus bleibt auf dem gedrückten Knopf (sichtbarer Fokusrahmen), auch während das iPad auf die Lehrkraft wartet. Er springt nicht an den Seitenanfang. Ein wartender Knopf ist nur „aria-disabled“ (nicht gesperrt), deshalb bleibt der Fokus darauf. Wird „Ich lese!“ abgelehnt, bleibt der Knopf bis zu 4 Sekunden ausgegraut und kann danach erneut gedrückt werden; kommt auf „Vorgelesen ✓“ 4 Sekunden lang keine Antwort, erscheint „Das Lehrergerät hat nicht geantwortet …“. **Nicht offensichtlich:** Nach einem angenommenen „Vorgelesen ✓“ bzw. „Ich lese!“ verschwindet der Knopf; der Fokus wandert dann nach der Regel der Fußleiste (auf den gleichnamigen Knopf des neuen Zustands, sonst auf „Weiter“, sonst auf die Fußleiste selbst; nie auf „◀ Zurück“), nicht an den Seitenanfang.
 
 ## MT-MZ: Münze ziehen blättert nicht um (Zahlen und Preise)
 
