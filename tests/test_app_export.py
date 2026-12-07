@@ -1296,6 +1296,35 @@ def test_near_sets_of_the_real_vocabulary_are_valid_and_carried_into_the_lesson_
     assert not set(nah["house"]) & set(nah["kitchen"])
 
 
+def _bildfamilie(emoji: str) -> str:
+    """The emoji without variation selector, ZWJ, skin tones and gender signs: 👩‍🏫 and 🧑‍🏫 share one family."""
+    ohne = {0xFE0F, 0x200D, 0x2640, 0x2642} | set(range(0x1F3FB, 0x1F400))
+    return "".join(c for c in emoji if ord(c) not in ohne)
+
+
+# Pictures that look alike to a child although they are different emoji (maintained by hand): each group of words
+# must share a near-set id, else the three-period lesson may show them together although both fit.
+BILD_AEHNLICH = [
+    {"friend", "sister", "brother"},  # people holding hands or standing together
+    {"morning", "sun"},  # sunrise and sun
+    {"listen", "headphones", "music"},  # ear, headphones, note: all fit „zuhören“
+]
+
+
+def test_look_alike_pictures_share_a_near_set_in_every_vocabulary_set():
+    woerter = {i["en"]: i for s in VOCAB.values() for i in s["items"]}
+    gruppen = [{en for en, i in woerter.items() if _bildfamilie(i["emoji"]) == fam}
+               for fam in {_bildfamilie(i["emoji"]) for i in woerter.values()}]
+    gruppen = [g for g in gruppen if len(g) > 1] + BILD_AEHNLICH
+    fehler = []
+    for g in gruppen:
+        for a in sorted(g):
+            for b in sorted(g):
+                if a < b and woerter[a]["emoji"] != woerter[b]["emoji"] and not set(woerter[a].get("nah", ())) & set(woerter[b].get("nah", ())):
+                    fehler.append(f"{a} {woerter[a]['emoji']} / {b} {woerter[b]['emoji']}")
+    assert fehler == [], fehler
+
+
 def test_near_set_faults_are_reported():
     def vocab(*nah):
         return {"X": {"items": [{"emoji": "🍎", "en": f"w{i}", "de": "x", **({"nah": n} if n is not None else {})}

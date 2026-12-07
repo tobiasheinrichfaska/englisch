@@ -25,7 +25,7 @@
     {"emoji": "📸", "en": "photo", "de": "Foto", "nah": ["foto"], "find": ["photo"]},
     {"emoji": "👸", "en": "queen", "de": "Königin", "nah": ["krone"], "find": ["queen"]},
     {"emoji": "🏃", "en": "run", "de": "rennen", "find": ["run"]},
-    {"emoji": "☀️", "en": "sun", "de": "Sonne", "nah": ["wetter", "heiss"], "find": ["sun"]},
+    {"emoji": "☀️", "en": "sun", "de": "Sonne", "nah": ["wetter", "heiss", "sonne"], "find": ["sun"]},
     {"emoji": "🐯", "en": "tiger", "de": "Tiger", "nah": ["grosskatze"], "find": ["tiger"]},
     {"emoji": "⬆️", "en": "up", "de": "hoch, oben", "find": ["up"]},
     {"emoji": "🎬", "en": "video", "de": "Video", "find": ["video"]},
