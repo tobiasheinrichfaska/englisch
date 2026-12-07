@@ -211,32 +211,87 @@ def geschichte_daten(story: dict, verdecken: str | None = None) -> dict:
 
 MAX_BILDER = 4
 RICHTUNGSBILDER = ("⬅️", "➡️")  # left and right always stay: in a directions dialogue they are the point
+NEIN = "❌"
+VERNEINUNG = ("no", "not", "nothing")
+# words that carry a picture but affirm nothing: an answer „No, sorry.“ or „No, thank you.“ is still a refusal
+KEINE_BEJAHUNG = ("sorry", "please", "thank", "thanks", "oh", "ha", "hmm", "wow", "psst", "yuck", "yum", "yummy",
+                  "ok", "okay", "hello", "hi", "bye", "goodbye")
+
+
+def _antwort_nein(woerter: list[tuple[str, str]], bilder: dict, wegfallen: set[int]) -> None:
+    """The ❌ rule for a refusing answer. A short answer („No,“ „No!“ „Sorry, no.“ „Nothing.“ „I do not.“, the
+    negation ending its clause) followed by an affirmed statement („No, it is small.“ „No, I do not. I like
+    cats.“) must not put ❌ in front of the picture of what is affirmed: that reads „no cat“ while the text says
+    „cat“. So the negation words from the short answer up to the first affirmed word lose their ❌ and only the
+    affirmed pictures stay. An affirmed word is a picture word in a statement (not a question) without a
+    negation of its own; „No, thank you.“, „No, it is not. Can I have your rubber?“ and „I have no money“ keep
+    their ❌ (a „no“ inside a sentence, e.g. „no cheese“, is not a short answer)."""
+    n = len(woerter)
+    satz = []
+    nummer = 0
+    for wort, zeichen in woerter:
+        satz.append(nummer)
+        if zeichen in (".", "!", "?"):
+            nummer += 1
+    frage = {satz[i] for i, (_, z) in enumerate(woerter) if z == "?"}
+
+    def antwort(i: int) -> bool:
+        wort, zeichen = woerter[i]
+        if wort not in VERNEINUNG or not zeichen or (i and woerter[i - 1][0] == "oh"):
+            return False
+        if wort == "not" and zeichen == ",":
+            return False
+        return not (wort == "no" and i + 1 < n and woerter[i + 1][0] in ("thank", "thanks", "problem"))
+
+    for i in range(n):
+        if not antwort(i):
+            continue
+        for j in range(i + 1, n):
+            wort = woerter[j][0]
+            if satz[j] in frage or wort not in bilder or wort in VERNEINUNG or wort in KEINE_BEJAHUNG:
+                continue
+            if any(woerter[k][0] in VERNEINUNG for k in range(n) if satz[k] == satz[j] and k != i):
+                continue
+            wegfallen.update(k for k in range(i, j) if woerter[k][0] in VERNEINUNG)
+            break
 
 
 def antwort_bild(option: dict, bilder: dict | None) -> str:
     """The picture of a conversation option: its own `bild`, else the first (up to four, no repeats) pictures of the
     English words that data/app/bilder.json knows, in the order they are said; over the limit the last ones go
-    first, but never a left or right arrow. A key of two or three words
-    („see you“, „no problem“) wins over its single words. Empty when nothing is known."""
+    first, but never a left or right arrow, and a cut never leaves a ❌ at the end without its object. A key of two
+    or three words („see you“, „no problem“) wins over its single words. A refusing short answer in front of an
+    affirmed statement loses its ❌ (see _antwort_nein). Empty when nothing is known."""
     if _text(option.get("bild")):
         return option["bild"]
     if not bilder:
         return ""
-    woerter = [w for t in parse_decoded(option["text"]) for w in re.findall(r"[a-z']+", t.en.lower())]
+    woerter: list[tuple[str, str]] = []
+    for t in parse_decoded(option["text"]):
+        teile = re.findall(r"[a-z']+", t.en.lower())
+        zeichen = re.search(r"([,.!?;:])[”\"')]*$", t.en)
+        for k, w in enumerate(teile):
+            woerter.append((w, zeichen.group(1) if zeichen and k == len(teile) - 1 else ""))
+    wegfallen: set[int] = set()
+    _antwort_nein(woerter, bilder, wegfallen)
     gefunden: list[str] = []
     i = 0
     while i < len(woerter):
         for laenge in (3, 2, 1):
-            bild = bilder.get(" ".join(woerter[i:i + laenge]))
-            if bild and len(woerter[i:i + laenge]) == laenge:
-                if bild not in gefunden:
+            teil = [w for w, _ in woerter[i:i + laenge]]
+            bild = bilder.get(" ".join(teil))
+            if bild and len(teil) == laenge:
+                if bild not in gefunden and not (laenge == 1 and i in wegfallen):
                     gefunden.append(bild)
                 i += laenge
                 break
         else:
             i += 1
+    gekappt = len(gefunden) > MAX_BILDER
     while len(gefunden) > MAX_BILDER:
         gefunden.pop(next(k for k in range(len(gefunden) - 1, -1, -1) if gefunden[k] not in RICHTUNGSBILDER))
+    while gekappt and len(gefunden) > 1 and gefunden[-1] == NEIN:
+        gefunden.pop()  # the cut took its object: no orphan cross at the end
     return " ".join(gefunden)
 
 
