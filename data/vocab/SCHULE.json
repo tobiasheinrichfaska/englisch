@@ -21,7 +21,7 @@
     {"emoji": "🧮", "en": "maths", "de": "Mathe", "nah": ["zahl"], "find": ["maths"]},
     {"emoji": "🎨", "en": "art", "de": "Kunst", "nah": ["kunst"], "find": ["art"]},
     {"emoji": "🎵", "en": "music", "de": "Musik", "nah": ["singen"], "find": ["music"]},
-    {"emoji": "🤸", "en": "sport", "de": "Sport", "find": ["sport"]},
+    {"emoji": "🤸", "en": "sport", "de": "Sport", "nah": ["sport"], "find": ["sport"]},
     {"emoji": "📝", "en": "homework", "de": "Hausaufgaben", "find": ["homework"]},
     {"emoji": "🔔", "en": "bell", "de": "Klingel", "find": ["bell"]},
     {"emoji": "⏸️", "en": "break", "de": "Pause", "find": ["break"]},

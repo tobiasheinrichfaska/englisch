@@ -35,7 +35,7 @@ export default defineConfig({
   publicDir: 'public',
   plugins: [react(), viteSingleFile(), contentSecurityPolicy()],
   build: {
-    target: 'es2022',
+    target: 'safari15.4',
     outDir: 'dist',
     // The preload polyfill uses fetch(), which the CSP forbids — everything is inlined anyway
     modulePreload: { polyfill: false },

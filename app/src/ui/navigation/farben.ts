@@ -37,7 +37,12 @@ export function bereichsfarbe(index: number): string {
 /** Fields below an area: the area's colour, a little darker for each further field. */
 export function feldfarbe(farbe: string, index: number): string {
   const anteil = [100, 84, 70][index % 3] ?? 100;
-  return anteil === 100 ? farbe : `color-mix(in srgb, ${farbe} ${anteil}%, black)`;
+  if (anteil === 100) return farbe;
+  // Computed, not `color-mix()`: Safari below 16.2 would drop the whole declaration and show no colour.
+  const hex = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(farbe);
+  if (!hex) return farbe;
+  const kanal = (h: string | undefined) => Math.round((parseInt(h ?? '0', 16) * anteil) / 100).toString(16).padStart(2, '0');
+  return `#${kanal(hex[1])}${kanal(hex[2])}${kanal(hex[3])}`;
 }
 
 export interface Flaechen {

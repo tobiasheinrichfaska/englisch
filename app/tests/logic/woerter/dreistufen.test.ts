@@ -129,6 +129,15 @@ describe('Wörter in drei Schritten', () => {
     expect(gleich('happy', 'hungry')).toBe(false);
   });
 
+  it('marks sport with swim/climb/tennis/basketball and bird with penguin as near (regression)', () => {
+    const alle = levels.flatMap((l) => (l.art === 'begriffe' ? l.begriffe : []));
+    const nah = (en: string) => alle.find((b) => b.en === en)?.nah ?? [];
+    const gleich = (x: string, y: string) => nah(x).some((n) => nah(y).includes(n));
+    for (const [x, y] of [['sport', 'swim'], ['sport', 'climb'], ['sport', 'tennis'], ['sport', 'basketball'], ['bird', 'penguin']]) {
+      expect(gleich(x as string, y as string), `${x} / ${y}`).toBe(true);
+    }
+  });
+
   it('marks king/queen, horse/playground and other look-alike pairs as near (regression)', () => {
     const alle = levels.flatMap((l) => (l.art === 'begriffe' ? l.begriffe : []));
     const nah = (en: string) => alle.find((b) => b.en === en)?.nah ?? [];

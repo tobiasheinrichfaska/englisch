@@ -24,6 +24,9 @@ VERBOTEN = [
     (re.compile(r"\bin=in\s+the=der\s+morning\b", re.I), "in=in the=der morning (use in_the_morning=am_Morgen)"),
     # "on TV" is "im Fernsehen" (one unit), "the TV man" is "der Fernsehmann".
     (re.compile(r"\bon=auf\s+TV!?=Fernsehen", re.I), "on=auf TV=Fernsehen (use on_TV=im_Fernsehen)"),
+    # "home" after a motion verb is "nach Hause", not "zuhause" (= at home); "Are you lost?" is "verirrt", not "verloren".
+    (re.compile(r"\b(?:fly|go|goes|come|comes|walk|walks|run|runs|get|gets)=\S+\s+home\W*=zuhause", re.I), "motion verb + home=zuhause (use nach_Hause)"),
+    (re.compile(r"\blost\W*=verloren", re.I), "lost=verloren (use verirrt)"),
     (re.compile(r"\bTV=Fernseher\s+man=Mann\b"), "TV=Fernseher man=Mann (use TV_man=Fernsehmann)"),
 ]
 

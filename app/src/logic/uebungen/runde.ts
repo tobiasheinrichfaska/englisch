@@ -14,25 +14,47 @@ export const FALSCHE_ZEICHEN = 'Im Namen stehen Zeichen, die nicht gehen.';
  * bidi controls, soft hyphen, …) and blank-looking fillers. Kept: the zero-width joiner U+200D, the variation
  * selector U+FE0F and the tag characters U+E0020–E007F, which emoji sequences (family, flags) are made of.
  * The zero-width NON-joiner U+200C is allowed too (Persian, Kurdish and Indic names use it) but only between
- * characters, see `ZWNJ_FALSCH`. This list is only a first filter; what makes a
+ * characters, see `zwnjFalsch`. This list is only a first filter; what makes a
  * name usable is the positive rule below.
  */
 export const UNSICHTBAR = /[\p{Cc}\p{Cs}\u2800\u115F\u1160\u3164\uFFA0]|(?!\u200C|\u200D|[\u{E0020}-\u{E007F}])\p{Cf}/u;
 /** A ZWNJ that does not sit after a letter, digit or mark and before a letter or digit (leading, trailing, doubled). */
-const ZWNJ_FALSCH = /(?<![\p{L}\p{N}\p{M}])\u200C|\u200C(?![\p{L}\p{N}])/u;
+const ZWNJ_VORHER = /^[\p{L}\p{N}\p{M}]$/u;
+const ZWNJ_NACHHER = /^[\p{L}\p{N}]$/u;
+// No lookbehind in the pattern: Safari below 16.4 cannot even parse one and the page would stay blank.
+const zwnjFalsch = (name: string): boolean => {
+  const zeichen = [...name];
+  return zeichen.some(
+    (z, i) => z === '\u200C' && !(ZWNJ_VORHER.test(zeichen[i - 1] ?? '') && ZWNJ_NACHHER.test(zeichen[i + 1] ?? '')),
+  );
+};
+/** Tag characters U+E0020–E007F: only inside a flag sequence (black flag, tags, cancel tag), see `tagsFalsch`. */
+const TAG = /[\u{E0020}-\u{E007F}]/u;
+const tagsFalsch = (name: string): boolean => {
+  const zeichen = [...name];
+  for (let i = 0; i < zeichen.length; i++) {
+    if (!TAG.test(zeichen[i] ?? '')) continue;
+    // a run of tags must follow U+1F3F4 and end with the cancel tag U+E007F (no lookbehind: Safari below 16.4)
+    if (i === 0 || !(zeichen[i - 1] === '\u{1F3F4}' || TAG.test(zeichen[i - 1] ?? ''))) return true;
+    if (!TAG.test(zeichen[i + 1] ?? '') && zeichen[i] !== '\u{E007F}') return true;
+  }
+  return false;
+};
 /** Emoji glue and marks that show nothing by themselves (joiner, variation selectors, Khmer/Mongolian invisibles). */
 const NUR_ZUSATZ = /\u200D|[\uFE00-\uFE0F]|\u034F|[\u17B4\u17B5]|[\u180B-\u180D]|[\u{E0020}-\u{E007F}]/gu;
+/** The same without the tag range: tags tell the flags of England and Scotland apart, so they stay in the key. */
+const NUR_ZUSATZ_SCHLUESSEL = /\u200D|[\uFE00-\uFE0F]|\u034F|[\u17B4\u17B5]|[\u180B-\u180D]/gu;
 /** Something to see on its own: a letter, digit, symbol (emoji), or punctuation. Marks (\p{M}) never count. */
 const SICHTBAR = /[\p{L}\p{N}\p{S}\p{P}\p{Extended_Pictographic}]/u;
 
-/** A name usable at all: nothing invisible, and at least one visible base character besides glue and marks. */
 /** A name as it is kept: spaces squeezed and trimmed, canonically composed (NFC) so that é and e+U+0301 are one. */
 export const nameNormal = (eingabe: string): string => eingabe.normalize('NFC').replace(/\s+/g, ' ').trim();
 
-export const nameSauber = (name: string): boolean => !UNSICHTBAR.test(name) && !ZWNJ_FALSCH.test(name) && SICHTBAR.test(name.replace(NUR_ZUSATZ, ''));
+/** A name usable at all: nothing invisible, and at least one visible base character besides glue and marks. */
+export const nameSauber = (name: string): boolean => !UNSICHTBAR.test(name) && !zwnjFalsch(name) && !tagsFalsch(name) && SICHTBAR.test(name.replace(NUR_ZUSATZ, ''));
 
 /** The name by which two names count as the same: any case, NFC, without glue and marks that show nothing by themselves (a ZWNJ does count: Persian words differ by it). */
-export const namenSchluessel = (name: string): string => name.normalize('NFC').replace(NUR_ZUSATZ, '').toLocaleLowerCase('de');
+export const namenSchluessel = (name: string): string => name.normalize('NFC').replace(NUR_ZUSATZ_SCHLUESSEL, '').toLocaleLowerCase('de');
 
 export type NamenErgebnis =
   | { readonly ok: true; readonly namen: readonly string[] }

@@ -7,8 +7,7 @@
 // Pure: what is stored is read strictly, old entries are dropped.
 import { gleicheIdentitaet, identitaetLesen, identitaetText, type Identitaet } from '../netz/identitaet';
 import { hostNachrichtLesen, standText } from './nachrichten';
-import { ganzeZahl, istKennung, type Geraet, type Stand } from './stunde';
-import { gleicherName } from './typen';
+import { ganzeZahl, gleicherName, istKennung, istName, normal, type Geraet, type Stand } from './stunde';
 import { istPlatzCode, type Verbindungsnachricht } from './verbindung';
 
 /** After this long a stored lesson or device place counts as gone (far longer than a lesson). */
@@ -84,6 +83,32 @@ function ipadsLesen(x: unknown, stand: Stand): Map<string, Identitaet> | undefin
   return ipads;
 }
 
+/**
+ * A stored lesson of an older version may hold a name the rules of today refuse (not NFC, marks only, twice after
+ * NFC). Such a name is made right on its own — composed, else replaced by „Kind n“ / „iPad n“ (the entry keeps
+ * its id, so seats and tasks stay) — instead of dropping the whole lesson with all its places. Everything else
+ * is left as stored and then judged strictly.
+ */
+function namenRetten(stand: unknown): unknown {
+  if (!istObjekt(stand)) return stand;
+  const bearbeitet: Record<string, unknown> = { ...stand };
+  for (const [feld, ersatz] of [['geraete', 'iPad'], ['kinder', 'Kind']] as const) {
+    const liste = stand[feld];
+    if (!Array.isArray(liste)) continue;
+    const eintraege: readonly unknown[] = liste;
+    const vergeben: string[] = [];
+    bearbeitet[feld] = eintraege.map((e, i) => {
+      if (!istObjekt(e) || typeof e.name !== 'string') return e;
+      let name = normal(e.name);
+      if (feld === 'geraete' && i === 0 && !istName(name)) name = 'Lehrergerät';
+      for (let n = i + 1; !istName(name) || vergeben.some((v) => gleicherName(v, name)); n++) name = `${ersatz} ${n}`;
+      vergeben.push(name);
+      return { ...e, name };
+    });
+  }
+  return bearbeitet;
+}
+
 /** A stored lesson only if its state keeps every rule a device would check (nachrichten.ts). */
 export function sicherungLesen(x: unknown, jetzt: number): Sicherung | undefined {
   if (!istObjekt(x) || !frisch(x.zeit, jetzt)) return undefined;
@@ -92,7 +117,7 @@ export function sicherungLesen(x: unknown, jetzt: number): Sicherung | undefined
   if (felder.length !== (felder.includes('ipads') ? 4 : 3)) return undefined;
   let text: string;
   try {
-    text = JSON.stringify({ typ: 'stand', stand: x.stand });
+    text = JSON.stringify({ typ: 'stand', stand: namenRetten(x.stand) });
   } catch {
     return undefined;
   }

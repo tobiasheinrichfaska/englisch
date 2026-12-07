@@ -175,6 +175,25 @@ describe('Sicherung des Lehrergeräts (its lesson, kept for a reload)', () => {
     expect(hostNachrichtLesen(JSON.stringify({ typ: 'stand', stand: roh.stand })).ok).toBe(true);
   });
 
+  it('a name the rules of today refuse is repaired on its own — the lesson and every place stay (regression)', () => {
+    const roh = JSON.parse(sicherungText({ stand: stunde(), zaehler: 2, zeit: JETZT })) as {
+      stand: { kinder: { id: string; name: string }[]; sitzt: Record<string, string>; aufgaben: unknown[] };
+    };
+    const [mia, tom] = roh.stand.kinder;
+    if (!mia || !tom) throw new Error('setup');
+    mia.name = 'Zoe\u0301'; // not composed (NFC)
+    tom.name = '\u0301\u0301'; // marks only: nothing to see
+    const gelesen = sicherungLesen(roh, JETZT);
+    expect(gelesen).toBeDefined();
+    expect(gelesen?.stand.kinder.map((k) => k.name)).toEqual(['Zo\u00e9', 'Kind 2']);
+    expect(gelesen?.stand.sitzt).toEqual(roh.stand.sitzt);
+    expect(gelesen?.stand.aufgaben).toHaveLength(roh.stand.aufgaben.length);
+    // Two names that are one after composing: the second is renamed, not the lesson dropped.
+    mia.name = 'Zo\u00e9';
+    tom.name = 'Zoe\u0301';
+    expect(sicherungLesen(roh, JETZT)?.stand.kinder.map((k) => k.name)).toEqual(['Zo\u00e9', 'Kind 2']);
+  });
+
   it('several tasks side by side come back whole — a new order, a grab, cards given', () => {
     let s = ok(stundeNeu({ id: 'haupt', name: 'Lehrergerät' }, 's2xyz'));
     for (const n of [1, 2, 3]) s = ok(geraetDazu(s, { id: `ipad-${n}`, name: `iPad ${n}` }));
