@@ -75,6 +75,8 @@ export function Teilnehmer({
           placeholder="Name"
           autoComplete="off"
           autoCapitalize="words"
+          autoCorrect="off"
+          spellCheck={false}
           enterKeyHint="done"
           style={{
             flex: 1,

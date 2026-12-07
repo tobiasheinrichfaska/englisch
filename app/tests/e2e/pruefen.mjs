@@ -117,6 +117,36 @@ async function zustandDoppelt(page) {
   });
 }
 
+/**
+ * Every visible control must have an accessible name (WCAG 4.1.2): buttons, links, summaries, fields, selects,
+ * textareas and role=button/link elements. The name is read the way a browser does, in order: aria-labelledby,
+ * aria-label, the <label>s of a field, the text (alt text of images, title as last resort); a placeholder alone
+ * does not count. Elements inside aria-hidden or hidden by CSS are not controls a person can reach. Returns the
+ * controls without a name, one line each.
+ */
+async function ohneName(page, wurzel = 'body') {
+  return page.evaluate((wurzel) => {
+    const text = (e) => (e.textContent ?? '').replace(/\s+/g, ' ').trim();
+    const bilder = (e) => [...e.querySelectorAll('img[alt], [role="img"][aria-label]')].map((i) => i.getAttribute('alt') ?? i.getAttribute('aria-label')).join(' ').trim();
+    const mess = [];
+    const alle = document.querySelector(wurzel).querySelectorAll('button, a[href], summary, input, textarea, select, [role="button"], [role="link"]');
+    for (const e of alle) {
+      if (!e.getClientRects().length || getComputedStyle(e).visibility === 'hidden' || e.closest('[aria-hidden="true"]')) continue;
+      if (e instanceof HTMLInputElement && e.type === 'hidden') continue;
+      let name = '';
+      const bez = e.getAttribute('aria-labelledby');
+      if (bez) name = bez.split(/\s+/).map((id) => text(document.getElementById(id) ?? document.createElement('i'))).join(' ').trim();
+      if (!name) name = (e.getAttribute('aria-label') ?? '').trim();
+      if (!name && /^(input|textarea|select)$/i.test(e.tagName)) name = [...(e.labels ?? [])].map(text).join(' ').trim();
+      // A field's content is its value, not its name; only buttons, links and summaries are named by their text.
+      if (!name && !/^(input|textarea|select)$/i.test(e.tagName)) name = text(e) || bilder(e);
+      if (!name && e instanceof HTMLInputElement && /^(submit|button|reset)$/.test(e.type)) name = e.value.trim();
+      if (!name) name = (e.getAttribute('title') ?? '').trim();
+      if (!name) mess.push(`${e.tagName.toLowerCase()}${e.disabled ? ' (gesperrt)' : ''}${e.dataset.testid ? ` [${e.dataset.testid}]` : ''} ohne Namen`);
+    }
+    return mess;
+  }, wurzel);
+}
 async function zuKlein(page, wurzel = 'body') {
   return page.evaluate((wurzel) => {
     const beschreibe = (e) => `${e.tagName.toLowerCase()}„${(e.getAttribute('aria-label') ?? e.textContent ?? e.value ?? '').trim().slice(0, 30)}“`;
@@ -209,6 +239,8 @@ const bedienbar = async (pruefe, titel, page, wurzel) => {
   pruefe(titel, mess.length === 0, mess.join(' | '));
   const ohneText = await nameOhneText(page, wurzel);
   pruefe(`${titel} – Name enthält den sichtbaren Text`, ohneText.length === 0, ohneText.join(' | '));
+  const namenlos = await ohneName(page, wurzel);
+  pruefe(`${titel} – jedes Bedienelement hat einen Namen`, namenlos.length === 0, namenlos.join(' | '));
 };
 
 async function uebungen(engine, pruefe) {
@@ -1331,6 +1363,57 @@ function verbindungenMerken() {
   };
 }
 
+/**
+ * Sweep: on every exercise page (names page, start page of a round, first step of the round) no button, link,
+ * summary or field is without an accessible name — first and last page of an area included (no empty
+ * „Nebenan“ button there).
+ */
+async function namenAllerSeiten(engine, pruefe) {
+  const browser = await playwright[engine].launch();
+  const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
+  const { page } = await seiteMitTon(context);
+  const daten = JSON.parse(await readFile(new URL('../../src/daten/uebungen.json', import.meta.url), 'utf8'));
+  const stuecke = daten.bereiche.flatMap((b) => b.uebungen.map((u) => `${u.name} · ${b.name}`));
+  pruefe('Alle Seiten: Übungen gefunden', stuecke.length >= 13, `${stuecke.length}`);
+  const rad = page.getByRole('button', { name: 'Per QR aufnehmen' });
+  const pruefeSeite = async (titel) => {
+    const l = await ohneName(page);
+    pruefe(`Alle Seiten: ${titel} – jedes Bedienelement hat einen Namen`, l.length === 0, l.join(' | '));
+  };
+  await page.goto(SEITE);
+  await rad.waitFor({ timeout: 10000 });
+  await pruefeSeite('Rad');
+  for (const stueck of stuecke) {
+    await page.goto(SEITE);
+    // Stored names would skip the names page: start every exercise without them.
+    await page.evaluate(() => { try { localStorage.clear(); } catch { /* none */ } });
+    await page.goto(SEITE);
+    await rad.waitFor({ timeout: 10000 });
+    const g = page.getByRole('button', { name: stueck, exact: true });
+    await g.focus();
+    await g.press('Enter');
+    await rad.waitFor({ state: 'detached', timeout: 10000 }).catch(() => undefined);
+    await page.waitForTimeout(600);
+    await pruefeSeite(`${stueck}, Namen`);
+    const feld = page.getByLabel('Name', { exact: true });
+    if (await feld.isVisible().catch(() => false)) {
+      await feld.fill('Max');
+      await page.getByRole('button', { name: 'Dazu' }).click();
+      await pruefeSeite(`${stueck}, mit Namen`);
+      await page.getByRole('button', { name: /Los geht's mit/ }).click();
+      await page.waitForTimeout(600);
+      await pruefeSeite(`${stueck}, Start der Runde`);
+      const los = page.getByRole('button', { name: 'Los ▶' });
+      if (await los.isVisible().catch(() => false)) {
+        await los.click();
+        await page.waitForTimeout(700);
+        await pruefeSeite(`${stueck}, in der Runde`);
+      }
+    }
+  }
+  await browser.close();
+}
+
 async function verbindung(engine, pruefe) {
   const browser = await playwright[engine].launch();
   // With the sound hook (seiteMitTon): „🔊 Für alle“ is checked on every device of the lesson; and every peer
@@ -1882,6 +1965,10 @@ async function wiederverbinden(gastgeber, ipad1, ipad2, pruefe) {
     if (da) links[id] = await feld.inputValue();
   }
   if (!links['ipad-1'] || !links['ipad-2']) return;
+  // The text fields of the rejoin codes (inside „Code als Text“) have a name too.
+  await gastgeber.locator('details').evaluateAll((els) => els.forEach((e) => (e.open = true)));
+  const wiederNamenlos = await ohneName(gastgeber);
+  pruefe('Wieder aufnehmen: jedes Bedienelement hat einen Namen, auch die Textfelder der Codes', wiederNamenlos.length === 0, wiederNamenlos.join(' | '));
   // A code for the other iPad says so at once — before any network, so that iPad's place stays unspent.
   await ipad1.goto('about:blank');
   await ipad1.goto(links['ipad-2']);
@@ -2365,6 +2452,7 @@ for (const engine of engines) {
   };
   try {
     await uebungen(engine, pruefe);
+    await namenAllerSeiten(engine, pruefe);
     await verbindung(engine, pruefe);
     await tonBeitritt(engine, pruefe);
     await antwortOhneVerbindung(engine, pruefe);

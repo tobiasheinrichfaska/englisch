@@ -47,11 +47,11 @@ function QrAnzeige({ text, beschriftung, breite = 520 }: { text: string; beschri
   );
 }
 
-function Textfeld({ wert, testid }: { wert: string; testid: string }) {
+function Textfeld({ wert, testid, name }: { wert: string; testid: string; name: string }) {
   return (
     <details>
       <summary style={summe({ color: FARBE.leise })}>Code als Text</summary>
-      <textarea readOnly value={wert} data-testid={testid} rows={3} style={{ width: '100%', fontSize: 16, boxSizing: 'border-box' }} />
+      <textarea readOnly value={wert} data-testid={testid} aria-label={name} rows={3} style={{ width: '100%', fontSize: 16, boxSizing: 'border-box' }} />
       <button type="button" style={{ ...klein, fontSize: 15 }} onClick={() => void navigator.clipboard?.writeText(wert).catch(() => undefined)}>
         Kopieren
       </button>
@@ -121,7 +121,7 @@ function Verbindung({ v, onEntfernen, wiederLink }: { v: Verbunden; onEntfernen?
             muss keine Antwort zeigen, die Kinder sitzen weiter dort. Kommt es von selbst zurück, verschwindet der Code.
           </p>
           <QrAnzeige text={wiederLink} beschriftung={`${v.name} wieder aufnehmen`} breite={300} />
-          <Textfeld wert={wiederLink} testid={`wieder-link-${v.id}`} />
+          <Textfeld wert={wiederLink} testid={`wieder-link-${v.id}`} name={`Link zum Wiederaufnehmen von ${v.name} als Text`} />
         </>
       )}
       {v.getrennt && onEntfernen && (
@@ -325,7 +325,7 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
             <>
               <QrAnzeige text={einladung.link} beschriftung="Einladung" breite={420} />
               <span style={{ color: FARBE.leise }}>Einladung für das {stunde.naechste}. iPad</span>
-              <Textfeld wert={einladung.link} testid="einladung-link" />
+              <Textfeld wert={einladung.link} testid="einladung-link" name="Einladungslink als Text" />
               <button type="button" style={{ ...knopf, alignSelf: 'flex-start' }} onClick={tonSchalten}>
                 {tonAn ? '🔇 Ton aus' : '🔊 Einladung als Ton senden'}
               </button>
@@ -705,7 +705,7 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
         <>
           <p style={{ margin: 0, fontSize: 20 }}>Diesen Code vor die Kamera des Lehrergeräts halten:</p>
           <QrAnzeige text={code} beschriftung="Antwort" />
-          <Textfeld wert={code} testid="antwort-text" />
+          <Textfeld wert={code} testid="antwort-text" name="Antwortcode als Text" />
           {ohneKamera && (
             <p data-testid="ohne-kamera" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
               Ohne Kamera findet das iPad das Lehrergerät im WLAN vielleicht nicht. Klappt es nicht: die Kamera für diese Seite
