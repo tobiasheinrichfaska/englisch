@@ -11,7 +11,7 @@ import { KartenAnsicht } from '../uebungen/Runde';
 import { GespraechVerlauf } from '../uebungen/GespraechVerlauf';
 import { useNachObenBei } from '../uebungen/fokus';
 import { WahlKarte } from '../uebungen/WahlKarte';
-import { FARBE, ZIEL, hauptknopf, knopf, kopfknopf } from '../uebungen/stil';
+import { FARBE, NUR_VORLESEN, ZIEL, hauptknopf, knopf, kopfknopf } from '../uebungen/stil';
 import { Fuss } from './Fuss';
 import { ohneTastenwiederholung, useSchrittSperre } from '../uebungen/entprellen';
 import { VersionHinweis } from './VersionHinweis';
@@ -201,6 +201,8 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
       style={{ position: 'fixed', inset: 0, overflowY: 'auto', background: '#fff', color: FARBE.text, fontFamily: 'system-ui, sans-serif', padding: `16px 16px ${mitFuss ? 0 : unterRand(16)}`, boxSizing: 'border-box' }}
     >
       <div style={{ maxWidth: 820, margin: '0 auto', minHeight: '100%', display: 'flex', flexDirection: 'column', gap: 18 }}>
+        {/* Heading structure for the heading rotor, as on the single-device pages: h1 = the exercise, h2 = the card. */}
+        <h1 style={NUR_VORLESEN}>{uebung?.name ?? u.id}</h1>
         {gastgeber && (
           <div role="group" aria-label="Aufgaben" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
             {stand.aufgaben.map((a) => {
@@ -279,6 +281,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
           </>
         ) : (
           <>
+            <h2 style={NUR_VORLESEN}>{`Karte ${u.karte + 1} von ${u.karten}`}</h2>
             <div
               role="status"
               style={{

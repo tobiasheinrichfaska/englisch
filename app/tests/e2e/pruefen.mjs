@@ -228,6 +228,23 @@ const rueckmeldungLive = async (pruefe, titel, page) => {
   }, RUECKMELDUNG.source);
   pruefe(titel, r.anzahl > 0 && r.ohne.length === 0, `gefunden: ${r.anzahl}, ohne Live-Region: ${r.ohne.join(' | ')}`);
 };
+/**
+ * Heading structure of a page (what the VoiceOver heading rotor lists): headings that are in the page and not
+ * hidden (visually hidden ones count). Returns `{ stufen, mess }`: the levels in order and what breaks the rules —
+ * the first heading is not an h1, there is more than one h1, or a heading is more than one level deeper than the one
+ * before it.
+ */
+async function ueberschriften(page) {
+  return page.evaluate(() => {
+    const k = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter((e) => !e.closest('[aria-hidden="true"], [hidden]') && getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden');
+    const stufen = k.map((e) => Number(e.tagName[1]));
+    const mess = [];
+    if (stufen.length > 0 && stufen[0] !== 1) mess.push(`erste Überschrift ist h${stufen[0]} „${k[0].textContent.slice(0, 30)}“`);
+    if (stufen.filter((x) => x === 1).length > 1) mess.push(`${stufen.filter((x) => x === 1).length} h1`);
+    stufen.forEach((x, i) => { if (i > 0 && x > stufen[i - 1] + 1) mess.push(`h${stufen[i - 1]} → h${x} „${k[i].textContent.slice(0, 30)}“`); });
+    return { stufen, mess, texte: k.map((e) => e.textContent.trim()) };
+  });
+}
 /** After a tap that removed or re-mounted the pressed button the focus is on a real element of the page, not on body. */
 const fokusNichtAufSeite = async (pruefe, titel, page) => {
   await page.waitForTimeout(300);
@@ -1379,6 +1396,8 @@ async function namenAllerSeiten(engine, pruefe) {
   const pruefeSeite = async (titel) => {
     const l = await ohneName(page);
     pruefe(`Alle Seiten: ${titel} – jedes Bedienelement hat einen Namen`, l.length === 0, l.join(' | '));
+    const ue = await ueberschriften(page);
+    pruefe(`Alle Seiten: ${titel} – Überschriften ohne Sprung (h1 zuerst, nie mehr als eine Stufe tiefer)`, ue.mess.length === 0, ue.mess.join(' | ') || ue.stufen.join(','));
   };
   await page.goto(SEITE);
   await rad.waitFor({ timeout: 10000 });
@@ -1575,6 +1594,12 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   await gastgeber.getByText('Tom liest').waitFor({ timeout: 5000 });
   await gastgeber.getByRole('button', { name: 'iPad aufnehmen' }).waitFor({ timeout: 5000 });
   await bedienbar(pruefe, 'Lehrergerät in der Aufgabe (Reihenfolge, Leserwahl, Kopfzeile, Geräte und Kinder): alles mindestens 44 px hoch, Felder mindestens 16 px', gastgeber);
+  for (const [wer, s] of [['Lehrergerät', gastgeber], ['iPad 1', ipad1], ['iPad 2', ipad2]]) {
+    const ue = await ueberschriften(s);
+    pruefe(`Gemeinsame Runde, ${wer}: genau eine h1 (Übungsname) und eine h2 „Karte N von M“, Stufen ohne Sprung`,
+      ue.stufen.filter((x) => x === 1).length === 1 && ue.texte.some((t, i) => ue.stufen[i] === 2 && /^Karte \d+ von \d+$/.test(t)) && ue.mess.length === 0,
+      `${ue.stufen.join(',')} | ${ue.texte.join(' | ')} | ${ue.mess.join(' | ')}`);
+  }
   pruefe('Lehrergerät sieht die Karte des Vorlesers, mit „🔊 Anhören“ und „Vorgelesen ✓“',
     (await gastgeber.getByRole('button', { name: '🔊 Anhören' }).count()) === 1
     && (await gastgeber.getByRole('button', { name: 'Vorgelesen ✓', exact: true }).isVisible())
