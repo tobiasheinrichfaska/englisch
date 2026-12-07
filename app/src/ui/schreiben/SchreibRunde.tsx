@@ -201,7 +201,7 @@ export function SchreibRunde({
                     }
                     style={{ ...klein, ...(dabei ? { background: FARBE.gruen, color: '#fff' } : {}) }}
                   >
-                    {f.bild} {f.name}
+                    {f.bild} <span lang="en">{f.name}</span>
                   </button>
                 );
               })}
@@ -293,7 +293,7 @@ export function SchreibRunde({
                 onClick={() => setFigur(f.name)}
                 style={{ ...klein, ...(figur === f.name ? { background: FARBE.gruen, color: '#fff' } : {}) }}
               >
-                {f.bild} {f.name}
+                {f.bild} <span lang="en">{f.name}</span>
               </button>
             ))}
         </div>

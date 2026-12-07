@@ -48,9 +48,34 @@ describe('Zahlen und Preise', () => {
     }
   });
 
-  it('puts fifty beside fifteen (the „-ty“ / „-teen“ mix-up)', () => {
-    expect(zahlOptionen(250, 1)).toContain(215);
-    expect(zahlOptionen(215, 1)).toContain(250);
+  it('puts fifty beside fifteen (the „-ty“ / „-teen“ mix-up) whenever the drawn rank leaves room for it', () => {
+    const seeds = Array.from({ length: 30 }, (_, i) => i);
+    expect(seeds.some((s) => zahlOptionen(250, s).includes(215))).toBe(true);
+    expect(seeds.some((s) => zahlOptionen(215, s).includes(250))).toBe(true);
+  });
+
+  it('does not let a child win by tapping the middle (or the biggest, or the smallest) number', () => {
+    const betraege = Array.from({ length: 199 }, (_, i) => (i + 1) * 5);
+    for (const seed of [0, 1, 3, 12345]) {
+      const rang = [0, 0, 0];
+      for (const betrag of betraege) {
+        const o = zahlOptionen(betrag, seed);
+        expect(new Set(o).size).toBe(3);
+        expect(o).toContain(betrag);
+        expect(o.every((x) => x > 0)).toBe(true);
+        rang[o.filter((x) => x < betrag).length] = (rang[o.filter((x) => x < betrag).length] ?? 0) + 1;
+      }
+      for (const n of rang) expect(n / betraege.length).toBeGreaterThanOrEqual(0.25);
+    }
+  });
+
+  it('shows the numbers in an order that is not just ascending', () => {
+    const betraege = Array.from({ length: 199 }, (_, i) => (i + 1) * 5);
+    const aufsteigend = betraege.filter((b) => {
+      const o = zahlOptionen(b, 3);
+      return o.every((x, i) => i === 0 || (o[i - 1] as number) < x);
+    });
+    expect(aufsteigend.length / betraege.length).toBeLessThan(0.4);
   });
 
   it('the real levels lay by dragging, then tapping, then choose the number, then say it', () => {
