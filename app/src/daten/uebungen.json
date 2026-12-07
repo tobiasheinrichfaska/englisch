@@ -80853,7 +80853,7 @@
              ],
              "sprechen": "I know! Ha ha!"
             },
-            "bild": "🤷 😂"
+            "bild": "😎 😂"
            }
           ]
          }
@@ -188497,7 +188497,10 @@
          "en": "maths",
          "de": "Mathe",
          "bild": "🧮",
-         "sprechen": "maths"
+         "sprechen": "maths",
+         "nah": [
+          "zahl"
+         ]
         },
         {
          "en": "art",
@@ -188548,7 +188551,10 @@
          "en": "number",
          "de": "Zahl",
          "bild": "🔢",
-         "sprechen": "number"
+         "sprechen": "number",
+         "nah": [
+          "zahl"
+         ]
         },
         {
          "en": "letter",
@@ -188779,13 +188785,19 @@
          "en": "kitchen",
          "de": "Küche",
          "bild": "🍳",
-         "sprechen": "kitchen"
+         "sprechen": "kitchen",
+         "nah": [
+          "kochen"
+         ]
         },
         {
          "en": "bedroom",
          "de": "Schlafzimmer",
          "bild": "🛏️",
-         "sprechen": "bedroom"
+         "sprechen": "bedroom",
+         "nah": [
+          "schlafen"
+         ]
         },
         {
          "en": "bathroom",
@@ -188881,7 +188893,10 @@
          "en": "sleep",
          "de": "schlafen",
          "bild": "🛌",
-         "sprechen": "sleep"
+         "sprechen": "sleep",
+         "nah": [
+          "schlafen"
+         ]
         },
         {
          "en": "night",
@@ -188911,7 +188926,10 @@
          "en": "cook",
          "de": "kochen",
          "bild": "🍲",
-         "sprechen": "cook"
+         "sprechen": "cook",
+         "nah": [
+          "kochen"
+         ]
         },
         {
          "en": "clean",
@@ -189024,13 +189042,19 @@
          "en": "chocolate",
          "de": "Schokolade",
          "bild": "🍫",
-         "sprechen": "chocolate"
+         "sprechen": "chocolate",
+         "nah": [
+          "suess"
+         ]
         },
         {
          "en": "sweets",
          "de": "Süßigkeiten",
          "bild": "🍬",
-         "sprechen": "sweets"
+         "sprechen": "sweets",
+         "nah": [
+          "suess"
+         ]
         },
         {
          "en": "biscuit",
@@ -189090,13 +189114,19 @@
          "en": "chicken",
          "de": "Hähnchen",
          "bild": "🍗",
-         "sprechen": "chicken"
+         "sprechen": "chicken",
+         "nah": [
+          "fleisch"
+         ]
         },
         {
          "en": "meat",
          "de": "Fleisch",
          "bild": "🥩",
-         "sprechen": "meat"
+         "sprechen": "meat",
+         "nah": [
+          "fleisch"
+         ]
         },
         {
          "en": "strawberry",
@@ -189755,7 +189785,10 @@
          "en": "maths",
          "de": "Mathe",
          "bild": "🧮",
-         "sprechen": "maths"
+         "sprechen": "maths",
+         "nah": [
+          "zahl"
+         ]
         },
         {
          "en": "art",
@@ -189806,7 +189839,10 @@
          "en": "number",
          "de": "Zahl",
          "bild": "🔢",
-         "sprechen": "number"
+         "sprechen": "number",
+         "nah": [
+          "zahl"
+         ]
         },
         {
          "en": "letter",
@@ -190029,13 +190065,19 @@
          "en": "kitchen",
          "de": "Küche",
          "bild": "🍳",
-         "sprechen": "kitchen"
+         "sprechen": "kitchen",
+         "nah": [
+          "kochen"
+         ]
         },
         {
          "en": "bedroom",
          "de": "Schlafzimmer",
          "bild": "🛏️",
-         "sprechen": "bedroom"
+         "sprechen": "bedroom",
+         "nah": [
+          "schlafen"
+         ]
         },
         {
          "en": "bathroom",
@@ -190131,7 +190173,10 @@
          "en": "sleep",
          "de": "schlafen",
          "bild": "🛌",
-         "sprechen": "sleep"
+         "sprechen": "sleep",
+         "nah": [
+          "schlafen"
+         ]
         },
         {
          "en": "night",
@@ -190161,7 +190206,10 @@
          "en": "cook",
          "de": "kochen",
          "bild": "🍲",
-         "sprechen": "cook"
+         "sprechen": "cook",
+         "nah": [
+          "kochen"
+         ]
         },
         {
          "en": "clean",
@@ -190266,13 +190314,19 @@
          "en": "chocolate",
          "de": "Schokolade",
          "bild": "🍫",
-         "sprechen": "chocolate"
+         "sprechen": "chocolate",
+         "nah": [
+          "suess"
+         ]
         },
         {
          "en": "sweets",
          "de": "Süßigkeiten",
          "bild": "🍬",
-         "sprechen": "sweets"
+         "sprechen": "sweets",
+         "nah": [
+          "suess"
+         ]
         },
         {
          "en": "biscuit",
@@ -190332,13 +190386,19 @@
          "en": "chicken",
          "de": "Hähnchen",
          "bild": "🍗",
-         "sprechen": "chicken"
+         "sprechen": "chicken",
+         "nah": [
+          "fleisch"
+         ]
         },
         {
          "en": "meat",
          "de": "Fleisch",
          "bild": "🥩",
-         "sprechen": "meat"
+         "sprechen": "meat",
+         "nah": [
+          "fleisch"
+         ]
         },
         {
          "en": "strawberry",

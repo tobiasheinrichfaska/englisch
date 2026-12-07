@@ -152,7 +152,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "You=Du are=bist cool=cool too!=auch!" },
-        { "text": "I=Ich know!=weiß! Ha=Ha ha!=ha!" }
+        { "text": "I=Ich know!=weiß! Ha=Ha ha!=ha!", "bild": "😎 😂" }
       ]
     },
     {
