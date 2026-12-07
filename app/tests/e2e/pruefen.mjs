@@ -327,6 +327,7 @@ async function uebungen(engine, pruefe) {
   pruefe('Klingt falsch?: gemeldet mit Text, Datei und Ort', (await page.getByText(/Gemeldet ✓/).isVisible())
     && gemeldet.length === 1 && /^[0-9a-f]{40}\.mp3$/.test(gemeldet[0]?.datei ?? '') && gemeldet[0]?.wo === 'Geschichten · Level 1',
   JSON.stringify(gemeldet));
+  pruefe('Klingt falsch?: „Gemeldet ✓“ steht in einer Statusmeldung (Sprachausgabe)', await page.getByRole('status').filter({ hasText: /Gemeldet ✓/ }).isVisible());
   await page.getByRole('button', { name: /Weiter: Moritz/ }).click();
   pruefe('Zoo: dann Moritz', (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0);
   // „Level 1“ in the middle of a round asks first: „Nein, weiter“ keeps the progress, „Ja, neu“ resets.
@@ -343,6 +344,14 @@ async function uebungen(engine, pruefe) {
   await page.getByRole('button', { name: 'Level 1' }).click();
   await page.getByRole('button', { name: 'Nein, weiter' }).click();
   pruefe('„Nein, weiter“: Fortschritt bleibt', (await frage.count()) === 0 && (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0);
+  // With the question open, „Namen ändern“ hides the round: the question must not stay behind as an invisible inner level.
+  await page.getByRole('button', { name: 'Level 1' }).click();
+  await page.getByRole('button', { name: 'Namen ändern' }).click();
+  await page.waitForTimeout(300);
+  await page.getByRole('button', { name: /Los geht's mit 2 Personen/ }).click();
+  await page.waitForTimeout(300);
+  pruefe('„Neu anfangen?“ ist nach „Namen ändern“ und zurück geschlossen', (await page.locator('[aria-label="Neu anfangen?"]').count()) === 0
+    && (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0);
   await page.getByRole('button', { name: 'Level 1' }).click();
   await page.getByRole('button', { name: 'Ja, neu' }).click();
   pruefe('„Ja, neu“: zurück auf der Startseite der Übung', await page.getByRole('button', { name: 'Los ▶' }).isVisible());
@@ -386,6 +395,23 @@ async function uebungen(engine, pruefe) {
   pruefe('Zeitformen: drei Zeilen', (await page.getByText(/^(Past|Present|Future) · /).count()) === 3);
   tonPruefen('Zeitformen: Zeile anhören', await anhoeren('🔊 Anhören', 2));
   await mindestens44('Zeitformen: „🔊 Anhören“ jeder Zeile ist mindestens 44 px hoch', page.getByRole('button', { name: '🔊 Anhören' }));
+  {
+    // A new step starts at the top: at a short viewport the page scrolls, and „Weiter“ sits at the bottom; the next
+    // card must not keep the scroll position (its first rows would be out of sight), and the focus must not scroll it away again.
+    await page.setViewportSize({ width: 820, height: 560 });
+    await page.waitForTimeout(300);
+    const behaelter = page.locator('[data-seitenscroll]');
+    const stand = () => behaelter.evaluate((e) => e.scrollTop);
+    await behaelter.evaluate((e) => (e.scrollTop = e.scrollHeight));
+    const vorher = await stand();
+    await page.getByRole('button', { name: /^Weiter/ }).click();
+    await page.waitForTimeout(600);
+    const nachher = await stand();
+    const kopfOben = await page.getByRole('button', { name: 'Namen ändern' }).evaluate((e) => e.getBoundingClientRect().top >= 0);
+    pruefe('Zeitformen: nach „Weiter“ (kurzer Bildschirm) beginnt die neue Karte oben', vorher > 0 && nachher === 0 && kopfOben, `scrollTop ${vorher} → ${nachher}, Kopf sichtbar: ${kopfOben}`);
+    await page.setViewportSize({ width: 820, height: 1180 });
+    await page.waitForTimeout(300);
+  }
   await levelKnopf('Level 1');
   await level(4);
   await los();
@@ -435,6 +461,8 @@ async function uebungen(engine, pruefe) {
   await fokusAuf('Schreiben: „Neue Geschichte“ – Fokus liegt auf „Nein“', 'BUTTON');
   pruefe('Schreiben: der Fokus ist auf „Nein“', await page.getByRole('button', { name: 'Nein', exact: true }).evaluate((e) => e === document.activeElement));
   await page.getByRole('button', { name: 'Nein', exact: true }).click();
+  await page.waitForTimeout(300);
+  await fokusGenau('Schreiben: „Nein“ gibt den Fokus an „Neue Geschichte“ zurück', 'BUTTON|Neue Geschichte');
   await page.getByRole('button', { name: 'Weiterschreiben ▶' }).click();
   await page.getByRole('button', { name: 'Geschichte beenden' }).click();
   await fokusAuf('Schreiben: Ende – Fokus liegt auf der Überschrift', 'H2');

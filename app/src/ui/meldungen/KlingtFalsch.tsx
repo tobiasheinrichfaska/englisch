@@ -43,13 +43,6 @@ export function KlingtFalsch() {
     };
   }, []);
   if (!zuletzt) return null;
-  if (gemeldet === zuletzt.text) {
-    return (
-      <p style={{ margin: 0, color: FARBE.leise, fontSize: 15 }}>
-        {imUnterricht ? 'Gemeldet ✓ – danke! Die Meldung geht ans Lehrergerät.' : 'Gemeldet ✓ – danke! Sie steht unter „⚑ Gemeldete Aussprachen“.'}
-      </p>
-    );
-  }
   const melden = () => {
     if (gesperrt(letzter.current, Date.now())) return;
     letzter.current = Date.now();
@@ -58,15 +51,25 @@ export function KlingtFalsch() {
     if (imUnterricht) stunde.melden(m);
     setGemeldet(zuletzt.text);
   };
+  // The live region is there before the report is made, so the confirmation is announced (focus moves on to „Weiter“).
+  const bestaetigt = gemeldet === zuletzt.text;
   return (
-    <button
-      ref={knopfRef}
-      type="button"
-      onClick={melden}
-      style={{ ...klein, alignSelf: 'flex-start', fontSize: 15, fontWeight: 600, color: FARBE.leise }}
-      aria-label={`Aussprache von „${zuletzt.text}“ melden`}
-    >
-      ⚑ Klingt falsch?
-    </button>
+    <div style={{ alignSelf: 'flex-start' }}>
+      {!bestaetigt && (
+        <button
+          ref={knopfRef}
+          type="button"
+          onClick={melden}
+          style={{ ...klein, alignSelf: 'flex-start', fontSize: 15, fontWeight: 600, color: FARBE.leise }}
+          aria-label={`Aussprache von „${zuletzt.text}“ melden`}
+        >
+          ⚑ Klingt falsch?
+        </button>
+      )}
+      <p role="status" style={{ margin: 0, color: FARBE.leise, fontSize: 15 }}>
+        {bestaetigt &&
+          (imUnterricht ? 'Gemeldet ✓ – danke! Die Meldung geht ans Lehrergerät.' : 'Gemeldet ✓ – danke! Sie steht unter „⚑ Gemeldete Aussprachen“.')}
+      </p>
+    </div>
   );
 }

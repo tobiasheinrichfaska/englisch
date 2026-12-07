@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useFokusBei } from './fokus';
+import { useFokusBei, useNachObenBei } from './fokus';
 import { anhalten, vorlesen, vorlesenFehler } from '../../io/vorlesen';
 import { meldungZu } from '../../logic/stunde/anzeige';
 import { schritt as weiter, sprecher } from '../../logic/uebungen/runde';
@@ -141,6 +141,7 @@ export function WortRunde({
   const aktuell: WortSchritt | undefined = runde.schritte[index];
   // The pressed „Weiter“ button is gone with its step: focus goes to the new step's heading, not to the page.
   const ueberschrift = useRef<HTMLHeadingElement>(null);
+  const wurzel = useNachObenBei<HTMLDivElement>(index);
   const losKnopf = useFokusBei<HTMLButtonElement>(!aktuell && index < 0); // the start page's „Los ▶“ after the end page or the names page
   useEffect(() => {
     if (index >= 0) ueberschrift.current?.focus({ preventScroll: true });
@@ -185,7 +186,7 @@ export function WortRunde({
   if (!aktuell) {
     const ende = index >= 0;
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
+      <div ref={wurzel} style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
         {kopf}
         {ende ? <h2 ref={ueberschrift} tabIndex={-1} style={{ margin: 0, fontSize: 34, outline: 'none' }}>Geschafft! 🎉</h2> : <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />}
         <p style={{ margin: 0, fontSize: 22 }}>{ende ? 'Alle sind drangekommen.' : <>Es fängt an: <strong>{namen[0]}</strong></>}</p>
@@ -225,7 +226,7 @@ export function WortRunde({
   const bereit = erledigt || aktuell.stufe !== 2;
   const fertig = index === runde.schritte.length - 1;
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
+    <div ref={wurzel} style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
       {kopf}
       <h2 ref={ueberschrift} tabIndex={-1} style={{ margin: 0, fontSize: 30, outline: 'none' }}>
         {aktuell.stufe} · {STUFEN_NAMEN[aktuell.stufe]}

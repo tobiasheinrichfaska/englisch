@@ -32,6 +32,19 @@ export function NeuAnfangen({
   useEffect(() => {
     if (offen) neinRef.current?.focus();
   }, [offen]);
+  // The round stays mounted but hidden behind „Wer macht mit?“ („Namen ändern“): an open question would stay
+  // registered as an inner level there, so the system's back would only close the invisible popup. It closes with the
+  // round (no focus move: the button is hidden too).
+  useEffect(() => {
+    if (!offen) return;
+    const bereich = knopfRef.current?.closest<HTMLElement>('[data-fokus-bereich]');
+    if (!bereich) return;
+    const beobachter = new MutationObserver(() => {
+      if (bereich.hidden) setOffen(false);
+    });
+    beobachter.observe(bereich, { attributes: true, attributeFilter: ['hidden'] });
+    return () => beobachter.disconnect();
+  }, [offen]);
   return (
     <span style={{ position: 'relative', display: 'inline-flex' }}>
       <button

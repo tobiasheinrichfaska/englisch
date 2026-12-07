@@ -22,7 +22,7 @@ import { LevelWahl } from './LevelWahl';
 import { NeuAnfangen } from './NeuAnfangen';
 import { Satz } from './Satz';
 import { WahlKarte } from './WahlKarte';
-import { useFokusBei } from './fokus';
+import { useFokusBei, useNachObenBei } from './fokus';
 import { FARBE, hauptknopf, klein, knopf, kopfknopf } from './stil';
 
 function meldungZu(ergebnis: VorlesErgebnis, text: string): string | undefined {
@@ -124,9 +124,10 @@ export function Runde({
   const [meldung, setMeldung] = useState<string | undefined>(vorlesenFehler());
   const schritte = useMemo(() => rundenSchritte(level, seed, wahlen), [level, seed, wahlen]);
   // A conversation grows downwards: every step brings the line with who is on turn and the buttons below it into sight
-  // (other cards start at the top, where the text begins).
+  // (other cards are scrolled back to the top at every step: the position of the previous card must not carry over).
   const dranZeile = useRef<HTMLDivElement>(null);
   const gespraech = level.art === 'geschichte' && level.rollen !== undefined;
+  const wurzel = useNachObenBei<HTMLDivElement>(index, gespraech);
   useEffect(() => {
     if (gespraech) dranZeile.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
   }, [gespraech, index, wahlen]);
@@ -182,7 +183,7 @@ export function Runde({
   if (!aktuell) {
     const ende = index >= 0;
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
+      <div ref={wurzel} style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
         {kopf}
         {ende ? (
           <h2 ref={endeUeberschrift} tabIndex={-1} style={{ margin: 0, fontSize: 34, outline: 'none' }}>Geschafft! 🎉</h2>
@@ -238,7 +239,7 @@ export function Runde({
   const fertig = fertigNach(schritte, index);
   const stand = aktuell.art === 'karte' ? (staende.get(index) ?? kartenStand(aktuell.karte, zufall(seed + index))) : undefined;
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
+    <div ref={wurzel} style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
       {kopf}
       {level.art === 'geschichte' && level.rollen && (
         <GespraechVerlauf schritte={schritte} bis={index} rollen={level.rollen} onWort={wort} />
