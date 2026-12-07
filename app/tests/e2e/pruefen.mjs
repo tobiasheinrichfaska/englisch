@@ -2777,6 +2777,78 @@ async function verlaufErweitert(engine, pruefe) {
   await browser.close();
 }
 
+/**
+ * Closing a page with the system's back must leave the focus where closing it with the page's own „Zurück“
+ * leaves it (the area of the page below), not on the page (BODY): a keyboard or VoiceOver user keeps their place.
+ */
+async function fokusNachSystemZurueck(engine, pruefe) {
+  const browser = await playwright[engine].launch();
+  const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
+  const { page } = await seiteMitTon(context);
+  const aktiv = () => page.evaluate(() => `${document.activeElement?.tagName}|${document.activeElement?.getAttribute('aria-label') ?? ''}`);
+  const rad = page.getByRole('button', { name: 'Per QR aufnehmen' });
+  const faelle = [
+    {
+      name: 'eine Übung',
+      oeffnen: async () => {
+        const k = page.getByRole('button', { name: 'Geschichten · Lesen' });
+        await k.focus();
+        await k.press('Enter');
+        await page.getByRole('button', { name: /Zurück/ }).first().waitFor({ timeout: 10000 });
+      },
+      knopf: () => page.getByRole('button', { name: /Zurück/ }).first(),
+      unten: () => rad.waitFor({ timeout: 10000 }),
+    },
+    {
+      name: 'die Netz-Seite',
+      oeffnen: async () => {
+        await rad.focus();
+        await rad.press('Enter');
+        await page.getByRole('button', { name: /Zurück zum Rad/ }).waitFor({ timeout: 10000 });
+      },
+      knopf: () => page.getByRole('button', { name: /Zurück zum Rad/ }),
+      unten: () => rad.waitFor({ timeout: 10000 }),
+    },
+    {
+      name: 'die Meldungen-Seite',
+      oeffnen: async () => {
+        await rad.click();
+        const m = page.getByRole('button', { name: '⚑ Gemeldete Aussprachen' });
+        await m.focus();
+        await m.press('Enter');
+        await page.getByRole('heading', { name: 'Gemeldete Aussprachen' }).waitFor({ timeout: 10000 });
+      },
+      knopf: () => page.getByRole('button', { name: /Zurück/ }).last(),
+      unten: () => page.getByRole('button', { name: /Zurück zum Rad/ }).waitFor({ timeout: 10000 }),
+    },
+  ];
+  for (const f of faelle) {
+    await page.goto('about:blank');
+    await page.goto(NETZ_SEITE);
+    await rad.waitFor({ timeout: 10000 });
+    await f.oeffnen();
+    await page.waitForTimeout(1500); // past the focus rescue's window after the opening key press
+    const k = f.knopf();
+    await k.focus();
+    await k.press('Enter');
+    await f.unten();
+    await page.waitForTimeout(400);
+    const ueberKnopf = await aktiv();
+    await page.goto('about:blank');
+    await page.goto(NETZ_SEITE);
+    await rad.waitFor({ timeout: 10000 });
+    await f.oeffnen();
+    await page.waitForTimeout(1500);
+    await page.goBack();
+    await f.unten();
+    await page.waitForTimeout(400);
+    const ueberGeste = await aktiv();
+    pruefe(`Fokus: „Zurück“ des Systems schließt ${f.name} wie der Knopf, nicht auf der Seite`,
+      !ueberGeste.startsWith('BODY|') && ueberGeste === ueberKnopf, `Knopf: ${ueberKnopf}, System: ${ueberGeste}`);
+  }
+  await browser.close();
+}
+
 for (const engine of engines) {
   const zeilen = [];
   const pruefe = (titel, ok, info = '') => {
@@ -2794,6 +2866,7 @@ for (const engine of engines) {
     await einladungVerbraucht(engine, pruefe);
     await neuladenVerlauf(engine, pruefe);
     await verlaufErweitert(engine, pruefe);
+    await fokusNachSystemZurueck(engine, pruefe);
   } catch (e) {
     pruefe('Lauf ohne Abbruch', false, abbruch(e));
   }

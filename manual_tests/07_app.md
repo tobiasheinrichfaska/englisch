@@ -494,7 +494,7 @@
 
 **Schritte:**
 1. Eine Übung öffnen („Los!“), dann vom linken Rand nach rechts wischen (System-Zurück).
-   Danach: Die Räder erscheinen; die App wird nicht verlassen.
+   Danach: Die Räder erscheinen; die App wird nicht verlassen. Mit VoiceOver: Der Fokus liegt auf „Navigation“ (wie nach dem Knopf „Zurück“), nicht auf der Seite.
 2. Vom rechten Rand nach links wischen (Vorwärts), dann sofort wieder vom linken Rand nach rechts (Zurück).
    Danach: Nach dem Vorwärts bleiben die Räder sichtbar, die Übung öffnet sich nicht. Das nächste Zurück verlässt die App (die Seite davor erscheint) — es gibt kein „totes“ Zurück, bei dem nichts passiert.
 3. Eine Übung öffnen und die Seite neu laden (Neuladen-Knopf in der Safari-Adressleiste).
