@@ -8,6 +8,16 @@ export function radWinkel(x: number, y: number, cx: number, cy: number): number 
   return Math.atan2(x - cx, cy - y);
 }
 
+/** A new finger may take a wheel only while no other finger holds one. */
+export function darfGreifen(aktiv: { readonly id: number } | null): boolean {
+  return aktiv === null;
+}
+
+/** Whether a pointer event belongs to the finger that holds the wheel (a second finger does not). */
+export function istGriffFinger(aktiv: { readonly id: number } | null, pointerId: number): boolean {
+  return aktiv !== null && aktiv.id === pointerId;
+}
+
 /** The shortest signed turn from `von` to `nach`, in (-π, π]. */
 export function winkelDiff(von: number, nach: number): number {
   const d = (((nach - von) % VOLL) + VOLL) % VOLL;
