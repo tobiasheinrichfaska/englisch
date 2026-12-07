@@ -60,4 +60,40 @@ describe('Content-Security-Policy of the single file', () => {
     const html = '<html><head><meta charset="UTF-8" /></head><body><script src="https://x/y.js"></script></body></html>';
     expect(() => withCsp(html)).toThrow('loads a script from outside');
   });
+
+  describe('refuses a page it must not wrap', () => {
+    const kopf = '<meta charset="UTF-8" />';
+    const seite = (extra = '', skript = '<script type="module">1</script>', zeichen = kopf) =>
+      `<html><head>${zeichen}${extra}</head><body>${skript}</body></html>`;
+
+    it('accepts the plain page (so the refusals below are not just a broken fixture)', () => {
+      expect(withCsp(seite())).toContain('http-equiv="Content-Security-Policy"');
+    });
+
+    it('a stylesheet link', () => {
+      expect(() => withCsp(seite('<link rel="stylesheet" href="a.css">'))).toThrow('stylesheet from outside');
+    });
+
+    it('a policy that is already there', () => {
+      const schon = '<meta http-equiv="Content-Security-Policy" content="default-src *">';
+      expect(() => withCsp(seite(schon))).toThrow('already has a Content-Security-Policy');
+    });
+
+    it('no inline script', () => {
+      expect(() => withCsp(seite('', ''))).toThrow('no inline script');
+    });
+
+    it('no <meta charset>', () => {
+      expect(() => withCsp(seite('', undefined, ''))).toThrow('no <meta charset>');
+    });
+  });
+
+  describe('index.html (source of the built page)', () => {
+    it('fills the whole screen, refers to nobody, requests no favicon, says German', () => {
+      expect(index).toContain('<html lang="de">');
+      expect(index).toMatch(/<meta name="viewport"[^>]*viewport-fit=cover/);
+      expect(index).toMatch(/<meta name="referrer" content="no-referrer"/);
+      expect(index).toMatch(/<link rel="icon" href="data:,"/);
+    });
+  });
 });
