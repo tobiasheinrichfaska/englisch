@@ -503,31 +503,31 @@
 
 ## MT-FR: Fokus bleibt in der Übung (Tastatur und VoiceOver)
 
-**Voraussetzungen:** iPad mit externer Tastatur; für Schritt 4 bis 6 und 10 zusätzlich VoiceOver (Einstellungen → Bedienungshilfen). Für Schritt 8 und 9 laufen zwei iPads in einer gemeinsamen Runde (MT-21). Die veröffentlichte App ist offen.
+**Voraussetzungen:** iPad mit externer Tastatur; für Schritt 4 bis 6 und 10 zusätzlich VoiceOver (Einstellungen → Bedienungshilfen). Für Schritt 8 bis 10 laufen zwei iPads in einer gemeinsamen Runde (MT-21); für Schritt 11 eine gemeinsame Geschichtenrunde mit „Erst zuhören“ (für „Vorgelesen ✓“) bzw. „Schnappen“ (für „Ich lese!“). Die veröffentlichte App ist offen.
 
 **Schritte:**
 1. Mit der externen Tastatur in **Geschichten** eine Geschichte öffnen und mit Tab zu **„Los ▶“** gehen, dann Leertaste oder Eingabe drücken.
    Danach: Der Knopf verschwindet, der Fokus springt auf eine Stelle **innerhalb** der Übung (sichtbarer Fokusrahmen), nicht an den Seitenanfang. Die nächste Tab-Taste geht in der Übung weiter.
-2. Auf der Seite **„Wer macht mit?“** mit Tab zu **„Anna entfernen“** gehen und drücken.
+2. Die Seite **„Wer macht mit?“** öffnen (sie erscheint nur, wenn auf dem iPad noch keine Namen gespeichert sind, oder über **„Namen ändern“**), mit Tab zu **„Mia entfernen“** (Beschriftung „<Name> entfernen“, mit dem Namen, der dort steht) gehen und drücken.
    Danach: Der Fokus bleibt auf der Namensseite (z. B. beim nächsten Namen oder Eingabefeld), nicht oben auf der Seite.
-3. In **Zahlen** (Zahlen und Preise) eine **falsche** Zahl wählen, sodass der Knopf gesperrt wird.
+3. In **Zahlen und Preise**, Level 5 **„Welche Zahl ist es?“** (nur dort gibt es eine falsche Zahl zur Wahl), eine **falsche** Zahl wählen, sodass der Knopf gesperrt wird.
    Danach: Der Fokus bleibt in der Aufgabe; Tab erreicht weiter die anderen Antworten.
 4. **Nur mit VoiceOver:** Schritt 1 mit Wischen und Doppeltippen auf **„Los ▶“** wiederholen.
    Danach: VoiceOver liest als Nächstes ein Element der Übung, **nicht** den Seitenkopf oder die Titelleiste.
-5. **Nur mit VoiceOver:** Schritt 2 wiederholen („Anna entfernen“ doppeltippen).
+5. **Nur mit VoiceOver:** Schritt 2 wiederholen („Mia entfernen“ doppeltippen).
    Danach: VoiceOver bleibt auf der Namensseite und springt nicht zum Seitenanfang.
 6. **Nur mit VoiceOver:** Schritt 3 wiederholen (falsche Zahl doppeltippen).
    Danach: VoiceOver bleibt in der Aufgabe. **Nicht offensichtlich:** Ohne Rettung des Fokus liest VoiceOver nach dem Sperren des Knopfes plötzlich den Seitenanfang.
 7. Mit der externen Tastatur in einer Übung mit mehreren Seiten (z. B. eine Geschichte) mit Tab zu **„Weiter: … ▶“** (in der gemeinsamen Runde **„Weiter ▶“**) gehen und drücken.
    Danach: Die nächste Seite erscheint, der Fokus bleibt **innerhalb** der Übung (sichtbarer Fokusrahmen, z. B. auf der neuen Seite oder ihrer Überschrift), nicht am Seitenanfang. Die nächste Tab-Taste geht in der Übung weiter.
-8. In einer gemeinsamen Runde: Auf **einem** iPad bei der letzten Karte **„Fertig ✓“** drücken (Tastatur), das andere iPad ist noch nicht fertig.
-   Danach: Auf dem iPad, das gerade fertig wurde, steht „Geschafft! 🎉“ und der Fokus liegt auf dieser Überschrift (die nächste Tab-Taste geht von dort weiter). Auf dem **anderen** iPad springt der Fokus **nicht** weg; er bleibt, wo er war.
-9. Das andere iPad drückt nun ebenfalls bei der letzten Karte **„Fertig ✓“**.
-   Danach: Erst jetzt landet auch dort der Fokus auf „Geschafft! 🎉“. **Nicht offensichtlich:** Wenn ein Gerät fertig wird, darf es dem anderen den Fokus nicht wegnehmen, während dieses noch liest oder tippt.
+8. In einer gemeinsamen Runde (zwei iPads in derselben Aufgabe): Bis zur letzten Karte weiterblättern. **Einmal „Fertig ✓“** drücken, und zwar auf dem Gerät, das blättern darf (das Kind am Zug bzw. das Lehrergerät); das andere iPad hat diesen Knopf nicht.
+   Danach: Der Zustand der Aufgabe ist geteilt, ein einziges „Fertig ✓“ beendet die Runde auf **allen** iPads dieser Aufgabe: Überall steht „Geschafft! 🎉“. Der Fokus liegt nur auf dem Gerät, auf dem gedrückt wurde, auf dieser Überschrift (die nächste Tab-Taste geht von dort weiter).
+9. Das andere iPad beobachten.
+   Danach: Dort steht ebenfalls „Geschafft! 🎉“, aber der Fokus springt **nicht** dorthin; er bleibt, wo er war. **Nicht offensichtlich:** Wenn ein anderes Gerät die Runde beendet, darf es dem iPad den Fokus nicht wegnehmen, während dort noch gelesen oder getippt wird.
 10. **Nur mit VoiceOver:** Schritt 7 und 8 wiederholen (doppeltippen).
-    Danach: VoiceOver liest nach dem Seitenwechsel ein Element der Übung, nicht den Seitenkopf; nach dem eigenen letzten „Fertig ✓“ liest es „Geschafft!“, auf dem anderen iPad wird nichts Neues angesagt.
-11. In einer gemeinsamen Geschichtenrunde (Tastatur): Als lesendes Kind **„Vorgelesen ✓“** drücken, und als wartendes Kind **„Ich lese!“** drücken, solange die Lehrkraft noch nicht geantwortet hat.
-    Danach: Der Fokus bleibt auf dem gedrückten Knopf (sichtbarer Fokusrahmen), auch während das iPad auf die Lehrkraft wartet. Er springt nicht an den Seitenanfang. Wird der Zug abgelehnt, kann derselbe Knopf gleich noch einmal gedrückt werden.
+    Danach: VoiceOver liest nach dem Seitenwechsel ein Element der Übung, nicht den Seitenkopf; auf dem Gerät mit dem „Fertig ✓“ liest es „Geschafft!“, auf dem anderen iPad wird der Fokus nicht auf die Überschrift gesetzt.
+11. In einer gemeinsamen Geschichtenrunde (Tastatur): Als lesendes Kind **„Vorgelesen ✓“** drücken (Modus „Erst zuhören“), und in einer Runde im Modus „Schnappen“ als wartendes Kind **„Ich lese!“** drücken, solange die Lehrkraft noch nicht geantwortet hat.
+    Danach: Der Fokus bleibt auf dem gedrückten Knopf (sichtbarer Fokusrahmen), auch während das iPad auf die Lehrkraft wartet. Er springt nicht an den Seitenanfang. Ein wartender Knopf ist nur „aria-disabled“ (nicht gesperrt), deshalb bleibt der Fokus darauf. Wird „Ich lese!“ abgelehnt, bleibt der Knopf bis zu 4 Sekunden ausgegraut und kann danach erneut gedrückt werden; kommt auf „Vorgelesen ✓“ 4 Sekunden lang keine Antwort, erscheint „Das Lehrergerät hat nicht geantwortet …“. **Nicht offensichtlich:** Nach einem angenommenen „Vorgelesen ✓“ bzw. „Ich lese!“ verschwindet der Knopf; der Fokus wandert dann nach der Regel der Fußleiste (auf den gleichnamigen Knopf des neuen Zustands, sonst auf einen Nachbarn), nicht an den Seitenanfang.
 
 ## MT-MZ: Münze ziehen blättert nicht um (Zahlen und Preise)
 

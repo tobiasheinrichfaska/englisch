@@ -6,7 +6,7 @@
 //   npm run build && node tests/e2e/pruefen.mjs [chromium|webkit]
 // Note: Playwright's WebKit reports no network requests for media (so sound is checked
 // through play()/ended in the page) and its screenshots inject a stylesheet the page's CSP refuses
-// (so console errors are not counted while a screenshot is taken — this script takes none).
+// (so console errors are not counted while a screenshot is taken — this script takes one only when „Los ▶“ cannot be tapped, see los()).
 import { readFile } from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
