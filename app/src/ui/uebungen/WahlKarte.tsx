@@ -127,7 +127,6 @@ export function WahlKarte({
               {(waehlbar || dieses) && <button
                 type="button"
                 disabled={!waehlbar}
-                aria-pressed={dieses}
                 style={dieses ? { ...hauptknopf, padding: '8px 14px', fontSize: 17, minHeight: ZIEL } : klein}
                 onClick={() => onWaehlen(i)}
               >
