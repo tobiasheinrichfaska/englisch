@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import type { Knoten, SeitenId } from '../../logic/navigation/baum';
-import { abwurf, radWinkel, schwung, winkelDiff } from '../../logic/navigation/rad';
+import { abwurf, darfGreifen, istGriffFinger, radWinkel, schwung, winkelDiff } from '../../logic/navigation/rad';
 import {
   gliederung,
   gruppenMitte,
@@ -238,7 +238,7 @@ export function useGriff(
   };
   return {
     onPointerDown: (e: PointerEvent<SVGSVGElement>) => {
-      if (gesperrt) return;
+      if (gesperrt || !darfGreifen(griff.current)) return;
       const { x, y } = punkt(e);
       const rad = radAn(x, y);
       if (!rad) return;
@@ -258,7 +258,7 @@ export function useGriff(
     },
     onPointerMove: (e: PointerEvent<SVGSVGElement>) => {
       const g = griff.current;
-      if (!g || g.id !== e.pointerId) return;
+      if (!g || !istGriffFinger(g, e.pointerId)) return;
       const { x, y } = punkt(e);
       if (Math.hypot(x - g.x, y - g.y) > 8) g.weit = true;
       const winkel = radWinkel(x, y, g.rad.cx, g.rad.cy);
@@ -275,8 +275,8 @@ export function useGriff(
     },
     onPointerUp: (e: PointerEvent<SVGSVGElement>) => {
       const g = griff.current;
+      if (!g || !istGriffFinger(g, e.pointerId)) return;
       griff.current = null;
-      if (!g || g.id !== e.pointerId) return;
       const { x, y } = punkt(e);
       if (!g.weit && e.timeStamp - g.seit < 500) {
         g.rad.tippen(radWinkel(x, y, g.rad.cx, g.rad.cy), Math.hypot(x - g.rad.cx, y - g.rad.cy));
@@ -288,10 +288,11 @@ export function useGriff(
       if (Math.abs(v) * w < 0.0008) lage.gleiten(g.rad.einrasten(lage.jetzt.current), 160);
       else lage.auslaufen(v, 0.015 / w, g.rad.einrasten);
     },
-    onPointerCancel: () => {
+    onPointerCancel: (e: PointerEvent<SVGSVGElement>) => {
       const g = griff.current;
+      if (!g || !istGriffFinger(g, e.pointerId)) return;
       griff.current = null;
-      if (g) lage.gleiten(g.rad.einrasten(lage.jetzt.current), 160);
+      lage.gleiten(g.rad.einrasten(lage.jetzt.current), 160);
     },
   };
 }
