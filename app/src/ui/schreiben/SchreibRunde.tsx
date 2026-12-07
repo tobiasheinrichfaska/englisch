@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { geschichteLaden, geschichteSpeichern } from '../../io/geschichte';
 import { uebernehmen, eintragPruefen, einfuegen, type Eintrag, type Gespeichert } from '../../logic/schreiben/geschichte';
 import { zuPhase, type Phase, type SchreibSeite } from '../../logic/schreiben/seite';
@@ -83,6 +83,7 @@ export function SchreibRunde({
   onNamen: () => void;
 }) {
   const alleFiguren = level.figuren.map((f) => f.name);
+  const textId = useId();
   const [stand, setStand] = useState<Gespeichert>(() => geschichteLaden(alleFiguren));
   const [seite, setSeite] = useState<SchreibSeite>({ phase: 'start', loeschen: false });
   const { phase, fehler, loeschen } = seite;
@@ -304,14 +305,14 @@ export function SchreibRunde({
         </div>
       )}
       <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 18 }}>
-        {art === 'rede' ? `${figur ?? 'Die Figur'} sagt (auf Englisch):` : 'Auf Englisch weitererzählen:'}
+        <span id={textId}>{art === 'rede' ? `${figur ?? 'Die Figur'} sagt (auf Englisch):` : 'Auf Englisch weitererzählen:'}</span>
         <textarea
           lang="en"
           value={text}
           onChange={(e) => setText(e.target.value)}
           rows={3}
           autoCapitalize="sentences"
-          aria-label="Text auf Englisch"
+          aria-labelledby={textId}
           style={{ fontSize: 22, padding: 10, borderRadius: 10, border: `2px solid ${FARBE.rand}`, fontFamily: 'inherit' }}
         />
       </label>

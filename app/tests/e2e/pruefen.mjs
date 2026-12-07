@@ -138,6 +138,47 @@ async function zuKlein(page, wurzel = 'body') {
   }, wurzel);
 }
 /**
+ * Label in Name (WCAG 2.5.3): every visible button, link, field and select whose visible text (its own text, or the
+ * label text of a field) has letters or digits must have an accessible name that contains that text, so voice
+ * control can say what it sees and a screen reader says the same. Emoji and signs are left out of the comparison.
+ * Returns what does not: tag, visible text, accessible name.
+ */
+async function nameOhneText(page, wurzel = 'body') {
+  return page.evaluate((wurzel) => {
+    const rein = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+    const text = (e) => (e.textContent ?? '').replace(/\s+/g, ' ').trim();
+    const mess = [];
+    const alle = document.querySelector(wurzel).querySelectorAll('button, a[href], [role="button"], input, textarea, select');
+    for (const e of alle) {
+      if (!e.getClientRects().length || getComputedStyle(e).visibility === 'hidden') continue;
+      if (e instanceof HTMLInputElement && e.type === 'hidden') continue;
+      const feld = /^(input|textarea|select)$/i.test(e.tagName);
+      let sichtbar;
+      if (feld) {
+        // The text of a wrapping <label> without the control itself, or of a <label for>.
+        const etiketten = [...(e.labels ?? [])];
+        sichtbar = etiketten.map((l) => {
+          const kopie = l.cloneNode(true);
+          kopie.querySelectorAll('input, textarea, select, option').forEach((x) => x.remove());
+          return text(kopie);
+        }).join(' ');
+      } else {
+        sichtbar = text(e);
+      }
+      if (!/[\p{L}\p{N}]/u.test(sichtbar)) continue;
+      const bez = e.getAttribute('aria-labelledby');
+      let name;
+      if (bez) name = bez.split(/\s+/).map((id) => text(document.getElementById(id) ?? document.body.ownerDocument.createElement('i'))).join(' ');
+      else if (e.getAttribute('aria-label')) name = e.getAttribute('aria-label');
+      else name = sichtbar;
+      if (!rein(name).includes(rein(sichtbar))) {
+        mess.push(`${e.tagName.toLowerCase()}„${sichtbar.slice(0, 30)}“ heißt „${name.slice(0, 40)}“`);
+      }
+    }
+    return mess;
+  }, wurzel);
+}
+/**
  * Sweep over the feedback texts of the exercises (right, not quite, too little / too much, everyone repeats): every
  * visible element showing one must sit inside a live region (role=status or aria-live), and at least one must be there.
  */
@@ -166,6 +207,8 @@ const fokusNichtAufSeite = async (pruefe, titel, page) => {
 const bedienbar = async (pruefe, titel, page, wurzel) => {
   const mess = await zuKlein(page, wurzel);
   pruefe(titel, mess.length === 0, mess.join(' | '));
+  const ohneText = await nameOhneText(page, wurzel);
+  pruefe(`${titel} – Name enthält den sichtbaren Text`, ohneText.length === 0, ohneText.join(' | '));
 };
 
 async function uebungen(engine, pruefe) {
@@ -608,7 +651,7 @@ async function uebungen(engine, pruefe) {
   await ohneUeberlauf('Schreiben: kein waagerechter Überlauf (768)');
   await page.setViewportSize({ width: 820, height: 1180 });
   await page.getByRole('button', { name: /^It is …/ }).click();
-  await page.getByLabel('Text auf Englisch').pressSequentially('a sunny day.');
+  await page.getByRole('textbox', { name: /auf Englisch|weitererzählen/ }).pressSequentially('a sunny day.');
   await page.getByRole('button', { name: /^Fertig ✓ – weiter: Moritz/ }).click();
   pruefe('Schreiben: Satzanfang eingefügt, dann Moritz', (await page.getByText('It is a sunny day.').isVisible())
     && (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0);
@@ -616,7 +659,7 @@ async function uebungen(engine, pruefe) {
     // Enter twice 60 ms apart on „Fertig ✓“: the first saves and clears the text, the second must not show the
     // „Bitte zuerst etwas …“ alert to the next child. The entry is taken back afterwards (the checks below expect Moritz).
     await page.waitForTimeout(450);
-    await page.getByLabel('Text auf Englisch').fill('Doppelt gedrückt.');
+    await page.getByRole('textbox', { name: /auf Englisch|weitererzählen/ }).fill('Doppelt gedrückt.');
     await page.getByRole('button', { name: /^Fertig ✓/ }).focus();
     await page.keyboard.press('Enter');
     await page.waitForTimeout(60);
@@ -630,7 +673,7 @@ async function uebungen(engine, pruefe) {
   await page.getByRole('button', { name: '💬 Jemand sagt etwas' }).click();
   await page.getByRole('button', { name: /^Fertig ✓/ }).click();
   pruefe('Schreiben: leer geht nicht', await page.getByText('Bitte zuerst etwas auf Englisch schreiben.').isVisible());
-  await page.getByLabel('Text auf Englisch').pressSequentially('Woof!');
+  await page.getByRole('textbox', { name: /auf Englisch|weitererzählen/ }).pressSequentially('Woof!');
   await page.getByRole('button', { name: /^Fertig ✓/ }).click();
   pruefe('Schreiben: wörtliche Rede braucht eine Figur', await page.getByText('Wer sagt das? Bitte eine Figur antippen.').isVisible());
   await mindestens44('Schreiben: Figuren-Knöpfe zum Sagen sind mindestens 44 px hoch', page.getByRole('group', { name: 'Wer sagt es?' }).getByRole('button'));
@@ -661,7 +704,7 @@ async function uebungen(engine, pruefe) {
   // With the last name gone the story goes too: the still-mounted round must not keep (or write back) it.
   await oeffne('Schreiben · Lesen');
   await los();
-  await page.getByLabel('Text auf Englisch').pressSequentially('Old line of the removed child.');
+  await page.getByRole('textbox', { name: /auf Englisch|weitererzählen/ }).pressSequentially('Old line of the removed child.');
   await page.getByRole('button', { name: /^Fertig ✓/ }).click();
   await page.getByRole('button', { name: 'Namen ändern' }).click();
   for (const name of ['Max', 'Moritz']) await page.getByRole('button', { name: `${name} entfernen` }).click();
@@ -671,7 +714,7 @@ async function uebungen(engine, pruefe) {
   pruefe('Schreiben: nach dem letzten Namen ist die Geschichte der neuen Kinder leer',
     (await page.getByText('Old line of the removed child.').count()) === 0 && (await page.getByText('Eure Geschichte hat schon').count()) === 0);
   await los();
-  await page.getByLabel('Text auf Englisch').pressSequentially('New line.');
+  await page.getByRole('textbox', { name: /auf Englisch|weitererzählen/ }).pressSequentially('New line.');
   await page.getByRole('button', { name: /^Fertig ✓/ }).click();
   pruefe('Schreiben: nichts vom entfernten Kind wird wieder gespeichert',
     !(await page.evaluate(() => localStorage.getItem('englisch-geschichte') ?? '')).match(/Max|Moritz|Old line/));
@@ -1104,7 +1147,7 @@ async function uebungen(engine, pruefe) {
   await oeffne('Schreiben · Lesen');
   await losTaste();
   for (const text of ['It is a dog.', 'It is a cat.']) {
-    await page.getByLabel('Text auf Englisch').fill(text);
+    await page.getByRole('textbox', { name: /auf Englisch|weitererzählen/ }).fill(text);
     await page.getByRole('button', { name: /^Fertig ✓/ }).click();
   }
   await tippe(page.getByRole('button', { name: /^Level 1/ }));
@@ -1931,7 +1974,7 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
   pruefe('Nach „Weiter“: Ben (iPad 2) ist dran',
     await ipad2.getByText('Du bist dran, Ben!').waitFor({ timeout: 5000 }).then(() => true, () => false));
   // Card 2 (Ben's) to Lea, at the bottom of the teacher's device: „Jetzt liest: [Lea ▾]“.
-  await gastgeber.getByLabel('Wer liest Karte 2', { exact: true }).selectOption({ label: 'Lea (iPad 1)' });
+  await gastgeber.getByLabel(/^Jetzt liest:/).selectOption({ label: 'Lea (iPad 1)' });
   const lea = await ipad1.getByText('Du bist dran, Lea!').waitFor({ timeout: 5000 }).then(() => true, () => false);
   // The host sends the new state to both iPads; iPad 2 may show it a little after iPad 1 — so wait for it
   // there too.
@@ -1941,20 +1984,20 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
   pruefe('Karte an ein anderes Kind gegeben: Lea liest jetzt, iPad 2 hört zu',
     lea && hoert && leaUnten && (await werDranImBild(ipad2)).text === 'Jetzt liest: Lea (iPad 1)');
   // Changing the reader of the card in view must not drop the focus of the chooser itself (the bar is not remounted).
-  const kartenWahl = gastgeber.getByLabel('Wer liest Karte 2', { exact: true });
+  const kartenWahl = gastgeber.getByLabel(/^Jetzt liest:/);
   const wahlFokus = [];
   for (const wert of ['', 'Lea (iPad 1)', '', 'Lea (iPad 1)']) {
     await kartenWahl.focus();
     await kartenWahl.selectOption(wert === '' ? { index: 0 } : { label: wert });
     await gastgeber.waitForTimeout(500);
-    wahlFokus.push(await gastgeber.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.tagName));
+    wahlFokus.push(await gastgeber.evaluate(() => document.activeElement?.tagName));
   }
-  pruefe('Leserwahl am Lehrergerät: nach jedem Wechsel bleibt der Fokus auf „Wer liest Karte 2“ (vier Wechsel)',
-    wahlFokus.every((f) => f === 'Wer liest Karte 2'), wahlFokus.join(' | '));
+  pruefe('Leserwahl am Lehrergerät: nach jedem Wechsel bleibt der Fokus auf der Auswahl „Jetzt liest:“ (vier Wechsel)',
+    wahlFokus.every((f) => f === 'SELECT'), wahlFokus.join(' | '));
   await ipad1.getByText('Du bist dran, Lea!').waitFor({ timeout: 5000 });
   // A later card: card 3 to Mia.
-  await gastgeber.getByLabel('Wer liest Karte 3', { exact: true }).selectOption({ label: 'Mia (iPad 1)' });
-  await gastgeber.getByLabel('Wer liest Karte 3', { exact: true }).filter({ has: gastgeber.locator('option:checked', { hasText: 'Mia (iPad 1)' }) }).waitFor({ timeout: 5000 });
+  await gastgeber.getByLabel(/^Karte 3:/).selectOption({ label: 'Mia (iPad 1)' });
+  await gastgeber.getByLabel(/^Karte 3:/).filter({ has: gastgeber.locator('option:checked', { hasText: 'Mia (iPad 1)' }) }).waitFor({ timeout: 5000 });
   await ipad1.getByRole('button', { name: 'Weiter ▶' }).click();
   pruefe('Eine spätere Karte vergeben: Karte 3 liest Mia',
     await ipad1.getByText('Du bist dran, Mia!').waitFor({ timeout: 5000 }).then(() => true, () => false));
