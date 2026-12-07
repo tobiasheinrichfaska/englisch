@@ -8,6 +8,7 @@ import { KlingtFalsch } from '../meldungen/KlingtFalsch';
 import { LevelWahl } from './LevelWahl';
 import { NeuAnfangen } from './NeuAnfangen';
 import { useFokusBei, useNachObenBei } from './fokus';
+import { useSchrittSperre } from './entprellen';
 import { FARBE, hauptknopf, knopf, kopfknopf } from './stil';
 
 /** How far a finger may move and still count as a tap (px). */
@@ -316,7 +317,9 @@ export function MuenzRunde({
   const abspielen = (text: string) => {
     void vorlesen(text).then((r) => setMeldung(meldungZu(r, text)));
   };
+  const schrittFrei = useSchrittSperre(); // a double tap must not move two steps
   const gehe = (ziel: number) => {
+    if (!schrittFrei(ziel >= 0)) return;
     anhalten();
     setMeldung(undefined);
     setErledigt(false);

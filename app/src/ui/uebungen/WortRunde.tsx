@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFokusBei, useNachObenBei } from './fokus';
+import { useSchrittSperre } from './entprellen';
 import { anhalten, vorlesen, vorlesenFehler } from '../../io/vorlesen';
 import { meldungZu } from '../../logic/stunde/anzeige';
 import { schritt as weiter, sprecher } from '../../logic/uebungen/runde';
@@ -149,7 +150,9 @@ export function WortRunde({
   const abspielen = (text: string) => {
     void vorlesen(text).then((r) => setMeldung(meldungZu(r, text)));
   };
+  const schrittFrei = useSchrittSperre(); // a double tap must not move two steps
   const gehe = (ziel: number) => {
+    if (!schrittFrei(ziel >= 0)) return;
     anhalten();
     setMeldung(undefined);
     setErledigt(false);
