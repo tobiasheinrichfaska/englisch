@@ -5,7 +5,7 @@
     {
       "id": "neu",
       "zeilen": [
-        { "text": "It=Es is=ist Monday=Montag morning.=Morgen. Mia=Mia and=und Tom=Tom are=sind at=an school.=Schule.", "bild": "🏫" },
+        { "text": "It=Es is=ist Monday=Montag morning.=Morgen. Mia=Mia and=und Tom=Tom are=sind at=in school.=der_Schule.", "bild": "🏫" },
         { "text": "There=Da is=ist a=ein new=neuer boy=Junge in=in the=der class.=Klasse.", "bild": "👦" },
         { "text": "He=Er has=hat a=eine blue=blaue cap=Mütze and=und a=eine big=große bag.=Tasche.", "bild": "🧢" },
         { "text": "Mrs=Frau Green=Green says:=sagt: “This=“Dies is=ist Oliver.=Oliver. He=Er is=ist from=aus London.”=London.”", "bild": "👩‍🏫" },
@@ -268,7 +268,7 @@
         "frage": "What=Was does=tut Mrs=Frau Green=Green say?=sagen?",
         "optionen": [
           { "text": "“We=“Wir can=können make=machen a=ein video!”=Video!”", "ziel": "video" },
-          { "text": "“We=“Wir can=können sing=singen at=an Oliver's=Olivers house!”=Haus!”", "ziel": "konzert" }
+          { "text": "“We=“Wir can=können sing=singen at=in Oliver's=Olivers house!”=Haus!”", "ziel": "konzert" }
         ]
       }
     },

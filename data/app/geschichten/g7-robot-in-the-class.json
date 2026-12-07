@@ -5,7 +5,7 @@
     {
       "id": "robo",
       "zeilen": [
-        { "text": "It=Es is=ist Monday=Montag morning.=Morgen. Mia,=Mia, Tom,=Tom, Lea=Lea and=und Ben=Ben are=sind at=an school.=Schule.", "bild": "🏫" },
+        { "text": "It=Es is=ist Monday=Montag morning.=Morgen. Mia,=Mia, Tom,=Tom, Lea=Lea and=und Ben=Ben are=sind at=in school.=der_Schule.", "bild": "🏫" },
         { "text": "Mrs=Frau Green=Green comes=kommt into=in the=das classroom=Klassenzimmer with=mit a=einer big=großen box.=Kiste.", "bild": "📦" },
         { "text": "The=Die class=Klasse looks=schaut at=an the=die box.=Kiste. What=Was is=ist in=in it?=ihr?", "bild": "👀" },
         { "text": "In=In the=der box=Kiste is=ist a=ein robot.=Roboter. His=Sein name=Name is=ist Robo.=Robo.", "bild": "🤖" },

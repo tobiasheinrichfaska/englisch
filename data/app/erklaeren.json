@@ -420,7 +420,7 @@
       "bild": "🧑‍🏫",
       "saetze": [
         "It=Es is=ist a=ein job.=Beruf.",
-        "This=Diese person=Person works=arbeitet at=an a=einer school.=Schule.",
+        "This=Diese person=Person works=arbeitet at=in a=einer school.=Schule.",
         "This=Diese person=Person writes=schreibt on=auf the=die board.=Tafel.",
         "This=Diese person=Person gives=gibt you=dir homework.=Hausaufgaben."
       ],
@@ -812,7 +812,7 @@
       "saetze": [
         "It=Sie is=ist brown=braun and=und sweet.=süß.",
         "Many=Viele children=Kinder like=mögen it.=sie.",
-        "You=Du get=bekommst it=sie at=an Easter.=Ostern.",
+        "You=Du get=bekommst it=sie at=zu Easter.=Ostern.",
         "It=Sie is=ist bad=schlecht for=für your=deine teeth.=Zähne."
       ],
       "hilfen": [
@@ -836,7 +836,7 @@
         "It=Es comes=kommt from=von a=einem chicken.=Huhn.",
         "It=Es is=ist white=weiß or=oder brown.=braun.",
         "You=Du eat=isst it=es for=zum breakfast.=Frühstück.",
-        "You=Du paint=bemalst it=es at=an Easter.=Ostern."
+        "You=Du paint=bemalst it=es at=zu Easter.=Ostern."
       ],
       "hilfen": [
         { "en": "chicken", "de": "Huhn" },
@@ -858,7 +858,7 @@
       "saetze": [
         "It=Es is=ist brown=braun or=oder white.=weiß.",
         "You=Du eat=isst it=es with=mit butter.=Butter.",
-        "You=Du buy=kaufst it=es at=an the=der bakery.=Bäckerei.",
+        "You=Du buy=kaufst it=es at=in the=der bakery.=Bäckerei.",
         "It=Es is=ist in=in a=einem sandwich.=Sandwich."
       ],
       "hilfen": [
