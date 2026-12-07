@@ -111,6 +111,23 @@ describe('publishing the built app', () => {
     expect(b.anfragen.some((a) => a.url.endsWith('/index.html'))).toBe(false);
   });
 
+  it('retries a failing request and gives up after three attempts', async () => {
+    const zaehler = { n: 0 };
+    const b = bunny();
+    const holen = b.umgebung.holen;
+    const gestoert = (bisher: number) => async (url: string, init?: RequestInit) => {
+      if (new URL(url).host === 'storage.bunnycdn.com' && init?.method !== 'PUT' && zaehler.n++ < bisher) {
+        return new Response(null, { status: 503 });
+      }
+      return holen(url, init);
+    };
+    await veroeffentlichen(build(), ZIEL, { ...b.umgebung, holen: gestoert(2) });
+    expect(b.abgelegt).toContain('index.html');
+
+    zaehler.n = 0;
+    await expect(veroeffentlichen(build(), ZIEL, { ...b.umgebung, holen: gestoert(3) })).rejects.toThrow('HTTP 503');
+  });
+
   it('fails when the page does not allow the microphone', async () => {
     const b = bunny({}, { policy: 'camera=(self), microphone=()' });
     await expect(veroeffentlichen(build(), ZIEL, b.umgebung)).rejects.toThrow('microphone nicht frei');
