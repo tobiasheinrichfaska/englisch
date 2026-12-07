@@ -147,6 +147,89 @@ async function ohneName(page, wurzel = 'body') {
     return mess;
   }, wurzel);
 }
+/**
+ * English words of the exercise data (the `en` and `sprechen` fields) that are not also German words (the `de`
+ * fields), lower case — the vocabulary a screen reader would mispronounce with the German voice.
+ */
+let englischeWoerter;
+async function englischWoerterLaden() {
+  if (englischeWoerter) return englischeWoerter;
+  const daten = JSON.parse(await readFile(new URL('../../src/daten/uebungen.json', import.meta.url), 'utf8'));
+  const en = new Set();
+  const de = new Set();
+  const sammle = (o, k) => {
+    if (Array.isArray(o)) o.forEach((x) => sammle(x, k));
+    else if (o && typeof o === 'object') Object.entries(o).forEach(([a, b]) => sammle(b, a));
+    else if (typeof o === 'string') {
+      const ziel = k === 'en' || k === 'sprechen' ? en : k === 'de' ? de : undefined;
+      for (const w of o.toLowerCase().match(/\p{L}{3,}/gu) ?? []) ziel?.add(w);
+    }
+  };
+  sammle(daten);
+  // „plus“ and „minus“ are German words too (the Rechnen pages).
+  englischeWoerter = [...en].filter((w) => !de.has(w) && !['plus', 'minus'].includes(w));
+  return englischeWoerter;
+}
+/**
+ * Language rule (WCAG 3.1.2): English words of the data shown in a German page must sit inside an element with
+ * lang="en" (the nearest lang attribute above the text decides), or VoiceOver reads them with the German voice.
+ * Returns `{ ohne, mit }`: the offending words with their text (one line each) and how many English words are
+ * correctly marked, so a sweep that finds nothing to check can be told from one that passes.
+ */
+async function englischOhneLang(page) {
+  const woerter = await englischWoerterLaden();
+  return page.evaluate((woerter) => {
+    const englisch = new Set(woerter);
+    const ohne = [];
+    let mit = 0;
+    const lauf = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = lauf.nextNode(); n; n = lauf.nextNode()) {
+      const e = n.parentElement;
+      if (!e || e.closest('script, style, noscript, [hidden]') || !e.getClientRects().length) continue;
+      const treffer = (n.textContent ?? '').toLowerCase().match(/\p{L}{3,}/gu)?.filter((w) => englisch.has(w)) ?? [];
+      if (treffer.length === 0) continue;
+      if ((e.closest('[lang]')?.getAttribute('lang') ?? 'de').toLowerCase().startsWith('en')) mit += treffer.length;
+      else ohne.push(`${e.tagName.toLowerCase()}„${(n.textContent ?? '').trim().slice(0, 40)}“ (${treffer.join(', ')})`);
+    }
+    return { ohne, mit };
+  }, woerter);
+}
+const englischMitLang = async (pruefe, titel, page, mindestens = 0) => {
+  const r = await englischOhneLang(page);
+  pruefe(titel, r.ohne.length === 0 && r.mit >= mindestens, r.ohne.join(' | ') || `nur ${r.mit} englische Wörter mit lang="en" gefunden`);
+};
+/**
+ * No two controls of a page may have the same accessible name unless they sit in different named groups
+ * (role=group / region / form / list with aria-label or aria-labelledby): „Text zeigen“ twice is not a choice a
+ * screen reader user or voice control can make. Names are read as in `ohneName`. Returns one line per clash.
+ */
+async function doppelteNamen(page, wurzel = 'body') {
+  return page.evaluate((wurzel) => {
+    const text = (e) => (e.textContent ?? '').replace(/\s+/g, ' ').trim();
+    const name = (e) => {
+      const bez = e.getAttribute('aria-labelledby');
+      if (bez) return bez.split(/\s+/).map((id) => text(document.getElementById(id) ?? document.createElement('i'))).join(' ').trim();
+      return (e.getAttribute('aria-label') ?? text(e) ?? '').trim();
+    };
+    const gruppe = (e) => {
+      for (let g = e.parentElement; g; g = g.parentElement) {
+        if (/^(group|region|form|list|radiogroup|toolbar)$/.test(g.getAttribute('role') ?? '') && (g.getAttribute('aria-label') || g.getAttribute('aria-labelledby'))) return name(g);
+      }
+      return '';
+    };
+    const gesehen = new Map();
+    for (const e of document.querySelector(wurzel).querySelectorAll('button, a[href], summary, [role="button"], [role="link"]')) {
+      if (!e.getClientRects().length || getComputedStyle(e).visibility === 'hidden' || e.closest('[aria-hidden="true"]')) continue;
+      const schluessel = `${gruppe(e)}\u0000${name(e)}`;
+      gesehen.set(schluessel, (gesehen.get(schluessel) ?? 0) + 1);
+    }
+    return [...gesehen].filter(([k, n]) => n > 1 && k.split('\u0000')[1]).map(([k, n]) => `${n}× „${k.split('\u0000')[1].slice(0, 40)}“${k.split('\u0000')[0] ? ` in „${k.split('\u0000')[0]}“` : ''}`);
+  }, wurzel);
+}
+const ohneDoppelteNamen = async (pruefe, titel, page, wurzel = 'body') => {
+  const l = await doppelteNamen(page, wurzel);
+  pruefe(titel, l.length === 0, l.join(' | '));
+};
 async function zuKlein(page, wurzel = 'body') {
   return page.evaluate((wurzel) => {
     const beschreibe = (e) => `${e.tagName.toLowerCase()}„${(e.getAttribute('aria-label') ?? e.textContent ?? e.value ?? '').trim().slice(0, 30)}“`;
@@ -217,7 +300,9 @@ const rueckmeldungLive = async (pruefe, titel, page) => {
   const r = await page.evaluate((quelle) => {
     const muster = new RegExp(quelle);
     const treffer = [...document.querySelectorAll('body *')].filter((e) => {
-      if (e.children.length > 0 || !muster.test(e.textContent ?? '')) return false;
+      // The element's own text (a child like <span lang="en"> may hold part of the sentence).
+      const eigen = [...e.childNodes].filter((n) => n.nodeType === Node.TEXT_NODE).map((n) => n.textContent).join('');
+      if (!muster.test(eigen)) return false;
       const box = e.getBoundingClientRect();
       return box.width > 0 && box.height > 0;
     });
@@ -832,6 +917,8 @@ async function uebungen(engine, pruefe) {
   await mindestens44('Gespräch: „Text zeigen“, „Nur hören“ und „A sagen“ sind mindestens 44 px hoch',
     page.getByRole('button', { name: /Text zeigen$|^👂 Nur hören$|^(A|B|C) sagen$/ }));
   tonPruefen('Gespräch: Satz anhören', await anhoeren('🔊 A anhören', 0));
+  await ohneDoppelteNamen(pruefe, 'Gespräch (Hörmodus): „Text zeigen“, „Anhören“ und „Alle zusammen“ sind pro Antwort in einer benannten Gruppe unterscheidbar', page);
+  pruefe('Gespräch: jede Antwort ist eine Gruppe „Antwort A“, „Antwort B“ …', (await page.getByRole('group', { name: /^Antwort [A-C]$/ }).count()) >= 2);
   await mindestens44('Gespräch: „Alle zusammen“ ist mindestens 44 px hoch', page.getByRole('button', { name: '👥 Alle zusammen' }));
   await page.getByRole('button', { name: '👥 Alle zusammen' }).first().click();
   pruefe('Gespräch: „Alle zusammen“ sagt, dass alle nachsprechen', await page.getByText('Alle sprechen den Satz jetzt zusammen nach!').isVisible());
@@ -961,6 +1048,7 @@ async function uebungen(engine, pruefe) {
   }
   pruefe('Preise: mit Pfund-Münzen ist der Betrag zu legen, die Zahl erscheint erst nach „Prüfen“', richtig);
   await rueckmeldungLive(pruefe, 'Preise: „Richtig“ (Münzen legen) steht in einer Live-Region', page);
+  await englischMitLang(pruefe, 'Preise: Rückmeldung „Richtig“ – die englische Betragsansage steht in lang="en"', page, 1);
   pruefe('Preise: erst nach „Richtig“ geht es weiter', await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).isEnabled());
   await zurueck();
 
@@ -1013,6 +1101,7 @@ async function uebungen(engine, pruefe) {
   await mindestens44('Drei Schritte: „Wort zeigen“ ist mindestens 44 px hoch', page.getByRole('button', { name: 'Wort zeigen' }));
   await page.getByRole('button', { name: 'Wort zeigen' }).click();
   pruefe('Drei Schritte: „Wort zeigen“ zeigt das Wort', await page.getByRole('button', { name: 'Wort verbergen' }).isVisible());
+  await englischMitLang(pruefe, 'Drei Schritte: das gezeigte englische Wort steht in lang="en"', page);
   pruefe('Drei Schritte: „Wort verbergen“ meldet seinen Zustand nur im Namen, nicht auch als „gedrückt“', (await page.getByRole('button', { name: 'Wort verbergen' }).getAttribute('aria-pressed')) === null);
   pruefe('Drei Schritte: kein Knopf meldet seinen Zustand doppelt (Name und „gedrückt“)', (await zustandDoppelt(page)).length === 0, (await zustandDoppelt(page)).join(', '));
   const weiter = () => page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ });
@@ -1027,6 +1116,7 @@ async function uebungen(engine, pruefe) {
     const bilder = page.getByRole('group', { name: 'Bilder zur Wahl' }).getByRole('button', { name: /^Bild \d$/ });
     for (let k = 0; k < 3 && !(await page.getByText(/^Richtig! 🎉/).isVisible()); k += 1) await bilder.first().click(); // a wrong picture is renamed and drops out
     pruefe(`Drei Schritte: richtiges Bild ${i + 1} erkannt`, await page.getByText(/^Richtig! 🎉/).isVisible());
+    await englischMitLang(pruefe, `Drei Schritte: Rückmeldung zu Bild ${i + 1} – englisches Wort in lang="en"`, page);
     await weiter().click();
   }
   pruefe('Drei Schritte: Schritt 3 „Was ist das?“ mit Vergleichs-Ton', (await page.getByRole('heading', { name: '3 · Was ist das?' }).isVisible())
@@ -1292,6 +1382,7 @@ async function uebungen(engine, pruefe) {
           const z = await fokusZeichen();
           pruefe(`${titel}: richtige Wahl ${k + 1} – der Fokus liegt auf „Weiter“`, /^BUTTON\|(Weiter: .* ▶|Fertig ✓)$/.test(z), `Fokus: ${z}`);
           await rueckmeldungLive(pruefe, `${titel}: „Richtig“ steht in einer Live-Region`, page);
+          await englischMitLang(pruefe, `${titel}: „Richtig“ – englische Wörter in lang="en"`, page);
           richtigGesehen = true;
           break;
         }
@@ -1411,6 +1502,10 @@ async function namenAllerSeiten(engine, pruefe) {
   const pruefeSeite = async (titel) => {
     const l = await ohneName(page);
     pruefe(`Alle Seiten: ${titel} – jedes Bedienelement hat einen Namen`, l.length === 0, l.join(' | '));
+    // Still open: „Anhören“ and word buttons repeat in Geschichten, Zeitformen and Erklären; English level names and
+    // tense labels have no lang in Geschichten, Gespräche and Zeitformen.
+    if (!/^(Geschichten|Zeitformen|Erklären) /.test(titel)) await ohneDoppelteNamen(pruefe, `Alle Seiten: ${titel} – keine zwei gleich benannten Knöpfe außerhalb verschiedener benannter Gruppen`, page);
+    if (!/^(Geschichten|Zeitformen|Gespräche) /.test(titel)) await englischMitLang(pruefe, `Alle Seiten: ${titel} – englische Wörter stehen in lang="en"`, page);
     const ue = await ueberschriften(page);
     pruefe(`Alle Seiten: ${titel} – Überschriften ohne Sprung (h1 zuerst, nie mehr als eine Stufe tiefer)`, ue.mess.length === 0, ue.mess.join(' | ') || ue.stufen.join(','));
   };

@@ -46,7 +46,7 @@ function Schritt({
       </button>
       {text && (
         <p style={{ margin: 0, fontSize: 34, fontWeight: 700 }}>
-          {wort.en} <span style={{ color: FARBE.deutsch, fontSize: 26 }}>{wort.de}</span>
+          <span lang="en">{wort.en}</span> <span style={{ color: FARBE.deutsch, fontSize: 26 }}>{wort.de}</span>
         </p>
       )}
     </>
@@ -88,7 +88,7 @@ function Schritt({
         </div>
         {richtig && (
           <p role="status" style={{ margin: 0, fontSize: 26, fontWeight: 700, color: FARBE.gruen }}>
-            Richtig! 🎉 {wort.en} – {wort.de}
+            Richtig! 🎉 <span lang="en">{wort.en}</span> – {wort.de}
           </p>
         )}
         {!richtig && falsch.length > 0 && (
