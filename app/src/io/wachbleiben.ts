@@ -1,6 +1,6 @@
 // While a lesson runs, the screen stays on (Screen Wake Lock) and leaving the page asks first: a dark iPad
 // may drop its connection, and a reload ends it. The browser drops the lock whenever the page is hidden, so it is asked for again on return.
-// Without Wake Lock (older Safari) only the question on leaving remains; iOS shows no such question at all.
+// Without Wake Lock (Safari before 16.4, the floor is 15.4) only the question on leaving remains; iOS shows no such question at all.
 
 interface Sperre {
   release(): Promise<void>;

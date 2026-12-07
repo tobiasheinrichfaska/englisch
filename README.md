@@ -14,6 +14,9 @@ Python-Generator prüft sie, schreibt die App-Daten und druckbare Blätter.
 
 ## Loslegen
 
+Mindestens: iPadOS 15.4 / Safari 15.4 (ältere Geräte zeigen nur eine leere Seite; der Bau prüft das, `app/tests/build/browser.test.ts`).
+Ein Beitrittscode, der gepackt ist (Kompression), lässt sich erst ab Safari 16.4 lesen; Bildschirm-wach-halten (Wake Lock) gibt es ab 16.4, davor fehlt nur es.
+
 Voraussetzungen: Node.js ab Version 22.18 (steht auch in `app/package.json`), für den Generator Python 3.
 
 ```bash

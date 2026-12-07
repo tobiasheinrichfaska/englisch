@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { abgewaehltBereinigt, kindNeu, kindWeg, stundeNeu } from '../../../src/logic/stunde/stunde';
 import { geraetDazu } from '../../../src/logic/stunde/geraete';
 import { istName } from '../../../src/logic/stunde/typen';
-import { nameHinzufuegen, nameSauber, namenLesen } from '../../../src/logic/uebungen/runde';
+import { nameHinzufuegen, nameSauber, namenLesen, namenSchluessel } from '../../../src/logic/uebungen/runde';
 import type { Stand } from '../../../src/logic/stunde/typen';
 
 const start = (): Stand => {
@@ -117,5 +117,20 @@ describe('a name needs a visible base character', () => {
       expect(nameHinzufuegen(['Mia'], `Mi${z}a`).ok, z).toBe(false);
     }
     expect(nameHinzufuegen(['Jose'], 'José').ok).toBe(true);
+  });
+});
+
+describe('tag characters only inside a flag (regression: hidden text after a name)', () => {
+  const ole = 'Ole\u{E0069}\u{E0067}\u{E006E}';
+  const england = '\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}';
+  const schottland = '\u{1F3F4}\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}';
+  it('hidden tags behind letters are refused, so a plain name is no duplicate of them', () => {
+    expect(nameHinzufuegen([], ole).ok).toBe(false);
+    expect(nameSauber(ole)).toBe(false);
+    expect(nameSauber('\u{1F3F4}\u{E0067}')).toBe(false); // no cancel tag
+  });
+  it('a real flag sequence stays, and two flags are two names (the tags count in the key)', () => {
+    expect(nameSauber(england)).toBe(true);
+    expect(namenSchluessel(england)).not.toBe(namenSchluessel(schottland));
   });
 });
