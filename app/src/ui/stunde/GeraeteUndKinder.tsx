@@ -3,7 +3,7 @@ import { abgewaehltBereinigt, aufgabeName, aufgabeVon, kinderAn, ohneGeraet, typ
 import { FARBE, ZIEL, hauptknopf, klein } from '../uebungen/stil';
 import { useStunde } from './stunde';
 
-const feld = { fontSize: 18, padding: 6, minHeight: ZIEL, boxSizing: 'border-box' as const, borderRadius: 8, border: `2px solid ${FARBE.rand}`, minWidth: 0 };
+const feld = { fontSize: 18, padding: 6, minHeight: ZIEL, boxSizing: 'border-box' as const, borderRadius: 8, border: `2px solid ${FARBE.feld}`, minWidth: 0 };
 /** The label around a checkbox is the tap area: at least ZIEL high and wide. */
 const kastenFlaeche = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10, minHeight: ZIEL, minWidth: ZIEL };
 const kasten = { width: 24, height: 24 };

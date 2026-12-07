@@ -81,7 +81,7 @@ export function WahlKarte({
               display: 'flex',
               flexDirection: 'column',
               gap: 10,
-              border: `3px solid ${dieses ? FARBE.gruen : FARBE.rand}`,
+              border: `3px solid ${dieses ? FARBE.gruen : FARBE.feld}`,
               background: dieses ? FARBE.gruenHell : '#fff',
               borderRadius: 16,
               padding: 14,

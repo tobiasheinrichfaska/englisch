@@ -26,7 +26,7 @@ import { Satz } from './Satz';
 import { WahlKarte } from './WahlKarte';
 import { useFokusBei, useNachObenBei } from './fokus';
 import { useSchrittSperre } from './entprellen';
-import { FARBE, hauptknopf, klein, knopf, kopfknopf } from './stil';
+import { FARBE, NUR_VORLESEN, hauptknopf, klein, knopf, kopfknopf } from './stil';
 
 function meldungZu(ergebnis: VorlesErgebnis, text: string): string | undefined {
   if (ergebnis === 'mp3') return undefined;
@@ -247,6 +247,7 @@ export function Runde({
   return (
     <div ref={wurzel} style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
       {kopf}
+      <h2 style={NUR_VORLESEN}>{`Karte ${index + 1} von ${schritte.length}`}</h2>
       {level.art === 'geschichte' && level.rollen && (
         <GespraechVerlauf schritte={schritte} bis={index} rollen={level.rollen} onWort={wort} />
       )}

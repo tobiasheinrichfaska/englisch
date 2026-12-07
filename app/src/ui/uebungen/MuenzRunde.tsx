@@ -9,7 +9,7 @@ import { LevelWahl } from './LevelWahl';
 import { NeuAnfangen } from './NeuAnfangen';
 import { useFokusBei, useNachObenBei } from './fokus';
 import { useSchrittSperre } from './entprellen';
-import { FARBE, hauptknopf, knopf, kopfknopf } from './stil';
+import { FARBE, NUR_VORLESEN, hauptknopf, knopf, kopfknopf } from './stil';
 
 /** How far a finger may move and still count as a tap (px). */
 /** Where the focus goes when the tray has nothing left to take off: the first usable coin of the coin group. */
@@ -229,7 +229,7 @@ function Aufgabe({
         data-fokus-weiter={MUENZEN_ZIEL}
         style={{
           minHeight: 120,
-          border: `4px dashed ${ueber ? FARBE.gruen : FARBE.rand}`,
+          border: `4px dashed ${ueber ? FARBE.gruen : FARBE.feld}`,
           background: ueber ? FARBE.gruenHell : FARBE.flaeche,
           borderRadius: 18,
           padding: 12,
@@ -396,6 +396,7 @@ export function MuenzRunde({
   return (
     <div ref={wurzel} style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
       {kopf}
+      <h2 style={NUR_VORLESEN}>{`Aufgabe ${index + 1} von ${aufgaben.length}`}</h2>
       <Aufgabe key={index} level={level} aufgabe={aufgabe} seed={seed + index} onErledigt={() => setErledigt(true)} abspielen={abspielen} />
       {hinweis}
       <KlingtFalsch />

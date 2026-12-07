@@ -34,6 +34,17 @@ export function Teilnehmer({
       setFehler(r.fehler);
     }
   };
+  // A name typed but not yet added with „Dazu“ takes part too: „Los geht's“ takes it in through the same check.
+  const offen = eingabe.trim() !== '' ? nameHinzufuegen(namen, eingabe) : undefined;
+  const anzahl = offen?.ok ? offen.namen.length : namen.length;
+  const los = () => {
+    if (offen === undefined) return onLos();
+    if (!offen.ok) return setFehler(offen.fehler);
+    onNamen(offen.namen);
+    setEingabe('');
+    setFehler(undefined);
+    onLos();
+  };
   return (
     <div
       tabIndex={-1}
@@ -71,7 +82,7 @@ export function Teilnehmer({
             fontSize: 22,
             padding: '12px 14px',
             borderRadius: 12,
-            border: `2px solid ${FARBE.rand}`,
+            border: `2px solid ${FARBE.feld}`,
           }}
         />
         <button type="submit" style={knopf}>
@@ -114,13 +125,13 @@ export function Teilnehmer({
       )}
       <button
         type="button"
-        disabled={namen.length === 0}
-        onClick={onLos}
-        style={{ ...hauptknopf, opacity: namen.length === 0 ? 0.4 : 1, alignSelf: 'flex-start' }}
+        disabled={anzahl === 0 && offen === undefined}
+        onClick={los}
+        style={{ ...hauptknopf, opacity: anzahl === 0 && offen === undefined ? 0.4 : 1, alignSelf: 'flex-start' }}
       >
-        {namen.length === 0
+        {anzahl === 0
           ? 'Erst Namen eintragen'
-          : `Los geht's mit ${namen.length === 1 ? '1 Person' : `${namen.length} Personen`} ▶`}
+          : `Los geht's mit ${anzahl === 1 ? '1 Person' : `${anzahl} Personen`} ▶`}
       </button>
     </div>
   );
