@@ -87281,12 +87281,12 @@
              "tokens": [
               {
                "en": "At",
-               "de": "An",
+               "de": "In",
                "wort": "At"
               },
               {
                "en": "school,",
-               "de": "Schule,",
+               "de": "der Schule,",
                "wort": "school"
               },
               {
@@ -93240,7 +93240,7 @@
        "titel": [
         {
          "en": "At",
-         "de": "An",
+         "de": "Auf",
          "wort": "At"
         },
         {
