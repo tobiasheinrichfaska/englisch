@@ -13,7 +13,7 @@ const NAECHSTE_KARTEN = 3;
  * child: „Reihum“ the order from the
  * next card on with ↑/↓ — who read stays as it was —, and who reads the next cards.
  */
-export function Steuerung({ stand, u, verb }: { stand: Stand; u: LaufendeUebung; verb: string }) {
+export function Steuerung({ stand, u }: { stand: Stand; u: LaufendeUebung }) {
   const { anfragen } = useStunde();
   const reihe = naechsteReihe(stand, u.aufgabe);
   const schieben = (i: number, richtung: -1 | 1) => {
@@ -62,7 +62,7 @@ export function Steuerung({ stand, u, verb }: { stand: Stand; u: LaufendeUebung;
           {naechste.map((k) => (
             <label key={k} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 17 }}>
               Karte {k + 1}:
-              <LeserWahl stand={stand} u={u} karte={k} verb={verb} />
+              <LeserWahl stand={stand} u={u} karte={k} />
             </label>
           ))}
         </div>

@@ -13,20 +13,26 @@ export const FALSCHE_ZEICHEN = 'Im Namen stehen Zeichen, die nicht gehen.';
  * Characters that must not be in a name: control characters, lone surrogates, format characters (zero-width,
  * bidi controls, soft hyphen, …) and blank-looking fillers. Kept: the zero-width joiner U+200D, the variation
  * selector U+FE0F and the tag characters U+E0020–E007F, which emoji sequences (family, flags) are made of.
- * (The zero-width NON-joiner U+200C stays refused on purpose.) This list is only a first filter; what makes a
+ * The zero-width NON-joiner U+200C is allowed too (Persian, Kurdish and Indic names use it) but only between
+ * characters, see `ZWNJ_FALSCH`. This list is only a first filter; what makes a
  * name usable is the positive rule below.
  */
-export const UNSICHTBAR = /[\p{Cc}\p{Cs}\u2800\u115F\u1160\u3164\uFFA0]|(?!\u200D|[\u{E0020}-\u{E007F}])\p{Cf}/u;
+export const UNSICHTBAR = /[\p{Cc}\p{Cs}\u2800\u115F\u1160\u3164\uFFA0]|(?!\u200C|\u200D|[\u{E0020}-\u{E007F}])\p{Cf}/u;
+/** A ZWNJ that does not sit after a letter, digit or mark and before a letter or digit (leading, trailing, doubled). */
+const ZWNJ_FALSCH = /(?<![\p{L}\p{N}\p{M}])\u200C|\u200C(?![\p{L}\p{N}])/u;
 /** Emoji glue and marks that show nothing by themselves (joiner, variation selectors, Khmer/Mongolian invisibles). */
 const NUR_ZUSATZ = /\u200D|[\uFE00-\uFE0F]|\u034F|[\u17B4\u17B5]|[\u180B-\u180D]|[\u{E0020}-\u{E007F}]/gu;
 /** Something to see on its own: a letter, digit, symbol (emoji), or punctuation. Marks (\p{M}) never count. */
 const SICHTBAR = /[\p{L}\p{N}\p{S}\p{P}\p{Extended_Pictographic}]/u;
 
 /** A name usable at all: nothing invisible, and at least one visible base character besides glue and marks. */
-export const nameSauber = (name: string): boolean => !UNSICHTBAR.test(name) && SICHTBAR.test(name.replace(NUR_ZUSATZ, ''));
+/** A name as it is kept: spaces squeezed and trimmed, canonically composed (NFC) so that é and e+U+0301 are one. */
+export const nameNormal = (eingabe: string): string => eingabe.normalize('NFC').replace(/\s+/g, ' ').trim();
 
-/** The name by which two names count as the same: any case, without glue and marks that show nothing by themselves. */
-export const namenSchluessel = (name: string): string => name.replace(NUR_ZUSATZ, '').toLocaleLowerCase('de');
+export const nameSauber = (name: string): boolean => !UNSICHTBAR.test(name) && !ZWNJ_FALSCH.test(name) && SICHTBAR.test(name.replace(NUR_ZUSATZ, ''));
+
+/** The name by which two names count as the same: any case, NFC, without glue and marks that show nothing by themselves (a ZWNJ does count: Persian words differ by it). */
+export const namenSchluessel = (name: string): string => name.normalize('NFC').replace(NUR_ZUSATZ, '').toLocaleLowerCase('de');
 
 export type NamenErgebnis =
   | { readonly ok: true; readonly namen: readonly string[] }
@@ -34,7 +40,7 @@ export type NamenErgebnis =
 
 /** Adds a name typed in: trimmed, not empty, not too long, not twice (any case). */
 export function nameHinzufuegen(namen: readonly string[], eingabe: string): NamenErgebnis {
-  const name = eingabe.replace(/\s+/g, ' ').trim();
+  const name = nameNormal(eingabe);
   if (name === '') return { ok: false, fehler: 'Bitte einen Namen eintippen.' };
   if ([...name].length > MAX_NAME) {
     return { ok: false, fehler: `Höchstens ${MAX_NAME} Zeichen – ein Vorname oder Spitzname reicht.` };

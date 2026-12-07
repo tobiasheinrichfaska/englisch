@@ -300,7 +300,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
             </div>
             {/* No `wahlen` in the keys: a choice must not remount the step and the bar (the pressed button would lose the focus). */}
             <Schritt key={`${u.aufgabe}:${u.id}:${u.level}:${u.seed}:${u.karte}:${leser?.id ?? ''}`} stand={stand} u={u} level={level} ich={ich} hoeren={hoeren} onHoeren={setHoeren} />
-            {gastgeber && <Steuerung stand={stand} u={u} verb={level.verb} />}
+            {gastgeber && <Steuerung stand={stand} u={u} />}
             <div style={{ flex: 1 }} />
             <Fuss key={`${u.aufgabe}:${u.seed}:${u.karte}`} stand={stand} u={u} level={level} ich={ich} schrittFrei={schrittFrei} />
           </>

@@ -1,4 +1,4 @@
-import { FALSCHE_ZEICHEN, MAX_NAME, UNSICHTBAR, nameSauber, namenSchluessel } from '../uebungen/runde';
+import { FALSCHE_ZEICHEN, MAX_NAME, UNSICHTBAR, nameNormal, nameSauber, namenSchluessel } from '../uebungen/runde';
 
 export { FALSCHE_ZEICHEN, UNSICHTBAR };
 
@@ -126,7 +126,7 @@ export type Aenderung = Partial<Pick<Stand, 'geraete' | 'kinder' | 'sitzt' | 'au
 
 export const ja = (stand: Stand): Ergebnis => ({ ok: true, stand });
 export const nein = (fehler: string): Ergebnis => ({ ok: false, fehler });
-export const normal = (eingabe: string) => eingabe.replace(/\s+/g, ' ').trim();
+export const normal = nameNormal;
 
 export const istKennung = (x: unknown): x is string => typeof x === 'string' && KENNUNG.test(x);
 export const istKindId = (x: unknown): x is string => typeof x === 'string' && KIND_ID.test(x);

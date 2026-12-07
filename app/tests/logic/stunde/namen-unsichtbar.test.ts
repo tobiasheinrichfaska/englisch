@@ -98,7 +98,7 @@ describe('a name needs a visible base character', () => {
   });
 
   it('refuses a name made only of marks, format characters, spaces or selectors', () => {
-    // Note: U+200C (ZWNJ) stays refused, as decided earlier, even between letters.
+    // A ZWNJ alone, doubled, leading or trailing is refused; between letters it is fine (see namen-zwnj-nfc.test.ts).
     const falsch = NUR.filter((z) => nameHinzufuegen([], z).ok || nameHinzufuegen([], z + z).ok || istName(z));
     expect(falsch.map((z) => z.codePointAt(0)?.toString(16))).toEqual([]);
     const falsch2 = NUR.filter((z) => kindNeu(start(), z, 'g2').ok);
@@ -108,7 +108,7 @@ describe('a name needs a visible base character', () => {
   it('accepts names with marks on a visible base', () => {
     for (const n of ['Zoë', 'José', 'Zoë', 'محمد', 'مُحَمَّد', 'हिन्दी', 'ไทย', 'กิ', '田中', '김민', 'ខ្មែរ', 'ᠮᠣᠩᠭᠣᠯ', '...', '7']) {
       expect(nameHinzufuegen([], n).ok, n).toBe(true);
-      expect(istName(n), n).toBe(true);
+      expect(istName(n.normalize('NFC')), n).toBe(true);
     }
   });
 

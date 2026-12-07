@@ -114,7 +114,7 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
       {gastgeber ? (
         <label data-testid="wer-dran" style={{ ...zeile, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           Jetzt {level.verb}:
-          <LeserWahl stand={stand} u={u} karte={u.karte} verb={level.verb} />
+          <LeserWahl stand={stand} u={u} karte={u.karte} />
           {leser && !platz && <span style={{ fontSize: 16, color: FARBE.fehler }}>sitzt an keinem iPad – hier weiterblättern</span>}
         </label>
       ) : (
