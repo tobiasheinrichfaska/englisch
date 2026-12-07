@@ -67,3 +67,10 @@ describe('naechsteFreie', () => {
     expect(naechsteFreie([false, true, true], -1)).toBe(1);
   });
 });
+
+describe('naechsteFreie with nurDanach', () => {
+  it('never goes back to a control before the pressed one that stayed in place', () => {
+    expect(naechsteFreie([true, false], 1, true)).toBeUndefined();
+    expect(naechsteFreie([true, false, true], 1, true)).toBe(2);
+  });
+});

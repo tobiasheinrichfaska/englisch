@@ -703,6 +703,11 @@ async function uebungen(engine, pruefe) {
   await oeffne('Gespräche · Sprechen');
   await losTaste();
   await fokusNichtBody('Fokus: „Los ▶“ (Gespräche)');
+  // „Weiter: X ▶“ turns into the disabled „Erst wählen“ on a choice step: the focus must not fall back onto „◀ Zurück“.
+  await page.getByRole('button', { name: /^A sagen$/ }).first().click();
+  await tippe(page.getByRole('button', { name: /^Weiter: .* ▶$/ }));
+  const nachWeiter = await page.evaluate(() => `${document.activeElement?.tagName}|${(document.activeElement?.textContent ?? '').slice(0, 30)}`);
+  pruefe('Fokus: „Weiter“ → „Erst wählen“ schickt den Fokus nicht auf „◀ Zurück“', nachWeiter !== 'BUTTON|◀ Zurück' && !nachWeiter.startsWith('BODY|'), `Fokus: ${nachWeiter}`);
   const textZeigen = page.getByRole('button', { name: 'Text zeigen', exact: true });
   for (let i = 0; i < 5 && (await textZeigen.count()) === 0; i += 1) await tippe(page.getByRole('button', { name: /^Weiter/ }));
   if ((await textZeigen.count()) > 0) {

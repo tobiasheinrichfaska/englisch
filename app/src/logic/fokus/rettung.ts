@@ -33,9 +33,12 @@ export function fokusEntscheid(l: FokusLage): FokusEntscheid {
  * Which control of a group takes the focus when the pressed one is gone or disabled. `frei[i]` says whether the
  * i-th control (document order) can take it; `pos` is where the pressed one sat (-1 when it is gone from the
  * page). The next free control after it wins, else the nearest free one before it; undefined when none is free.
+ * `nurDanach`: the pressed control stays in place (it only turned disabled, e.g. „Weiter“ → „Erst wählen“), so
+ * going back to a control before it would land on a different action (usually „◀ Zurück“): only later ones count.
  */
-export function naechsteFreie(frei: readonly boolean[], pos: number): number | undefined {
+export function naechsteFreie(frei: readonly boolean[], pos: number, nurDanach = false): number | undefined {
   for (let i = Math.max(pos + 1, 0); i < frei.length; i++) if (frei[i]) return i;
+  if (nurDanach) return undefined;
   for (let i = Math.min(pos, frei.length) - 1; i >= 0; i--) if (frei[i]) return i;
   return undefined;
 }
