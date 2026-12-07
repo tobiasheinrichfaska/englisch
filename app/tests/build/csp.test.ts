@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { APP_CSP, cspFor, withCsp } from '../../src/build/csp';
@@ -54,6 +55,13 @@ describe('Content-Security-Policy of the single file', () => {
     expect(policy).toBeLessThan(gebaut.indexOf('rel="manifest"'));
     expect(policy).toBeLessThan(gebaut.indexOf('rel="apple-touch-icon"'));
     expect(gebaut).toContain("manifest-src 'self'");
+  });
+
+  it('the script hash in the policy is the SHA-256 (base64) of the inline script, computed independently', () => {
+    const skript = 'console.log("x");';
+    const html = `<html><head><meta charset="UTF-8" /></head><body><script>${skript}</script></body></html>`;
+    const erwartet = createHash('sha256').update(skript, 'utf8').digest('base64');
+    expect(withCsp(html)).toContain(`script-src 'sha256-${erwartet}'`);
   });
 
   it('refuses a page loading a script from outside', () => {

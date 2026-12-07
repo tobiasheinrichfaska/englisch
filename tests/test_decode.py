@@ -60,3 +60,10 @@ def test_english_and_german_join_their_side():
 ])
 def test_contains_phrase_whole_words_only(text, phrase, expected):
     assert contains_phrase(text, phrase) is expected
+
+
+def test_german_gloss_gets_german_quotes_english_keeps_its_own():
+    assert parse_decoded("“Look,=“Schau, Tom!”=Tom!” ‘x’=‘y’ it’s=es") == [
+        Token("“Look,", "„Schau,"), Token("Tom!”", "Tom!“"), Token("‘x’", "‘y’"), Token("it’s", "es"),
+    ]
+    assert parse_decoded("“Wow!”")[0] == Token("“Wow!”", "„Wow!“")

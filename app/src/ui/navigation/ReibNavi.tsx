@@ -291,6 +291,9 @@ export function ReibNavi({
     deckung,
     markiert: BEREICH_UMRANDET && !stand && i === bereichJetzt,
     waehlen: () => lage.gleiten(einrastenSeite(zuGruppe(gl, i, lage.jetzt.current))),
+    zeigen: () => {
+      if (!stand) lage.gleiten(einrastenSeite(zuGruppe(gl, i, lage.jetzt.current)));
+    },
   }));
   const seiten: Ringstueck[] = gl.seiten.map((s, k) => ({
     id: `seite-${s.knoten.id}`,
@@ -300,6 +303,11 @@ export function ReibNavi({
     deckung: k === bewegt ? 0 : deckung,
     markiert: !stand && k === seiteJetzt,
     waehlen: () => seiteOeffnen(k),
+    zeigen: () => {
+      if (stand) return;
+      const n = gl.seiten.length;
+      lage.gleiten(k + Math.round((lage.jetzt.current - k) / n) * n);
+    },
     // a page standing in two areas: say which one
     bezeichnung: `${s.knoten.name} · ${gl.gruppen[s.gruppe]?.knoten.name ?? ''}`,
   }));
