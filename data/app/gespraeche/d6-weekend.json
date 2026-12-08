@@ -321,8 +321,8 @@
       "id": "mitkommen",
       "rolle": "A",
       "optionen": [
-        { "text": "Yes!=Ja! Come=Komm on=am Saturday!=Samstag!" },
-        { "text": "Yes,=Ja, cool!=cool! See_you=Bis_bald on=am Saturday!=Samstag!" }
+        { "text": "Yes!=Ja! Come=Komm on=am Sunday!=Sonntag!" },
+        { "text": "Yes,=Ja, cool!=cool! See_you=Bis_bald on=am Sunday!=Sonntag!" }
       ]
     },
     {
@@ -346,7 +346,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "So=So cool!=cool! Thank=Danke you!=dir!" },
-        { "text": "Yes,=Ja, please!=bitte! Come=Komm on=am Saturday!=Samstag!" }
+        { "text": "Yes,=Ja, please!=bitte! Come=Komm on=am Sunday!=Sonntag!" }
       ]
     },
     {
@@ -393,7 +393,7 @@
       "id": "hilfe",
       "rolle": "B",
       "optionen": [
-        { "text": "Yes,=Ja, I=ich can!=kann! See_you=Bis_bald on=am Saturday!=Samstag!" },
+        { "text": "Yes,=Ja, I=ich can!=kann! See_you=Bis_bald on=am Sunday!=Sonntag!" },
         { "text": "Yes!=Ja! Come=Komm on=am Sunday!=Sonntag!" }
       ]
     },
