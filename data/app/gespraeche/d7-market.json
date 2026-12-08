@@ -284,7 +284,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "Here=Hier you=du are.=bist. That=Das is=ist two=zwei pounds.=Pfund.", "ziel": "zahlen" },
-        { "text": "A=Ein big=großer juice?=Saft? Here=Hier you=du are.=bist. That=Das is=ist three=drei pounds.=Pfund.", "ziel": "zahlen" }
+        { "text": "Orange=Orangen juice!=Saft! Here=Hier you=du are.=bist. It=Es is=ist fresh!=frisch! That=Das is=ist two=zwei pounds.=Pfund.", "ziel": "zahlen" }
       ]
     },
     {
