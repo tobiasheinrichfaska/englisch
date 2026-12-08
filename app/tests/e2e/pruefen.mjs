@@ -2390,8 +2390,8 @@ async function wiederverbinden(gastgeber, ipad1, ipad2, pruefe) {
     await gastgeber.getByLabel('Name von Ada', { exact: true }).waitFor({ state: 'detached', timeout: 5000 });
     await gastgeber.waitForTimeout(500);
     const f5 = await gastgeber.evaluate(() => ({ tag: document.activeElement?.tagName ?? '', label: document.activeElement?.getAttribute('aria-label') ?? '', text: document.activeElement?.textContent ?? '' }));
-    pruefe('Enter auf „✕ aus der Stunde nehmen“: der Fokus liegt weder auf dem ✕ des nächsten Kindes noch auf der Seite (sondern bei „Neues Kind“ / „Dazu“ desselben iPads)',
-      !/aus der Stunde nehmen/.test(f5.label) && f5.tag !== 'BODY' && (f5.label === 'Neues Kind an iPad 2' || f5.text === 'Dazu'), JSON.stringify(f5));
+    pruefe('Enter auf „✕ aus der Stunde nehmen“: der Fokus liegt weder auf dem ✕ des nächsten Kindes noch auf der Seite (sondern auf „Dazu“ desselben iPads)',
+      !/aus der Stunde nehmen/.test(f5.label) && f5.tag !== 'BODY' && f5.text === 'Dazu', JSON.stringify(f5));
     for (const n of ['Bo', 'Cy']) {
       const k = gastgeber.getByRole('button', { name: `${n} aus der Stunde nehmen` });
       if (await k.count()) await k.click();
