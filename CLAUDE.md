@@ -73,7 +73,7 @@ Make the MP3 files with the venv's Python (any other lacks Piper): Linux
 | `stunden/` | Generated printable pages |
 | `tools/` | MP3 generation (Piper + LAME), PDF printing (Windows, Edge) |
 | `tests/` | pytest for generator and tools |
-| `app/src/logic/` | Exercises, writing, words, coins, messages, shared round, navigation, network codes, sound modem (pure) |
+| `app/src/logic/` | Exercises, writing, words, coins, messages, shared round, navigation, focus rescue, network codes, sound modem (pure) |
 | `app/src/io/` | Storage, WebRTC, camera, microphone, audio |
 | `app/src/build/`, `app/scripts/` | Build steps (CSP, licence notices), icons, publishing (`veroeffentlichen.ts`) |
 | `app/src/ui/` | React |
