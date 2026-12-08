@@ -1238,6 +1238,11 @@ async function uebungen(engine, pruefe) {
     await wischeSeite({ x: 150, y: 1100 }, { x: 700, y: 1110 }, () => skala(2.5));
     pruefe('Preise: wird erst während des Wischens herangezoomt (Skala 2,5 vor dem Loslassen), wechselt es die Seite nicht', await hier());
     await skala(1);
+    // Zoomed when the touch starts, back at scale 1 before the lift: only the touchstart guard stops this swipe.
+    await skala(2.5);
+    await wischeSeite({ x: 150, y: 1100 }, { x: 700, y: 1110 }, () => skala(1));
+    pruefe('Preise: beginnt das Wischen auf herangezoomter Seite (Skala 2,5), wechselt es die Seite auch bei Skala 1 beim Loslassen nicht', await hier());
+    await skala(1);
     await wischeSeite({ x: 150, y: 1100 }, { x: 700, y: 1110 });
     pruefe('Preise: bei Skala 1 wechselt dasselbe Wischen die Seite', !(await hier()));
     await zurueck();
