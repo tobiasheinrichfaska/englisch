@@ -656,6 +656,15 @@ async function uebungen(engine, pruefe) {
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Tab');
     const mit = await kontur();
+    // No double-tap zoom: touch-action is not inherited, the browser intersects it along the ancestor chain, so
+    // html and body must both say 'manipulation' and no element up to the root may narrow it to 'auto'.
+    const ta = await nb.evaluate((e) => {
+      const weg = (start) => { const k = []; for (let x = start; x; x = x.parentElement) k.push(getComputedStyle(x).touchAction); return k; };
+      const text = document.querySelector('h1, h2, p');
+      return { html: getComputedStyle(document.documentElement).touchAction, body: getComputedStyle(document.body).touchAction, kette: weg(e), textKette: text ? weg(text) : [] };
+    });
+    pruefe('Doppeltipp-Zoom aus: html und body „manipulation“', ta.html === 'manipulation' && ta.body === 'manipulation', JSON.stringify(ta));
+    pruefe('Doppeltipp-Zoom aus: „Nebenan“ und Text haben „manipulation“ im Vorfahren-Weg, nie „none“', [ta.kette, ta.textKette].every((k) => k.includes('manipulation') && !k.includes('none')), JSON.stringify(ta));
     pruefe('Fokus: „Nebenan“ zeigt den Tastaturfokus als Rahmen', ohne === 'none' && mit === 'solid', `ohne ${ohne}, mit ${mit}`);
     // Focus leaves the button first: a press on an already keyboard-focused button keeps :focus-visible.
     await page.keyboard.press('Tab');
