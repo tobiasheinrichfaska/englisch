@@ -335,12 +335,13 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
               // Refused: no place left. Not a lost connection, so no rejoin attempt (beiEnde below ignores it).
               vomGastgeberGetrennt(vollText(v.grund));
               kanal.schliessen();
-            } else if (v.t === 'ende') {
+            } else if (v.t === 'ende' || v.t === 'entfernt') {
+              // The place is gone on the host (the lesson ended, or this iPad was taken out): no rejoin by it.
               ausweisRef.current = undefined;
               namenAusstehend.current = undefined;
               ausweisVergessen();
               wieder.vergessen();
-              vomGastgeberGetrennt('Das Lehrergerät hat die Stunde beendet.');
+              vomGastgeberGetrennt(v.t === 'ende' ? 'Das Lehrergerät hat die Stunde beendet.' : 'Das Lehrergerät hat dieses iPad aus der Stunde genommen.');
               kanal.schliessen();
             } else if (v.t === 'platz') wieder.platzEmpfangen(v.kennung, v.code);
             else pingBeantworten(kanal, ZUM_GASTGEBER, v, GASTGEBER_NAME);
@@ -444,7 +445,12 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
         const kanal = kanaele.current.get(geraetId);
         kanaele.current.delete(geraetId);
         verpasst.current.delete(geraetId);
-        kanal?.schliessen();
+        // Tell the iPad first (it would take a bare close for a lost connection and ask to rejoin its old place),
+        // then close after a moment: a close right behind the send may drop it.
+        if (kanal) {
+          kanal.senden(verbindungText({ t: 'entfernt' }));
+          window.setTimeout(() => kanal.schliessen(), VOLL_SCHLIESSEN_MS);
+        }
         wieder.entfernen(geraetId);
         setVerbunden((alle) => alle.filter((v) => v.id !== geraetId));
         neuerStand(geraetWeg(s.stand, geraetId));

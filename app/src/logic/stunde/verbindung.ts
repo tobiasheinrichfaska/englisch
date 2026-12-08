@@ -1,7 +1,8 @@
 // Messages of the connection itself, next to the lesson's (nachrichten.ts): a device that connected first says
 // who it was („anmelden“ — empty for a new iPad, its old place after a reload, wieder.ts); the host greets it
 // with the name and id it gave it and its own id; „Ping senden“ is answered with a „pong“; „ende“ = the host
-// closed the lesson, the device forgets its place; „voll“ = the host refuses this iPad because the lesson has no
+// closed the lesson, the device forgets its place; „entfernt“ = the host took this one iPad out of the lesson, the
+// device forgets its place too (an old app refuses the unknown message and treats the close as a lost connection); „voll“ = the host refuses this iPad because the lesson has no
 // place left (`grund`: 'platz' = all places are taken, 'zaehler' = the host has numbered 99 iPads in total; absent
 // = 'platz', as the first version sent it; the device shows a fixed text per reason). „uhr“/„zeit“ = an iPad learns how far its
 // clock is from the host's (uhr.ts), „spielen“ = the host has a clip played on the iPads of a task at a moment of
@@ -22,6 +23,7 @@ export type Verbindungsnachricht =
   | { readonly t: 'hallo'; readonly name: string; readonly id: string; readonly gastgeber: string }
   | { readonly t: 'anmelden'; readonly id?: string; readonly kennung?: string }
   | { readonly t: 'ende' }
+  | { readonly t: 'entfernt' }
   | { readonly t: 'voll'; readonly grund?: VollGrund }
   | { readonly t: 'uhr'; readonly a: number }
   | { readonly t: 'zeit'; readonly a: number; readonly b: number }
@@ -71,6 +73,7 @@ export function verbindungLesen(text: string): Verbindungsnachricht | undefined 
     return felder === 3 && istKennung(o.kennung) && istPlatzCode(o.code) ? { t: 'platz', kennung: o.kennung, code: o.code } : undefined;
   }
   if (o.t === 'ende' && felder === 1) return { t: 'ende' };
+  if (o.t === 'entfernt' && felder === 1) return { t: 'entfernt' };
   if (o.t === 'voll' && felder === 1) return { t: 'voll' };
   if (o.t === 'voll' && felder === 2 && (o.grund === 'platz' || o.grund === 'zaehler')) return { t: 'voll', grund: o.grund };
   const zeitpunkt = (x: unknown): x is number => Number.isSafeInteger(x) && (x as number) >= 0;
