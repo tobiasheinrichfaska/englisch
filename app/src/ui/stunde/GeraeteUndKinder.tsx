@@ -87,7 +87,7 @@ function KindZeile({
           </option>
         ))}
       </select>
-      <button type="button" style={klein} aria-label={`${kind.name} aus der Stunde nehmen`} onClick={() => anfragen({ typ: 'kindWeg', kind: kind.id })}>
+      <button type="button" data-fokus-nie="" style={klein} aria-label={`${kind.name} aus der Stunde nehmen`} onClick={() => anfragen({ typ: 'kindWeg', kind: kind.id })}>
         ✕
       </button>
     </div>
@@ -146,7 +146,8 @@ export function GeraeteUndKinder({ abgewaehlt, onAbgewaehlt }: { abgewaehlt: Rea
         const getrennt = verbunden.find((v) => v.id === g.id)?.getrennt === true;
         const eingabe = neu[g.id] ?? '';
         return (
-          <div key={g.id} style={{ display: 'flex', flexDirection: 'column', gap: 8, borderTop: `1px solid ${FARBE.rand}`, paddingTop: 10 }}>
+          // Removing a child sends at once: the focus never moves on to the next child's ✕, it goes to this iPad's „Neues Kind“ field.
+          <div key={g.id} data-fokus-weiter={`input[aria-label="Neues Kind an ${g.name.replace(/["\\]/g, '')}"]`} style={{ display: 'flex', flexDirection: 'column', gap: 8, borderTop: `1px solid ${FARBE.rand}`, paddingTop: 10 }}>
             <label style={{ ...kastenFlaeche, justifyContent: 'flex-start', flexWrap: 'wrap', fontSize: 20 }}>
               <input
                 type="checkbox"
