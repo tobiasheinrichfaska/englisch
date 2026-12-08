@@ -1437,6 +1437,11 @@ async function uebungen(engine, pruefe) {
   const nachWeiter = await page.evaluate(() => `${document.activeElement?.tagName}|${(document.activeElement?.textContent ?? '').slice(0, 30)}`);
   pruefe('Fokus: „Weiter“ → „Erst wählen“ schickt den Fokus nicht auf „◀ Zurück“', nachWeiter !== 'BUTTON|◀ Zurück' && !nachWeiter.startsWith('BODY|'), `Fokus: ${nachWeiter}`);
   await fokusGenau('Fokus: „Weiter“ → „Erst wählen“ – der Fokus liegt auf der Runde (kein Knopf davor, keiner danach)', 'DIV|Gespräche');
+  // A story's step list only holds the steps so far: the hidden heading must not claim „von N“ (it would announce every line as the last card).
+  const geschichteUe = await ueberschriften(page);
+  pruefe('Gespräche, Schritt 2: die versteckte Überschrift der Ebene 2 sagt „Zeile 2“, nicht „Karte 2 von 2“',
+    geschichteUe.stufen.some((x, i) => x === 2 && geschichteUe.texte[i] === 'Zeile 2') && !geschichteUe.texte.some((t) => /^Karte \d+ von \d+$/.test(t)),
+    geschichteUe.texte.join(' | '));
   const textZeigen = page.getByRole('button', { name: 'Text zeigen', exact: true });
   for (let i = 0; i < 5 && (await textZeigen.count()) === 0; i += 1) await tippe(page.getByRole('button', { name: /^Weiter/ }));
   if ((await textZeigen.count()) > 0) {
