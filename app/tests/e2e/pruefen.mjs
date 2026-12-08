@@ -1225,6 +1225,17 @@ async function uebungen(engine, pruefe) {
     await wischeSeite({ x: 150, y: 1100 }, { x: 700, y: 1110 });
     pruefe('Preise: ein echtes Wischen auf freier Fläche wechselt die Seite', sicht && !(await hier()));
     await zurueck();
+
+    // Pinch-zoomed page (visualViewport.scale 2.5): the same drag pans the page, it does not switch the exercise.
+    await oeffne('Zahlen und Preise · Rechnen');
+    const skala = (w) => page.evaluate((v) => Object.defineProperty(window.visualViewport, 'scale', { value: v, configurable: true }), w);
+    await skala(2.5);
+    await wischeSeite({ x: 150, y: 1100 }, { x: 700, y: 1110 });
+    pruefe('Preise: auf herangezoomter Seite (Skala 2,5) wechselt ein Wischen die Seite nicht', await hier());
+    await skala(1);
+    await wischeSeite({ x: 150, y: 1100 }, { x: 700, y: 1110 });
+    pruefe('Preise: bei Skala 1 wechselt dasselbe Wischen die Seite', !(await hier()));
+    await zurueck();
   }
 
   await oeffne('Zahlen und Preise · Rechnen');

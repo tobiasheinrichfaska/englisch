@@ -18,6 +18,7 @@ import {
   zuGruppe,
   nachbar,
   wischen,
+  wischErlaubt,
   type Lage,
 } from '../../logic/navigation/ring';
 import {
@@ -517,7 +518,7 @@ function Wischflaeche({
       onTouchStart={(e) => {
         const p = e.touches[0];
         start.current =
-          e.touches.length === 1 && p && !eigeneGeste(e.target, e.currentTarget)
+          e.touches.length === 1 && p && wischErlaubt(window.visualViewport?.scale) && !eigeneGeste(e.target, e.currentTarget)
             ? { x: p.clientX, y: p.clientY, t: e.timeStamp }
             : null;
       }}
@@ -525,7 +526,8 @@ function Wischflaeche({
         const s = start.current;
         const p = e.changedTouches[0];
         start.current = null;
-        if (!s || !p) return;
+        // zoomed in by now (pinch slip): the drag panned the page, it is no swipe
+        if (!s || !p || !wischErlaubt(window.visualViewport?.scale)) return;
         const r = wischen(p.clientX - s.x, p.clientY - s.y, e.timeStamp - s.t);
         if (r !== 0) onWisch(r);
       }}
