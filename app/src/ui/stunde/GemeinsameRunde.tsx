@@ -281,7 +281,8 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
           </>
         ) : (
           <>
-            <h2 style={NUR_VORLESEN}>{`Karte ${u.karte + 1} von ${u.karten}`}</h2>
+            {/* A story grows with each choice: u.karten is the step count so far, not a total, so no „von M“ there. */}
+            <h2 style={NUR_VORLESEN}>{level?.art === 'geschichte' ? `Zeile ${u.karte + 1}` : `Karte ${u.karte + 1} von ${u.karten}`}</h2>
             <div
               role="status"
               style={{

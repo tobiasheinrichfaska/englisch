@@ -563,6 +563,7 @@
    Danach: Die Überschrift der Ebene 2 heißt „Karte 2 von 26“. **Nicht offensichtlich:** Es gibt je Seite genau eine Überschrift der Ebene 1 und eine Karten-Überschrift, keine alte „Karte 1 von 26“ daneben.
 3. Dasselbe in einer zweiten Übung, z. B. **Rechnen › Plus**.
    Danach: Die Überschrift der Ebene 1 heißt „Plus“, darunter „Karte 1 von …“ mit der Kartenzahl der Übung.
+   Danach, in **Sprechen › Gespräche** (Level 1, nach „Weiter“): Die Überschrift der Ebene 2 heißt „Zeile 2“, nie „Karte 2 von 2“. **Nicht offensichtlich:** Ein Gespräch wächst mit jeder Wahl, darum gibt es hier keine Gesamtzahl.
 4. Teil B, gemeinsame Runde: Auf dem Lehrer-iPad eine Aufgabe an das zweite iPad schicken; auf dem zweiten iPad mit dem Rotor „Überschriften“ durchstreichen.
    Danach: Auch hier eine Überschrift der Ebene 1 mit dem Namen der Übung und eine der Ebene 2 „Karte N von M“; nach „Weiter“ des Lehrers zählt N mit.
 

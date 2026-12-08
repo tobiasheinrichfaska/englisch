@@ -253,7 +253,8 @@ export function Runde({
   return (
     <div ref={wurzel} style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
       {kopf}
-      <h2 style={NUR_VORLESEN}>{`Karte ${index + 1} von ${schritte.length}`}</h2>
+      {/* A story grows with each choice: its step count so far is not a total, so no „von M“ there. */}
+      <h2 style={NUR_VORLESEN}>{geschichte ? `Zeile ${index + 1}` : `Karte ${index + 1} von ${schritte.length}`}</h2>
       {level.art === 'geschichte' && level.rollen && (
         <GespraechVerlauf schritte={schritte} bis={index} rollen={level.rollen} onWort={wort} />
       )}
