@@ -115,6 +115,15 @@ def test_persona_and_fact_lines_only_after_they_were_established():
                     assert re.search(noetig, davor, re.I), f"{name}: {[s for s, _ in weg]}: {klar(text)!r} needs {noetig!r}"
 
 
+def test_the_grandpa_dog_line_offering_a_visit_comes_only_after_a_visit_was_mentioned():
+    # B asks "Can I come too?" to the grandpa's dog: A must have said before that A visits the grandpa.
+    for weg in pfade("d6-weekend"):
+        ids = [s for s, _ in weg]
+        if "opa-hund" in ids and ids.index("opa-hund") + 1 < len(ids) and ids[ids.index("opa-hund") + 1] == "mitkommen":
+            davor = " ".join(klar(t) for _, t in weg[:ids.index("opa-hund")])
+            assert re.search(r"\bvisit my grandpa\b", davor), f"{ids}: nobody mentioned the visit"
+
+
 def test_no_line_contradicts_an_earlier_one_on_the_same_path():
     for name, marker, verboten in WIDERSPRUECHE:
         for weg in pfade(name):
