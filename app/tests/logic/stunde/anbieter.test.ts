@@ -76,6 +76,38 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+describe('removing an iPad (regression)', () => {
+  it('the host tells the iPad „entfernt“ before it closes the connection', () => {
+    const api = anbieter();
+    api.eroeffnen();
+    const drin = ipad(api);
+    drin.gesendet.length = 0;
+    api.geraetEntfernen('ipad-1');
+    expect(drin.gesendet).toEqual([verbindungText({ t: 'entfernt' })]);
+    expect(drin.zu.geschlossen).toBe(false);
+    vi.advanceTimersByTime(VOLL_SCHLIESSEN_MS);
+    expect(drin.zu.geschlossen).toBe(true);
+  });
+
+  it('an iPad told „entfernt“ forgets its place and shows why, without a rejoin', () => {
+    const api = anbieter();
+    let empfangen: (text: string) => void = () => undefined;
+    const zu = { geschlossen: false };
+    api.beitreten({
+      weg: 'Test',
+      gegenueber: undefined,
+      senden: () => true,
+      schliessen: () => void (zu.geschlossen = true),
+      beiNachricht: (f) => void (empfangen = f),
+      beiEnde: () => undefined,
+    });
+    angezeigt.length = 0;
+    empfangen(verbindungText({ t: 'entfernt' }));
+    expect(angezeigt).toContain('Das Lehrergerät hat dieses iPad aus der Stunde genommen.');
+    expect(zu.geschlossen).toBe(true);
+  });
+});
+
 describe('a full lesson (regression)', () => {
   it('the iPad too many gets no greeting but a „voll“ message, then its connection is closed', () => {
     const api = anbieter();
