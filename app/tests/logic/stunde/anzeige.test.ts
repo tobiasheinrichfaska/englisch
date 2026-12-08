@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ichTue, meldungZu, mitGeraet, naechster, phaseNach } from '../../../src/logic/stunde/anzeige';
+import { ichTue, meldungZu, mitGeraet, beitrittBesteht, naechster, phaseNach } from '../../../src/logic/stunde/anzeige';
 import {
   geraetDazu,
   kindNeu,
@@ -23,6 +23,13 @@ describe('anzeige', () => {
     expect(meldungZu('mp3', 'hi')).toBeUndefined();
     expect(meldungZu('fehlt', 'hi')).toBe('Für „hi“ fehlt die Aufnahme.');
     expect(meldungZu('fehler', 'hi')).toContain('Vorlesen hat nicht geklappt');
+  });
+
+  it('beitrittBesteht: after the lesson ended (ended entries, no kept place) the join page starts anew (regression)', () => {
+    expect(beitrittBesteht([{ getrennt: true }], undefined)).toBe(false);
+    expect(beitrittBesteht([], undefined)).toBe(false);
+    expect(beitrittBesteht([{ getrennt: true }], { name: 'iPad 1' })).toBe(true); // a kept place: „Wieder beitreten“
+    expect(beitrittBesteht([{ getrennt: false }], undefined)).toBe(true);
   });
 
   it('phaseNach: the camera of the join page closes once the iPad is back by itself (regression)', () => {

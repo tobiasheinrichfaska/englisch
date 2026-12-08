@@ -22,6 +22,13 @@ export const BEENDEN_SPERRE_MS = 800;
 export const phaseNach = <P extends string>(phase: P, inStunde: boolean): P | 'verbunden' =>
   inStunde && ['scannen', 'hoeren', 'fehler', 'antwort', 'warten', 'bereit'].includes(phase) ? 'verbunden' : phase;
 
+/**
+ * Is this iPad still part of a lesson, or on its way back into it? False after the host ended the lesson (its
+ * entries stay as `getrennt`, but the stored place is gone): there is nothing to rejoin, the join page starts anew.
+ */
+export const beitrittBesteht = (verbunden: readonly { readonly getrennt: boolean }[], ausweis: unknown): boolean =>
+  verbunden.some((v) => !v.getrennt) || ausweis !== undefined;
+
 /** „Mia (iPad 1)“ — a child with the device it sits at. */
 export function mitGeraet(stand: Stand, kind: Kind): string {
   const g = geraetVon(stand, kind.id);

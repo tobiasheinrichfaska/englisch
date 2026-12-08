@@ -11,7 +11,7 @@ import { MAX_BYTES } from '../../logic/ton/modem';
 import { anbieten, antworten, beschreibungLesen, beschreibungPacken, neueId, type Kanal } from '../../io/netz';
 import type { AppDaten } from '../../logic/uebungen/typen';
 import { ausgewaehlt } from '../../logic/stunde/stunde';
-import { phaseNach } from '../../logic/stunde/anzeige';
+import { beitrittBesteht, phaseNach } from '../../logic/stunde/anzeige';
 import { AmGeraet, GeraeteUndKinder } from '../stunde/GeraeteUndKinder';
 import { UebungFuerAlle } from '../stunde/UebungFuerAlle';
 import { useStunde, type Verbunden } from '../stunde/stunde';
@@ -433,7 +433,7 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
 function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
   const stunde = useStunde();
   const wieder = useWiederaufnahme();
-  const schonDabei = stunde.verbunden.length > 0;
+  const schonDabei = stunde.verbunden.length > 0 && beitrittBesteht(stunde.verbunden, stunde.ausweis);
   // The page came with a rejoin code — used once: back on this page later (the lesson went on) it is spent.
   const wiederCode = !schonDabei && eingeladen && platzCodeLesen(eingeladen) ? eingeladen : undefined;
   const [phase, setPhase] = useState<'bereit' | 'scannen' | 'hoeren' | 'warten' | 'wieder' | 'antwort' | 'verbunden' | 'fehler'>(
@@ -612,6 +612,12 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
     setPhase('verbunden');
     setFehler(undefined);
   }
+  // The lesson ended (or this iPad was sent away) and no place is kept: nothing to rejoin, so a fresh join page.
+  const frisch = phase === 'verbunden' && !stunde.sitzung && stunde.verbunden.length > 0 && !schonDabei;
+  if (frisch) setPhase('scannen');
+  useEffect(() => {
+    if (frisch) laeuft.current = false;
+  }, [frisch]);
   const name = stunde.sitzung?.rolle === 'geraet' ? stunde.sitzung.name : undefined;
   // Joined before, now out of the lesson (connection ended): scan again — the host gives the old place back.
   const getrennt = phase === 'verbunden' && !stunde.sitzung;
@@ -633,6 +639,11 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
         <p role="status" style={{ margin: 0, fontSize: 20 }}>
           Dieses iPad war „{stunde.ausweis.name}“ in der Stunde: Nach dem Beitreten hat es wieder diesen Namen, und seine Kinder sitzen
           wieder hier.
+        </p>
+      )}
+      {['bereit', 'scannen', 'fehler'].includes(phase) && !schonDabei && stunde.meldung && (
+        <p role="status" style={{ margin: 0, fontSize: 20 }}>
+          {stunde.meldung}
         </p>
       )}
       {phase === 'bereit' && (
