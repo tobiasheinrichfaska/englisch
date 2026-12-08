@@ -46,3 +46,11 @@ describe('Name fields switch autocorrect and spell check off', () => {
     expect(felder).toBe(3);
   });
 });
+
+describe('Double-tap zoom is off for the whole page', () => {
+  it('main.tsx sets touch-action: manipulation on html and body through the CSSOM', () => {
+    const text = readFileSync(new URL('../../src/main.tsx', import.meta.url), 'utf8');
+    expect(text).toMatch(/document\.documentElement\.style\.touchAction\s*=\s*'manipulation'/);
+    expect(text).toMatch(/document\.body\.style\.touchAction\s*=\s*'manipulation'/);
+  });
+});

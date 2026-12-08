@@ -14,6 +14,11 @@ document.body.style.margin = '0';
 // No pull-to-refresh (Chrome on Android, Safari): a reload would end the lesson across the devices.
 document.documentElement.style.overscrollBehavior = 'none';
 document.body.style.overscrollBehavior = 'none';
+// No double-tap zoom on iPad Safari (a quick second tap on a button or text would zoom the page and shift the
+// layout); pinch zoom stays allowed. touch-action is not inherited, but the browser intersects it along the
+// ancestors, so the root and body rules cover every element; the wheel and the coin drag set 'none' themselves.
+document.documentElement.style.touchAction = 'manipulation';
+document.body.style.touchAction = 'manipulation';
 
 // A reload keeps the history entry of the page that was open, but the app boots at the wheel: without this the
 // first system back would do nothing on screen and only the second would leave the app.
