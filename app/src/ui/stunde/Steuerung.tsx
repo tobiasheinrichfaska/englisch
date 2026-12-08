@@ -1,5 +1,6 @@
 import { mitGeraet } from '../../logic/stunde/anzeige';
 import { naechsteReihe, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
+import { FOKUS_ZEILE } from '../fokusRettung';
 import { FARBE, kopfknopf } from '../uebungen/stil';
 import { LeserWahl } from './LeserWahl';
 import { useStunde } from './stunde';
@@ -35,7 +36,7 @@ export function Steuerung({ stand, u }: { stand: Stand; u: LaufendeUebung }) {
           <h3 style={{ margin: 0, fontSize: 18 }}>Reihenfolge ab der nächsten Karte</h3>
           <ol data-testid="reihe" style={{ margin: 0, paddingLeft: 24, display: 'flex', flexDirection: 'column', gap: 4 }}>
             {reihe.map((k, i) => (
-              <li key={k.id} style={{ fontSize: 18 }}>
+              <li key={k.id} {...{ [FOKUS_ZEILE]: '' }} style={{ fontSize: 18 }}>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
                   {mitGeraet(stand, k)}
                   <button type="button" style={{ ...kopfknopf, opacity: i === 0 ? 0.4 : 1 }} disabled={i === 0} aria-label={`${k.name} früher`} onClick={() => schieben(i, -1)}>

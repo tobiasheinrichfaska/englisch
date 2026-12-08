@@ -29,6 +29,13 @@ export function bereichFokussieren(bereich: HTMLElement) {
  */
 export const FOKUS_WEITER = 'data-fokus-weiter';
 
+/**
+ * Attribute of a row whose controls belong to one thing that moves (a child's ↑/↓ in the order list): when the
+ * pressed control turns disabled (the child reached the end), the focus goes to the usable control of the same row,
+ * never to another row's control that woke up at the same time.
+ */
+export const FOKUS_ZEILE = 'data-fokus-zeile';
+
 const STEUERUNG = 'button, [role="button"], summary';
 
 interface Beobachtung {
@@ -102,6 +109,12 @@ function steuerungen(wurzel: ParentNode) {
  *  5. else undefined: the area takes it.
  */
 function nachbarVon(b: Beobachtung, bereich: HTMLElement | undefined): HTMLElement | undefined {
+  const zeile = b.kette.find((e) => e.hasAttribute(FOKUS_ZEILE));
+  if (zeile?.isConnected) {
+    const eigene = steuerungen(zeile);
+    const i = eigene.findIndex((e) => !gesperrt(e) && !e.hasAttribute(FOKUS_NIE));
+    if (i >= 0) return eigene[i];
+  }
   const jetzt = steuerungen(bereich ?? document);
   const neu = neuFreigegeben(
     jetzt.map((e) => b.danach.get(e)),

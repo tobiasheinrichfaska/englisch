@@ -198,7 +198,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
     <main
       ref={wurzel}
       onKeyDownCapture={ohneTastenwiederholung}
-      style={{ position: 'fixed', inset: 0, overflowY: 'auto', background: '#fff', color: FARBE.text, fontFamily: 'system-ui, sans-serif', padding: `16px 16px ${mitFuss ? 0 : unterRand(16)}`, boxSizing: 'border-box' }}
+      style={{ position: 'fixed', inset: 0, overflowY: 'auto', touchAction: 'manipulation', background: '#fff', color: FARBE.text, fontFamily: 'system-ui, sans-serif', padding: `16px 16px ${mitFuss ? 0 : unterRand(16)}`, boxSizing: 'border-box' }}
     >
       <div style={{ maxWidth: 820, margin: '0 auto', minHeight: '100%', display: 'flex', flexDirection: 'column', gap: 18 }}>
         {/* Heading structure for the heading rotor, as on the single-device pages: h1 = the exercise, h2 = the card. */}
