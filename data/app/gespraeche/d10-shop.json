@@ -88,8 +88,7 @@
           "text": "Here=Hier you=du are.=bist. Thank=Danke you!=dir!"
         },
         {
-          "text": "Sorry?=Wie_bitte? Slowly,=Langsam, please.=bitte.",
-          "ziel": "a5"
+          "text": "Okay.=Okay. Thank=Danke you!=dir!"
         }
       ]
     },
@@ -130,20 +129,6 @@
         },
         {
           "text": "Thank=Danke you.=dir. Bye!=Tschüss!"
-        }
-      ]
-    },
-    {
-      "id": "a5",
-      "rolle": "A",
-      "optionen": [
-        {
-          "text": "Okay.=Okay. Please=Bitte pay=bezahle here.=hier.",
-          "ziel": "b8"
-        },
-        {
-          "text": "Sorry.=Entschuldigung. Money,=Geld, please.=bitte.",
-          "ziel": "b8"
         }
       ]
     },
@@ -198,18 +183,6 @@
         },
         {
           "text": "Okay.=Okay. Bye!=Tschüss!"
-        }
-      ]
-    },
-    {
-      "id": "b8",
-      "rolle": "B",
-      "optionen": [
-        {
-          "text": "Here=Hier you=du are.=bist. Thank=Danke you!=dir!"
-        },
-        {
-          "text": "Okay.=Okay. Thank=Danke you!=dir!"
         }
       ]
     }

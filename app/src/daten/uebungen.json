@@ -109553,25 +109553,24 @@
             "zeile": {
              "tokens": [
               {
-               "en": "Sorry?",
-               "de": "Wie bitte?",
-               "wort": "Sorry"
+               "en": "Okay.",
+               "de": "Okay.",
+               "wort": "Okay"
               },
               {
-               "en": "Slowly,",
-               "de": "Langsam,",
-               "wort": "Slowly"
+               "en": "Thank",
+               "de": "Danke",
+               "wort": "Thank"
               },
               {
-               "en": "please.",
-               "de": "bitte.",
-               "wort": "please"
+               "en": "you!",
+               "de": "dir!",
+               "wort": "you"
               }
              ],
-             "sprechen": "Sorry? Slowly, please."
+             "sprechen": "Okay. Thank you!"
             },
-            "ziel": "a5",
-            "bild": "🙇 🐢 🙏"
+            "bild": "👍 🙏"
            }
           ]
          }
@@ -109771,68 +109770,6 @@
              "sprechen": "Thank you. Bye!"
             },
             "bild": "🙏 👋"
-           }
-          ]
-         }
-        },
-        {
-         "id": "a5",
-         "rolle": "A",
-         "karten": [],
-         "wahl": {
-          "optionen": [
-           {
-            "zeile": {
-             "tokens": [
-              {
-               "en": "Okay.",
-               "de": "Okay.",
-               "wort": "Okay"
-              },
-              {
-               "en": "Please",
-               "de": "Bitte",
-               "wort": "Please"
-              },
-              {
-               "en": "pay",
-               "de": "bezahle",
-               "wort": "pay"
-              },
-              {
-               "en": "here.",
-               "de": "hier.",
-               "wort": "here"
-              }
-             ],
-             "sprechen": "Okay. Please pay here."
-            },
-            "ziel": "b8",
-            "bild": "👍 🙏 💳"
-           },
-           {
-            "zeile": {
-             "tokens": [
-              {
-               "en": "Sorry.",
-               "de": "Entschuldigung.",
-               "wort": "Sorry"
-              },
-              {
-               "en": "Money,",
-               "de": "Geld,",
-               "wort": "Money"
-              },
-              {
-               "en": "please.",
-               "de": "bitte.",
-               "wort": "please"
-              }
-             ],
-             "sprechen": "Sorry. Money, please."
-            },
-            "ziel": "b8",
-            "bild": "🙇 💰 🙏"
            }
           ]
          }
@@ -110104,71 +110041,6 @@
              "sprechen": "Okay. Bye!"
             },
             "bild": "👍 👋"
-           }
-          ]
-         }
-        },
-        {
-         "id": "b8",
-         "rolle": "B",
-         "karten": [],
-         "wahl": {
-          "optionen": [
-           {
-            "zeile": {
-             "tokens": [
-              {
-               "en": "Here",
-               "de": "Hier",
-               "wort": "Here"
-              },
-              {
-               "en": "you",
-               "de": "du",
-               "wort": "you"
-              },
-              {
-               "en": "are.",
-               "de": "bist.",
-               "wort": "are"
-              },
-              {
-               "en": "Thank",
-               "de": "Danke",
-               "wort": "Thank"
-              },
-              {
-               "en": "you!",
-               "de": "dir!",
-               "wort": "you"
-              }
-             ],
-             "sprechen": "Here you are. Thank you!"
-            },
-            "bild": "🤲 🙏"
-           },
-           {
-            "zeile": {
-             "tokens": [
-              {
-               "en": "Okay.",
-               "de": "Okay.",
-               "wort": "Okay"
-              },
-              {
-               "en": "Thank",
-               "de": "Danke",
-               "wort": "Thank"
-              },
-              {
-               "en": "you!",
-               "de": "dir!",
-               "wort": "you"
-              }
-             ],
-             "sprechen": "Okay. Thank you!"
-            },
-            "bild": "👍 🙏"
            }
           ]
          }
