@@ -2303,6 +2303,21 @@ async function wiederverbinden(gastgeber, ipad1, ipad2, pruefe) {
     pruefe('Tippen auf das Gerät nach dem Tippen eines Namens: der Name gilt und das Gerät hat den Fokus (kein zweites Tippen nötig)',
       nachTipp.tag === 'SELECT' && nachTipp.label === 'Gerät von Kurt', JSON.stringify(nachTipp));
     await gastgeber.keyboard.press('Escape');
+    // Moving a child to another iPad or to "kein Gerät" moves its row to another container: focus stays on its select.
+    const geraetKurt = gastgeber.getByLabel('Gerät von Kurt', { exact: true });
+    for (const [ziel, text] of [['ipad-1', 'anderes iPad'], ['', 'kein Gerät'], ['ipad-2', 'zurück ans iPad']]) {
+      await geraetKurt.selectOption(ziel);
+      await gastgeber.waitForTimeout(300);
+      const f = await fokus();
+      pruefe(`Kind auf ${text} gesetzt: der Fokus bleibt auf dem Gerät-Feld des Kindes`, f.tag === 'SELECT' && f.label === 'Gerät von Kurt', JSON.stringify(f));
+    }
+    // A name with a trailing space is stored without it: the field shows the stored name and keeps focus.
+    const kurtFeld = gastgeber.getByLabel('Name von Kurt', { exact: true });
+    await kurtFeld.fill('Kurt ');
+    await kurtFeld.press('Enter');
+    await gastgeber.waitForTimeout(300);
+    pruefe('Name mit Leerzeichen am Ende: das Feld zeigt den gespeicherten Namen und behält den Fokus',
+      (await kurtFeld.inputValue()) === 'Kurt' && (await fokus()).label === 'Name von Kurt');
     // The name changes from elsewhere (an iPad swaps it): the field shows it and a blur sends nothing back.
     await ipad2.getByRole('button', { name: 'Schreiben · Lesen' }).click();
     await ipad2.getByRole('button', { name: 'Namen ändern' }).click();
