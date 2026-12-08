@@ -2744,6 +2744,18 @@ async function neuLaden(gastgeber, ipad1, ipad2, pruefe) {
   await gastgeber.getByRole('button', { name: 'Ja, Stunde beenden' }).click();
   await ipad1.getByText('Das Lehrergerät hat die Stunde beendet.').waitFor({ timeout: 5000 });
   await gastgeber.getByRole('button', { name: 'Einladen (Lehrergerät)' }).waitFor({ timeout: 5000 });
+  // The lesson is over and no place is kept: the join page (here still open, then again from the wheel, no reload)
+  // is a fresh one — no „Wieder beitreten“, no hint at a rejoin code that does not exist any more.
+  const frischBeitreten = async () =>
+    (await ipad1.getByText(/wieder aufnehmen/).count()) === 0 && (await ipad1.getByRole('button', { name: 'Wieder beitreten' }).count()) === 0;
+  const geoffnet = await frischBeitreten();
+  await ipad1.getByRole('button', { name: '← Zurück zum Rad' }).click();
+  const nabeEnde = await ipad1.getByRole('button', { name: 'Per QR aufnehmen' }).boundingBox();
+  await ipad1.mouse.click(nabeEnde.x + nabeEnde.width / 2, nabeEnde.y + nabeEnde.height / 2);
+  await ipad1.getByRole('button', { name: 'Beitreten (iPad)' }).click();
+  await ipad1.waitForTimeout(500);
+  pruefe('Nach „Stunde beenden“: die Beitreten-Seite des iPads ist neu – kein „Wieder beitreten“, kein „wieder aufnehmen“',
+    geoffnet && (await frischBeitreten()));
   await ipad1.goto(NETZ_SEITE);
   await gastgeber.reload();
   await gastgeber.waitForTimeout(500);
