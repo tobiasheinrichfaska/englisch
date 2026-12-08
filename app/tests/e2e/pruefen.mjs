@@ -1150,9 +1150,10 @@ async function uebungen(engine, pruefe) {
     const cdp = await context.newCDPSession(page);
     const beruehre = async (art, x, y) =>
       cdp.send('Input.dispatchTouchEvent', { type: art, touchPoints: art === 'touchEnd' ? [] : [{ x, y }] });
-    const wisch = async (von, nach) => {
+    const wisch = async (von, nach, vorEnde) => {
       await beruehre('touchStart', von.x, von.y);
       for (let i = 1; i <= 8; i += 1) await beruehre('touchMove', von.x + ((nach.x - von.x) * i) / 8, von.y + ((nach.y - von.y) * i) / 8);
+      await vorEnde?.(); // runs between the last move and the lift
       await beruehre('touchEnd', nach.x, nach.y);
       await page.waitForTimeout(500);
     };
@@ -1232,6 +1233,10 @@ async function uebungen(engine, pruefe) {
     await skala(2.5);
     await wischeSeite({ x: 150, y: 1100 }, { x: 700, y: 1110 });
     pruefe('Preise: auf herangezoomter Seite (Skala 2,5) wechselt ein Wischen die Seite nicht', await hier());
+    await skala(1);
+    // Zoomed only after the drag began (pinch slip): the lift must not count as a swipe either.
+    await wischeSeite({ x: 150, y: 1100 }, { x: 700, y: 1110 }, () => skala(2.5));
+    pruefe('Preise: wird erst während des Wischens herangezoomt (Skala 2,5 vor dem Loslassen), wechselt es die Seite nicht', await hier());
     await skala(1);
     await wischeSeite({ x: 150, y: 1100 }, { x: 700, y: 1110 });
     pruefe('Preise: bei Skala 1 wechselt dasselbe Wischen die Seite', !(await hier()));
