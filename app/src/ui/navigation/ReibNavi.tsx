@@ -244,6 +244,7 @@ export function ReibNavi({
                   style={{
                     height: '100%',
                     overflowY: ganz ? 'hidden' : 'auto',
+                    touchAction: 'manipulation',
                     WebkitOverflowScrolling: 'touch',
                   }}
                 >

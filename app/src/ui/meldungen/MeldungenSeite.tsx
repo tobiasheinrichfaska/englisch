@@ -31,6 +31,8 @@ export function MeldungenSeite({ onZurueck }: { onZurueck: () => void }) {
         position: 'fixed',
         inset: 0,
         overflowY: 'auto',
+        // A scroll container has its own touch behaviour: the root's 'manipulation' does not reach inside it.
+        touchAction: 'manipulation',
         background: '#fff',
         color: FARBE.text,
         fontFamily: 'system-ui, sans-serif',

@@ -382,7 +382,33 @@ const fokusNichtAufSeite = async (pruefe, titel, page) => {
   const aktiv = await page.evaluate(() => `${document.activeElement?.tagName}|${document.activeElement?.textContent?.slice(0, 40) ?? ''}`);
   pruefe(titel, !aktiv.startsWith('BODY|') && !aktiv.startsWith('HTML|'), `Fokus: ${aktiv}`);
 };
+/**
+ * Double-tap zoom (#131): touch-action is intersected only up to the nearest scroll container, so html and body do
+ * not reach what a full-page scroller (overflow auto/scroll) holds. Walks every element of `wurzel` up to its nearest
+ * scroller and lists those whose scroller, or any element on the way, lacks 'manipulation' or says 'none'.
+ */
+const ohneDoppeltipp = (page, wurzel) =>
+  page.evaluate((w) => {
+    // A text field that scrolls its own text is no page scroller: the chain goes on to the page's container.
+    const scroll = (e) => !/^(TEXTAREA|INPUT|SELECT)$/.test(e.tagName) && /^(auto|scroll)$/.test(getComputedStyle(e).overflowY);
+    const fehl = new Set();
+    for (const e of (document.querySelector(w ?? 'body') ?? document.body).querySelectorAll('*')) {
+      if (e.getClientRects().length === 0 || e.closest('svg, canvas')) continue;
+      const kette = [];
+      let s = null;
+      for (let x = e; x && x !== document.documentElement; x = x.parentElement) {
+        kette.push(x);
+        if (scroll(x)) { s = x; break; }
+      }
+      if (!s) continue;
+      const werte = kette.map((x) => getComputedStyle(x).touchAction);
+      if (getComputedStyle(s).touchAction !== 'manipulation' || werte.includes('none')) fehl.add(`${s.tagName}${s.getAttribute('data-seitenscroll') !== null ? '[seitenscroll]' : ''} ${s.getAttribute('aria-label') ?? s.textContent.slice(0, 20)}: ${werte.join(',')}`);
+    }
+    return [...fehl];
+  }, wurzel ?? null);
 const bedienbar = async (pruefe, titel, page, wurzel) => {
+  const taFehl = await ohneDoppeltipp(page, wurzel);
+  pruefe(`${titel} – Doppeltipp-Zoom aus bis zum Scroll-Container`, taFehl.length === 0, taFehl.join(' | '));
   const mess = await zuKlein(page, wurzel);
   pruefe(titel, mess.length === 0, mess.join(' | '));
   const ohneText = await nameOhneText(page, wurzel);
@@ -2383,6 +2409,10 @@ async function wiederverbinden(gastgeber, ipad1, ipad2, pruefe) {
   const gemerkt = await ipad1.getByRole('button', { name: 'Wieder beitreten' }).waitFor({ timeout: 20000 }).then(() => true, () => false);
   pruefe('Lehrergerät neu geladen: iPad 1 versucht es von selbst, sagt dann „Wieder beitreten“', versucht && gemerkt, `${Math.round((Date.now() - beginn) / 1000)} s`);
   await ipad2.getByRole('heading', { name: 'Wieder in die Stunde?' }).waitFor({ timeout: 10000 });
+  {
+    const taFehl = await ohneDoppeltipp(ipad2);
+    pruefe('„Wieder in die Stunde?“: Doppeltipp-Zoom aus bis zum Scroll-Container', taFehl.length === 0, taFehl.join(' | '));
+  }
   const schritte = await ipad2.getByRole('button', { name: 'Code scannen' }).waitFor({ timeout: 15000 }).then(() => true, () => false);
   pruefe('… iPad 2: „Wieder in die Stunde?“ mit „Code scannen“ und dem Hinweis auf „iPad 2 wieder aufnehmen“',
     schritte && (await ipad2.getByText('„iPad 2 wieder aufnehmen“', { exact: false }).count()) > 0);
@@ -2506,6 +2536,23 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
   await ipad1.getByText('Du bist dran, Mia!').waitFor({ timeout: 5000 });
   const reihe = async () => (await gastgeber.getByTestId('reihe').textContent()) ?? '';
   const vorher = await reihe();
+  {
+    // Keyboard: a button that turns disabled (the child reached an end of the list) hands the focus to the SAME
+    // child's other arrow, never to another child's arrow that woke up at the same time. The order is restored.
+    const eigener = (name) => gastgeber.evaluate((n) => (document.activeElement?.getAttribute('aria-label') ?? '').startsWith(`${n} `), name);
+    const schritt = async (name, richtung, erwartet) => {
+      const k = gastgeber.getByRole('button', { name: `${name} ${richtung}`, exact: true });
+      await k.focus();
+      await gastgeber.keyboard.press('Enter');
+      await gastgeber.getByTestId('reihe').filter({ hasText: erwartet }).waitFor({ timeout: 5000 });
+      await gastgeber.waitForTimeout(250);
+      pruefe(`Reihenfolge mit Tastatur: „${name} ${richtung}“ – der Fokus bleibt bei ${name}`, await eigener(name), await gastgeber.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.tagName));
+    };
+    await schritt('Ben', 'später', /^Tom.*Lea.*Mia.*Ben/);
+    await schritt('Ben', 'früher', /^Tom.*Lea.*Ben.*Mia/);
+    await schritt('Lea', 'früher', /^Lea.*Tom.*Ben.*Mia/);
+    await schritt('Lea', 'später', /^Tom.*Lea.*Ben.*Mia/);
+  }
   await gastgeber.getByRole('button', { name: 'Ben früher', exact: true }).click();
   await gastgeber.getByTestId('reihe').filter({ hasText: /Tom.*Ben.*Lea/ }).waitFor({ timeout: 5000 });
   await gastgeber.getByRole('button', { name: 'Ben früher', exact: true }).click();

@@ -16,7 +16,7 @@ document.documentElement.style.overscrollBehavior = 'none';
 document.body.style.overscrollBehavior = 'none';
 // No double-tap zoom on iPad Safari (a quick second tap on a button or text would zoom the page and shift the
 // layout); pinch zoom stays allowed. touch-action is not inherited, but the browser intersects it along the
-// ancestors, so the root and body rules cover every element; the wheel and the coin drag set 'none' themselves.
+// ancestors up to the nearest scroll container, so every full-page scroller sets it itself; the wheel and the coin drag set 'none' themselves.
 document.documentElement.style.touchAction = 'manipulation';
 document.body.style.touchAction = 'manipulation';
 
