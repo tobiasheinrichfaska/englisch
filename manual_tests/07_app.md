@@ -499,8 +499,8 @@
    Danach: Nach dem Vorwärts bleiben die Räder sichtbar, die Übung öffnet sich nicht. Das nächste Zurück verlässt die App (die Seite davor erscheint) — es gibt kein „totes“ Zurück, bei dem nichts passiert.
 3. Eine Übung öffnen und die Seite neu laden (Neuladen-Knopf in der Safari-Adressleiste).
    Danach: Die Räder erscheinen. Ein einziges Zurück verlässt die App.
-4. Das Rad „Per QR aufnehmen“ öffnen und mit dem Wisch zurück schließen.
-   Danach: Die Räder erscheinen.
+4. Das Rad „Per QR aufnehmen“ öffnen und mit dem Wisch zurück schließen; ebenso „⚑ Gemeldete Aussprachen“ (Meldungen).
+   Danach: Die Räder erscheinen (nach den Meldungen die Seite „Zurück zum Rad“ darunter). Mit VoiceOver: Nach der Netz-Seite liegt der Fokus wie nach einer Übung auf „Navigation“, nach den Meldungen auf dem Hauptbereich, jeweils so wie nach dem Knopf „Zurück“ der Seite, nie auf der Seite selbst.
 5. Den Einladungslink öffnen; die Seite „Beitreten“ erscheint. Dreimal hintereinander neu laden, dann einmal Zurück wischen.
    Danach: Nach jedem Neuladen erscheint wieder die Beitreten-Seite. Ein Zurück schließt sie (Räder); nach dem Neuladen waren nicht mehrere Zurück nötig.
 6. Noch einmal Zurück wischen.
@@ -567,3 +567,23 @@
    Danach: Auch hier eine Überschrift der Ebene 1 mit dem Namen der Übung und eine der Ebene 2 „Karte N von M“; nach „Weiter“ des Lehrers zählt N mit.
 
 **Ergebnis:** Der Rotor findet auf jeder Seite einen Namen der Übung und die Nummer der Karte; sichtbar ändert sich nichts.
+
+## MT-NM: Was VoiceOver und Sprachsteuerung vorlesen (Namen der Bedienelemente)
+
+**Voraussetzungen:** Ein echtes iPad mit eingeschaltetem VoiceOver (Einstellungen › Bedienungshilfen); für Schritt 6 zusätzlich Sprachsteuerung. Namen sind eingetragen (MT-21).
+
+**Schritte:**
+1. Eine Übung mit verdeckten Wörtern öffnen (z. B. **Wortschatz**, Wörter in drei Schritten) und mit Wischen auf ein verdecktes Wort gehen.
+   Danach: VoiceOver liest „verdeckt: <Deutsch> – antippen zum Aufdecken“; bei zwei Wörtern mit gleicher deutscher Bedeutung zusätzlich „n von m“. Nach dem Doppeltippen liest es das englische Wort, und der Knopf „Deutsch? zu <Wort> aufdecken“ ist erreichbar.
+2. Ein Gespräch öffnen und durch die Sprechblasen wischen.
+   Danach: Jede Blase beginnt mit „Zeile N, Rolle A“ bzw. „Zeile N, Rolle B“ und dann dem Satz.
+3. In einer Übung mit mehrzeiligen Karten (z. B. Zeitformen oder Sätze) wischen.
+   Danach: Jede Karte ist eine Gruppe, genannt „Satz N“ oder nach ihrer Zeilenbeschriftung; VoiceOver liest erst den Gruppennamen, dann die Zeilen.
+4. Die Level-Knöpfe einer Übung durchwischen, auch ein bereits geschafftes Level.
+   Danach: „Level N: …“; bei einem begonnenen oder geschafften Level „Level N – neu anfangen“.
+5. In einem Gespräch die Antwortkarten durchwischen.
+   Danach: „Antwort A“, „Antwort B“, „Antwort C“ (nicht nur „A“ oder das Bild).
+6. Mit Sprachsteuerung „Tippe Level 2“ und „Tippe Antwort B“ sagen.
+   Danach: Der jeweilige Knopf wird angetippt.
+
+**Ergebnis:** Alle Bedienelemente haben einen verständlichen Namen mit Nummer bzw. Rolle; sichtbar ändert sich nichts.
