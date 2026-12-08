@@ -67,6 +67,21 @@ def test_help_conversation_answers_sorry_slowly_with_an_offer_not_a_greeting():
         assert "help=helfen you?" in opt["text"], opt["text"]
 
 
+def test_only_the_help_conversation_asks_to_speak_slowly():
+    # "Sorry? Slowly, please." needs a line worth repeating and an answer that repeats it; only d9-help is built for it.
+    for datei in sorted(ORDNER.glob("*.json")):
+        if datei.stem == "d9-help":
+            continue
+        assert "Slowly" not in datei.read_text(encoding="utf-8"), datei.stem
+
+
+def test_every_step_of_every_conversation_is_reachable():
+    for datei in sorted(ORDNER.glob("*.json")):
+        daten = json.loads(datei.read_text(encoding="utf-8"))
+        ziele = {o["ziel"] for s in daten["schritte"] for o in s["optionen"] if "ziel" in o} | {daten["start"]}
+        assert {s["id"] for s in daten["schritte"]} - ziele == set(), datei.stem
+
+
 def klar(text):
     """The spoken text of an option without its glosses ('word=Wort' becomes 'word')."""
     return re.sub(r"=\S+", "", text)
@@ -114,7 +129,6 @@ def test_no_line_contradicts_an_earlier_one_on_the_same_path():
 THEMENWOERTER = set("football ball play cinema zoo park pizza ice_cream cake homework school library station "
                     "swimming_pool tomorrow money".split())
 NEUE_THEMEN = {
-    ("d10-shop", "a5", "money"),
     ("d10-shop", "b1", "pizza"),
     ("d2-likes", "bored", "ice_cream"),
     ("d2-likes", "fussball", "play"),
