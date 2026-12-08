@@ -98,6 +98,8 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
   cannot be read (no DecompressionStream); everything else works from 15.4.
 - Publishing deletes nothing: files of older versions stay in the storage until removed by hand.
 - A publication replaces the page of an open lesson at the next reload.
+- A second browser tab on the same host device restores the stored lesson as a second host (both tabs write
+  `englisch-stunde-gastgeber`); the iPad side has the `imBild` guard in `io/wiederaufnahme.ts`, the host has none.
 - The branch protection forces pull requests with green checks, it cannot tell who clicks merge.
 - `docs/data-model.html` and `docs/` in general are missing.
 - The hosting must send `Permissions-Policy: camera=(self), microphone=(self)` for camera and microphone.

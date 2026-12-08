@@ -2708,6 +2708,17 @@ async function neuLaden(gastgeber, ipad1, ipad2, pruefe) {
     && (await gastgeber.getByLabel('Gerät von Mia', { exact: true }).inputValue()) === 'ipad-1'
     && (await gastgeber.getByText(/iPad 3/).count()) === 0);
 
+  // The question „Stunde beenden?“ by keyboard: focus lands on „Nein“, the question is announced, „Nein“ returns focus.
+  const aktivName = () => gastgeber.evaluate(() => `${document.activeElement?.tagName}|${(document.activeElement?.textContent ?? '').trim()}`);
+  await gastgeber.getByRole('button', { name: 'Stunde beenden' }).focus();
+  await gastgeber.keyboard.press('Enter');
+  await gastgeber.getByRole('button', { name: 'Nein', exact: true }).waitFor({ timeout: 3000 });
+  pruefe('„Stunde beenden“ per Tastatur: Fokus liegt auf „Nein“', (await aktivName()) === 'BUTTON|Nein', await aktivName());
+  pruefe('„Stunde beenden“: die Rückfrage wird angesagt (role=alert)',
+    (await gastgeber.getByRole('alert').filter({ hasText: 'Die Stunde auf allen Geräten beenden?' }).count()) === 1);
+  await gastgeber.keyboard.press('Enter');
+  await gastgeber.getByRole('button', { name: 'Stunde beenden' }).waitFor({ timeout: 3000 });
+  pruefe('„Nein“ gibt den Fokus an „Stunde beenden“ zurück', (await aktivName()) === 'BUTTON|Stunde beenden', await aktivName());
   await gastgeber.getByRole('button', { name: 'Stunde beenden' }).click();
   await gastgeber.getByRole('button', { name: 'Ja, Stunde beenden' }).click();
   await ipad1.getByText('Das Lehrergerät hat die Stunde beendet.').waitFor({ timeout: 5000 });
