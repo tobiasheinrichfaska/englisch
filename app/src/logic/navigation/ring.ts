@@ -169,6 +169,14 @@ export function wischen(dx: number, dy: number, ms: number): -1 | 0 | 1 {
   return dx < 0 ? 1 : -1;
 }
 
+/**
+ * Whether a swipe may switch pages: only on an unzoomed page. Pinch zoom stays on purpose, and a one-finger drag
+ * on a zoomed page pans it. `skala` is `visualViewport.scale` (undefined where the browser has none).
+ */
+export function wischErlaubt(skala: number | undefined): boolean {
+  return skala === undefined || skala <= 1.01;
+}
+
 /** The page beside `seite` in its area, or none at the area's end (no wrap around). */
 export function nachbar(bereich: Knoten, seite: Knoten, richtung: -1 | 1): Knoten | undefined {
   const seiten = bereich.kinder ?? [];

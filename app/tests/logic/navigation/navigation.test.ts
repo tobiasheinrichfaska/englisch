@@ -45,6 +45,7 @@ import {
   zuGruppe,
   nachbar,
   wischen,
+  wischErlaubt,
   type Lage,
 } from '../../../src/logic/navigation/ring';
 
@@ -387,6 +388,13 @@ describe('Reibräder', () => {
 });
 
 describe('swiping between the pages of an area', () => {
+  it('a swipe counts only on an unzoomed page', () => {
+    expect(wischErlaubt(undefined)).toBe(true);
+    expect(wischErlaubt(1)).toBe(true);
+    expect(wischErlaubt(1.01)).toBe(true);
+    expect(wischErlaubt(1.02)).toBe(false);
+    expect(wischErlaubt(2.5)).toBe(false);
+  });
   it('a quick sideways swipe goes on; short, slow or up/down ones do not', () => {
     expect(wischen(-120, 10, 250)).toBe(1);
     expect(wischen(120, -20, 250)).toBe(-1);
