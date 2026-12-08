@@ -96857,14 +96857,29 @@
                "wort": "dogs"
               },
               {
-               "en": "My",
-               "de": "Mein",
-               "wort": "My"
+               "en": "I",
+               "de": "Ich",
+               "wort": "I"
               },
               {
-               "en": "grandpa",
-               "de": "Opa",
+               "en": "visit",
+               "de": "besuche",
+               "wort": "visit"
+              },
+              {
+               "en": "my",
+               "de": "meinen",
+               "wort": "my"
+              },
+              {
+               "en": "grandpa.",
+               "de": "Opa.",
                "wort": "grandpa"
+              },
+              {
+               "en": "He",
+               "de": "Er",
+               "wort": "He"
               },
               {
                "en": "has",
@@ -96882,7 +96897,7 @@
                "wort": "dog"
               }
              ],
-             "sprechen": "I like dogs. My grandpa has a dog."
+             "sprechen": "I like dogs. I visit my grandpa. He has a dog."
             },
             "ziel": "opa-hund",
             "bild": "🐶 👴"

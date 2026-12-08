@@ -145,7 +145,7 @@
       "id": "mag",
       "rolle": "A",
       "optionen": [
-        { "text": "I=Ich like=mag dogs.=Hunde. My=Mein grandpa=Opa has=hat a=einen dog.=Hund.", "ziel": "opa-hund" },
+        { "text": "I=Ich like=mag dogs.=Hunde. I=Ich visit=besuche my=meinen grandpa.=Opa. He=Er has=hat a=einen dog.=Hund.", "ziel": "opa-hund" },
         { "text": "I=Ich like=mag fish!=Fisch! Yum!=Lecker!", "ziel": "fisch" }
       ]
     },
