@@ -146,8 +146,9 @@ export function GeraeteUndKinder({ abgewaehlt, onAbgewaehlt }: { abgewaehlt: Rea
         const getrennt = verbunden.find((v) => v.id === g.id)?.getrennt === true;
         const eingabe = neu[g.id] ?? '';
         return (
-          // Removing a child sends at once: the focus never moves on to the next child's ✕, it goes to this iPad's „Neues Kind“ field.
-          <div key={g.id} data-fokus-weiter={`input[aria-label="Neues Kind an ${g.name.replace(/["\\]/g, '')}"]`} style={{ display: 'flex', flexDirection: 'column', gap: 8, borderTop: `1px solid ${FARBE.rand}`, paddingTop: 10 }}>
+          // Removing a child sends at once: the focus never moves on to the next child's ✕ (FOKUS_NIE); the rescue lands on this block's „Dazu“ (harmless with an empty field).
+          // No data-fokus-weiter here: „Dazu“ is always a free neighbour in the block, and marking it FOKUS_NIE would send the focus on to the next block's controls.
+          <div key={g.id} style={{ display: 'flex', flexDirection: 'column', gap: 8, borderTop: `1px solid ${FARBE.rand}`, paddingTop: 10 }}>
             <label style={{ ...kastenFlaeche, justifyContent: 'flex-start', flexWrap: 'wrap', fontSize: 20 }}>
               <input
                 type="checkbox"
