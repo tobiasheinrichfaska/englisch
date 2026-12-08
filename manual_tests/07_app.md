@@ -573,17 +573,17 @@
 **Voraussetzungen:** Ein echtes iPad mit eingeschaltetem VoiceOver (Einstellungen › Bedienungshilfen); für Schritt 6 zusätzlich Sprachsteuerung. Namen sind eingetragen (MT-21).
 
 **Schritte:**
-1. Eine Übung mit verdeckten Wörtern öffnen (z. B. **Wortschatz**, Wörter in drei Schritten) und mit Wischen auf ein verdecktes Wort gehen.
-   Danach: VoiceOver liest „verdeckt: <Deutsch> – antippen zum Aufdecken“; bei zwei Wörtern mit gleicher deutscher Bedeutung zusätzlich „n von m“. Nach dem Doppeltippen liest es das englische Wort, und der Knopf „Deutsch? zu <Wort> aufdecken“ ist erreichbar.
-2. Ein Gespräch öffnen und durch die Sprechblasen wischen.
-   Danach: Jede Blase beginnt mit „Zeile N, Rolle A“ bzw. „Zeile N, Rolle B“ und dann dem Satz.
-3. In einer Übung mit mehrzeiligen Karten (z. B. Zeitformen oder Sätze) wischen.
-   Danach: Jede Karte ist eine Gruppe, genannt „Satz N“ oder nach ihrer Zeilenbeschriftung; VoiceOver liest erst den Gruppennamen, dann die Zeilen.
-4. Die Level-Knöpfe einer Übung durchwischen, auch ein bereits geschafftes Level.
-   Danach: „Level N: …“; bei einem begonnenen oder geschafften Level „Level N – neu anfangen“.
-5. In einem Gespräch die Antwortkarten durchwischen.
-   Danach: „Antwort A“, „Antwort B“, „Antwort C“ (nicht nur „A“ oder das Bild).
-6. Mit Sprachsteuerung „Tippe Level 2“ und „Tippe Antwort B“ sagen.
-   Danach: Der jeweilige Knopf wird angetippt.
+1. **Sprechen › Gefühle**, Level 3 „Sätze selbst sagen“ öffnen und mit Wischen auf ein verdecktes Wort („?“) gehen.
+   Danach: VoiceOver liest „verdeckt: <Deutsch> – antippen zum Aufdecken“ (ohne das englische Wort). Steht dasselbe deutsche Wort zweimal im Satz, heißt es zusätzlich „– 1. von 2“ bzw. „– 2. von 2“. Nach dem Doppeltippen liest VoiceOver das englische Wort (samt Deutsch).
+2. **Lesen › Geschichten**, Level 8 „A Dragon in the Park – Deutsch verdeckt“, „Los ▶“, auf einen Knopf „Deutsch?“ wischen.
+   Danach: VoiceOver liest „Deutsch? zu <englisches Wort> aufdecken“ (bei zwei gleichen Wörtern mit „– 1. von 2“ usw.).
+3. **Sprechen › Gespräche**, ein Gespräch beginnen, zwei Antworten wählen und durch die Blasen unter „Gespräch bisher“ wischen.
+   Danach: Jede Blase ist eine Gruppe „Zeile N, Rolle A“ bzw. „Zeile N, Rolle B“.
+4. **Lesen › Zeitformen**, Level 1 (Karten mit mehreren Zeilen) durchwischen.
+   Danach: Jede Zeile einer Karte ist eine Gruppe, genannt nach ihrer Zeilenbeschriftung (z. B. „Present“), sonst „Satz N“. Eine Karte mit nur einer Zeile hat keine solche Gruppe.
+5. Die Knöpfe unter „Level wählen“ durchwischen; dann den Knopf „Level N“ der Kopfzeile der Übung.
+   Danach: Die Wahlknöpfe heißen „Level N: <Name des Levels>“ (der aktuelle ist „gedrückt“). Der Knopf in der Kopfzeile heißt „Level N – neu anfangen“ (er erscheint nur dort, nicht bei den Wahlknöpfen).
+6. In einem Gespräch die Antwortkarten durchwischen; mit Sprachsteuerung „Tippe B wählen“ sagen.
+   Danach: Jede Karte ist eine Gruppe „Antwort A“, „Antwort B“, „Antwort C“, darin die Knöpfe „Anhören“ und „B wählen“. Sprachsteuerung tippt den Knopf mit dem sichtbaren Text („B wählen“); die Gruppe selbst ist kein Knopf.
 
-**Ergebnis:** Alle Bedienelemente haben einen verständlichen Namen mit Nummer bzw. Rolle; sichtbar ändert sich nichts.
+**Ergebnis:** Alle genannten Elemente haben einen verständlichen Namen mit Nummer bzw. Rolle; sichtbar ändert sich nichts.
