@@ -41498,9 +41498,9 @@
                "verdeckt": "de"
               },
               {
-               "en": "big",
-               "de": "große",
-               "wort": "big",
+               "en": "dragon",
+               "de": "Drachen",
+               "wort": "dragon",
                "verdeckt": "de"
               },
               {
@@ -41510,7 +41510,7 @@
                "verdeckt": "de"
               }
              ],
-             "sprechen": "Now the penguins have two big friends."
+             "sprechen": "Now the penguins have two dragon friends."
             }
            ],
            "bild": "🤝"
