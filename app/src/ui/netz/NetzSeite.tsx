@@ -177,6 +177,17 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
   const aktuell = useRef<Einladung | undefined>(undefined);
   const gelesen = useRef(new Set<string>());
   const [beendenFragen, setBeendenFragen] = useState(false);
+  // The question is new elements: focus goes to the safe „Nein“ when it opens, and back to the opener when „Nein“ closes it.
+  const beendenNein = useRef<HTMLButtonElement>(null);
+  const beendenKnopf = useRef<HTMLButtonElement>(null);
+  const nachNein = useRef(false);
+  useEffect(() => {
+    if (beendenFragen) beendenNein.current?.focus({ preventScroll: true });
+    else if (nachNein.current) {
+      nachNein.current = false;
+      beendenKnopf.current?.focus({ preventScroll: true });
+    }
+  }, [beendenFragen]);
   const [abgewaehlt, setAbgewaehlt] = useState<ReadonlySet<string>>(new Set());
   const stand = stunde.sitzung?.rolle === 'gastgeber' ? stunde.sitzung.stand : undefined;
 
@@ -393,16 +404,16 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', borderTop: `2px solid ${FARBE.rand}`, paddingTop: 14 }}>
         {beendenFragen ? (
           <>
-            <span style={{ fontSize: 18 }}>Die Stunde auf allen Geräten beenden? Kinder und Plätze werden vergessen.</span>
+            <span role="alert" style={{ fontSize: 18 }}>Die Stunde auf allen Geräten beenden? Kinder und Plätze werden vergessen.</span>
             <button type="button" data-fokus-nie="" style={knopf} onClick={() => { aktuell.current?.abbrechen(); aktuell.current = undefined; stunde.stundeBeenden(); onBeendet(); }}>
               Ja, Stunde beenden
             </button>
-            <button type="button" style={knopf} onClick={() => setBeendenFragen(false)}>
+            <button ref={beendenNein} type="button" style={knopf} onClick={() => { nachNein.current = true; setBeendenFragen(false); }}>
               Nein
             </button>
           </>
         ) : (
-          <button type="button" data-fokus-nie="" style={knopf} onClick={() => setBeendenFragen(true)}>
+          <button ref={beendenKnopf} type="button" data-fokus-nie="" style={knopf} onClick={() => setBeendenFragen(true)}>
             Stunde beenden
           </button>
         )}
