@@ -3028,6 +3028,26 @@ async function fokusNachSystemZurueck(engine, pruefe) {
     pruefe(`Fokus: „Zurück“ des Systems schließt ${f.name} wie der Knopf, nicht auf der Seite`,
       !ueberGeste.startsWith('BODY|') && ueberGeste === ueberKnopf, `Knopf: ${ueberKnopf}, System: ${ueberGeste}`);
   }
+  // A focus the page set itself within the rescue's 60 ms window stays: the rescue moves the focus only when it fell
+  // to the page. The page below takes the focus on a real control at 25 ms (as a page with a focus effect would).
+  await page.goto('about:blank');
+  await page.goto(NETZ_SEITE);
+  await rad.waitFor({ timeout: 10000 });
+  await faelle[0].oeffnen();
+  await page.waitForTimeout(1500);
+  await page.evaluate(() => {
+    window.addEventListener('popstate', () => {
+      window.setTimeout(() => {
+        const k = [...document.querySelectorAll('[role="button"]')].find((b) => b.getAttribute('aria-label')?.includes('Per QR aufnehmen'));
+        k?.focus();
+      }, 25);
+    }, { once: true });
+  });
+  await page.goBack();
+  await faelle[0].unten();
+  await page.waitForTimeout(400);
+  const eigener = await aktiv();
+  pruefe('Fokus: ein Fokus, den die Seite nach „Zurück“ des Systems selbst gesetzt hat, bleibt', eigener.includes('Per QR aufnehmen'), eigener);
   await browser.close();
 }
 
