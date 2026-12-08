@@ -231,3 +231,16 @@ def test_help_conversation_gender_of_it_matches_the_place_asked_for():
             for gloss in re.findall(r"\bIt=(Er|Sie|Es)\b", text):
                 if ort is not None:
                     assert gloss == ort, f"{[s for s, _ in weg]}: {text!r}"
+
+
+def test_weekend_invitations_keep_the_weekday_already_named():
+    # After a Sunday question or answer, a later "Come on Saturday!" contradicts it; only the explicit
+    # switch "Saturday? Sorry" -> "Then Sunday?" (step `sorry`) may change the day.
+    for weg in pfade("d6-weekend"):
+        tag = None
+        for sid, text in weg:
+            genannt = set(re.findall(r"\b(Saturday|Sunday)\b", text))
+            if genannt and tag and sid != "sorry":
+                assert genannt == {tag}, f"{[s for s, _ in weg]}: {text} after {tag}"
+            if genannt:
+                tag = sorted(genannt)[-1]
