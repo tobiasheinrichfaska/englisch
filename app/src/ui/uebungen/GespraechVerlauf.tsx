@@ -7,7 +7,8 @@ const offen = () => ({ enVerdeckt: false, deVerdeckt: false });
 
 /**
  * A conversation so far (Gespräche): every line chosen before step `bis` as a bubble — role A on the left,
- * role B on the right, each with its picture; a tap on a word reads it.
+ * role B on the right, each with its picture; a tap on a word reads it. Each bubble is a named group (line number
+ * and role) so the same word in two bubbles has two distinguishable names.
  */
 export function GespraechVerlauf({
   schritte,
@@ -31,6 +32,8 @@ export function GespraechVerlauf({
       {zeilen.map(({ rolle, zeile }, i) => (
         <div
           key={i}
+          role="group"
+          aria-label={`Zeile ${i + 1}, Rolle ${rolle}`}
           style={{
             display: 'flex',
             gap: 10,
