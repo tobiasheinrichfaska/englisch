@@ -2350,6 +2350,29 @@ async function wiederverbinden(gastgeber, ipad1, ipad2, pruefe) {
     }
   }
 
+  // (b5) „✕ aus der Stunde nehmen“ sends at once: Enter on it must not move the focus to the next child's ✕
+  // (a second Enter would remove that child too) nor drop it to the page.
+  {
+    const neuesKind5 = gastgeber.getByLabel('Neues Kind an iPad 2', { exact: true });
+    for (const n of ['Ada', 'Bo', 'Cy']) {
+      await neuesKind5.fill(n);
+      await neuesKind5.press('Enter');
+      await gastgeber.getByLabel(`Name von ${n}`, { exact: true }).waitFor({ timeout: 5000 });
+    }
+    await gastgeber.getByRole('button', { name: 'Ada aus der Stunde nehmen' }).focus();
+    await gastgeber.keyboard.press('Enter');
+    await gastgeber.getByLabel('Name von Ada', { exact: true }).waitFor({ state: 'detached', timeout: 5000 });
+    await gastgeber.waitForTimeout(500);
+    const f5 = await gastgeber.evaluate(() => ({ tag: document.activeElement?.tagName ?? '', label: document.activeElement?.getAttribute('aria-label') ?? '', text: document.activeElement?.textContent ?? '' }));
+    pruefe('Enter auf „✕ aus der Stunde nehmen“: der Fokus liegt weder auf dem ✕ des nächsten Kindes noch auf der Seite (sondern bei „Neues Kind“ / „Dazu“ desselben iPads)',
+      !/aus der Stunde nehmen/.test(f5.label) && f5.tag !== 'BODY' && (f5.label === 'Neues Kind an iPad 2' || f5.text === 'Dazu'), JSON.stringify(f5));
+    for (const n of ['Bo', 'Cy']) {
+      const k = gastgeber.getByRole('button', { name: `${n} aus der Stunde nehmen` });
+      if (await k.count()) await k.click();
+    }
+    await gastgeber.getByLabel('Name von Cy', { exact: true }).waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
+  }
+
   // (c) The teacher's device reloads: the places the iPads keep are gone with its page.
   const vorher1 = await ipad1.evaluate(() => window.__verbindungen.length);
   await gastgeber.reload();
