@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { abgewaehltBereinigt, aufgabeName, aufgabeVon, kinderAn, ohneGeraet, type Kind, type Stand } from '../../logic/stunde/stunde';
 import { FARBE, ZIEL, hauptknopf, klein } from '../uebungen/stil';
 import { useStunde } from './stunde';
@@ -15,6 +15,7 @@ function KindZeile({
   gewaehlt,
   onWahl,
   gesperrt = false,
+  onGesetzt,
 }: {
   stand: Stand;
   kind: Kind;
@@ -22,6 +23,8 @@ function KindZeile({
   onWahl?: ((ja: boolean) => void) | undefined;
   /** Its iPad does a task already: not free for another. */
   gesperrt?: boolean;
+  /** Called with the Gerät select just used, before the request (its row may move to another container). */
+  onGesetzt: (kind: string, element: Element) => void;
 }) {
   const { anfragen } = useStunde();
   const [name, setName] = useState(kind.name);
@@ -35,7 +38,9 @@ function KindZeile({
   const platz = stand.sitzt[kind.id] ?? '';
   const umbenennen = () => {
     const gewollt = name.trim() !== '' && name !== kind.name;
-    if (!gewollt || !anfragen({ typ: 'kindUmbenennen', kind: kind.id, name })) setName(kind.name);
+    // After a request the field also follows the stored name (the host normalizes: "Kurt " stays "Kurt").
+    if (gewollt) anfragen({ typ: 'kindUmbenennen', kind: kind.id, name });
+    setName(kind.name);
   };
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', fontSize: 18 }}>
@@ -68,10 +73,12 @@ function KindZeile({
       <select
         value={platz}
         aria-label={`Gerät von ${kind.name}`}
+        data-kind={kind.id}
         style={feld}
-        onChange={(e) =>
-          anfragen(e.target.value === '' ? { typ: 'kindVerlaesst', kind: kind.id } : { typ: 'kindSetzen', kind: kind.id, geraet: e.target.value })
-        }
+        onChange={(e) => {
+          onGesetzt(kind.id, e.target);
+          anfragen(e.target.value === '' ? { typ: 'kindVerlaesst', kind: kind.id } : { typ: 'kindSetzen', kind: kind.id, geraet: e.target.value });
+        }}
       >
         <option value="">kein Gerät</option>
         {stand.geraete.slice(1).map((g) => (
@@ -96,6 +103,19 @@ function KindZeile({
 export function GeraeteUndKinder({ abgewaehlt, onAbgewaehlt }: { abgewaehlt: ReadonlySet<string>; onAbgewaehlt: (neu: ReadonlySet<string>) => void }) {
   const { sitzung, verbunden, anfragen, meldung } = useStunde();
   const [neu, setNeu] = useState<Readonly<Record<string, string>>>({});
+  const fokusRef = useRef<{ kind: string; element: Element; bis: number } | undefined>(undefined);
+  const wurzel = useRef<HTMLElement>(null);
+  const gesetzt = (kind: string, element: Element) => {
+    fokusRef.current = { kind, element, bis: Date.now() + 2000 };
+  };
+  // A moved row is remounted in its new container and focus falls to the page: give it back to its Gerät select.
+  useLayoutEffect(() => {
+    const f = fokusRef.current;
+    if (!f || f.element.isConnected) return;
+    fokusRef.current = undefined;
+    if (Date.now() > f.bis) return;
+    wurzel.current?.querySelector<HTMLElement>(`select[data-kind="${CSS.escape(f.kind)}"]`)?.focus();
+  });
   const stand = sitzung?.rolle === 'gastgeber' ? sitzung.stand : undefined;
   // A child taken out leaves no mark behind: its id may be given to the next child.
   useEffect(() => {
@@ -116,7 +136,7 @@ export function GeraeteUndKinder({ abgewaehlt, onAbgewaehlt }: { abgewaehlt: Rea
   };
 
   return (
-    <section aria-label="Geräte und Kinder" style={{ display: 'flex', flexDirection: 'column', gap: 14, border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 14 }}>
+    <section ref={wurzel} aria-label="Geräte und Kinder" style={{ display: 'flex', flexDirection: 'column', gap: 14, border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 14 }}>
       <h2 style={{ margin: 0, fontSize: 24 }}>Geräte und Kinder</h2>
       {ipads.length === 0 && <p style={{ margin: 0, color: FARBE.leise }}>Noch kein iPad verbunden.</p>}
       {ipads.map((g) => {
@@ -149,6 +169,7 @@ export function GeraeteUndKinder({ abgewaehlt, onAbgewaehlt }: { abgewaehlt: Rea
                 gewaehlt={!abgewaehlt.has(k.id)}
                 onWahl={(ja) => waehlen([k.id], ja)}
                 gesperrt={besetzt !== undefined}
+                onGesetzt={gesetzt}
               />
             ))}
             <form
@@ -181,7 +202,7 @@ export function GeraeteUndKinder({ abgewaehlt, onAbgewaehlt }: { abgewaehlt: Rea
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, borderTop: `1px solid ${FARBE.rand}`, paddingTop: 10 }}>
           <h3 style={{ margin: 0, fontSize: 18, color: FARBE.leise }}>Ohne Gerät</h3>
           {ohne.map((k) => (
-            <KindZeile key={k.id} stand={stand} kind={k} />
+            <KindZeile key={k.id} stand={stand} kind={k} onGesetzt={gesetzt} />
           ))}
         </div>
       )}
