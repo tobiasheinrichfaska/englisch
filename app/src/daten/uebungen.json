@@ -102866,18 +102866,13 @@
             "zeile": {
              "tokens": [
               {
-               "en": "A",
-               "de": "Ein",
-               "wort": "A"
+               "en": "Orange",
+               "de": "Orangen",
+               "wort": "Orange"
               },
               {
-               "en": "big",
-               "de": "großer",
-               "wort": "big"
-              },
-              {
-               "en": "juice?",
-               "de": "Saft?",
+               "en": "juice!",
+               "de": "Saft!",
                "wort": "juice"
               },
               {
@@ -102896,6 +102891,21 @@
                "wort": "are"
               },
               {
+               "en": "It",
+               "de": "Es",
+               "wort": "It"
+              },
+              {
+               "en": "is",
+               "de": "ist",
+               "wort": "is"
+              },
+              {
+               "en": "fresh!",
+               "de": "frisch!",
+               "wort": "fresh"
+              },
+              {
                "en": "That",
                "de": "Das",
                "wort": "That"
@@ -102906,9 +102916,9 @@
                "wort": "is"
               },
               {
-               "en": "three",
-               "de": "drei",
-               "wort": "three"
+               "en": "two",
+               "de": "zwei",
+               "wort": "two"
               },
               {
                "en": "pounds.",
@@ -102916,10 +102926,10 @@
                "wort": "pounds"
               }
              ],
-             "sprechen": "A big juice? Here you are. That is three pounds."
+             "sprechen": "Orange juice! Here you are. It is fresh! That is two pounds."
             },
             "ziel": "zahlen",
-            "bild": "🐋 🧃 🤲 3️⃣"
+            "bild": "🍊 🧃 🤲 ✨"
            }
           ]
          }

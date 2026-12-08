@@ -95,6 +95,8 @@ VORAUSSETZUNGEN = [
     ("d8-town", r"I am small", r"I am (very )?big"),
     ("d7-market", r"hungry monkey", r"hungry"),
     ("d7-market", r"this apple", r"apple"),
+    # Juice is ordered without a size, so A must not echo one that B never said.
+    ("d7-market", r"\b(big|small) juice", r"\b(big|small)\b"),
 ]
 
 # (conversation, marker, text that must never follow it on the same path)
