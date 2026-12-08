@@ -248,3 +248,11 @@ def test_german_gloss_never_carries_english_quotes_in_app_data_or_sheets():
                 for t in parse_decoded(text):
                     assert "”" not in t.de and not t.de.startswith("“")
     assert quellen
+
+
+def test_g8_penguins_befriend_two_dragon_friends_not_big_ones():
+    # The dragon is small; the last penguin line once called the two new friends "big".
+    szenen = json.loads((DATA / "app" / "geschichten" / "g8-dragon-in-the-park.json").read_text(encoding="utf-8"))["szenen"]
+    zeilen = {s["id"]: [z["text"] for z in s["zeilen"]] for s in szenen}
+    assert "big" not in zeilen["pinguine"][-1].lower()
+    assert zeilen["pinguine"][-1] == ("Now=Jetzt the=die penguins=Pinguine have=haben two=zwei dragon=Drachen friends.=Freunde.")
