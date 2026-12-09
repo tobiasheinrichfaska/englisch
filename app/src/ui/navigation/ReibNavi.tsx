@@ -21,6 +21,7 @@ import {
   wischErlaubt,
   type Lage,
 } from '../../logic/navigation/ring';
+import { WISCH_GESPERRT } from '../../logic/navigation/wischsperre';
 import {
   OHNE_KASTEN,
   fokusMarke,
@@ -503,7 +504,8 @@ export function ReibNavi({
 
 /**
  * A page's area for swiping to the page beside it. Not when the finger starts
- * on something that scrolls sideways itself (a wide table) or takes text.
+ * on something that scrolls sideways itself (a wide table) or takes text, nor while the page holds unsaved text
+ * (an element with `data-wisch-gesperrt`).
  */
 function Wischflaeche({
   onWisch,
@@ -519,7 +521,8 @@ function Wischflaeche({
       onTouchStart={(e) => {
         const p = e.touches[0];
         start.current =
-          e.touches.length === 1 && p && wischErlaubt(window.visualViewport?.scale) && !eigeneGeste(e.target, e.currentTarget)
+          e.touches.length === 1 && p && wischErlaubt(window.visualViewport?.scale) && !eigeneGeste(e.target, e.currentTarget) &&
+          !e.currentTarget.querySelector(`[${WISCH_GESPERRT}]`)
             ? { x: p.clientX, y: p.clientY, t: e.timeStamp }
             : null;
       }}

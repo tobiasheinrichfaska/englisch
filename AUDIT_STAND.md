@@ -54,7 +54,8 @@ confirmation (800 ms guard); "Jetzt liest:" accessible name includes the warning
 350 ms of a level tap is swallowed (documented); `entfernte` in `StundeKontext.tsx` is memory-only, so a removed
 iPad is told "entfernt" only until the teacher device reloads (documented in CLAUDE.md); the equivalent
 mutations in `muenzen.ts` (~l.50, ~l.82) and `Array.isArray` in `verbindungLesen`; two equivalent mutations in
-`modem.ts` (`len > MAX_BYTES` removed, `len < 1` removed).
+`modem.ts` (`len > MAX_BYTES` removed, `len < 1` removed); a page swipe away from a running round in the other
+exercises (e.g. Plus card 4 of 10) restarts it on return (only the Schreiben draft is guarded, round 40).
 
 ## What stays with the maintainer
 

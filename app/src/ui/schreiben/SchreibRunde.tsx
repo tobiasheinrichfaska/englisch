@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { geschichteLaden, geschichteSpeichern } from '../../io/geschichte';
 import { uebernehmen, eintragPruefen, einfuegen, type Eintrag, type Gespeichert } from '../../logic/schreiben/geschichte';
+import { WISCH_GESPERRT, wischGesperrt } from '../../logic/navigation/wischsperre';
 import { zuPhase, type Phase, type SchreibSeite } from '../../logic/schreiben/seite';
 import { sprecher } from '../../logic/uebungen/runde';
 import type { SchreibLevel, Token } from '../../logic/uebungen/typen';
@@ -252,7 +253,11 @@ export function SchreibRunde({
   };
   const letzte = alleZeigen ? stand.eintraege : stand.eintraege.slice(-4);
   return (
-    <div ref={wurzel} style={{ display: 'flex', flexDirection: 'column', gap: 16, color: FARBE.text }}>
+    <div
+      ref={wurzel}
+      {...(wischGesperrt(text) ? { [WISCH_GESPERRT]: '' } : {})}
+      style={{ display: 'flex', flexDirection: 'column', gap: 16, color: FARBE.text }}
+    >
       {kopf}
       <h2 style={NUR_VORLESEN}>Geschichte schreiben</h2>
       <div role="status" style={{ alignSelf: 'flex-start', background: FARBE.gruenHell, color: FARBE.gruen, borderRadius: 999, padding: '8px 18px', fontSize: 24 }}>
