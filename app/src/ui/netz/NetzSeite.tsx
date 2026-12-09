@@ -47,14 +47,36 @@ function QrAnzeige({ text, beschriftung, breite = 520 }: { text: string; beschri
   );
 }
 
-function Textfeld({ wert, testid, name }: { wert: string; testid: string; name: string }) {
+/**
+ * A live region that is mounted before its text arrives (a region inserted together with its text is often not
+ * announced by screen readers); empty it takes no room.
+ */
+export function StatusZeile({ text, style }: { text: string; style?: CSSProperties }) {
+  return (
+    <p role="status" style={{ margin: 0, fontSize: 16, color: FARBE.leise, ...style }}>
+      {text}
+    </p>
+  );
+}
+
+export function Textfeld({ wert, testid, name }: { wert: string; testid: string; name: string }) {
+  const [rueckmeldung, setRueckmeldung] = useState('');
+  const kopieren = () => {
+    const zwischenablage = navigator.clipboard;
+    if (!zwischenablage) return setRueckmeldung('Kopieren geht hier nicht – den Text markieren und selbst kopieren.');
+    zwischenablage.writeText(wert).then(
+      () => setRueckmeldung('Kopiert.'),
+      () => setRueckmeldung('Kopieren hat nicht geklappt – den Text markieren und selbst kopieren.'),
+    );
+  };
   return (
     <details>
       <summary style={summe({ color: FARBE.leise })}>Code als Text</summary>
       <textarea readOnly value={wert} data-testid={testid} aria-label={name} rows={3} style={{ width: '100%', fontSize: 16, boxSizing: 'border-box' }} />
-      <button type="button" style={{ ...klein, fontSize: 15 }} onClick={() => void navigator.clipboard?.writeText(wert).catch(() => undefined)}>
+      <button type="button" style={{ ...klein, fontSize: 15 }} onClick={kopieren}>
         Kopieren
       </button>
+      <StatusZeile text={rueckmeldung} />
     </details>
   );
 }
@@ -174,6 +196,7 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
   const [hinweis, setHinweis] = useState<string>();
   const [eingabe, setEingabe] = useState('');
   const [verbindet, setVerbindet] = useState(false);
+  const [entfernt, setEntfernt] = useState('');
   const aktuell = useRef<Einladung | undefined>(undefined);
   const gelesen = useRef(new Set<string>());
   const [beendenFragen, setBeendenFragen] = useState(false);
@@ -388,13 +411,17 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
           {hinweis}
         </p>
       )}
+      <StatusZeile text={entfernt} style={{ fontSize: 18 }} />
       {stunde.verbunden.map((v) => {
         const code = v.getrennt ? wieder.codes.get(v.id) : undefined;
         return (
           <Verbindung
             key={v.id}
             v={v}
-            onEntfernen={() => stunde.geraetEntfernen(v.id)}
+            onEntfernen={() => {
+              stunde.geraetEntfernen(v.id);
+              setEntfernt(`${v.name} entfernt.`);
+            }}
             wiederLink={code && einladungsLink(window.location.href, code)}
           />
         );
