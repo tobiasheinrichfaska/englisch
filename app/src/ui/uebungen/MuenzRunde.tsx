@@ -150,7 +150,7 @@ function Aufgabe({
   };
 
   const anhoeren = (
-    <button type="button" style={{ ...hauptknopf, alignSelf: 'flex-start', fontSize: 24, padding: '16px 24px' }} onClick={() => abspielen(aufgabe.sprechen)}>
+    <button type="button" style={{ ...hauptknopf, alignSelf: 'flex-start', fontSize: 24, padding: '14px 22px' }} onClick={() => abspielen(aufgabe.sprechen)}>
       🔊 {level.modus === 'sagen' ? 'Zum Vergleich anhören' : 'Betrag anhören'}
     </button>
   );

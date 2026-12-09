@@ -35,7 +35,7 @@ function Schritt({
   const [falsch, setFalsch] = useState<readonly string[]>([]);
   const [richtig, setRichtig] = useState(false);
   const hoeren = (
-    <button type="button" style={{ ...hauptknopf, alignSelf: 'flex-start', fontSize: 24, padding: '16px 24px' }} onClick={() => abspielen(wort.sprechen)}>
+    <button type="button" style={{ ...hauptknopf, alignSelf: 'flex-start', fontSize: 24, padding: '14px 22px' }} onClick={() => abspielen(wort.sprechen)}>
       🔊 {stufe === 3 ? 'Zum Vergleich anhören' : 'Anhören'}
     </button>
   );
@@ -70,7 +70,7 @@ function Schritt({
                   ...knopf,
                   fontSize: 96,
                   lineHeight: 1,
-                  padding: '14px 22px',
+                  padding: '12px 20px',
                   ...(getroffen ? { background: FARBE.gruenHell, outline: `4px solid ${FARBE.gruen}` } : {}),
                   ...(falsch.includes(o.en) ? { opacity: 0.25 } : {}),
                 }}

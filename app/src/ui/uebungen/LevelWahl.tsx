@@ -1,6 +1,6 @@
 import type { Level } from '../../logic/uebungen/typen';
 import { NamenText } from './NamenText';
-import { FARBE, ZIEL, knopf } from './stil';
+import { FARBE, LEVEL_GEWAEHLT, ZIEL, knopf } from './stil';
 
 /** What the level list needs of a level. */
 export type LevelName = Pick<Level, 'name' | 'nameTeile'>;
@@ -23,8 +23,8 @@ export function LevelWahl({ namen, nr, onLevel }: { namen: readonly LevelName[];
               ...knopf,
               minWidth: 52,
               minHeight: ZIEL,
-              padding: '10px 14px',
-              ...(i === nr ? { background: FARBE.gruen, color: '#fff' } : {}),
+              padding: '8px 12px',
+              ...(i === nr ? LEVEL_GEWAEHLT : {}),
             }}
           >
             {i + 1}

@@ -16,10 +16,17 @@ export const FARBE = {
   fehlerHell: '#fdecea',
 } as const;
 
+/**
+ * Every button carries a 2px transparent border: invisible on the light sheet, but in `forced-colors: active`
+ * (Windows high contrast) the browser paints it in ButtonText, so a button keeps its boundary there. Its padding
+ * is 2px smaller than the look it replaces, so the size does not change.
+ */
+export const RAND_KNOPF = 2;
+
 export const knopf: CSSProperties = {
-  border: 'none',
+  border: `${RAND_KNOPF}px solid transparent`,
   borderRadius: 14,
-  padding: '14px 20px',
+  padding: '12px 18px',
   fontSize: 20,
   fontWeight: 700,
   background: FARBE.flaeche,
@@ -33,10 +40,10 @@ export const knopf: CSSProperties = {
 export const ZIEL = 44;
 
 /** Compact button (secondary actions); still ZIEL high. */
-export const klein: CSSProperties = { ...knopf, padding: '8px 14px', fontSize: 17, minHeight: ZIEL, minWidth: ZIEL };
+export const klein: CSSProperties = { ...knopf, padding: '6px 12px', fontSize: 17, minHeight: ZIEL, minWidth: ZIEL };
 
 /** The small „Namen ändern“ / level buttons in the header of a round. */
-export const kopfknopf: CSSProperties = { ...knopf, padding: '6px 12px', fontSize: 15, minHeight: ZIEL, minWidth: ZIEL };
+export const kopfknopf: CSSProperties = { ...knopf, padding: '4px 10px', fontSize: 15, minHeight: ZIEL, minWidth: ZIEL };
 
 export const hauptknopf: CSSProperties = { ...knopf, background: FARBE.gruen, color: '#fff' };
 
@@ -55,3 +62,15 @@ export const NUR_VORLESEN: CSSProperties = {
   whiteSpace: 'nowrap',
   border: 0,
 };
+
+/**
+ * The chosen level: green, and underlined. The underline is the mark that does not depend on colour — in
+ * `forced-colors: active` the green is replaced, the underline stays.
+ */
+export const LEVEL_GEWAEHLT = {
+  background: FARBE.gruen,
+  color: '#fff',
+  textDecoration: 'underline',
+  textDecorationThickness: 3,
+  textUnderlineOffset: 4,
+} as const;
