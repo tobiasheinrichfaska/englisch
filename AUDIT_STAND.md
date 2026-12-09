@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-09)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-09, after round 38)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -10,6 +10,11 @@ did, how they are run, and what is open. It is a snapshot, not a rule; delete it
   fixed, with a test that fails before the fix (mutation-proven).
 - Merge your own fix PRs into `test` once both checks are green and the PR is `clean`; keep working.
 - **The goal is two consecutive whole-project waves without any finding** in all five areas below.
+- **What counts as a finding (maintainer decision, from round 39):** behaviour defects, accessibility defects,
+  docs or manual tests that mislead a tester, and breaches of the `CLAUDE.md` rules. Unpinned guards,
+  surviving mutants and missing tests do **not** count; mutation testing is only a tool to expose real
+  defects. (Rounds 37 and 38 each found one real defect and many unpinned guards; the guards kept the
+  counter at 0 without improving the product.)
 - **Never merge into `main`.** Only the maintainer does, after trying the test area. A `test` → `main` PR is
   opened only after the maintainer's approval.
 
@@ -28,19 +33,15 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
 
 ## State
 
-- `origin/test` at `7805933` (after #153). `main` is untouched by the audit.
-- Round 36 is **not finished**: it already produced findings, so the clean-round counter is **0**.
-  Round 36 results, all fixed and merged:
-  - Stunde/Netz: `entfernt` was unreachable in the UI (#150).
-  - Ton/Shell: unpinned guards in `io/ton.ts` and `logic/ton/modem.ts` (#151, tests only).
-  - Daten: the picture of d8-town `rennen` option 1 lost the ❌ of "I do not run" (#152).
-  - Build/Doku: MT-39 lacked the return of a removed iPad and the fresh join page; unpinned guards in
-    `verbindung.ts`, `wiederaufnahme.ts`, `wieder.ts`, `netz.ts` (#153).
-  - Übungen/UI: no finding (the run did not cover a full e2e, WebKit, or the Geschichten, Gefühle, Gespräche
-    and Geteilt walks; the next wave should).
-- The maintainer has **stopped the audit for now** (no Round 37 is started). To continue later: write a fresh
-  brief on the current `origin/test` and run Round 37; two consecutive rounds with no finding in all five
-  areas end the audit.
+- `origin/test` at `53f5d1b` (after #161). `main` is untouched by the audit.
+- Round 37 (fixed, merged): the accessible name of "⚑ Klingt falsch?" did not contain the visible text (#155);
+  unpinned guards in publishing (#156), Stunde (#157) and the generator validators (#158).
+- Round 38 (fixed, merged): white labels on the wheel pieces had less than 4.5:1 contrast in light mode, the
+  seven failing area colours are darkened (#159); unpinned guards in `io/` and the generator limits (#160);
+  Stunde guards and a vacuous flood test made real (#161). Ton/Shell, Übungen/UI, Build/Doku found no
+  behaviour defect. The Dependabot alert on `minimatch` is stale (`test` locks 11.0.10; it clears with the
+  release `test` → `main`, which also brings the fixed `cross-spawn`).
+- The clean-round counter is **0**. Round 39 runs with the new counting rule above.
 
 ## Known and left (judgement calls, do not report again)
 
