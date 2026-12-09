@@ -38,8 +38,9 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     `verbindung.ts`, `wiederaufnahme.ts`, `wieder.ts`, `netz.ts` (#153).
   - Übungen/UI: no finding (the run did not cover a full e2e, WebKit, or the Geschichten, Gefühle, Gespräche
     and Geteilt walks; the next wave should).
-- **Next step: start Round 37** on the current `origin/test` with a fresh brief. Two consecutive rounds with no
-  finding in all five areas end the audit.
+- The maintainer has **stopped the audit for now** (no Round 37 is started). To continue later: write a fresh
+  brief on the current `origin/test` and run Round 37; two consecutive rounds with no finding in all five
+  areas end the audit.
 
 ## Known and left (judgement calls, do not report again)
 
