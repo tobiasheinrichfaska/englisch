@@ -33,7 +33,7 @@ export interface StundeApi {
   /** The host opens the lesson (the first „Einladen“). */
   eroeffnen(): void;
   /** The host took a device on: its first message says whether it comes back (same place) or is new. */
-  aufnehmen(kanal: Kanal): void;
+  aufnehmen(kanal: Kanal, platzFuer?: string): void;
   /** An iPad is connected to the host: it says who it was, the host's greeting tells it its name. */
   beitreten(kanal: Kanal): void;
   /** A request: on the host applied at once, on an iPad sent to the host. */

@@ -302,3 +302,92 @@ describe('„Aufgabe beenden“ tapped twice (regression)', () => {
     expect(laufen()).toEqual([]);
   });
 });
+
+describe('an iPad taken out while it was away is told when it comes back (regression)', () => {
+  /** A channel whose end the test triggers (the real UI only offers „entfernen“ for a device that is gone). */
+  function kanalMit(api: StundeApi) {
+    const gesendet: string[] = [];
+    const zu = { geschlossen: false };
+    let empfangen: (text: string) => void = () => undefined;
+    let ende: () => void = () => undefined;
+    const kanal: Kanal = {
+      weg: 'Test',
+      gegenueber: undefined,
+      senden: (text) => gesendet.push(text) > 0,
+      schliessen: () => void (zu.geschlossen = true),
+      beiNachricht: (f) => void (empfangen = f),
+      beiEnde: (f) => void (ende = f),
+    };
+    return { kanal, gesendet, zu, empfangen: (t: string) => empfangen(t), ende: () => ende(), api };
+  }
+  const entfernt = verbindungText({ t: 'entfernt' });
+  const kennung = () => sicherungLaden(Date.now())?.stand.kennung ?? '';
+  const zaehler = () => sicherungLaden(Date.now())?.zaehler;
+
+  /** iPad 1 signs in, its connection drops (getrennt, no channel), the teacher removes it. */
+  function entferntes() {
+    const api = anbieter();
+    api.eroeffnen();
+    const a = kanalMit(api);
+    api.aufnehmen(a.kanal);
+    a.empfangen(verbindungText(anmeldung(undefined)));
+    const k = kennung();
+    a.ende();
+    api.geraetEntfernen('ipad-1');
+    expect(a.gesendet.filter((t) => t === entfernt)).toEqual([]); // no channel: nothing could be sent then
+    return { api, k };
+  }
+
+  it('a bare claim of its old place is answered „entfernt“, not counted as a new iPad', () => {
+    const { api, k } = entferntes();
+    const z = zaehler();
+    const b = kanalMit(api);
+    api.aufnehmen(b.kanal);
+    b.empfangen(verbindungText({ t: 'anmelden', id: 'ipad-1', kennung: k }));
+    expect(b.gesendet).toEqual([entfernt]);
+    expect(b.zu.geschlossen).toBe(false);
+    vi.advanceTimersByTime(VOLL_SCHLIESSEN_MS);
+    expect(b.zu.geschlossen).toBe(true);
+    expect(zaehler()).toBe(z);
+    expect(sicherungLaden(Date.now())?.stand.geraete.map((g) => g.id)).toEqual(['haupt']);
+  });
+
+  it('a reconnect through its standing place is answered „entfernt“ instead of a silent close', () => {
+    const { api } = entferntes();
+    const b = kanalMit(api);
+    api.aufnehmen(b.kanal, 'ipad-1');
+    b.empfangen(verbindungText(anmeldung(undefined)));
+    expect(b.gesendet).toEqual([entfernt]);
+    vi.advanceTimersByTime(VOLL_SCHLIESSEN_MS);
+    expect(b.zu.geschlossen).toBe(true);
+  });
+
+  it('a new iPad (no claim, or after it forgot its place) still joins, with the next number', () => {
+    const { api } = entferntes();
+    const neu = kanalMit(api);
+    api.aufnehmen(neu.kanal);
+    neu.empfangen(verbindungText(anmeldung(undefined)));
+    expect(neu.gesendet[0]).toContain('"name":"iPad 2"');
+    expect(neu.gesendet).not.toContain(entfernt);
+  });
+
+  it('a claim of another lesson is no claim of the removed id', () => {
+    const { api } = entferntes();
+    const b = kanalMit(api);
+    api.aufnehmen(b.kanal);
+    b.empfangen(verbindungText({ t: 'anmelden', id: 'ipad-1', kennung: 'AAAAAAAA' }));
+    expect(b.gesendet).not.toContain(entfernt);
+    expect(b.gesendet[0]).toContain('hallo');
+  });
+
+  it('after the lesson ended the claim is an ordinary one again', () => {
+    const { api, k } = entferntes();
+    api.stundeBeenden();
+    api.eroeffnen();
+    const b = kanalMit(api);
+    api.aufnehmen(b.kanal);
+    b.empfangen(verbindungText({ t: 'anmelden', id: 'ipad-1', kennung: k }));
+    expect(b.gesendet).not.toContain(entfernt);
+    expect(b.gesendet[0]).toContain('hallo');
+  });
+});
