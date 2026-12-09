@@ -36,8 +36,7 @@ export interface StundeApi {
   aufnehmen(kanal: Kanal, platzFuer?: string): void;
   /** An iPad is connected to the host: it says who it was, the host's greeting tells it its name. */
   beitreten(kanal: Kanal): void;
-  /** A request: on the host applied at once, on an iPad sent to the host. */
-  /** False when the teacher's device refused it (`meldung` says why); an iPad only sends, so true. */
+  /** A request: on the host applied at once, on an iPad sent to the host. False when the teacher's device refused it (`meldung` says why); an iPad only sends, so true. */
   anfragen(anfrage: Anfrage): boolean;
   /**
    * The host gives a task to chosen children (their ids): only their devices show it until it is done; several

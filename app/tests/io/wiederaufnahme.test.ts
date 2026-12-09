@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PLATZ_MS, VERBRAUCHT_MS } from '../../src/io/netz';
 import { EREIGNIS_MIN_MS, GEHALTEN_MS, Wiederaufnahme, kommtZurueck, streuen, type Verbund } from '../../src/io/wiederaufnahme';
-import { LANGE_WEG_MS } from '../../src/logic/stunde/wiederzeiten';
+import { ausBase64url } from '../../src/logic/netz/einladung';
+import { LANGE_WEG_MS, NEU_MS } from '../../src/logic/stunde/wiederzeiten';
 import { anspruchPruefen, type Rueckweg } from '../../src/logic/stunde/wieder';
 
 const bereiten = vi.hoisted(() => vi.fn());
@@ -10,10 +11,11 @@ vi.mock('../../src/logic/netz/identitaet', async (orig) => ({
   ...(await orig<typeof import('../../src/logic/netz/identitaet')>()),
   platzCode: () => new Uint8Array([1, 2, 3]),
 }));
+const speicher = vi.hoisted(() => ({ laden: vi.fn(), speichern: vi.fn(), vergessen: vi.fn() }));
 vi.mock('../../src/io/stundeSpeicher', () => ({
-  rueckwegLaden: () => undefined,
-  rueckwegSpeichern: () => undefined,
-  rueckwegVergessen: () => undefined,
+  rueckwegLaden: speicher.laden,
+  rueckwegSpeichern: speicher.speichern,
+  rueckwegVergessen: speicher.vergessen,
 }));
 
 // An iPad that lost its connection takes its stored place again: pauses are spread (x0.7 … x1.3) so iPads that lost the
@@ -225,6 +227,95 @@ describe('Wiederaufnahme: tries of an iPad', () => {
     expect(fremd.lesen().kannVersuchen).toBe(false);
     await w.versuchen();
     expect(w.lesen().kannVersuchen).toBe(true);
+  });
+
+  describe('the way back kept on the device and over the live channel', () => {
+    const kanalMit = () => ({ schliessen: vi.fn(), beiEnde: vi.fn(), senden: vi.fn() });
+    const ruecken = (w2: Wiederaufnahme) => (w2 as unknown as { rueckweg: Rueckweg | undefined }).rueckweg;
+    beforeEach(() => {
+      speicher.laden.mockReset();
+      speicher.vergessen.mockReset();
+    });
+
+    it('a newer place stored by another page of the device is used, an older one is not', async () => {
+      speicher.laden.mockReturnValue({ kennung: 'k1', code: 'BBBB', zeit: Date.now() + 1000 });
+      await w.versuchen();
+      expect(nehmen).toHaveBeenLastCalledWith(ausBase64url('BBBB'));
+      speicher.laden.mockReturnValue({ kennung: 'k1', code: 'CCCC', zeit: Date.now() - 100000 });
+      await machen(EREIGNIS_MIN_MS * 100);
+      expect(nehmen.mock.calls.every(([b]) => String(b) !== String(ausBase64url('CCCC')))).toBe(true);
+      expect(ruecken(w)?.code).toBe('BBBB');
+    });
+
+    it('after a reload (nothing in memory) the place stored on the device is used', async () => {
+      const neu = new Wiederaufnahme(new Map(), undefined, () => 0.5);
+      neu.anbinden(v);
+      const n = vi.fn<(b: Uint8Array) => Promise<never>>().mockRejectedValue(new Error('nein'));
+      (neu as unknown as { nehmen: typeof n }).nehmen = n;
+      speicher.laden.mockReturnValue({ kennung: 'k1', code: 'BBBB', zeit: Date.now() });
+      await neu.versuchen();
+      expect(n).toHaveBeenCalledWith(ausBase64url('BBBB'));
+    });
+
+    it('a place that was used is forgotten here and on the device', async () => {
+      const kanal = kanalMit();
+      nehmen.mockResolvedValue(kanal as never);
+      const beitreten = vi.spyOn(v, 'beitreten');
+      await w.versuchen();
+      expect(beitreten).toHaveBeenCalledWith(kanal);
+      expect(ruecken(w)).toBeUndefined();
+      expect(speicher.vergessen).toHaveBeenCalledTimes(1);
+      beitreten.mockRestore();
+    });
+
+    it('a scanned code that joins forgets the stored place too', async () => {
+      const kanal = kanalMit();
+      nehmen.mockResolvedValue(kanal as never);
+      const beitreten = vi.spyOn(v, 'beitreten');
+      await w.mitCode(new Uint8Array([1, 2, 3]));
+      expect(beitreten).toHaveBeenCalledWith(kanal);
+      expect(kanal.schliessen).not.toHaveBeenCalled();
+      expect(ruecken(w)).toBeUndefined();
+      expect(speicher.vergessen).toHaveBeenCalledTimes(1);
+      beitreten.mockRestore();
+    });
+
+    it('a scan that comes second closes its channel; it spends the stored place only when it was that very place', async () => {
+      const kanal = kanalMit();
+      nehmen.mockImplementation(() => {
+        verbunden = true; // an automatic try was quicker, while this one was on its way
+        return Promise.resolve(kanal as never);
+      });
+      const beitreten = vi.spyOn(v, 'beitreten');
+      await w.mitCode(new Uint8Array([1, 2, 3])); // another place than the stored one
+      expect(kanal.schliessen).toHaveBeenCalledTimes(1);
+      expect(ruecken(w)?.code).toBe('AAAA');
+      expect(speicher.vergessen).not.toHaveBeenCalled();
+      verbunden = false;
+      await w.mitCode(ausBase64url('AAAA') ?? new Uint8Array()); // the stored one
+      expect(kanal.schliessen).toHaveBeenCalledTimes(2);
+      expect(ruecken(w)).toBeUndefined();
+      expect(speicher.vergessen).toHaveBeenCalledTimes(1);
+      expect(beitreten).not.toHaveBeenCalled();
+      beitreten.mockRestore();
+    });
+
+    it('an automatic try still running gives way to a scan: its channel is closed, nobody joins twice', async () => {
+      const spaet = kanalMit();
+      const scan = kanalMit();
+      let spaetOk: (k: never) => void = () => undefined;
+      nehmen.mockReturnValueOnce(new Promise((ok) => (spaetOk = ok)) as never).mockResolvedValueOnce(scan as never);
+      const beitreten = vi.spyOn(v, 'beitreten');
+      const versuch = w.versuchen();
+      await w.mitCode(new Uint8Array([1, 2, 3]));
+      expect(beitreten).toHaveBeenCalledTimes(1);
+      expect(beitreten).toHaveBeenCalledWith(scan);
+      spaetOk(spaet as never);
+      await versuch;
+      expect(spaet.schliessen).toHaveBeenCalledTimes(1);
+      expect(beitreten).toHaveBeenCalledTimes(1);
+      beitreten.mockRestore();
+    });
   });
 });
 
@@ -468,6 +559,288 @@ describe('Wiederaufnahme: host places', () => {
     void (w as unknown as { machen(i: string): Promise<void> }).machen('a');
     await vi.advanceTimersByTimeAsync(0);
     expect(bereiten).toHaveBeenCalledTimes(1);
+  });
+
+  describe('renewing and re-placing (audit r38)', () => {
+    const ereignisse = new Map<string, () => void>();
+    const innen = () =>
+      w as unknown as {
+        plaetze: Map<string, { platz: unknown; code: Uint8Array }>;
+        gehalten: Map<string, Map<unknown, number>>;
+        gesendet: Map<string, unknown>;
+      };
+    const echte = (n: number) => ({ ufrag: 'ufrag', pwd: 'pwd', fingerabdruck: new Uint8Array(32).fill(n) }) as never;
+    /** A place whose end the test decides: `kommtAn(kanal)` = the iPad came, `scheitert()` = spent. */
+    const platzMit = (o: { frei?: () => boolean; art?: string } = {}) => {
+      let kommtAn: (k: unknown) => void = () => undefined;
+      let scheitert: (e?: unknown) => void = () => undefined;
+      const kommt = new Promise<unknown>((ok, no) => {
+        kommtAn = ok;
+        scheitert = no;
+      });
+      return {
+        angebot: { kandidaten: [{ adresse: { art: o.art ?? 'ipv4' } }] },
+        schliessen: vi.fn(),
+        frei: o.frei ?? (() => true),
+        kommt,
+        kommtAn,
+        scheitert: () => scheitert(new Error('verbraucht')),
+      };
+    };
+    const kanalNeu = () => ({ senden: vi.fn().mockReturnValue(true), beiEnde: vi.fn(), schliessen: vi.fn() });
+    const mitIpads = (ids: string[]) => {
+      ipads = ids;
+      w = new Wiederaufnahme(new Map(ids.map((id) => [id, IDENT])), undefined, () => 0.5);
+      w.anbinden(v);
+      (w as unknown as { codesZeigen(): void }).codesZeigen = () => undefined;
+    };
+    beforeEach(() => {
+      ereignisse.clear();
+      vi.stubGlobal('document', {
+        visibilityState: 'visible',
+        addEventListener: (n: string, f: () => void) => ereignisse.set(n, f),
+        removeEventListener: () => undefined,
+      });
+      vi.stubGlobal('window', {
+        setTimeout: (f: () => void, ms: number) => setTimeout(f, ms),
+        clearTimeout: (id: number) => clearTimeout(id),
+        addEventListener: (n: string, f: () => void) => ereignisse.set(n, f),
+        removeEventListener: () => undefined,
+      });
+    });
+    const imNetz = async () => {
+      ereignisse.get('online')?.();
+      await vi.advanceTimersByTimeAsync(0);
+    };
+
+    it('back online, every free place is made anew; one that is being reached is left alone', async () => {
+      mitIpads(['a', 'b']);
+      innen().plaetze.set('a', { platz: platzMit(), code: new Uint8Array([1]) });
+      innen().plaetze.set('b', { platz: platzMit({ frei: () => false }), code: new Uint8Array([2]) });
+      bereiten.mockResolvedValue(platzMit());
+      w.beobachten(false);
+      await imNetz();
+      expect(bereiten).toHaveBeenCalledTimes(1);
+    });
+
+    it('back online, an iPad whose making failed is tried at once, not at the end of its pause', async () => {
+      bereiten.mockRejectedValueOnce(new Error('x')).mockResolvedValue(platzMit());
+      platzFuer('a');
+      await vi.advanceTimersByTimeAsync(0);
+      expect(bereiten).toHaveBeenCalledTimes(1); // failed, a retry waits for 5 s
+      w.beobachten(false);
+      await imNetz();
+      expect(bereiten).toHaveBeenCalledTimes(2);
+      expect(innen().plaetze.has('a')).toBe(true);
+    });
+
+    describe('bereitstellen (the camera is decided)', () => {
+      it('makes a place for an iPad that has none', async () => {
+        bereiten.mockResolvedValue(platzMit());
+        w.bereitstellen(false);
+        await vi.advanceTimersByTimeAsync(0);
+        expect(bereiten).toHaveBeenCalledTimes(1);
+        expect(innen().plaetze.has('a')).toBe(true);
+      });
+
+      it('makes a free place that names only hidden addresses anew — with the camera on only', async () => {
+        const verdeckt = platzMit({ art: 'mdns' });
+        innen().plaetze.set('a', { platz: verdeckt, code: new Uint8Array([1]) });
+        bereiten.mockResolvedValue(platzMit());
+        w.bereitstellen(false);
+        await vi.advanceTimersByTimeAsync(0);
+        expect(bereiten).not.toHaveBeenCalled();
+        w.bereitstellen(true);
+        await vi.advanceTimersByTimeAsync(0);
+        expect(bereiten).toHaveBeenCalledTimes(1);
+      });
+
+      it('leaves a place that has a real address, or is being reached', async () => {
+        innen().plaetze.set('a', { platz: platzMit({ art: 'ipv4' }), code: new Uint8Array([1]) });
+        w.bereitstellen(true);
+        innen().plaetze.set('a', { platz: platzMit({ art: 'mdns', frei: () => false }), code: new Uint8Array([1]) });
+        w.bereitstellen(true);
+        await vi.advanceTimersByTimeAsync(0);
+        expect(bereiten).not.toHaveBeenCalled();
+      });
+    });
+
+    it('a place the iPad came through is spent: it leaves the places, the iPad is taken on, a new place is kept', async () => {
+      const aufnehmen = vi.spyOn(v, 'aufnehmen');
+      const p1 = platzMit();
+      const p2 = platzMit();
+      bereiten.mockResolvedValueOnce(p1).mockResolvedValueOnce(p2);
+      kanal = { senden: vi.fn().mockReturnValue(true) };
+      await machen();
+      const k = kanalNeu();
+      p1.kommtAn(k);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(aufnehmen).toHaveBeenCalledWith(k, 'a');
+      expect(innen().plaetze.has('a')).toBe(false);
+      aufnehmen.mockRestore();
+    });
+
+    it('a held place that became the iPad\'s channel is not closed later; the newer place stays', async () => {
+      const p1 = platzMit();
+      const p2 = platzMit();
+      bereiten.mockResolvedValueOnce(p1).mockResolvedValueOnce(p2);
+      kanal = { senden: vi.fn().mockReturnValue(true) };
+      await machen();
+      await machen(1000); // P2 made, P1 held as the iPad's way back
+      expect(innen().gehalten.get('a')?.has(p1)).toBe(true);
+      p1.kommtAn(kanalNeu()); // the iPad came through P1 after all
+      await vi.advanceTimersByTimeAsync(0);
+      expect(innen().gehalten.has('a')).toBe(false);
+      expect(innen().plaetze.get('a')?.platz).toBe(p2);
+      await vi.advanceTimersByTimeAsync(GEHALTEN_MS);
+      expect(p1.schliessen).not.toHaveBeenCalled();
+      expect(p2.schliessen).not.toHaveBeenCalled();
+    });
+
+    it('a channel that closes again before it counted gets the iPad a place, unless it has one', async () => {
+      const p1 = platzMit();
+      const p2 = platzMit();
+      bereiten.mockResolvedValueOnce(p1).mockResolvedValueOnce(p2).mockResolvedValue(platzMit());
+      kanal = { senden: vi.fn().mockReturnValue(true) };
+      await machen();
+      const k = kanalNeu();
+      p1.kommtAn(k);
+      await vi.advanceTimersByTimeAsync(0);
+      const beiEnde = k.beiEnde.mock.calls[0]?.[0] as () => void;
+      expect(beiEnde).toBeTypeOf('function');
+      beiEnde(); // no place left for the iPad: a new one is made
+      await vi.advanceTimersByTimeAsync(0);
+      expect(bereiten).toHaveBeenCalledTimes(2);
+      expect(innen().plaetze.get('a')?.platz).toBe(p2);
+      const gesendet = kanal.senden.mock.calls.length;
+      beiEnde(); // it has one now: nothing more
+      await vi.advanceTimersByTimeAsync(0);
+      expect(bereiten).toHaveBeenCalledTimes(2);
+      expect(kanal.senden).toHaveBeenCalledTimes(gesendet);
+    });
+
+    describe('a place that is spent without a channel', () => {
+      it('leaves the places and is made anew after NEU_MS, not sooner', async () => {
+        const p1 = platzMit();
+        bereiten.mockResolvedValueOnce(p1).mockResolvedValue(platzMit());
+        await machen();
+        p1.scheitert();
+        await vi.advanceTimersByTimeAsync(NEU_MS - 1);
+        expect(innen().plaetze.has('a')).toBe(false);
+        expect(bereiten).toHaveBeenCalledTimes(1);
+        await vi.advanceTimersByTimeAsync(1);
+        expect(bereiten).toHaveBeenCalledTimes(2);
+        expect(innen().plaetze.has('a')).toBe(true);
+      });
+
+      it('that was replaced meanwhile leaves the newer place alone', async () => {
+        const p1 = platzMit();
+        const p2 = platzMit();
+        bereiten.mockResolvedValueOnce(p1).mockResolvedValueOnce(p2).mockResolvedValue(platzMit());
+        kanal = undefined; // nothing was sent: P1 is closed at once when P2 comes
+        await machen();
+        await machen();
+        expect(innen().plaetze.get('a')?.platz).toBe(p2);
+        p1.scheitert();
+        await vi.advanceTimersByTimeAsync(NEU_MS * 5);
+        expect(innen().plaetze.get('a')?.platz).toBe(p2);
+        expect(bereiten).toHaveBeenCalledTimes(2);
+      });
+
+      it('that was held as a way back is released, so no timer is left to close it', async () => {
+        const p1 = platzMit();
+        const p2 = platzMit();
+        bereiten.mockResolvedValueOnce(p1).mockResolvedValueOnce(p2);
+        kanal = { senden: vi.fn().mockReturnValue(true) };
+        await machen();
+        await machen(1000);
+        expect(innen().gehalten.get('a')?.has(p1)).toBe(true);
+        p1.scheitert();
+        await vi.advanceTimersByTimeAsync(0);
+        expect(innen().gehalten.has('a')).toBe(false);
+        expect(vi.getTimerCount()).toBe(0);
+      });
+
+      it('does not touch a place that was made while it waited to be made anew', async () => {
+        const p1 = platzMit();
+        const p2 = platzMit();
+        bereiten.mockResolvedValueOnce(p1).mockResolvedValueOnce(p2);
+        kanal = { senden: vi.fn().mockReturnValue(true) };
+        await machen();
+        p1.scheitert();
+        await vi.advanceTimersByTimeAsync(0);
+        await machen(); // made by hand before the pause is over
+        const gesendet = kanal.senden.mock.calls.length;
+        await vi.advanceTimersByTimeAsync(NEU_MS);
+        expect(kanal.senden).toHaveBeenCalledTimes(gesendet);
+        expect(bereiten).toHaveBeenCalledTimes(2);
+      });
+    });
+
+    describe('a place that comes after things changed', () => {
+      it('is closed when the iPad left the lesson meanwhile', async () => {
+        let bereit: (p: unknown) => void = () => undefined;
+        const p1 = platzMit();
+        bereiten.mockReturnValueOnce(new Promise((ok) => (bereit = ok)));
+        await machen();
+        ipads = [];
+        bereit(p1);
+        await vi.advanceTimersByTimeAsync(0);
+        expect(p1.schliessen).toHaveBeenCalledTimes(1);
+        expect(innen().plaetze.has('a')).toBe(false);
+        expect(bereiten).toHaveBeenCalledTimes(1);
+      });
+
+      it('is closed when the iPad answered with another identity meanwhile, and a place for the new one is made', async () => {
+        w = new Wiederaufnahme(new Map([['a', echte(1)]]), undefined, () => 0.5);
+        w.anbinden(v);
+        (w as unknown as { codesZeigen(): void }).codesZeigen = () => undefined;
+        let bereit: (p: unknown) => void = () => undefined;
+        const p1 = platzMit();
+        const p2 = platzMit();
+        bereiten.mockReturnValueOnce(new Promise((ok) => (bereit = ok))).mockResolvedValueOnce(p2);
+        await machen();
+        w.angenommen('a', echte(2)); // another iPad behind the same id: the place being made is for the old one
+        bereit(p1);
+        await vi.advanceTimersByTimeAsync(0);
+        expect(p1.schliessen).toHaveBeenCalledTimes(1);
+        expect(bereiten).toHaveBeenCalledTimes(2);
+        expect(bereiten.mock.calls[1]?.[0]).toEqual(echte(2));
+        expect(innen().plaetze.get('a')?.platz).toBe(p2);
+      });
+
+      it('is closed when the old place is being reached just now: it decides', async () => {
+        const alt = platzMit({ frei: () => false });
+        innen().plaetze.set('a', { platz: alt, code: new Uint8Array([1]) });
+        const neu = platzMit();
+        bereiten.mockResolvedValue(neu);
+        await machen();
+        expect(neu.schliessen).toHaveBeenCalledTimes(1);
+        expect(alt.schliessen).not.toHaveBeenCalled();
+        expect(innen().plaetze.get('a')?.platz).toBe(alt);
+      });
+    });
+
+    it('an old place that was never sent is closed at once, not held', async () => {
+      const alt = platzMit();
+      innen().plaetze.set('a', { platz: alt, code: new Uint8Array([1]) }); // never sent: no channel took it
+      bereiten.mockResolvedValue(platzMit());
+      await machen();
+      expect(alt.schliessen).toHaveBeenCalledTimes(1);
+      expect(innen().gehalten.has('a')).toBe(false);
+    });
+
+    it('an iPad with another identity loses the place made for the old one', async () => {
+      w = new Wiederaufnahme(new Map([['a', echte(1)]]), undefined, () => 0.5);
+      w.anbinden(v);
+      (w as unknown as { codesZeigen(): void }).codesZeigen = () => undefined;
+      const alt = platzMit();
+      innen().plaetze.set('a', { platz: alt, code: new Uint8Array([1]) });
+      bereiten.mockReturnValue(new Promise(() => undefined));
+      w.angenommen('a', echte(2));
+      expect(alt.schliessen).toHaveBeenCalledTimes(1);
+      expect(innen().plaetze.has('a')).toBe(false);
+    });
   });
 });
 
