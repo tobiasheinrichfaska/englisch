@@ -144,6 +144,18 @@ export function reibmasse(breite: number, hoehe: number, rand = 10): Reibmasse {
 }
 
 /**
+ * The upper hub button ("Per QR aufnehmen"): radius and centre height. It sits in the upper wheel's inner
+ * hole, but never so high that it leaves the screen: on short landscape screens the hole lies above the
+ * top edge, so the button stays whole at the top (4 px margin) instead.
+ */
+export function oberKnopf(rOben: number, obenY: number): { readonly r: number; readonly y: number } {
+  const r = Math.max(26, Math.min(rOben * 0.12, 54));
+  const innenOben = rOben * 0.42;
+  const imLoch = Math.min(Math.max(obenY, r + 10), obenY + innenOben - r - 6);
+  return { r, y: Math.max(imLoch, r + 4) };
+}
+
+/**
  * Rotation (degrees, SVG) of a name written along a ray at `winkel`, facing outward: it reads outward on the upper half and the right; in the lower left it would stand
  * on its head, so there it reads inward.
  */
