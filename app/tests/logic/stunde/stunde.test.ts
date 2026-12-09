@@ -807,6 +807,21 @@ describe('Version', () => {
   });
 });
 
+describe('Stand: the start of a round (rundeAb)', () => {
+  it('must be a whole number from 0 to the number of cards — else the state is refused', () => {
+    const roh = JSON.parse(standText(gestartet(beispiel()))) as { stand: { aufgaben: { karten: number; rundeAb: unknown }[] } };
+    const lauf = roh.stand.aufgaben[0];
+    if (!lauf) throw new Error('setup');
+    const lesen = (rundeAb: unknown) => {
+      lauf.rundeAb = rundeAb;
+      return hostNachrichtLesen(JSON.stringify(roh)).ok;
+    };
+    expect(lesen(0)).toBe(true);
+    expect(lesen(lauf.karten)).toBe(true);
+    for (const schlecht of [-1, lauf.karten + 1, 1.5, '0', null]) expect(lesen(schlecht)).toBe(false);
+  });
+});
+
 describe('Anfragen (device → host)', () => {
   const fehler = (text: string) => {
     const r = anfrageLesen(text);

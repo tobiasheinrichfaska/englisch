@@ -416,6 +416,28 @@ describe('a child taken out while it holds a card (regression)', () => {
     const u = ok(kindWeg(tom, kid(s0, 'Tom')));
     expect(namen(schnappenDarf(u))).toEqual(['Mia', 'Ben']);
   });
+
+  it('Schnappen: the one who holds the current card leaves — it is read out anew', () => {
+    const s0 = beispiel();
+    let s = ok(schnappen(schnapp(beispiel(), true), B.id, kid(s0, 'Tom'), 0));
+    s = ok(vorgelesen(s, H.id));
+    expect(an(s, 'a1').vorgelesen).toBe(true);
+    // Another child leaving does not touch it …
+    expect(an(ok(kindWeg(s, kid(s0, 'Mia'))), 'a1').vorgelesen).toBe(true);
+    // … the reader leaving does.
+    expect(an(ok(kindWeg(s, kid(s0, 'Tom'))), 'a1').vorgelesen).toBe(false);
+  });
+});
+
+describe('„Vorgelesen“ on a finished task', () => {
+  it('is refused', () => {
+    const s0 = beispiel();
+    let s = ok(uebungStarten(s0, 'zoo', 2, 1, { kinder: ids(s0, 'Mia', 'Tom'), zuhoeren: true }));
+    s = ok(weiter(ok(vorgelesen(s, H.id)), H.id, 0));
+    s = ok(weiter(ok(vorgelesen(s, H.id)), H.id, 1));
+    expect(an(s, 'a1').karte).toBe(2);
+    expect(nein(vorgelesen(s, H.id))).toBe('Die Übung ist schon geschafft.');
+  });
 });
 
 describe('Reihum: a child taken out in the middle of a card (regression)', () => {
