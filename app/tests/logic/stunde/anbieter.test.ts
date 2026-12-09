@@ -5,9 +5,12 @@ import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import roh from '../../../src/daten/uebungen.json';
 import type { Kanal } from '../../../src/io/netz';
-import { sicherungLaden } from '../../../src/io/stundeSpeicher';
+import { meldungenLaden, meldungenLeeren } from '../../../src/io/meldungen';
+import { namenLaden, namenSpeichern } from '../../../src/io/namen';
+import { ausweisLaden, sicherungLaden } from '../../../src/io/stundeSpeicher';
 import { BEENDEN_SPERRE_MS } from '../../../src/logic/stunde/anzeige';
-import { MAX_GERAETE } from '../../../src/logic/stunde/stunde';
+import { anfrageText, standText } from '../../../src/logic/stunde/nachrichten';
+import { MAX_GERAETE, geraetDazu, namenAmGeraet, stundeNeu, type Stand } from '../../../src/logic/stunde/stunde';
 import { VOLL_TEXT, ZAEHLER_TEXT, verbindungText } from '../../../src/logic/stunde/verbindung';
 import { ANMELDE_MS, VOLL_SCHLIESSEN_MS } from '../../../src/logic/stunde/drossel';
 import { anmeldung, MAX_IPADS, VERSION_SPRUNG } from '../../../src/logic/stunde/wieder';
@@ -62,6 +65,7 @@ function ipad(api: StundeApi) {
 
 beforeEach(() => {
   angezeigt.length = 0;
+  meldungenLeeren();
   vi.useFakeTimers();
   vi.stubGlobal('window', globalThis);
   const speicher = new Map<string, string>();
@@ -253,12 +257,15 @@ describe('audit 5: the host under load and after a reload', () => {
     api.eroeffnen();
     const a = offen(api);
     const b = offen(api);
-    api.anfragen({ typ: 'kindNeu', name: 'Mia', geraet: 'ipad-1' });
-    const vorher = b.gesendet.length;
-    for (let i = 0; i < 200; i += 1) a.empfangen(JSON.stringify({ typ: 'kindNeu', name: `K${i}`, geraet: 'ipad-1' }));
-    const kinder = sicherungLaden(Date.now())?.stand.kinder.length ?? 0;
-    expect(kinder).toBeLessThan(40);
-    expect(b.gesendet.length - vorher).toBeLessThan(40);
+    const staende = (k: { gesendet: string[] }) => k.gesendet.filter((t) => t.startsWith('{"typ":"stand"')).length;
+    const vorher = staende(b);
+    // „namen“ is not capped by the lesson (a „kindNeu“ flood stops at MAX_TEILNEHMER on its own): each
+    // distinct list changes the state, so only the rate limit keeps the excess out of the host.
+    for (let i = 0; i < 200; i += 1) a.empfangen(anfrageText({ typ: 'namen', namen: [`K${i}`] }));
+    const durch = staende(b) - vorher;
+    expect(durch).toBeGreaterThan(0); // the first messages (the bucket) do get through
+    expect(durch).toBeLessThan(25);
+    expect(sicherungLaden(Date.now())?.stand.kinder.map((k) => k.name)).toEqual([`K${durch - 1}`]);
   });
 
   it('a repeated „hallo“ of a known iPad answers only that iPad', () => {
@@ -389,5 +396,369 @@ describe('an iPad taken out while it was away is told when it comes back (regres
     b.empfangen(verbindungText({ t: 'anmelden', id: 'ipad-1', kennung: k }));
     expect(b.gesendet).not.toContain(entfernt);
     expect(b.gesendet[0]).toContain('hallo');
+  });
+});
+
+
+/** A device's two ends as the test drives them: what it was sent, closing, and the messages it sends. */
+function strom() {
+  const gesendet: string[] = [];
+  const zu = { geschlossen: false };
+  let empfangen: (text: string) => void = () => undefined;
+  const enden: (() => void)[] = [];
+  const kanal: Kanal = {
+    weg: 'Test',
+    gegenueber: undefined,
+    senden: (text) => gesendet.push(text) > 0,
+    schliessen: () => void (zu.geschlossen = true),
+    beiNachricht: (f) => void (empfangen = f),
+    beiEnde: (f) => void enden.push(f),
+  };
+  return { kanal, gesendet, zu, empfangen: (t: string) => empfangen(t), ende: () => enden.forEach((f) => f()) };
+}
+const standTexte = (k: { gesendet: string[] }) => k.gesendet.filter((t) => t.startsWith('{"typ":"stand"'));
+const gespeichert = () => sicherungLaden(Date.now())?.stand;
+
+describe('audit r38: the host dispatches what an iPad sends', () => {
+  /** The host with iPad 1 (and, when asked, iPad 2) in the lesson. */
+  function stunde(anzahl = 1) {
+    const api = anbieter();
+    api.eroeffnen();
+    const ipads = Array.from({ length: anzahl }, () => {
+      const s = strom();
+      api.aufnehmen(s.kanal);
+      s.empfangen(verbindungText(anmeldung(undefined)));
+      return s;
+    });
+    return { api, ipads };
+  }
+
+  it('a second „eroeffnen“ does not replace the running lesson', () => {
+    const { api } = stunde();
+    const kennung = gespeichert()?.kennung;
+    api.eroeffnen();
+    expect(gespeichert()?.kennung).toBe(kennung);
+    expect(gespeichert()?.geraete.map((g) => g.id)).toEqual(['haupt', 'ipad-1']);
+  });
+
+  it('an iPad coming back gets the state again, and only it', () => {
+    const { api, ipads } = stunde(2);
+    const [a, b] = ipads as [ReturnType<typeof strom>, ReturnType<typeof strom>];
+    a.empfangen(anfrageText({ typ: 'namen', namen: ['Mia'] }));
+    a.ende();
+    const bVorher = standTexte(b).length;
+    const neu = strom();
+    api.aufnehmen(neu.kanal, 'ipad-1');
+    neu.empfangen(verbindungText(anmeldung(undefined)));
+    const stand = gespeichert();
+    expect(stand?.kinder.map((k) => k.name)).toEqual(['Mia']);
+    expect(neu.gesendet[0]).toContain('"hallo"');
+    expect(neu.gesendet.at(-1)).toBe(standText(stand as Stand)); // nothing changed: only this device catches up
+    expect(standTexte(b)).toHaveLength(bVorher);
+  });
+
+  it('a new iPad does not get the state twice: its arrival is broadcast once', () => {
+    const { ipads } = stunde();
+    expect(standTexte(ipads[0] as ReturnType<typeof strom>)).toHaveLength(1);
+  });
+
+  it('a connection that was replaced no longer acts as its iPad', () => {
+    const { api, ipads } = stunde();
+    const alt = ipads[0] as ReturnType<typeof strom>;
+    const neu = strom();
+    api.aufnehmen(neu.kanal, 'ipad-1');
+    neu.empfangen(verbindungText(anmeldung(undefined)));
+    expect(alt.zu.geschlossen).toBe(true);
+    const vorher = gespeichert();
+    alt.empfangen(anfrageText({ typ: 'namen', namen: ['Alt'] }));
+    expect(gespeichert()).toEqual(vorher);
+    alt.ende(); // the old channel's end must not take the new one's place away
+    neu.empfangen(anfrageText({ typ: 'namen', namen: ['Neu'] }));
+    expect(gespeichert()?.kinder.map((k) => k.name)).toEqual(['Neu']);
+  });
+
+  it('the answer to „uhr“ carries the host time and goes to the asker', () => {
+    const { ipads } = stunde(2);
+    const [a, b] = ipads as [ReturnType<typeof strom>, ReturnType<typeof strom>];
+    const vorher = b.gesendet.length;
+    a.empfangen(verbindungText({ t: 'uhr', a: 1234 }));
+    expect(a.gesendet.at(-1)).toBe(verbindungText({ t: 'zeit', a: 1234, b: Date.now() }));
+    expect(b.gesendet).toHaveLength(vorher);
+  });
+
+  it('a „ping“ is answered with the same number', () => {
+    const { ipads } = stunde();
+    const a = ipads[0] as ReturnType<typeof strom>;
+    a.empfangen(verbindungText({ t: 'ping', n: 7 }));
+    expect(a.gesendet.at(-1)).toBe(verbindungText({ t: 'pong', n: 7 }));
+  });
+
+  describe('„Klingt falsch?“ from an iPad', () => {
+    const meldung = (text: string) => verbindungText({ t: 'meldung', text, datei: '', wo: 'Test' });
+
+    it('is kept under the name the host gave the iPad, once per second at most', () => {
+      const { ipads } = stunde();
+      const a = ipads[0] as ReturnType<typeof strom>;
+      a.empfangen(meldung('hot dog'));
+      a.empfangen(meldung('hot dog')); // the same moment: dropped
+      vi.advanceTimersByTime(500);
+      a.empfangen(meldung('hot dog')); // still too close
+      expect(meldungenLaden().map((m) => [m.text, m.von, m.anzahl])).toEqual([['hot dog', 'iPad 1', 1]]);
+      vi.advanceTimersByTime(1000);
+      a.empfangen(meldung('hot dog'));
+      expect(meldungenLaden().map((m) => [m.von, m.anzahl])).toEqual([['iPad 1', 2]]);
+    });
+
+    it('is throttled per iPad: another iPad right behind the first one still counts', () => {
+      const { ipads } = stunde(2);
+      const [a, b] = ipads as [ReturnType<typeof strom>, ReturnType<typeof strom>];
+      a.empfangen(meldung('hot dog'));
+      b.empfangen(meldung('hot dog'));
+      expect(meldungenLaden().map((m) => [m.von, m.anzahl]).sort()).toEqual([['iPad 1', 1], ['iPad 2', 1]]);
+    });
+  });
+
+  it('a request that changes the state is kept on the host and goes to every iPad, once', () => {
+    const { ipads } = stunde(2);
+    const [a, b] = ipads as [ReturnType<typeof strom>, ReturnType<typeof strom>];
+    const vorher = standTexte(b).length;
+    a.empfangen(anfrageText({ typ: 'namen', namen: ['Mia'] }));
+    expect(gespeichert()?.kinder.map((k) => k.name)).toEqual(['Mia']);
+    expect(standTexte(b)).toHaveLength(vorher + 1);
+    expect(standTexte(b).at(-1)).toBe(standText(gespeichert() as Stand));
+    a.empfangen(anfrageText({ typ: 'namen', namen: ['Mia'] })); // nothing new
+    expect(standTexte(b)).toHaveLength(vorher + 1);
+    expect(standTexte(a).at(-1)).toBe(standText(gespeichert() as Stand));
+  });
+
+  it('a refused request is answered only to the asker and leaves the state', () => {
+    const { ipads } = stunde(2);
+    const [a, b] = ipads as [ReturnType<typeof strom>, ReturnType<typeof strom>];
+    const vorher = gespeichert();
+    const bVorher = b.gesendet.length;
+    a.empfangen(anfrageText({ typ: 'kindNeu', name: 'Mia', geraet: 'ipad-1' })); // only the teacher's device may
+    expect(a.gesendet.at(-1)).toContain('abgelehnt');
+    expect(gespeichert()).toEqual(vorher);
+    expect(b.gesendet).toHaveLength(bVorher);
+  });
+});
+
+describe('audit r38: an iPad in a lesson', () => {
+  const kennung = 'sTEST1234';
+  /** The host's state with iPad 1 seated with `namen` (version counts up with each call). */
+  let version = 1;
+  function standMit(namen: readonly string[]): Stand {
+    const neu = stundeNeu({ id: 'haupt', name: 'Lehrergerät' }, kennung);
+    if (!neu.ok) throw new Error(neu.fehler);
+    const mit = geraetDazu(neu.stand, { id: 'ipad-1', name: 'iPad 1' });
+    if (!mit.ok) throw new Error(mit.fehler);
+    const r = namen.length > 0 ? namenAmGeraet(mit.stand, 'ipad-1', namen) : mit;
+    if (!r.ok) throw new Error(r.fehler);
+    version += 1;
+    return { ...r.stand, version };
+  }
+  /** Seats a Kind n for a name the host could not keep (what it does with a name it refuses). */
+  function standMitKind(name: string): Stand {
+    return standMit([name]);
+  }
+  beforeEach(() => {
+    version = 1;
+  });
+
+  function verbinden(api: StundeApi) {
+    const s = strom();
+    api.beitreten(s.kanal);
+    return {
+      ...s,
+      hallo: () => s.empfangen(verbindungText({ t: 'hallo', name: 'iPad 1', id: 'ipad-1', gastgeber: 'haupt' })),
+      stand: (st: Stand) => s.empfangen(standText(st)),
+      namenGesendet: () => s.gesendet.filter((t) => t.includes('"typ":"namen"')),
+    };
+  }
+
+  it('anfragen goes to the host as a message', () => {
+    const api = anbieter();
+    const s = verbinden(api);
+    s.hallo();
+    s.stand(standMit([]));
+    const anfrage = { typ: 'kindUmbenennen', kind: 'k1', name: 'Mia' } as const;
+    expect(api.anfragen(anfrage)).toBe(true);
+    expect(s.gesendet.at(-1)).toBe(anfrageText(anfrage));
+  });
+
+  it('joining a lesson it was not part of, it sends the names stored here and keeps them until the host seats them', () => {
+    namenSpeichern(['Mia', 'Tom']);
+    const api = anbieter();
+    const s = verbinden(api);
+    s.hallo();
+    s.stand(standMit([])); // the host's (still empty) list
+    expect(s.namenGesendet()).toEqual([anfrageText({ typ: 'namen', namen: ['Mia', 'Tom'] })]);
+    // Not handed over yet: nothing is wiped, and the place is not kept for a reload.
+    expect(namenLaden()).toEqual(['Mia', 'Tom']);
+    expect(ausweisLaden(Date.now())).toBeUndefined();
+    s.stand(standMit(['Mia', 'Tom']));
+    expect(namenLaden()).toEqual(['Mia', 'Tom']);
+    expect(ausweisLaden(Date.now())).toMatchObject({ kennung, ich: 'ipad-1', name: 'iPad 1', gastgeber: 'haupt' });
+    expect(s.namenGesendet()).toHaveLength(1);
+  });
+
+  it('with no names stored, it sends the empty list too and has its place at once', () => {
+    const api = anbieter();
+    const s = verbinden(api);
+    s.hallo();
+    s.stand(standMit([]));
+    expect(s.namenGesendet()).toEqual([anfrageText({ typ: 'namen', namen: [] })]);
+    expect(ausweisLaden(Date.now())).toMatchObject({ ich: 'ipad-1' });
+  });
+
+  it('the device keeps what the host seats at it: a name it could not keep stays as typed', () => {
+    namenSpeichern(['Maximilian']);
+    const api = anbieter();
+    const s = verbinden(api);
+    s.hallo();
+    s.stand(standMit([]));
+    s.stand(standMitKind('Kind 1')); // the host's stand-in for a name it refused
+    expect(namenLaden()).toEqual(['Maximilian']);
+    s.stand(standMitKind('Lena')); // a name the teacher chose by hand is taken over
+    expect(namenLaden()).toEqual(['Lena']);
+  });
+
+  it('once the host has seated children here, an empty list is its word too: the device forgets them', () => {
+    namenSpeichern(['Mia']);
+    const api = anbieter();
+    const s = verbinden(api);
+    s.hallo();
+    s.stand(standMit([]));
+    s.stand(standMit(['Mia']));
+    s.stand(standMit([])); // the teacher took the children off
+    expect(namenLaden()).toEqual([]);
+  });
+
+  it('before the host seated anything here, an empty list wipes nothing', () => {
+    namenSpeichern(['Mia']);
+    const api = anbieter();
+    const s = verbinden(api);
+    s.hallo();
+    s.stand(standMit([])); // sent, not yet answered
+    s.stand(standMit([])); // another empty state before the answer
+    expect(namenLaden()).toEqual(['Mia']);
+  });
+
+  it('coming back into the same lesson, the host\'s list counts and nothing is sent', () => {
+    namenSpeichern(['Mia', 'Tom']);
+    const api = anbieter();
+    const s = verbinden(api);
+    s.hallo();
+    s.stand(standMit([]));
+    s.stand(standMit(['Mia', 'Tom']));
+    const zurueck = verbinden(api); // the connection dropped; this iPad joins again with its Ausweis
+    expect(JSON.parse(zurueck.gesendet[0] ?? '{}')).toMatchObject({ t: 'anmelden', id: 'ipad-1', kennung });
+    zurueck.hallo();
+    zurueck.stand(standMit(['Mia'])); // the teacher took Tom off meanwhile
+    expect(zurueck.namenGesendet()).toEqual([]);
+    expect(namenLaden()).toEqual(['Mia']);
+  });
+
+  it('coming back to a list the teacher emptied, the device forgets the names', () => {
+    namenSpeichern(['Mia']);
+    const api = anbieter();
+    const s = verbinden(api);
+    s.hallo();
+    s.stand(standMit([]));
+    s.stand(standMit(['Mia']));
+    const zurueck = verbinden(api);
+    zurueck.hallo();
+    zurueck.stand(standMit([]));
+    expect(zurueck.namenGesendet()).toEqual([]);
+    expect(namenLaden()).toEqual([]);
+  });
+
+  it('names the host has not taken over are sent again when the iPad reconnects, and stay stored', () => {
+    namenSpeichern(['Mia']);
+    const api = anbieter();
+    const s = verbinden(api);
+    s.hallo();
+    s.stand(standMit([])); // the host refused the list (or has not answered): still empty
+    const zurueck = verbinden(api);
+    zurueck.hallo();
+    zurueck.stand(standMit([]));
+    expect(zurueck.namenGesendet()).toEqual([anfrageText({ typ: 'namen', namen: ['Mia'] })]);
+    expect(namenLaden()).toEqual(['Mia']);
+  });
+
+  it('a state arriving before the host seated a name typed here does not wipe it', () => {
+    const api = anbieter();
+    const s = verbinden(api);
+    s.hallo();
+    s.stand(standMit([])); // nothing stored, nothing to hand over
+    namenSpeichern(['Zoe']); // typed on this device a moment later
+    s.stand(standMit([])); // an unrelated state, before the host answered
+    expect(namenLaden()).toEqual(['Zoe']);
+  });
+
+  it('once children were seated here, an empty list stays the host\'s word for the rest of the connection', () => {
+    namenSpeichern(['Mia']);
+    const api = anbieter();
+    const s = verbinden(api);
+    s.hallo();
+    s.stand(standMit([]));
+    s.stand(standMit(['Mia']));
+    s.stand(standMit([]));
+    expect(namenLaden()).toEqual([]);
+    namenSpeichern(['Zoe']);
+    s.stand(standMit([]));
+    expect(namenLaden()).toEqual([]);
+  });
+
+  it('a refusal for this iPad is shown, one for another iPad is not', () => {
+    const api = anbieter();
+    const s = verbinden(api);
+    s.hallo();
+    s.stand(standMit([]));
+    angezeigt.length = 0;
+    s.empfangen(JSON.stringify({ typ: 'abgelehnt', an: 'ipad-2', fehler: 'Nicht für dich.' }));
+    expect(angezeigt).toEqual([]);
+    s.empfangen(JSON.stringify({ typ: 'abgelehnt', an: 'ipad-1', fehler: 'Zu viele Namen.' }));
+    expect(angezeigt).toEqual(['Zu viele Namen.']);
+  });
+
+  it('after „entfernt“ the iPad no longer claims its old place when it joins again', () => {
+    const api = anbieter();
+    const s = verbinden(api);
+    s.hallo();
+    s.stand(standMit([]));
+    s.empfangen(verbindungText({ t: 'entfernt' }));
+    const neu = verbinden(api);
+    expect(neu.gesendet[0]).toBe(verbindungText(anmeldung(undefined)));
+  });
+
+  describe('a replaced connection to the host', () => {
+    it('is ignored: its „ende“ and its end do not take the new connection\'s lesson away', () => {
+      const api = anbieter();
+      const alt = verbinden(api);
+      const neu = verbinden(api); // a second connection to the same host
+      expect(alt.zu.geschlossen).toBe(true);
+      angezeigt.length = 0;
+      alt.empfangen(verbindungText({ t: 'ende' }));
+      alt.empfangen(verbindungText({ t: 'voll' }));
+      alt.ende();
+      expect(angezeigt).toEqual([]);
+      expect(neu.zu.geschlossen).toBe(false);
+      neu.hallo();
+      expect(api.anfragen({ typ: 'namen', namen: [] })).toBe(true);
+      expect(neu.gesendet.at(-1)).toBe(anfrageText({ typ: 'namen', namen: [] }));
+    });
+
+    it('does not take a greeting or keep asking for the time after it was replaced', () => {
+      const api = anbieter();
+      const alt = verbinden(api);
+      alt.hallo();
+      vi.advanceTimersByTime(0);
+      const schonGefragt = alt.gesendet.length;
+      expect(schonGefragt).toBeGreaterThan(1); // „anmelden“ and the first time question
+      verbinden(api);
+      vi.advanceTimersByTime(60000);
+      expect(alt.gesendet).toHaveLength(schonGefragt);
+    });
   });
 });
