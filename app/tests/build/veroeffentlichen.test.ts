@@ -135,6 +135,32 @@ describe('publishing the built app', () => {
     await expect(veroeffentlichen(build(), ZIEL, b.umgebung)).rejects.toThrow('microphone nicht frei');
   });
 
+  it('fails when the page does not allow the camera', async () => {
+    const b = bunny({}, { policy: 'camera=(), microphone=(self)' });
+    await expect(veroeffentlichen(build(), ZIEL, b.umgebung)).rejects.toThrow('camera nicht frei');
+  });
+
+  it.each(['sw.js', 'manifest.json'])('reads %s back from the public address too', async (pfad) => {
+    const b = bunny({}, { served: { [pfad]: 'x' } });
+    await expect(veroeffentlichen(build(), ZIEL, b.umgebung)).rejects.toThrow(`${pfad}: anderer Inhalt`);
+  });
+
+  it.each([
+    ['a 404', () => new Response(null, { status: 404 })],
+    ['old bytes', () => new Response(bytes('alt'), { headers: { 'Permissions-Policy': FREI } })],
+  ])('retries the public read-back and succeeds when the second answer is right (first: %s)', async (_name, erste) => {
+    const b = bunny();
+    const holen = b.umgebung.holen;
+    const gelesen = { n: 0 };
+    const verzoegert = async (url: string, init?: RequestInit) => {
+      if (url === `https://${ZIEL.adresse}/index.html` && gelesen.n++ === 0) return erste();
+      return holen(url, init);
+    };
+    await veroeffentlichen(build(), ZIEL, { ...b.umgebung, holen: verzoegert });
+    expect(gelesen.n).toBe(2);
+    expect(b.meldungen.join('\n')).toContain('index.html: online identisch');
+  });
+
   it('reads the storage back and fails when the zone accepted the upload but kept the old content', async () => {
     const alt = Object.fromEntries(build().map((d) => [d.pfad, `alt ${d.pfad}`]));
     const b = bunny(alt, { keepOld: true });
