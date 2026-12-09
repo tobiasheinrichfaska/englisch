@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import roh from '../../../src/daten/uebungen.json';
-import { aufgabenFuerRunde, betragAnzeige, muenzeAnzeige, summe, urteil, zahlOptionen } from '../../../src/logic/muenzen/muenzen';
+import { aufgabenFuerRunde, betragAnzeige, muenzeAnzeige, muenzeName, summe, urteil, zahlOptionen } from '../../../src/logic/muenzen/muenzen';
 import { rundenLevel } from '../../../src/logic/stunde/ablauf';
 import { baumAus, uebungMitId } from '../../../src/logic/uebungen/menue';
 import { datenLesen, levelZeilen, type MuenzLevel } from '../../../src/logic/uebungen/typen';
@@ -105,5 +105,21 @@ describe('Zahlen und Preise', () => {
     const rechnen = baumAus(daten).kinder?.find((b) => b.name === 'Rechnen');
     expect(rechnen?.kinder?.map((k) => k.name)).toContain('Zahlen und Preise');
     expect(rundenLevel(daten, 'preise', 0)).toBeUndefined(); // writing and coins are for one iPad (no shared steps)
+  });
+});
+
+describe('Münzen: Name enthält die Aufschrift (WCAG 2.5.3)', () => {
+  // Like nameOhneText in tests/e2e/pruefen.mjs, but keeping the sign: £ and p are read by Voice Control.
+  const rein = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}£€$%]+/gu, '');
+  it.each([1, 2, 5, 10, 20, 50, 100, 200])('Münze %i: Name enthält die Aufschrift', (w) => {
+    for (const tat of ['Münze', 'wieder wegnehmen'] as const) {
+      const name = muenzeName(w, tat);
+      expect(rein(name)).toContain(rein(muenzeAnzeige(w)));
+      expect(name.startsWith(muenzeAnzeige(w))).toBe(true);
+    }
+  });
+  it('nennt £1 und 1 Pfund', () => {
+    expect(muenzeName(100)).toBe('£1 – 1 Pfund Münze');
+    expect(muenzeName(5, 'wieder wegnehmen')).toBe('5p – 5 Pence wieder wegnehmen');
   });
 });
