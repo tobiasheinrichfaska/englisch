@@ -30,6 +30,7 @@ import {
   useDunkel,
   useWenigBewegung,
   type Flaechen,
+  DURCHSICHT,
 } from './farben';
 import { Nabenraeder, RaederwerkHinten } from './Getriebe';
 import { useGriff, useLage, useRingWeg, useVerlauf } from './lage';
@@ -369,7 +370,7 @@ export function ReibNavi({
             innen={innenUnten}
             aussen={rUnten}
             schriftGrund={15}
-            durchsicht={0.84}
+            durchsicht={DURCHSICHT}
             f={f}
           />
           <Ring
@@ -379,7 +380,7 @@ export function ReibNavi({
             innen={innenOben}
             aussen={rOben}
             schriftGrund={16}
-            durchsicht={0.84}
+            durchsicht={DURCHSICHT}
             f={f}
           />
           {/* the hub gears, different in size; the train between them makes the ratio right */}
