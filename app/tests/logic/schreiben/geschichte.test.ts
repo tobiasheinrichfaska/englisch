@@ -5,6 +5,7 @@ import {
   anhaengen,
   uebernehmen,
   eintragPruefen,
+  gueltigeFigur,
   einfuegen,
   geschichteLesen,
   zeileAlsText,
@@ -86,3 +87,13 @@ describe('uebernehmen', () => {
   });
 });
 
+
+describe('gueltigeFigur', () => {
+  it('keeps a speaker who is still in the story', () => {
+    expect(gueltigeFigur('Tom', ['Tom', 'Mia'])).toBe('Tom');
+  });
+  it('drops a speaker removed from the story, so the label and the check agree', () => {
+    expect(gueltigeFigur('Mia', ['Tom'])).toBeUndefined();
+    expect(gueltigeFigur(undefined, ['Tom'])).toBeUndefined();
+  });
+});

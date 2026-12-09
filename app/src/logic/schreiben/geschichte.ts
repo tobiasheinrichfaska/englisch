@@ -14,6 +14,11 @@ export type EintragErgebnis = { readonly ok: true; readonly eintrag: Eintrag } |
 
 const sauber = (text: string) => text.replace(/\s+/g, ' ').trim();
 
+/** The chosen speaker only while still among the story's characters (one removed on the start page is no longer chosen). */
+export function gueltigeFigur(figur: string | undefined, figuren: readonly string[]): string | undefined {
+  return figur !== undefined && figuren.includes(figur) ? figur : undefined;
+}
+
 /** A line typed in: trimmed, not empty, not too long; speech needs one of the story's characters. */
 export function eintragPruefen(
   art: Eintrag['art'],

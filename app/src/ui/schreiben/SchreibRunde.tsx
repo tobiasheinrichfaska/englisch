@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { geschichteLaden, geschichteSpeichern } from '../../io/geschichte';
-import { uebernehmen, eintragPruefen, einfuegen, type Eintrag, type Gespeichert } from '../../logic/schreiben/geschichte';
+import { uebernehmen, eintragPruefen, gueltigeFigur, einfuegen, type Eintrag, type Gespeichert } from '../../logic/schreiben/geschichte';
 import { WISCH_GESPERRT, wischGesperrt } from '../../logic/navigation/wischsperre';
 import { zuPhase, type Phase, type SchreibSeite } from '../../logic/schreiben/seite';
 import { sprecher } from '../../logic/uebungen/runde';
@@ -91,7 +91,7 @@ export function SchreibRunde({
   const setFehler = (neu: string | undefined) => setSeite((s) => ({ ...s, fehler: neu }));
   const setLoeschen = (neu: boolean) => setSeite((s) => ({ ...s, loeschen: neu }));
   const [art, setArt] = useState<Eintrag['art']>('beschreibung');
-  const [figur, setFigur] = useState<string>();
+  const [gewaehlt, setFigur] = useState<string>();
   const [text, setText] = useState('');
   const [alleZeigen, setAlleZeigen] = useState(false);
   const [nichtGespeichert, setNichtGespeichert] = useState(false);
@@ -100,6 +100,7 @@ export function SchreibRunde({
     setNichtGespeichert(!geschichteSpeichern(neu));
   };
   const figuren = stand.figuren.length > 0 ? stand.figuren : alleFiguren;
+  const figur = gueltigeFigur(gewaehlt, figuren);
   const wer = sprecher(namen, stand.eintraege.length) ?? '';
   const danach = sprecher(namen, stand.eintraege.length + 1) ?? '';
 
