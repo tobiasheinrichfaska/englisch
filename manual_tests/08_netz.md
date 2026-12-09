@@ -591,7 +591,7 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
 **Schritte:**
 1. Die Stunde mit 19 iPads füllen (Lehrergerät eingerechnet 20 Geräte). Ein weiteres iPad per Einladung beitreten lassen.
    Danach: Das iPad zeigt **„Die Stunde ist voll – es passen höchstens 19 iPads. Bitte beim Lehrergerät nachfragen.“**; es versucht nicht von selbst, wieder beizutreten. Das Lehrergerät zeigt „Mehr als 20 Geräte gehen nicht.“
-2. Auf dem Lehrergerät ein iPad mit **„✕“** aus der Stunde nehmen und dasselbe weitere iPad neu beitreten lassen.
+2. Ein iPad trennen (Safari dort schließen oder die Seite neu laden) und auf dem Lehrergerät unter „Verbindung zu iPad N beendet“ auf **„iPad N entfernen“** tippen (siehe MT-39); dann dasselbe weitere iPad neu beitreten lassen.
    Danach: Es kommt in die Stunde.
-3. Nur mit viel Geduld von Hand zu prüfen: In derselben Stunde 99 Mal ein iPad beitreten lassen und jedes wieder herausnehmen, dann ein weiteres einladen.
+3. Nur mit viel Geduld von Hand zu prüfen: In derselben Stunde 99 Mal ein iPad beitreten lassen und jedes, nachdem es getrennt ist, mit „iPad N entfernen“ wieder herausnehmen, dann ein weiteres einladen.
    Danach: Das iPad zeigt **„Diese Stunde hat schon sehr viele iPads gesehen. Das Lehrergerät muss die Stunde neu starten und neu einladen.“** (nicht den Satz von Schritt 1, denn es sind nur wenige iPads da); das Lehrergerät zeigt „Mehr als 99 iPads gehen in einer Stunde nicht – bitte „Stunde beenden“ und neu einladen.“ Dieser Schritt ist von einem Test mit 99 Beitritten abgedeckt (`tests/logic/stunde/anbieter.test.ts`) und darf bei der Handprüfung ausgelassen werden.
