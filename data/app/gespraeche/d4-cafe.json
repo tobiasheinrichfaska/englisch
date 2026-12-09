@@ -17,7 +17,7 @@
       "optionen": [
         { "text": "Yes,=Ja, please.=bitte. A=Ein chocolate=Schokoladen ice_cream,=Eis, please.=bitte.", "ziel": "schoko" },
         { "text": "Yes,=Ja, please.=bitte. An=Einen orange=Orangen juice,=Saft, please.=bitte.", "ziel": "saft" },
-        { "text": "Hello!=Hallo! What=Was ice_cream=Eis do=tut you=ihr have?=haben?", "ziel": "sorten" }
+        { "text": "Hello!=Hallo! What=Was ice_cream=Eis do=tust you=du have?=haben?", "ziel": "sorten" }
       ]
     },
     {
@@ -80,7 +80,7 @@
       "id": "keine",
       "rolle": "B",
       "optionen": [
-        { "text": "Oh=Oh no!=nein! What=Was do=tut you=ihr have?=haben?", "ziel": "sorten" },
+        { "text": "Oh=Oh no!=nein! What=Was do=tust you=du have?=haben?", "ziel": "sorten" },
         { "text": "OK.=OK. Vanilla,=Vanille, please.=bitte.", "ziel": "vanille" }
       ]
     },

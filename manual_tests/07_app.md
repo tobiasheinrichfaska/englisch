@@ -328,7 +328,7 @@
 10. Die Seite neu laden.
     Danach: Die Räder.
 11. Unten auf den Bereich **Vokabeln** tippen.
-    Danach: Vokabeln steht am Berührpunkt; oben sind **Basiswortschatz** und **Unregelmäßige** zu sehen.
+    Danach: Vokabeln steht am Berührpunkt; oben sind **Basiswortschatz**, **Unregelmäßige** und **Wörter in drei Schritten** zu sehen.
 12. Oben auf **Basiswortschatz** tippen.
     Danach: Gleich die Startseite mit „Es fängt an: **Mia**“.
 13. Oben rechts auf **„Namen ändern“** tippen.
