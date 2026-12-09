@@ -17,18 +17,24 @@ function useMedia(query: string): boolean {
 export const useDunkel = () => useMedia('(prefers-color-scheme: dark)');
 export const useWenigBewegung = () => useMedia('(prefers-reduced-motion: reduce)');
 
-/** One colour per area (nine), in the order of the tree — neighbours on the wheel differ. */
-const BEREICHE = [
-  '#e0481f',
-  '#2563c9',
-  '#7a4fc9',
-  '#1a7f37',
-  '#b45309',
-  '#0e7490',
+/**
+ * One colour per area (nine), in the order of the tree — neighbours on the wheel differ. White piece labels stand on
+ * them at `DURCHSICHT` over the page background: every colour keeps 4.5:1 there (WCAG AA), light and dark.
+ */
+export const BEREICHE = [
+  '#af3818',
+  '#225bb9',
+  '#6e47b5',
+  '#166d2f',
+  '#9b4708',
+  '#0c6780',
   '#a21caf',
-  '#4d7c0f',
+  '#41680d',
   '#4338ca',
 ] as const;
+
+/** Fill opacity of the wheel pieces; the label contrast is pinned for exactly this value. */
+export const DURCHSICHT = 0.84;
 
 export function bereichsfarbe(index: number): string {
   return BEREICHE[((index % BEREICHE.length) + BEREICHE.length) % BEREICHE.length] ?? BEREICHE[0];
