@@ -434,6 +434,7 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
 **Schritte:**
 1. Lehrergerät: **„Einladen (Lehrergerät)“**, dann unter dem Code **„🔊 Einladung als Ton senden“** tippen.
    Danach: Ein sich wiederholendes Zwitschern; Ton laut stellen.
+   Danach: Das Lehrergerät sperren (Seitentaste), wieder entsperren oder kurz zu einer anderen App wechseln und zurückkehren; das Zwitschern ist weiter zu hören (ohne neues Tippen). Bitte notieren, falls es still bleibt.
 2. iPad: **„QR aufnehmen“** › **„Beitreten (iPad)“** › **„🎤 Mit dem Mikrofon hören“**, das Mikrofon erlauben.
    Danach: „Gehört: … von … Teilen“, nach etwa 5–15 Sekunden der Antwort-Code. Bitte die Dauer und den Abstand notieren.
 3. Den Antwort-Code vor die Kamera des Lehrergeräts halten.
