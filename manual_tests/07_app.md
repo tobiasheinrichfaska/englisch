@@ -23,7 +23,7 @@
 4. Auf **„Los!“** in der Mitte des unteren Rads tippen.
    Danach: Die Übung am Berührpunkt öffnet sich. Oben steht der Weg, z. B. „englisch › Rechnen › Minus“, darunter klein die Nachbar-Übungen, z. B. „‹ Plus“ und „Mal ›“. Die Seite fragt „Wer macht mit?“.
 5. Unter dem Weg auf eine Nachbar-Übung tippen (z. B. „Mal ›“).
-   Danach: Diese Übung öffnet sich; der Weg zeigt ihren Namen. **Nicht offensichtlich:** Nach links oder rechts wischen wechselt genauso – aber nur innerhalb eines Bereichs. Bei der ersten bzw. letzten Übung eines Bereichs fehlt der Nachbar auf dieser Seite. Mit zwei Fingern in die Seite hineinzoomen und mit einem Finger verschieben: Die Übung wechselt dabei nicht.
+   Danach: Diese Übung öffnet sich; der Weg zeigt ihren Namen. **Nicht offensichtlich:** Nach links oder rechts wischen wechselt genauso – aber nur innerhalb eines Bereichs. Bei der ersten bzw. letzten Übung eines Bereichs fehlt der Nachbar auf dieser Seite. Mit zwei Fingern in die Seite hineinzoomen und mit einem Finger verschieben: Die Übung wechselt dabei nicht. **Schreiben:** Steht im Textfeld ungespeicherter Text, wechselt das Wischen die Übung nicht (der Entwurf bleibt); Rad und „Zurück“ führen weiterhin hinaus. Ist das Feld leer, wischt es wie gewohnt.
 6. Auf das kleine Rad unten rechts tippen.
    Danach: Die großen Räder erscheinen wieder.
 7. Unten auf den Bereich **Lesen** tippen.
