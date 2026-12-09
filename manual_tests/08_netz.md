@@ -39,6 +39,8 @@ Einladung in Safari, nicht in einer installierten App – nur dort liegen dann d
 WLAN die Geräte voneinander? Am iPad „Noch einmal scannen“ antippen und den neuen Einladungscode scannen.“ oder „Die Verbindung kam nicht zustande (20 s). Am iPad „Noch einmal scannen“ antippen und den neuen Einladungscode scannen.“, lässt das WLAN keine
 direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nein, Antwortzeit, Lehrergerät (Laptop oder Handy).
 
+**Alter Code nach Schlaf oder WLAN-Wechsel:** Lässt man das Lehrergerät mit offener Einladung über 30 Sekunden schlafen (Bildschirm aus) oder wechselt das WLAN und kehrt zurück, zeigt es von selbst eine frische Einladung (neuer Code). Ein vorher gescannter Code wäre veraltet; das iPad sollte den neuen Code scannen.
+
 ## MT-32: Das nächste iPad, „Beitreten“ in der App und der Weg ohne Kamera
 
 **Voraussetzungen:** MT-31, auf dem Lehrergerät steht „Einladung für das 2. iPad“.
