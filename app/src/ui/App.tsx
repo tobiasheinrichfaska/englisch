@@ -1,15 +1,15 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import roh from '../daten/uebungen.json';
 import { namenLaden, namenSpeichern } from '../io/namen';
 import { ausFragment } from '../logic/netz/einladung';
 import { aufgabeVon, imAuftrag, kinderAn } from '../logic/stunde/stunde';
 import { baumAus, uebungMitId } from '../logic/uebungen/menue';
-import { fragmentAbraeumen, seiteVon, zurueckAuf } from '../logic/navigation/zurueckSeite';
+import { einladungImOffenenTab, type Seite, fragmentAbraeumen, seiteVon, zurueckAuf } from '../logic/navigation/zurueckSeite';
 import { namenNachgefuehrt } from '../logic/uebungen/runde';
 import { datenLesen, type AppDaten } from '../logic/uebungen/typen';
 import { MeldungenSeite } from './meldungen/MeldungenSeite';
 import { ReibNavi } from './navigation/ReibNavi';
-import { uebernahmeEnde, useZurueckGeste } from './navigation/useZurueckGeste';
+import { eineSeiteOffen, eintragUebernehmen, uebernahmeEnde, useZurueckGeste } from './navigation/useZurueckGeste';
 import { NetzSeite } from './netz/NetzSeite';
 import { GemeinsameRunde } from './stunde/GemeinsameRunde';
 import { StundeAnbieter } from './stunde/StundeKontext';
@@ -105,18 +105,41 @@ function Uebungen({ daten }: { daten: AppDaten }) {
   // The invitation is used up once the Netz page is gone: a reload must not answer it again. The hash is taken
   // off the entry the user ends on, not only the current one — closing the page goes back to the entry below,
   // which still holds it (checked on every popstate while the page is closed).
+  // An invitation link opened in the tab that already runs the app is no reload: the address changes, the app
+  // stays. It opens the Netz page like a fresh start would (einladungImOffenenTab says when it may); otherwise the
+  // fragment goes off the address as before. popstate and hashchange both come for such a change.
+  const aktuell = useRef<Seite | null>(null);
   useEffect(() => {
     if (netz) return undefined;
-    const abraeumen = () => {
-      fragmentAbraeumen(window);
+    const pruefen = (adresse: string, state: unknown) => {
+      const eingeladen = einladungImOffenenTab(adresse, state, { seite: aktuell.current, radSeiteOffen: eineSeiteOffen() });
+      if (eingeladen) {
+        // From the wheel the link's own entry becomes the page's entry (as after a reload with the link).
+        if (!eineSeiteOffen()) {
+          window.history.replaceState({ app: 'seite' }, '', window.location.pathname + window.location.search + window.location.hash);
+          eintragUebernehmen();
+        }
+        setNetz((alt) => alt ?? { eingeladen });
+      } else fragmentAbraeumen(window);
     };
-    abraeumen();
-    window.addEventListener('popstate', abraeumen);
-    return () => window.removeEventListener('popstate', abraeumen);
+    const beiPopstate = (e: PopStateEvent) => pruefen(window.location.href, e.state);
+    const beiHashchange = (e: HashChangeEvent) => {
+      if (window.location.hash) pruefen(e.newURL, window.history.state);
+    };
+    fragmentAbraeumen(window);
+    window.addEventListener('popstate', beiPopstate);
+    window.addEventListener('hashchange', beiHashchange);
+    return () => {
+      window.removeEventListener('popstate', beiPopstate);
+      window.removeEventListener('hashchange', beiHashchange);
+    };
   }, [netz]);
   // The system's back on a full page: the same as its „Zurück“; in a running round and on the rejoin page it
   // does nothing (it must neither end the lesson nor drop the connection).
   const seite = seiteVon({ inRunde, meldungen, netz: !!netz, wieder });
+  useEffect(() => {
+    aktuell.current = seite;
+  });
   useZurueckGeste(seite, () => {
     if (!seite || zurueckAuf(seite) === 'bleiben') return false;
     if (seite === 'meldungen') setMeldungen(false);

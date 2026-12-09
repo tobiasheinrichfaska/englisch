@@ -1,5 +1,6 @@
 // What the system's back gesture does on the full pages that replace the wheel (App.tsx). The wheel's own
 // pages are handled by useZurueckGeste in ReibNavi.
+import { ausFragment } from '../netz/einladung';
 
 export type Seite = 'runde' | 'meldungen' | 'netz' | 'wieder';
 
@@ -83,4 +84,32 @@ export function seiteneintragAnlegen(fenster: Verlaufsfenster & { readonly histo
   const adresse = fenster.location.pathname + fenster.location.search + fenster.location.hash;
   fragmentAbraeumen(fenster);
   fenster.history.pushState({ app: 'seite' }, '', adresse);
+}
+
+/**
+ * A popstate that is no history traversal but an invitation link opened in this document (a fragment change
+ * lands on a new entry without a page state). The system's back never lands on such an entry: the fragment
+ * stays only on the entry of the open page, whose state marks it. The hooks must not take it for a back gesture.
+ */
+export function istEinladungsLink(adresse: string, state: unknown): boolean {
+  return !istSeitenzustand(state) && ausFragment(adresse) !== undefined;
+}
+
+/**
+ * An address change inside the open document (an invitation link pasted into the address bar of the open tab, or
+ * tapped in another app that reuses it — no reload, so boot never sees it). Returns the packed invitation when the
+ * Netz page may open for it, else undefined (no invitation, or the change must not disturb what is on screen).
+ * It must not: a running round, the Meldungen, the Netz page itself, an exercise page of the wheel (its work is
+ * not saved), or a traversal onto a page entry (forward after a back; that one steps back at once). The wheel
+ * and the rejoin page give way.
+ */
+export function einladungImOffenenTab(
+  adresse: string,
+  state: unknown,
+  zustand: { readonly seite: Seite | null; readonly radSeiteOffen: boolean },
+): Uint8Array | undefined {
+  if (!istEinladungsLink(adresse, state)) return undefined;
+  if (zustand.seite !== null && zustand.seite !== 'wieder') return undefined;
+  if (zustand.seite === null && zustand.radSeiteOffen) return undefined;
+  return ausFragment(adresse);
 }
