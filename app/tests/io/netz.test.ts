@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { GETRENNT_MS, MAX_GEPUFFERT, kanalAus, keineAntwortText, wachen } from '../../src/io/netz';
+import { ID_BYTES, vollPacken } from '../../src/logic/netz/einladung';
+import { GETRENNT_MS, MAX_GEPUFFERT, anbieten, beschreibungLesen, kanalAus, keineAntwortText, wachen } from '../../src/io/netz';
 
 describe('keineAntwortText: no channel after two minutes (regression)', () => {
   it('does not blame the teacher for not reading the answer when the devices cannot reach each other', () => {
@@ -118,5 +119,67 @@ describe('wachen: when a connection counts as ended', () => {
     seite.dispatchEvent(new Event('visibilitychange'));
     expect(ende).toHaveBeenCalledTimes(1);
     expect(vi.getTimerCount()).toBe(0);
+  });
+});
+
+describe('the way two devices found each other (wegVon, through anbieten)', () => {
+  type Art = string | undefined;
+  const weg = async (lokal: Art, fern: Art): Promise<string> => {
+    class Kanal2 extends EventTarget {
+      readyState = 'open';
+      bufferedAmount = 0;
+      close() {}
+    }
+    class Pc extends EventTarget {
+      connectionState = 'connected';
+      iceGatheringState = 'complete';
+      localDescription = { sdp: 'v=0' };
+      createDataChannel() {
+        return new Kanal2();
+      }
+      async createOffer() {
+        return { type: 'offer', sdp: 'v=0' };
+      }
+      async setLocalDescription() {}
+      async setRemoteDescription() {}
+      async getStats() {
+        return new Map<string, unknown>([
+          ['p', { type: 'candidate-pair', nominated: true, localCandidateId: 'l', remoteCandidateId: 'r' }],
+          ['l', { candidateType: lokal }],
+          ['r', { candidateType: fern }],
+        ]);
+      }
+      close() {}
+    }
+    vi.stubGlobal('RTCPeerConnection', Pc);
+    vi.stubGlobal('window', { setTimeout, clearTimeout });
+    try {
+      const einladung = await anbieten();
+      return (await einladung.verbinden('v=0')).weg;
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  };
+
+  it('host and peer-reflexive: directly in the WLAN', async () => {
+    expect(await weg('host', 'prflx')).toBe('direkt im WLAN');
+  });
+  it('a relay on the remote side: named after the local candidate', async () => {
+    expect(await weg('host', 'relay')).toBe('über host');
+  });
+  it('a relay on the local side: named relay', async () => {
+    expect(await weg('relay', 'host')).toBe('über relay');
+  });
+});
+
+describe('beschreibungLesen: a whole code must unpack to an SDP', () => {
+  const id = new Uint8Array(ID_BYTES).fill(1);
+  const roh = (text: Uint8Array) => vollPacken('angebot', id, Uint8Array.of(0, ...text)); // 0: not deflated
+  it('refuses a payload that does not start with v=0', async () => {
+    expect(await beschreibungLesen(roh(new TextEncoder().encode('hello')))).toBeUndefined();
+    expect(await beschreibungLesen(roh(new TextEncoder().encode('v=0\nok')))).toMatchObject({ art: 'angebot', sdp: 'v=0\nok' });
+  });
+  it('refuses a payload that is no valid UTF-8', async () => {
+    expect(await beschreibungLesen(roh(Uint8Array.of(0x76, 0x3d, 0x30, 0x0a, 0xff)))).toBeUndefined();
   });
 });

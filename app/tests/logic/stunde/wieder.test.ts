@@ -16,6 +16,7 @@ import { verbindungLesen, verbindungText } from '../../../src/logic/stunde/verbi
 import {
   MAX_ALTER_MS,
   MAX_IPADS,
+  UHR_TOLERANZ_MS,
   anmeldung,
   anspruchPruefen,
   ausweisLesen,
@@ -78,6 +79,11 @@ describe('Ausweis eines iPads (its place in a lesson, kept for a reload)', () =>
     // A clock set back a little keeps the entry; far in the future it does not.
     expect(ausweisLesen({ ...AUSWEIS, zeit: JETZT + 1000 }, JETZT)).toEqual({ ...AUSWEIS, zeit: JETZT + 1000 });
     expect(ausweisLesen({ ...AUSWEIS, zeit: JETZT + 60 * 60 * 1000 }, JETZT)).toBeUndefined();
+  });
+
+  it('the clock tolerance ends exactly at UHR_TOLERANZ_MS ahead', () => {
+    expect(ausweisLesen({ ...AUSWEIS, zeit: JETZT + UHR_TOLERANZ_MS }, JETZT)).toEqual({ ...AUSWEIS, zeit: JETZT + UHR_TOLERANZ_MS });
+    expect(ausweisLesen({ ...AUSWEIS, zeit: JETZT + UHR_TOLERANZ_MS + 1 }, JETZT)).toBeUndefined();
   });
 
   it('refuses anything else: missing or extra fields, bad ids, a name the host never gives', () => {
@@ -237,5 +243,11 @@ describe('names handed over to the host (audit)', () => {
     expect(namenUebernommen(['Mia', 'Tom'], [])).toBe(false); // refused list: keep the stored names
     expect(namenUebernommen(['Mia', 'Tom'], ['Mia', 'Tom'])).toBe(true);
     expect(namenUebernommen([], [])).toBe(true);
+  });
+});
+
+describe('verbindungLesen: JSON that is no object', () => {
+  it('null, an array and a number are no message', () => {
+    for (const text of ['null', '[]', '1', '"x"', 'true']) expect(verbindungLesen(text)).toBeUndefined();
   });
 });

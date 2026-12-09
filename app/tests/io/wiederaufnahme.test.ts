@@ -194,6 +194,38 @@ describe('Wiederaufnahme: tries of an iPad', () => {
     expect(nehmen).toHaveBeenCalledTimes(11);
     expect(w.lesen().hinweis).toContain('Von selbst');
   });
+  it('versuchen() makes no attempt while the connection stands', async () => {
+    verbunden = true;
+    await w.versuchen();
+    expect(nehmen).not.toHaveBeenCalled();
+    expect(w.lesen().verbindet).toBe(false);
+  });
+
+  it('a second versuchen() while the first is pending is one attempt', async () => {
+    nehmen.mockReturnValue(new Promise<never>(() => undefined));
+    void w.versuchen();
+    await w.versuchen();
+    expect(nehmen).toHaveBeenCalledTimes(1);
+    expect(w.lesen().verbindet).toBe(true);
+  });
+
+  it('kannVersuchen: false without a stored way back or pass, true with the matching way back', async () => {
+    verbunden = true; // setzen() runs without an attempt
+    const ohneWeg = new Wiederaufnahme(new Map(), undefined, () => 0.5);
+    ohneWeg.anbinden(v);
+    await ohneWeg.versuchen();
+    expect(ohneWeg.lesen().kannVersuchen).toBe(false);
+    const ohneAusweis = new Wiederaufnahme(new Map(), { kennung: 'k1', code: 'AAAA', zeit: Date.now() }, () => 0.5);
+    ohneAusweis.anbinden({ ...v, ausweis: () => undefined });
+    await ohneAusweis.versuchen();
+    expect(ohneAusweis.lesen().kannVersuchen).toBe(false);
+    const fremd = new Wiederaufnahme(new Map(), { kennung: 'andere', code: 'AAAA', zeit: Date.now() }, () => 0.5);
+    fremd.anbinden(v);
+    await fremd.versuchen();
+    expect(fremd.lesen().kannVersuchen).toBe(false);
+    await w.versuchen();
+    expect(w.lesen().kannVersuchen).toBe(true);
+  });
 });
 
 describe('Wiederaufnahme: a held place does not stay forever', () => {
@@ -408,6 +440,34 @@ describe('Wiederaufnahme: host places', () => {
     w.beenden();
     expect(p1.schliessen).toHaveBeenCalledTimes(1);
     expect(p2.schliessen).toHaveBeenCalledTimes(1);
+  });
+  it('the same identity again changes nothing: no place closed, one save, same place code', async () => {
+    const sichern = vi.fn();
+    w.anbinden({ ...v, sichern });
+    const neu = () => ({ ufrag: 'ufrag', pwd: 'pwd', fingerabdruck: new Uint8Array(32).fill(7) }) as never;
+    const platz = mkPlatz();
+    bereiten.mockResolvedValue(platz);
+    kanal = { senden: vi.fn().mockReturnValue(true) };
+    const innen = w as unknown as { plaetze: Map<string, { code: Uint8Array }> };
+    w.angenommen('a', neu());
+    await vi.advanceTimersByTimeAsync(0);
+    expect(sichern).toHaveBeenCalledTimes(1);
+    const code = innen.plaetze.get('a')?.code;
+    expect(code).toBeDefined();
+    w.angenommen('a', neu()); // equal identity, another object
+    await vi.advanceTimersByTimeAsync(0);
+    expect(platz.schliessen).not.toHaveBeenCalled();
+    expect(sichern).toHaveBeenCalledTimes(1);
+    expect(innen.plaetze.get('a')?.code).toBe(code);
+    expect(bereiten).toHaveBeenCalledTimes(1);
+  });
+
+  it('two makings of one iPad while the first is pending prepare one place', async () => {
+    bereiten.mockReturnValue(new Promise(() => undefined));
+    void (w as unknown as { machen(i: string): Promise<void> }).machen('a');
+    void (w as unknown as { machen(i: string): Promise<void> }).machen('a');
+    await vi.advanceTimersByTimeAsync(0);
+    expect(bereiten).toHaveBeenCalledTimes(1);
   });
 });
 
