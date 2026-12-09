@@ -664,8 +664,6 @@ def _validate_gespraech(g, wo: str, bilder: dict | None = None) -> list[str]:
                 errors.append(f"{swo}, option {k}: 'bild' is a text")
     if errors:
         return errors
-    if errors:
-        return errors
     if g.get("start") not in ids:
         return [f"{wo}: 'start' names a step"]
     if ids[g["start"]]["rolle"] != "A":
