@@ -9,6 +9,25 @@ import { FARBE, klein } from '../uebungen/stil';
 /** How long „Klingt falsch?“ stays after a clip started to sound. */
 const OFFEN_MS = 20000;
 
+/** Visible text of the button; its accessible name starts with it (Label in Name, WCAG 2.5.3). */
+export const KNOPF_TEXT = 'Klingt falsch?';
+
+/** The report button; its name continues the visible text with what it reports. */
+export function MeldeKnopf({ text, onMelden, knopfRef }: { text: string; onMelden: () => void; knopfRef?: React.Ref<HTMLButtonElement> }) {
+  return (
+    <button
+      ref={knopfRef}
+      type="button"
+      onClick={onMelden}
+      data-fokus-nie=""
+      style={{ ...klein, alignSelf: 'flex-start', fontSize: 15, fontWeight: 600, color: FARBE.leise }}
+      aria-label={`${KNOPF_TEXT} Aussprache von „${text}“ melden`}
+    >
+      ⚑ {KNOPF_TEXT}
+    </button>
+  );
+}
+
 /**
  * „⚑ Klingt falsch?“ under the card for a while after a clip played, to report a wrong
  * pronunciation to the teacher's device. A tap keeps the report on this device; an iPad in a lesson
@@ -56,16 +75,7 @@ export function KlingtFalsch() {
   return (
     <div style={{ alignSelf: 'flex-start' }}>
       {!bestaetigt && (
-        <button
-          ref={knopfRef}
-          type="button"
-          onClick={melden}
-          data-fokus-nie=""
-          style={{ ...klein, alignSelf: 'flex-start', fontSize: 15, fontWeight: 600, color: FARBE.leise }}
-          aria-label={`Aussprache von „${zuletzt.text}“ melden`}
-        >
-          ⚑ Klingt falsch?
-        </button>
+        <MeldeKnopf text={zuletzt.text} onMelden={melden} knopfRef={knopfRef} />
       )}
       <p role="status" style={{ margin: 0, color: FARBE.leise, fontSize: 15 }}>
         {bestaetigt &&

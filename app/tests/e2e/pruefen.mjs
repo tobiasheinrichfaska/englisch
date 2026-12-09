@@ -788,7 +788,9 @@ async function uebungen(engine, pruefe) {
   tonPruefen('Zoo: Wort antippen spielt MP3', await ton(() => page.getByRole('button', { name: /^hot/ }).first().click()));
   tonPruefen('Zoo: Satz anhören spielt MP3', await anhoeren());
   // „Klingt falsch?“: after a clip it can be reported; the report names text, clip and place.
-  await page.getByRole('button', { name: /^Aussprache von/ }).click();
+  await page.getByRole('button', { name: /Klingt falsch\? Aussprache von/ }).waitFor();
+  await bedienbar(pruefe, 'Klingt falsch?: Knopf mindestens 44 px hoch, Name enthält den sichtbaren Text', page, 'div:has(> button[aria-label^="Klingt falsch?"])');
+  await page.getByRole('button', { name: /Klingt falsch\? Aussprache von/ }).click();
   const gemeldet = await page.evaluate(() => JSON.parse(localStorage.getItem('englisch-meldungen') ?? '[]'));
   pruefe('Klingt falsch?: gemeldet mit Text, Datei und Ort', (await page.getByText(/Gemeldet ✓/).isVisible())
     && gemeldet.length === 1 && /^[0-9a-f]{40}\.mp3$/.test(gemeldet[0]?.datei ?? '') && gemeldet[0]?.wo === 'Geschichten · Level 1',
@@ -1422,7 +1424,7 @@ async function uebungen(engine, pruefe) {
   await tippe(page.getByRole('button', { name: /^Weiter/ }));
   await page.getByRole('button', { name: /Anhören/ }).first().click();
   await page.waitForTimeout(1500);
-  const falschKnopf = page.getByRole('button', { name: /^Aussprache von/ });
+  const falschKnopf = page.getByRole('button', { name: /Klingt falsch\? Aussprache von/ });
   if ((await falschKnopf.count()) > 0) {
     await tippe(falschKnopf.first());
     const nachFalsch = await fokusZeichen();
@@ -1473,7 +1475,7 @@ async function uebungen(engine, pruefe) {
   } else pruefe('Fokus: „Text zeigen“ gefunden', false);
   await tippe(page.getByRole('button', { name: '🔊 Anhören' }).first());
   await page.waitForTimeout(1500);
-  const falsch = page.getByRole('button', { name: /^Aussprache von/ });
+  const falsch = page.getByRole('button', { name: /Klingt falsch\? Aussprache von/ });
   if ((await falsch.count()) > 0) {
     await tippe(falsch.first());
     await fokusNichtBody('Fokus: „Klingt falsch?“ wird zu „Gemeldet ✓“');
@@ -1494,12 +1496,12 @@ async function uebungen(engine, pruefe) {
   await zurueck();
 
   // After a clip was played the „⚑ Klingt falsch?“ button exists: the rescue must never hand it the focus (Enter would report).
-  const nichtAufMelden = (titel) => fokusZeichen().then((z) => pruefe(titel, !z.includes('Aussprache von') && !z.startsWith('BODY|'), `Fokus: ${z}`));
+  const nichtAufMelden = (titel) => fokusZeichen().then((z) => pruefe(titel, !z.includes('Klingt falsch? Aussprache von') && !z.startsWith('BODY|'), `Fokus: ${z}`));
   await oeffne('Zeitformen · Lesen');
   await level(3);
   await losTaste();
   await page.getByRole('button', { name: /Anhören/ }).first().click();
-  await page.getByRole('button', { name: /^Aussprache von/ }).waitFor({ timeout: 8000 });
+  await page.getByRole('button', { name: /Klingt falsch\? Aussprache von/ }).waitFor({ timeout: 8000 });
   await tippe(page.getByRole('button', { name: 'Aufdecken', exact: true }));
   await nichtAufMelden('Fokus: „Aufdecken“ nach „Anhören“ – der Fokus liegt nie auf „Klingt falsch?“ (Zeitformen)');
   await zurueck();
@@ -1507,7 +1509,7 @@ async function uebungen(engine, pruefe) {
   await level(4);
   await losTaste();
   await page.getByRole('button', { name: /Betrag anhören/ }).click();
-  await page.getByRole('button', { name: /^Aussprache von/ }).waitFor({ timeout: 8000 });
+  await page.getByRole('button', { name: /Klingt falsch\? Aussprache von/ }).waitFor({ timeout: 8000 });
   await page.getByRole('button', { name: /Münze$/ }).first().click();
   await page.getByRole('button', { name: /Münze$/ }).first().click();
   await tippe(page.getByRole('button', { name: 'Leeren' }));
@@ -1959,7 +1961,7 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
     zeiten.every(Number.isFinite) ? `Abstand ${spanne} ms` : `gestartet: ${zeiten.map((z) => (Number.isFinite(z) ? 'ja' : 'nein')).join(', ')}`);
   await gastgeber.getByLabel(/Für alle/).uncheck();
   // A wrong pronunciation can be reported to the teacher's device.
-  await ipad1.getByRole('button', { name: /^Aussprache von/ }).click();
+  await ipad1.getByRole('button', { name: /Klingt falsch\? Aussprache von/ }).click();
   pruefe('„Klingt falsch?“ am iPad kommt beim Lehrergerät an – unter „iPad 1“, mit der Übung der Aufgabe', await gastgeber
     .waitForFunction(() => JSON.parse(localStorage.getItem('englisch-meldungen') ?? '[]')
       .some((m) => m.von === 'iPad 1' && m.wo.startsWith('Geschichten · Level ')), null, { timeout: 5000 })
