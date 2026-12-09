@@ -89,6 +89,8 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
   const gesendet = useRef(new Map<string, number>());
   /** iPads whose last send was skipped (full buffer): they get the current state when they next speak (nachholen.ts). */
   const verpasst = useRef(new Set<string>());
+  /** Ids the teacher took out of this lesson (cleared when the lesson ends); a claim of one is answered „entfernt“. */
+  const entfernte = useRef(new Set<string>());
   const zaehler = useRef(start.zaehler);
   const [naechste, setNaechste] = useState(start.zaehler + 1);
   const [ansicht, setAnsicht] = useState<string>();
@@ -194,6 +196,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
         ausweisSetzen(undefined); // this device leads now; an old iPad place of it is no use
         wieder.vergessen();
         zaehlerSetzen(0);
+        entfernte.current.clear();
         setzen({ rolle: 'gastgeber', ich: GASTGEBER_ID, stand: r.stand });
       },
       /** `platzFuer`: the connection came through that iPad's standing place — it is that iPad, whatever it says. */
@@ -211,6 +214,15 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
               : // A bare claim must come from the iPad the host knows for that id (else it joins as a new iPad).
                 anspruchPruefen(anspruch, anspruch.id ? wieder.identitaet(anspruch.id) : undefined, kanal.gegenueber),
           );
+          // An iPad the teacher took out while it was away: its old place is gone, so it is told now (its
+          // „entfernt“ could not reach it then) — it forgets the place and joins afresh, as a new iPad, by invitation.
+          // Only a claim of THIS lesson counts; ids are never reused (the next number), so no new iPad is hit.
+          const beansprucht = platzFuer ?? (anspruch.kennung === s.stand.kennung ? anspruch.id : undefined);
+          if (beansprucht && entfernte.current.has(beansprucht)) {
+            kanal.senden(verbindungText({ t: 'entfernt' }));
+            window.setTimeout(() => kanal.schliessen(), VOLL_SCHLIESSEN_MS);
+            return undefined;
+          }
           if (platzFuer && !zurueck) {
             kanal.schliessen(); // its iPad was taken out of the lesson meanwhile
             return undefined;
@@ -445,6 +457,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
         const kanal = kanaele.current.get(geraetId);
         kanaele.current.delete(geraetId);
         verpasst.current.delete(geraetId);
+        entfernte.current.add(geraetId); // an iPad that was away (no channel) hears it when it comes back
         // Tell the iPad first (it would take a bare close for a lost connection and ask to rejoin its old place),
         // then close after a moment: a close right behind the send may drop it.
         if (kanal) {
@@ -461,6 +474,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
         kanaele.current.clear();
         endeSenden(alle, verbindungText({ t: 'ende' }));
         verpasst.current.clear();
+        entfernte.current.clear();
         window.setTimeout(() => alle.forEach((k) => k.schliessen()), ENDE_MS);
         wieder.beenden();
         sicherungVergessen();
