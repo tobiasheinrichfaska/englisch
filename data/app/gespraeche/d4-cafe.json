@@ -49,7 +49,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "We=Wir have=haben vanilla=Vanille and=und orange.=Orange.", "ziel": "auswahl" },
-        { "text": "We=Wir have=haben ten!=zehn! Look=Schau at=an the=das picture.=Bild.", "ziel": "bild" }
+        { "text": "We=Wir have=haben ten!=zehn! One=Eins is=ist green.=grün.", "ziel": "bild" }
       ]
     },
     {

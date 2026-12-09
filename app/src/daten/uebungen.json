@@ -90792,30 +90792,25 @@
                "wort": "ten"
               },
               {
-               "en": "Look",
-               "de": "Schau",
-               "wort": "Look"
+               "en": "One",
+               "de": "Eins",
+               "wort": "One"
               },
               {
-               "en": "at",
-               "de": "an",
-               "wort": "at"
+               "en": "is",
+               "de": "ist",
+               "wort": "is"
               },
               {
-               "en": "the",
-               "de": "das",
-               "wort": "the"
-              },
-              {
-               "en": "picture.",
-               "de": "Bild.",
-               "wort": "picture"
+               "en": "green.",
+               "de": "grün.",
+               "wort": "green"
               }
              ],
-             "sprechen": "We have ten! Look at the picture."
+             "sprechen": "We have ten! One is green."
             },
             "ziel": "bild",
-            "bild": "🔟 👀 🖼️"
+            "bild": "🔟 1️⃣ 🟢"
            }
           ]
          }
