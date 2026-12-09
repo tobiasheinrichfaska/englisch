@@ -255,7 +255,11 @@ def _antwort_nein(woerter: list[tuple[str, str]], bilder: dict, wegfallen: set[i
                 continue
             if any(woerter[k][0] in VERNEINUNG for k in range(n) if satz[k] == satz[j] and k != i):
                 continue
-            wegfallen.update(k for k in range(i, j) if woerter[k][0] in VERNEINUNG)
+            # the refusing word itself always loses its ❌; a later negation only when its own sentence names no
+            # picture ("I do not."), else "No! I do not run. I swim!" would lose the ❌ of "not run"
+            wegfallen.update(k for k in range(i, j) if woerter[k][0] in VERNEINUNG and (k == i or not any(
+                woerter[m][0] in bilder and woerter[m][0] not in VERNEINUNG and woerter[m][0] not in KEINE_BEJAHUNG
+                for m in range(n) if satz[m] == satz[k])))
             break
 
 

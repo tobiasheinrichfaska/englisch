@@ -163,6 +163,14 @@ def test_refusing_short_answer_does_not_cross_out_the_affirmed_picture():
     assert _bild("I=Ich have=habe no=kein pencil!=Stift!").split()[0] == "❌"
 
 
+def test_refusing_answer_keeps_the_cross_of_a_later_negated_statement():
+    # "Run? No! I do not run. I swim!": only the refusing "No" loses its cross, "not run" keeps it
+    assert _bild("Run?=Rennen? No!=Nein! I=Ich do=tue not=nicht run.=rennen. I=Ich swim!=schwimme!") == (
+        "\U0001f3c3 ❌ \U0001f3ca")
+    # a later short negation without a picture of its own still goes, as before
+    assert "❌" not in _bild("No,=Nein, I=ich do=tue not.=nicht. I=Ich like=mag cats.=Katzen.")
+
+
 def test_no_conversation_option_puts_the_cross_before_an_affirmed_picture():
     # over ALL options: a first sentence "No, ..." / "No! ..." followed by an affirmation shows no cross at all
     # (kept: the polite "No, thank you", a following question and a negated rest)
