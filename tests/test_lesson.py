@@ -346,3 +346,25 @@ def test_a_vocab_set_missing_a_key_is_not_reported_as_unknown():
     assert "unknown" not in docs[0]["_error"]
     docs = load_documents({}, [{"id": "t", "vocab": "X"}])
     assert "unknown vocab set" in docs[0]["_error"]
+
+
+def test_a_set_without_source_is_refused_unless_the_lesson_names_its_own_source():
+    store = {"X": {"id": "X", "label": "x", "color": "green", "items": []}, "A": STORE_FIXTURE["A"]}
+    with pytest.raises(ValueError, match="vocab set 'X' lacks 'source'"):
+        resolve_vocab({"vocab": "X"}, store)
+    with pytest.raises(ValueError, match="vocab set 'X' lacks 'source'"):
+        resolve_vocab({"vocab": ["A", "X"]}, store)  # the first set has one, the second does not
+    assert resolve_vocab({"vocab": "X", "source": "Mine"}, store)["source"] == "Mine"
+
+
+def test_a_vocab_entry_that_is_not_an_object_is_reported_with_its_number():
+    lesson = minimal_lesson()
+    lesson["vocab"] = [lesson["vocab"][0], "train"]
+    assert validate_lesson(lesson) == ["vocab 2: unresolved reference 'train'"]
+
+
+@pytest.mark.parametrize("text", ["", "   "])
+def test_a_story_line_without_text_is_reported(text):
+    lesson = minimal_lesson()
+    lesson["story"]["lines"].append({"role": "M", "text": text})
+    assert validate_lesson(lesson) == ["story line 2: empty text"]

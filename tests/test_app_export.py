@@ -1385,3 +1385,277 @@ def test_mixed_level_name_splits_english_title_from_german_suffix():
 def test_level_name_with_unclosed_brace_is_refused():
     menu = menu_mit({**lesen(), "level": [{"quelle": "day-at-the-zoo", "name": "{Zoo – kaputt"}]})
     assert any("braces" in f for f in validate_menu(menu, DOCS))
+
+
+# --- validator guards: one failing input per guard, each with its own message (audit r37) ---
+
+def story_fehler(story):
+    return validate_menu(geschichte_menu(), DOCS, VOCAB, INHALTE, {"linear": LINEAR, "v": story})
+
+
+def gespraech_fehler(g, bilder=None):
+    inhalte = INHALTE if bilder is None else {**INHALTE, "bilder": bilder}
+    return validate_menu(gespraech_menu(), DOCS, VOCAB, inhalte, {"d": g})
+
+
+@pytest.mark.parametrize("story", ["nope", [], 5], ids=["text", "list", "number"])
+def test_a_story_file_that_is_not_an_object_is_reported(story):
+    assert story_fehler(story) == ["story 'v': not an object"]
+
+
+@pytest.mark.parametrize("szenen", [[], "a", None], ids=["empty", "text", "missing"])
+def test_a_story_without_a_list_of_scenes_is_reported(szenen):
+    assert story_fehler({**VERZWEIGT, "szenen": szenen}) == ["story 'v': needs a list 'szenen'"]
+
+
+@pytest.mark.parametrize("szene", ["a", {"zeilen": [{"text": "Hi"}]}, {"id": "Bad", "zeilen": [{"text": "Hi"}]},
+                                   {"id": "", "zeilen": [{"text": "Hi"}]}, {"id": 5, "zeilen": [{"text": "Hi"}]}])
+def test_a_story_scene_needs_a_simple_id(szene):
+    story = {**VERZWEIGT, "szenen": [*VERZWEIGT["szenen"], szene]}
+    assert story_fehler(story) == ["story 'v', scene 6: 'id' is lowercase a–z, 0–9 or -"]
+
+
+def test_a_story_scene_id_used_twice_is_reported_once_and_the_copy_is_not_read():
+    kopie = {"id": "d", "zeilen": []}  # read as a scene it would add „needs 'zeilen'“
+    story = {**VERZWEIGT, "szenen": [*VERZWEIGT["szenen"], kopie]}
+    assert story_fehler(story) == ["story 'v': scene id 'd' is used twice"]
+
+
+def test_a_story_line_that_is_not_an_object_is_reported():
+    assert story_fehler(kaputt(c={"zeilen": ["Hi", {"text": "Tom="}], "weiter": "e"})) == [
+        "story 'v', scene 'c', line 1: not an object", "story 'v', scene 'c', line 2: incomplete token 'Tom=' in 'Tom='"]
+
+
+@pytest.mark.parametrize("bild", [5, "", " ", None])
+def test_a_story_line_picture_must_be_text(bild):
+    assert story_fehler(kaputt(c={"zeilen": [{"text": "Hi", "bild": bild}], "weiter": "e"})) == [
+        "story 'v', scene 'c', line 1: 'bild' is one picture (emoji)"]
+    assert story_fehler(kaputt(c={"zeilen": [{"text": "Hi", "bild": "🐕"}], "weiter": "e"})) == []
+
+
+def test_a_story_question_is_checked_as_decoded_text():
+    wahl = {"frage": "What=", "optionen": VERZWEIGT["szenen"][0]["wahl"]["optionen"]}
+    assert story_fehler(kaputt(a={"zeilen": [{"text": "Hi"}], "wahl": wahl})) == [
+        "story 'v', scene 'a', question: incomplete token 'What=' in 'What='"]
+
+
+@pytest.mark.parametrize("option", [{"text": "Hi!=Hi!"}, {"text": "Hi!=Hi!", "ziel": ""}, "Hi", None],
+                         ids=["no ziel", "blank ziel", "text", "none"])
+def test_a_story_option_needs_text_and_target(option):
+    optionen = [VERZWEIGT["szenen"][0]["wahl"]["optionen"][0], option]
+    assert story_fehler(kaputt(a={"zeilen": [{"text": "Hi"}], "wahl": {"frage": "Hm?", "optionen": optionen}})) == [
+        "story 'v', scene 'a', option 2: needs 'text' and 'ziel'"]
+
+
+def test_a_story_option_text_is_checked_as_decoded_text():
+    optionen = [VERZWEIGT["szenen"][0]["wahl"]["optionen"][0], {"text": "Ja.=", "ziel": "c"}]
+    assert story_fehler(kaputt(a={"zeilen": [{"text": "Hi"}], "wahl": {"frage": "Hm?", "optionen": optionen}})) == [
+        "story 'v', scene 'a', option 2: incomplete token 'Ja.=' in 'Ja.='"]
+
+
+@pytest.mark.parametrize("weiter", ["", " ", 5])
+def test_a_story_scene_must_name_the_next_scene(weiter):
+    assert story_fehler(kaputt(b={"zeilen": [{"text": "Hi"}], "weiter": weiter})) == [
+        "story 'v', scene 'b': 'weiter' names a scene"]
+
+
+@pytest.mark.parametrize("g", ["nope", [], 5], ids=["text", "list", "number"])
+def test_a_conversation_file_that_is_not_an_object_is_reported(g):
+    assert gespraech_fehler(g) == ["conversation 'd': not an object"]
+
+
+@pytest.mark.parametrize("schritte", [[], "a1", None], ids=["empty", "text", "missing"])
+def test_a_conversation_without_a_list_of_steps_is_reported(schritte):
+    assert gespraech_fehler({**GESPRAECH, "schritte": schritte}) == ["conversation 'd': needs a list 'schritte'"]
+
+
+@pytest.mark.parametrize("schritt", ["a", {"rolle": "B"}, {"id": "Bad", "rolle": "B"}, {"id": "", "rolle": "B"}, {"id": 5}])
+def test_a_conversation_step_needs_a_simple_id(schritt):
+    g = {**GESPRAECH, "schritte": [*GESPRAECH["schritte"], schritt]}
+    assert gespraech_fehler(g) == ["conversation 'd', step 4: 'id' is lowercase a–z, 0–9 or -"]
+
+
+def test_a_conversation_step_id_used_twice_is_reported_once_and_the_copy_is_not_read():
+    kopie = {"id": "a2", "rolle": "C", "optionen": []}  # read as a step it would add two more faults
+    g = {**GESPRAECH, "schritte": [*GESPRAECH["schritte"], kopie]}
+    assert gespraech_fehler(g) == ["conversation 'd': step id 'a2' is used twice"]
+
+
+@pytest.mark.parametrize("rolle", ["C", "a", None, ""])
+def test_a_conversation_step_belongs_to_role_a_or_b(rolle):
+    assert gespraech_fehler(gespraech_mit(a2={"rolle": rolle})) == ["conversation 'd', step 'a2': 'rolle' is A or B"]
+
+
+@pytest.mark.parametrize("optionen", [None, "text"], ids=["missing", "text"])
+def test_a_conversation_step_without_options_stops_at_its_own_message(optionen):
+    assert gespraech_fehler(gespraech_mit(a2={"optionen": optionen})) == [
+        "conversation 'd', step 'a2': needs 2–3 'optionen'"]
+
+
+@pytest.mark.parametrize("option", ["Hi", None, {"text": "Hi!=Hi!", "ziel": ""}, {"text": "Hi!=Hi!", "ziel": 5}],
+                         ids=["text", "none", "blank ziel", "number ziel"])
+def test_a_conversation_option_is_an_object_with_text_and_maybe_a_target(option):
+    optionen = [{"text": "I=Ich am=bin fine.=gut."}, option]
+    assert gespraech_fehler(gespraech_mit(a2={"optionen": optionen})) == [
+        "conversation 'd', step 'a2', option 2: needs 'text' and maybe 'ziel'"]
+
+
+@pytest.mark.parametrize("bild", [5, "", " ", None])
+def test_a_conversation_option_picture_must_be_text(bild):
+    optionen = [{"text": "I=Ich am=bin fine.=gut.", "bild": bild}, {"text": "I=Ich am=bin tired.=müde."}]
+    assert gespraech_fehler(gespraech_mit(a2={"optionen": optionen})) == [
+        "conversation 'd', step 'a2', option 1: 'bild' is a text"]
+
+
+@pytest.mark.parametrize("start", ["zz", None, ""])
+def test_a_conversation_start_must_name_a_step_instead_of_crashing(start):
+    """Without the check the next line looked the start up and raised a KeyError."""
+    assert gespraech_fehler({**GESPRAECH, "start": start}) == ["conversation 'd': 'start' names a step"]
+
+
+def test_a_fault_in_a_conversation_step_stops_before_the_start_is_read():
+    # a fault of the options stops before the start is read: one message, not a second one about the start
+    g = {**gespraech_mit(a2={"rolle": "C"}), "start": "zz"}
+    assert gespraech_fehler(g) == ["conversation 'd', step 'a2': 'rolle' is A or B"]
+
+
+INHALTE_STUFE = {"probe": {
+    "woerter": [{"en": "sad", "de": "traurig", "bild": "😢"}],
+    "weil": [{"text": "I=Ich am=bin sad.=traurig."}],
+    "fragen": [{"frage": "Are=Bist you=du sad?=traurig?", "antwort": "No.=Nein."}],
+    "verben": [{"de": "gehen", "formen": ["go", "went", "gone"]}],
+    "karten": [KARTE],
+}}
+
+
+def stufe_fehler(art, **stufe):
+    return validate_menu(menu_mit({"id": "x", "name": "X", "art": art, "datei": "probe", **stufe}), DOCS, VOCAB, INHALTE_STUFE)
+
+
+@pytest.mark.parametrize("art,stufe", [
+    ("vokabeln", {"sets": ["START"]}), ("verben", {"liste": "verben"}), ("erklaeren", {}),
+    ("wortliste", {"liste": "woerter"}), ("satzliste", {"liste": "weil"}), ("dialog", {"liste": "fragen"})])
+@pytest.mark.parametrize("mischen", ["ja", 1, None])
+def test_shuffling_is_true_or_false_for_every_kind_of_list(art, stufe, mischen):
+    assert stufe_fehler(art, mischen=mischen, **stufe) == ["app exercise 'x': 'mischen' is true or false"]
+    assert stufe_fehler(art, mischen=False, **stufe) == []
+
+
+@pytest.mark.parametrize("sets", [None, [], "START"], ids=["missing", "empty", "text"])
+def test_vocabulary_needs_a_list_of_sets(sets):
+    assert stufe_fehler("vokabeln", sets=sets) == ["app exercise 'x': 'sets' lists vocabulary sets"]
+
+
+@pytest.mark.parametrize("saetze", [7, -1, 1.5, "2", True])
+def test_tabu_sentence_count_is_a_whole_number(saetze):
+    assert stufe_fehler("erklaeren", saetze=saetze) == ["app exercise 'x': 'saetze' is a whole number 0–6"]
+
+
+@pytest.mark.parametrize("hilfen", ["ja", 1, None])
+def test_tabu_helper_words_are_true_or_false(hilfen):
+    assert stufe_fehler("erklaeren", hilfen=hilfen) == ["app exercise 'x': 'hilfen' is true or false"]
+
+
+def test_tenses_german_is_true_or_false():
+    inhalte = {"probe": {"saetze": [SATZ]}}
+    menu = menu_mit(eintrag("zeitformen", datei="probe", deutsch="ja"))
+    assert validate_menu(menu, DOCS, VOCAB, inhalte) == ["app exercise 'x': 'deutsch' is true or false"]
+    assert validate_menu(menu_mit(eintrag("zeitformen", datei="probe", deutsch=False)), DOCS, VOCAB, inhalte) == []
+
+
+@pytest.mark.parametrize("art,liste,schluessel,wert,fehler", [
+    ("wortliste", "woerter", "richtung", "hin", "'richtung' is en-de or de-en"),
+    ("satzliste", "weil", "verdecken", "beide", "'verdecken' is en or de"),
+    ("dialog", "fragen", "verdecken", "frage", "'verdecken' is antwort"),
+    ("dialog", "fragen", "verdecken", "en", "'verdecken' is antwort"),
+])
+def test_a_list_exercise_checks_the_setting_of_its_own_kind(art, liste, schluessel, wert, fehler):
+    assert stufe_fehler(art, liste=liste, **{schluessel: wert}) == [f"app exercise 'x': {fehler}"]
+
+
+def test_each_list_kind_takes_its_own_settings_only():
+    assert stufe_fehler("wortliste", liste="woerter", richtung="de-en") == []
+    assert stufe_fehler("satzliste", liste="weil", verdecken="de") == []
+    assert stufe_fehler("dialog", liste="fragen", verdecken="antwort") == []
+    # the settings of another kind are not read: a conversation list is not checked for a direction
+    assert stufe_fehler("dialog", liste="fragen", richtung="hin") == []
+    assert stufe_fehler("satzliste", liste="weil", richtung="hin") == []
+
+
+@pytest.mark.parametrize("art,liste", [("wortliste", "woerter"), ("satzliste", "weil"), ("dialog", "fragen"),
+                                       ("verben", "verben")])
+def test_a_list_entry_that_is_not_an_object_is_reported(art, liste):
+    inhalte = {"probe": {liste: ["sad"]}}
+    assert validate_menu(menu_mit(eintrag(art, datei="probe", liste=liste)), DOCS, VOCAB, inhalte) == [
+        f"data/app/probe.json '{liste}', entry 1: not an object"]
+
+
+def test_a_tabu_card_needs_word_german_and_picture():
+    for fehlt in ("wort", "de", "bild"):
+        karte = {k: v for k, v in KARTE.items() if k != fehlt}
+        meldungen = validate_menu(menu_mit(eintrag("erklaeren", datei="probe")), DOCS, VOCAB, {"probe": {"karten": [karte]}})
+        assert meldungen == ["data/app/probe.json 'karten', entry 1: needs 'wort', 'de' and 'bild'"]
+
+
+def test_a_writing_exercise_without_its_file_is_reported():
+    assert validate_menu(menu_mit(eintrag("schreiben", datei="fehlt", sets=["START"])), DOCS, VOCAB, {}) == [
+        "app exercise 'x': no file data/app/fehlt.json"]
+    assert validate_menu(menu_mit(eintrag("schreiben", datei="probe", sets=["START"])), DOCS, VOCAB,
+                         {"probe": ["kein", "Objekt"]}) == ["app exercise 'x': no file data/app/probe.json"]
+
+
+def test_three_period_group_needs_three_words_that_all_differ_pairwise():
+    # a and b share a picture, c differs from both: there are still only two kinds of word
+    def meldungen(items, **stufe):
+        menu = menu_mit({"id": "d", "name": "Drei", "art": "dreistufen", "level": [{"name": "L", "sets": ["X"], **stufe}]})
+        return validate_menu(menu, DOCS, {**VOCAB, "X": {"id": "X", "items": items}}, INHALTE)
+    wort = lambda n, emoji: {"emoji": emoji, "en": f"w{n}", "de": "x"}
+    assert meldungen([wort(1, "🍎"), wort(2, "🍎"), wort(3, "🍌")]) == [
+        "app exercise 'd': no three words with different pictures and different words (the lesson would be empty)"]
+    assert meldungen([wort(1, "🍎"), wort(2, "🍇"), wort(3, "🍌")]) == []
+    # fewer words than one lesson of `anzahl` asks for
+    assert meldungen([wort(i, f"e{i}") for i in range(4)], anzahl=6) == ["app exercise 'd': the sets have fewer than 6 words"]
+    assert meldungen([wort(i, f"e{i}") for i in range(6)], anzahl=6) == []
+
+
+def test_an_exercise_without_a_name_is_reported_unless_it_is_a_single_reading_level():
+    assert validate_menu(menu_mit({"id": "x", "art": "rechnen", "rechenart": "mal", "a": [2, 4], "b": [2, 4], "anzahl": 5}),
+                         DOCS) == ["app exercise 'x': needs 'name'"]
+    assert validate_menu(menu_mit({"id": "x", "level": [{"quelle": "day-at-the-zoo"}, {"quelle": "day-at-the-zoo"}]}),
+                         DOCS) == ["app exercise 'x': needs 'name'"]
+    assert validate_menu(menu_mit({"id": "x", "quelle": "day-at-the-zoo"}), DOCS) == []
+
+
+def test_a_broken_level_list_is_reported_before_the_name():
+    assert validate_menu(menu_mit({"id": "x", "level": "gibts-nicht"}), DOCS, VOCAB, INHALTE) == [
+        "app exercise 'x': no level list 'gibts-nicht' in data/app/level.json"]
+
+
+@pytest.mark.parametrize("bereich", [{"id": "b", "uebungen": [lesen()]}, {"id": "b", "name": "B", "uebungen": []},
+                                     {"id": "b", "name": "B"}, {"id": "b", "name": "", "uebungen": [lesen()]}])
+def test_an_area_needs_a_name_and_exercises(bereich):
+    meldungen = validate_menu({"titel": "T", "bereiche": [bereich]}, DOCS)
+    assert "app area 'b': needs 'name' and 'uebungen'" in meldungen
+
+
+def test_a_refusal_with_a_comma_after_not_is_no_refusal_of_what_follows():
+    """„I am not, thank you.“ leaves the picture of „I like dogs“ with its own ❌ only where a refusal governs it."""
+    bilder = {"not": "❌", "thank": "🙏", "dog": "🐶"}
+    assert antwort_bild({"text": "I=Ich am=bin not,=nicht thank=danke you.=du. I=Ich like=mag dog.=Hund."}, bilder) == "❌ 🙏 🐶"
+    assert antwort_bild({"text": "No,=Nein, I=Ich like=mag dog.=Hund."}, bilder | {"no": "❌"}) == "🐶"
+
+
+@pytest.mark.parametrize("bilder", [None, {}])
+def test_without_any_known_pictures_an_option_has_none_and_nothing_crashes(bilder):
+    """`inhalte.get("bilder")` is None when data/app/bilder.json is missing; a lookup in it raised an AttributeError."""
+    assert antwort_bild({"text": "Hello!=Hallo!"}, bilder) == ""
+    assert antwort_bild({"text": "Hello!=Hallo!", "bild": "👋"}, bilder) == "👋"
+    assert "bild" not in gespraech_daten(GESPRAECH)["szenen"][1]["wahl"]["optionen"][0]
+    assert gespraech_daten(GESPRAECH, bilder)["szenen"][0]["wahl"]["optionen"][1]["bild"] == "🙂"
+
+
+def test_a_short_refusal_keeps_its_cross_when_the_statement_after_it_is_negated_too():
+    """„No, I do not like dogs.“ is no refusal followed by an affirmed statement: both negations stay."""
+    bilder = {"no": "🚫", "not": "❌", "dog": "🐶", "like": "👍"}
+    assert antwort_bild({"text": "No,=Nein, I=Ich do=tue not=nicht like=mag dog.=Hund."}, bilder) == "🚫 ❌ 👍 🐶"
+    assert antwort_bild({"text": "No,=Nein, I=Ich like=mag dog.=Hund."}, bilder) == "👍 🐶"
