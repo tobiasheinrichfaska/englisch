@@ -20,6 +20,8 @@ import {
   anmeldung,
   anspruchPruefen,
   ausweisLesen,
+  VERSION_SPRUNG,
+  nachNeustart,
   namenMerken,
   namenSenden,
   namenUebernommen,
@@ -37,6 +39,14 @@ describe('names stored on an iPad (regression)', () => {
     expect(namenMerken(['Ida'], ['Kind 3', 'Kind 4'])).toEqual(['Ida', 'Kind 4']);
     expect(namenMerken(['Kind 2'], ['Kind 2'])).toEqual(['Kind 2']);
     expect(namenMerken([], ['Kind 2'])).toEqual(['Kind 2']);
+  });
+
+  it('a „Kind n“ that is itself a stored name stays, even when another stored name is missing', () => {
+    expect(namenMerken(['Ida', 'Kind 3'], ['Kind 3'])).toEqual(['Kind 3']);
+  });
+
+  it('a stored name shown with the host\'s suffix is not missing, so a hand-chosen „Kind n“ is not swapped for it', () => {
+    expect(namenMerken(['Ida'], ['Ida (iPad 2)', 'Kind 3'])).toEqual(['Ida (iPad 2)', 'Kind 3']);
   });
 
   it('go to the teacher only into a lesson the iPad was not part of — coming back, the host is right', () => {
@@ -156,6 +166,14 @@ describe('Wiederkehrer: a bare claim needs the known identity (regression)', () 
   });
 });
 
+describe('nachNeustart', () => {
+  it('jumps the version, but never past the largest safe integer', () => {
+    const s = stunde();
+    expect(nachNeustart(s).version).toBe(s.version + VERSION_SPRUNG);
+    expect(nachNeustart({ ...s, version: Number.MAX_SAFE_INTEGER - 5 }).version).toBe(Number.MAX_SAFE_INTEGER);
+  });
+});
+
 describe('Sicherung des Lehrergeräts (its lesson, kept for a reload)', () => {
   it('reads back the whole state — running exercise, card, seats — and the count of iPads', () => {
     const s = stunde();
@@ -179,6 +197,14 @@ describe('Sicherung des Lehrergeräts (its lesson, kept for a reload)', () => {
     expect(sicherungLesen('kaputt', JETZT)).toBeUndefined();
     // A state is checked exactly as a device would check it from the host.
     expect(hostNachrichtLesen(JSON.stringify({ typ: 'stand', stand: roh.stand })).ok).toBe(true);
+  });
+
+  it('a host name the rules refuse becomes „Lehrergerät“, not „iPad 1“', () => {
+    const roh = JSON.parse(sicherungText({ stand: stunde(), zaehler: 2, zeit: JETZT })) as { stand: { geraete: { name: string }[] } };
+    const [host] = roh.stand.geraete;
+    if (!host) throw new Error('setup');
+    host.name = '\u0301\u0301';
+    expect(sicherungLesen(roh, JETZT)?.stand.geraete.map((g) => g.name)).toEqual(['Lehrergerät', 'iPad 1', 'iPad 2']);
   });
 
   it('a name the rules of today refuse is repaired on its own — the lesson and every place stay (regression)', () => {

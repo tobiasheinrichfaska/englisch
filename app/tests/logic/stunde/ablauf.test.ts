@@ -86,6 +86,8 @@ describe('Verbindungsnachrichten', () => {
       '{"t":"hallo","name":"Laptop","id":"ipad-2","gastgeber":"haupt"}',
       '{"t":"hallo","name":"iPad 2","id":"../x","gastgeber":"haupt"}',
       '{"typ":"weiter","karte":0}',
+      '{"t":"hallo","name":"iPad 2","id":"ipad-2","gastgeber":"haupt","x":1}',
+      '{"t":"zeit","a":1,"b":2,"x":3}',
       '{"t":"anmelden","id":"ipad-2"}',
       '{"t":"anmelden","kennung":"s1"}',
       '{"t":"anmelden","id":"ipad 2","kennung":"s1"}',
