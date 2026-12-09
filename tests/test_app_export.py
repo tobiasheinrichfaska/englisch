@@ -6,7 +6,7 @@ from functools import cache
 import pytest
 
 from build import APP_MENU, load_app_inhalte, load_documents, load_geschichten, load_vocab_store
-from src.logic.app_export import (name_teile, antwort_bild, nah_fehler, ALLEIN_GESPROCHEN, RECHENARTEN, app_daten, dialogkarte, gespraech_daten, schreib_daten, erklaerkarte, geschichte_daten, level_zeilen,
+from src.logic.app_export import (satzkarte, name_teile, antwort_bild, nah_fehler, ALLEIN_GESPROCHEN, RECHENARTEN, app_daten, dialogkarte, gespraech_daten, schreib_daten, erklaerkarte, geschichte_daten, level_zeilen,
                                   dreistufenwoerter, preis_sprechen, preisaufgaben, rechenaufgaben, rechenkarte, satz_text, satzzeile, sprech_text, sprechtexte, validate_menu, verbkarte,
                                   verboten_anzahl, vokabelkarte, wort_text, zahlwort, zeitformenkarte)
 
@@ -1659,3 +1659,135 @@ def test_a_short_refusal_keeps_its_cross_when_the_statement_after_it_is_negated_
     bilder = {"no": "🚫", "not": "❌", "dog": "🐶", "like": "👍"}
     assert antwort_bild({"text": "No,=Nein, I=Ich do=tue not=nicht like=mag dog.=Hund."}, bilder) == "🚫 ❌ 👍 🐶"
     assert antwort_bild({"text": "No,=Nein, I=Ich like=mag dog.=Hund."}, bilder) == "👍 🐶"
+
+
+# --- numeric limits of the validators, pinned at both sides of each boundary ---
+
+
+def schreib_fehler(figuren):
+    menu = menu_mit(eintrag("schreiben", datei="probe", sets=[], hilfen="keine"))
+    return validate_menu(menu, DOCS, VOCAB, {"probe": {**SCHREIBEN, "figuren": figuren}})
+
+
+FIGUREN_FEHLER = ["data/app/probe.json: 'figuren' lists 1–12 characters with 'name' (≤ 20) and 'bild'"]
+
+
+def figuren(n):
+    return [{"name": f"Figur{i}", "bild": "🙂"} for i in range(n)]
+
+
+def test_a_character_name_is_at_most_twenty_characters():
+    assert schreib_fehler([{"name": "x" * 20, "bild": "👧"}]) == []
+    assert schreib_fehler([{"name": "x" * 21, "bild": "👧"}]) == FIGUREN_FEHLER
+    assert schreib_fehler([{"name": "Mia", "bild": "👧"}, {"name": "x" * 50, "bild": "🐶"}]) == FIGUREN_FEHLER
+
+
+def test_a_writing_story_has_one_to_twelve_characters():
+    assert schreib_fehler(figuren(1)) == []
+    assert schreib_fehler(figuren(12)) == []
+    assert schreib_fehler(figuren(13)) == FIGUREN_FEHLER
+    assert schreib_fehler([]) == FIGUREN_FEHLER
+    assert schreib_fehler([{"name": "Mia"}]) == FIGUREN_FEHLER  # a picture is needed
+
+
+def tabu_fehler(hilfen):
+    karte = {**KARTE, "hilfen": hilfen}
+    menu = menu_mit(eintrag("erklaeren", datei="probe"))
+    return validate_menu(menu, DOCS, VOCAB, {"probe": {"karten": [karte]}})
+
+
+def test_a_tabu_card_has_one_to_twelve_helper_words():
+    wort = [{"en": f"help{i}", "de": f"Hilfe{i}"} for i in range(13)]
+    fehler = ["data/app/probe.json 'karten', entry 1: needs 1–12 'hilfen' with 'en' and 'de'"]
+    assert tabu_fehler(wort[:1]) == [] and tabu_fehler(wort[:12]) == []
+    assert tabu_fehler(wort) == fehler and tabu_fehler([]) == fehler
+
+
+def test_a_conversation_step_has_two_to_three_options():
+    option = {"text": "I=Ich am=bin fine.=gut."}
+    fehler = ["conversation 'd', step 'a2': needs 2–3 'optionen'"]
+    assert gespraech_fehler(gespraech_mit(a2={"optionen": [option] * 4})) == fehler
+    assert gespraech_fehler(gespraech_mit(a2={"optionen": [option]})) == fehler
+    assert fehler[0] not in gespraech_fehler(gespraech_mit(a2={"optionen": [option] * 3}))
+    assert fehler[0] not in gespraech_fehler(gespraech_mit(a2={"optionen": [option] * 2}))
+
+
+def test_a_story_choice_has_two_to_three_options():
+    gut = VERZWEIGT["szenen"][0]["wahl"]["optionen"][0]
+    fehler = ["story 'v', scene 'a': 'wahl' needs 'frage' and 2–3 'optionen'"]
+    for anzahl in (1, 4):
+        wahl = {"frage": "Hm?", "optionen": [gut] * anzahl}
+        assert story_fehler(kaputt(a={"zeilen": [{"text": "Hi=Hi"}], "wahl": wahl})) == fehler
+    for anzahl in (2, 3):
+        wahl = {"frage": "Hm?", "optionen": [gut] * anzahl}
+        assert fehler[0] not in story_fehler(kaputt(a={"zeilen": [{"text": "Hi=Hi"}], "wahl": wahl}))
+
+
+PREIS_GRENZEN = "'von', 'bis' and 'schritt' are pence, multiples of 5, 5–2000, von <= bis"
+
+
+@pytest.mark.parametrize("stufe", [{"von": 0}, {"von": 0, "bis": 0}, {"schritt": 0}, {"bis": 2005}, {"von": 2005, "bis": 2005}])
+def test_price_pence_stay_within_five_to_two_thousand(stufe):
+    assert validate_menu(preis_menu(modus="zahl", **stufe), DOCS, VOCAB, INHALTE) == [
+        f"app exercise 'p': {PREIS_GRENZEN}"]
+
+
+def test_price_pence_boundaries_are_valid():
+    assert validate_menu(preis_menu(modus="zahl", von=5, bis=5, schritt=5), DOCS, VOCAB, INHALTE) == []
+    assert validate_menu(preis_menu(modus="zahl", von=2000, bis=2000, schritt=2000), DOCS, VOCAB, INHALTE) == []
+
+
+@pytest.mark.parametrize("muenzen", [[3], [100, 3], [5, 1000], [1], "100", 100, None])
+def test_every_price_coin_must_be_a_known_coin(muenzen):
+    meldungen = validate_menu(preis_menu(muenzen=muenzen), DOCS, VOCAB, INHALTE)
+    assert meldungen == ["app exercise 'p': 'muenzen' lists coins in pence from 5, 10, 20, 50, 100, 200"]
+
+
+def test_every_known_price_coin_is_accepted():
+    assert validate_menu(preis_menu(muenzen=[5, 10, 20, 50, 100, 200], von=5, bis=100, schritt=5), DOCS, VOCAB, INHALTE) == []
+
+
+def rechnen_fehler(**stufe):
+    ohne_b = {k: v for k, v in rechnen().items() if k != "b"}
+    return validate_menu(menu_mit({**ohne_b, **stufe}), DOCS)
+
+
+REIHEN = "app exercise 'e': 'reihen' lists different times-table rows 1–10"
+
+
+@pytest.mark.parametrize("reihen", [[11], [2, 11], [0], [], "2", [2, 2], [True]])
+def test_times_table_rows_are_one_to_ten_and_different(reihen):
+    assert rechnen_fehler(reihen=reihen) == [REIHEN]
+
+
+def test_times_table_rows_up_to_ten_are_valid():
+    assert rechnen_fehler(reihen=[1, 10]) == []
+    assert rechnen_fehler(reihen=[10]) == []
+
+
+@pytest.mark.parametrize("key", ["min", "max"])
+def test_rechnen_min_and_max_are_whole_numbers_up_to_a_thousand(key):
+    fehler = [f"app exercise 'e': '{key}' is a whole number 0–1000"]
+    assert validate_menu(menu_mit(rechnen("plus", **{key: 1001})), DOCS) == fehler
+    assert validate_menu(menu_mit(rechnen("plus", **{key: -1})), DOCS) == fehler
+    assert fehler[0] not in validate_menu(menu_mit(rechnen("plus", **{key: 1000})), DOCS)
+
+
+@pytest.mark.parametrize("verboten", [13, -1, 1.5, "viele", True])
+def test_tabu_forbidden_words_are_a_number_up_to_twelve_or_haelfte_or_alle(verboten):
+    assert stufe_fehler("erklaeren", verboten=verboten) == ["app exercise 'x': 'verboten' is a number, haelfte or alle"]
+
+
+@pytest.mark.parametrize("verboten", [0, 1, 12, "haelfte", "alle"])
+def test_tabu_forbidden_words_that_are_allowed(verboten):
+    assert stufe_fehler("erklaeren", verboten=verboten) == []
+
+
+def test_a_sentence_card_without_picture_has_no_picture_key():
+    assert satzkarte("Hi=Hallo", None) == {"zeilen": [satzzeile("Hi=Hallo", None)]}
+    assert "bild" not in satzkarte("Hi=Hallo", "")
+    assert satzkarte("Hi=Hallo", "👋")["bild"] == "👋"
+    assert all("bild" not in k for k in geschichte_daten(LINEAR_OHNE_BILD)["karten"])
+
+
+LINEAR_OHNE_BILD = {"titel": "A=Ein Test=Test", "start": "a", "szenen": [{"id": "a", "zeilen": [{"text": "Mia=Mia runs.=rennt."}]}]}
