@@ -11,6 +11,13 @@ export function betragAnzeige(pence: number): string {
 /** A coin by its face: 5p, 50p, £1, £2. */
 export const muenzeAnzeige = (pence: number): string => (pence >= 100 ? `£${pence / 100}` : `${pence}p`);
 
+/**
+ * A coin's accessible name: its face first (Label in Name, WCAG 2.5.3 — Voice Control says „Tippe £1“), then the
+ * German words. `tat` is what a tap does: „Münze“ (the coin on the shelf) or „wieder wegnehmen“ (on the tray).
+ */
+export const muenzeName = (pence: number, tat: 'Münze' | 'wieder wegnehmen' = 'Münze'): string =>
+  `${muenzeAnzeige(pence)} – ${pence >= 100 ? `${pence / 100} Pfund` : `${pence} Pence`} ${tat}`;
+
 export const summe = (muenzen: readonly number[]): number => muenzen.reduce((a, b) => a + b, 0);
 
 export type Urteil = 'richtig' | 'zuwenig' | 'zuviel';

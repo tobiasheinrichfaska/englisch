@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import { anhalten, vorlesen, vorlesenFehler } from '../../io/vorlesen';
-import { aufgabenFuerRunde, betragAnzeige, muenzeAnzeige, summe, urteil, zahlOptionen } from '../../logic/muenzen/muenzen';
+import { aufgabenFuerRunde, betragAnzeige, muenzeAnzeige, muenzeName, summe, urteil, zahlOptionen } from '../../logic/muenzen/muenzen';
 import { meldungZu } from '../../logic/stunde/anzeige';
 import { schritt as weiter, sprecher } from '../../logic/uebungen/runde';
 import type { MuenzLevel, PreisAufgabe } from '../../logic/uebungen/typen';
@@ -46,8 +46,6 @@ function MuenzeBild({ wert, stil }: { wert: number; stil?: CSSProperties }) {
     </span>
   );
 }
-
-const pence = (wert: number) => `${wert >= 100 ? `${wert / 100} Pfund` : `${wert} Pence`}`;
 
 /**
  * One amount. Heard, never shown first: the child lays it with coins — dragged onto the tray (a short tap also
@@ -135,7 +133,7 @@ function Aufgabe({
       <button
         key={wert}
         type="button"
-        aria-label={`${pence(wert)} Münze`}
+        aria-label={muenzeName(wert)}
         disabled={richtig}
         // A dragged coin is not the page swipe to the neighbouring exercise (see Wischflaeche).
         data-ohne-wisch={ziehen ? '' : undefined}
@@ -244,7 +242,7 @@ function Aufgabe({
           <button
             key={i}
             type="button"
-            aria-label={`${pence(wert)} wieder wegnehmen`}
+            aria-label={muenzeName(wert, 'wieder wegnehmen')}
             disabled={richtig}
             onClick={() => {
               setGelegt((g) => g.filter((_, k) => k !== i));

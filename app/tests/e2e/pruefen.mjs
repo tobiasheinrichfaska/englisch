@@ -242,7 +242,8 @@ const ohneDoppelteNamen = async (pruefe, titel, page, wurzel = 'body') => {
  */
 async function verdeckteNamen(page, mindestens = 1) {
   return page.evaluate((mindestens) => {
-    const rein = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+    // Currency signs stay in: a coin showing „£1“ must not be named just „1 Pfund“.
+    const rein = (t) => t.toLowerCase().replace(/[^\p{L}\p{N}£€$%]+/gu, '');
     const mess = [];
     let n = 0;
     for (const e of document.querySelectorAll('button[aria-label^="verdeckt"]')) {
