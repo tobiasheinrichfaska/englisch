@@ -69,7 +69,7 @@ describe('stundeSchuetzen', () => {
     const fenster = umgebung('visible', async () => ({ release: async () => undefined }));
     const ende = stundeSchuetzen();
     const e = { preventDefault: vi.fn(), returnValue: undefined as unknown };
-    fenster.beforeunload(e);
+    fenster.beforeunload?.(e);
     expect(e.preventDefault).toHaveBeenCalledTimes(1);
     expect(e.returnValue).toBe('');
     ende();
