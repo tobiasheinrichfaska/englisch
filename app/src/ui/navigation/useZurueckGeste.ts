@@ -3,7 +3,7 @@
 // entry in the browser's history; closing it by the app's own „Zurück“ takes that entry away again.
 // A view open inside the page (innereEbenen) closes first.
 import { useEffect, useRef } from 'react';
-import { seiteneintragAnlegen, vorwaertsAufSeitenEintrag } from '../../logic/navigation/zurueckSeite';
+import { istEinladungsLink, seiteneintragAnlegen, vorwaertsAufSeitenEintrag } from '../../logic/navigation/zurueckSeite';
 import { fokusNachRueckgeste } from '../fokusRettung';
 import { innereEbeneSchliessen } from './innereEbenen';
 
@@ -24,6 +24,12 @@ function eigenesPopstate(e: Event): boolean {
 // Every hook's `eintrag`: a forward onto a page entry is stale only when no hook has a page open.
 const alleEintraege = new Set<{ current: boolean }>();
 let normalisiert: Event | null = null;
+let linkEreignis: Event | null = null;
+
+/** True while any hook has a page open (a page of the wheel or a full page of App). */
+export function eineSeiteOffen(): boolean {
+  return [...alleEintraege].some((r) => r.current);
+}
 
 // Set at boot when a reload left a page entry whose page opens again at once (an invitation link): the first
 // page takes that entry over instead of pushing a new one.
@@ -95,6 +101,17 @@ export function useZurueckGeste(offen: string | null, zurueck: () => unknown): v
   });
   useEffect(() => {
     const zurueckGeste = (e: Event) => {
+      // An invitation link opened in this tab is no back: it is not one of our own `history.back()` calls either,
+      // and the other listeners of the event must not count it as one (App strips the fragment meanwhile).
+      if (linkEreignis === e || istEinladungsLink(window.location.href, (e as PopStateEvent).state)) {
+        if (linkEreignis !== e) {
+          linkEreignis = e;
+          // The page stays (App decides about the invitation); the entry the link added goes again, so that the
+          // next back still closes this page.
+          if (eineSeiteOffen()) eigenZurueck();
+        }
+        return;
+      }
       if (eigenesPopstate(e)) return;
       if (!eintrag.current) {
         // Forward onto a page entry after its page was closed: the wheel stays, the entry goes back below.

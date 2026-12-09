@@ -490,7 +490,7 @@
 
 ## MT-VG: Zurück-Geste des Systems, Neuladen und Vorwärts
 
-**Voraussetzungen:** Die veröffentlichte App ist im Safari-Tab (oder als installierte App) offen und zeigt die Räder. Für Schritt 5 liegt ein Einladungslink bereit (Lehrergerät: „Per QR aufnehmen“ → den Link aus dem Textfeld unter dem QR-Code kopieren), sonst Schritt 5 und 6 auslassen.
+**Voraussetzungen:** Die veröffentlichte App ist im Safari-Tab (oder als installierte App) offen und zeigt die Räder. (Ist stattdessen eine Übung offen, bleibt sie beim Öffnen des Links unberührt und es erscheint keine Seite „Beitreten“.) Für Schritt 5 liegt ein Einladungslink bereit (Lehrergerät: „Per QR aufnehmen“ → den Link aus dem Textfeld unter dem QR-Code kopieren), sonst Schritt 5 und 6 auslassen.
 
 **Schritte:**
 1. Eine Übung öffnen („Los!“), dann vom linken Rand nach rechts wischen (System-Zurück).
@@ -501,7 +501,7 @@
    Danach: Die Räder erscheinen. Ein einziges Zurück verlässt die App.
 4. Das Rad „Per QR aufnehmen“ öffnen und mit dem Wisch zurück schließen; ebenso „⚑ Gemeldete Aussprachen“ (Meldungen).
    Danach: Die Räder erscheinen (nach den Meldungen die Seite „Zurück zum Rad“ darunter). Mit VoiceOver: Nach der Netz-Seite liegt der Fokus wie nach einer Übung auf „Navigation“, nach den Meldungen auf dem Hauptbereich, jeweils so wie nach dem Knopf „Zurück“ der Seite, nie auf der Seite selbst.
-5. Den Einladungslink öffnen; die Seite „Beitreten“ erscheint. Dreimal hintereinander neu laden, dann einmal Zurück wischen.
+5. Den Einladungslink im selben Tab in die Adressleiste einfügen (oder aus einer anderen App antippen, die den offenen Tab nutzt); die Seite „Beitreten“ erscheint, ohne dass die App neu lädt. Dreimal hintereinander neu laden, dann einmal Zurück wischen.
    Danach: Nach jedem Neuladen erscheint wieder die Beitreten-Seite. Ein Zurück schließt sie (Räder); nach dem Neuladen waren nicht mehrere Zurück nötig.
 6. Noch einmal Zurück wischen.
    Danach: Die App wird verlassen (die Seite davor erscheint), die Räder kommen nicht noch einmal.
