@@ -78240,7 +78240,7 @@
             },
             {
              "en": "you!",
-             "de": "dir!",
+             "de": "euch!",
              "wort": "you"
             }
            ],
@@ -79091,7 +79091,7 @@
             },
             {
              "en": "you!",
-             "de": "dir!",
+             "de": "euch!",
              "wort": "you",
              "verdeckt": "en"
             }
@@ -90455,12 +90455,12 @@
               },
               {
                "en": "do",
-               "de": "tut",
+               "de": "tust",
                "wort": "do"
               },
               {
                "en": "you",
-               "de": "ihr",
+               "de": "du",
                "wort": "you"
               },
               {
@@ -91067,12 +91067,12 @@
               },
               {
                "en": "do",
-               "de": "tut",
+               "de": "tust",
                "wort": "do"
               },
               {
                "en": "you",
-               "de": "ihr",
+               "de": "du",
                "wort": "you"
               },
               {
@@ -97042,12 +97042,12 @@
               },
               {
                "en": "What",
-               "de": "Was",
+               "de": "Wie",
                "wort": "What"
               },
               {
                "en": "time?",
-               "de": "Zeit?",
+               "de": "spät?",
                "wort": "time"
               }
              ],
@@ -98213,12 +98213,12 @@
               },
               {
                "en": "What",
-               "de": "Was",
+               "de": "Wie",
                "wort": "What"
               },
               {
                "en": "time?",
-               "de": "Zeit?",
+               "de": "spät?",
                "wort": "time"
               }
              ],

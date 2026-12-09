@@ -579,7 +579,7 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
 3. Beim zuletzt hinzugefügten Kind den Haken **„macht mit“** wegnehmen und danach bei diesem Kind **„✕“** antippen.
    Danach: Das Kind ist weg.
 4. Ein neues Kind an dasselbe iPad setzen (zum Beispiel `Neu`).
-   Danach: Das neue Kind hat den Haken und zählt bei „Für … Kindern starten ▶“ mit. **Nicht offensichtlich:** Das herausgenommene Kind hinterlässt keine Abwahl; sonst käme das neue Kind ohne Haken.
+   Danach: Das neue Kind hat den Haken und zählt bei „Für N Kinder starten ▶“ (bei einem Kind „Für 1 Kind starten ▶“) mit. **Nicht offensichtlich:** Das herausgenommene Kind hinterlässt keine Abwahl; sonst käme das neue Kind ohne Haken.
 
 ## MT-85: Ein iPad wird abgewiesen – und sieht den richtigen Grund
 

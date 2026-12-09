@@ -161,7 +161,7 @@
       "id": "samstag",
       "rolle": "A",
       "optionen": [
-        { "text": "So=So cool!=cool! What=Was time?=Zeit?", "ziel": "zeit" },
+        { "text": "So=So cool!=cool! What=Wie time?=spät?", "ziel": "zeit" },
         { "text": "Saturday?=Samstag? Sorry,=Entschuldigung, I=ich visit=besuche my=meinen grandpa.=Opa.", "ziel": "sorry" }
       ]
     },
@@ -281,7 +281,7 @@
       "id": "samstag-b",
       "rolle": "B",
       "optionen": [
-        { "text": "So=So cool!=cool! What=Was time?=Zeit?", "ziel": "zeit-a" },
+        { "text": "So=So cool!=cool! What=Wie time?=spät?", "ziel": "zeit-a" },
         { "text": "So=So cool!=cool! See_you=Bis_bald on=am Saturday!=Samstag!", "ziel": "tschuess-a" }
       ]
     },
