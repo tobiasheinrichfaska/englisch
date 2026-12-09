@@ -15,6 +15,7 @@ import { beitrittBesteht, phaseNach } from '../../logic/stunde/anzeige';
 import { AmGeraet, GeraeteUndKinder } from '../stunde/GeraeteUndKinder';
 import { UebungFuerAlle } from '../stunde/UebungFuerAlle';
 import { useStunde, type Verbunden } from '../stunde/stunde';
+import { langeWeg } from '../../logic/stunde/wiederzeiten';
 import { useWiederaufnahme } from '../stunde/wiederaufnahme';
 import { unterRand } from '../../logic/stunde/passung';
 import { FARBE, hauptknopf, klein, knopf, ZIEL } from '../uebungen/stil';
@@ -292,6 +293,32 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
   }, []);
 
   /** False when the text could not be looked at (no open invitation): the camera may read it again. */
+  // The open invitation holds the addresses of the moment it was made: after a long sleep or a WLAN switch
+  // (like the rejoin places, wiederaufnahme.ts) it is made anew — unless an answer is being read just now.
+  useEffect(() => {
+    let verstecktSeit: number | undefined;
+    const neu = () => {
+      if (!aktuell.current || !gestartet.current) return;
+      aktuell.current.abbrechen();
+      aktuell.current = undefined;
+      void neueEinladung();
+    };
+    const sichtbar = () => {
+      if (document.visibilityState === 'hidden') {
+        verstecktSeit ??= Date.now();
+        return;
+      }
+      if (langeWeg(verstecktSeit, Date.now())) neu();
+      verstecktSeit = undefined;
+    };
+    document.addEventListener('visibilitychange', sichtbar);
+    window.addEventListener('online', neu);
+    return () => {
+      document.removeEventListener('visibilitychange', sichtbar);
+      window.removeEventListener('online', neu);
+    };
+  }, []);
+
   const antwortEinlesen = async (text: string): Promise<boolean> => {
     const e = aktuell.current;
     if (!e || verbindet) return false;

@@ -11,7 +11,7 @@ import { platzBereiten, platzNehmen, type Kanal, type Platz } from './netz';
 import { rueckwegLaden, rueckwegSpeichern, rueckwegVergessen } from './stundeSpeicher';
 import { hoechstens } from './zeit';
 import { abstandErreicht } from '../logic/meldungen/meldungen';
-import { EREIGNIS_MIN_MS, GEHALTEN_MS, LANGE_WEG_MS, MACHEN_MS, MACHEN_WIEDER_MS, MAX_VERSUCHE, NEU_MS, WIEDER_MS, streuen } from '../logic/stunde/wiederzeiten';
+import { EREIGNIS_MIN_MS, GEHALTEN_MS, MACHEN_MS, MACHEN_WIEDER_MS, MAX_VERSUCHE, NEU_MS, WIEDER_MS, langeWeg, streuen } from '../logic/stunde/wiederzeiten';
 import { ausBase64url, base64url } from '../logic/netz/einladung';
 import { fuerMich, gleicheIdentitaet, nurVerdeckt, platzCode, platzCodeLesen, type Identitaet } from '../logic/netz/identitaet';
 import { verbindungText } from '../logic/stunde/verbindung';
@@ -148,7 +148,7 @@ export class Wiederaufnahme {
         verstecktSeit = Date.now();
         return;
       }
-      if (verstecktSeit !== undefined && abstandErreicht(verstecktSeit, Date.now(), LANGE_WEG_MS)) this.erneuern();
+      if (langeWeg(verstecktSeit, Date.now())) this.erneuern();
       verstecktSeit = undefined;
       this.draussen(true);
     };
