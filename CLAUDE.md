@@ -108,6 +108,7 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
 - One invitation admits one iPad; several join one after the other.
 - The system back gesture does nothing in a running round and on the rejoin page; leave through the page's own
   buttons.
+- „entfernt“ is told only until the Lehrergerät reloads (`entfernte` in `StundeKontext.tsx` is memory-only); afterwards a removed iPad joins as a new iPad without a notice.
 - The Unicode denylist for emoji (test) is maintained by hand.
 - The browser checks run in Chromium on Windows and in WebKit on Linux (the Windows runner has no audio device
   and its WebKit has no WebRTC); a hung run can be started again.
