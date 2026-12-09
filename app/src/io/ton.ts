@@ -37,6 +37,17 @@ export interface Sender extends Ton {
 export function einladungsSender(): Sender {
   const ctx = new AudioContext();
   void ctx.resume().catch(() => undefined);
+  // A lock or an app switch leaves the context suspended (iOS: 'interrupted') and nothing sounds until it is
+  // resumed, while the page still says the sound runs: resume on every change of state and when the page returns.
+  const wiederAufnehmen = () => {
+    if (ctx.state !== 'running' && ctx.state !== 'closed') void ctx.resume().catch(() => undefined);
+  };
+  const seite = typeof document === 'undefined' ? undefined : document;
+  const sichtbar = () => {
+    if (seite?.visibilityState === 'visible') wiederAufnehmen();
+  };
+  ctx.onstatechange = wiederAufnehmen;
+  seite?.addEventListener('visibilitychange', sichtbar);
   let quelle: AudioBufferSourceNode | undefined;
   return {
     spielen(nachricht) {
@@ -53,6 +64,8 @@ export function einladungsSender(): Sender {
       quelle.start();
     },
     stop() {
+      ctx.onstatechange = null;
+      seite?.removeEventListener('visibilitychange', sichtbar);
       void ctx.close().catch(() => undefined);
     },
   };
