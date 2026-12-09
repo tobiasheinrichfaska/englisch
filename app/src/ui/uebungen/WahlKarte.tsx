@@ -101,7 +101,7 @@ export function WahlKarte({
               {verdeckt ? (
                 <button
                   type="button"
-                  style={{ ...knopf, padding: '10px 18px', fontSize: 20, minHeight: ZIEL }}
+                  style={{ ...knopf, padding: '8px 16px', fontSize: 20, minHeight: ZIEL }}
                   onClick={() => setGezeigt(new Set([...gezeigt, i]))}
                 >
                   Text zeigen
@@ -111,7 +111,7 @@ export function WahlKarte({
               )}
             </div>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <button type="button" style={verdeckt ? { ...hauptknopf, padding: '12px 22px', fontSize: 22 } : klein} onClick={() => onAnhoeren(option.zeile.sprechen)}>
+              <button type="button" style={verdeckt ? { ...hauptknopf, padding: '10px 20px', fontSize: 22 } : klein} onClick={() => onAnhoeren(option.zeile.sprechen)}>
                 🔊 {verdeckt ? `${BUCHSTABE[i] ?? i + 1} anhören` : 'Anhören'}
               </button>
               {nurHoeren && (
@@ -129,7 +129,7 @@ export function WahlKarte({
               {(waehlbar || dieses) && <button
                 type="button"
                 disabled={!waehlbar}
-                style={dieses ? { ...hauptknopf, padding: '8px 14px', fontSize: 17, minHeight: ZIEL } : klein}
+                style={dieses ? { ...hauptknopf, padding: '6px 12px', fontSize: 17, minHeight: ZIEL } : klein}
                 onClick={() => onWaehlen(i)}
               >
                 {dieses ? `${BUCHSTABE[i] ?? i + 1} gewählt ✓` : `${BUCHSTABE[i] ?? i + 1} ${wahl.frage ? 'wählen' : 'sagen'}`}

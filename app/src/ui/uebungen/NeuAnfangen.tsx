@@ -56,7 +56,7 @@ export function NeuAnfangen({
         aria-expanded={offen ? true : undefined}
         data-fokus-nie=""
         onClick={() => (neuAnfangenFragen(index, beruehrt) ? setOffen(true) : onNeu())}
-        style={{ ...knopf, padding: '6px 12px', fontSize: 15, minHeight: 44 }}
+        style={{ ...knopf, padding: '4px 10px', fontSize: 15, minHeight: 44 }}
       >
         Level {levelNr + 1}
       </button>

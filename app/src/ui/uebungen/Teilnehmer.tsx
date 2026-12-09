@@ -117,7 +117,7 @@ export function Teilnehmer({
                 type="button"
                 aria-label={`${name} entfernen`}
                 onClick={() => onNamen(nameEntfernen(namen, i))}
-                style={{ ...knopf, minWidth: ZIEL, minHeight: ZIEL, padding: '2px 10px', fontSize: 18, background: 'transparent', borderRadius: 999 }}
+                style={{ ...knopf, minWidth: ZIEL, minHeight: ZIEL, padding: '0 8px', fontSize: 18, background: 'transparent', borderRadius: 999 }}
               >
                 ✕
               </button>
