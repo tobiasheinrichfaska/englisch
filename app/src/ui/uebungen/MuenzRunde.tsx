@@ -9,7 +9,7 @@ import { LevelWahl, type LevelName } from './LevelWahl';
 import { NeuAnfangen } from './NeuAnfangen';
 import { useFokusBei, useNachObenBei } from './fokus';
 import { useSchrittSperre } from './entprellen';
-import { FARBE, NUR_VORLESEN, hauptknopf, knopf, kopfknopf } from './stil';
+import { FARBE, NAME_UMBRUCH, NUR_VORLESEN, hauptknopf, knopf, kopfknopf } from './stil';
 
 /** How far a finger may move and still count as a tap (px). */
 /** Where the focus goes when the tray has nothing left to take off: the first usable coin of the coin group. */
@@ -256,7 +256,7 @@ function Aufgabe({
       </div>
       <p role="status" style={{ margin: 0, fontSize: 26, fontWeight: 700 }}>Auf dem Tablett: {betragAnzeige(summe(gelegt))}</p>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-        <button type="button" style={{ ...hauptknopf, opacity: gelegt.length === 0 || richtig ? 0.4 : 1 }} disabled={gelegt.length === 0 || richtig} onClick={pruefen}>
+        <button type="button" style={{ ...hauptknopf, ...NAME_UMBRUCH, opacity: gelegt.length === 0 || richtig ? 0.4 : 1 }} disabled={gelegt.length === 0 || richtig} onClick={pruefen}>
           Prüfen
         </button>
         <button type="button" data-fokus-weiter={MUENZEN_ZIEL} style={{ ...knopf, opacity: gelegt.length === 0 || richtig ? 0.4 : 1 }} disabled={gelegt.length === 0 || richtig} onClick={() => {
@@ -357,7 +357,7 @@ export function MuenzRunde({
       <div ref={wurzel} style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
         {kopf}
         {ende ? <h2 ref={endeUeberschrift} tabIndex={-1} style={{ margin: 0, fontSize: 34, outline: 'none' }}>Geschafft! 🎉</h2> : <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />}
-        <p style={{ margin: 0, fontSize: 22 }}>{ende ? drangekommenText(namen.length, aufgaben.length) : <>Es fängt an: <strong>{namen[0]}</strong></>}</p>
+        <p style={{ margin: 0, fontSize: 22, overflowWrap: 'anywhere' }}>{ende ? drangekommenText(namen.length, aufgaben.length) : <>Es fängt an: <strong>{namen[0]}</strong></>}</p>
         {hinweis}
         <KlingtFalsch />
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -400,14 +400,14 @@ export function MuenzRunde({
       <KlingtFalsch />
       <div
         role="status"
-        style={{ alignSelf: 'flex-start', background: FARBE.gruenHell, color: FARBE.gruen, borderRadius: 999, padding: '8px 18px', fontSize: 24 }}
+        style={{ alignSelf: 'flex-start', background: FARBE.gruenHell, color: FARBE.gruen, borderRadius: 999, padding: '8px 18px', fontSize: 24, ...NAME_UMBRUCH }}
       >
         Jetzt {level.verb}: <strong>{sprecher(namen, index)}</strong>
       </div>
       <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
         <button
           type="button"
-          style={{ ...hauptknopf, opacity: bereit ? 1 : 0.4 }}
+          style={{ ...hauptknopf, ...NAME_UMBRUCH, opacity: bereit ? 1 : 0.4 }}
           disabled={!bereit}
           onClick={() => gehe(fertig ? aufgaben.length : weiter(index, aufgaben.length, 1))}
         >
