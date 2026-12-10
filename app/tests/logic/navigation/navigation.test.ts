@@ -35,6 +35,7 @@ import {
   gruppenKeil,
   gruppenMitte,
   reibmasse,
+  oberKnopf,
   schriftFuerStrahl,
   seiteBei,
   seiteUnter,
@@ -268,6 +269,22 @@ describe('Reibräder', () => {
       expect(m.untenY - m.rUnten).toBeCloseTo(m.kontakt, 9);
       expect(m.rOben).toBeLessThanOrEqual(b * 0.92);
     }
+  });
+
+  it('upper hub button: whole on the screen at every size, unchanged on tablets', () => {
+    for (let h = 200; h <= 1200; h += 10) {
+      for (const b of [320, 568, 667, 844, 1024, 1366]) {
+        const m = reibmasse(b, h);
+        const k = oberKnopf(m.rOben, m.obenY);
+        expect(k.y - k.r, `${b}x${h} top`).toBeGreaterThanOrEqual(0);
+        expect(k.y + k.r, `${b}x${h} bottom`).toBeLessThanOrEqual(h);
+      }
+    }
+    // the normal tablet sizes keep their place
+    const a = reibmasse(820, 1180);
+    expect(oberKnopf(a.rOben, a.obenY).y).toBeCloseTo(64, 9);
+    const q = reibmasse(1024, 480);
+    expect(oberKnopf(q.rOben, q.obenY).y).toBeCloseTo(45.712, 9);
   });
 
   it('a gear: every tooth four corners, root and tip radius, one tooth at the top', () => {

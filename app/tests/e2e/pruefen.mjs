@@ -513,11 +513,14 @@ async function uebungen(engine, pruefe) {
   console.log(`  (MP3 in ${engine}: canPlayType = „${mp3}“${mp3 ? '' : ' – kann hier kein MP3 abspielen; unter Windows Server fehlt dann die Media Foundation'})`);
   pruefe('Rad: vier Bereiche', (await page.getByRole('button', { name: /^(Lesen|Sprechen|Rechnen|Vokabeln)$/ }).count()) === 4);
   // The hub buttons stay 44 px targets at short landscape screens too (the lower one used to shrink with the wheel).
-  for (const [b, h] of [[1024, 680], [1024, 480], [820, 1180]]) {
+  for (const [b, h] of [[1024, 680], [1024, 480], [844, 390], [667, 250], [820, 1180]]) {
     await page.setViewportSize({ width: b, height: h });
     await page.waitForTimeout(400);
     await mindestens44(`Rad ${b}x${h}: Nabe „Übung öffnen“ ist mindestens 44 × 44 px`, page.getByRole('button', { name: /– Übung öffnen$/ }));
     await mindestens44(`Rad ${b}x${h}: Nabe „Per QR aufnehmen“ ist mindestens 44 × 44 px`, rad());
+    // ... and whole on the screen (on short phones in landscape the upper hub used to rise above the top edge).
+    const lage = await rad().evaluate((e) => { const r = e.getBoundingClientRect(); return [r.top, r.left, r.bottom, r.right]; });
+    pruefe(`Rad ${b}x${h}: Nabe „Per QR aufnehmen“ liegt ganz im Fenster`, lage[0] >= 0 && lage[1] >= 0 && lage[2] <= h && lage[3] <= b, `oben ${lage[0]}, unten ${lage[2]}`);
   }
   await page.setViewportSize({ width: 820, height: 1180 });
   await page.waitForTimeout(400);

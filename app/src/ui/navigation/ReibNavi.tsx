@@ -6,6 +6,7 @@ import { entfalten, sanft } from '../../logic/navigation/rad';
 import {
   OBEN,
   reibmasse,
+  oberKnopf,
   gliederung,
   gruppenMitte,
   einrastenSeite,
@@ -121,8 +122,7 @@ export function ReibNavi({
   // The upper hub button („Per QR aufnehmen“ sits in the middle of the upper wheel).
   // On an iPad the upper wheel's centre lies above the screen — the button then sits as high in the
   // wheel's inner hole as stays visible; on a phone exactly in the middle.
-  const knopfR = Math.max(26, Math.min(rOben * 0.12, 54));
-  const knopfY = Math.min(Math.max(obenY, knopfR + 10), obenY + innenOben - knopfR - 6);
+  const { r: knopfR, y: knopfY } = oberKnopf(rOben, obenY);
   const cx = groesse.b / 2;
   // The gear train from hub to hub (its geometry only changes with the screen).
   const zug = useMemo(
