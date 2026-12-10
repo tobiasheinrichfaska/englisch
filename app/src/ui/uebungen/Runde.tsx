@@ -14,6 +14,7 @@ import {
   zeilenText,
   zufall,
   type KartenStand,
+  drangekommenText,
 } from '../../logic/uebungen/runde';
 import type { Karte, RundenLevel, Token } from '../../logic/uebungen/typen';
 import { anhalten, vorlesen, vorlesenFehler, type VorlesErgebnis } from '../../io/vorlesen';
@@ -214,7 +215,7 @@ export function Runde({
           </>
         )}
         <p style={{ margin: 0, fontSize: 22, overflowWrap: 'anywhere' }}>
-          {ende ? 'Alle sind drangekommen.' : <>Es fängt an: <strong>{namen[0]}</strong></>}
+          {ende ? drangekommenText(namen.length, schritte.length) : <>Es fängt an: <strong>{namen[0]}</strong></>}
         </p>
         {hinweis}
         <KlingtFalsch />

@@ -13,6 +13,7 @@ import {
   etwasVerdeckt,
   fertigNach,
   geschichtsSchritte,
+  drangekommenText,
   kartenFuerRunde,
   kartenStand,
   levelLesen,
@@ -202,6 +203,12 @@ describe('Runde (one person after the other)', () => {
     expect(namenLesen('Mia')).toEqual([]);
     expect(namenLesen(null)).toEqual([]);
     expect(namenLesen(Array.from({ length: 40 }, (_, i) => `K${i}`))).toHaveLength(MAX_TEILNEHMER);
+  });
+
+  it('the end page claims everyone had a turn only when that is true', () => {
+    expect(drangekommenText(3, 10)).toBe('Alle sind drangekommen.');
+    expect(drangekommenText(10, 10)).toBe('Alle sind drangekommen.');
+    expect(drangekommenText(30, 10)).toBe('10 von 30 sind drangekommen.');
   });
 
   it('every card one person, in turn; two at one iPad both get turns', () => {

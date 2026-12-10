@@ -3,7 +3,7 @@ import { useFokusBei, useNachObenBei } from './fokus';
 import { useSchrittSperre } from './entprellen';
 import { anhalten, vorlesen, vorlesenFehler } from '../../io/vorlesen';
 import { meldungZu } from '../../logic/stunde/anzeige';
-import { schritt as weiter, sprecher } from '../../logic/uebungen/runde';
+import { drangekommenText, schritt as weiter, sprecher } from '../../logic/uebungen/runde';
 import type { Begriff, BegriffeLevel } from '../../logic/uebungen/typen';
 import { STUFEN_NAMEN, wortRunde, type Stufe, type WortSchritt } from '../../logic/woerter/dreistufen';
 import { KlingtFalsch } from '../meldungen/KlingtFalsch';
@@ -192,7 +192,7 @@ export function WortRunde({
       <div ref={wurzel} style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
         {kopf}
         {ende ? <h2 ref={ueberschrift} tabIndex={-1} style={{ margin: 0, fontSize: 34, outline: 'none' }}>Geschafft! 🎉</h2> : <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />}
-        <p style={{ margin: 0, fontSize: 22, overflowWrap: 'anywhere' }}>{ende ? 'Alle sind drangekommen.' : <>Es fängt an: <strong>{namen[0]}</strong></>}</p>
+        <p style={{ margin: 0, fontSize: 22, overflowWrap: 'anywhere' }}>{ende ? drangekommenText(namen.length, runde.schritte.length) : <>Es fängt an: <strong>{namen[0]}</strong></>}</p>
         {hinweis}
         <KlingtFalsch />
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>

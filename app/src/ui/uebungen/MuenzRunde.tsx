@@ -2,7 +2,7 @@ import { useMemo, useRef, useState, type CSSProperties, type PointerEvent } from
 import { anhalten, vorlesen, vorlesenFehler } from '../../io/vorlesen';
 import { aufgabenFuerRunde, betragAnzeige, muenzeAnzeige, muenzeName, summe, urteil, zahlOptionen } from '../../logic/muenzen/muenzen';
 import { meldungZu } from '../../logic/stunde/anzeige';
-import { schritt as weiter, sprecher } from '../../logic/uebungen/runde';
+import { drangekommenText, schritt as weiter, sprecher } from '../../logic/uebungen/runde';
 import type { MuenzLevel, PreisAufgabe } from '../../logic/uebungen/typen';
 import { KlingtFalsch } from '../meldungen/KlingtFalsch';
 import { LevelWahl, type LevelName } from './LevelWahl';
@@ -357,7 +357,7 @@ export function MuenzRunde({
       <div ref={wurzel} style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
         {kopf}
         {ende ? <h2 ref={endeUeberschrift} tabIndex={-1} style={{ margin: 0, fontSize: 34, outline: 'none' }}>Geschafft! 🎉</h2> : <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />}
-        <p style={{ margin: 0, fontSize: 22, overflowWrap: 'anywhere' }}>{ende ? 'Alle sind drangekommen.' : <>Es fängt an: <strong>{namen[0]}</strong></>}</p>
+        <p style={{ margin: 0, fontSize: 22, overflowWrap: 'anywhere' }}>{ende ? drangekommenText(namen.length, aufgaben.length) : <>Es fängt an: <strong>{namen[0]}</strong></>}</p>
         {hinweis}
         <KlingtFalsch />
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
