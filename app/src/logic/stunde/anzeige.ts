@@ -35,6 +35,18 @@ export function mitGeraet(stand: Stand, kind: Kind): string {
   return `${kind.name} (${g ? g.name : 'kein Gerät'})`;
 }
 
+/**
+ * The pill above a card of a shared round. The reader is named even when the child sits at no iPad
+ * (then only the teacher's device can go on); „Niemand“ only when nobody has the card.
+ */
+export function dranZeile(leser: Kind | undefined, hatGeraet: boolean, meinZug: boolean, verb: string, offen: boolean): string {
+  if (offen) return `Wer ${verb}? Schnapp dir den Text!`;
+  if (!leser) return 'Niemand sitzt an einem Gerät.';
+  if (meinZug) return `Du bist dran, ${leser.name}!`;
+  if (!hatGeraet) return `${leser.name} ${verb} – ohne iPad. Weiter geht es nur am Lehrergerät.`;
+  return `${leser.name} ${verb}`;
+}
+
 /** „Ich lese!“ in the first person of the level's verb (liest, rechnet, übt, erklärt, spricht). */
 const ICH: Readonly<Record<string, string>> = { liest: 'Ich lese!', rechnet: 'Ich rechne!', übt: 'Ich übe!', erklärt: 'Ich erkläre!', spricht: 'Ich spreche!' };
 export const ichTue = (verb: string) => (Object.hasOwn(ICH, verb) ? (ICH[verb] as string) : 'Ich bin dran!');

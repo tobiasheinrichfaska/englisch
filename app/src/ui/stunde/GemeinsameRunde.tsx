@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { anhalten, ortSetzen, vorlesen, vorlesenFehler } from '../../io/vorlesen';
-import { kartenVerborgen, meldungZu } from '../../logic/stunde/anzeige';
+import { dranZeile, kartenVerborgen, meldungZu } from '../../logic/stunde/anzeige';
 import { rundenLevel } from '../../logic/stunde/ablauf';
 import { aufgabeName, aufgabeVon, dranBei, geraeteDerAufgabe, istGastgeber, leserBei, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
 import { uebungMitId } from '../../logic/uebungen/menue';
@@ -87,7 +87,7 @@ function Schritt({
   // Tabu: the guessers' iPads show nothing of the card — no word, no forbidden words, no picture.
   const verborgen = kartenVerborgen(level, meinZug, gastgeber);
   const zuhoeren = u.zuhoeren && !meinZug && !gastgeber && !u.vorgelesen && !offen && !verborgen;
-  const name = platz?.kind.name ?? '…';
+  const name = leserBei(stand, u.karte, u.aufgabe)?.name ?? '…';
   const bild = schritt.art === 'karte' ? schritt.karte.bild : undefined;
 
   return (
@@ -294,13 +294,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
                 fontSize: meinZug ? 30 : 24,
               }}
             >
-              {offen
-                ? `Wer ${level.verb}? Schnapp dir den Text!`
-                : platz
-                  ? meinZug
-                    ? `Du bist dran, ${platz.kind.name}!`
-                    : `${platz.kind.name} ${level.verb}`
-                  : 'Niemand sitzt an einem Gerät.'}
+              {dranZeile(leser, !!platz, meinZug, level.verb, offen)}
             </div>
             {/* No `wahlen` in the keys: a choice must not remount the step and the bar (the pressed button would lose the focus). */}
             <Schritt key={`${u.aufgabe}:${u.id}:${u.level}:${u.seed}:${u.karte}:${leser?.id ?? ''}`} stand={stand} u={u} level={level} ich={ich} hoeren={hoeren} onHoeren={setHoeren} />
