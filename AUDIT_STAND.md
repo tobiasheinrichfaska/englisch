@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-09, after round 38)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-10, after round 43)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -33,15 +33,25 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
 
 ## State
 
-- `origin/test` at `53f5d1b` (after #161). `main` is untouched by the audit.
-- Round 37 (fixed, merged): the accessible name of "⚑ Klingt falsch?" did not contain the visible text (#155);
-  unpinned guards in publishing (#156), Stunde (#157) and the generator validators (#158).
-- Round 38 (fixed, merged): white labels on the wheel pieces had less than 4.5:1 contrast in light mode, the
-  seven failing area colours are darkened (#159); unpinned guards in `io/` and the generator limits (#160);
-  Stunde guards and a vacuous flood test made real (#161). Ton/Shell, Übungen/UI, Build/Doku found no
-  behaviour defect. The Dependabot alert on `minimatch` is stale (`test` locks 11.0.10; it clears with the
-  release `test` → `main`, which also brings the fixed `cross-spawn`).
-- The clean-round counter is **0**. Round 39 runs with the new counting rule above.
+- `origin/test` at `c1768e5` (after #179). `main` is untouched by the audit.
+- Rounds 37 and 38 (fixed, merged): #155 to #161 (accessible name of "⚑ Klingt falsch?", wheel label
+  contrast, unpinned guards in publishing, Stunde, `io/` and the generator). The Dependabot alert on
+  `minimatch` is stale (`test` locks 11.0.10); it clears with the release `test` → `main`, which also brings
+  the fixed `cross-spawn`.
+- Rounds 39 to 43 are done, with the counting rule above. Findings and PRs merged into `test`:
+  - Round 40: #168 coin accessible names (£/p).
+  - Round 41: #169 live regions for a removed iPad and for "Kopieren"; #170 the sound sender resumes after an
+    interruption; #171 `lang=en` on the Meldungen text; #172 an open invitation is renewed after sleep or
+    going online; #173 forced-colors button borders and the chosen level underlined.
+  - Round 42: #174 the hub button "Per QR aufnehmen" stays visible on short landscape screens; #175 Schreiben
+    showed a stale speaker; #176 wording of MT-85.
+  - Round 43: #177 MT-45 (re-enter the names; README note `--with-deps` for Playwright); #178 the end page
+    line "Alle sind drangekommen." is made true (`drangekommenText`); #179 long names wrap at 320 px; #180 a reader without an iPad is named
+    (`dranZeile`); #181 the end of a round is announced to screen readers.
+  - No finding: round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
+    Daten/Generator.
+- The clean-round counter is **0**: every round so far had at least one finding. Goal: two consecutive clean
+  whole-project rounds.
 
 ## Known and left (judgement calls, do not report again)
 
@@ -55,16 +65,31 @@ confirmation (800 ms guard); "Jetzt liest:" accessible name includes the warning
 iPad is told "entfernt" only until the teacher device reloads (documented in CLAUDE.md); the equivalent
 mutations in `muenzen.ts` (~l.50, ~l.82) and `Array.isArray` in `verbindungLesen`; two equivalent mutations in
 `modem.ts` (`len > MAX_BYTES` removed, `len < 1` removed); a page swipe away from a running round in the other
-exercises (e.g. Plus card 4 of 10) restarts it on return (only the Schreiben draft is guarded, round 40).
+exercises (e.g. Plus card 4 of 10) restarts it on return (only the Schreiben draft is guarded, round 40);
+`Fuss.tsx` "Jetzt <verb>: <name>" in the shared lesson is not tested for long names at 320 px; Schreiben
+"Geschichte beenden" on an empty story shows "Unsere Geschichte 🎉" with no content (minor); the invitation
+text "Einladung für das 100. iPad" after 99 iPads; a name collision after truncation can read
+"Mia (iPad 2 (iPad 3)"; pointer: right-click or Ctrl-click on the wheel without an `e.button` check
+(unverified); the document title is always "englisch" and the start screen has no `<main>`/`<h1>` (weak
+WCAG 2.4.1/2.4.2); printable pages mark German parts only through the page `lang=en`; the optional `bild`
+field in `data/app/*.json` (gefuehle, zeitformen) is not type-checked, and a wrong-type value gives a Python
+traceback instead of a FEHLER message; the d9/d10 Gespräche are much shorter than d6 to d8; Gefühle level 9
+order; no hand test for the wheel on a landscape or short screen (hub button); `pruefen`, WebKit and audio
+cannot be verified in agent sessions.
 
 ## What stays with the maintainer
 
 - Merge `test` → `main` after trying the test area.
 - Hand tests on real iPads: MT-HM, MT-BF, MT-ZP, MT-DS, MT-BA, MT-VG, MT-FR, MT-MZ, MT-UE, MT-NM
-  (`manual_tests/07_app.md`), MT-82, MT-83, MT-85 and MT-39 (new steps) (`manual_tests/08_netz.md`).
-- Joining by sound has never been tried on real devices (MT-76 and following); open from the audit while
+  (`manual_tests/07_app.md`), MT-82, MT-83, MT-85 and MT-39 (new steps) (`manual_tests/08_netz.md`); MT-45 now asks to re-enter the
+  names.
+- Joining by sound has never been tried on real devices (MT-76 and following, including an interruption on
+  the teacher side); open from the audit while
   waiting for that test: `resume()` timeout, the 20 s hint and the receiver buffer cap in `logic/ton/modem.ts`
   and `io/ton.ts`.
+- Listen to the new d4-cafe MP3.
+- Optional feature idea, not implemented: a reloaded removed iPad could be told "entfernt" without scanning
+  an invitation.
 - Pronunciation of "read", "present", "close", "use" in the MP3 files was never listened to by an auditor.
 
 ## Practical notes
