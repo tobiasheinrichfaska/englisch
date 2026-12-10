@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ichTue, meldungZu, mitGeraet, beitrittBesteht, naechster, phaseNach } from '../../../src/logic/stunde/anzeige';
+import { dranZeile, ichTue, meldungZu, mitGeraet, beitrittBesteht, naechster, phaseNach } from '../../../src/logic/stunde/anzeige';
 import {
   geraetDazu,
   kindNeu,
@@ -17,6 +17,19 @@ function ok(r: Ergebnis): Stand {
   if (!r.ok) throw new Error(`abgelehnt: ${r.fehler}`);
   return r.stand;
 }
+
+describe('dranZeile', () => {
+  const mia = { id: 'k1', name: 'Mia' };
+  it('names a reader who sits at no iPad and says only the teacher can go on', () => {
+    expect(dranZeile(mia, false, false, 'rechnet', false)).toBe('Mia rechnet – ohne iPad. Weiter geht es nur am Lehrergerät.');
+  });
+  it('keeps the plain cases', () => {
+    expect(dranZeile(mia, true, false, 'liest', false)).toBe('Mia liest');
+    expect(dranZeile(mia, true, true, 'liest', false)).toBe('Du bist dran, Mia!');
+    expect(dranZeile(mia, true, false, 'liest', true)).toBe('Wer liest? Schnapp dir den Text!');
+    expect(dranZeile(undefined, false, false, 'liest', false)).toBe('Niemand sitzt an einem Gerät.');
+  });
+});
 
 describe('anzeige', () => {
   it('meldungZu: nothing for a played clip, a hint otherwise', () => {
