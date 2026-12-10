@@ -41,7 +41,7 @@ npm --prefix app test
 python -m pip install -r requirements-dev.txt && python -m pytest
 npm --prefix app run lint
 npm --prefix app test
-npm --prefix app run pruefen    # Browserprüfung, einmalig: npx --prefix app playwright install chromium webkit
+npm --prefix app run pruefen    # Browserprüfung, einmalig: npx --prefix app playwright install chromium webkit (auf frischem Linux mit `--with-deps`)
 ```
 
 Handtests für Menschen: [`manual_tests/`](manual_tests/README.md).
