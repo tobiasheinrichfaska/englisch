@@ -47,6 +47,12 @@ export const kopfknopf: CSSProperties = { ...knopf, padding: '4px 10px', fontSiz
 
 export const hauptknopf: CSSProperties = { ...knopf, background: FARBE.gruen, color: '#fff' };
 
+/**
+ * A child's name (up to 20 wide letters) must never push a line off a narrow screen (iPad Slide Over, about
+ * 320 px; WCAG 1.4.10): it may break anywhere, and what carries it never grows past its parent.
+ */
+export const NAME_UMBRUCH: CSSProperties = { overflowWrap: 'anywhere', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' };
+
 /** Smallest size of the German gloss under an English word (px): upright and 17 px, the only reading help on a card. */
 export const GLOSSE = 17;
 

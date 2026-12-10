@@ -110,6 +110,9 @@ export function Teilnehmer({
                 padding: '4px 4px 4px 14px',
                 fontSize: 20,
                 fontWeight: 600,
+                overflowWrap: 'anywhere',
+                maxWidth: '100%',
+                boxSizing: 'border-box',
               }}
             >
               <span style={{ color: FARBE.leise, fontSize: 15 }}>{i + 1}.</span> {name}
