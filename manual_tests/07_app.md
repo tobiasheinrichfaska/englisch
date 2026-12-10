@@ -335,6 +335,7 @@
     Danach: Die Liste zeigt Mia, Tom und Ben.
 14. Bei allen drei Namen auf **✕** tippen.
     Danach: Die Liste ist leer; der grüne Knopf ist blass und heißt „Erst Namen eintragen“. **Nicht offensichtlich:** Damit sind auch die gespeicherten Namen gelöscht – jede Übung fragt wieder „Wer macht mit?“. Die Namen liegen nur auf diesem iPad in diesem Browser; nichts geht an den Server, ein anderes iPad hat seine eigene Liste.
+15. **MT-21 wiederholen** (Mia und Tom neu eintragen), bevor MT-49 und die folgenden Fälle laufen – sie setzen die gespeicherten Namen voraus.
 
 ## MT-49: „Namen ändern“ mitten in der Übung
 
