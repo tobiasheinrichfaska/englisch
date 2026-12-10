@@ -33,7 +33,7 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
 
 ## State
 
-- `origin/test` at `b819914` (after #181). `main` is untouched by the audit.
+- `origin/test` at `c1768e5` (after #179). `main` is untouched by the audit.
 - Rounds 37 and 38 (fixed, merged): #155 to #161 (accessible name of "⚑ Klingt falsch?", wheel label
   contrast, unpinned guards in publishing, Stunde, `io/` and the generator). The Dependabot alert on
   `minimatch` is stale (`test` locks 11.0.10); it clears with the release `test` → `main`, which also brings
@@ -46,9 +46,8 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
   - Round 42: #174 the hub button "Per QR aufnehmen" stays visible on short landscape screens; #175 Schreiben
     showed a stale speaker; #176 wording of MT-85.
   - Round 43: #177 MT-45 (re-enter the names; README note `--with-deps` for Playwright); #178 the end page
-    line "Alle sind drangekommen." is made true (`drangekommenText`); #180 a reader without an iPad is named
-    (`dranZeile`); #181 the end of a round is announced to screen readers. #179 (long names wrap at 320 px)
-    was still open when this was written: check its state before relying on it.
+    line "Alle sind drangekommen." is made true (`drangekommenText`); #179 long names wrap at 320 px; #180 a reader without an iPad is named
+    (`dranZeile`); #181 the end of a round is announced to screen readers.
   - No finding: round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator.
 - The clean-round counter is **0**: every round so far had at least one finding. Goal: two consecutive clean
