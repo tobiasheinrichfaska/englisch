@@ -9,7 +9,7 @@ import { STUFEN_NAMEN, wortRunde, type Stufe, type WortSchritt } from '../../log
 import { KlingtFalsch } from '../meldungen/KlingtFalsch';
 import { LevelWahl, type LevelName } from './LevelWahl';
 import { NeuAnfangen } from './NeuAnfangen';
-import { FARBE, hauptknopf, klein, knopf, kopfknopf } from './stil';
+import { FARBE, NAME_UMBRUCH, hauptknopf, klein, knopf, kopfknopf } from './stil';
 
 const stufenAnweisung: Readonly<Record<Stufe, string>> = {
   1: 'Hör zu und schau das Bild an.',
@@ -192,7 +192,7 @@ export function WortRunde({
       <div ref={wurzel} style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
         {kopf}
         {ende ? <h2 ref={ueberschrift} tabIndex={-1} style={{ margin: 0, fontSize: 34, outline: 'none' }}>Geschafft! 🎉</h2> : <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />}
-        <p style={{ margin: 0, fontSize: 22 }}>{ende ? 'Alle sind drangekommen.' : <>Es fängt an: <strong>{namen[0]}</strong></>}</p>
+        <p style={{ margin: 0, fontSize: 22, overflowWrap: 'anywhere' }}>{ende ? 'Alle sind drangekommen.' : <>Es fängt an: <strong>{namen[0]}</strong></>}</p>
         {hinweis}
         <KlingtFalsch />
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
@@ -239,14 +239,14 @@ export function WortRunde({
       <KlingtFalsch />
       <div
         role="status"
-        style={{ alignSelf: 'flex-start', background: FARBE.gruenHell, color: FARBE.gruen, borderRadius: 999, padding: '8px 18px', fontSize: 24 }}
+        style={{ alignSelf: 'flex-start', background: FARBE.gruenHell, color: FARBE.gruen, borderRadius: 999, padding: '8px 18px', fontSize: 24, ...NAME_UMBRUCH }}
       >
         Jetzt {level.verb}: <strong>{sprecher(namen, index)}</strong>
       </div>
       <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
         <button
           type="button"
-          style={{ ...hauptknopf, opacity: bereit ? 1 : 0.4 }}
+          style={{ ...hauptknopf, ...NAME_UMBRUCH, opacity: bereit ? 1 : 0.4 }}
           disabled={!bereit}
           onClick={() => gehe(fertig ? runde.schritte.length : weiter(index, runde.schritte.length, 1))}
         >

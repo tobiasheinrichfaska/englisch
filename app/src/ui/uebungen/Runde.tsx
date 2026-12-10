@@ -27,7 +27,7 @@ import { Satz } from './Satz';
 import { WahlKarte } from './WahlKarte';
 import { useFokusBei, useNachObenBei } from './fokus';
 import { useSchrittSperre } from './entprellen';
-import { FARBE, NUR_VORLESEN, hauptknopf, klein, knopf, kopfknopf } from './stil';
+import { FARBE, NAME_UMBRUCH, NUR_VORLESEN, hauptknopf, klein, knopf, kopfknopf } from './stil';
 
 function meldungZu(ergebnis: VorlesErgebnis, text: string): string | undefined {
   if (ergebnis === 'mp3') return undefined;
@@ -213,7 +213,7 @@ export function Runde({
             )}
           </>
         )}
-        <p style={{ margin: 0, fontSize: 22 }}>
+        <p style={{ margin: 0, fontSize: 22, overflowWrap: 'anywhere' }}>
           {ende ? 'Alle sind drangekommen.' : <>Es fängt an: <strong>{namen[0]}</strong></>}
         </p>
         {hinweis}
@@ -302,11 +302,12 @@ export function Runde({
             borderRadius: 999,
             padding: '8px 18px',
             fontSize: 24,
+            ...NAME_UMBRUCH,
           }}
         >
           Jetzt {aktuell.art === 'wahl' && !aktuell.rolle ? 'wählt' : level.verb}: <strong>{sprecher(namen, index)}</strong>
         </div>
-        <div style={{ display: 'flex', gap: 10, justifyContent: 'space-between' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'space-between' }}>
           <button
             type="button"
             data-fokus-nie=""
@@ -318,7 +319,7 @@ export function Runde({
           </button>
           <button
             type="button"
-            style={{ ...hauptknopf, opacity: offeneWahl ? 0.4 : 1 }}
+            style={{ ...hauptknopf, ...NAME_UMBRUCH, opacity: offeneWahl ? 0.4 : 1 }}
             disabled={offeneWahl}
             onClick={() => gehe(fertig ? schritte.length : schritt(index, schritte.length, 1))}
           >
