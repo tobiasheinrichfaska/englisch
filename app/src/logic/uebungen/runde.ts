@@ -102,6 +102,15 @@ export function sprecher(namen: readonly string[], karte: number): string | unde
   return namen[karte % namen.length];
 }
 
+/**
+ * The line on the end page: only true when every name had a turn. Steps are given out in turn from the first name, so
+ * with more names than steps the later names never came up.
+ */
+export function drangekommenText(anzahlNamen: number, anzahlSchritte: number): string {
+  if (anzahlNamen <= anzahlSchritte) return 'Alle sind drangekommen.';
+  return `${anzahlSchritte} von ${anzahlNamen} sind drangekommen.`;
+}
+
 /** One card forward or back, never past the first or the last. */
 export function schritt(index: number, anzahl: number, richtung: -1 | 1): number {
   return Math.min(Math.max(index + richtung, 0), Math.max(anzahl - 1, 0));
