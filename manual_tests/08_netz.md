@@ -120,6 +120,7 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
    Danach: Auf iPad 2 und dem Lehrergerät ist A grün mit „A gewählt ✓“; „Weiter ▶“ führt in den Teil der Geschichte, der zu A gehört.
 4. Bis zum Ende weitertippen.
    Danach: „Geschafft! 🎉“ – auf iPad 2 mit dem Knopf **„Zurück zu den Übungen“**, auf dem Lehrergerät mit „Nächstes Level ▶“, „Noch einmal ▶“ und „Aufgabe beenden“.
+   **Nicht offensichtlich:** Mit eingeschaltetem VoiceOver sagt jedes iPad „Geschafft!“ an, auch die, auf denen nicht getippt wurde (dort bleibt der Fokus, wo er war).
 5. Auf iPad 2 **„Zurück zu den Übungen“** tippen.
    Danach: iPad 2 arbeitet wieder normal. **Nicht offensichtlich:** Tippt das Lehrergerät danach „Noch einmal ▶“, holt es iPad 2 wieder in die Aufgabe.
 6. Auf dem Lehrergerät **„Aufgabe beenden“** tippen und den Haken bei „iPad 1 macht mit“ wieder setzen.

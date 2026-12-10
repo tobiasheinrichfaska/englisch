@@ -42,6 +42,19 @@ function Geschafft({ letzteKarte }: { letzteKarte: number }) {
   return <h2 ref={ref} tabIndex={-1} style={{ margin: 0, fontSize: 34, outline: 'none' }}>Geschafft! 🎉</h2>;
 }
 
+/**
+ * Tells a screen reader that the round is over. It lives in the always-mounted page (a region inserted together
+ * with its text is often not announced) and speaks on every device, because a finish made by another device
+ * takes no focus. The device that tapped „Fertig ✓“ also gets the heading focus; hearing it twice is harmless.
+ */
+export function EndeAnsage({ fertig }: { fertig: boolean }) {
+  return (
+    <p role="status" style={NUR_VORLESEN}>
+      {fertig ? 'Geschafft!' : ''}
+    </p>
+  );
+}
+
 /** „🔊 Für alle“ stays as the teacher left it, from card to card (this page only). */
 let fuerAlleGemerkt = false;
 
@@ -244,6 +257,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
             </span>
           )}
         </div>
+        <EndeAnsage fertig={fertig && !!level} />
         {gastgeber && getrennte.length > 0 && (
           <p role="status" style={{ margin: 0, fontSize: 17, color: FARBE.fehler }}>
             Getrennt: {getrennte.join(', ')} – über „iPad aufnehmen“ wieder beitreten lassen (alter Platz); bis dahin „Weiter ▶“ hier.
