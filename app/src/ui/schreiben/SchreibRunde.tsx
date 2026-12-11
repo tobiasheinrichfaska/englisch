@@ -9,6 +9,7 @@ import { LevelWahl, type LevelName } from '../uebungen/LevelWahl';
 import { useSchrittSperre } from '../uebungen/entprellen';
 import { useFokusBei, useNachObenBei } from '../uebungen/fokus';
 import { FARBE, GLOSSE, NUR_VORLESEN, ZIEL, hauptknopf, klein, knopf, kopfknopf } from '../uebungen/stil';
+import { hoerbar } from '../../logic/meldungen/wiederholung';
 
 const englisch = (tokens: readonly Token[]) => tokens.map((t) => t.en).join(' ');
 
@@ -88,7 +89,11 @@ export function SchreibRunde({
   const [stand, setStand] = useState<Gespeichert>(() => geschichteLaden(alleFiguren));
   const [seite, setSeite] = useState<SchreibSeite>({ phase: 'start', loeschen: false });
   const { phase, fehler, loeschen } = seite;
-  const setFehler = (neu: string | undefined) => setSeite((s) => ({ ...s, fehler: neu }));
+  const [fehlerNr, setFehlerNr] = useState(0);
+  const setFehler = (neu: string | undefined) => {
+    setSeite((s) => ({ ...s, fehler: neu }));
+    if (neu !== undefined) setFehlerNr((n) => n + 1);
+  };
   const setLoeschen = (neu: boolean) => setSeite((s) => ({ ...s, loeschen: neu }));
   const [art, setArt] = useState<Eintrag['art']>('beschreibung');
   const [gewaehlt, setFigur] = useState<string>();
@@ -147,7 +152,7 @@ export function SchreibRunde({
   );
   const hinweis = (fehler || nichtGespeichert) && (
     <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
-      {fehler ?? 'Die Geschichte wird auf diesem Gerät nicht gespeichert.'}
+      {fehler !== undefined ? hoerbar(fehler, fehlerNr) : 'Die Geschichte wird auf diesem Gerät nicht gespeichert.'}
     </p>
   );
   const neuAnfangen = () => {

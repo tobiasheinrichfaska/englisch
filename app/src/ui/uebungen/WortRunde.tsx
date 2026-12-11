@@ -10,6 +10,7 @@ import { KlingtFalsch } from '../meldungen/KlingtFalsch';
 import { LevelWahl, type LevelName } from './LevelWahl';
 import { NeuAnfangen } from './NeuAnfangen';
 import { FARBE, NAME_UMBRUCH, hauptknopf, klein, knopf, kopfknopf } from './stil';
+import { hoerbar } from '../../logic/meldungen/wiederholung';
 
 const stufenAnweisung: Readonly<Record<Stufe, string>> = {
   1: 'Hör zu und schau das Bild an.',
@@ -93,7 +94,7 @@ function Schritt({
         )}
         {!richtig && falsch.length > 0 && (
           <p role="status" style={{ margin: 0, fontSize: 22, fontWeight: 700, color: FARBE.fehler }}>
-            Nicht ganz. Hör noch einmal.
+            {hoerbar('Nicht ganz. Hör noch einmal.', falsch.length)}
           </p>
         )}
       </div>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { nameEntfernen, nameHinzufuegen } from '../../logic/uebungen/runde';
 import { FARBE, ZIEL, hauptknopf, knopf } from './stil';
 import { useFokusBei } from './fokus';
+import { hoerbar } from '../../logic/meldungen/wiederholung';
 
 /**
  * „Wer macht mit?“ — shown while no names are stored on the device and from „Namen ändern“ (the names stay, not typed again for every exercise); several people at one iPad each
@@ -23,7 +24,12 @@ export function Teilnehmer({
   // The page replaces the button just pressed („Namen ändern“): focus goes to its heading, not to the page.
   const ueberschrift = useFokusBei<HTMLHeadingElement>(true);
   const [eingabe, setEingabe] = useState('');
-  const [fehler, setFehler] = useState<string>();
+  const [fehler, setFehlerText] = useState<string>();
+  const [fehlerNr, setFehlerNr] = useState(0);
+  const setFehler = (neu: string | undefined) => {
+    setFehlerText(neu);
+    if (neu !== undefined) setFehlerNr((n) => n + 1);
+  };
   const dazu = () => {
     const r = nameHinzufuegen(namen, eingabe);
     if (r.ok) {
@@ -93,7 +99,7 @@ export function Teilnehmer({
       </form>
       {(fehler ?? hinweis) && (
         <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
-          {fehler ?? hinweis}
+          {fehler !== undefined ? hoerbar(fehler, fehlerNr) : hinweis}
         </p>
       )}
       {namen.length > 0 && (
