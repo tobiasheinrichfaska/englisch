@@ -5,7 +5,7 @@ import { einladungsSender } from '../../src/io/ton';
 class Kontext extends EventTarget {
   static letzter: Kontext;
   state: string = 'suspended';
-  sampleRate = 8000;
+  sampleRate = 48000;
   destination = {};
   resumes = 0;
   constructor() {

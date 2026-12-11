@@ -30,6 +30,16 @@ const MARKE_HZ = [11250, 11906.25] as const;
 const PAKET_BYTES = 5 + DATEN_JE_PAKET + 2;
 const SYMBOLE = Math.ceil(PAKET_BYTES / BYTES_JE_SYMBOL);
 const MIN_RATE = 32000;
+
+/** The audio device runs too slowly for the marker tones (some Bluetooth headsets switch to 16 kHz). */
+export class AbtastrateZuNiedrig extends Error {
+  constructor() {
+    super('Dieses Gerät gibt den Ton zu grob wieder (zu niedrige Abtastrate) – bitte stattdessen den Code mit der Kamera scannen.');
+    this.name = 'AbtastrateZuNiedrig';
+  }
+}
+
+export const abtastrateReicht = (rate: number) => Number.isFinite(rate) && rate >= MIN_RATE;
 /** Both marker tones must be this much stronger than the frequencies beside them. */
 const MARKE_UEBER = 12;
 
@@ -118,7 +128,7 @@ export interface Empfaenger {
 }
 
 export function empfaenger(rate: number): Empfaenger {
-  if (!Number.isFinite(rate) || rate < MIN_RATE) throw new Error('Ton: diese Abtastrate ist zu niedrig');
+  if (!abtastrateReicht(rate)) throw new AbtastrateZuNiedrig();
   const symbol = SYMBOL_S * rate;
   const laenge = Math.round(FENSTER_S * rate);
   const schritt = Math.round(SCHRITT_S * rate);

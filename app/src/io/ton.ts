@@ -2,10 +2,13 @@
 // microphone runs without echo cancellation, noise suppression and gain control — those filters would
 // remove the tones. A ScriptProcessorNode hands over every sample without a worklet file (the page is one
 // file with a strict CSP).
-import { empfaenger, schleife, type Hoerstand } from '../logic/ton/modem';
+import { AbtastrateZuNiedrig, abtastrateReicht, empfaenger, schleife, type Hoerstand } from '../logic/ton/modem';
 
 /** Why the microphone did not start, in words for the page. */
 export function mikrofonFehler(e: unknown): string {
+  if (e instanceof AbtastrateZuNiedrig) {
+    return 'Dieses Mikrofon ist zu schlecht für den Ton (zum Beispiel ein Bluetooth-Kopfhörer). Bitte stattdessen den Code mit der Kamera scannen.';
+  }
   const name = e instanceof DOMException ? e.name : '';
   if (name === 'NotAllowedError' || name === 'SecurityError') {
     return 'Das Mikrofon ist hier nicht erlaubt (Browser-Frage abgelehnt oder auf dieser Seite gesperrt). Bitte den Code mit der Kamera scannen.';
@@ -36,6 +39,10 @@ export interface Sender extends Ton {
 /** Make it in a tap: Safari plays sound only from an audio context a tap has started. */
 export function einladungsSender(): Sender {
   const ctx = new AudioContext();
+  if (!abtastrateReicht(ctx.sampleRate)) {
+    void ctx.close().catch(() => undefined);
+    throw new AbtastrateZuNiedrig();
+  }
   void ctx.resume().catch(() => undefined);
   // A lock or an app switch leaves the context suspended (iOS: 'interrupted') and nothing sounds until it is
   // resumed, while the page still says the sound runs: resume on every change of state and when the page returns.
