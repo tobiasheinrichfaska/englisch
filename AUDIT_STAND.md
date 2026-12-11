@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-10, after round 43)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-10, after round 44)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -33,12 +33,12 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
 
 ## State
 
-- `origin/test` at `c1768e5` (after #179). `main` is untouched by the audit.
+- `origin/test` at `1fb6b22` (after #185). `main` is untouched by the audit.
 - Rounds 37 and 38 (fixed, merged): #155 to #161 (accessible name of "⚑ Klingt falsch?", wheel label
   contrast, unpinned guards in publishing, Stunde, `io/` and the generator). The Dependabot alert on
   `minimatch` is stale (`test` locks 11.0.10); it clears with the release `test` → `main`, which also brings
   the fixed `cross-spawn`.
-- Rounds 39 to 43 are done, with the counting rule above. Findings and PRs merged into `test`:
+- Rounds 39 to 44 are done, with the counting rule above. Findings and PRs merged into `test`:
   - Round 40: #168 coin accessible names (£/p).
   - Round 41: #169 live regions for a removed iPad and for "Kopieren"; #170 the sound sender resumes after an
     interruption; #171 `lang=en` on the Meldungen text; #172 an open invitation is renewed after sleep or
@@ -48,9 +48,14 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
   - Round 43: #177 MT-45 (re-enter the names; README note `--with-deps` for Playwright); #178 the end page
     line "Alle sind drangekommen." is made true (`drangekommenText`); #179 long names wrap at 320 px; #180 a reader without an iPad is named
     (`dranZeile`); #181 the end of a round is announced to screen readers.
+  - Round 44: #183 the camera denied/missing hint on the teacher device was cleared at once by the first
+    invitation (`kameraHinweis`); #184 a clear German message for a too-low microphone sample rate, and the
+    sound sender refuses a low rate (`AbtastrateZuNiedrig`); #185 identical repeated feedback messages are
+    re-announced to screen readers (`hoerbar()` appends a no-break space on every odd event). Caveat for #185:
+    untested with a real screen reader; NVDA/JAWS in Firefox may stay silent on whitespace-only changes.
   - No finding: round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
-    Daten/Generator.
-- The clean-round counter is **0**: every round so far had at least one finding. Goal: two consecutive clean
+    Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e.
+- The clean-round counter is **0**: every round so far had at least one finding (round 44 too). Goal: two consecutive clean
   whole-project rounds.
 
 ## Known and left (judgement calls, do not report again)
@@ -75,19 +80,30 @@ WCAG 2.4.1/2.4.2); printable pages mark German parts only through the page `lang
 field in `data/app/*.json` (gefuehle, zeitformen) is not type-checked, and a wrong-type value gives a Python
 traceback instead of a FEHLER message; the d9/d10 Gespräche are much shorter than d6 to d8; Gefühle level 9
 order; no hand test for the wheel on a landscape or short screen (hub button); `pruefen`, WebKit and audio
-cannot be verified in agent sessions.
+cannot be verified in agent sessions; `pruefen.mjs` `englischMitLang` defaults to `mindestens=0`, so some
+checks can pass with zero English words; `if (hinweisDa)` and isVisible guards in `namenAllerSeiten` skip
+checks silently; console/pageerror is asserted only in `uebungen()`, not in the shared-round sections; the
+`nameOhneText` sweep does not cover `summary` and `[role=link]` (none in the app); the level "Zahlen 1 bis 5"
+also shows 10−5 and up to 25÷5; "OK" vs "okay" spelling; Gespräche "Weiter" leaves focus on the round group; at
+400% zoom on a laptop the fixed wheel covers content; Meldungen reopens after a round ends if it was open
+when the round took over; opening Meldungen from Netz aborts an open invitation (user-initiated); repeated
+identical messages in `Fuss`/`GemeinsameRunde` (`meldung`) and other `NetzSeite` status lines were not
+audited for the screen-reader repeat of #185.
 
 ## What stays with the maintainer
 
 - Merge `test` → `main` after trying the test area.
 - Hand tests on real iPads: MT-HM, MT-BF, MT-ZP, MT-DS, MT-BA, MT-VG, MT-FR, MT-MZ, MT-UE, MT-NM
   (`manual_tests/07_app.md`), MT-82, MT-83, MT-85 and MT-39 (new steps) (`manual_tests/08_netz.md`); MT-45 now asks to re-enter the
-  names.
+  names; MT-32 step 4 (camera refused on the teacher device: the red hint must stay next to the first
+  invitation, #183).
 - Joining by sound has never been tried on real devices (MT-76 and following, including an interruption on
   the teacher side); open from the audit while
   waiting for that test: `resume()` timeout, the 20 s hint and the receiver buffer cap in `logic/ton/modem.ts`
   and `io/ton.ts`.
 - Listen to the new d4-cafe MP3.
+- Try #185 with a real screen reader (VoiceOver on the iPad, NVDA/JAWS in Firefox): a repeated identical
+  feedback message must be spoken again.
 - Optional feature idea, not implemented: a reloaded removed iPad could be told "entfernt" without scanning
   an invitation.
 - Pronunciation of "read", "present", "close", "use" in the MP3 files was never listened to by an auditor.
