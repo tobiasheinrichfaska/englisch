@@ -13,7 +13,7 @@ class Kontext {
   /** Whether resume() brings the context back. */
   static laeuftWieder = true;
   state = 'suspended';
-  sampleRate = 48000;
+  get sampleRate() { return 48000; }
   destination = {};
   onstatechange: (() => void) | null = null;
   constructor() {
@@ -113,6 +113,21 @@ describe('einladungHoeren: a microphone that stops delivering', () => {
     await vi.advanceTimersByTimeAsync(5000);
     expect(onAus).not.toHaveBeenCalled();
     expect(spur.stop).toHaveBeenCalled();
+  });
+});
+
+describe('a low sample rate (a Bluetooth headset at 16 kHz)', () => {
+  it('regression: the microphone error is German and points to the camera', async () => {
+    vi.stubGlobal('AudioContext', class extends Kontext { override get sampleRate() { return 16000; } });
+    const e = await einladungHoeren(() => undefined, () => undefined).catch((x: unknown) => x);
+    const text = mikrofonFehler(e);
+    expect(text).toMatch(/Kamera/);
+    expect(text).not.toMatch(/Error|Ton:/);
+  });
+
+  it('regression: the sender does not play aliased tones, it says why', () => {
+    vi.stubGlobal('AudioContext', class extends Kontext { override get sampleRate() { return 22050; } });
+    expect(() => einladungsSender()).toThrow(/Kamera/);
   });
 });
 
