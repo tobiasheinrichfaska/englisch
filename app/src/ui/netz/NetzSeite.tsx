@@ -3,6 +3,7 @@ import { fragmentAbraeumen } from '../../logic/navigation/zurueckSeite';
 import { ausBase64url,ausFragment, base64url, einladungsLink, gleicheId } from '../../logic/netz/einladung';
 import { platzCodeLesen } from '../../logic/netz/identitaet';
 import { KEINE_ANTWORT, einmalLesen, nachFehlschlag, nurAktuell } from '../../logic/netz/beitritt';
+import { kameraHinweis } from '../../logic/netz/kamera-hinweis';
 import { qrBild } from '../../logic/netz/qr';
 import { eigeneIdentitaet } from '../../io/identitaet';
 import { kameraFehler, kameraFreigabe, scannerStarten } from '../../io/kamera';
@@ -242,11 +243,12 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
   const gestartet = useRef(false);
   const kameraEntschieden = (an: boolean, fehler?: string) => {
     setKamera(an ? 'an' : 'aus');
-    if (fehler) setHinweis(`${fehler} Die Antwort des iPads kann dann als Text eingefügt werden.`);
+    const { hinweis: grund, hinweisBehalten } = kameraHinweis(fehler);
+    if (grund) setHinweis(grund);
     if (!gestartet.current) {
       gestartet.current = true;
       stunde.eroeffnen();
-      void neueEinladung();
+      void neueEinladung(hinweisBehalten); // else it clears the reason set just above
       // The rejoin codes too: made now, with the camera on, they name this device's real address.
       wieder.bereitstellen(an);
     }
