@@ -20,6 +20,7 @@ import { useWiederaufnahme } from '../stunde/wiederaufnahme';
 import { unterRand } from '../../logic/stunde/passung';
 import { FARBE, hauptknopf, klein, knopf, ZIEL } from '../uebungen/stil';
 import { abstandErreicht } from '../../logic/meldungen/meldungen';
+import { hoerbar } from '../../logic/meldungen/wiederholung';
 
 /** The line of a „details“ opener: a 44 px tap target (24 px line + 2 × 10 px). */
 const summe = (extra: CSSProperties): CSSProperties => ({ cursor: 'pointer', lineHeight: '24px', padding: '10px 0', ...extra });
@@ -61,7 +62,12 @@ export function StatusZeile({ text, style }: { text: string; style?: CSSProperti
 }
 
 export function Textfeld({ wert, testid, name }: { wert: string; testid: string; name: string }) {
-  const [rueckmeldung, setRueckmeldung] = useState('');
+  const [rueckmeldung, setRueckmeldungText] = useState('');
+  const [rueckmeldungNr, setRueckmeldungNr] = useState(0);
+  const setRueckmeldung = (neu: string) => {
+    setRueckmeldungText(neu);
+    setRueckmeldungNr((n) => n + 1);
+  };
   const kopieren = () => {
     const zwischenablage = navigator.clipboard;
     if (!zwischenablage) return setRueckmeldung('Kopieren geht hier nicht – den Text markieren und selbst kopieren.');
@@ -77,7 +83,7 @@ export function Textfeld({ wert, testid, name }: { wert: string; testid: string;
       <button type="button" style={{ ...klein, fontSize: 15 }} onClick={kopieren}>
         Kopieren
       </button>
-      <StatusZeile text={rueckmeldung} />
+      <StatusZeile text={rueckmeldung === '' ? '' : hoerbar(rueckmeldung, rueckmeldungNr)} />
     </details>
   );
 }

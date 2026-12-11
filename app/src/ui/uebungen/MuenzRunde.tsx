@@ -10,6 +10,7 @@ import { NeuAnfangen } from './NeuAnfangen';
 import { useFokusBei, useNachObenBei } from './fokus';
 import { useSchrittSperre } from './entprellen';
 import { FARBE, NAME_UMBRUCH, NUR_VORLESEN, hauptknopf, knopf, kopfknopf } from './stil';
+import { hoerbar } from '../../logic/meldungen/wiederholung';
 
 /** How far a finger may move and still count as a tap (px). */
 /** Where the focus goes when the tray has nothing left to take off: the first usable coin of the coin group. */
@@ -67,7 +68,12 @@ function Aufgabe({
 }) {
   const [gelegt, setGelegt] = useState<readonly number[]>([]);
   const [richtig, setRichtig] = useState(false);
-  const [hinweis, setHinweis] = useState<string>();
+  const [hinweis, setHinweisText] = useState<string>();
+  const [hinweisNr, setHinweisNr] = useState(0);
+  const setHinweis = (neu: string | undefined) => {
+    setHinweisText(neu);
+    if (neu !== undefined) setHinweisNr((n) => n + 1);
+  };
   const [falsch, setFalsch] = useState<readonly number[]>([]);
   const [zug, setZug] = useState<{ id: number; wert: number; x: number; y: number; ueber: boolean }>();
   const start = useRef({ x: 0, y: 0 });
@@ -161,7 +167,7 @@ function Aufgabe({
   );
   const rueckmeldung = hinweis && (
     <p role="status" style={{ margin: 0, fontSize: 22, fontWeight: 700, color: FARBE.fehler }}>
-      {hinweis}
+      {hoerbar(hinweis, hinweisNr)}
     </p>
   );
 
