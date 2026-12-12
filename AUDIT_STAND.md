@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-12, after round 59)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-12, after round 60)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -116,11 +116,15 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
   - Round 59: no finding in all five areas (the second clean round overall, the first after round 58): the full
     Chromium `pruefen` run passed (776 checks), layout sweeps of every exercise at 320x568 and 1024x768, 770
     accessibility snapshots, render sweeps of every shared-round mode.
+  - Round 60: Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku were clean; one finding in Übungen/UI. #230
+    Schreiben „Ja, Geschichte löschen“ now also resets the draft text, the mode „Erzählen“, the figure and „alle
+    zeigen“ (before, a deleted story left these behind in the new one); vitest `neue-geschichte-entwurf.test.ts`
+    and a browser check in `pruefen`.
   - No finding: round 59 all five areas; round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
-- The clean-round counter is **1** after round 59: round 51 was clean, rounds 52 to 58 had findings, round 59 was
-  clean. Goal: two consecutive clean whole-project rounds; one more fully clean round ends the work.
+- The clean-round counter is **0** after round 60: round 51 was clean, rounds 52 to 58 had findings, round 59 was
+  clean, round 60 had one finding (#230). Goal: two consecutive clean whole-project rounds.
 
 ## Known and left (judgement calls, do not report again)
 
