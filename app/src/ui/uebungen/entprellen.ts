@@ -1,5 +1,5 @@
 import { createContext, useContext, useRef, type RefObject } from 'react';
-import { schrittVersuch, wiederholteTaste, type Stempel } from '../../logic/navigation/entprellen';
+import { eingabeZeit, schrittVersuch, wiederholteTaste, type Stempel } from '../../logic/navigation/entprellen';
 
 /**
  * The stamp of the step changes lives per exercise page (UebungSeite), not in the round: a jump to the next level
@@ -18,7 +18,16 @@ export const StempelKontext = createContext<RefObject<Stempel> | null>(null);
 export function useSchrittSperre(): (pruefen: boolean) => boolean {
   const eigener = useRef<Stempel>({ letzte: null });
   const stempel = useContext(StempelKontext) ?? eigener;
-  return (pruefen) => schrittVersuch(stempel.current, pruefen, performance.now());
+  return (pruefen) => schrittVersuch(stempel.current, pruefen, schrittZeit());
+}
+
+/**
+ * The time a step change is asked for: when the event being handled happened (`window.event`, the tap or key behind
+ * the click), not when its handler runs — see `eingabeZeit`. Outside an event: now. Every stamp of the step guard
+ * uses this clock.
+ */
+export function schrittZeit(): number {
+  return eingabeZeit(performance.now(), window.event?.timeStamp);
 }
 
 /** Capture-phase key handler for the root of a round: drops the auto-repeat of Enter/Space on its buttons and summaries (a held Enter would toggle a <details> again and again). */

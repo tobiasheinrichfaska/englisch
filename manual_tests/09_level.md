@@ -145,7 +145,7 @@
 
 **Schritte:**
 1. Auf die **1** tippen („Level 1: Hello!“) und dann auf **„Los ▶“**.
-   Danach: „Jetzt spricht: **Mia**“, darunter „🐱 Was sagst du? Wähle einen Satz und lies ihn vor.“ und zwei Kästen A und B (z. B. „Hello!“, „Good morning!“), jeder mit Deutsch, „🔊 Anhören“ und „A sagen“ bzw. „B sagen“. Der grüne Knopf unten heißt „Erst wählen“ und ist blass.
+   Danach: „Jetzt spricht: **Mia**“, darunter „🐱 Was sagst du? Wähle einen Satz und lies ihn vor.“ und zwei Kästen A und B. Die Sätze sind zuerst **verdeckt** (Hörmodus): oben „📖 Text zeigen“ mit dem Hinweis „Erst anhören, dann alle zusammen nachsprechen, dann einen Satz wählen.“, in jedem Kasten „🔊 A anhören“ bzw. „🔊 B anhören“, „Text zeigen“, „👥 Alle zusammen“ und „A sagen“ bzw. „B sagen“. Mit „📖 Text zeigen“ erscheinen die Sätze (z. B. „Hello!“, „Good morning!“) mit Deutsch und „🔊 Anhören“. Der grüne Knopf unten heißt „Erst wählen“ und ist blass.
 2. Auf **„A sagen“** tippen.
    Danach: Kasten A ist grün („A gewählt ✓“); unten „Weiter: Tom ▶“.
 3. Auf **„Weiter: Tom ▶“** tippen.
@@ -173,6 +173,6 @@
 6. **Geschichten** öffnen, Level **8** „A Dragon in the Park – Deutsch verdeckt“ und „Los ▶“.
    Danach: Unter jedem Wort steht „Deutsch?“; ein Tipp zeigt das deutsche Wort. Nach den ersten Zeilen kommt eine Wahl mit zwei Reaktionen.
 7. **Gespräche** öffnen, Level **7** „At the market“.
-   Danach: Wer dran ist, wählt einen Satz („A sagen“); die üblichen Preise bleiben auf jedem Weg gleich (z. B. Brot £2 / „two pounds“); Scherzzeilen dürfen einen Rabatt geben.
+   Danach: Wer dran ist, hört die Sätze an (oder zeigt sie mit „Text zeigen“) und wählt einen („A sagen“); die üblichen Preise bleiben auf jedem Weg gleich (z. B. Brot £2 / „two pounds“); Scherzzeilen dürfen einen Rabatt geben.
 8. **Basiswortschatz** öffnen, Level **14** „Alle 200 Wörter: Deutsch → Englisch“.
    Danach: Wörter aus allen sechs Sets, auch Essen (z. B. „Brot“) und Freizeit (z. B. „Drachen“); das Englische ist verdeckt.

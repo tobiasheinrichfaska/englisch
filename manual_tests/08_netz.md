@@ -213,8 +213,8 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
 2. Auf dem Lehrergerät **„＋ Weitere Aufgabe“** tippen.
    Danach: Darunter erscheinen „Geräte und Kinder“ und „Aufgabe zuteilen“. Bei iPad 1 steht **„macht Aufgabe 1“**, die Haken bei Mia und Lea sind grau. Unter „Aufgabe zuteilen“ steht „Reihenfolge: Tom → Ben“. **Nicht offensichtlich:** Ein iPad macht immer nur eine Aufgabe – eine weitere geht nur an die iPads, die frei sind.
 3. „Sprechen › Gespräche“ wählen und **„Für 2 Kinder starten ▶“** tippen.
-   Danach: iPad 2 zeigt „Du bist dran, Tom!“ mit „A sagen“ und „B sagen“; iPad 1 zeigt weiter seine Geschichte. Auf dem Lehrergerät gibt es jetzt zwei Reiter, **„Aufgabe 2: Gespräche · iPad 2“** ist grün.
-4. Auf iPad 2 abwechselnd einen Satz wählen („A sagen“), vorlesen und **„Weiter ▶“** tippen – so lange, bis die Sprechblasen über den unteren Bildschirmrand hinausreichen.
+   Danach: iPad 2 zeigt „Du bist dran, Tom!“ mit den (zuerst verdeckten) Antworten und den Knöpfen „A sagen“ und „B sagen“; iPad 1 zeigt weiter seine Geschichte. Auf dem Lehrergerät gibt es jetzt zwei Reiter, **„Aufgabe 2: Gespräche · iPad 2“** ist grün.
+4. Auf iPad 2 abwechselnd einen Satz anhören oder mit „Text zeigen“ aufdecken, wählen („A sagen“), vorlesen und **„Weiter ▶“** tippen – so lange, bis die Sprechblasen über den unteren Bildschirmrand hinausreichen.
    Danach: Ganz unten steht immer **„Jetzt spricht: Ben – du bist dran!“** (bzw. Tom), direkt über „◀ Zurück“ und „Weiter ▶“ – ohne zu scrollen. Auf dem Lehrergerät steht unten „Jetzt spricht:“ mit einer Auswahl. **Nicht offensichtlich:** Die Zeile bleibt auch beim Scrollen unten stehen; oben steht zusätzlich weiter „Du bist dran, Ben!“ bzw. „Ben spricht“.
 5. Auf dem Lehrergerät den Reiter **„Aufgabe 1: Geschichten · iPad 1“** tippen, dann **„Weiter ▶“**.
    Danach: iPad 1 zeigt „Du bist dran, Lea!“; iPad 2 bleibt im Gespräch genau an seiner Stelle.

@@ -6,7 +6,7 @@ import { losGehts, namenAendern, namenGeaendert, seiteStart, seitenAnsicht } fro
 import type { Uebung } from '../../logic/uebungen/typen';
 import { SchreibRunde } from '../schreiben/SchreibRunde';
 import { MuenzRunde } from './MuenzRunde';
-import { StempelKontext, ohneTastenwiederholung } from './entprellen';
+import { StempelKontext, ohneTastenwiederholung, schrittZeit } from './entprellen';
 import { Runde } from './Runde';
 import { WortRunde } from './WortRunde';
 import { Teilnehmer } from './Teilnehmer';
@@ -63,7 +63,7 @@ export function UebungSeite({
   // The stamp of the last step change outlives the round: a level or seed jump mounts a new one (key below).
   const stempel = useRef<Stempel>({ letzte: null });
   const sprung = () => {
-    stempel.current.letzte = performance.now();
+    stempel.current.letzte = schrittZeit();
   };
   const neueRunde = () => {
     sprung();
