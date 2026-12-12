@@ -1,3 +1,4 @@
+import { Ansage } from '../Ansage';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { anhalten, ortSetzen, vorlesen, vorlesenFehler } from '../../io/vorlesen';
 import { dranZeile, kartenVerborgen, meldungZu } from '../../logic/stunde/anzeige';
@@ -164,11 +165,9 @@ function Schritt({
           onAnhoeren={abspielen}
         />
       ) : null}
-      {meldung && (
-        <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
-          {hoerbar(meldung, meldungNr)}
-        </p>
-      )}
+      <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
+        {meldung ? hoerbar(meldung, meldungNr) : null}
+      </Ansage>
       <KlingtFalsch />
     </div>
   );
@@ -264,11 +263,11 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
           )}
         </div>
         <EndeAnsage fertig={fertig && !!level} />
-        {gastgeber && getrennte.length > 0 && (
-          <p role="status" style={{ margin: 0, fontSize: 17, color: FARBE.fehler }}>
-            Getrennt: {getrennte.join(', ')} – über „iPad aufnehmen“ wieder beitreten lassen (alter Platz); bis dahin „Weiter ▶“ hier.
-          </p>
-        )}
+        <Ansage style={{ margin: 0, fontSize: 17, color: FARBE.fehler }}>
+          {gastgeber && getrennte.length > 0
+            ? `Getrennt: ${getrennte.join(', ')} – über „iPad aufnehmen“ wieder beitreten lassen (alter Platz); bis dahin „Weiter ▶“ hier.`
+            : null}
+        </Ansage>
         {!level ? (
           <VersionHinweis text="Diese Übung gibt es auf diesem Gerät nicht – bitte die Seite neu laden." />
         ) : fertig ? (
@@ -293,11 +292,9 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
                 Zurück zu den Übungen
               </button>
             )}
-            {meldung && (
-              <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
-                {hoerbar(meldung, meldungNr)}
-              </p>
-            )}
+            <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
+              {meldung ? hoerbar(meldung, meldungNr) : null}
+            </Ansage>
           </>
         ) : (
           <>

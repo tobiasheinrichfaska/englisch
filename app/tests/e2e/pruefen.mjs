@@ -1004,7 +1004,8 @@ async function uebungen(engine, pruefe) {
     await page.keyboard.press('Enter');
     await page.waitForTimeout(300);
     pruefe('Schreiben: Enter zweimal auf „Fertig ✓“: ein Eintrag, keine Fehlermeldung für das nächste Kind',
-      (await page.getByRole('alert').count()) === 0 && (await page.getByText('Doppelt gedrückt.').count()) === 1);
+      // with text: an empty alert region may stay in the page (it is mounted before its message, WCAG 4.1.3)
+      (await page.getByRole('alert').filter({ hasText: /\S/ }).count()) === 0 && (await page.getByText('Doppelt gedrückt.').count()) === 1);
     await page.getByRole('button', { name: /Letzten Teil zurücknehmen/ }).click();
     await page.waitForTimeout(450);
   }
@@ -1801,8 +1802,9 @@ async function verbindung(engine, pruefe) {
   await gastgeber.getByRole('button', { name: 'Einladen (Lehrergerät)' }).click();
   if (!(await gastgeber.evaluate(() => typeof RTCPeerConnection === 'function'))) {
     // Playwright's WebKit on Windows has no WebRTC (Safari on the iPad has): the page must say so.
-    await gastgeber.getByRole('alert').waitFor({ timeout: 5000 }).catch(() => undefined);
-    const meldung = (await gastgeber.getByRole('alert').allTextContents()).join(' ');
+    // with text: the page's alert regions are in it before their message (empty, WCAG 4.1.3)
+    await gastgeber.getByRole('alert').filter({ hasText: /\S/ }).first().waitFor({ timeout: 5000 }).catch(() => undefined);
+    const meldung = (await gastgeber.getByRole('alert').filter({ hasText: /\S/ }).allTextContents()).join(' ');
     pruefe('Ohne WebRTC: verständliche Meldung statt Absturz', meldung.includes('WebRTC fehlt'), meldung.slice(0, 80));
     await browser.close();
     return;
@@ -1845,7 +1847,7 @@ async function verbindung(engine, pruefe) {
     await gastgeber.getByText('Einladung für das 2. iPad').waitFor({ timeout: 10000 });
     pruefe('Gleich die nächste Einladung', true);
   } catch (e) {
-    const meldung = await gastgeber.getByRole('alert').allTextContents();
+    const meldung = await gastgeber.getByRole('alert').filter({ hasText: /\S/ }).allTextContents();
     pruefe('Verbindung ohne Server: verbunden, Name vom Lehrergerät, Ping zurück', false, meldung.join(' ') || String(e).slice(0, 120));
     await browser.close();
     return;
@@ -1876,7 +1878,8 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   await gastgeber.getByTestId('antwort-eingabe').fill(await ipad2.getByTestId('antwort-text').inputValue());
   await gastgeber.getByRole('button', { name: 'Verbinden' }).click();
   await ipad2.getByText('Dieses Gerät heißt jetzt „iPad 2“.').waitFor({ timeout: 20000 });
-  pruefe('Zweites iPad verbunden (iPad 2)', await gastgeber.getByText(/Verbunden mit iPad 2 ✓/).isVisible());
+  // The new card shows its live-region text a moment after it is mounted (Ansage).
+  pruefe('Zweites iPad verbunden (iPad 2)', await gastgeber.getByText(/Verbunden mit iPad 2 ✓/).waitFor({ timeout: 2000 }).then(() => true, () => false));
 
   const doppelt = gastgeber.getByLabel('Name von Mia (iPad 2)', { exact: true });
   await doppelt.waitFor({ timeout: 5000 });
@@ -2715,7 +2718,8 @@ async function neuLaden(gastgeber, ipad1, ipad2, pruefe) {
   await wiederAufnehmen(gastgeber, ipad2);
   await ipad2.getByText('Du bist dran, Tom!').waitFor({ timeout: 20000 });
   pruefe('iPad tritt wieder bei: wieder „iPad 2“, Tom ist gleich wieder dran',
-    (await ipad2.getByText(/· iPad 2$/).isVisible()) && (await gastgeber.getByText(/Verbunden mit iPad 2 ✓/).isVisible()));
+    (await ipad2.getByText(/· iPad 2$/).isVisible())
+      && (await gastgeber.getByText(/Verbunden mit iPad 2 ✓/).waitFor({ timeout: 2000 }).then(() => true, () => false)));
   const dritte = await gastgeber.getByText('Einladung für das 3. iPad').waitFor({ timeout: 10000 }).then(() => true, () => false);
   pruefe('Kein drittes iPad, Tom sitzt noch an iPad 2',
     dritte && (await gastgeber.getByText(/iPad 3/).count()) === 0

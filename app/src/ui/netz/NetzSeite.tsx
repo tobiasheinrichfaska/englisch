@@ -1,3 +1,4 @@
+import { Ansage } from '../Ansage';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { fragmentAbraeumen } from '../../logic/navigation/zurueckSeite';
 import { ausBase64url,ausFragment, base64url, einladungsLink, gleicheId } from '../../logic/netz/einladung';
@@ -52,14 +53,10 @@ function QrAnzeige({ text, beschriftung, breite = 520 }: { text: string; beschri
 
 /**
  * A live region that is mounted before its text arrives (a region inserted together with its text is often not
- * announced by screen readers); empty it takes no room.
+ * announced by screen readers); empty it takes no room (`Ansage`).
  */
 export function StatusZeile({ text, style }: { text: string; style?: CSSProperties }) {
-  return (
-    <p role="status" style={{ margin: 0, fontSize: 16, color: FARBE.leise, ...style }}>
-      {text}
-    </p>
-  );
+  return <Ansage style={{ margin: 0, fontSize: 16, color: FARBE.leise, ...style }}>{text}</Ansage>;
 }
 
 export function Textfeld({ wert, testid, name }: { wert: string; testid: string; name: string }) {
@@ -141,9 +138,10 @@ function Verbindung({ v, onEntfernen, wiederLink }: { v: Verbunden; onEntfernen?
   const { ping } = useStunde();
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8, border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 12 }}>
-      <p role="status" style={{ margin: 0, fontSize: 22, color: v.getrennt ? FARBE.fehler : FARBE.gruen, fontWeight: 700 }}>
+      {/* The card arrives with its first text: Ansage shows it only once the region is in the page. */}
+      <Ansage style={{ margin: 0, fontSize: 22, color: v.getrennt ? FARBE.fehler : FARBE.gruen, fontWeight: 700 }}>
         {v.getrennt ? `Verbindung zu ${v.name} beendet` : `Verbunden mit ${v.name} ✓ (${v.weg})`}
-      </p>
+      </Ansage>
       {v.getrennt && onEntfernen && wiederLink && (
         <>
           <p style={{ margin: 0, fontSize: 17 }}>
@@ -378,16 +376,8 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
           <li>Alle Geräte im selben WLAN lassen; ein Wechsel des WLANs trennt.</li>
         </ul>
       </details>
-      {kamera === 'startet' && (
-        <p role="status" style={{ margin: 0, fontSize: 18 }}>
-          Kamera wird gestartet – bitte erlauben …
-        </p>
-      )}
-      {verbindet && (
-        <p role="status" style={{ margin: 0, fontSize: 18 }}>
-          Verbinde …
-        </p>
-      )}
+      <Ansage style={{ margin: 0, fontSize: 18 }}>{kamera === 'startet' ? 'Kamera wird gestartet – bitte erlauben …' : null}</Ansage>
+      <Ansage style={{ margin: 0, fontSize: 18 }}>{verbindet ? 'Verbinde …' : null}</Ansage>
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'flex-start' }}>
         <div style={{ flex: '1 1 300px', display: 'flex', flexDirection: 'column', gap: 8 }}>
           {einladung ? (
@@ -398,16 +388,12 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
               <button type="button" style={{ ...knopf, alignSelf: 'flex-start' }} onClick={tonSchalten}>
                 {tonAn ? '🔇 Ton aus' : '🔊 Einladung als Ton senden'}
               </button>
-              {tonAn && !zuLang && (
-                <p role="status" style={{ margin: 0, fontSize: 16, color: FARBE.leise }}>
-                  Der Ton läuft in Schleife. Auf dem iPad „Beitreten“ › „Mit dem Mikrofon hören“. Laut genug stellen.
-                </p>
-              )}
-              {tonAn && zuLang && (
-                <p role="alert" style={{ margin: 0, fontSize: 16, color: FARBE.fehler }}>
-                  Diese Einladung ist für den Ton zu lang – bitte den Code scannen.
-                </p>
-              )}
+              <Ansage style={{ margin: 0, fontSize: 16, color: FARBE.leise }}>
+                {tonAn && !zuLang ? 'Der Ton läuft in Schleife. Auf dem iPad „Beitreten“ › „Mit dem Mikrofon hören“. Laut genug stellen.' : null}
+              </Ansage>
+              <Ansage rolle="alert" style={{ margin: 0, fontSize: 16, color: FARBE.fehler }}>
+                {tonAn && zuLang ? 'Diese Einladung ist für den Ton zu lang – bitte den Code scannen.' : null}
+              </Ansage>
             </>
           ) : (
             kamera !== 'startet' &&
@@ -441,11 +427,9 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
           </button>
         </div>
       </details>
-      {hinweis && (
-        <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
-          {hinweis}
-        </p>
-      )}
+      <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
+        {hinweis}
+      </Ansage>
       <StatusZeile text={entfernt} style={{ fontSize: 18 }} />
       {stunde.verbunden.map((v) => {
         const code = v.getrennt ? wieder.codes.get(v.id) : undefined;
@@ -703,11 +687,9 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
           wieder hier.
         </p>
       )}
-      {['bereit', 'scannen', 'fehler'].includes(phase) && !schonDabei && stunde.meldung && (
-        <p role="status" style={{ margin: 0, fontSize: 20 }}>
-          {stunde.meldung}
-        </p>
-      )}
+      <Ansage style={{ margin: 0, fontSize: 20 }}>
+        {['bereit', 'scannen', 'fehler'].includes(phase) && !schonDabei && stunde.meldung ? stunde.meldung : null}
+      </Ansage>
       {phase === 'bereit' && (
         <>
           <p style={{ margin: 0, fontSize: 20 }}>Das Lehrergerät lädt dieses iPad in die Stunde ein.</p>
@@ -775,16 +757,10 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
           </button>
         </>
       )}
-      {phase === 'warten' && (
-        <p role="status" style={{ fontSize: 20 }}>
-          Antwort wird vorbereitet …
-        </p>
-      )}
-      {phase === 'wieder' && (
-        <p role="status" style={{ fontSize: 20 }}>
-          Verbinde wieder mit dem Lehrergerät …
-        </p>
-      )}
+      {/* `margin` stays the paragraph's own (1em) while there is text, as before. */}
+      <Ansage style={{ fontSize: 20 }}>
+        {phase === 'warten' ? 'Antwort wird vorbereitet …' : phase === 'wieder' ? 'Verbinde wieder mit dem Lehrergerät …' : null}
+      </Ansage>
       {phase === 'antwort' && (
         <>
           <p style={{ margin: 0, fontSize: 20 }}>Diesen Code vor die Kamera des Lehrergeräts halten:</p>
@@ -804,18 +780,12 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
           </button>
         </>
       )}
-      {getrennt && wieder.verbindet && (
-        <p role="status" style={{ margin: 0, fontSize: 20 }}>
-          Verbinde wieder mit dem Lehrergerät …
-        </p>
-      )}
+      <Ansage style={{ margin: 0, fontSize: 20 }}>{getrennt && wieder.verbindet ? 'Verbinde wieder mit dem Lehrergerät …' : null}</Ansage>
       {getrennt && !wieder.verbindet && (
         <>
-          {stunde.meldung && (
-            <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 20 }}>
-              {stunde.meldung} {wieder.hinweis}
-            </p>
-          )}
+          <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 20 }}>
+            {stunde.meldung ? `${stunde.meldung} ${wieder.hinweis ?? ''}` : null}
+          </Ansage>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <button type="button" style={hauptknopf} onClick={nochmal}>
               Wieder beitreten
@@ -841,11 +811,9 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
           {name && <AmGeraet />}
         </>
       )}
-      {fehler && (
-        <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 20 }}>
-          {fehler}
-        </p>
-      )}
+      <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 20 }}>
+        {fehler}
+      </Ansage>
       {phase === 'fehler' && (
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
           <button type="button" style={knopf} onClick={nochmal}>

@@ -1,3 +1,4 @@
+import { Ansage } from '../Ansage';
 import { useState } from 'react';
 import type { Token, Wahl } from '../../logic/uebungen/typen';
 import { Satz } from './Satz';
@@ -135,11 +136,9 @@ export function WahlKarte({
                 {dieses ? `${BUCHSTABE[i] ?? i + 1} gewählt ✓` : `${BUCHSTABE[i] ?? i + 1} ${wahl.frage ? 'wählen' : 'sagen'}`}
               </button>}
             </div>
-            {chor === i && (
-              <p role="status" style={{ margin: 0, fontSize: 22, fontWeight: 700, color: FARBE.gruen }}>
-                👥 Alle sprechen den Satz jetzt zusammen nach!
-              </p>
-            )}
+            <Ansage style={{ margin: 0, fontSize: 22, fontWeight: 700, color: FARBE.gruen }}>
+              {chor === i ? '👥 Alle sprechen den Satz jetzt zusammen nach!' : null}
+            </Ansage>
           </div>
         );
       })}

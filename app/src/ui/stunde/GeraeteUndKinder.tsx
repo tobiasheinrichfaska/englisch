@@ -1,3 +1,4 @@
+import { Ansage } from '../Ansage';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { abgewaehltBereinigt, aufgabeName, aufgabeVon, kinderAn, ohneGeraet, type Kind, type Stand } from '../../logic/stunde/stunde';
 import { FARBE, ZIEL, hauptknopf, klein } from '../uebungen/stil';
@@ -101,7 +102,19 @@ function KindZeile({
  * exactly these names. The ticks choose who gets the next task: a whole iPad or single children — of the iPads
  * that do no task yet (several tasks side by side, an iPad in one at most).
  */
-export function GeraeteUndKinder({ abgewaehlt, onAbgewaehlt }: { abgewaehlt: ReadonlySet<string>; onAbgewaehlt: (neu: ReadonlySet<string>) => void }) {
+/**
+ * `ansagen: false` where the same lesson message already has its live region on the page (the running round's
+ * bar or end page, under „Weitere Aufgabe“): it is shown here, but said once.
+ */
+export function GeraeteUndKinder({
+  abgewaehlt,
+  onAbgewaehlt,
+  ansagen = true,
+}: {
+  abgewaehlt: ReadonlySet<string>;
+  onAbgewaehlt: (neu: ReadonlySet<string>) => void;
+  ansagen?: boolean;
+}) {
   const { sitzung, verbunden, anfragen, meldung, meldungNr } = useStunde();
   const [neu, setNeu] = useState<Readonly<Record<string, string>>>({});
   const fokusRef = useRef<{ kind: string; element: Element; bis: number } | undefined>(undefined);
@@ -209,10 +222,12 @@ export function GeraeteUndKinder({ abgewaehlt, onAbgewaehlt }: { abgewaehlt: Rea
           ))}
         </div>
       )}
-      {meldung && (
-        <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
-          {hoerbar(meldung, meldungNr)}
-        </p>
+      {ansagen ? (
+        <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
+          {meldung ? hoerbar(meldung, meldungNr) : null}
+        </Ansage>
+      ) : (
+        meldung && <p style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>{hoerbar(meldung, meldungNr)}</p>
       )}
     </section>
   );
@@ -229,11 +244,9 @@ export function AmGeraet() {
       <h2 style={{ margin: 0, fontSize: 24 }}>Kinder an diesem Gerät</h2>
       <p style={{ margin: 0, fontSize: 22 }}>{hier.length > 0 ? hier.map((k) => k.name).join(', ') : 'Noch niemand.'}</p>
       <p style={{ margin: 0, color: FARBE.leise }}>Wer hier sitzt, legt das Lehrergerät fest. „Namen ändern“ in einer Übung schickt Änderungen dorthin.</p>
-      {meldung && (
-        <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
-          {hoerbar(meldung, meldungNr)}
-        </p>
-      )}
+      <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
+        {meldung ? hoerbar(meldung, meldungNr) : null}
+      </Ansage>
     </section>
   );
 }

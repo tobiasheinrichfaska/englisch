@@ -1,3 +1,4 @@
+import { Ansage } from '../Ansage';
 import { useState } from 'react';
 import { nameEntfernen, nameHinzufuegen } from '../../logic/uebungen/runde';
 import { FARBE, ZIEL, hauptknopf, knopf } from './stil';
@@ -97,11 +98,9 @@ export function Teilnehmer({
           Dazu
         </button>
       </form>
-      {(fehler ?? hinweis) && (
-        <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
-          {fehler !== undefined ? hoerbar(fehler, fehlerNr) : hinweis}
-        </p>
-      )}
+      <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
+        {fehler !== undefined ? hoerbar(fehler, fehlerNr) : hinweis}
+      </Ansage>
       {namen.length > 0 && (
         <ol data-fokus-weiter='input[aria-label="Name"]' style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: 14 }}>
           {namen.map((name, i) => (
