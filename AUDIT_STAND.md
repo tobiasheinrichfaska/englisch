@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-12, after round 48)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-12, after round 49)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -33,7 +33,7 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
 
 ## State
 
-- `origin/test` at `f4c6194` (after #192; the round-48 fix PR on top). `main` is untouched by the audit.
+- `origin/test` at `bc5b10a` (after #195; later commits: `git log origin/main..origin/test`). `main` is untouched by the audit.
 - Rounds 37 and 38 (fixed, merged): #155 to #161 (accessible name of "⚑ Klingt falsch?", wheel label
   contrast, unpinned guards in publishing, Stunde, `io/` and the generator). The Dependabot alert on
   `minimatch` is stale (`test` locks 11.0.10); it clears with the release `test` → `main`, which also brings
@@ -57,9 +57,13 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
   - Round 47: #189 verb-neutral refusal texts; #190 forced-colors underline for the chosen Schreiben/Aufgaben/coin
     answer; #191 a vocab id without a valid form is a FEHLER.
   - Round 48: #192 the Meldungen "Text kopieren" status line is announced (`hoerbar`); #193 Schnappen and "Hör zu"
-    texts are verb-aware and "Blättern" is capitalised; this PR: an empty or blank level `name` is a FEHLER.
+    texts are verb-aware and "Blättern" is capitalised; #194 an empty or blank level `name` is a FEHLER.
   - Round 46: wording of MT-39 step 2 (reload of a removed iPad) and of MT-HM step 3 / MT-BA step 1.
-  - No finding: round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
+  - Round 49: #195 the navigation frame's `role=status` is always mounted (WCAG 4.1.3), plus a browser-check fix:
+    the hub is clicked by role after returning to the wheel (a raw `mouse.click` at a box read before the
+    ResizeObserver resize missed the hub; it caused the CI timeouts at "Beitreten (iPad)" on #189 and #195);
+    #196 long English words shrink to fit 320 px (`wortgroesse.ts`, CSS `min()`).
+  - No finding: round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
 - The clean-round counter is **0**: every round so far had at least one finding (round 44 too). Goal: two consecutive clean
@@ -95,8 +99,12 @@ checks silently; console/pageerror is asserted only in `uebungen()`, not in the 
 also shows 10−5 and up to 25÷5; "OK" vs "okay" spelling; Gespräche "Weiter" leaves focus on the round group; at
 400% zoom on a laptop the fixed wheel covers content; Meldungen reopens after a round ends if it was open
 when the round took over; opening Meldungen from Netz aborts an open invitation (user-initiated); other
-`NetzSeite` status lines were not audited for the screen-reader repeat of #185; the Chromium e2e on Windows twice
-timed out waiting for the invitation/"Beitreten (iPad)" on one PR (#189) and passed after updating the branch.
+`NetzSeite` status lines were not audited for the screen-reader repeat of #185; the "Beitreten (iPad)" timeout of the
+Chromium e2e is fixed (#195); one unexplained 10 s timeout remains, waiting for the img "Einladung" in "Lauf ohne
+Abbruch" (#189, second run): the invitation build (WebRTC) is probably slow on the Windows runner, not
+investigated; the Rahmen status repeat of an identical "Namen werden … nicht gespeichert" is not re-announced; the
+hint "Getrennt: … „Weiter ▶“" also shows on the finished page; `CLAUDE.md`'s hand-test list lacks MT-39 (new
+steps), MT-45 and MT-32 step 4 (listed in this file only).
 
 ## What stays with the maintainer
 
@@ -110,6 +118,7 @@ timed out waiting for the invitation/"Beitreten (iPad)" on one PR (#189) and pas
   waiting for that test: `resume()` timeout, the 20 s hint and the receiver buffer cap in `logic/ton/modem.ts`
   and `io/ton.ts`.
 - Listen to the new d4-cafe MP3.
+- Check the vocabulary card "headphones" at 320 px on a real iPad (Slide Over).
 - Try #185 with a real screen reader (VoiceOver on the iPad, NVDA/JAWS in Firefox): a repeated identical
   feedback message must be spoken again.
 - Optional feature idea, not implemented: a reloaded removed iPad could be told "entfernt" without scanning
