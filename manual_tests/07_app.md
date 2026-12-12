@@ -128,7 +128,7 @@
 6. Mit „Weiter: … ▶“ bis „10 von 10“ tippen.
    Danach: Zehn verschiedene Aufgaben; die beiden Zahlen vor dem „=“ liegen immer zwischen 1 und 5.
 7. Auf **„Fertig ✓“** tippen.
-   Danach: „Geschafft! 🎉“ und der Knopf „Neue Karten ▶“.
+   Danach: „Geschafft! 🎉“ mit „Nächstes Level ▶“ und „Neue Karten ▶“.
 8. Auf **„Neue Karten ▶“** tippen.
    Danach: Wieder die Startseite. **Nicht offensichtlich:** Die neue Runde ist neu gemischt – andere Aufgaben oder eine andere Reihenfolge.
 9. Unter dem Weg auf **„Minus ›“** tippen.
@@ -372,7 +372,7 @@
    Danach: Drei Formen, jede für sich klar, mit einer kurzen Pause dazwischen (z. B. „go – went – gone“). **Nicht offensichtlich:** Jede Form wird einzeln gesprochen; in einem Zug gesprochen (ohne Lücke, undeutlich) wäre ein Fehler.
 2. Weitertippen, bis **kommen** erscheint, und wieder auf **„🔊 Alle drei anhören“** tippen.
    Danach: „come – came – come“, drei getrennte Wörter. **Nicht offensichtlich:** „sagen“ („say – said – said“) kommt erst ab Level 3 vor.
-3. **Sprechen › Gespräche**, Level 2: als A „Hi! How are you?“ sagen, als B „I am happy! I have an ice cream.“, dann als A **„So cool! I like ice cream!“** wählen und auf **„🔊“** tippen.
+3. **Sprechen › Gespräche**, Level 2: als A „Hi! How are you?“ sagen, als B „I am happy! I have an ice cream.“, dann als A bei der passenden Antwort **„Text zeigen“** tippen, **„So cool! I like ice cream!“** mit **„A sagen“** wählen und auf **„🔊 Anhören“** tippen (die Sätze sind zuerst verdeckt).
    Danach: „So cool“ mit hörbarem „k“. **Nicht offensichtlich:** Ein „Cool!“ allein spricht die Stimme wie „Ooh!“ – deshalb heißt es überall „So cool!“.
 4. **Lesen › Geschichten**, Level 4 („A Night in the Tent“), **„Los ▶“**, zweimal **„Weiter: … ▶“** und auf der dritten Karte (⛺) **„🔊“** tippen.
    Danach: „Mia and Tom are in a tent. The tent is in the garden.“ – „garden“ ist deutlich zu hören und geht nicht im Satz unter.
@@ -408,9 +408,9 @@
 **Voraussetzungen:** Mia und Tom sind gespeichert (MT-21). Ton an, Hörmodus (MT-HM) bekannt.
 
 **Schritte:**
-1. **Sprechen › Gespräche**, Level 9 („Sorry? Slowly, please.“) spielen; als Kind B **„Sorry? Slowly, please.“** wählen.
+1. **Sprechen › Gespräche**, Level 9 („Sorry? Slowly, please.“) spielen; als Kind B bei der passenden Antwort **„Text zeigen“** tippen und **„Sorry? Slowly, please.“** wählen (Knopf „A sagen“ bzw. „B sagen“).
    Danach: Das Gegenüber (🧑‍💼) wiederholt; jeder Satz hat Ton, auch „Sorry?“ und „Slowly, please.“.
-2. Level 10 („How much is it?“) spielen; Preise wie „two pounds fifty“ anhören.
+2. Level 10 („How much is it?“) spielen; Preise wie „two pounds fifty“ anhören (Antwort mit „🔊 A anhören“ bzw. „🔊 B anhören“, oder nach „Text zeigen“ mit „🔊 Anhören“).
    Danach: Die Zahlen sind gut zu verstehen; „fifty“ klingt nicht wie „fifteen“. **Nicht offensichtlich:** Die Stimme spricht „two pounds fifty“ als Preis, nicht als zwei Zahlen.
 3. Beide Level mit zwei Kindern an einem iPad durchspielen (Rollen wechseln).
    Danach: Jedes Kind hat eigene Einsätze, das große „Jetzt spricht: …“ steht unten.
@@ -484,7 +484,7 @@
 
 1. **Gespräche** → ein Level → **„Los“**.
    Danach: Jede Antwort (A, B, C) hat links ein großes Bild (z. B. 👋 bei „Hello“, 🍕 bei „pizza“, 💷 bei „pounds“), auch im Hörmodus (oben steht „📖 Text zeigen“), wo der Text verdeckt ist.
-2. Zwei Antworten nur anhand der Bilder unterscheiden, eine **„🔊 anhören“** und wählen.
+2. Zwei Antworten nur anhand der Bilder unterscheiden, eine mit **„🔊 A anhören“** (bzw. „B“, „C“) anhören und mit „A sagen“ (bzw. „B“, „C“) wählen.
    Danach: Das Kind findet die gehörte Antwort am Bild wieder; das Gespräch geht weiter.
 3. Die Bilder auf Unsinn prüfen (Gespräche, alle Level durchblättern).
    Danach: Falsche oder störende Bilder notieren (Satz und Bild) — sie stehen in `data/app/bilder.json` und lassen sich dort ändern.
@@ -582,10 +582,10 @@
 3. **Sprechen › Gespräche**, ein Gespräch beginnen, zwei Antworten wählen und durch die Blasen unter „Gespräch bisher“ wischen.
    Danach: Jede Blase ist eine Gruppe „Zeile N, Rolle A“ bzw. „Zeile N, Rolle B“.
 4. **Lesen › Zeitformen**, Level 1 (Karten mit mehreren Zeilen) durchwischen.
-   Danach: Jede Zeile einer Karte ist eine Gruppe, genannt nach ihrer Zeilenbeschriftung (z. B. „Present“), sonst „Satz N“. Eine Karte mit nur einer Zeile hat keine solche Gruppe.
+   Danach: Jede Zeile einer Karte ist eine Gruppe, genannt nach ihrer Zeilenbeschriftung (z. B. „Present · Gegenwart“), sonst „Satz N“. Eine Karte mit nur einer Zeile hat keine solche Gruppe.
 5. Die Knöpfe unter „Level wählen“ durchwischen; dann den Knopf „Level N“ der Kopfzeile der Übung.
    Danach: Die Wahlknöpfe heißen „Level N: <Name des Levels>“ (der aktuelle ist „gedrückt“). Der Knopf in der Kopfzeile heißt „Level N – neu anfangen“ (er erscheint nur dort, nicht bei den Wahlknöpfen).
-6. In einem Gespräch die Antwortkarten durchwischen; mit Sprachsteuerung „Tippe B wählen“ sagen.
-   Danach: Jede Karte ist eine Gruppe „Antwort A“, „Antwort B“, „Antwort C“, darin die Knöpfe „Anhören“ und „B wählen“. Sprachsteuerung tippt den Knopf mit dem sichtbaren Text („B wählen“); die Gruppe selbst ist kein Knopf.
+6. In einem Gespräch die Antwortkarten durchwischen; mit Sprachsteuerung „Tippe B sagen“ sagen.
+   Danach: Jede Karte ist eine Gruppe „Antwort A“, „Antwort B“, „Antwort C“, darin die Knöpfe „A anhören“ bzw. „B anhören“ und „Text zeigen“ (die Sätze sind zuerst verdeckt), „Alle zusammen“ und „B sagen“. Sprachsteuerung tippt den Knopf mit dem sichtbaren Text („B sagen“); die Gruppe selbst ist kein Knopf.
 
 **Ergebnis:** Alle genannten Elemente haben einen verständlichen Namen mit Nummer bzw. Rolle; sichtbar ändert sich nichts.
