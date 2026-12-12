@@ -2768,9 +2768,9 @@
              "wort": "Lea"
             },
             {
-             "en": "is",
-             "de": "ist",
-             "wort": "is"
+             "en": "goes",
+             "de": "wird",
+             "wort": "goes"
             },
             {
              "en": "red.",
@@ -2808,7 +2808,7 @@
              "wort": "juice"
             }
            ],
-           "sprechen": "Lea is red. My dog likes apples and juice!"
+           "sprechen": "Lea goes red. My dog likes apples and juice!"
           }
          ],
          "bild": "😳"
@@ -10468,9 +10468,9 @@
                "wort": "Tom"
               },
               {
-               "en": "is",
-               "de": "ist",
-               "wort": "is"
+               "en": "goes",
+               "de": "wird",
+               "wort": "goes"
               },
               {
                "en": "red.",
@@ -10503,7 +10503,7 @@
                "wort": "Bobo"
               }
              ],
-             "sprechen": "Tom is red. Sorry! But where is Bobo?"
+             "sprechen": "Tom goes red. Sorry! But where is Bobo?"
             }
            ],
            "bild": "😳"
@@ -17643,9 +17643,9 @@
                "wort": "Tom"
               },
               {
-               "en": "is",
-               "de": "ist",
-               "wort": "is"
+               "en": "goes",
+               "de": "wird",
+               "wort": "goes"
               },
               {
                "en": "red.",
@@ -17663,7 +17663,7 @@
                "wort": "Oliver"
               }
              ],
-             "sprechen": "Tom is red. Sorry, Oliver!"
+             "sprechen": "Tom goes red. Sorry, Oliver!"
             }
            ]
           },
@@ -23810,9 +23810,9 @@
                "wort": "class"
               },
               {
-               "en": "is",
-               "de": "ist",
-               "wort": "is"
+               "en": "goes",
+               "de": "wird",
+               "wort": "goes"
               },
               {
                "en": "red.",
@@ -23835,7 +23835,7 @@
                "wort": "Green"
               }
              ],
-             "sprechen": "The class is red. Sorry, Mrs Green!"
+             "sprechen": "The class goes red. Sorry, Mrs Green!"
             }
            ],
            "bild": "😳"

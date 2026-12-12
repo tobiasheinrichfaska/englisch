@@ -75,10 +75,12 @@ def load_geschichten(ordner: Path = DATA / "app") -> dict[str, dict]:
     one name space — a story and a conversation of the same name are refused, never one silently replaced."""
     dateien = [*sorted((ordner / "geschichten").glob("*.json")), *sorted((ordner / "gespraeche").glob("*.json"))]
     alle: dict[str, dict] = {}
+    dateinamen: dict[str, str] = {}
     for p in dateien:
         if p.stem in alle:
-            raise ValueError(f"a story and a conversation are both named '{p.stem}' — rename one of them")
+            raise DatenFehler(_dateiname(p), f"a story and a conversation are both named '{p.stem}' ({dateinamen[p.stem]} and {_dateiname(p)}) — rename one of them")
         alle[p.stem] = load_json(p)
+        dateinamen[p.stem] = _dateiname(p)
     return alle
 
 

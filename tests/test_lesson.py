@@ -409,6 +409,18 @@ def test_main_names_a_broken_app_data_file(tmp_path, monkeypatch, capsys):
     assert "FEHLER verben.json:" in out and "Zeile 1" in out
 
 
+def test_main_names_a_story_and_a_conversation_of_the_same_name(tmp_path, monkeypatch, capsys):
+    """Regression: a plain ValueError ended `python build.py` in a traceback naming no file."""
+    for ordner in ("geschichten", "gespraeche"):
+        (tmp_path / ordner).mkdir()
+        (tmp_path / ordner / "gleich.json").write_text("{}", encoding="utf-8")
+    echt = build.load_geschichten
+    monkeypatch.setattr(build, "load_geschichten", lambda: echt(tmp_path))
+    assert build.main(["--check"]) == 1
+    out = capsys.readouterr().out
+    assert out.startswith("FEHLER ") and "gleich.json:" in out and "both named 'gleich'" in out
+
+
 def test_load_json_accepts_a_byte_order_mark(tmp_path):
     (tmp_path / "START.json").write_bytes(b'\xef\xbb\xbf{"id": "START", "items": []}')
     assert build.load_json(tmp_path / "START.json") == {"id": "START", "items": []}
