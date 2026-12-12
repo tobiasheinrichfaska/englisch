@@ -11,7 +11,7 @@ import { KartenAnsicht } from '../uebungen/Runde';
 import { GespraechVerlauf } from '../uebungen/GespraechVerlauf';
 import { useNachObenBei } from '../uebungen/fokus';
 import { WahlKarte } from '../uebungen/WahlKarte';
-import { FARBE, NUR_VORLESEN, ZIEL, hauptknopf, knopf, kopfknopf } from '../uebungen/stil';
+import { FARBE, LEVEL_GEWAEHLT, NUR_VORLESEN, ZIEL, hauptknopf, knopf, kopfknopf } from '../uebungen/stil';
 import { Fuss } from './Fuss';
 import { ohneTastenwiederholung, useSchrittSperre } from '../uebungen/entprellen';
 import { VersionHinweis } from './VersionHinweis';
@@ -232,7 +232,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
                   key={a.aufgabe}
                   type="button"
                   aria-pressed={gewaehlt}
-                  style={{ ...kopfknopf, background: gewaehlt ? FARBE.gruen : FARBE.flaeche, color: gewaehlt ? '#fff' : FARBE.text }}
+                  style={{ ...kopfknopf, ...(gewaehlt ? LEVEL_GEWAEHLT : {}) }}
                   onClick={() => { anhalten(); ansehen(a.aufgabe); }}
                 >
                   {aufgabeName(a.aufgabe)}: {uebungMitId(daten, a.id)?.name ?? a.id} · {ipads || 'kein iPad'}
