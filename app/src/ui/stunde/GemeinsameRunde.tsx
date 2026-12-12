@@ -20,6 +20,7 @@ import { endeDurchMeinenTipp } from './fussTipp';
 import { Steuerung } from './Steuerung';
 import { useStunde } from './stunde';
 import { WeitereAufgabe } from './WeitereAufgabe';
+import { hoerbar } from '../../logic/meldungen/wiederholung';
 
 
 /**
@@ -84,7 +85,12 @@ function Schritt({
   const [karte, setKarte] = useState<KartenStand | undefined>(() =>
     schritt?.art === 'karte' ? kartenStand(schritt.karte, zufall(u.seed + u.karte)) : undefined,
   );
-  const [meldung, setMeldung] = useState<string | undefined>(vorlesenFehler());
+  const [meldung, setMeldungText] = useState<string | undefined>(vorlesenFehler());
+  const [meldungNr, setMeldungNr] = useState(0);
+  const setMeldung = (neu: string | undefined) => {
+    setMeldungText(neu);
+    if (neu !== undefined) setMeldungNr((n) => n + 1);
+  };
   // Synchronous playback on all devices: on the teacher's device
   // every 🔊 can sound on all iPads of the task at once.
   // A secret card (Tabu) is never played on all iPads at once: it would say the word to guess aloud.
@@ -160,7 +166,7 @@ function Schritt({
       ) : null}
       {meldung && (
         <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
-          {meldung}
+          {hoerbar(meldung, meldungNr)}
         </p>
       )}
       <KlingtFalsch />
@@ -174,7 +180,7 @@ function Schritt({
  * `onFertig`: an iPad leaves the done task and works on as normal.
  */
 export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDaten; onAufnehmen: () => void; onFertig: () => void }) {
-  const { sitzung, beenden, beendenGesperrt, starten, meldung, verbunden, ansicht, ansehen } = useStunde();
+  const { sitzung, beenden, beendenGesperrt, starten, meldung, meldungNr, verbunden, ansicht, ansehen } = useStunde();
   const [weitere, setWeitere] = useState(false);
   const [hoeren, setHoeren] = useState(true);
   // Held here, not in Fuss: the bar is remounted with every card (see Fuss).
@@ -289,7 +295,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
             )}
             {meldung && (
               <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
-                {meldung}
+                {hoerbar(meldung, meldungNr)}
               </p>
             )}
           </>

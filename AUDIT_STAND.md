@@ -86,9 +86,8 @@ checks silently; console/pageerror is asserted only in `uebungen()`, not in the 
 `nameOhneText` sweep does not cover `summary` and `[role=link]` (none in the app); the level "Zahlen 1 bis 5"
 also shows 10−5 and up to 25÷5; "OK" vs "okay" spelling; Gespräche "Weiter" leaves focus on the round group; at
 400% zoom on a laptop the fixed wheel covers content; Meldungen reopens after a round ends if it was open
-when the round took over; opening Meldungen from Netz aborts an open invitation (user-initiated); repeated
-identical messages in `Fuss`/`GemeinsameRunde` (`meldung`) and other `NetzSeite` status lines were not
-audited for the screen-reader repeat of #185.
+when the round took over; opening Meldungen from Netz aborts an open invitation (user-initiated); other
+`NetzSeite` status lines were not audited for the screen-reader repeat of #185.
 
 ## What stays with the maintainer
 

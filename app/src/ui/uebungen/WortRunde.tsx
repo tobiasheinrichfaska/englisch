@@ -138,7 +138,12 @@ export function WortRunde({
   // -1 = the start (levels, who begins); schritte.length = the end.
   const [index, setIndex] = useState(-1);
   const [erledigt, setErledigt] = useState(false);
-  const [meldung, setMeldung] = useState<string | undefined>(vorlesenFehler());
+  const [meldung, setMeldungText] = useState<string | undefined>(vorlesenFehler());
+  const [meldungNr, setMeldungNr] = useState(0);
+  const setMeldung = (neu: string | undefined) => {
+    setMeldungText(neu);
+    if (neu !== undefined) setMeldungNr((n) => n + 1);
+  };
   const runde = useMemo(() => wortRunde(level, seed), [level, seed]);
   const aktuell: WortSchritt | undefined = runde.schritte[index];
   // The pressed „Weiter“ button is gone with its step: focus goes to the new step's heading, not to the page.
@@ -183,7 +188,7 @@ export function WortRunde({
   );
   const hinweis = meldung && (
     <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
-      {meldung}
+      {hoerbar(meldung, meldungNr)}
     </p>
   );
 

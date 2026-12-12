@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { abgewaehltBereinigt, aufgabeName, aufgabeVon, kinderAn, ohneGeraet, type Kind, type Stand } from '../../logic/stunde/stunde';
 import { FARBE, ZIEL, hauptknopf, klein } from '../uebungen/stil';
 import { useStunde } from './stunde';
+import { hoerbar } from '../../logic/meldungen/wiederholung';
 
 const feld = { fontSize: 18, padding: 6, minHeight: ZIEL, boxSizing: 'border-box' as const, borderRadius: 8, border: `2px solid ${FARBE.feld}`, minWidth: 0 };
 /** The label around a checkbox is the tap area: at least ZIEL high and wide. */
@@ -101,7 +102,7 @@ function KindZeile({
  * that do no task yet (several tasks side by side, an iPad in one at most).
  */
 export function GeraeteUndKinder({ abgewaehlt, onAbgewaehlt }: { abgewaehlt: ReadonlySet<string>; onAbgewaehlt: (neu: ReadonlySet<string>) => void }) {
-  const { sitzung, verbunden, anfragen, meldung } = useStunde();
+  const { sitzung, verbunden, anfragen, meldung, meldungNr } = useStunde();
   const [neu, setNeu] = useState<Readonly<Record<string, string>>>({});
   const fokusRef = useRef<{ kind: string; element: Element; bis: number } | undefined>(undefined);
   const wurzel = useRef<HTMLElement>(null);
@@ -210,7 +211,7 @@ export function GeraeteUndKinder({ abgewaehlt, onAbgewaehlt }: { abgewaehlt: Rea
       )}
       {meldung && (
         <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
-          {meldung}
+          {hoerbar(meldung, meldungNr)}
         </p>
       )}
     </section>
@@ -219,7 +220,7 @@ export function GeraeteUndKinder({ abgewaehlt, onAbgewaehlt }: { abgewaehlt: Rea
 
 /** On an iPad: who sits here — the teacher's device decides; „Namen ändern“ in an exercise sends changes there. */
 export function AmGeraet() {
-  const { sitzung, meldung } = useStunde();
+  const { sitzung, meldung, meldungNr } = useStunde();
   const stand = sitzung?.stand;
   if (!sitzung || !stand) return <p role="status">Warte auf das Lehrergerät …</p>;
   const hier = kinderAn(stand, sitzung.ich);
@@ -230,7 +231,7 @@ export function AmGeraet() {
       <p style={{ margin: 0, color: FARBE.leise }}>Wer hier sitzt, legt das Lehrergerät fest. „Namen ändern“ in einer Übung schickt Änderungen dorthin.</p>
       {meldung && (
         <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
-          {meldung}
+          {hoerbar(meldung, meldungNr)}
         </p>
       )}
     </section>
