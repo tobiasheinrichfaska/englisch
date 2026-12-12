@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-10, after round 44)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-12, after round 48)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -33,7 +33,7 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
 
 ## State
 
-- `origin/test` at `1fb6b22` (after #185). `main` is untouched by the audit.
+- `origin/test` at `f4c6194` (after #192; the round-48 fix PR on top). `main` is untouched by the audit.
 - Rounds 37 and 38 (fixed, merged): #155 to #161 (accessible name of "⚑ Klingt falsch?", wheel label
   contrast, unpinned guards in publishing, Stunde, `io/` and the generator). The Dependabot alert on
   `minimatch` is stale (`test` locks 11.0.10); it clears with the release `test` → `main`, which also brings
@@ -54,9 +54,14 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     re-announced to screen readers (`hoerbar()` appends a no-break space on every odd event). Caveat for #185:
     untested with a real screen reader; NVDA/JAWS in Firefox may stay silent on whitespace-only changes.
   - Round 45: #187 identical repeated speaker and shared-round messages are re-announced.
+  - Round 47: #189 verb-neutral refusal texts; #190 forced-colors underline for the chosen Schreiben/Aufgaben/coin
+    answer; #191 a vocab id without a valid form is a FEHLER.
+  - Round 48: #192 the Meldungen "Text kopieren" status line is announced (`hoerbar`); #193 Schnappen and "Hör zu"
+    texts are verb-aware and "Blättern" is capitalised; this PR: an empty or blank level `name` is a FEHLER.
   - Round 46: wording of MT-39 step 2 (reload of a removed iPad) and of MT-HM step 3 / MT-BA step 1.
   - No finding: round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
-    Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e.
+    Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
+    Build/Doku.
 - The clean-round counter is **0**: every round so far had at least one finding (round 44 too). Goal: two consecutive clean
   whole-project rounds.
 
@@ -79,8 +84,9 @@ text "Einladung für das 100. iPad" after 99 iPads; a name collision after trunc
 "Mia (iPad 2 (iPad 3)"; pointer: right-click or Ctrl-click on the wheel without an `e.button` check
 (unverified); the document title is always "englisch" and the start screen has no `<main>`/`<h1>` (weak
 WCAG 2.4.1/2.4.2); printable pages mark German parts only through the page `lang=en`; the optional `bild`
-field in `data/app/*.json` (gefuehle, zeitformen) is not type-checked, and a wrong-type value gives a Python
-traceback instead of a FEHLER message; the d9/d10 Gespräche are much shorter than d6 to d8; Gefühle level 9
+field in `data/app/*.json` (gefuehle, zeitformen) is not type-checked, and a wrong-TYPE data value in general gives a Python
+traceback instead of a FEHLER message; a lesson file without `id` prints FEHLER, then a KeyError traceback (exit
+non-zero); the d9/d10 Gespräche are much shorter than d6 to d8; Gefühle level 9
 order; no hand test for the wheel on a landscape or short screen (hub button); `pruefen`, WebKit and audio
 cannot be verified in agent sessions; `pruefen.mjs` `englischMitLang` defaults to `mindestens=0`, so some
 checks can pass with zero English words; `if (hinweisDa)` and isVisible guards in `namenAllerSeiten` skip
@@ -89,7 +95,8 @@ checks silently; console/pageerror is asserted only in `uebungen()`, not in the 
 also shows 10−5 and up to 25÷5; "OK" vs "okay" spelling; Gespräche "Weiter" leaves focus on the round group; at
 400% zoom on a laptop the fixed wheel covers content; Meldungen reopens after a round ends if it was open
 when the round took over; opening Meldungen from Netz aborts an open invitation (user-initiated); other
-`NetzSeite` status lines were not audited for the screen-reader repeat of #185.
+`NetzSeite` status lines were not audited for the screen-reader repeat of #185; the Chromium e2e on Windows twice
+timed out waiting for the invitation/"Beitreten (iPad)" on one PR (#189) and passed after updating the branch.
 
 ## What stays with the maintainer
 
@@ -116,4 +123,5 @@ when the round took over; opening Meldungen from Netz aborts an open invitation 
 - Browser checks: the installed Chromium revision may not match Playwright; the CI runs the real checks
   (Chromium on Windows, WebKit on Linux). A cancelled WebKit job: re-run once, or merge `origin/test` into the
   branch.
+- Fixers must also run `npm --prefix app run typecheck` (exactOptionalPropertyTypes); `npm test` does not type-check.
 - Commits and PRs are made on a branch from `test`; commit messages and code comments are English.

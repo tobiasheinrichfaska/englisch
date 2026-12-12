@@ -1050,6 +1050,8 @@ def _validate_uebung(uebung: dict, docs_by_id: dict[str, dict], vocab: dict[str,
         # Stories and conversations are named by their title.
         if len(liste) > 1 and stufe.get("art", "lesen") not in ("lesen", "gespraech") and not _text(stufe.get("name")):
             errors.append(f"{wo}: needs 'name'")
+        elif "name" in stufe and not _text(stufe["name"]):
+            errors.append(f"{wo}: 'name' is a non-empty text")
         if isinstance(stufe.get("name"), str) and not re.fullmatch(r"[^{}]*(\{[^{}]+\}[^{}]*)*", stufe["name"]):
             errors.append(f"{wo}: 'name' marks English parts with {{braces}}, each pair closed and not nested")
         errors += _validate_stufe(stufe, wo, docs_by_id, vocab, inhalte, geschichten)
