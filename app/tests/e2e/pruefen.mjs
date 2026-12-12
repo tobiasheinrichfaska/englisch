@@ -1567,9 +1567,11 @@ async function uebungen(engine, pruefe) {
   await zurueck();
 
   // A WRONG choice is disabled; the focus moves on to another still enabled number of the group, not to the whole
-  // round. A round can start with the right number first, so open new rounds until a wrong one was pressed.
+  // round. A round can start with the right number first (1 in 3), so open new rounds until a wrong one was pressed:
+  // with 6 tries all six started right in about 1 run of 730 (seen on CI); with 20 it is about 1 in 3.5 billion.
+  // Every try ends on the wheel, so a failed search does not step back once more from there (that aborted the run).
   let falscheGedrueckt = 0;
-  for (let versuch = 0; versuch < 6 && falscheGedrueckt === 0; versuch += 1) {
+  for (let versuch = 0; versuch < 20 && falscheGedrueckt === 0; versuch += 1) {
     await oeffne('Zahlen und Preise · Rechnen');
     await levelKnopf('Level 1').catch(() => undefined);
     await level(5);
@@ -1585,10 +1587,9 @@ async function uebungen(engine, pruefe) {
       });
       pruefe(`Fokus: falsche Zahl ${i + 1} gewählt – der Fokus liegt auf einer anderen wählbaren Zahl`, aktivZ === 'in der Gruppe', `Fokus: ${aktivZ}`);
     }
-    if (falscheGedrueckt === 0) await zurueck();
+    await zurueck();
   }
   pruefe('Fokus: mindestens eine falsche Zahl wurde gedrückt', falscheGedrueckt > 0);
-  await zurueck();
 
   // A choice group (numbers, pictures), pressed with Enter: the LAST choice first, then the first enabled one until the
   // right one is hit. After a wrong choice the focus takes the next enabled choice after it, else the nearest one before

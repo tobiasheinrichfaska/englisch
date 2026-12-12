@@ -388,3 +388,27 @@ def test_a_story_line_without_text_is_reported(text):
     lesson = minimal_lesson()
     lesson["story"]["lines"].append({"role": "M", "text": text})
     assert validate_lesson(lesson) == ["story line 2: empty text"]
+
+
+@pytest.mark.parametrize("inhalt", [b'{"id": "X", "items": [,}', b'{"id": "X", "items": ["\xff"]}'])
+def test_main_names_a_data_file_that_is_no_valid_json(inhalt, tmp_path, monkeypatch, capsys):
+    """A JSON syntax error ended `python build.py` in a bare JSONDecodeError traceback naming no file."""
+    (tmp_path / "KAPUTT.json").write_bytes(inhalt)
+    echt = build.load_vocab_store
+    monkeypatch.setattr(build, "load_vocab_store", lambda: echt(tmp_path))
+    assert build.main(["--check"]) == 1
+    assert "FEHLER KAPUTT.json:" in capsys.readouterr().out
+
+
+def test_main_names_a_broken_app_data_file(tmp_path, monkeypatch, capsys):
+    (tmp_path / "app").mkdir()
+    (tmp_path / "app" / "verben.json").write_text('{"verben": [,', encoding="utf-8")
+    monkeypatch.setattr(build, "DATA", tmp_path)
+    assert build.main(["--check"]) == 1
+    out = capsys.readouterr().out
+    assert "FEHLER verben.json:" in out and "Zeile 1" in out
+
+
+def test_load_json_accepts_a_byte_order_mark(tmp_path):
+    (tmp_path / "START.json").write_bytes(b'\xef\xbb\xbf{"id": "START", "items": []}')
+    assert build.load_json(tmp_path / "START.json") == {"id": "START", "items": []}
