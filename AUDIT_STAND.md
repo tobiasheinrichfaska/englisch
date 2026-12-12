@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-12, after round 55)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-12, after round 56)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -95,10 +95,17 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     italic removed since #109), MT-22 has the turn pill below the card and „🔊 Anhören“, in MT-HM the bubble appears
     after „Weiter“; #216 the „Neu anfangen?“ popup has the width `min(280px, 100vw − 24px)` and `border-box` (it was
     8 px past a 320 px screen).
+  - Round 56: Ton/Shell and Build/Doku were clean (the full Chromium `pruefen` run passed, 760 checks); findings in
+    Daten, Stunde/Netz and Übungen/UI. #218 children address the teacher with „Sie“ in the German glosses (g5, g7;
+    pinned in `tests/test_glossen.py`; the conversations keep „du“ throughout on purpose); #219 Tabu with „Schnappen“:
+    an open card no longer says „Rate mit – … erklärt“ but „🤫 Wer „Ich erkläre!“ tippt, sieht die Karte – die anderen
+    raten.“, the Schnappen label for secret levels no longer claims „alle sehen den Text“, MT-81 steps 6 and 7;
+    #220 „Neu anfangen?“ closes when focus leaves it, on a tap or Escape outside, and on a step change
+    (`logic/navigation/aufklapper.ts`, `pruefen` checks, MT step 5c in `09_level.md`).
   - No finding: round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
-- The clean-round counter is **0** after round 55: round 51 was clean, rounds 52 to 55 had findings. Goal: two
+- The clean-round counter is **0** after round 56: round 51 was clean, rounds 52 to 56 had findings. Goal: two
   consecutive clean whole-project rounds.
 
 ## Known and left (judgement calls, do not report again)
@@ -173,3 +180,6 @@ nothing, silently, without an invitation; dragging a coin at 568x320 is awkward 
 In round 55 not counted: the focused button's corner sits partly under the small wheel at 568x320 and 740x360
 (partial, not hidden); „Einladung für das N. iPad“ shows the next new number when an old iPad rejoins; the disabled
 „Ping senden“ keeps its full colour; „Getrennt: …“ lists every disconnected iPad, not only those of the task on screen.
+In round 56 not counted: a failed teacher-side „Ton“ start overwrites an earlier red hint; MT-23/25/41 list „Jetzt …:
+Mia“ before the card content (a list, not a layout claim); literal word-for-word glosses („Me=Mir“, „Hier du bist“);
+the conversations (shop, café, market) use „du“ for adults on purpose.
