@@ -36,7 +36,7 @@ import {
 } from './farben';
 import { Nabenraeder, RaederwerkHinten } from './Getriebe';
 import { useGriff, useLage, useRingWeg, useVerlauf } from './lage';
-import { MiniRad } from './MiniRad';
+import { MiniRad, RAD_FREIRAUM } from './MiniRad';
 import type { Knoten } from '../../logic/navigation/baum';
 import type { NaviProps } from './NaviProps';
 import { Ring, Ringgeist, type Ringstueck } from './Ring';
@@ -217,7 +217,7 @@ export function ReibNavi({
     // a page may divide the height itself (`seiteGanz`)
     const blattMasse: CSSProperties = ganz
       ? { height: '100%', overflow: 'hidden' }
-      : { minHeight: '100%', padding: '12px 12px 112px' };
+      : { minHeight: '100%', padding: `12px 12px ${RAD_FREIRAUM}px` };
     const vorige = nachbar(bereich, hier.knoten, -1);
     const naechste = nachbar(bereich, hier.knoten, 1);
     return (
@@ -247,6 +247,8 @@ export function ReibNavi({
                   style={{
                     height: '100%',
                     overflowY: ganz ? 'hidden' : 'auto',
+                    // scrollIntoView and focus scrolling stop above the small wheel, not under it
+                    scrollPaddingBottom: RAD_FREIRAUM,
                     touchAction: 'manipulation',
                     WebkitOverflowScrolling: 'touch',
                   }}
