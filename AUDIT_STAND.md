@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-12, after round 50)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-12, after round 52)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -33,7 +33,7 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
 
 ## State
 
-- `origin/test` at `1259b2b` (after #199; later commits: `git log origin/main..origin/test`). `main` is untouched by the audit.
+- `origin/test` at `a3eda14` (after #203; later commits: `git log origin/main..origin/test`). `main` is untouched by the audit.
 - Rounds 37 and 38 (fixed, merged): #155 to #161 (accessible name of "⚑ Klingt falsch?", wheel label
   contrast, unpinned guards in publishing, Stunde, `io/` and the generator). The Dependabot alert on
   `minimatch` is stale (`test` locks 11.0.10); it clears with the release `test` → `main`, which also brings
@@ -68,11 +68,19 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     Fuss, GeraeteUndKinder, AmGeraet, WiederBeitreten, WortRunde, MuenzRunde, WahlKarte, Runde, Teilnehmer and
     SchreibRunde; regions that mount with their page, phase or card are deliberately left. #198 a regression of
     #196: a multi-word token was shrunk by its whole length instead of its longest word (`laengstesWort`).
-  - No finding: round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
+  - Round 51: no finding in all five areas (the first clean round).
+  - Round 52: #201 the manual tests in `manual_tests/07_app.md`, `08_netz.md` and `09_level.md` described Gespräche
+    as if the text were visible from the start, but the conversations open in listening mode; #202 a long unbroken
+    word in a written story ran past the card at 320 px (`NAME_UMBRUCH` in SchreibRunde Erzaehlung and the Meldungen
+    list). Found while fixing: #203 `pruefen.mjs` output was cut at 64 KiB because of `process.exit` before stdout
+    drained, which hid failing checks (new `app/tests/e2e/ausgabe.mjs`); #204 the double-tap step guard measured
+    handler time, so on a slow device a double tap skipped a step; it now uses the event's own `timeStamp`
+    (`entprellen.ts`). MT-82 on a real iPad remains the device check.
+  - No finding: round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
-- The clean-round counter is **0**: every round so far had at least one finding (round 44 too). Goal: two consecutive clean
-  whole-project rounds.
+- The clean-round counter is **0** after round 52: round 51 was clean, round 52 had findings again. Goal: two
+  consecutive clean whole-project rounds.
 
 ## Known and left (judgement calls, do not report again)
 
@@ -110,7 +118,8 @@ Abbruch" (#189, second run): the invitation build (WebRTC) is probably slow on t
 investigated; the Rahmen status repeat of an identical "Namen werden … nicht gespeichert" is not re-announced; the
 hint "Getrennt: … „Weiter ▶“" also shows on the finished page; `CLAUDE.md`'s hand-test list lacks MT-39 (new
 steps), MT-45 and MT-32 step 4 (listed in this file only); in round 50 not counted: "strawberries!" sits 14 px
-into the card padding, and a 72 px price is 1 px past the edge.
+into the card padding, and a 72 px price is 1 px past the edge; in round 52 not counted: the stunden PDFs are not in
+`.gitignore`, and Tabu helper words share a stem with the term.
 
 ## What stays with the maintainer
 
