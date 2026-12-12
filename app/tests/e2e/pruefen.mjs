@@ -1161,6 +1161,36 @@ async function uebungen(engine, pruefe) {
   await page.getByRole('button', { name: /^Noch einmal ▶$/ }).click();
   await fokusAuf('Gespräch: nach „Noch einmal“ liegt der Fokus nicht auf der Seite', 'BUTTON');
   await zurueck();
+  await oeffne('Gespräche · Sprechen');
+  await level(1);
+  await los();
+  // The automatic scroll of a conversation keeps „Weiter“ clear of the wheel in the corner (it sits fixed over the page).
+  for (const [breite, hoehe] of [[768, 1024], [568, 700]]) {
+    await page.setViewportSize({ width: breite, height: hoehe });
+    let frei = true;
+    let detail = '';
+    const messen = async () => {
+      await page.waitForTimeout(900); // the smooth scroll ends
+      const weiter = page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓|Erst wählen)$/ });
+      if ((await weiter.count()) === 0) return;
+      const w = await weiter.boundingBox();
+      const r = await page.getByRole('button', { name: /^Zurück zu / }).boundingBox();
+      const schnitt = Math.max(0, Math.min(w.x + w.width, r.x + r.width) - Math.max(w.x, r.x)) * Math.max(0, Math.min(w.y + w.height, r.y + r.height) - Math.max(w.y, r.y));
+      const getroffen = await weiter.evaluate((e) => { const b = e.getBoundingClientRect(); const t = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return t === e || e.contains(t); });
+      if (schnitt > 0 || !getroffen) { frei = false; detail += ` ${breite}: Schnitt ${Math.round(schnitt)} px², Mitte getroffen ${getroffen}`; }
+    };
+    const sagen = page.getByRole('button', { name: /^[AB] sagen$/ });
+    for (let i = 0; i < 4 && !(await page.getByText('Geschafft! 🎉').isVisible()); i += 1) {
+      await sagen.first().click();
+      await messen();
+      await page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }).click();
+      await sagen.or(page.getByText('Geschafft! 🎉')).first().waitFor({ timeout: 10000 });
+      await messen();
+    }
+    pruefe(`Gespräch (${breite}×${hoehe}): „Weiter“ liegt nach jedem Schritt frei vom Rad`, frei, detail);
+  }
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await zurueck();
 
   // Zahlen und Preise: coins are dragged onto the tray (a short tap lays one too), the amount is heard, never shown first.
   await oeffne('Zahlen und Preise · Rechnen');

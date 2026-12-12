@@ -3,6 +3,12 @@ import { feldKeil, keilPfad } from '../../logic/navigation/rad';
 import { farbeIn, flaechen, useDunkel } from './farben';
 import { AUSSEN, HALB, INNEN } from './radZeichnung';
 
+/** Size of the small wheel and its distance from the corner (px). */
+export const MINIRAD_GROESSE = 84;
+export const MINIRAD_RAND = 14;
+/** Room a page keeps free at its bottom so the fixed wheel covers no content: the wheel, its corner distance and a gap. */
+export const RAD_FREIRAUM = MINIRAD_GROESSE + 2 * MINIRAD_RAND;
+
 /**
  * The wheel small on a detail page, to get one level back: the level the page was opened from, the page's field at the top,
  * „↩“ in the middle. A tap goes back to that level.
@@ -31,10 +37,10 @@ export function MiniRad({
       onClick={onZurueck}
       style={{
         position: 'absolute',
-        right: 14,
-        bottom: 14,
-        width: 84,
-        height: 84,
+        right: MINIRAD_RAND,
+        bottom: MINIRAD_RAND,
+        width: MINIRAD_GROESSE,
+        height: MINIRAD_GROESSE,
         padding: 0,
         border: 'none',
         borderRadius: '50%',
@@ -45,8 +51,8 @@ export function MiniRad({
     >
       <svg
         viewBox={`${-HALB} ${-HALB} ${2 * HALB} ${2 * HALB}`}
-        width={84}
-        height={84}
+        width={MINIRAD_GROESSE}
+        height={MINIRAD_GROESSE}
         aria-hidden="true"
       >
         {kinder.map((knoten, j) => (

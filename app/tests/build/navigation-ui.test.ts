@@ -64,3 +64,13 @@ describe('Navigation: the existing pages stay readable in dark mode', () => {
     expect(blatt).toMatch(/colorScheme: 'light'/);
   });
 });
+
+describe('Navigation: the page scroller keeps scrolled-to content clear of the small wheel', () => {
+  it('the scroller\'s scroll-padding and the content padding both use the wheel\'s reserved room', () => {
+    const navi = quelle('ReibNavi.tsx');
+    const rad = quelle('MiniRad.tsx');
+    expect(rad).toMatch(/RAD_FREIRAUM = MINIRAD_GROESSE \+ 2 \* MINIRAD_RAND/);
+    expect(navi).toMatch(/scrollPaddingBottom: RAD_FREIRAUM/);
+    expect(navi).toMatch(/padding: `12px 12px \$\{RAD_FREIRAUM\}px`/);
+  });
+});
