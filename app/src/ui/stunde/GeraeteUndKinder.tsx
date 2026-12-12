@@ -1,7 +1,7 @@
 import { Ansage } from '../Ansage';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { abgewaehltBereinigt, aufgabeName, aufgabeVon, kinderAn, ohneGeraet, type Kind, type Stand } from '../../logic/stunde/stunde';
-import { FARBE, ZIEL, hauptknopf, klein } from '../uebungen/stil';
+import { AUSWAHL, FARBE, ZIEL, hauptknopf, klein } from '../uebungen/stil';
 import { useStunde } from './stunde';
 import { hoerbar } from '../../logic/meldungen/wiederholung';
 
@@ -76,7 +76,7 @@ function KindZeile({
         value={platz}
         aria-label={`Gerät von ${kind.name}`}
         data-kind={kind.id}
-        style={feld}
+        style={{ ...feld, ...AUSWAHL }}
         onChange={(e) => {
           onGesetzt(kind.id, e.target);
           anfragen(e.target.value === '' ? { typ: 'kindVerlaesst', kind: kind.id } : { typ: 'kindSetzen', kind: kind.id, geraet: e.target.value });

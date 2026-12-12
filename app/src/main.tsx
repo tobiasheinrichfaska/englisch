@@ -19,6 +19,11 @@ document.body.style.overscrollBehavior = 'none';
 // ancestors up to the nearest scroll container, so every full-page scroller sets it itself; the wheel and the coin drag set 'none' themselves.
 document.documentElement.style.touchAction = 'manipulation';
 document.body.style.touchAction = 'manipulation';
+// Inherited by every text: a word longer than its line (a child's name of 20 wide letters, a long input) breaks
+// instead of pushing the line off a narrow screen (320 px, WCAG 1.4.10). 'break-word', not 'anywhere': it leaves
+// min-content widths alone, so no button, chip or word card changes size and a word that fits never breaks.
+// A flex item sized by its min-content still needs NAME_UMBRUCH (ui/uebungen/stil.ts).
+document.documentElement.style.overflowWrap = 'break-word';
 
 // A reload keeps the history entry of the page that was open, but the app boots at the wheel: without this the
 // first system back would do nothing on screen and only the second would leave the app.

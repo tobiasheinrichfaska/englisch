@@ -53,6 +53,14 @@ export const hauptknopf: CSSProperties = { ...knopf, background: FARBE.gruen, co
  */
 export const NAME_UMBRUCH: CSSProperties = { overflowWrap: 'anywhere', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' };
 
+/**
+ * A <select> whose options hold names: never wider than its parent, and its widest option stays inside its box.
+ * WebKit (Safari) counts the text of a narrowed select into the scroll width of every ancestor, so the page could
+ * be panned sideways although the box fits; overflow: hidden does not stop that there, paint containment does
+ * (Safari 15.4). The open list is the system's and stays whole.
+ */
+export const AUSWAHL: CSSProperties = { maxWidth: '100%', minWidth: 0, boxSizing: 'border-box', contain: 'paint' };
+
 /** Smallest size of the German gloss under an English word (px): upright and 17 px, the only reading help on a card. */
 export const GLOSSE = 17;
 

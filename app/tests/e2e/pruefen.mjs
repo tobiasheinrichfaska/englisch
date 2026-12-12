@@ -1835,15 +1835,68 @@ async function namenAllerSeiten(engine, pruefe) {
 }
 
 /**
- * WCAG 1.4.10: a 20-letter child name must not push the turn line (reader's iPad and teacher's device) or the
- * „Ich lese! (Name)“ buttons (Schnappen) off a 320 px screen (iPad Slide Over). One iPad with two such children.
+ * WCAG 1.4.10 for every place that shows a child's name: with two names of 20 wide letters at 320 px (iPad Slide
+ * Over), no element whose text holds a name is wider inside than its box, and the page (its <main>, else the
+ * body) is not wider than the screen. On every exercise of one device (names page, start, round) and in a shared
+ * round: the joined iPad's page, the teacher's „Aufgabe zuteilen“ in Reihum and Schnappen, the running round on
+ * both sides.
  */
-async function langerNameRunde(engine, pruefe) {
+const LANGE_NAMEN = ['W'.repeat(20), 'V'.repeat(20)];
+
+/** Everything on the page that holds one of `namen` and overflows its own box; and the page's width. */
+const namenUeberstand = (seite, namen) => seite.evaluate((namen) => {
+  const wurzel = document.querySelector('main') ?? document.body;
+  const raus = [wurzel, ...wurzel.querySelectorAll('*')]
+    // A <select> shows its chosen option cut to its box by design (the list opens in full), and its scrollWidth is the
+    // widest option on some platforms (Chromium on Windows): it counts only when the box itself leaves the screen.
+    .filter((e) => e.getClientRects().length > 0 && namen.some((n) => (e.textContent ?? '').includes(n))
+      && (e.tagName === 'SELECT' ? e.getBoundingClientRect().right > innerWidth + 1 : e.scrollWidth > e.clientWidth + 1))
+    .map((e) => `${e.tagName} ${e.clientWidth}/${e.scrollWidth} „${(e.textContent ?? '').slice(0, 24)}“`);
+  return { raus, breite: Math.max(wurzel.scrollWidth, document.documentElement.scrollWidth) };
+}, namen);
+
+const ohneNamenUeberstand = async (pruefe, titel, seite) => {
+  const { raus, breite } = await namenUeberstand(seite, LANGE_NAMEN);
+  pruefe(`Lange Namen bei 320 px: ${titel} – nichts ragt hinaus`, raus.length === 0 && breite <= 320, `Breite ${breite}; ${raus.slice(0, 3).join(', ') || 'kein Element'}`);
+};
+
+async function langeNamen(engine, pruefe) {
   const browser = await playwright[engine].launch();
-  const neu = async () => (await seiteMitTon(await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true }))).page;
-  const lang = ['W'.repeat(20), 'V'.repeat(20)];
+  const neu = async (width = 820) => (await seiteMitTon(await browser.newContext({ viewport: { width, height: 1180 }, hasTouch: true }))).page;
+
+  // One device: every exercise, names typed in on its names page.
+  const page = await neu(320);
+  const daten = JSON.parse(await readFile(new URL('../../src/daten/uebungen.json', import.meta.url), 'utf8'));
+  const rad = page.getByRole('button', { name: 'Per QR aufnehmen' });
+  for (const stueck of daten.bereiche.flatMap((b) => b.uebungen.map((u) => `${u.name} · ${b.name}`))) {
+    await page.goto(SEITE);
+    await page.evaluate(() => { try { localStorage.clear(); } catch { /* none */ } });
+    await page.goto(SEITE);
+    await rad.waitFor({ timeout: 10000 });
+    const g = page.getByRole('button', { name: stueck, exact: true });
+    await g.focus();
+    await g.press('Enter');
+    const feld = page.getByLabel('Name', { exact: true });
+    await feld.waitFor({ timeout: 10000 });
+    for (const n of LANGE_NAMEN) {
+      await feld.fill(n);
+      await page.getByRole('button', { name: 'Dazu' }).click();
+    }
+    await ohneNamenUeberstand(pruefe, `${stueck}, Namen`, page);
+    await page.getByRole('button', { name: /Los geht's mit/ }).click();
+    await page.waitForTimeout(600);
+    await ohneNamenUeberstand(pruefe, `${stueck}, Start der Runde`, page);
+    const los = page.getByRole('button', { name: 'Los ▶' });
+    if (await los.isVisible().catch(() => false)) {
+      await los.click();
+      await page.waitForTimeout(700);
+      await ohneNamenUeberstand(pruefe, `${stueck}, in der Runde`, page);
+    }
+  }
+
+  // A shared round: one iPad with both children.
   const ipad = await neu();
-  await namenAufDemGeraet(ipad, lang);
+  await namenAufDemGeraet(ipad, LANGE_NAMEN);
   const gastgeber = await neu();
   await gastgeber.goto(NETZ_SEITE);
   // By role, not by a measured box: the wheel lays itself out again once its size is known (see „Beitreten (iPad)“).
@@ -1860,20 +1913,21 @@ async function langerNameRunde(engine, pruefe) {
     await gastgeber.getByRole('button', { name: 'Verbinden' }).click();
     await ipad.getByText('Dieses Gerät heißt jetzt „iPad 1“.').waitFor({ timeout: 20000 });
     await gastgeber.getByText(/Verbunden mit iPad 1 ✓/).waitFor({ timeout: 20000 });
+    await ipad.getByRole('region', { name: 'Kinder an diesem Gerät' }).getByText(LANGE_NAMEN[1], { exact: false }).waitFor({ timeout: 10000 });
     for (const s of [ipad, gastgeber]) await s.setViewportSize({ width: 320, height: 1000 });
-    // Anything of the round that starts right of the 320 px edge counts (the page itself clips instead of scrolling).
-    const ueberstand = (seite) => seite.evaluate(() => [...document.querySelectorAll('main *')].filter((e) => e.getBoundingClientRect().right > 321 && e.getClientRects().length > 0).map((e) => `${e.tagName} ${Math.round(e.getBoundingClientRect().right)}`));
+    for (const s of [ipad, gastgeber]) await s.locator('details').evaluateAll((els) => els.forEach((e) => (e.open = true)));
+    await ohneNamenUeberstand(pruefe, 'iPad nach dem Beitritt (zwei Kinder)', ipad);
     for (const modus of ['Reihum', 'Schnappen']) {
       await gastgeber.getByLabel(new RegExp(`^${modus}`)).check();
+      await ohneNamenUeberstand(pruefe, `Lehrergerät, „Aufgabe zuteilen“ (${modus})`, gastgeber);
       await gastgeber.getByRole('button', { name: /^Für 2 Kinder starten ▶$/ }).click();
       await ipad.getByRole('button', { name: modus === 'Reihum' ? 'Vorgelesen ✓' : /^Ich /, exact: false }).first().waitFor({ timeout: 10000 });
-      const [a, b] = [await ueberstand(ipad), await ueberstand(gastgeber)];
-      pruefe(`Gemeinsame Runde (${modus}): zwei Kindernamen mit 20 Buchstaben bei 320 px – nichts ragt rechts hinaus (iPad und Lehrergerät)`,
-        a.length === 0 && b.length === 0, `iPad: ${a.slice(0, 3).join(', ') || 'nichts'}; Lehrergerät: ${b.slice(0, 3).join(', ') || 'nichts'}`);
+      await ohneNamenUeberstand(pruefe, `laufende Runde (${modus}), iPad`, ipad);
+      await ohneNamenUeberstand(pruefe, `laufende Runde (${modus}), Lehrergerät`, gastgeber);
       await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).click();
     }
   } catch (e) {
-    pruefe('Gemeinsame Runde mit langem Namen ohne Abbruch', false, abbruch(e));
+    pruefe('Gemeinsame Runde mit langen Namen ohne Abbruch', false, abbruch(e));
   }
   await browser.close();
 }
@@ -3188,7 +3242,7 @@ for (const engine of engines) {
     await namenAllerSeiten(engine, pruefe);
     await statusLesbar(engine, pruefe);
     await verbindung(engine, pruefe);
-    await langerNameRunde(engine, pruefe);
+    await langeNamen(engine, pruefe);
     await tonBeitritt(engine, pruefe);
     await antwortOhneVerbindung(engine, pruefe);
     await einladungVerbraucht(engine, pruefe);

@@ -23,9 +23,31 @@ describe('long names in a shared round', () => {
   });
 
   it('the order list and the chooser may shrink below their longest name', () => {
-    expect(quelle('LeserWahl.tsx')).toContain("maxWidth: '100%', minWidth: 0");
+    expect(quelle('LeserWahl.tsx')).toMatch(/const feld: CSSProperties = .*\.\.\.AUSWAHL \};/);
     const s = quelle('Steuerung.tsx');
     expect(s.match(/flex: '1 1 260px', \.\.\.NAME_UMBRUCH/g)).toHaveLength(2);
     expect(s).toMatch(/flexWrap: 'wrap', gap: 8, \.\.\.NAME_UMBRUCH/);
+  });
+
+  it('every select of a lesson keeps its widest option inside its box (WebKit counted it into the page width)', () => {
+    const stil = readFileSync(new URL('../../src/ui/uebungen/stil.ts', import.meta.url), 'utf8');
+    expect(stil).toMatch(/AUSWAHL: CSSProperties = \{[^}]*maxWidth: '100%', minWidth: 0[^}]*contain: 'paint'/);
+    for (const datei of ['LeserWahl.tsx', 'GeraeteUndKinder.tsx', 'UebungFuerAlle.tsx']) {
+      const q = quelle(datei);
+      const auswahlen = q.match(/<select/g)?.length ?? 0;
+      expect(auswahlen, datei).toBeGreaterThan(0);
+      // each select's style spreads AUSWAHL, directly or through the field style it uses
+      expect((q.match(/\.\.\.AUSWAHL/g)?.length ?? 0), datei).toBeGreaterThan(0);
+    }
+  });
+
+  it('the footer row „◀ Zurück“ / „Weiter“ wraps instead of overflowing at 320 px (WebKit, 16 px)', () => {
+    const q = quelle('Fuss.tsx');
+    expect(q).toMatch(/justifyContent: 'space-between', flexWrap: 'wrap' \}\}>\s*<button[^>]*?[\s\S]*?◀ Zurück/);
+    expect(q).toMatch(/\.\.\.hauptknopf, marginLeft: 'auto',[^\n]*\n[^\n]*\n[^\n]*data-fuss="weiter"/);
+  });
+
+  it("the reader's line on the iPad breaks anywhere (WebKit overflowed it with break-word alone)", () => {
+    expect(quelle('Fuss.tsx')).toMatch(/const zeile: CSSProperties = \{[^}]*\.\.\.NAME_UMBRUCH \}/);
   });
 });

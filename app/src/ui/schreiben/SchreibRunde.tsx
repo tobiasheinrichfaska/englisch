@@ -268,7 +268,7 @@ export function SchreibRunde({
     >
       {kopf}
       <h2 style={NUR_VORLESEN}>Geschichte schreiben</h2>
-      <div role="status" style={{ alignSelf: 'flex-start', background: FARBE.gruenHell, color: FARBE.gruen, borderRadius: 999, padding: '8px 18px', fontSize: 24 }}>
+      <div role="status" style={{ alignSelf: 'flex-start', background: FARBE.gruenHell, color: FARBE.gruen, borderRadius: 999, padding: '8px 18px', fontSize: 24, ...NAME_UMBRUCH }}>
         Jetzt schreibt: <strong>{wer}</strong>
       </div>
       {stand.eintraege.length > 0 && (
@@ -332,7 +332,7 @@ export function SchreibRunde({
       </label>
       {hinweis}
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-        <button type="button" style={hauptknopf} onClick={fertig}>
+        <button type="button" style={{ ...hauptknopf, ...NAME_UMBRUCH }} onClick={fertig}>
           Fertig ✓ – weiter: {danach} ▶
         </button>
         {stand.eintraege.length > 0 && (

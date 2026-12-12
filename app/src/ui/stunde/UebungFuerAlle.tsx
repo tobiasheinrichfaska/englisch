@@ -3,10 +3,10 @@ import { rundenLevel, zuhoerenVoreingestellt } from '../../logic/stunde/ablauf';
 import { ichTue } from '../../logic/stunde/anzeige';
 import { ausgewaehlt, reiheFuer, type Modus } from '../../logic/stunde/stunde';
 import type { AppDaten } from '../../logic/uebungen/typen';
-import { FARBE, hauptknopf, ZIEL } from '../uebungen/stil';
+import { AUSWAHL, FARBE, hauptknopf, ZIEL } from '../uebungen/stil';
 import { useStunde } from './stunde';
 
-const feld = { fontSize: 18, minHeight: ZIEL, padding: 8, borderRadius: 10, border: `2px solid ${FARBE.feld}`, maxWidth: '100%' };
+const feld = { fontSize: 18, minHeight: ZIEL, padding: 8, borderRadius: 10, border: `2px solid ${FARBE.feld}`, ...AUSWAHL };
 /** A tick box or radio with its text: the whole label is the tap area, 44 px high. */
 const wahl = { display: 'flex', gap: 10, alignItems: 'center', fontSize: 18, minHeight: ZIEL } as const;
 
