@@ -1,7 +1,7 @@
 import { mitGeraet } from '../../logic/stunde/anzeige';
 import { naechsteReihe, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
 import { FOKUS_ZEILE } from '../fokusRettung';
-import { FARBE, kopfknopf } from '../uebungen/stil';
+import { FARBE, NAME_UMBRUCH, kopfknopf } from '../uebungen/stil';
 import { LeserWahl } from './LeserWahl';
 import { useStunde } from './stunde';
 
@@ -32,12 +32,12 @@ export function Steuerung({ stand, u }: { stand: Stand; u: LaufendeUebung }) {
   return (
     <section aria-label="Reihenfolge und nächste Karten" style={{ display: 'flex', gap: 18, flexWrap: 'wrap', border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 12 }}>
       {reihe.length > 1 && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: '1 1 260px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: '1 1 260px', ...NAME_UMBRUCH }}>
           <h3 style={{ margin: 0, fontSize: 18 }}>Reihenfolge ab der nächsten Karte</h3>
           <ol data-testid="reihe" style={{ margin: 0, paddingLeft: 24, display: 'flex', flexDirection: 'column', gap: 4 }}>
             {reihe.map((k, i) => (
-              <li key={k.id} {...{ [FOKUS_ZEILE]: '' }} style={{ fontSize: 18 }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+              <li key={k.id} {...{ [FOKUS_ZEILE]: '' }} style={{ fontSize: 18, ...NAME_UMBRUCH }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', flexWrap: 'wrap', gap: 8, ...NAME_UMBRUCH }}>
                   {mitGeraet(stand, k)}
                   <button type="button" style={{ ...kopfknopf, opacity: i === 0 ? 0.4 : 1 }} disabled={i === 0} aria-label={`${k.name} früher`} onClick={() => schieben(i, -1)}>
                     ↑
@@ -58,10 +58,10 @@ export function Steuerung({ stand, u }: { stand: Stand; u: LaufendeUebung }) {
         </div>
       )}
       {naechste.length > 0 && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: '1 1 260px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: '1 1 260px', ...NAME_UMBRUCH }}>
           <h3 style={{ margin: 0, fontSize: 18 }}>Nächste Karten</h3>
           {naechste.map((k) => (
-            <label key={k} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 17 }}>
+            <label key={k} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 17, ...NAME_UMBRUCH }}>
               Karte {k + 1}:
               <LeserWahl stand={stand} u={u} karte={k} />
             </label>

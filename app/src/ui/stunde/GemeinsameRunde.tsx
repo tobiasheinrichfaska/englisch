@@ -12,7 +12,7 @@ import { KartenAnsicht } from '../uebungen/Runde';
 import { GespraechVerlauf } from '../uebungen/GespraechVerlauf';
 import { useNachObenBei } from '../uebungen/fokus';
 import { WahlKarte } from '../uebungen/WahlKarte';
-import { FARBE, LEVEL_GEWAEHLT, NUR_VORLESEN, ZIEL, hauptknopf, knopf, kopfknopf } from '../uebungen/stil';
+import { FARBE, LEVEL_GEWAEHLT, NAME_UMBRUCH, NUR_VORLESEN, ZIEL, hauptknopf, knopf, kopfknopf } from '../uebungen/stil';
 import { Fuss } from './Fuss';
 import { ohneTastenwiederholung, useSchrittSperre } from '../uebungen/entprellen';
 import { VersionHinweis } from './VersionHinweis';
@@ -135,7 +135,7 @@ function Schritt({
         </span>
       )}
       {verborgen ? (
-        <p role="status" style={{ margin: 0, fontSize: 28, fontWeight: 700 }}>
+        <p role="status" style={{ margin: 0, fontSize: 28, fontWeight: 700, ...NAME_UMBRUCH }}>
           🤫 Rate mit – {name} erklärt. Du siehst die Karte nicht.
         </p>
       ) : zuhoeren ? (
@@ -145,7 +145,7 @@ function Schritt({
               {bild}
             </div>
           )}
-          <p role="status" style={{ margin: 0, fontSize: 28, fontWeight: 700 }}>
+          <p role="status" style={{ margin: 0, fontSize: 28, fontWeight: 700, ...NAME_UMBRUCH }}>
             Hör zu – {name} ist dran
           </p>
         </div>
@@ -245,7 +245,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
         )}
         {gastgeber && weitere && <WeitereAufgabe daten={daten} onFertig={() => setWeitere(false)} />}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', color: FARBE.leise, fontSize: 16 }}>
-          <span>
+          <span style={NAME_UMBRUCH}>
             {uebung?.name ?? u.id} · Level {u.level + 1}
             {level?.art === 'karten' && !fertig ? ` · ${u.karte + 1} von ${u.karten}` : ''}
             {u.modus === 'schnappen' ? ' · Schnappen' : ''}
@@ -309,6 +309,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
                 borderRadius: 999,
                 padding: '10px 20px',
                 fontSize: meinZug ? 30 : 24,
+                ...NAME_UMBRUCH,
               }}
             >
               {dranZeile(leser, !!platz, meinZug, level.verb, offen)}
