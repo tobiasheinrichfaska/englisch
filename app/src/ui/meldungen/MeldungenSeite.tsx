@@ -90,7 +90,7 @@ export function MeldungenSeite({ onZurueck }: { onZurueck: () => void }) {
             {/* Always mounted, and the counter makes a repeated identical result change the text (WCAG 4.1.3). */}
             <StatusZeile
               text={stand === 'offen' ? '' : hoerbar(stand === 'kopiert' ? 'Kopiert.' : 'Kopieren ging nicht von selbst. Der Text oben ist markiert – bitte von Hand kopieren.', versuchNr)}
-              style={stand === 'von-hand' ? { color: FARBE.fehler } : undefined}
+              {...(stand === 'von-hand' ? { style: { color: FARBE.fehler } } : {})}
             />
           </>
         )}
