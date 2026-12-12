@@ -258,3 +258,28 @@ def test_g8_penguins_befriend_two_dragon_friends_not_big_ones():
     zeilen = {s["id"]: [z["text"] for z in s["zeilen"]] for s in szenen}
     assert "big" not in zeilen["pinguine"][-1].lower()
     assert zeilen["pinguine"][-1] == ("Now=Jetzt the=die penguins=Pinguine have=haben two=zwei dragon=Drachen friends.=Freunde.")
+
+
+
+# Adults outside the family (the teacher Mrs Green, Mr Brown, Mr White) are addressed with "Sie", as in
+# "thank=danke you,=Ihnen, Mrs=Frau Green" (g7). Family, children, animals and the conversations' figures stay "du".
+DU_FORM = re.compile(r"=\W*(?:du|dich|dir|dein\w*|[Ss]chau|[Kk]omm|stehen)\W*(?=\s|$)")
+ANREDE_ERWACHSENER = re.compile(r"\b(?:Mrs|Mr)=\W*(?:Frau|Herr)\s+\w+[,!.]\W*=")
+# Lines that speak to the teacher without naming her in the same line.
+AN_DIE_LEHRERIN = {
+    "g5-where-is-bobo.json": ["at=an your="],
+    "g7-robot-in-the-class.json": ["But=Aber look="],
+}
+
+
+def test_adults_outside_the_family_are_addressed_with_sie():
+    treffer = []
+    for path in sorted((DATA / "app" / "geschichten").glob("*.json")):
+        stuecke = AN_DIE_LEHRERIN.get(path.name, [])
+        for text in strings(json.loads(path.read_text(encoding="utf-8"))):
+            if "“" not in text:
+                continue
+            rede = text.split("“", 1)[1]  # the spoken part; narration may name Mrs Green without addressing her
+            if (ANREDE_ERWACHSENER.search(rede) or any(s in text for s in stuecke)) and DU_FORM.search(rede):
+                treffer.append(f"{path.name}: {text}")
+    assert not treffer, "\n".join(treffer)
