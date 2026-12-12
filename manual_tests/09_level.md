@@ -24,7 +24,9 @@
    Danach: Ein Feld „Neu anfangen?“ mit „Dann geht es wieder von vorn los.“ und zwei großen Knöpfen: „Nein, weiter“ (grün, hat den Fokus) und „Ja, neu“. Die Aufgabe dahinter ist unverändert.
 5b. Auf **„Nein, weiter“** tippen (oder mit der Tastatur Escape, oder die Zurück-Geste des Geräts).
    Danach: Das Feld ist zu, man ist noch bei „2 von 10“ (die Zurück-Geste schließt nur das Feld, die Übung bleibt offen). Mit der Tastatur steht der Fokus wieder auf „Level 7“.
-5c. Wieder auf **„Level 7“**, dann auf **„Ja, neu“** tippen.
+5c. Wieder auf **„Level 7“**, dann neben das Feld auf eine leere Stelle tippen. Noch einmal öffnen und mit einer Tastatur zweimal Tab drücken.
+   Danach: Beide Male ist das Feld zu, man ist noch bei „2 von 10“. **Nicht offensichtlich:** Das Feld bleibt nie über der Aufgabe stehen, wenn der Fokus woanders ist; nach Tab steht der Fokus auf dem nächsten Knopf der Aufgabe.
+5d. Wieder auf **„Level 7“**, dann auf **„Ja, neu“** tippen.
    Danach: Die Startseite mit der Level-Reihe; die Runde fängt wieder von vorn an.
 6. Mit dem kleinen Rad unten rechts zurück zu den Rädern und **Plus** wieder öffnen.
    Danach: Die **7** ist grün. **Nicht offensichtlich:** Das Level gilt nur für dieses Gerät und nur für diese Übung – Minus startet weiter bei seinem eigenen Level.

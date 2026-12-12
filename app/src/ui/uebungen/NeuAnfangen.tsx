@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { aussenSchliesst } from '../../logic/navigation/aufklapper';
 import { neuAnfangenFragen } from '../../logic/uebungen/seite';
 import { useInnereEbene } from '../navigation/innereEbenen';
 import { FARBE, hauptknopf, knopf } from './stil';
@@ -7,6 +8,8 @@ import { FARBE, hauptknopf, knopf } from './stil';
  * The „Level N“ button of a running round. A tap resets the whole round, so with progress it first asks
  * „Neu anfangen?“ (an element of the page, no history entry: the system's back closes the question first).
  * Focus goes to the safe „Nein, weiter“ and comes back to the button when the question closes.
+ * It covers the round below it, so it also closes (no focus move) when focus leaves it, at a tap next to it, at Escape
+ * outside it and when the round moves to another step.
  */
 export function NeuAnfangen({
   levelNr,
@@ -21,9 +24,16 @@ export function NeuAnfangen({
   beruehrt?: boolean;
   onNeu: () => void;
 }) {
-  const [offen, setOffen] = useState(false);
+  // Open for one step only: when the round moves to another step (a card further), the question belonged to the old
+  // one and is gone.
+  const [offenBei, setOffenBei] = useState<number | null>(null);
+  // Dropped at once, so a step back to that card later does not bring it back.
+  if (offenBei !== null && offenBei !== index) setOffenBei(null);
+  const offen = offenBei === index;
+  const setOffen = (ja: boolean) => setOffenBei(ja ? index : null);
   const knopfRef = useRef<HTMLButtonElement>(null);
   const neinRef = useRef<HTMLButtonElement>(null);
+  const huelleRef = useRef<HTMLSpanElement>(null);
   const schliessen = () => {
     setOffen(false);
     knopfRef.current?.focus();
@@ -40,13 +50,39 @@ export function NeuAnfangen({
     const bereich = knopfRef.current?.closest<HTMLElement>('[data-fokus-bereich]');
     if (!bereich) return;
     const beobachter = new MutationObserver(() => {
-      if (bereich.hidden) setOffen(false);
+      if (bereich.hidden) setOffenBei(null);
     });
     beobachter.observe(bereich, { attributes: true, attributeFilter: ['hidden'] });
     return () => beobachter.disconnect();
   }, [offen]);
+  // A tap next to the question or Escape with focus outside it closes it (focus stays where it is). Capture phase: a
+  // control that stops the event still closes it. Safari gives no relatedTarget to the blur of a tap, so the tap is
+  // caught here, not by onBlur.
+  useEffect(() => {
+    if (!offen) return;
+    const tipp = (e: PointerEvent) => {
+      if (aussenSchliesst(huelleRef.current, 'tipp', e.target)) setOffenBei(null);
+    };
+    const taste = (e: KeyboardEvent) => {
+      if (aussenSchliesst(huelleRef.current, 'escape', e.target, e.key)) setOffenBei(null);
+    };
+    document.addEventListener('pointerdown', tipp, true);
+    document.addEventListener('keydown', taste, true);
+    return () => {
+      document.removeEventListener('pointerdown', tipp, true);
+      document.removeEventListener('keydown', taste, true);
+    };
+  }, [offen]);
   return (
-    <span style={{ position: 'relative', display: 'inline-flex' }}>
+    <span
+      ref={huelleRef}
+      style={{ position: 'relative', display: 'inline-flex' }}
+      // Tab past „Ja, neu“ (or Shift-Tab past the button) leaves the question: it must not stay over the controls the
+      // focus moved to.
+      onBlur={(e) => {
+        if (offen && aussenSchliesst(huelleRef.current, 'fokus', e.relatedTarget)) setOffen(false);
+      }}
+    >
       <button
         ref={knopfRef}
         type="button"
