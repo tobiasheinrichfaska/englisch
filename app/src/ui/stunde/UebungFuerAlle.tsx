@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { rundenLevel, zuhoerenVoreingestellt } from '../../logic/stunde/ablauf';
+import { ichTue } from '../../logic/stunde/anzeige';
 import { ausgewaehlt, reiheFuer, type Modus } from '../../logic/stunde/stunde';
 import type { AppDaten } from '../../logic/uebungen/typen';
 import { FARBE, hauptknopf, ZIEL } from '../uebungen/stil';
@@ -91,7 +92,7 @@ export function UebungFuerAlle({ daten, kinder, onGestartet }: { daten: AppDaten
         </label>
         <label style={wahl}>
           <input type="radio" name={name} checked={modus === 'schnappen'} onChange={() => setModus('schnappen')} style={{ width: 22, height: 22 }} />
-          Schnappen – alle sehen den Text, wer zuerst „Ich lese!“ tippt, ist dran
+          Schnappen – alle sehen den Text, wer zuerst „{level ? ichTue(level.verb) : 'Ich bin dran!'}“ tippt, ist dran
         </label>
       </fieldset>
       {niemand ? (

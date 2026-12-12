@@ -1915,8 +1915,8 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   pruefe('Leser: Karte zu sehen, MP3 zum Anhören, „Vorgelesen ✓“', (await satz.isVisible())
     && (await ipad1.getByRole('button', { name: '🔊 Anhören' }).count()) === 1
     && (await ipad1.getByRole('button', { name: 'Vorgelesen ✓', exact: true }).isVisible()));
-  await ipad2.getByText('Hör zu – Mia liest vor').waitFor({ timeout: 5000 });
-  pruefe('Zuhörer: nur „Hör zu – Mia liest vor“, kein Text, kein Ton, kein „Aufdecken“',
+  await ipad2.getByText('Hör zu – Mia ist dran').waitFor({ timeout: 5000 });
+  pruefe('Zuhörer: nur „Hör zu – Mia ist dran“, kein Text, kein Ton, kein „Aufdecken“',
     (await ipad2.getByRole('button', { name: /^hot/ }).count()) === 0
     && (await ipad2.getByRole('button', { name: '🔊 Anhören' }).count()) === 0
     && (await ipad2.getByRole('button', { name: /Aufdecken/ }).count()) === 0);
@@ -1933,7 +1933,7 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   // The host sends the new turn to both iPads; iPad 2 may show it before iPad 1 — so wait for it on
   // iPad 1 too.
   pruefe('Dann ist Tom dran – Mia hört zu',
-    await ipad1.getByText('Hör zu – Tom liest vor').waitFor({ timeout: 5000 }).then(() => true, () => false));
+    await ipad1.getByText('Hör zu – Tom ist dran').waitFor({ timeout: 5000 }).then(() => true, () => false));
   // The teacher's device shares the reader's view and may tap „Vorgelesen ✓“ itself.
   await gastgeber.getByText('Tom liest').waitFor({ timeout: 5000 });
   await gastgeber.getByRole('button', { name: 'iPad aufnehmen' }).waitFor({ timeout: 5000 });
@@ -2638,7 +2638,7 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
   await ipad2.getByText('Du bist dran, Tom!').waitFor({ timeout: 5000 });
   await fokusNichtAufSeite(pruefe, 'Nach „Ich lese!“ liegt der Fokus nicht auf der Seite', ipad2);
   pruefe('Tom schnappt: iPad 2 liest vor, iPad 1 hört zu, das Lehrergerät sieht Tom',
-    (await ipad1.getByText('Hör zu – Tom liest vor').waitFor({ timeout: 5000 }).then(() => true, () => false))
+    (await ipad1.getByText('Hör zu – Tom ist dran').waitFor({ timeout: 5000 }).then(() => true, () => false))
     && (await ipad1.getByRole('button', { name: /^Ich lese!/ }).count()) === 0
     && (await gastgeber.getByText('Tom liest').isVisible()));
   await ipad2.getByRole('button', { name: 'Vorgelesen ✓', exact: true }).click();

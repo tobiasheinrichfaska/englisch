@@ -93,13 +93,13 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
 2. Unter **„Aufgabe zuteilen“** bei „Übung“ **„Lesen › Geschichten“** wählen.
    Danach: Level „Level 1: A Day at the Zoo“; der Haken bei **„Erst zuhören – die anderen sehen den Text erst nach „Vorgelesen ✓““** ist gesetzt.
 3. Auf **„Für 3 Kinder starten ▶“** tippen.
-   Danach: iPad 1: groß und grün „Du bist dran, Mia!“, die erste Zeile der Geschichte mit Deutsch darunter, „🔊 Anhören“ und **„Vorgelesen ✓“**. iPad 2: das Bild (wenn die Zeile eines hat) und „Hör zu – Mia liest vor“ – **kein** Knopf „Aufdecken“. Das Lehrergerät zeigt dasselbe wie iPad 1 (die Zeile, „🔊 Anhören“, „Vorgelesen ✓“) und unter der Karte den Kasten **„Reihenfolge ab der nächsten Karte“**: „1. Tom (iPad 2)“, „2. Ben (iPad 2)“, „3. Mia (iPad 1)“.
+   Danach: iPad 1: groß und grün „Du bist dran, Mia!“, die erste Zeile der Geschichte mit Deutsch darunter, „🔊 Anhören“ und **„Vorgelesen ✓“**. iPad 2: das Bild (wenn die Zeile eines hat) und „Hör zu – Mia ist dran“ – **kein** Knopf „Aufdecken“. Das Lehrergerät zeigt dasselbe wie iPad 1 (die Zeile, „🔊 Anhören“, „Vorgelesen ✓“) und unter der Karte den Kasten **„Reihenfolge ab der nächsten Karte“**: „1. Tom (iPad 2)“, „2. Ben (iPad 2)“, „3. Mia (iPad 1)“.
 4. Auf iPad 1 **„🔊 Anhören“** tippen.
    Danach: Die MP3 spielt nur auf iPad 1.
 5. Mia liest laut vor; dann auf iPad 1 **„Vorgelesen ✓“** tippen.
    Danach: iPad 2 zeigt **sofort** die Zeile mit Deutsch und „🔊 Anhören“. **Nicht offensichtlich:** Antwortet das Lehrergerät nicht binnen 4 Sekunden, steht auf iPad 1 „Das Lehrergerät hat nicht geantwortet – bitte noch einmal „Vorgelesen ✓“ tippen.“
 6. Auf iPad 1 **„Weiter ▶“** tippen.
-   Danach: iPad 2 zeigt „Du bist dran, Tom!“; iPad 1 zeigt „Hör zu – Tom liest vor“. **Nicht offensichtlich:** Vor „Vorgelesen ✓“ heißt der Knopf am lesenden iPad „Erst „Vorgelesen ✓““ und ist gesperrt; das Lehrergerät darf trotzdem weiterblättern.
+   Danach: iPad 2 zeigt „Du bist dran, Tom!“; iPad 1 zeigt „Hör zu – Tom ist dran“. **Nicht offensichtlich:** Vor „Vorgelesen ✓“ heißt der Knopf am lesenden iPad „Erst „Vorgelesen ✓““ und ist gesperrt; das Lehrergerät darf trotzdem weiterblättern.
 7. Tom liest vor; diesmal auf dem **Lehrergerät** „Vorgelesen ✓“ tippen.
    Danach: iPad 1 zeigt sofort Toms Zeile. **Nicht offensichtlich:** Das Lehrergerät sieht immer, was das vorlesende Kind sieht.
 8. Auf dem Lehrergerät zweimal **„Weiter ▶“** tippen, mit etwa einer Sekunde Pause dazwischen (zwei Tipps in weniger als einer halben Sekunde zählen als einer, siehe MT-82).
@@ -276,7 +276,7 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
 1. Auf dem Lehrergerät alle vier Kinder mit Haken, „Lesen › Geschichten“ („Erst zuhören“ ist gesetzt), bei „Wer ist dran?“ **„Schnappen“** wählen und **„Für 4 Kinder starten ▶“** tippen.
    Danach: Beide iPads zeigen die erste Zeile mit Deutsch, oben „Wer liest? Schnapp dir den Text!“, unten „Noch offen – wer liest?“; iPad 1 hat **„Ich lese! (Mia)“** und **„Ich lese! (Lea)“**, iPad 2 „Ich lese! (Tom)“ und „Ich lese! (Ben)“. Das Lehrergerät zeigt unten „Jetzt liest: — offen —“ und „Dürfen schnappen: Mia (iPad 1), Tom (iPad 2), Lea (iPad 1), Ben (iPad 2)“.
 2. Tom und Mia tippen möglichst gleichzeitig auf ihr „Ich lese!“.
-   Danach: Wessen Tipp zuerst beim Lehrergerät ankam, ist dran (z. B. iPad 2 „Du bist dran, Tom!“); das andere iPad zeigt „Hör zu – Tom liest vor“, und war es zu spät, rot „Zu spät – Tom ist schon dran.“
+   Danach: Wessen Tipp zuerst beim Lehrergerät ankam, ist dran (z. B. iPad 2 „Du bist dran, Tom!“); das andere iPad zeigt „Hör zu – Tom ist dran“, und war es zu spät, rot „Zu spät – Tom ist schon dran.“
 3. Tom liest vor, dann auf iPad 2 **„Vorgelesen ✓“** und **„Weiter ▶“**.
    Danach: Auf iPad 2 steht „Tom war in dieser Runde schon dran – erst die anderen.“ und nur noch „Ich lese! (Ben)“; auf iPad 1 haben Mia und Lea „Ich lese!“.
 4. Mia schnappt die nächste Karte, danach Ben die übernächste (jeweils vorlesen, „Vorgelesen ✓“, „Weiter ▶“).

@@ -26,7 +26,7 @@ import { hoerbar } from '../../logic/meldungen/wiederholung';
 /**
  * One step of the shared round as this device shows it. The child whose turn it is sees the card and can
  * hear it (MP3, with headphones); with „Erst zuhören“ the other devices show only the
- * picture and „Hör zu – Mia liest vor“ until „Vorgelesen ✓“ — then every device shows the text at once
+ * picture and „Hör zu – Mia ist dran“ until „Vorgelesen ✓“ — then every device shows the text at once
  * (no separate uncovering). The teacher's device sees what the reader sees. With „Schnappen“ every device of the
  * task sees a card nobody has yet (the children see what comes). Hidden words stay on this
  * device; the step itself, the turns and the choices come from the host.
@@ -145,7 +145,7 @@ function Schritt({
             </div>
           )}
           <p role="status" style={{ margin: 0, fontSize: 28, fontWeight: 700 }}>
-            Hör zu – {name} liest vor
+            Hör zu – {name} ist dran
           </p>
         </div>
       ) : schritt.art === 'karte' && karte ? (
