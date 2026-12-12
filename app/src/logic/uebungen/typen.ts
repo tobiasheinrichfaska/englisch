@@ -25,6 +25,8 @@ export interface KartenZeile {
   readonly label?: string;
   /** The label in parts when some of it is English (joined they are `label`). */
   readonly labelTeile?: readonly NamenTeil[];
+  /** The row's name for a screen reader when the label does not say what the row is (not shown). */
+  readonly name?: string;
   readonly gross?: boolean;
   /** Words to pick from (each a chip), not a sentence. */
   readonly liste?: boolean;
@@ -205,6 +207,7 @@ function zeile(x: unknown, wo: string): KartenZeile {
     ...(istText(x.sprechenVerdeckt) ? { sprechenVerdeckt: x.sprechenVerdeckt } : {}),
     ...(istText(x.label) ? { label: x.label } : {}),
     ...(istText(x.label) && x.labelTeile !== undefined ? { labelTeile: namenTeile(x.labelTeile, x.label, wo) } : {}),
+    ...(istText(x.name) ? { name: x.name } : {}),
     ...(x.gross === true ? { gross: true } : {}),
     ...(x.liste === true ? { liste: true } : {}),
     ...(x.einesZeigen === true ? { einesZeigen: true } : {}),

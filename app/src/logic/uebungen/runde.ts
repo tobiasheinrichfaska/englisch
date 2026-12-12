@@ -207,6 +207,19 @@ export function zeilenText(karte: Karte, stand: KartenStand, z: number): string 
   return englischVerdeckt ? zeile.sprechenVerdeckt : zeile.sprechen;
 }
 
+/**
+ * A row's name for a screen reader (each row of a card with several rows is a named group): its `name`,
+ * else its label, else „Satz N“ — numbered among the rows without either (regression: the explain card
+ * announced the word as „Satz 1“ and its sentences as „Satz 3“, „Satz 4“, skipping 2).
+ */
+export function zeilenName(karte: Karte, z: number): string {
+  const zeile = karte.zeilen[z];
+  if (zeile?.name !== undefined) return zeile.name;
+  if (zeile?.label !== undefined) return zeile.label;
+  const n = karte.zeilen.slice(0, z + 1).filter((x) => x.name === undefined && x.label === undefined).length;
+  return `Satz ${n}`;
+}
+
 /** One turn of a round: a card — or, in a story, a choice (with the option chosen, once chosen). */
 export type Schritt =
   | { readonly art: 'karte'; readonly karte: Karte }
