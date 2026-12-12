@@ -92,7 +92,10 @@ export function UebungFuerAlle({ daten, kinder, onGestartet }: { daten: AppDaten
         </label>
         <label style={wahl}>
           <input type="radio" name={name} checked={modus === 'schnappen'} onChange={() => setModus('schnappen')} style={{ width: 22, height: 22 }} />
-          Schnappen – alle sehen den Text, wer zuerst „{level ? ichTue(level.verb) : 'Ich bin dran!'}“ tippt, ist dran
+          {level?.art === 'karten' && level.geheim === true
+            ? // A secret card (Tabu) is shown only to the child who grabbed it, not to all.
+              `Schnappen – wer zuerst „${ichTue(level.verb)}“ tippt, ist dran und sieht die Karte`
+            : `Schnappen – alle sehen den Text, wer zuerst „${level ? ichTue(level.verb) : 'Ich bin dran!'}“ tippt, ist dran`}
         </label>
       </fieldset>
       {niemand ? (
