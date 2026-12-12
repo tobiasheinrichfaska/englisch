@@ -2756,8 +2756,9 @@ async function neuLaden(gastgeber, ipad1, ipad2, pruefe) {
     (await ipad1.getByText(/wieder aufnehmen/).count()) === 0 && (await ipad1.getByRole('button', { name: 'Wieder beitreten' }).count()) === 0;
   const geoffnet = await frischBeitreten();
   await ipad1.getByRole('button', { name: '← Zurück zum Rad' }).click();
-  const nabeEnde = await ipad1.getByRole('button', { name: 'Per QR aufnehmen' }).boundingBox();
-  await ipad1.mouse.click(nabeEnde.x + nabeEnde.width / 2, nabeEnde.y + nabeEnde.height / 2);
+  // A locator click waits until the hub stops moving: right after the wheel mounts it is laid out at the default
+  // 390x700 until the ResizeObserver reports the real size, and a raw click at a box read then can miss the hub.
+  await ipad1.getByRole('button', { name: 'Per QR aufnehmen' }).click();
   await ipad1.getByRole('button', { name: 'Beitreten (iPad)' }).click();
   await ipad1.waitForTimeout(500);
   pruefe('Nach „Stunde beenden“: die Beitreten-Seite des iPads ist neu – kein „Wieder beitreten“, kein „wieder aufnehmen“',
