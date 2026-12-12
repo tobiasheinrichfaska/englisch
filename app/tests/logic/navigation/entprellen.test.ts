@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  EINGABE_SPANNE_MS,
   SCHRITT_SPERRE_MS,
+  eingabeZeit,
   schrittErlaubt,
   schrittVersuch,
   wiederholteTaste,
@@ -21,6 +23,11 @@ describe('schrittErlaubt', () => {
   });
   it('does not block for good when the clock went backwards', () => {
     expect(schrittErlaubt(5000, 100)).toBe(true);
+  });
+  // Regression: a tap from just before the last change (queued while it was drawn) passed as „clock went backwards“.
+  it('refuses an input from just before the last change', () => {
+    expect(schrittErlaubt(1000, 990)).toBe(false);
+    expect(schrittErlaubt(1000, 1000 - SCHRITT_SPERRE_MS + 1)).toBe(false);
   });
   // Pinned: 0 would let a double tap skip a step again; far more would swallow real taps (one per card, > 1 s apart).
   it('uses a window of 350 ms by default', () => {
@@ -48,6 +55,29 @@ describe('schrittVersuch', () => {
     const b: Stempel = { letzte: null };
     expect(schrittVersuch(a, false, 1000)).toBe(true);
     expect(schrittVersuch(b, true, 1001)).toBe(true);
+  });
+});
+
+describe('eingabeZeit', () => {
+  it('takes the time of the input, not of its handler', () => {
+    expect(eingabeZeit(1500, 1001)).toBe(1001);
+  });
+  it('falls back to now without a plausible input time (none, another clock, in the future, too old)', () => {
+    expect(eingabeZeit(1500, undefined)).toBe(1500);
+    expect(eingabeZeit(1500, 0)).toBe(1500);
+    expect(eingabeZeit(1500, Number.NaN)).toBe(1500);
+    expect(eingabeZeit(1500, 1_765_000_000_000)).toBe(1500);
+    expect(eingabeZeit(1500, 1600)).toBe(1500);
+    expect(eingabeZeit(20_000, 20_000 - EINGABE_SPANNE_MS - 1)).toBe(20_000);
+  });
+  // Regression (seen in the browser check on a slow runner): the first tap's step took 400–900 ms to draw, the second
+  // tap of the double tap waited in the queue and its handler ran more than 350 ms after the first one's — with the
+  // handler time it skipped a step, with the time of the tap it is refused.
+  it('a double tap whose second tap waited behind a slow step moves one step', () => {
+    const stempel: Stempel = { letzte: null };
+    expect(schrittVersuch(stempel, true, eingabeZeit(1010, 1000))).toBe(true);
+    expect(schrittVersuch(stempel, true, eingabeZeit(1800, 1001))).toBe(false);
+    expect(schrittVersuch(stempel, true, eingabeZeit(2600, 2590))).toBe(true);
   });
 });
 
