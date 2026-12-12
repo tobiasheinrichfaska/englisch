@@ -448,7 +448,7 @@
 6. Zu wenig legen und **„Prüfen“** tippen, dann zu viel.
    Danach: „Noch nicht genug. Lege noch mehr.“ und „Das ist zu viel. Nimm eine Münze weg.“ Der Betrag wird dabei **nicht** verraten.
 7. Richtig legen und **„Prüfen“** tippen.
-   Danach: „Richtig! 🎉 £3.00 – three pounds“. **„Weiter“** ist erst jetzt frei.
+   Danach: „Richtig! 🎉 <Betrag> – <Betrag in Worten>“ (z. B. „Richtig! 🎉 £3.00 – three pounds“; der Betrag ist der gehörte, nicht immer £3). **„Weiter“** ist erst jetzt frei.
 8. Level 2 und 3 (Pence, Pfund und Pence): Klingt „fifty pence“ nicht wie „fifteen“, „two pounds fifty“ als ein Preis?
 9. Level 4 („antippen“): Münzen lassen sich nur antippen, nicht ziehen.
 10. Level 5 („Welche Zahl ist es?“): Drei Zahlen, eine falsche antippen.
@@ -466,11 +466,11 @@
 1. **Vokabeln › Wörter in drei Schritten**, Level 1 („Start-Wörter“), **„Los ▶“** tippen.
    Danach: Überschrift „1 · Das ist …“, ein großes Bild, **kein** Wort. **Nicht offensichtlich:** Es stehen immer drei Wörter an, jedes dreimal in drei Schritten (neun Schritte).
 2. **„🔊 Anhören“** tippen, dann **„Wort zeigen“**.
-   Danach: Das Wort klingt klar; erst jetzt steht „apple“ und „Apfel“ da.
+   Danach: Das Wort klingt klar; erst jetzt stehen das gehörte Wort und sein deutsches Wort da (z. B. „apple“ und „Apfel“; welches Wort zuerst kommt, ist gemischt).
 3. Dreimal **„Weiter“** (die drei Wörter nacheinander).
    Danach: „2 · Zeig mir …“. **„Weiter“** gibt es erst nach dem richtigen Bild.
 4. Das Wort anhören, ein **falsches** Bild antippen, dann das richtige.
-   Danach: Das falsche Bild wird blass und ist nicht mehr wählbar („Nicht ganz. Hör noch einmal.“); das richtige zeigt „Richtig! 🎉 apple – Apfel“.
+   Danach: Das falsche Bild wird blass und ist nicht mehr wählbar („Nicht ganz. Hör noch einmal.“); das richtige zeigt „Richtig! 🎉 <Wort> – <Deutsch>“ (z. B. „Richtig! 🎉 apple – Apfel“; das Wort ist das gehörte).
 5. Schritt 3 „Was ist das?“: das Wort laut sagen, dann **„🔊 Zum Vergleich anhören“**.
    Danach: Das Kind hört sich selbst und das Vorbild; „Weiter“ ist sofort frei.
 6. Mit zwei oder drei Kindern an einem iPad durchspielen.
