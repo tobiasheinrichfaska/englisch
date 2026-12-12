@@ -25,14 +25,24 @@ def load_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+class VokabelFehler(ValueError):
+    """A word list that cannot be stored; `datei` is the file to name in the FEHLER line."""
+
+    def __init__(self, datei: str, text: str):
+        super().__init__(text)
+        self.datei = datei
+
+
 def load_vocab_store(ordner: Path = DATA / "vocab") -> dict[str, dict]:
     """The word lists by their `id`; a second file with the same id is refused, never one silently replaced."""
     sets, dateien = {}, {}
     for p in sorted(ordner.glob("*.json")):
         vocab_set = load_json(p)
-        set_id = vocab_set["id"]
+        set_id = vocab_set.get("id") if isinstance(vocab_set, dict) else None
+        if not isinstance(set_id, str) or not set_id:
+            raise VokabelFehler(p.name, "'id' fehlt oder ist kein nichtleerer Text")
         if set_id in sets:
-            raise ValueError(f"{dateien[set_id]} and {p.name} both have the id '{set_id}' — rename one of them")
+            raise VokabelFehler(p.name, f"{dateien[set_id]} und {p.name} haben beide die id '{set_id}' — eine umbenennen")
         sets[set_id], dateien[set_id] = vocab_set, p.name
     return sets
 
@@ -71,7 +81,12 @@ def load_documents(store: dict[str, dict], rohe: list[dict] | None = None) -> li
 
 def main(argv: list[str]) -> int:
     sys.stdout.reconfigure(encoding="utf-8")  # umlauts in Git Bash / piped output
-    docs = load_documents(load_vocab_store())
+    try:
+        vocab = load_vocab_store()
+    except VokabelFehler as exc:
+        print(f"FEHLER {exc.datei}: {exc}")
+        return 1
+    docs = load_documents(vocab)
     failed = False
     for doc in docs:
         for err in ([doc["_error"]] if "_error" in doc else validate_lesson(doc)):
@@ -82,7 +97,6 @@ def main(argv: list[str]) -> int:
         failed = True
     menu = load_json(APP_MENU)
     by_id = {d["id"]: d for d in docs}
-    vocab = load_vocab_store()
     inhalte = load_app_inhalte()
     geschichten = load_geschichten()
     for err in validate_menu(menu, by_id, vocab, inhalte, geschichten):
