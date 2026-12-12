@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-12, after round 57)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-12, after round 58)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -108,10 +108,15 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     step 8); #223 MT-50 step 5c names „Namen ändern“ as the focus after two Tabs, and Escape on the „Level N“ button
     closes „Neu anfangen?“; #224 MT-DS and MT-ZP no longer name a fixed shuffled word or amount; #225 „Zahlen und
     Preise“ asks „Neu anfangen?“ on the first amount once the child did something there.
+  - Round 58: Stunde/Netz, Ton/Shell, Daten and Build/Doku were clean (the full Chromium `pruefen` run passed, 773
+    checks); one finding in Übungen/UI. #227 the rows of an explain (Erklären) card have screen-reader names by what
+    they are: „Das Wort“ for the big word, „Satz 1…N“ for the example sentences without a gap (before: „Satz 1“ for
+    the word, the heading „So kannst du es erklären“ as the name of the first sentence, then „Satz 3…“); the generic
+    „Satz N“ counts only unnamed rows (`zeilenName` in `app/src/logic/uebungen/runde.ts`).
   - No finding: round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
-- The clean-round counter is **0** after round 57: round 51 was clean, rounds 52 to 57 had findings. Goal: two
+- The clean-round counter is **0** after round 58: round 51 was clean, rounds 52 to 58 had findings. Goal: two
   consecutive clean whole-project rounds.
 
 ## Known and left (judgement calls, do not report again)
@@ -190,3 +195,6 @@ In round 56 not counted: a failed teacher-side „Ton“ start overwrites an ear
 Mia“ before the card content (a list, not a layout claim); literal word-for-word glosses („Me=Mir“, „Hier du bist“);
 the conversations (shop, café, market) use „du“ for adults on purpose.
 In round 57 not counted: WortRunde step 1 resets without asking (stage 1 is listen-only, nothing to lose).
+In round 58 not counted: the listening status line may flicker between „Noch nichts gehört.“ and „Ton kommt an …“ on
+real microphone levels (to watch in MT-76); „Level N“ on the „Geschafft!“ page still asks „Neu anfangen?“; in secret
+Tabu a guesser who shares the explainer's iPad sees the card (hiding is per device by design).
