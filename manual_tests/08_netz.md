@@ -276,7 +276,7 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
 1. Auf dem Lehrergerät alle vier Kinder mit Haken, „Lesen › Geschichten“ („Erst zuhören“ ist gesetzt), bei „Wer ist dran?“ **„Schnappen“** wählen und **„Für 4 Kinder starten ▶“** tippen.
    Danach: Beide iPads zeigen die erste Zeile mit Deutsch, oben „Wer liest? Schnapp dir den Text!“, unten „Noch offen – wer liest?“; iPad 1 hat **„Ich lese! (Mia)“** und **„Ich lese! (Lea)“**, iPad 2 „Ich lese! (Tom)“ und „Ich lese! (Ben)“. Das Lehrergerät zeigt unten „Jetzt liest: — offen —“ und „Dürfen schnappen: Mia (iPad 1), Tom (iPad 2), Lea (iPad 1), Ben (iPad 2)“.
 2. Tom und Mia tippen möglichst gleichzeitig auf ihr „Ich lese!“.
-   Danach: Wessen Tipp zuerst beim Lehrergerät ankam, ist dran (z. B. iPad 2 „Du bist dran, Tom!“); das andere iPad zeigt „Hör zu – Tom liest vor“, und war es zu spät, rot „Zu spät – Tom liest schon.“
+   Danach: Wessen Tipp zuerst beim Lehrergerät ankam, ist dran (z. B. iPad 2 „Du bist dran, Tom!“); das andere iPad zeigt „Hör zu – Tom liest vor“, und war es zu spät, rot „Zu spät – Tom ist schon dran.“
 3. Tom liest vor, dann auf iPad 2 **„Vorgelesen ✓“** und **„Weiter ▶“**.
    Danach: Auf iPad 2 steht „Tom war in dieser Runde schon dran – erst die anderen.“ und nur noch „Ich lese! (Ben)“; auf iPad 1 haben Mia und Lea „Ich lese!“.
 4. Mia schnappt die nächste Karte, danach Ben die übernächste (jeweils vorlesen, „Vorgelesen ✓“, „Weiter ▶“).

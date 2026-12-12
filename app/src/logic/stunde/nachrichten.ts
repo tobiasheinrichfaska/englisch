@@ -199,7 +199,7 @@ export function anwenden(stand: Stand, anfrage: Anfrage, vonGeraet: string, abla
   if ('leser' in anfrage && anfrage.leser !== undefined) {
     const jetzt = leserBei(stand, anfrage.karte, anfrage.aufgabe);
     if ((jetzt?.id ?? null) !== anfrage.leser) {
-      return { ok: false, fehler: jetzt ? `Diese Karte liest jetzt ${jetzt.name}.` : 'Diese Karte hat gerade niemand.' };
+      return { ok: false, fehler: jetzt ? `Diese Karte hat jetzt ${jetzt.name}.` : 'Diese Karte hat gerade niemand.' };
     }
   }
   switch (anfrage.typ) {
