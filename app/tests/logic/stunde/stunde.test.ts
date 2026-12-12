@@ -678,7 +678,7 @@ describe('Wer ist dran', () => {
 });
 
 describe('Weiter und zurück', () => {
-  const nurMia = 'Gerade ist Mia dran – blättern dürfen nur das Gerät von Mia und das Lehrergerät.';
+  const nurMia = 'Gerade ist Mia dran – Blättern dürfen nur das Gerät von Mia und das Lehrergerät.';
 
   it('the host and the device of the child whose turn it is may turn — no one else', () => {
     const s = gestartet(beispiel()); // Mia at iPad 1
@@ -689,7 +689,7 @@ describe('Weiter und zurück', () => {
     const t = ok(weiter(s, A.id)); // Tom at iPad 2
     expect(t.aufgaben[0]?.karte).toBe(1);
     expect(nein(weiter(t, A.id))).toBe(
-      'Gerade ist Tom dran – blättern dürfen nur das Gerät von Tom und das Lehrergerät.',
+      'Gerade ist Tom dran – Blättern dürfen nur das Gerät von Tom und das Lehrergerät.',
     );
     expect(ok(zurueck(t, B.id)).aufgaben[0]?.karte).toBe(0);
     expect(ok(weiter(t, H.id)).aufgaben[0]?.karte).toBe(2);
@@ -1122,7 +1122,7 @@ describe('Im Raum (every message reaches everyone)', () => {
       senden: [abgelehntText(B.id, 'Unbekannte Anfrage.')],
     });
     expect(gastgeberEmpfaengt(gestartet(s), anfrageText({ typ: 'weiter', aufgabe: 'a1', karte: 0 }), B.id).senden).toEqual([
-      abgelehntText(B.id, 'Gerade ist Mia dran – blättern dürfen nur das Gerät von Mia und das Lehrergerät.'),
+      abgelehntText(B.id, 'Gerade ist Mia dran – Blättern dürfen nur das Gerät von Mia und das Lehrergerät.'),
     ]);
   });
 
@@ -1415,7 +1415,7 @@ describe('Erst zuhören und Geschichten mit Wahl', () => {
     expect(nein(weiter(ok(vorgelesen(s, A.id)), A.id, 2, geschichte))).toBe('Erst eine Antwort wählen.');
     // Choosing may come before reading out (a conversation: pick the line, then say it) — „Weiter“ still waits.
     expect(nein(weiter(ok(waehlen(s, A.id, 2, 0, geschichte)), A.id, 2, geschichte))).toBe('Erst „Vorgelesen ✓“ tippen.');
-    expect(nein(waehlen(s, B.id, 2, 0, geschichte))).toMatch(/^Gerade ist Ben dran – wählen dürfen nur/);
+    expect(nein(waehlen(s, B.id, 2, 0, geschichte))).toMatch(/^Gerade ist Ben dran – Wählen dürfen nur/);
     s = ok(vorgelesen(s, A.id, 2));
     expect(nein(waehlen(s, A.id, 2, 2, geschichte))).toBe('Diese Antwort gibt es nicht.');
     s = ok(waehlen(s, A.id, 2, 0, geschichte));

@@ -162,7 +162,7 @@ describe('Parallele Aufgaben', () => {
     const t = ok(weiter(s, A.id, 0)); // Mia's iPad turns its own task
     expect([an(t, 'a1').karte, an(t, 'a2').karte]).toEqual([1, 0]);
     // iPad 1 cannot turn the other task — the rights are per task.
-    expect(nein(weiter(s, A.id, 0, undefined, 'a2'))).toBe('Gerade ist Tom dran – blättern dürfen nur das Gerät von Tom und das Lehrergerät.');
+    expect(nein(weiter(s, A.id, 0, undefined, 'a2'))).toBe('Gerade ist Tom dran – Blättern dürfen nur das Gerät von Tom und das Lehrergerät.');
     expect(nein(anwenden(s, { typ: 'weiter', aufgabe: 'a2', karte: 0 }, A.id))).toMatch(/^Gerade ist Tom dran/);
     expect(an(ok(anwenden(s, { typ: 'weiter', aufgabe: 'a2', karte: 0 }, B.id)), 'a2').karte).toBe(1);
     // The host: which one?
@@ -754,7 +754,7 @@ describe('Nachrichten mit Aufgabe (read strictly)', () => {
     expect([an(host, 'a1').karte, an(host, 'a2').karte]).toEqual([0, 1]);
     // An iPad cannot turn the other task.
     zustellen(C.id, { typ: 'weiter', aufgabe: 'a1', karte: 0 });
-    expect(meldungen.at(-1)).toBe('ipad-3: Gerade ist Tom dran – blättern dürfen nur das Gerät von Tom und das Lehrergerät.');
+    expect(meldungen.at(-1)).toBe('ipad-3: Gerade ist Tom dran – Blättern dürfen nur das Gerät von Tom und das Lehrergerät.');
     expect(gastgeberEmpfaengt(host, anfrageText({ typ: 'vergeben', aufgabe: 'a1', karte: 0, kind: null }), A.id).senden).toEqual([
       abgelehntText(A.id, NUR_LEHRERGERAET),
     ]);

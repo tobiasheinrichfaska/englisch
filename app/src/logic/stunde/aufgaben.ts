@@ -94,7 +94,7 @@ export function nichtErlaubt(stand: Stand, u: LaufendeUebung, vonGeraet: string,
   if (darf(stand, u, vonGeraet)) return undefined;
   const d = platzIn(stand, u, u.karte);
   return d
-    ? `Gerade ist ${d.kind.name} dran – ${tun} dürfen nur das Gerät von ${d.kind.name} und das Lehrergerät.`
+    ? `Gerade ist ${d.kind.name} dran – ${tun[0]?.toUpperCase() ?? ''}${tun.slice(1)} dürfen nur das Gerät von ${d.kind.name} und das Lehrergerät.`
     : `${tun[0]?.toUpperCase() ?? ''}${tun.slice(1)} darf gerade nur das Lehrergerät.`;
 }
 
@@ -149,7 +149,7 @@ export function waehlen(stand: Stand, vonGeraet: string, beiKarte: number, optio
 }
 
 /**
- * „Ich lese!“ (the children see what comes and may try to grab a text): a child at the asking iPad grabs the current card of its task. The first grab the host gets
+ * „Ich lese!“ or the level's own wording, see `ichTue` (the children see what comes and may try to grab a text): a child at the asking iPad grabs the current card of its task. The first grab the host gets
  * wins — a later one is refused („Zu spät – Mia ist schon dran.“); a child who read in this round waits until
  * every child of the task had a card (`schnappenDarf`). The same child again changes nothing.
  */
