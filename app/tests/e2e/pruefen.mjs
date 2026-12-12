@@ -823,6 +823,25 @@ async function uebungen(engine, pruefe) {
   pruefe('Escape schließt die Rückfrage, der Fortschritt bleibt, Fokus zurück auf „Level 1“',
     (await frage.count()) === 0 && (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0
     && (await page.getByRole('button', { name: 'Level 1' }).evaluate((e) => e === document.activeElement)));
+  // At 320 px (Slide Over) the open question stays inside the screen: no part cut off, the page scroller cannot be
+  // panned sideways (it was 316 px wide at x = 12, WCAG 1.4.10).
+  {
+    const vorher = page.viewportSize();
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.waitForTimeout(200);
+    await page.getByRole('button', { name: 'Level 1' }).click();
+    const mass = await frage.evaluate((g) => {
+      const r = g.getBoundingClientRect();
+      const sc = document.querySelector('[data-seitenscroll]');
+      return { links: Math.round(r.left), rechts: Math.round(r.right), sc: sc ? [sc.scrollWidth, sc.clientWidth] : null };
+    });
+    pruefe('„Neu anfangen?“ bei 320 px: ganz im Bild, kein waagerechter Bildlauf', mass.links >= 0 && mass.rechts <= 320
+      && mass.sc !== null && mass.sc[0] <= mass.sc[1], JSON.stringify(mass));
+    await ohneUeberlauf('„Neu anfangen?“ bei 320 px: kein waagerechter Überlauf');
+    await page.keyboard.press('Escape');
+    await page.setViewportSize(vorher);
+    await page.waitForTimeout(200);
+  }
   await page.getByRole('button', { name: 'Level 1' }).click();
   await page.getByRole('button', { name: 'Nein, weiter' }).click();
   pruefe('„Nein, weiter“: Fortschritt bleibt', (await frage.count()) === 0 && (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0);

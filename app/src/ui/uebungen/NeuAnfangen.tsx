@@ -76,7 +76,11 @@ export function NeuAnfangen({
             left: 0,
             marginTop: 8,
             zIndex: 5,
-            width: 280,
+            // Border and padding count into the width, and the box never grows past the screen: the button starts at
+            // the page's 12 px edge, so at 320 px (Slide Over) 280 px plus padding and border would stick out on the
+            // right and give the page scroller a horizontal scroll (WCAG 1.4.10). min() is in Safari 15.4.
+            boxSizing: 'border-box',
+            width: 'min(280px, calc(100vw - 24px))',
             display: 'flex',
             flexDirection: 'column',
             gap: 12,
