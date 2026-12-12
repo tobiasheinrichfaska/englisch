@@ -96,7 +96,7 @@
    Danach: Das englische Wort erscheint (z. B. „apple“) und der Knopf „🔊 Anhören“ ist da.
 3. Auf **„🔊 Anhören“** tippen.
    Danach: Das englische Wort wird vorgelesen.
-4. Oben links auf **„Level 3“** tippen und die **5** wählen.
+4. Oben links auf **„Level 3“** tippen – es fragt „Neu anfangen?“ (auf Karte 1 ist schon aufgedeckt) –, „Ja, neu“ tippen und die **5** wählen.
    Danach: „Level 5: Schule: Englisch → Deutsch“ – neue Wörter wie „pencil“, „ruler“, „homework“.
 
 ## MT-55: Geschichten schreiben
@@ -147,7 +147,7 @@
 
 **Schritte:**
 1. Auf die **1** tippen („Level 1: Hello!“) und dann auf **„Los ▶“**.
-   Danach: „Jetzt spricht: **Mia**“, darunter „🐱 Was sagst du? Wähle einen Satz und lies ihn vor.“ und zwei Kästen A und B. Die Sätze sind zuerst **verdeckt** (Hörmodus): oben „📖 Text zeigen“ mit dem Hinweis „Erst anhören, dann alle zusammen nachsprechen, dann einen Satz wählen.“, in jedem Kasten „🔊 A anhören“ bzw. „🔊 B anhören“, „Text zeigen“, „👥 Alle zusammen“ und „A sagen“ bzw. „B sagen“. Mit „📖 Text zeigen“ erscheinen die Sätze (z. B. „Hello!“, „Good morning!“) mit Deutsch und „🔊 Anhören“. Der grüne Knopf unten heißt „Erst wählen“ und ist blass.
+   Danach: Oben „🐱 Was sagst du? Wähle einen Satz und lies ihn vor.“ und zwei Kästen A und B; unten grün „Jetzt spricht: **Mia**“ über dem blassen „Erst wählen“. Die Sätze sind zuerst **verdeckt** (Hörmodus): oben „📖 Text zeigen“ mit dem Hinweis „Erst anhören, dann alle zusammen nachsprechen, dann einen Satz wählen.“, in jedem Kasten „🔊 A anhören“ bzw. „🔊 B anhören“, „Text zeigen“, „👥 Alle zusammen“ und „A sagen“ bzw. „B sagen“. Mit „📖 Text zeigen“ erscheinen die Sätze (z. B. „Hello!“, „Good morning!“) mit Deutsch und „🔊 Anhören“. Der grüne Knopf unten heißt „Erst wählen“ und ist blass.
 2. Auf **„A sagen“** tippen.
    Danach: Kasten A ist grün („A gewählt ✓“); unten „Weiter: Tom ▶“.
 3. Auf **„Weiter: Tom ▶“** tippen.
