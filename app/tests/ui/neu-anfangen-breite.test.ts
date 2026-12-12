@@ -8,14 +8,14 @@ import { describe, expect, it, vi } from 'vitest';
 // (pruefen.mjs, „Neu anfangen?“ bei 320 px); this keeps the style from losing border-box and the screen bound.
 vi.mock('react', async (original) => {
   const echt = await original<typeof import('react')>();
-  // Render the question open: the first useState of the component is `offen`.
+  // Render the question open: the first useState of the component is `offenBei`, the step it is open for (1 below).
   let erster = true;
   return {
     ...echt,
     useState: <T,>(start: T) => {
       if (erster) {
         erster = false;
-        return echt.useState(true as T);
+        return echt.useState(1 as T);
       }
       return echt.useState(start);
     },

@@ -845,6 +845,35 @@ async function uebungen(engine, pruefe) {
   await page.getByRole('button', { name: 'Level 1' }).click();
   await page.getByRole('button', { name: 'Nein, weiter' }).click();
   pruefe('„Nein, weiter“: Fortschritt bleibt', (await frage.count()) === 0 && (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0);
+  // The question covers the round below it: it closes (progress kept) when focus leaves it, at a tap next to it and at
+  // Escape with focus outside it. It stayed open over the word buttons the focus had moved to.
+  await page.getByRole('button', { name: 'Level 1' }).click();
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  pruefe('Tab über „Ja, neu“ hinaus schließt „Neu anfangen?“, der Fortschritt bleibt',
+    (await frage.count()) === 0 && (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0
+    && (await page.evaluate(() => document.activeElement !== document.body)));
+  await page.getByRole('button', { name: 'Level 1' }).click();
+  const daneben = await page.evaluate(() => {
+    // A spot outside the question and the button that is no control (a tap there must do nothing else).
+    const g = document.querySelector('[role="group"][aria-label="Neu anfangen?"]');
+    const r = g.getBoundingClientRect();
+    for (const [x, y] of [[r.right + 10, r.top + 10], [r.left + 10, r.bottom + 10], [innerWidth - 4, innerHeight - 4]]) {
+      const e = document.elementFromPoint(x, y);
+      if (e && !g.contains(e) && !e.closest('button, a, input, [role="button"]')) return { x, y };
+    }
+    return null;
+  });
+  if (daneben) await page.mouse.click(daneben.x, daneben.y);
+  pruefe('Tipp neben „Neu anfangen?“ schließt die Rückfrage, der Fortschritt bleibt', daneben !== null
+    && (await frage.count()) === 0 && (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0, JSON.stringify(daneben));
+  await page.getByRole('button', { name: 'Level 1' }).click();
+  // Focus going nowhere (Safari's tap on a spot that takes no focus) keeps it; Escape then closes it.
+  await page.evaluate(() => (document.activeElement instanceof HTMLElement) && document.activeElement.blur());
+  const nochOffen = (await frage.count()) === 1;
+  await page.keyboard.press('Escape');
+  pruefe('Escape außerhalb von „Neu anfangen?“ schließt die Rückfrage', nochOffen && (await frage.count()) === 0
+    && (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0);
   // With the question open, „Namen ändern“ hides the round: the question must not stay behind as an invisible inner level.
   await page.getByRole('button', { name: 'Level 1' }).click();
   await page.getByRole('button', { name: 'Namen ändern' }).click();
