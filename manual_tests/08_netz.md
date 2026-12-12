@@ -75,7 +75,7 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
 2. Im Feld „Mia (iPad 2)“ den Namen durch `Ben` ersetzen und die Eingabetaste drücken.
    Danach: Auf iPad 2 steht unter „Kinder an diesem Gerät“ „Tom, Ben“.
 3. Bei Lea in der Geräte-Auswahl **„iPad 2“** wählen.
-   Danach: Lea steht jetzt unter iPad 2; iPad 1 zeigt nur noch „Mia“, iPad 2 „Tom, Ben, Lea“.
+   Danach: Lea steht jetzt unter iPad 2; iPad 1 zeigt nur noch „Mia“, iPad 2 „Lea, Tom, Ben“. **Nicht offensichtlich:** Die Liste behält die Reihenfolge, in der die Kinder zuerst eingetragen wurden (Mia, Lea, Tom, Ben) – Lea steht daher vor Tom und Ben.
 4. Bei Lea wieder **„iPad 1“** wählen.
    Danach: Lea sitzt wieder an iPad 1.
 5. Auf iPad 1 zurück zu den Rädern, eine Übung öffnen und oben rechts **„Namen ändern“** antippen.
@@ -394,7 +394,7 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
 **Schritte:**
 1. Mit der **Kamera-App** von iPad 2 den Code „iPad 2 wieder aufnehmen“ scannen.
    Danach: Safari öffnet sich (nicht die installierte App) und meldet „Dieser Code ist für ein anderes iPad – oder dieses iPad kennt die Stunde nicht mehr …“. **Nicht offensichtlich:** Safari und die installierte App haben getrennten Speicher; Safari kennt die Identität der App nicht.
-2. Safari schließen, die **installierte App** öffnen, „Per QR aufnehmen“ › „Beitreten“ und den Code „iPad 2 wieder aufnehmen“ scannen.
+2. Safari schließen, die **installierte App** öffnen, auf „Code scannen“ tippen (auf der Seite „Wieder in die Stunde?“; oder auf der Beitreten-Seite „Wieder beitreten“) und den Code „iPad 2 wieder aufnehmen“ scannen.
    Danach: iPad 2 ist wieder „iPad 2“, ohne Antwort-Code.
 
 ## MT-72: Letztes Kind entfernen und abgelehnter Name
