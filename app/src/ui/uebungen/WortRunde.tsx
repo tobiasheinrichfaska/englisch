@@ -1,3 +1,4 @@
+import { Ansage } from '../Ansage';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFokusBei, useNachObenBei } from './fokus';
 import { useSchrittSperre } from './entprellen';
@@ -87,16 +88,17 @@ function Schritt({
             );
           })}
         </div>
-        {richtig && (
-          <p role="status" style={{ margin: 0, fontSize: 26, fontWeight: 700, color: FARBE.gruen }}>
-            Richtig! 🎉 <span lang="en">{wort.en}</span> – {wort.de}
-          </p>
-        )}
-        {!richtig && falsch.length > 0 && (
-          <p role="status" style={{ margin: 0, fontSize: 22, fontWeight: 700, color: FARBE.fehler }}>
-            {hoerbar('Nicht ganz. Hör noch einmal.', falsch.length)}
-          </p>
-        )}
+        <Ansage
+          style={{ margin: 0, fontWeight: 700, ...(richtig ? { fontSize: 26, color: FARBE.gruen } : { fontSize: 22, color: FARBE.fehler }) }}
+        >
+          {richtig ? (
+            <>
+              Richtig! 🎉 <span lang="en">{wort.en}</span> – {wort.de}
+            </>
+          ) : falsch.length > 0 ? (
+            hoerbar('Nicht ganz. Hör noch einmal.', falsch.length)
+          ) : null}
+        </Ansage>
       </div>
     );
   }
@@ -186,10 +188,10 @@ export function WortRunde({
       </button>
     </div>
   );
-  const hinweis = meldung && (
-    <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
-      {hoerbar(meldung, meldungNr)}
-    </p>
+  const hinweis = (
+    <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
+      {meldung ? hoerbar(meldung, meldungNr) : null}
+    </Ansage>
   );
 
   if (!aktuell) {

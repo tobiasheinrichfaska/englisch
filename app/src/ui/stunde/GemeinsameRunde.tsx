@@ -1,3 +1,4 @@
+import { Ansage } from '../Ansage';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { anhalten, ortSetzen, vorlesen, vorlesenFehler } from '../../io/vorlesen';
 import { dranZeile, kartenVerborgen, meldungZu } from '../../logic/stunde/anzeige';
@@ -264,11 +265,11 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
           )}
         </div>
         <EndeAnsage fertig={fertig && !!level} />
-        {gastgeber && getrennte.length > 0 && (
-          <p role="status" style={{ margin: 0, fontSize: 17, color: FARBE.fehler }}>
-            Getrennt: {getrennte.join(', ')} – über „iPad aufnehmen“ wieder beitreten lassen (alter Platz); bis dahin „Weiter ▶“ hier.
-          </p>
-        )}
+        <Ansage style={{ margin: 0, fontSize: 17, color: FARBE.fehler }}>
+          {gastgeber && getrennte.length > 0
+            ? `Getrennt: ${getrennte.join(', ')} – über „iPad aufnehmen“ wieder beitreten lassen (alter Platz); bis dahin „Weiter ▶“ hier.`
+            : null}
+        </Ansage>
         {!level ? (
           <VersionHinweis text="Diese Übung gibt es auf diesem Gerät nicht – bitte die Seite neu laden." />
         ) : fertig ? (

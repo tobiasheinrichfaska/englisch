@@ -1,3 +1,4 @@
+import { Ansage } from '../Ansage';
 import { useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import { anhalten, vorlesen, vorlesenFehler } from '../../io/vorlesen';
 import { aufgabenFuerRunde, betragAnzeige, muenzeAnzeige, muenzeName, summe, urteil, zahlOptionen } from '../../logic/muenzen/muenzen';
@@ -160,15 +161,19 @@ function Aufgabe({
       🔊 {level.modus === 'sagen' ? 'Zum Vergleich anhören' : 'Betrag anhören'}
     </button>
   );
-  const ergebnis = (
-    <p role="status" style={{ margin: 0, fontSize: 26, fontWeight: 700, color: FARBE.gruen }}>
-      Richtig! 🎉 {betragAnzeige(aufgabe.betrag)} – <span lang="en">{aufgabe.sprechen}</span>
-    </p>
-  );
-  const rueckmeldung = hinweis && (
-    <p role="status" style={{ margin: 0, fontSize: 22, fontWeight: 700, color: FARBE.fehler }}>
-      {hoerbar(hinweis, hinweisNr)}
-    </p>
+  // One always-mounted region for both: the result and the hint replace each other in it.
+  const rueckmeldung = (
+    <Ansage
+      style={{ margin: 0, fontWeight: 700, ...(richtig ? { fontSize: 26, color: FARBE.gruen } : { fontSize: 22, color: FARBE.fehler }) }}
+    >
+      {richtig ? (
+        <>
+          Richtig! 🎉 {betragAnzeige(aufgabe.betrag)} – <span lang="en">{aufgabe.sprechen}</span>
+        </>
+      ) : hinweis ? (
+        hoerbar(hinweis, hinweisNr)
+      ) : null}
+    </Ansage>
   );
 
   if (level.modus === 'sagen') {
@@ -213,7 +218,7 @@ function Aufgabe({
             );
           })}
         </div>
-        {richtig ? ergebnis : rueckmeldung}
+        {rueckmeldung}
       </div>
     );
   }
@@ -272,7 +277,7 @@ function Aufgabe({
           Leeren
         </button>
       </div>
-      {richtig ? ergebnis : rueckmeldung}
+      {rueckmeldung}
       {zug && (
         <div
           aria-hidden="true"
@@ -356,10 +361,10 @@ export function MuenzRunde({
       </button>
     </div>
   );
-  const hinweis = meldung && (
-    <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
-      {hoerbar(meldung, meldungNr)}
-    </p>
+  const hinweis = (
+    <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
+      {meldung ? hoerbar(meldung, meldungNr) : null}
+    </Ansage>
   );
 
   if (!aufgabe) {

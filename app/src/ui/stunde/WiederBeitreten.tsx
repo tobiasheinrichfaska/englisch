@@ -1,3 +1,4 @@
+import { Ansage } from '../Ansage';
 import { unterRand } from '../../logic/stunde/passung';
 import { FARBE, hauptknopf, knopf } from '../uebungen/stil';
 import { useStunde } from './stunde';
@@ -22,17 +23,12 @@ export function WiederBeitreten({ onScannen }: { onScannen: () => void }) {
         <p style={{ margin: 0, fontSize: 20 }}>
           Dieses iPad war eben „{ausweis.name}“ in der Stunde. Seine Kinder sind auf dem Lehrergerät noch eingetragen.
         </p>
-        {wieder.verbindet ? (
-          <p role="status" style={{ margin: 0, fontSize: 22, fontWeight: 700 }}>
-            Verbinde wieder mit dem Lehrergerät …
-          </p>
-        ) : (
+        {/* One always-mounted region: „Verbinde wieder …“ and the hint replace each other in it. */}
+        <Ansage style={wieder.verbindet ? { margin: 0, fontSize: 22, fontWeight: 700 } : { margin: 0, fontSize: 18, color: FARBE.leise }}>
+          {wieder.verbindet ? 'Verbinde wieder mit dem Lehrergerät …' : [meldung, wieder.hinweis].filter(Boolean).join(' ')}
+        </Ansage>
+        {!wieder.verbindet && (
           <>
-            {(meldung || wieder.hinweis) && (
-              <p role="status" style={{ margin: 0, fontSize: 18, color: FARBE.leise }}>
-                {[meldung, wieder.hinweis].filter(Boolean).join(' ')}
-              </p>
-            )}
             <ol style={{ margin: 0, paddingLeft: 22, fontSize: 18, lineHeight: 1.5 }}>
               <li>Auf dem Lehrergerät „Per QR aufnehmen“ öffnen – läuft gerade eine Übung: „iPad aufnehmen“.</li>
               <li>Hier „Code scannen“ tippen und den Code „{ausweis.name} wieder aufnehmen“ scannen – fertig.</li>

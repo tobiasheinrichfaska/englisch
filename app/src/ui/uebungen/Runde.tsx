@@ -1,3 +1,4 @@
+import { Ansage } from '../Ansage';
 import { KlingtFalsch } from '../meldungen/KlingtFalsch';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -193,10 +194,10 @@ export function Runde({
       </button>
     </div>
   );
-  const hinweis = meldung && (
-    <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
-      {hoerbar(meldung, meldungNr)}
-    </p>
+  const hinweis = (
+    <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
+      {meldung ? hoerbar(meldung, meldungNr) : null}
+    </Ansage>
   );
 
   if (!aktuell) {

@@ -1,9 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { meldungSpeichern } from '../../src/io/meldungen';
 import { MeldungenSeite } from '../../src/ui/meldungen/MeldungenSeite';
 import { Rahmen } from '../../src/ui/navigation/Rahmen';
+import { Ansage } from '../../src/ui/Ansage';
 import { StatusZeile, Textfeld } from '../../src/ui/netz/NetzSeite';
 
 // WCAG 4.1.3: a live region must already be in the page when its text arrives.
@@ -33,5 +35,48 @@ describe('status lines on the network page', () => {
     );
     expect(voll).toMatch(/role="status"[^>]*>Hallo</);
     expect(voll).toContain('Aufgabe');
+  });
+});
+
+// A region that appears together with its message: Ansage keeps it in the page, empty and out of the flow.
+describe('always-mounted live regions (Ansage)', () => {
+  it('is a live region with no room and no text before its text arrives, even when mounted with a text', () => {
+    const html = renderToStaticMarkup(createElement(Ansage, { rolle: 'alert', style: { margin: 0, fontSize: 17 } }, 'Hallo'));
+    expect(html).toMatch(/^<p role="alert" style="position:absolute;width:1px;height:1px;[^"]*"><\/p>$/);
+    expect(html).not.toContain('font-size');
+  });
+  it('the empty StatusZeile is out of the flow (no flex gap while there is nothing to say)', () => {
+    expect(renderToStaticMarkup(createElement(StatusZeile, { text: '' }))).toContain('position:absolute');
+  });
+  /** The message is the content of an `<Ansage>` (not of a role element mounted only together with it). */
+  const inAnsage = (quelle: string, text: string) => {
+    const stelle = quelle.indexOf(text);
+    expect(stelle, text).toBeGreaterThan(-1);
+    const auf = quelle.lastIndexOf('<Ansage', stelle);
+    return auf > -1 && !quelle.slice(auf, stelle).includes('</Ansage>') && !quelle.slice(auf, stelle).includes('role=');
+  };
+  it.each([
+    ['stunde/GemeinsameRunde.tsx', 'Getrennt: ${'],
+    ['netz/NetzSeite.tsx', 'Verbunden mit ${v.name} ✓'],
+    ['netz/NetzSeite.tsx', 'Kamera wird gestartet'],
+    ['netz/NetzSeite.tsx', "'Verbinde …'"],
+    ['netz/NetzSeite.tsx', 'Der Ton läuft in Schleife'],
+    ['netz/NetzSeite.tsx', '!schonDabei && stunde.meldung'],
+    ['netz/NetzSeite.tsx', 'Antwort wird vorbereitet'],
+    ['netz/NetzSeite.tsx', "getrennt && wieder.verbindet ? 'Verbinde wieder"],
+    ['stunde/WiederBeitreten.tsx', "'Verbinde wieder mit dem Lehrergerät …'"],
+    ['stunde/WiederBeitreten.tsx', '[meldung, wieder.hinweis]'],
+    ['uebungen/WortRunde.tsx', 'Richtig! 🎉'],
+    ['uebungen/WortRunde.tsx', "hoerbar('Nicht ganz."],
+    ['uebungen/WortRunde.tsx', 'hoerbar(meldung, meldungNr)'],
+    ['uebungen/MuenzRunde.tsx', 'Richtig! 🎉'],
+    ['uebungen/MuenzRunde.tsx', 'hoerbar(hinweis, hinweisNr)'],
+    ['uebungen/MuenzRunde.tsx', 'hoerbar(meldung, meldungNr)'],
+    ['uebungen/WahlKarte.tsx', 'Alle sprechen den Satz jetzt zusammen nach!'],
+    ['uebungen/Runde.tsx', 'hoerbar(meldung, meldungNr)'],
+    ['uebungen/Teilnehmer.tsx', 'hoerbar(fehler, fehlerNr)'],
+    ['stunde/Fuss.tsx', 'Das Lehrergerät hat nicht geantwortet'],
+  ])('%s: „%s“ is said in an always-mounted region', (datei, text) => {
+    expect(inAnsage(readFileSync(`src/ui/${datei}`, 'utf8'), text)).toBe(true);
   });
 });

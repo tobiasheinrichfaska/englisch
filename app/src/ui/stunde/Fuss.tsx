@@ -1,3 +1,4 @@
+import { Ansage } from '../Ansage';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { anhalten } from '../../io/vorlesen';
 import { ichTue, mitGeraet } from '../../logic/stunde/anzeige';
@@ -178,11 +179,9 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
           {gesendet ? 'Vorgelesen ✓ …' : 'Vorgelesen ✓'}
         </button>
       )}
-      {keineAntwort && !u.vorgelesen && (
-        <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
-          Das Lehrergerät hat nicht geantwortet – bitte noch einmal „Vorgelesen ✓“ tippen.
-        </p>
-      )}
+      <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
+        {keineAntwort && !u.vorgelesen ? 'Das Lehrergerät hat nicht geantwortet – bitte noch einmal „Vorgelesen ✓“ tippen.' : null}
+      </Ansage>
       {darf && (
         <div style={{ display: 'flex', gap: 10, justifyContent: 'space-between' }}>
           <button
