@@ -64,7 +64,7 @@
 
 **Schritte:**
 1. Auf **„Los ▶“** tippen.
-   Danach: Oben links der Knopf „Level 1“ und „1 von 26“, oben rechts „Namen ändern“. Grün „Jetzt liest: **Mia**“. Darunter groß der Satz „It is a hot day. The sun is very hot.“, unter jedem Wort klein, blau und schräg das deutsche Wort („Es ist ein heißer Tag. …“), darunter der Knopf „🔊 Anhören“. Ganz unten „◀ Zurück“ (blass) und „Weiter: Tom ▶“. Es gibt keinen Knopf „Aufdecken“ – hier ist nichts verdeckt.
+   Danach: Oben links der Knopf „Level 1“ und „1 von 26“, oben rechts „Namen ändern“. Groß der Satz „It is a hot day. The sun is very hot.“, unter jedem Wort klein und blau das deutsche Wort („Es ist ein heißer Tag. …“), darunter der Knopf „🔊 Anhören“. Darunter grün „Jetzt liest: **Mia**“, ganz unten „◀ Zurück“ (blass) und „Weiter: Tom ▶“. Es gibt keinen Knopf „Aufdecken“ – hier ist nichts verdeckt.
 2. Auf **„Weiter: Tom ▶“** tippen.
    Danach: „2 von 26“, „Jetzt liest: **Tom**“; der Knopf heißt jetzt „Weiter: Mia ▶“.
 3. Auf **„◀ Zurück“** tippen.
@@ -234,7 +234,7 @@
 3. Auf **„🔊 Anhören“** tippen.
    Danach: Das englische Wort wird gelesen, obwohl das Deutsche noch verdeckt ist.
 4. Auf **„Deutsch?“** tippen.
-   Danach: Das deutsche Wort erscheint (blau, schräg); der Knopf „Aufdecken“ verschwindet.
+   Danach: Das deutsche Wort erscheint (blau); der Knopf „Aufdecken“ verschwindet.
 5. Auf **„Weiter: Tom ▶“** tippen.
    Danach: Eine neue Karte mit „Jetzt übt: **Tom**“; das Deutsche ist wieder verdeckt.
 6. Auf **„Aufdecken“** tippen.
@@ -423,7 +423,7 @@
 1. **Sprechen › Gespräche**, Level 1 öffnen und auf **„Los ▶“** tippen.
    Danach: Statt der Sätze stehen bei A und B je ein großer Knopf **„🔊 A anhören“** und ein Knopf **„Text zeigen“**; oben steht **„📖 Text zeigen“** (der Hörmodus ist aktiv), darunter der Hinweis zum gemeinsamen Nachsprechen.
 2. **„🔊 B anhören“** tippen, alle Kinder sprechen den Satz zusammen nach, dann **„B sagen“**.
-   Danach: Der Satz klingt, die Sprechblase zeigt ihn nach der Wahl.
+   Danach: Der Satz klingt; nach „B sagen“ erscheint noch keine Sprechblase, sie steht erst nach „Weiter“ im Verlauf.
    Dann **„👥 Alle zusammen“** tippen. Danach: Der Satz klingt, darunter steht „Alle sprechen den Satz jetzt zusammen nach!“ – die Kinder sprechen im Chor.
 3. Bei einer Antwort **„Text zeigen“** tippen, dann oben **„📖 Text zeigen“**.
    Danach: Erst dieser Satz, dann alle Sätze stehen da; der obere Knopf heißt jetzt „👂 Nur hören“ und verdeckt sie wieder. **Nicht offensichtlich:** Die Wahl oben bleibt von Schritt zu Schritt erhalten; nur das „Text zeigen“ bei einer einzelnen Antwort gilt für diesen Schritt und ist beim nächsten wieder zurückgesetzt.
