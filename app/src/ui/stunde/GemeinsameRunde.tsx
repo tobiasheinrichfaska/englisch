@@ -1,7 +1,7 @@
 import { Ansage } from '../Ansage';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { anhalten, ortSetzen, vorlesen, vorlesenFehler } from '../../io/vorlesen';
-import { dranZeile, kartenVerborgen, meldungZu } from '../../logic/stunde/anzeige';
+import { dranZeile, ichTue, kartenVerborgen, meldungZu } from '../../logic/stunde/anzeige';
 import { rundenLevel } from '../../logic/stunde/ablauf';
 import { aufgabeName, aufgabeVon, dranBei, geraeteDerAufgabe, istGastgeber, leserBei, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
 import { uebungMitId } from '../../logic/uebungen/menue';
@@ -134,7 +134,12 @@ function Schritt({
           {level.rollen[schritt.rolle]} Was sagst du? Wähle einen Satz und lies ihn vor.
         </span>
       )}
-      {verborgen ? (
+      {verborgen && offen ? (
+        // Nobody has grabbed the card yet: there is no explainer to name (regression: „Rate mit – … erklärt“ above „Ich erkläre!“).
+        <p role="status" style={{ margin: 0, fontSize: 28, fontWeight: 700, ...NAME_UMBRUCH }}>
+          🤫 Wer „{ichTue(level.verb)}“ tippt, sieht die Karte – die anderen raten.
+        </p>
+      ) : verborgen ? (
         <p role="status" style={{ margin: 0, fontSize: 28, fontWeight: 700, ...NAME_UMBRUCH }}>
           🤫 Rate mit – {name} erklärt. Du siehst die Karte nicht.
         </p>

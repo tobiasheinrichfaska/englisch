@@ -544,6 +544,10 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
    Danach: Es klingt nur auf dem Lehrergerät, auf den anderen iPads bleibt es still.
 5. Auf dem Lehrergerät **„Weiter ▶“** tippen.
    Danach: Das nächste Kind erklärt; die Karte ist jetzt auf seinem iPad zu sehen, auf allen anderen verborgen.
+6. Auf dem Lehrergerät „Aufgabe beenden“, dann Erklären noch einmal mit **„Schnappen“** starten. Auf beiden iPads die Seite ansehen, bevor jemand schnappt.
+   Danach: „🤫 Wer „Ich erkläre!“ tippt, sieht die Karte – die anderen raten.“, unten „Noch offen – wer erklärt?“ und „Ich erkläre!“-Knöpfe; **kein** „Rate mit – … erklärt“, keine Karte. Bei der Auswahl auf dem Lehrergerät hieß „Schnappen“: „… ist dran und sieht die Karte“ (nicht „alle sehen den Text“).
+7. Auf iPad 1 **„Ich erkläre! (Mia)“** tippen.
+   Danach: iPad 1 zeigt die Karte, iPad 2 „🤫 Rate mit – Mia erklärt. Du siehst die Karte nicht.“
 
 ## MT-82: Doppeltipp auf „Weiter ▶“ blättert nur eine Karte
 
