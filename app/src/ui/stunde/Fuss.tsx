@@ -11,6 +11,7 @@ import { FOKUS_NIE } from '../fokusRettung';
 import { LeserWahl } from './LeserWahl';
 import { useStunde } from './stunde';
 import { ANTWORT_MS, tippHolen, tippMerken as merkeTipp, tippVergessen as vergissTipp } from './fussTipp';
+import { hoerbar } from '../../logic/meldungen/wiederholung';
 
 /** After the state changed (see fussTipp.ts): puts the focus back into the bar when this device's tap lost it (see above). */
 function fokusNachTipp(fuss: HTMLElement, jetzt: FussLage) {
@@ -42,7 +43,7 @@ function fokusNachTipp(fuss: HTMLElement, jetzt: FussLage) {
  * card, and the new „Weiter“ sits where the old one was, so a stamp held in here would not survive the second tap.
  */
 export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: LaufendeUebung; level: RundenLevel; ich: string; schrittFrei: (pruefen: boolean) => boolean }) {
-  const { anfragen, meldung } = useStunde();
+  const { anfragen, meldung, meldungNr } = useStunde();
   const gastgeber = istGastgeber(stand, ich);
   const platz = dranBei(stand, u.karte, u.aufgabe);
   const leser = leserBei(stand, u.karte, u.aufgabe);
@@ -207,7 +208,7 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
       )}
       {meldung && (
         <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
-          {meldung}
+          {hoerbar(meldung, meldungNr)}
         </p>
       )}
     </div>

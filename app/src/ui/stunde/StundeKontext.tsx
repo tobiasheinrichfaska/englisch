@@ -81,7 +81,12 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
   const [start] = useState(() => anfang(Date.now()));
   const [sitzung, setSitzung] = useState<Sitzung | null>(start.sitzung);
   const [verbunden, setVerbunden] = useState<readonly Verbunden[]>(start.verbunden);
-  const [meldung, setMeldung] = useState<string>();
+  const [meldung, setMeldungText] = useState<string>();
+  const [meldungNr, setMeldungNr] = useState(0);
+  const setMeldung = (neu: string | undefined) => {
+    setMeldungText(neu);
+    if (neu !== undefined) setMeldungNr((n) => n + 1);
+  };
   const [ausweis, setAusweis] = useState<Ausweis | undefined>(start.ausweis);
   const sitzungRef = useRef<Sitzung | null>(start.sitzung);
   const ausweisRef = useRef<Ausweis | undefined>(start.ausweis);
@@ -182,6 +187,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
       sitzung: null,
       verbunden: [],
       meldung: undefined,
+      meldungNr: 0,
       ausweis: undefined,
       naechste: 1,
       ansicht: undefined,
@@ -508,8 +514,8 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
   useEffect(() => wieder.beobachten(!ausFragment(window.location.hash)), [wieder]);
 
   const wert = useMemo(
-    () => ({ ...api, sitzung, verbunden, meldung, ausweis, naechste, ansicht, beendenGesperrt }),
-    [api, sitzung, verbunden, meldung, ausweis, naechste, ansicht, beendenGesperrt],
+    () => ({ ...api, sitzung, verbunden, meldung, meldungNr, ausweis, naechste, ansicht, beendenGesperrt }),
+    [api, sitzung, verbunden, meldung, meldungNr, ausweis, naechste, ansicht, beendenGesperrt],
   );
   const wiederWert = useMemo(
     (): WiederApi => ({

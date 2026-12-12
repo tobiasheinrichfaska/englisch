@@ -29,6 +29,7 @@ import { WahlKarte } from './WahlKarte';
 import { useFokusBei, useNachObenBei } from './fokus';
 import { useSchrittSperre } from './entprellen';
 import { FARBE, NAME_UMBRUCH, NUR_VORLESEN, hauptknopf, klein, knopf, kopfknopf } from './stil';
+import { hoerbar } from '../../logic/meldungen/wiederholung';
 
 function meldungZu(ergebnis: VorlesErgebnis, text: string): string | undefined {
   if (ergebnis === 'mp3') return undefined;
@@ -131,7 +132,12 @@ export function Runde({
   const [hoeren, setHoeren] = useState(true); // listening mode of the conversation, kept from step to step
   const [wahlen, setWahlen] = useState<readonly number[]>([]);
   const [staende, setStaende] = useState<ReadonlyMap<number, KartenStand>>(new Map());
-  const [meldung, setMeldung] = useState<string | undefined>(vorlesenFehler());
+  const [meldung, setMeldungText] = useState<string | undefined>(vorlesenFehler());
+  const [meldungNr, setMeldungNr] = useState(0);
+  const setMeldung = (neu: string | undefined) => {
+    setMeldungText(neu);
+    if (neu !== undefined) setMeldungNr((n) => n + 1);
+  };
   const schritte = useMemo(() => rundenSchritte(level, seed, wahlen), [level, seed, wahlen]);
   // A conversation grows downwards: every step brings the line with who is on turn and the buttons below it into sight
   // (other cards are scrolled back to the top at every step: the position of the previous card must not carry over).
@@ -189,7 +195,7 @@ export function Runde({
   );
   const hinweis = meldung && (
     <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
-      {meldung}
+      {hoerbar(meldung, meldungNr)}
     </p>
   );
 
