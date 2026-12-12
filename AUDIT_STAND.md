@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-12, after round 53)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-12, after round 54)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -81,10 +81,18 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     file ended `build.py` in a traceback that named no file, now a `DatenFehler` with `FEHLER <datei>: … Zeile/Spalte`
     (a BOM is accepted). Found while fixing: #208 the browser check for the wrong-number focus in Münzrunde depended on
     luck (it failed in about 1 of 730 runs and aborted the run); it now tries up to 20 times and has no stray „Zurück“.
+  - Round 54: findings in Stunde/Netz, Daten and Übungen/UI; Ton/Shell and Build/Doku were clean (the full Chromium
+    `pruefen` run passed in Build/Doku). #210 four stories said „X goes red.“ where the text must read „is red“
+    (MP3s regenerated), and `build.py` now rejects a story and a conversation with the same name; #211 long names and
+    wide selects overflowed at 320 px: root `overflow-wrap: break-word` (`main.tsx`), `NAME_UMBRUCH` on the
+    SchreibRunde chip and the „Fertig ✓ – weiter“ button, the selects in `ui/stunde` use the style `AUSWAHL`
+    (`maxWidth` 100%, `minWidth` 0, `contain: paint`, because WebKit counts a select's widest option into the scroll
+    width of its ancestors), the Fuss reader line has `NAME_UMBRUCH` and its button row wraps, new browser check
+    `langeNamen`; #212 `RAD_FREIRAUM` padding so that „Weiter“ is never under the wheel.
   - No finding: round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
-- The clean-round counter is **0** after round 53: round 51 was clean, rounds 52 and 53 had findings. Goal: two
+- The clean-round counter is **0** after round 54: round 51 was clean, rounds 52 to 54 had findings. Goal: two
   consecutive clean whole-project rounds.
 
 ## Known and left (judgement calls, do not report again)
@@ -100,7 +108,7 @@ iPad is told "entfernt" only until the teacher device reloads (documented in CLA
 mutations in `muenzen.ts` (~l.50, ~l.82) and `Array.isArray` in `verbindungLesen`; two equivalent mutations in
 `modem.ts` (`len > MAX_BYTES` removed, `len < 1` removed); a page swipe away from a running round in the other
 exercises (e.g. Plus card 4 of 10) restarts it on return (only the Schreiben draft is guarded, round 40);
-`Fuss.tsx` "Jetzt <verb>: <name>" in the shared lesson is not tested for long names at 320 px; Schreiben
+Schreiben
 "Geschichte beenden" on an empty story shows "Unsere Geschichte 🎉" with no content (minor); the invitation
 text "Einladung für das 100. iPad" after 99 iPads; a name collision after truncation can read
 "Mia (iPad 2 (iPad 3)"; pointer: right-click or Ctrl-click on the wheel without an `e.button` check
@@ -153,4 +161,6 @@ into the card padding, and a 72 px price is 1 px past the edge; in round 52 not 
   (Chromium on Windows, WebKit on Linux). A cancelled WebKit job: re-run once, or merge `origin/test` into the
   branch.
 - Fixers must also run `npm --prefix app run typecheck` (exactOptionalPropertyTypes); `npm test` does not type-check.
-- Commits and PRs are made on a branch from `test`; commit messages and code comments are English.
+- Commits and PRs are made on a branch from `test`; commit messages and code comments are English; in round 54 not counted: MT-30/31 describe a QR of 49×49 modules, but a
+`*.local` address gives 53×53; a stale scan error stays visible for under 1 s; the host button „Verbinden“ does
+nothing, silently, without an invitation; dragging a coin at 568x320 is awkward (tapping works).
