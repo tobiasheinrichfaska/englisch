@@ -26,6 +26,7 @@ import {
   sprecher,
   waehlen,
   wortZustand,
+  zeilenName,
   zeilenText,
   zufall,
 } from '../../../src/logic/uebungen/runde';
@@ -405,6 +406,27 @@ describe('Level und Geschichten mit Wahl', () => {
     expect(levelLesen(null, 'plus', 7)).toBe(0);
     expect(levelMerken({ minus: 1, kaputt: 'x' }, 'plus', 2)).toEqual({ minus: 1, plus: 2 });
     expect(levelMerken(undefined, 'plus', 0)).toEqual({ plus: 0 });
+  });
+
+  it('names each row of an explain card for a screen reader: the word, then the sentences 1…N', () => {
+    // Regression: the word row was „Satz 1“, the sentences „So kannst du es erklären“, „Satz 3“, „Satz 4“…
+    const level = uebung('erklaeren').level[0];
+    const karte = level?.art === 'karten' ? level.karten[0] : undefined;
+    if (!karte) throw new Error('keine Karte');
+    const namen = karte.zeilen.map((_, z) => zeilenName(karte, z));
+    expect(namen).toEqual(['Das Wort', ...karte.zeilen.slice(1).map((_, i) => `Satz ${i + 1}`)]);
+    expect(karte.zeilen[1]?.label).toBe('So kannst du es erklären');
+    expect(namen.length).toBeGreaterThan(2);
+    const helfer = uebung('erklaeren').level[2];
+    const mitHilfen = helfer?.art === 'karten' ? helfer.karten[0] : undefined;
+    if (!mitHilfen) throw new Error('keine Karte');
+    expect(mitHilfen.zeilen.map((_, z) => zeilenName(mitHilfen, z))).toEqual(['Das Wort', 'Hilfswörter']);
+  });
+
+  it('numbers „Satz N“ only among the rows without a name or label', () => {
+    const zeile = (label?: string) => ({ tokens: [], ...(label ? { label } : {}) });
+    const karte = { zeilen: [zeile(), zeile('Vorher'), zeile(), zeile()] };
+    expect(karte.zeilen.map((_, z) => zeilenName(karte, z))).toEqual(['Satz 1', 'Vorher', 'Satz 2', 'Satz 3']);
   });
 
   it('the real Tabu climbs from whole sentences to all words forbidden (red)', () => {

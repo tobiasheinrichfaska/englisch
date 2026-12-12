@@ -12,6 +12,7 @@ import {
   sprecher,
   nachWahl,
   wortZustand,
+  zeilenName,
   zeilenText,
   zufall,
   type KartenStand,
@@ -66,7 +67,7 @@ export function KartenAnsicht({
           // Rows of one card each get a named group: five „Anhören“ buttons are one choice per row, not five of the same.
           <div
             key={z}
-            {...(mehrereZeilen ? { role: 'group', 'aria-label': zeile.label ?? `Satz ${z + 1}` } : {})}
+            {...(mehrereZeilen ? { role: 'group', 'aria-label': zeilenName(karte, z) } : {})}
             style={{ display: 'flex', flexDirection: 'column', gap: 8 }}
           >
             {zeile.label && (

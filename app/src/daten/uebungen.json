@@ -110090,7 +110090,8 @@
             }
            ],
            "sprechen": "elephant",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -110116,7 +110117,8 @@
             }
            ],
            "sprechen": "It is an animal.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -110141,7 +110143,8 @@
              "wort": "big"
             }
            ],
-           "sprechen": "It is very big."
+           "sprechen": "It is very big.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -110161,7 +110164,8 @@
              "wort": "grey"
             }
            ],
-           "sprechen": "It is grey."
+           "sprechen": "It is grey.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -110191,7 +110195,8 @@
              "wort": "nose"
             }
            ],
-           "sprechen": "It has a long nose."
+           "sprechen": "It has a long nose.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -110207,7 +110212,8 @@
             }
            ],
            "sprechen": "giraffe",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -110238,7 +110244,8 @@
             }
            ],
            "sprechen": "It is a big animal.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -110263,7 +110270,8 @@
              "wort": "Africa"
             }
            ],
-           "sprechen": "It lives in Africa."
+           "sprechen": "It lives in Africa.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -110293,7 +110301,8 @@
              "wort": "brown"
             }
            ],
-           "sprechen": "It is yellow and brown."
+           "sprechen": "It is yellow and brown.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -110328,7 +110337,8 @@
              "wort": "neck"
             }
            ],
-           "sprechen": "It has a very long neck."
+           "sprechen": "It has a very long neck.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -110344,7 +110354,8 @@
             }
            ],
            "sprechen": "monkey",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -110375,7 +110386,8 @@
             }
            ],
            "sprechen": "It is a small animal.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -110405,7 +110417,8 @@
              "wort": "funny"
             }
            ],
-           "sprechen": "It is brown and funny."
+           "sprechen": "It is brown and funny.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -110440,7 +110453,8 @@
              "wort": "tree"
             }
            ],
-           "sprechen": "It can climb up a tree."
+           "sprechen": "It can climb up a tree.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -110460,7 +110474,8 @@
              "wort": "bananas"
             }
            ],
-           "sprechen": "It likes bananas."
+           "sprechen": "It likes bananas.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -110476,7 +110491,8 @@
             }
            ],
            "sprechen": "lion",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -110507,7 +110523,8 @@
             }
            ],
            "sprechen": "It is a wild animal.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -110537,7 +110554,8 @@
              "wort": "yellow"
             }
            ],
-           "sprechen": "It is big and yellow."
+           "sprechen": "It is big and yellow.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -110557,7 +110575,8 @@
              "wort": "meat"
             }
            ],
-           "sprechen": "It eats meat."
+           "sprechen": "It eats meat.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -110597,7 +110616,8 @@
              "wort": "animals"
             }
            ],
-           "sprechen": "It is the king of the animals."
+           "sprechen": "It is the king of the animals.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -110613,7 +110633,8 @@
             }
            ],
            "sprechen": "penguin",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -110639,7 +110660,8 @@
             }
            ],
            "sprechen": "It is a bird.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -110659,7 +110681,8 @@
              "wort": "swim"
             }
            ],
-           "sprechen": "It can swim."
+           "sprechen": "It can swim.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -110689,7 +110712,8 @@
              "wort": "white"
             }
            ],
-           "sprechen": "It is black and white."
+           "sprechen": "It is black and white.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -110719,7 +110743,8 @@
              "wort": "ice"
             }
            ],
-           "sprechen": "It lives on the ice."
+           "sprechen": "It lives on the ice.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -110735,7 +110760,8 @@
             }
            ],
            "sprechen": "kangaroo",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -110766,7 +110792,8 @@
             }
            ],
            "sprechen": "It is a brown animal.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -110786,7 +110813,8 @@
              "wort": "grass"
             }
            ],
-           "sprechen": "It eats grass."
+           "sprechen": "It eats grass.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -110816,7 +110844,8 @@
              "wort": "high"
             }
            ],
-           "sprechen": "It can jump very high."
+           "sprechen": "It can jump very high.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -110841,7 +110870,8 @@
              "wort": "Australia"
             }
            ],
-           "sprechen": "It lives in Australia."
+           "sprechen": "It lives in Australia.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -110857,7 +110887,8 @@
             }
            ],
            "sprechen": "banana",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -110883,7 +110914,8 @@
             }
            ],
            "sprechen": "You can eat it.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -110903,7 +110935,8 @@
              "wort": "sweet"
             }
            ],
-           "sprechen": "It is sweet."
+           "sprechen": "It is sweet.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -110933,7 +110966,8 @@
              "wort": "yellow"
             }
            ],
-           "sprechen": "It is long and yellow."
+           "sprechen": "It is long and yellow.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -110953,7 +110987,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "Monkeys like it."
+           "sprechen": "Monkeys like it.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -110969,7 +111004,8 @@
             }
            ],
            "sprechen": "apple",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -110995,7 +111031,8 @@
             }
            ],
            "sprechen": "It is a fruit.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -111025,7 +111062,8 @@
              "wort": "round"
             }
            ],
-           "sprechen": "It is small and round."
+           "sprechen": "It is small and round.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -111055,7 +111093,8 @@
              "wort": "tree"
             }
            ],
-           "sprechen": "It comes from a tree."
+           "sprechen": "It comes from a tree.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -111085,7 +111124,8 @@
              "wort": "green"
             }
            ],
-           "sprechen": "It is red or green."
+           "sprechen": "It is red or green.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -111101,7 +111141,8 @@
             }
            ],
            "sprechen": "ice cream",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -111132,7 +111173,8 @@
             }
            ],
            "sprechen": "It is sweet and yummy.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -111162,7 +111204,8 @@
              "wort": "summer"
             }
            ],
-           "sprechen": "You eat it in summer."
+           "sprechen": "You eat it in summer.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -111187,7 +111230,8 @@
              "wort": "cold"
             }
            ],
-           "sprechen": "It is very cold."
+           "sprechen": "It is very cold.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -111222,7 +111266,8 @@
              "wort": "vanilla"
             }
            ],
-           "sprechen": "It can be chocolate or vanilla."
+           "sprechen": "It can be chocolate or vanilla.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -111238,7 +111283,8 @@
             }
            ],
            "sprechen": "sun",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -111269,7 +111315,8 @@
             }
            ],
            "sprechen": "It is big and round.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -111289,7 +111336,8 @@
              "wort": "yellow"
             }
            ],
-           "sprechen": "It is yellow."
+           "sprechen": "It is yellow.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -111314,7 +111362,8 @@
              "wort": "hot"
             }
            ],
-           "sprechen": "It is very hot."
+           "sprechen": "It is very hot.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -111349,7 +111398,8 @@
              "wort": "sky"
             }
            ],
-           "sprechen": "It is up in the sky."
+           "sprechen": "It is up in the sky.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -111365,7 +111415,8 @@
             }
            ],
            "sprechen": "water",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -111391,7 +111442,8 @@
             }
            ],
            "sprechen": "You can drink it.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -111421,7 +111473,8 @@
              "wort": "sea"
             }
            ],
-           "sprechen": "It is in the sea."
+           "sprechen": "It is in the sea.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -111451,7 +111504,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "You can swim in it."
+           "sprechen": "You can swim in it.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -111471,7 +111525,8 @@
              "wort": "wet"
             }
            ],
-           "sprechen": "It is wet."
+           "sprechen": "It is wet.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -111487,7 +111542,8 @@
             }
            ],
            "sprechen": "zoo",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -111518,7 +111574,8 @@
             }
            ],
            "sprechen": "It is a big park.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -111553,7 +111610,8 @@
              "wort": "family"
             }
            ],
-           "sprechen": "You go there with your family."
+           "sprechen": "You go there with your family.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -111583,7 +111641,8 @@
              "wort": "there"
             }
            ],
-           "sprechen": "You see many animals there."
+           "sprechen": "You see many animals there.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -111618,7 +111677,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "Lions and monkeys live in it."
+           "sprechen": "Lions and monkeys live in it.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -111634,7 +111694,8 @@
             }
            ],
            "sprechen": "dog",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -111660,7 +111721,8 @@
             }
            ],
            "sprechen": "It has four legs.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -111685,7 +111747,8 @@
              "wort": "pet"
             }
            ],
-           "sprechen": "It is a pet."
+           "sprechen": "It is a pet.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -111705,7 +111768,8 @@
              "wort": "bones"
             }
            ],
-           "sprechen": "It likes bones."
+           "sprechen": "It likes bones.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -111725,7 +111789,8 @@
              "wort": "woof"
             }
            ],
-           "sprechen": "It says woof!"
+           "sprechen": "It says woof!",
+           "name": "Satz 4"
           }
          ]
         },
@@ -111741,7 +111806,8 @@
             }
            ],
            "sprechen": "cat",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -111772,7 +111838,8 @@
             }
            ],
            "sprechen": "It is small and soft.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -111797,7 +111864,8 @@
              "wort": "pet"
             }
            ],
-           "sprechen": "It is a pet."
+           "sprechen": "It is a pet.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -111817,7 +111885,8 @@
              "wort": "milk"
             }
            ],
-           "sprechen": "It likes milk."
+           "sprechen": "It likes milk.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -111847,7 +111916,8 @@
              "wort": "mouse"
             }
            ],
-           "sprechen": "It can catch a mouse."
+           "sprechen": "It can catch a mouse.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -111863,7 +111933,8 @@
             }
            ],
            "sprechen": "horse",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -111894,7 +111965,8 @@
             }
            ],
            "sprechen": "It is big and brown.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -111924,7 +111996,8 @@
              "wort": "farm"
             }
            ],
-           "sprechen": "It lives on a farm."
+           "sprechen": "It lives on a farm.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -111954,7 +112027,8 @@
              "wort": "fast"
             }
            ],
-           "sprechen": "It can run very fast."
+           "sprechen": "It can run very fast.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -111979,7 +112053,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "You can ride it."
+           "sprechen": "You can ride it.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -111995,7 +112070,8 @@
             }
            ],
            "sprechen": "football",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -112021,7 +112097,8 @@
             }
            ],
            "sprechen": "It is a sport.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -112056,7 +112133,8 @@
              "wort": "ball"
             }
            ],
-           "sprechen": "You play it with a ball."
+           "sprechen": "You play it with a ball.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -112086,7 +112164,8 @@
              "wort": "players"
             }
            ],
-           "sprechen": "A team has eleven players."
+           "sprechen": "A team has eleven players.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -112111,7 +112190,8 @@
              "wort": "ball"
             }
            ],
-           "sprechen": "You kick the ball."
+           "sprechen": "You kick the ball.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -112127,7 +112207,8 @@
             }
            ],
            "sprechen": "pizza",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -112148,7 +112229,8 @@
             }
            ],
            "sprechen": "It is food.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -112178,7 +112260,8 @@
              "wort": "hot"
             }
            ],
-           "sprechen": "It is round and hot."
+           "sprechen": "It is round and hot.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -112208,7 +112291,8 @@
              "wort": "tomatoes"
             }
            ],
-           "sprechen": "It has cheese and tomatoes."
+           "sprechen": "It has cheese and tomatoes.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -112233,7 +112317,8 @@
              "wort": "Italy"
             }
            ],
-           "sprechen": "It comes from Italy."
+           "sprechen": "It comes from Italy.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -112249,7 +112334,8 @@
             }
            ],
            "sprechen": "school",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -112280,7 +112366,8 @@
             }
            ],
            "sprechen": "It is a big house.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -112300,7 +112387,8 @@
              "wort": "there"
             }
            ],
-           "sprechen": "Children go there."
+           "sprechen": "Children go there.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -112325,7 +112413,8 @@
              "wort": "there"
             }
            ],
-           "sprechen": "You learn English there."
+           "sprechen": "You learn English there.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -112345,7 +112434,8 @@
              "wort": "there"
             }
            ],
-           "sprechen": "Teachers work there."
+           "sprechen": "Teachers work there.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -112361,7 +112451,8 @@
             }
            ],
            "sprechen": "teacher",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -112387,7 +112478,8 @@
             }
            ],
            "sprechen": "It is a job.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -112422,7 +112514,8 @@
              "wort": "school"
             }
            ],
-           "sprechen": "This person works at a school."
+           "sprechen": "This person works at a school.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -112457,7 +112550,8 @@
              "wort": "board"
             }
            ],
-           "sprechen": "This person writes on the board."
+           "sprechen": "This person writes on the board.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -112487,7 +112581,8 @@
              "wort": "homework"
             }
            ],
-           "sprechen": "This person gives you homework."
+           "sprechen": "This person gives you homework.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -112503,7 +112598,8 @@
             }
            ],
            "sprechen": "book",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -112534,7 +112630,8 @@
             }
            ],
            "sprechen": "It is in your bag.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -112559,7 +112656,8 @@
              "wort": "pages"
             }
            ],
-           "sprechen": "It has many pages."
+           "sprechen": "It has many pages.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -112589,7 +112687,8 @@
              "wort": "paper"
             }
            ],
-           "sprechen": "It is made of paper."
+           "sprechen": "It is made of paper.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -112614,7 +112713,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "You can read it."
+           "sprechen": "You can read it.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -112630,7 +112730,8 @@
             }
            ],
            "sprechen": "bed",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -112661,7 +112762,8 @@
             }
            ],
            "sprechen": "It is in your room.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -112691,7 +112793,8 @@
              "wort": "soft"
             }
            ],
-           "sprechen": "It is big and soft."
+           "sprechen": "It is big and soft.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -112716,7 +112819,8 @@
              "wort": "pillow"
             }
            ],
-           "sprechen": "It has a pillow."
+           "sprechen": "It has a pillow.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -112741,7 +112845,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "You sleep in it."
+           "sprechen": "You sleep in it.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -112757,7 +112862,8 @@
             }
            ],
            "sprechen": "bike",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -112783,7 +112889,8 @@
             }
            ],
            "sprechen": "Many children have one.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -112808,7 +112915,8 @@
              "wort": "wheels"
             }
            ],
-           "sprechen": "It has two wheels."
+           "sprechen": "It has two wheels.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -112833,7 +112941,8 @@
              "wort": "bell"
             }
            ],
-           "sprechen": "It has a bell."
+           "sprechen": "It has a bell.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -112858,7 +112967,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "You can ride it."
+           "sprechen": "You can ride it.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -112874,7 +112984,8 @@
             }
            ],
            "sprechen": "birthday",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -112905,7 +113016,8 @@
             }
            ],
            "sprechen": "It is a good day.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -112930,7 +113042,8 @@
              "wort": "party"
             }
            ],
-           "sprechen": "You have a party."
+           "sprechen": "You have a party.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -112950,7 +113063,8 @@
              "wort": "presents"
             }
            ],
-           "sprechen": "You get presents."
+           "sprechen": "You get presents.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -112980,7 +113094,8 @@
              "wort": "older"
             }
            ],
-           "sprechen": "You are one year older."
+           "sprechen": "You are one year older.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -112996,7 +113111,8 @@
             }
            ],
            "sprechen": "rain",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -113017,7 +113133,8 @@
             }
            ],
            "sprechen": "It is water.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -113047,7 +113164,8 @@
              "wort": "sky"
             }
            ],
-           "sprechen": "It comes from the sky."
+           "sprechen": "It comes from the sky.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -113072,7 +113190,8 @@
              "wort": "wet"
             }
            ],
-           "sprechen": "It makes you wet."
+           "sprechen": "It makes you wet.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -113097,7 +113216,8 @@
              "wort": "umbrella"
             }
            ],
-           "sprechen": "You need an umbrella."
+           "sprechen": "You need an umbrella.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -113113,7 +113233,8 @@
             }
            ],
            "sprechen": "rabbit",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -113144,7 +113265,8 @@
             }
            ],
            "sprechen": "It is a small pet.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -113169,7 +113291,8 @@
              "wort": "ears"
             }
            ],
-           "sprechen": "It has long ears."
+           "sprechen": "It has long ears.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -113199,7 +113322,8 @@
              "wort": "white"
             }
            ],
-           "sprechen": "It is soft and white."
+           "sprechen": "It is soft and white.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -113219,7 +113343,8 @@
              "wort": "carrots"
             }
            ],
-           "sprechen": "It likes carrots."
+           "sprechen": "It likes carrots.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -113235,7 +113360,8 @@
             }
            ],
            "sprechen": "chicken",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -113261,7 +113387,8 @@
             }
            ],
            "sprechen": "It is a bird.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -113291,7 +113418,8 @@
              "wort": "farm"
             }
            ],
-           "sprechen": "It lives on a farm."
+           "sprechen": "It lives on a farm.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -113311,7 +113439,8 @@
              "wort": "eggs"
             }
            ],
-           "sprechen": "It lays eggs."
+           "sprechen": "It lays eggs.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -113331,7 +113460,8 @@
              "wort": "cluck"
             }
            ],
-           "sprechen": "It says cluck!"
+           "sprechen": "It says cluck!",
+           "name": "Satz 4"
           }
          ]
         },
@@ -113347,7 +113477,8 @@
             }
            ],
            "sprechen": "bus",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -113378,7 +113509,8 @@
             }
            ],
            "sprechen": "It is big and long.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -113403,7 +113535,8 @@
              "wort": "seats"
             }
            ],
-           "sprechen": "It has many seats."
+           "sprechen": "It has many seats.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -113433,7 +113566,8 @@
              "wort": "school"
             }
            ],
-           "sprechen": "It takes children to school."
+           "sprechen": "It takes children to school.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -113458,7 +113592,8 @@
              "wort": "ticket"
             }
            ],
-           "sprechen": "You need a ticket."
+           "sprechen": "You need a ticket.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -113474,7 +113609,8 @@
             }
            ],
            "sprechen": "car",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -113500,7 +113636,8 @@
             }
            ],
            "sprechen": "It has four wheels.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -113525,7 +113662,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "You sit in it."
+           "sprechen": "You sit in it.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -113555,7 +113693,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "Your dad can drive it."
+           "sprechen": "Your dad can drive it.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -113585,7 +113724,8 @@
              "wort": "garage"
             }
            ],
-           "sprechen": "It is in the garage."
+           "sprechen": "It is in the garage.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -113601,7 +113741,8 @@
             }
            ],
            "sprechen": "train",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -113627,7 +113768,8 @@
             }
            ],
            "sprechen": "It is very long.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -113657,7 +113799,8 @@
              "wort": "station"
             }
            ],
-           "sprechen": "It is at the station."
+           "sprechen": "It is at the station.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -113682,7 +113825,8 @@
              "wort": "rails"
             }
            ],
-           "sprechen": "It goes on rails."
+           "sprechen": "It goes on rails.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -113702,7 +113846,8 @@
              "wort": "choo choo"
             }
            ],
-           "sprechen": "It says choo choo!"
+           "sprechen": "It says choo choo!",
+           "name": "Satz 4"
           }
          ]
         },
@@ -113718,7 +113863,8 @@
             }
            ],
            "sprechen": "phone",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -113749,7 +113895,8 @@
             }
            ],
            "sprechen": "It is small and flat.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -113774,7 +113921,8 @@
              "wort": "camera"
             }
            ],
-           "sprechen": "It has a camera."
+           "sprechen": "It has a camera.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -113804,7 +113952,8 @@
              "wort": "friends"
             }
            ],
-           "sprechen": "You can call your friends."
+           "sprechen": "You can call your friends.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -113839,7 +113988,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "You can play games on it."
+           "sprechen": "You can play games on it.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -113855,7 +114005,8 @@
             }
            ],
            "sprechen": "chair",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -113881,7 +114032,8 @@
             }
            ],
            "sprechen": "You sit on it.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -113906,7 +114058,8 @@
              "wort": "legs"
             }
            ],
-           "sprechen": "It has four legs."
+           "sprechen": "It has four legs.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -113936,7 +114089,8 @@
              "wort": "table"
             }
            ],
-           "sprechen": "It is at the table."
+           "sprechen": "It is at the table.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -113966,7 +114120,8 @@
              "wort": "kitchen"
             }
            ],
-           "sprechen": "It is in the kitchen."
+           "sprechen": "It is in the kitchen.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -113982,7 +114137,8 @@
             }
            ],
            "sprechen": "tree",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -114013,7 +114169,8 @@
             }
            ],
            "sprechen": "It is big and green.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -114038,7 +114195,8 @@
              "wort": "leaves"
             }
            ],
-           "sprechen": "It has many leaves."
+           "sprechen": "It has many leaves.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -114068,7 +114226,8 @@
              "wort": "forest"
             }
            ],
-           "sprechen": "It is in the forest."
+           "sprechen": "It is in the forest.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -114093,7 +114252,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "Apples grow on it."
+           "sprechen": "Apples grow on it.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -114109,7 +114269,8 @@
             }
            ],
            "sprechen": "snow",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -114140,7 +114301,8 @@
             }
            ],
            "sprechen": "It is white and cold.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -114165,7 +114327,8 @@
              "wort": "winter"
             }
            ],
-           "sprechen": "It comes in winter."
+           "sprechen": "It comes in winter.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -114195,7 +114358,8 @@
              "wort": "sky"
             }
            ],
-           "sprechen": "It falls from the sky."
+           "sprechen": "It falls from the sky.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -114220,7 +114384,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "Children play in it."
+           "sprechen": "Children play in it.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -114236,7 +114401,8 @@
             }
            ],
            "sprechen": "moon",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -114267,7 +114433,8 @@
             }
            ],
            "sprechen": "It is in the sky.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -114292,7 +114459,8 @@
              "wort": "at night"
             }
            ],
-           "sprechen": "You see it at night."
+           "sprechen": "You see it at night.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -114322,7 +114490,8 @@
              "wort": "round"
             }
            ],
-           "sprechen": "It is white and round."
+           "sprechen": "It is white and round.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -114352,7 +114521,8 @@
              "wort": "sun"
             }
            ],
-           "sprechen": "It is not the sun."
+           "sprechen": "It is not the sun.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -114368,7 +114538,8 @@
             }
            ],
            "sprechen": "cake",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -114399,7 +114570,8 @@
             }
            ],
            "sprechen": "It is sweet and yummy.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -114434,7 +114606,8 @@
              "wort": "birthday"
             }
            ],
-           "sprechen": "You eat it on your birthday."
+           "sprechen": "You eat it on your birthday.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -114454,7 +114627,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "Grandma makes it."
+           "sprechen": "Grandma makes it.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -114484,7 +114658,8 @@
              "wort": "eggs"
             }
            ],
-           "sprechen": "It has sugar and eggs."
+           "sprechen": "It has sugar and eggs.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -114500,7 +114675,8 @@
             }
            ],
            "sprechen": "chocolate",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -114531,7 +114707,8 @@
             }
            ],
            "sprechen": "It is brown and sweet.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -114556,7 +114733,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "Many children like it."
+           "sprechen": "Many children like it.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -114586,7 +114764,8 @@
              "wort": "Easter"
             }
            ],
-           "sprechen": "You get it at Easter."
+           "sprechen": "You get it at Easter.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -114621,7 +114800,8 @@
              "wort": "teeth"
             }
            ],
-           "sprechen": "It is bad for your teeth."
+           "sprechen": "It is bad for your teeth.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -114637,7 +114817,8 @@
             }
            ],
            "sprechen": "egg",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -114668,7 +114849,8 @@
             }
            ],
            "sprechen": "It comes from a chicken.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -114698,7 +114880,8 @@
              "wort": "brown"
             }
            ],
-           "sprechen": "It is white or brown."
+           "sprechen": "It is white or brown.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -114728,7 +114911,8 @@
              "wort": "breakfast"
             }
            ],
-           "sprechen": "You eat it for breakfast."
+           "sprechen": "You eat it for breakfast.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -114758,7 +114942,8 @@
              "wort": "Easter"
             }
            ],
-           "sprechen": "You paint it at Easter."
+           "sprechen": "You paint it at Easter.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -114774,7 +114959,8 @@
             }
            ],
            "sprechen": "bread",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -114805,7 +114991,8 @@
             }
            ],
            "sprechen": "It is brown or white.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -114835,7 +115022,8 @@
              "wort": "butter"
             }
            ],
-           "sprechen": "You eat it with butter."
+           "sprechen": "You eat it with butter.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -114870,7 +115058,8 @@
              "wort": "bakery"
             }
            ],
-           "sprechen": "You buy it at the bakery."
+           "sprechen": "You buy it at the bakery.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -114900,7 +115089,8 @@
              "wort": "sandwich"
             }
            ],
-           "sprechen": "It is in a sandwich."
+           "sprechen": "It is in a sandwich.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -114916,7 +115106,8 @@
             }
            ],
            "sprechen": "doctor",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -114942,7 +115133,8 @@
             }
            ],
            "sprechen": "It is a job.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -114977,7 +115169,8 @@
              "wort": "hospital"
             }
            ],
-           "sprechen": "This person works in a hospital."
+           "sprechen": "This person works in a hospital.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -115022,7 +115215,8 @@
              "wort": "ill"
             }
            ],
-           "sprechen": "This person helps you when you are ill."
+           "sprechen": "This person helps you when you are ill.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -115057,7 +115251,8 @@
              "wort": "coat"
             }
            ],
-           "sprechen": "This person wears a white coat."
+           "sprechen": "This person wears a white coat.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -115073,7 +115268,8 @@
             }
            ],
            "sprechen": "Christmas",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -115099,7 +115295,8 @@
             }
            ],
            "sprechen": "It is in December.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -115139,7 +115336,8 @@
              "wort": "living room"
             }
            ],
-           "sprechen": "You have a tree in the living room."
+           "sprechen": "You have a tree in the living room.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -115159,7 +115357,8 @@
              "wort": "presents"
             }
            ],
-           "sprechen": "You get presents."
+           "sprechen": "You get presents.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -115194,7 +115393,8 @@
              "wort": "family"
             }
            ],
-           "sprechen": "You sing songs with your family."
+           "sprechen": "You sing songs with your family.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -115210,7 +115410,8 @@
             }
            ],
            "sprechen": "music",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -115246,7 +115447,8 @@
             }
            ],
            "sprechen": "You hear it with your ears.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -115281,7 +115483,8 @@
              "wort": "quiet"
             }
            ],
-           "sprechen": "It can be loud or quiet."
+           "sprechen": "It can be loud or quiet.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -115321,7 +115524,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "You can sing or dance to it."
+           "sprechen": "You can sing or dance to it.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -115346,7 +115550,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "A band makes it."
+           "sprechen": "A band makes it.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -115362,7 +115567,8 @@
             }
            ],
            "sprechen": "bird",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -115388,7 +115594,8 @@
             }
            ],
            "sprechen": "It has two wings.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -115423,7 +115630,8 @@
              "wort": "sky"
             }
            ],
-           "sprechen": "It can fly in the sky."
+           "sprechen": "It can fly in the sky.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -115453,7 +115661,8 @@
              "wort": "nest"
             }
            ],
-           "sprechen": "It lives in a nest."
+           "sprechen": "It lives in a nest.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -115473,7 +115682,8 @@
              "wort": "in the morning"
             }
            ],
-           "sprechen": "It sings in the morning."
+           "sprechen": "It sings in the morning.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -115489,7 +115699,8 @@
             }
            ],
            "sprechen": "siren",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -115520,7 +115731,8 @@
             }
            ],
            "sprechen": "It makes a loud sound.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -115550,7 +115762,8 @@
              "wort": "light"
             }
            ],
-           "sprechen": "It has a flashing light."
+           "sprechen": "It has a flashing light.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -115595,7 +115808,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "Police cars and fire engines can use it."
+           "sprechen": "Police cars and fire engines can use it.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -115640,7 +115854,8 @@
              "wort": "emergency"
             }
            ],
-           "sprechen": "You hear it when there is an emergency."
+           "sprechen": "You hear it when there is an emergency.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -115656,7 +115871,8 @@
             }
            ],
            "sprechen": "river",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -115697,7 +115913,8 @@
             }
            ],
            "sprechen": "It is long and full of water.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -115727,7 +115944,8 @@
              "wort": "sea"
             }
            ],
-           "sprechen": "It flows into the sea."
+           "sprechen": "It flows into the sea.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -115762,7 +115980,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "You can catch fish in it."
+           "sprechen": "You can catch fish in it.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -115792,7 +116011,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "A bridge goes over it."
+           "sprechen": "A bridge goes over it.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -115808,7 +116028,8 @@
             }
            ],
            "sprechen": "cucumber",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -115844,7 +116065,8 @@
             }
            ],
            "sprechen": "It is a long green vegetable.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -115879,7 +116101,8 @@
              "wort": "salad"
             }
            ],
-           "sprechen": "You eat it in a salad."
+           "sprechen": "You eat it in a salad.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -115919,7 +116142,8 @@
              "wort": "inside"
             }
            ],
-           "sprechen": "It has a lot of water inside."
+           "sprechen": "It has a lot of water inside.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -115954,7 +116178,8 @@
              "wort": "sandwich"
             }
            ],
-           "sprechen": "It is often on a sandwich."
+           "sprechen": "It is often on a sandwich.",
+           "name": "Satz 4"
           }
          ]
         },
@@ -115970,7 +116195,8 @@
             }
            ],
            "sprechen": "orange",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -116001,7 +116227,8 @@
             }
            ],
            "sprechen": "It is a round fruit.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -116031,7 +116258,8 @@
              "wort": "yummy"
             }
            ],
-           "sprechen": "It is sweet and yummy."
+           "sprechen": "It is sweet and yummy.",
+           "name": "Satz 2"
           },
           {
            "tokens": [
@@ -116066,7 +116294,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "You can make juice from it."
+           "sprechen": "You can make juice from it.",
+           "name": "Satz 3"
           },
           {
            "tokens": [
@@ -116111,7 +116340,8 @@
              "wort": "carrot"
             }
            ],
-           "sprechen": "It has the same colour as a carrot."
+           "sprechen": "It has the same colour as a carrot.",
+           "name": "Satz 4"
           }
          ]
         }
@@ -116137,7 +116367,8 @@
             }
            ],
            "sprechen": "elephant",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -116163,7 +116394,8 @@
             }
            ],
            "sprechen": "It is an animal.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -116188,7 +116420,8 @@
              "wort": "big"
             }
            ],
-           "sprechen": "It is very big."
+           "sprechen": "It is very big.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -116260,7 +116493,8 @@
             }
            ],
            "sprechen": "giraffe",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -116291,7 +116525,8 @@
             }
            ],
            "sprechen": "It is a big animal.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -116316,7 +116551,8 @@
              "wort": "Africa"
             }
            ],
-           "sprechen": "It lives in Africa."
+           "sprechen": "It lives in Africa.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -116388,7 +116624,8 @@
             }
            ],
            "sprechen": "monkey",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -116419,7 +116656,8 @@
             }
            ],
            "sprechen": "It is a small animal.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -116449,7 +116687,8 @@
              "wort": "funny"
             }
            ],
-           "sprechen": "It is brown and funny."
+           "sprechen": "It is brown and funny.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -116521,7 +116760,8 @@
             }
            ],
            "sprechen": "lion",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -116552,7 +116792,8 @@
             }
            ],
            "sprechen": "It is a wild animal.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -116582,7 +116823,8 @@
              "wort": "yellow"
             }
            ],
-           "sprechen": "It is big and yellow."
+           "sprechen": "It is big and yellow.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -116654,7 +116896,8 @@
             }
            ],
            "sprechen": "penguin",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -116680,7 +116923,8 @@
             }
            ],
            "sprechen": "It is a bird.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -116700,7 +116944,8 @@
              "wort": "swim"
             }
            ],
-           "sprechen": "It can swim."
+           "sprechen": "It can swim.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -116772,7 +117017,8 @@
             }
            ],
            "sprechen": "kangaroo",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -116803,7 +117049,8 @@
             }
            ],
            "sprechen": "It is a brown animal.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -116823,7 +117070,8 @@
              "wort": "grass"
             }
            ],
-           "sprechen": "It eats grass."
+           "sprechen": "It eats grass.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -116895,7 +117143,8 @@
             }
            ],
            "sprechen": "banana",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -116921,7 +117170,8 @@
             }
            ],
            "sprechen": "You can eat it.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -116941,7 +117191,8 @@
              "wort": "sweet"
             }
            ],
-           "sprechen": "It is sweet."
+           "sprechen": "It is sweet.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -117008,7 +117259,8 @@
             }
            ],
            "sprechen": "apple",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -117034,7 +117286,8 @@
             }
            ],
            "sprechen": "It is a fruit.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -117064,7 +117317,8 @@
              "wort": "round"
             }
            ],
-           "sprechen": "It is small and round."
+           "sprechen": "It is small and round.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -117136,7 +117390,8 @@
             }
            ],
            "sprechen": "ice cream",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -117167,7 +117422,8 @@
             }
            ],
            "sprechen": "It is sweet and yummy.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -117197,7 +117453,8 @@
              "wort": "summer"
             }
            ],
-           "sprechen": "You eat it in summer."
+           "sprechen": "You eat it in summer.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -117264,7 +117521,8 @@
             }
            ],
            "sprechen": "sun",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -117295,7 +117553,8 @@
             }
            ],
            "sprechen": "It is big and round.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -117315,7 +117574,8 @@
              "wort": "yellow"
             }
            ],
-           "sprechen": "It is yellow."
+           "sprechen": "It is yellow.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -117387,7 +117647,8 @@
             }
            ],
            "sprechen": "water",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -117413,7 +117674,8 @@
             }
            ],
            "sprechen": "You can drink it.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -117443,7 +117705,8 @@
              "wort": "sea"
             }
            ],
-           "sprechen": "It is in the sea."
+           "sprechen": "It is in the sea.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -117510,7 +117773,8 @@
             }
            ],
            "sprechen": "zoo",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -117541,7 +117805,8 @@
             }
            ],
            "sprechen": "It is a big park.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -117576,7 +117841,8 @@
              "wort": "family"
             }
            ],
-           "sprechen": "You go there with your family."
+           "sprechen": "You go there with your family.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -117658,7 +117924,8 @@
             }
            ],
            "sprechen": "dog",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -117684,7 +117951,8 @@
             }
            ],
            "sprechen": "It has four legs.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -117709,7 +117977,8 @@
              "wort": "pet"
             }
            ],
-           "sprechen": "It is a pet."
+           "sprechen": "It is a pet.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -117781,7 +118050,8 @@
             }
            ],
            "sprechen": "cat",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -117812,7 +118082,8 @@
             }
            ],
            "sprechen": "It is small and soft.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -117837,7 +118108,8 @@
              "wort": "pet"
             }
            ],
-           "sprechen": "It is a pet."
+           "sprechen": "It is a pet.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -117909,7 +118181,8 @@
             }
            ],
            "sprechen": "horse",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -117940,7 +118213,8 @@
             }
            ],
            "sprechen": "It is big and brown.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -117970,7 +118244,8 @@
              "wort": "farm"
             }
            ],
-           "sprechen": "It lives on a farm."
+           "sprechen": "It lives on a farm.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -118047,7 +118322,8 @@
             }
            ],
            "sprechen": "football",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -118073,7 +118349,8 @@
             }
            ],
            "sprechen": "It is a sport.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -118108,7 +118385,8 @@
              "wort": "ball"
             }
            ],
-           "sprechen": "You play it with a ball."
+           "sprechen": "You play it with a ball.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -118180,7 +118458,8 @@
             }
            ],
            "sprechen": "pizza",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -118201,7 +118480,8 @@
             }
            ],
            "sprechen": "It is food.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -118231,7 +118511,8 @@
              "wort": "hot"
             }
            ],
-           "sprechen": "It is round and hot."
+           "sprechen": "It is round and hot.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -118303,7 +118584,8 @@
             }
            ],
            "sprechen": "school",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -118334,7 +118616,8 @@
             }
            ],
            "sprechen": "It is a big house.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -118354,7 +118637,8 @@
              "wort": "there"
             }
            ],
-           "sprechen": "Children go there."
+           "sprechen": "Children go there.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -118426,7 +118710,8 @@
             }
            ],
            "sprechen": "teacher",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -118452,7 +118737,8 @@
             }
            ],
            "sprechen": "It is a job.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -118487,7 +118773,8 @@
              "wort": "school"
             }
            ],
-           "sprechen": "This person works at a school."
+           "sprechen": "This person works at a school.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -118559,7 +118846,8 @@
             }
            ],
            "sprechen": "book",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -118590,7 +118878,8 @@
             }
            ],
            "sprechen": "It is in your bag.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -118615,7 +118904,8 @@
              "wort": "pages"
             }
            ],
-           "sprechen": "It has many pages."
+           "sprechen": "It has many pages.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -118692,7 +118982,8 @@
             }
            ],
            "sprechen": "bed",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -118723,7 +119014,8 @@
             }
            ],
            "sprechen": "It is in your room.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -118753,7 +119045,8 @@
              "wort": "soft"
             }
            ],
-           "sprechen": "It is big and soft."
+           "sprechen": "It is big and soft.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -118825,7 +119118,8 @@
             }
            ],
            "sprechen": "bike",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -118851,7 +119145,8 @@
             }
            ],
            "sprechen": "Many children have one.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -118876,7 +119171,8 @@
              "wort": "wheels"
             }
            ],
-           "sprechen": "It has two wheels."
+           "sprechen": "It has two wheels.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -118943,7 +119239,8 @@
             }
            ],
            "sprechen": "birthday",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -118974,7 +119271,8 @@
             }
            ],
            "sprechen": "It is a good day.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -118999,7 +119297,8 @@
              "wort": "party"
             }
            ],
-           "sprechen": "You have a party."
+           "sprechen": "You have a party.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -119071,7 +119370,8 @@
             }
            ],
            "sprechen": "rain",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -119092,7 +119392,8 @@
             }
            ],
            "sprechen": "It is water.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -119122,7 +119423,8 @@
              "wort": "sky"
             }
            ],
-           "sprechen": "It comes from the sky."
+           "sprechen": "It comes from the sky.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -119194,7 +119496,8 @@
             }
            ],
            "sprechen": "rabbit",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -119225,7 +119528,8 @@
             }
            ],
            "sprechen": "It is a small pet.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -119250,7 +119554,8 @@
              "wort": "ears"
             }
            ],
-           "sprechen": "It has long ears."
+           "sprechen": "It has long ears.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -119322,7 +119627,8 @@
             }
            ],
            "sprechen": "chicken",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -119348,7 +119654,8 @@
             }
            ],
            "sprechen": "It is a bird.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -119378,7 +119685,8 @@
              "wort": "farm"
             }
            ],
-           "sprechen": "It lives on a farm."
+           "sprechen": "It lives on a farm.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -119450,7 +119758,8 @@
             }
            ],
            "sprechen": "bus",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -119481,7 +119790,8 @@
             }
            ],
            "sprechen": "It is big and long.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -119506,7 +119816,8 @@
              "wort": "seats"
             }
            ],
-           "sprechen": "It has many seats."
+           "sprechen": "It has many seats.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -119578,7 +119889,8 @@
             }
            ],
            "sprechen": "car",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -119604,7 +119916,8 @@
             }
            ],
            "sprechen": "It has four wheels.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -119629,7 +119942,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "You sit in it."
+           "sprechen": "You sit in it.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -119701,7 +120015,8 @@
             }
            ],
            "sprechen": "train",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -119727,7 +120042,8 @@
             }
            ],
            "sprechen": "It is very long.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -119757,7 +120073,8 @@
              "wort": "station"
             }
            ],
-           "sprechen": "It is at the station."
+           "sprechen": "It is at the station.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -119829,7 +120146,8 @@
             }
            ],
            "sprechen": "phone",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -119860,7 +120178,8 @@
             }
            ],
            "sprechen": "It is small and flat.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -119885,7 +120204,8 @@
              "wort": "camera"
             }
            ],
-           "sprechen": "It has a camera."
+           "sprechen": "It has a camera.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -119957,7 +120277,8 @@
             }
            ],
            "sprechen": "chair",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -119983,7 +120304,8 @@
             }
            ],
            "sprechen": "You sit on it.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -120008,7 +120330,8 @@
              "wort": "legs"
             }
            ],
-           "sprechen": "It has four legs."
+           "sprechen": "It has four legs.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -120080,7 +120403,8 @@
             }
            ],
            "sprechen": "tree",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -120111,7 +120435,8 @@
             }
            ],
            "sprechen": "It is big and green.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -120136,7 +120461,8 @@
              "wort": "leaves"
             }
            ],
-           "sprechen": "It has many leaves."
+           "sprechen": "It has many leaves.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -120208,7 +120534,8 @@
             }
            ],
            "sprechen": "snow",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -120239,7 +120566,8 @@
             }
            ],
            "sprechen": "It is white and cold.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -120264,7 +120592,8 @@
              "wort": "winter"
             }
            ],
-           "sprechen": "It comes in winter."
+           "sprechen": "It comes in winter.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -120336,7 +120665,8 @@
             }
            ],
            "sprechen": "moon",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -120367,7 +120697,8 @@
             }
            ],
            "sprechen": "It is in the sky.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -120392,7 +120723,8 @@
              "wort": "at night"
             }
            ],
-           "sprechen": "You see it at night."
+           "sprechen": "You see it at night.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -120464,7 +120796,8 @@
             }
            ],
            "sprechen": "cake",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -120495,7 +120828,8 @@
             }
            ],
            "sprechen": "It is sweet and yummy.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -120530,7 +120864,8 @@
              "wort": "birthday"
             }
            ],
-           "sprechen": "You eat it on your birthday."
+           "sprechen": "You eat it on your birthday.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -120602,7 +120937,8 @@
             }
            ],
            "sprechen": "chocolate",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -120633,7 +120969,8 @@
             }
            ],
            "sprechen": "It is brown and sweet.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -120658,7 +120995,8 @@
              "wort": "it"
             }
            ],
-           "sprechen": "Many children like it."
+           "sprechen": "Many children like it.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -120730,7 +121068,8 @@
             }
            ],
            "sprechen": "egg",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -120761,7 +121100,8 @@
             }
            ],
            "sprechen": "It comes from a chicken.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -120791,7 +121131,8 @@
              "wort": "brown"
             }
            ],
-           "sprechen": "It is white or brown."
+           "sprechen": "It is white or brown.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -120863,7 +121204,8 @@
             }
            ],
            "sprechen": "bread",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -120894,7 +121236,8 @@
             }
            ],
            "sprechen": "It is brown or white.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -120924,7 +121267,8 @@
              "wort": "butter"
             }
            ],
-           "sprechen": "You eat it with butter."
+           "sprechen": "You eat it with butter.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -120996,7 +121340,8 @@
             }
            ],
            "sprechen": "doctor",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -121022,7 +121367,8 @@
             }
            ],
            "sprechen": "It is a job.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -121057,7 +121403,8 @@
              "wort": "hospital"
             }
            ],
-           "sprechen": "This person works in a hospital."
+           "sprechen": "This person works in a hospital.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -121129,7 +121476,8 @@
             }
            ],
            "sprechen": "Christmas",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -121155,7 +121503,8 @@
             }
            ],
            "sprechen": "It is in December.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -121195,7 +121544,8 @@
              "wort": "living room"
             }
            ],
-           "sprechen": "You have a tree in the living room."
+           "sprechen": "You have a tree in the living room.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -121267,7 +121617,8 @@
             }
            ],
            "sprechen": "music",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -121303,7 +121654,8 @@
             }
            ],
            "sprechen": "You hear it with your ears.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -121338,7 +121690,8 @@
              "wort": "quiet"
             }
            ],
-           "sprechen": "It can be loud or quiet."
+           "sprechen": "It can be loud or quiet.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -121410,7 +121763,8 @@
             }
            ],
            "sprechen": "bird",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -121436,7 +121790,8 @@
             }
            ],
            "sprechen": "It has two wings.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -121471,7 +121826,8 @@
              "wort": "sky"
             }
            ],
-           "sprechen": "It can fly in the sky."
+           "sprechen": "It can fly in the sky.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -121543,7 +121899,8 @@
             }
            ],
            "sprechen": "siren",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -121574,7 +121931,8 @@
             }
            ],
            "sprechen": "It makes a loud sound.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -121604,7 +121962,8 @@
              "wort": "light"
             }
            ],
-           "sprechen": "It has a flashing light."
+           "sprechen": "It has a flashing light.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -121676,7 +122035,8 @@
             }
            ],
            "sprechen": "river",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -121717,7 +122077,8 @@
             }
            ],
            "sprechen": "It is long and full of water.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -121747,7 +122108,8 @@
              "wort": "sea"
             }
            ],
-           "sprechen": "It flows into the sea."
+           "sprechen": "It flows into the sea.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -121819,7 +122181,8 @@
             }
            ],
            "sprechen": "cucumber",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -121855,7 +122218,8 @@
             }
            ],
            "sprechen": "It is a long green vegetable.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -121890,7 +122254,8 @@
              "wort": "salad"
             }
            ],
-           "sprechen": "You eat it in a salad."
+           "sprechen": "You eat it in a salad.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -121962,7 +122327,8 @@
             }
            ],
            "sprechen": "orange",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "tokens": [
@@ -121993,7 +122359,8 @@
             }
            ],
            "sprechen": "It is a round fruit.",
-           "label": "So kannst du es erklären"
+           "label": "So kannst du es erklären",
+           "name": "Satz 1"
           },
           {
            "tokens": [
@@ -122023,7 +122390,8 @@
              "wort": "yummy"
             }
            ],
-           "sprechen": "It is sweet and yummy."
+           "sprechen": "It is sweet and yummy.",
+           "name": "Satz 2"
           },
           {
            "label": "Hilfswörter",
@@ -122105,7 +122473,8 @@
             }
            ],
            "sprechen": "elephant",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -122177,7 +122546,8 @@
             }
            ],
            "sprechen": "giraffe",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -122249,7 +122619,8 @@
             }
            ],
            "sprechen": "monkey",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -122321,7 +122692,8 @@
             }
            ],
            "sprechen": "lion",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -122393,7 +122765,8 @@
             }
            ],
            "sprechen": "penguin",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -122465,7 +122838,8 @@
             }
            ],
            "sprechen": "kangaroo",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -122537,7 +122911,8 @@
             }
            ],
            "sprechen": "banana",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -122604,7 +122979,8 @@
             }
            ],
            "sprechen": "apple",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -122676,7 +123052,8 @@
             }
            ],
            "sprechen": "ice cream",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -122743,7 +123120,8 @@
             }
            ],
            "sprechen": "sun",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -122815,7 +123193,8 @@
             }
            ],
            "sprechen": "water",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -122882,7 +123261,8 @@
             }
            ],
            "sprechen": "zoo",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -122964,7 +123344,8 @@
             }
            ],
            "sprechen": "dog",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -123036,7 +123417,8 @@
             }
            ],
            "sprechen": "cat",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -123108,7 +123490,8 @@
             }
            ],
            "sprechen": "horse",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -123185,7 +123568,8 @@
             }
            ],
            "sprechen": "football",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -123257,7 +123641,8 @@
             }
            ],
            "sprechen": "pizza",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -123329,7 +123714,8 @@
             }
            ],
            "sprechen": "school",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -123401,7 +123787,8 @@
             }
            ],
            "sprechen": "teacher",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -123473,7 +123860,8 @@
             }
            ],
            "sprechen": "book",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -123550,7 +123938,8 @@
             }
            ],
            "sprechen": "bed",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -123622,7 +124011,8 @@
             }
            ],
            "sprechen": "bike",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -123689,7 +124079,8 @@
             }
            ],
            "sprechen": "birthday",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -123761,7 +124152,8 @@
             }
            ],
            "sprechen": "rain",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -123833,7 +124225,8 @@
             }
            ],
            "sprechen": "rabbit",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -123905,7 +124298,8 @@
             }
            ],
            "sprechen": "chicken",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -123977,7 +124371,8 @@
             }
            ],
            "sprechen": "bus",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -124049,7 +124444,8 @@
             }
            ],
            "sprechen": "car",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -124121,7 +124517,8 @@
             }
            ],
            "sprechen": "train",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -124193,7 +124590,8 @@
             }
            ],
            "sprechen": "phone",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -124265,7 +124663,8 @@
             }
            ],
            "sprechen": "chair",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -124337,7 +124736,8 @@
             }
            ],
            "sprechen": "tree",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -124409,7 +124809,8 @@
             }
            ],
            "sprechen": "snow",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -124481,7 +124882,8 @@
             }
            ],
            "sprechen": "moon",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -124553,7 +124955,8 @@
             }
            ],
            "sprechen": "cake",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -124625,7 +125028,8 @@
             }
            ],
            "sprechen": "chocolate",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -124697,7 +125101,8 @@
             }
            ],
            "sprechen": "egg",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -124769,7 +125174,8 @@
             }
            ],
            "sprechen": "bread",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -124841,7 +125247,8 @@
             }
            ],
            "sprechen": "doctor",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -124913,7 +125320,8 @@
             }
            ],
            "sprechen": "Christmas",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -124985,7 +125393,8 @@
             }
            ],
            "sprechen": "music",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -125057,7 +125466,8 @@
             }
            ],
            "sprechen": "bird",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -125129,7 +125539,8 @@
             }
            ],
            "sprechen": "siren",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -125201,7 +125612,8 @@
             }
            ],
            "sprechen": "river",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -125273,7 +125685,8 @@
             }
            ],
            "sprechen": "cucumber",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -125345,7 +125758,8 @@
             }
            ],
            "sprechen": "orange",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Hilfswörter",
@@ -125427,7 +125841,8 @@
             }
            ],
            "sprechen": "elephant",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -125506,7 +125921,8 @@
             }
            ],
            "sprechen": "giraffe",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -125585,7 +126001,8 @@
             }
            ],
            "sprechen": "monkey",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -125664,7 +126081,8 @@
             }
            ],
            "sprechen": "lion",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -125743,7 +126161,8 @@
             }
            ],
            "sprechen": "penguin",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -125822,7 +126241,8 @@
             }
            ],
            "sprechen": "kangaroo",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -125901,7 +126321,8 @@
             }
            ],
            "sprechen": "banana",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -125975,7 +126396,8 @@
             }
            ],
            "sprechen": "apple",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -126054,7 +126476,8 @@
             }
            ],
            "sprechen": "ice cream",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -126128,7 +126551,8 @@
             }
            ],
            "sprechen": "sun",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -126207,7 +126631,8 @@
             }
            ],
            "sprechen": "water",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -126281,7 +126706,8 @@
             }
            ],
            "sprechen": "zoo",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -126370,7 +126796,8 @@
             }
            ],
            "sprechen": "dog",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -126449,7 +126876,8 @@
             }
            ],
            "sprechen": "cat",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -126528,7 +126956,8 @@
             }
            ],
            "sprechen": "horse",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -126612,7 +127041,8 @@
             }
            ],
            "sprechen": "football",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -126691,7 +127121,8 @@
             }
            ],
            "sprechen": "pizza",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -126770,7 +127201,8 @@
             }
            ],
            "sprechen": "school",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -126849,7 +127281,8 @@
             }
            ],
            "sprechen": "teacher",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -126928,7 +127361,8 @@
             }
            ],
            "sprechen": "book",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -127012,7 +127446,8 @@
             }
            ],
            "sprechen": "bed",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -127091,7 +127526,8 @@
             }
            ],
            "sprechen": "bike",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -127165,7 +127601,8 @@
             }
            ],
            "sprechen": "birthday",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -127244,7 +127681,8 @@
             }
            ],
            "sprechen": "rain",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -127323,7 +127761,8 @@
             }
            ],
            "sprechen": "rabbit",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -127402,7 +127841,8 @@
             }
            ],
            "sprechen": "chicken",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -127481,7 +127921,8 @@
             }
            ],
            "sprechen": "bus",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -127560,7 +128001,8 @@
             }
            ],
            "sprechen": "car",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -127639,7 +128081,8 @@
             }
            ],
            "sprechen": "train",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -127718,7 +128161,8 @@
             }
            ],
            "sprechen": "phone",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -127797,7 +128241,8 @@
             }
            ],
            "sprechen": "chair",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -127876,7 +128321,8 @@
             }
            ],
            "sprechen": "tree",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -127955,7 +128401,8 @@
             }
            ],
            "sprechen": "snow",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -128034,7 +128481,8 @@
             }
            ],
            "sprechen": "moon",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -128113,7 +128561,8 @@
             }
            ],
            "sprechen": "cake",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -128192,7 +128641,8 @@
             }
            ],
            "sprechen": "chocolate",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -128271,7 +128721,8 @@
             }
            ],
            "sprechen": "egg",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -128350,7 +128801,8 @@
             }
            ],
            "sprechen": "bread",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -128429,7 +128881,8 @@
             }
            ],
            "sprechen": "doctor",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -128508,7 +128961,8 @@
             }
            ],
            "sprechen": "Christmas",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -128587,7 +129041,8 @@
             }
            ],
            "sprechen": "music",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -128666,7 +129121,8 @@
             }
            ],
            "sprechen": "bird",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -128745,7 +129201,8 @@
             }
            ],
            "sprechen": "siren",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -128824,7 +129281,8 @@
             }
            ],
            "sprechen": "river",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -128903,7 +129361,8 @@
             }
            ],
            "sprechen": "cucumber",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -128982,7 +129441,8 @@
             }
            ],
            "sprechen": "orange",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -129071,7 +129531,8 @@
             }
            ],
            "sprechen": "elephant",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -129150,7 +129611,8 @@
             }
            ],
            "sprechen": "giraffe",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -129229,7 +129691,8 @@
             }
            ],
            "sprechen": "monkey",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -129308,7 +129771,8 @@
             }
            ],
            "sprechen": "lion",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -129387,7 +129851,8 @@
             }
            ],
            "sprechen": "penguin",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -129466,7 +129931,8 @@
             }
            ],
            "sprechen": "kangaroo",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -129545,7 +130011,8 @@
             }
            ],
            "sprechen": "banana",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -129619,7 +130086,8 @@
             }
            ],
            "sprechen": "apple",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -129698,7 +130166,8 @@
             }
            ],
            "sprechen": "ice cream",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -129772,7 +130241,8 @@
             }
            ],
            "sprechen": "sun",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -129851,7 +130321,8 @@
             }
            ],
            "sprechen": "water",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -129925,7 +130396,8 @@
             }
            ],
            "sprechen": "zoo",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -130014,7 +130486,8 @@
             }
            ],
            "sprechen": "dog",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -130093,7 +130566,8 @@
             }
            ],
            "sprechen": "cat",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -130172,7 +130646,8 @@
             }
            ],
            "sprechen": "horse",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -130256,7 +130731,8 @@
             }
            ],
            "sprechen": "football",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -130335,7 +130811,8 @@
             }
            ],
            "sprechen": "pizza",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -130414,7 +130891,8 @@
             }
            ],
            "sprechen": "school",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -130493,7 +130971,8 @@
             }
            ],
            "sprechen": "teacher",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -130572,7 +131051,8 @@
             }
            ],
            "sprechen": "book",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -130656,7 +131136,8 @@
             }
            ],
            "sprechen": "bed",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -130735,7 +131216,8 @@
             }
            ],
            "sprechen": "bike",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -130809,7 +131291,8 @@
             }
            ],
            "sprechen": "birthday",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -130888,7 +131371,8 @@
             }
            ],
            "sprechen": "rain",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -130967,7 +131451,8 @@
             }
            ],
            "sprechen": "rabbit",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -131046,7 +131531,8 @@
             }
            ],
            "sprechen": "chicken",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -131125,7 +131611,8 @@
             }
            ],
            "sprechen": "bus",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -131204,7 +131691,8 @@
             }
            ],
            "sprechen": "car",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -131283,7 +131771,8 @@
             }
            ],
            "sprechen": "train",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -131362,7 +131851,8 @@
             }
            ],
            "sprechen": "phone",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -131441,7 +131931,8 @@
             }
            ],
            "sprechen": "chair",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -131520,7 +132011,8 @@
             }
            ],
            "sprechen": "tree",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -131599,7 +132091,8 @@
             }
            ],
            "sprechen": "snow",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -131678,7 +132171,8 @@
             }
            ],
            "sprechen": "moon",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -131757,7 +132251,8 @@
             }
            ],
            "sprechen": "cake",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -131836,7 +132331,8 @@
             }
            ],
            "sprechen": "chocolate",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -131915,7 +132411,8 @@
             }
            ],
            "sprechen": "egg",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -131994,7 +132491,8 @@
             }
            ],
            "sprechen": "bread",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -132073,7 +132571,8 @@
             }
            ],
            "sprechen": "doctor",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -132152,7 +132651,8 @@
             }
            ],
            "sprechen": "Christmas",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -132231,7 +132731,8 @@
             }
            ],
            "sprechen": "music",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -132310,7 +132811,8 @@
             }
            ],
            "sprechen": "bird",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -132389,7 +132891,8 @@
             }
            ],
            "sprechen": "siren",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -132468,7 +132971,8 @@
             }
            ],
            "sprechen": "river",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -132547,7 +133051,8 @@
             }
            ],
            "sprechen": "cucumber",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -132626,7 +133131,8 @@
             }
            ],
            "sprechen": "orange",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -132715,7 +133221,8 @@
             }
            ],
            "sprechen": "elephant",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -132788,7 +133295,8 @@
             }
            ],
            "sprechen": "giraffe",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -132861,7 +133369,8 @@
             }
            ],
            "sprechen": "monkey",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -132934,7 +133443,8 @@
             }
            ],
            "sprechen": "lion",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -133007,7 +133517,8 @@
             }
            ],
            "sprechen": "penguin",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -133080,7 +133591,8 @@
             }
            ],
            "sprechen": "kangaroo",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -133153,7 +133665,8 @@
             }
            ],
            "sprechen": "banana",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -133221,7 +133734,8 @@
             }
            ],
            "sprechen": "apple",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -133294,7 +133808,8 @@
             }
            ],
            "sprechen": "ice cream",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -133362,7 +133877,8 @@
             }
            ],
            "sprechen": "sun",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -133435,7 +133951,8 @@
             }
            ],
            "sprechen": "water",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -133503,7 +134020,8 @@
             }
            ],
            "sprechen": "zoo",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -133586,7 +134104,8 @@
             }
            ],
            "sprechen": "dog",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -133659,7 +134178,8 @@
             }
            ],
            "sprechen": "cat",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -133732,7 +134252,8 @@
             }
            ],
            "sprechen": "horse",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -133810,7 +134331,8 @@
             }
            ],
            "sprechen": "football",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -133883,7 +134405,8 @@
             }
            ],
            "sprechen": "pizza",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -133956,7 +134479,8 @@
             }
            ],
            "sprechen": "school",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -134029,7 +134553,8 @@
             }
            ],
            "sprechen": "teacher",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -134102,7 +134627,8 @@
             }
            ],
            "sprechen": "book",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -134180,7 +134706,8 @@
             }
            ],
            "sprechen": "bed",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -134253,7 +134780,8 @@
             }
            ],
            "sprechen": "bike",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -134321,7 +134849,8 @@
             }
            ],
            "sprechen": "birthday",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -134394,7 +134923,8 @@
             }
            ],
            "sprechen": "rain",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -134467,7 +134997,8 @@
             }
            ],
            "sprechen": "rabbit",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -134540,7 +135071,8 @@
             }
            ],
            "sprechen": "chicken",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -134613,7 +135145,8 @@
             }
            ],
            "sprechen": "bus",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -134686,7 +135219,8 @@
             }
            ],
            "sprechen": "car",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -134759,7 +135293,8 @@
             }
            ],
            "sprechen": "train",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -134832,7 +135367,8 @@
             }
            ],
            "sprechen": "phone",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -134905,7 +135441,8 @@
             }
            ],
            "sprechen": "chair",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -134978,7 +135515,8 @@
             }
            ],
            "sprechen": "tree",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -135051,7 +135589,8 @@
             }
            ],
            "sprechen": "snow",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -135124,7 +135663,8 @@
             }
            ],
            "sprechen": "moon",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -135197,7 +135737,8 @@
             }
            ],
            "sprechen": "cake",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -135270,7 +135811,8 @@
             }
            ],
            "sprechen": "chocolate",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -135343,7 +135885,8 @@
             }
            ],
            "sprechen": "egg",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -135416,7 +135959,8 @@
             }
            ],
            "sprechen": "bread",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -135489,7 +136033,8 @@
             }
            ],
            "sprechen": "doctor",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -135562,7 +136107,8 @@
             }
            ],
            "sprechen": "Christmas",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -135635,7 +136181,8 @@
             }
            ],
            "sprechen": "music",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -135708,7 +136255,8 @@
             }
            ],
            "sprechen": "bird",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -135781,7 +136329,8 @@
             }
            ],
            "sprechen": "siren",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -135854,7 +136403,8 @@
             }
            ],
            "sprechen": "river",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -135927,7 +136477,8 @@
             }
            ],
            "sprechen": "cucumber",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -136000,7 +136551,8 @@
             }
            ],
            "sprechen": "orange",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           },
           {
            "label": "Verboten – diese Wörter nicht sagen!",
@@ -136083,7 +136635,8 @@
             }
            ],
            "sprechen": "elephant",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136099,7 +136652,8 @@
             }
            ],
            "sprechen": "giraffe",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136115,7 +136669,8 @@
             }
            ],
            "sprechen": "monkey",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136131,7 +136686,8 @@
             }
            ],
            "sprechen": "lion",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136147,7 +136703,8 @@
             }
            ],
            "sprechen": "penguin",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136163,7 +136720,8 @@
             }
            ],
            "sprechen": "kangaroo",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136179,7 +136737,8 @@
             }
            ],
            "sprechen": "banana",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136195,7 +136754,8 @@
             }
            ],
            "sprechen": "apple",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136211,7 +136771,8 @@
             }
            ],
            "sprechen": "ice cream",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136227,7 +136788,8 @@
             }
            ],
            "sprechen": "sun",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136243,7 +136805,8 @@
             }
            ],
            "sprechen": "water",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136259,7 +136822,8 @@
             }
            ],
            "sprechen": "zoo",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136275,7 +136839,8 @@
             }
            ],
            "sprechen": "dog",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136291,7 +136856,8 @@
             }
            ],
            "sprechen": "cat",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136307,7 +136873,8 @@
             }
            ],
            "sprechen": "horse",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136323,7 +136890,8 @@
             }
            ],
            "sprechen": "football",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136339,7 +136907,8 @@
             }
            ],
            "sprechen": "pizza",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136355,7 +136924,8 @@
             }
            ],
            "sprechen": "school",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136371,7 +136941,8 @@
             }
            ],
            "sprechen": "teacher",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136387,7 +136958,8 @@
             }
            ],
            "sprechen": "book",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136403,7 +136975,8 @@
             }
            ],
            "sprechen": "bed",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136419,7 +136992,8 @@
             }
            ],
            "sprechen": "bike",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136435,7 +137009,8 @@
             }
            ],
            "sprechen": "birthday",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136451,7 +137026,8 @@
             }
            ],
            "sprechen": "rain",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136467,7 +137043,8 @@
             }
            ],
            "sprechen": "rabbit",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136483,7 +137060,8 @@
             }
            ],
            "sprechen": "chicken",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136499,7 +137077,8 @@
             }
            ],
            "sprechen": "bus",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136515,7 +137094,8 @@
             }
            ],
            "sprechen": "car",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136531,7 +137111,8 @@
             }
            ],
            "sprechen": "train",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136547,7 +137128,8 @@
             }
            ],
            "sprechen": "phone",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136563,7 +137145,8 @@
             }
            ],
            "sprechen": "chair",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136579,7 +137162,8 @@
             }
            ],
            "sprechen": "tree",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136595,7 +137179,8 @@
             }
            ],
            "sprechen": "snow",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136611,7 +137196,8 @@
             }
            ],
            "sprechen": "moon",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136627,7 +137213,8 @@
             }
            ],
            "sprechen": "cake",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136643,7 +137230,8 @@
             }
            ],
            "sprechen": "chocolate",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136659,7 +137247,8 @@
             }
            ],
            "sprechen": "egg",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136675,7 +137264,8 @@
             }
            ],
            "sprechen": "bread",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136691,7 +137281,8 @@
             }
            ],
            "sprechen": "doctor",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136707,7 +137298,8 @@
             }
            ],
            "sprechen": "Christmas",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136723,7 +137315,8 @@
             }
            ],
            "sprechen": "music",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136739,7 +137332,8 @@
             }
            ],
            "sprechen": "bird",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136755,7 +137349,8 @@
             }
            ],
            "sprechen": "siren",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136771,7 +137366,8 @@
             }
            ],
            "sprechen": "river",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136787,7 +137383,8 @@
             }
            ],
            "sprechen": "cucumber",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         },
@@ -136803,7 +137400,8 @@
             }
            ],
            "sprechen": "orange",
-           "gross": true
+           "gross": true,
+           "name": "Das Wort"
           }
          ]
         }

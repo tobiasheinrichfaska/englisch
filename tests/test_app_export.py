@@ -576,7 +576,7 @@ def test_explain_card_word_big_and_helper_words_as_a_list():
     assert karte["bild"] == "🐘"
     gross, hilfen = karte["zeilen"]
     assert gross == {"tokens": [{"en": "elephant", "de": "Elefant", "wort": "elephant"}], "sprechen": "elephant",
-                     "gross": True}
+                     "gross": True, "name": "Das Wort"}
     assert hilfen["liste"] is True and hilfen["label"] == "Hilfswörter"
     assert [t["wort"] for t in hilfen["tokens"]] == ["big", "grey"]
 
@@ -589,6 +589,9 @@ def test_explain_with_whole_sentences_first_then_words():
         (None, ["It", "is", "big."], False), (None, ["It", "is", "grey."], False),
         (None, ["It", "has", "a", "long", "nose."], False)]
     assert satz["zeilen"][4]["sprechen"] == "It has a long nose."
+    # Screen-reader names: the word, then the sentences numbered among themselves (regression: the word was
+    # „Satz 1“, the sentences after the first „Satz 3“, „Satz 4“…).
+    assert [z.get("name") for z in satz["zeilen"]] == ["Das Wort", "Satz 1", "Satz 2", "Satz 3", "Satz 4"]
     beides = erklaerkarte(KARTE, saetze=2)
     assert [z[0] for z in zeilen_von(beides)] == [None, "So kannst du es erklären", None, "Hilfswörter"]
 

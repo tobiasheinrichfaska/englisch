@@ -1457,6 +1457,11 @@ async function uebungen(engine, pruefe) {
   await level(1);
   await los();
   pruefe('Erklären Level 1: ganze Sätze', await page.getByText('So kannst du es erklären').isVisible());
+  // Each row is a group named for what it is: the word, then the sentences numbered among themselves.
+  pruefe('Erklären Level 1: Zeilen heißen „Das Wort“, „Satz 1“, „Satz 2“…', await page.getByRole('group').evaluateAll((g) => {
+    const namen = g.map((x) => x.getAttribute('aria-label')).filter((n) => n === 'Das Wort' || /^Satz \d+$/.test(n ?? ''));
+    return namen.length > 2 && namen.every((n, i) => n === (i === 0 ? 'Das Wort' : `Satz ${i}`));
+  }));
   pruefe('Erklären: Jetzt erklärt', (await page.getByRole('status').filter({ hasText: 'erklärt' }).count()) > 0);
   await levelKnopf('Level 1');
   await level(6);

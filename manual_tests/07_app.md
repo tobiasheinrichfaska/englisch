@@ -582,7 +582,7 @@
 3. **Sprechen › Gespräche**, ein Gespräch beginnen, zwei Antworten wählen und durch die Blasen unter „Gespräch bisher“ wischen.
    Danach: Jede Blase ist eine Gruppe „Zeile N, Rolle A“ bzw. „Zeile N, Rolle B“.
 4. **Lesen › Zeitformen**, Level 1 (Karten mit mehreren Zeilen) durchwischen.
-   Danach: Jede Zeile einer Karte ist eine Gruppe, genannt nach ihrer Zeilenbeschriftung (z. B. „Present · Gegenwart“), sonst „Satz N“. Eine Karte mit nur einer Zeile hat keine solche Gruppe.
+   Danach: Jede Zeile einer Karte ist eine Gruppe, genannt nach ihrer Zeilenbeschriftung (z. B. „Present · Gegenwart“), sonst „Satz N“. Eine Karte mit nur einer Zeile hat keine solche Gruppe. Bei **Sprechen › Erklären**, Level 1, heißt die Zeile mit dem großen Wort „Das Wort“, die Sätze darunter „Satz 1“, „Satz 2“, … (ohne Lücke; die Überschrift „So kannst du es erklären“ steht sichtbar über dem ersten).
 5. Die Knöpfe unter „Level wählen“ durchwischen; dann den Knopf „Level N“ der Kopfzeile der Übung.
    Danach: Die Wahlknöpfe heißen „Level N: <Name des Levels>“ (der aktuelle ist „gedrückt“). Der Knopf in der Kopfzeile heißt „Level N – neu anfangen“ (er erscheint nur dort, nicht bei den Wahlknöpfen).
 6. In einem Gespräch die Antwortkarten durchwischen; mit Sprachsteuerung „Tippe B sagen“ sagen.

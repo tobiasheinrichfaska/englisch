@@ -401,9 +401,12 @@ def erklaerkarte(karte: dict, saetze: int = 0, hilfen: bool = True, verboten=0) 
     """The word to explain, big — then whole sentences that explain it (`saetze`), and the helper words,
     each on its own chip; the first ones (the most telling) red and forbidden when `verboten` says so."""
     ziel = _token(karte["wort"], karte["de"])
-    zeilen = [{"tokens": [ziel], "sprechen": ziel["wort"], "gross": True}]
+    # `name` is the row's name for a screen reader: the word, then the sentences numbered among themselves
+    # (the visible heading „So kannst du es erklären“ stands above them all, in the first).
+    zeilen = [{"tokens": [ziel], "sprechen": ziel["wort"], "gross": True, "name": "Das Wort"}]
     for i, satz in enumerate(karte.get("saetze", [])[:saetze]):
-        zeilen.append(satzzeile(satz, label="So kannst du es erklären" if i == 0 else None))
+        zeile = satzzeile(satz, label="So kannst du es erklären" if i == 0 else None)
+        zeilen.append(zeile | {"name": f"Satz {i + 1}"})
     if hilfen:
         alle = [_token(h["en"], h["de"]) for h in karte["hilfen"]]
         rot = verboten_anzahl(verboten, len(alle))
