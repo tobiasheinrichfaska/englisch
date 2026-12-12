@@ -161,6 +161,12 @@ export function SchreibRunde({
     speichern({ figuren: stand.figuren, eintraege: [] });
     setLoeschen(false);
     setFehler(undefined);
+    // The deleted story's half-typed line, mode and figure must not open the new story (regression: one „Fertig ✓“
+    // saved them as its first part).
+    setText('');
+    setArt('beschreibung');
+    setFigur(undefined);
+    setAlleZeigen(false);
   };
   const neuKnopf = loeschen ? (
     <>

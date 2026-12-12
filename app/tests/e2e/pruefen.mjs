@@ -1119,11 +1119,18 @@ async function uebungen(engine, pruefe) {
   await page.waitForTimeout(300);
   await fokusGenau('Schreiben: „Nein“ gibt den Fokus an „Neue Geschichte“ zurück', 'BUTTON|Neue Geschichte');
   await page.getByRole('button', { name: 'Weiterschreiben ▶' }).click();
+  // A half line of speech left in the field must not follow into the new story.
+  await page.getByRole('button', { name: '💬 Jemand sagt etwas' }).click();
+  await page.getByRole('textbox', { name: /sagt \(auf Englisch\)/ }).fill('Half a line of the old');
   await page.getByRole('button', { name: 'Geschichte beenden' }).click();
   await fokusAuf('Schreiben: Ende – Fokus liegt auf der Überschrift', 'H2');
   await page.getByRole('button', { name: 'Neue Geschichte' }).click();
   await page.getByRole('button', { name: 'Ja, Geschichte löschen' }).click();
   await fokusAuf('Schreiben: nach „Ja, Geschichte löschen“ liegt der Fokus nicht auf der Seite', 'BUTTON');
+  await los();
+  pruefe('Schreiben: die neue Geschichte beginnt mit leerem Feld im Modus „Erzählen“',
+    (await page.getByRole('textbox', { name: 'Auf Englisch weitererzählen:' }).inputValue()) === ''
+      && (await page.getByRole('button', { name: '📝 Erzählen' }).getAttribute('aria-pressed')) === 'true');
   await zurueck();
 
   // With the last name gone the story goes too: the still-mounted round must not keep (or write back) it.
