@@ -102,7 +102,8 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
       behaelter.style.scrollPaddingBottom = '';
     };
   }, []);
-  const zeile: CSSProperties = { margin: 0, fontSize: 22, fontWeight: 700, color: meinZug ? FARBE.gruen : FARBE.text };
+  // NAME_UMBRUCH as well as the inherited break-word: WebKit let the reader's iPad line overflow without it.
+  const zeile: CSSProperties = { margin: 0, fontSize: 22, fontWeight: 700, color: meinZug ? FARBE.gruen : FARBE.text, ...NAME_UMBRUCH };
 
   return (
     <div
