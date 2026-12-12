@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef } from 'react';
 import type { Token } from '../../logic/uebungen/typen';
 import type { WortZustand } from '../../logic/uebungen/runde';
-import { wortSchrift } from '../../logic/uebungen/wortgroesse';
+import { laengstesWort, wortSchrift } from '../../logic/uebungen/wortgroesse';
 import { FARBE, GLOSSE, ZIEL } from './stil';
 
 /**
@@ -119,7 +119,7 @@ export function Satz({
                 ?
               </span>
             ) : (
-              <span style={{ fontSize: wortSchrift(groesse, [...token.en].length, liste ? 32 : 0), fontWeight: 800, lineHeight: 1.1, color: verboten ? FARBE.fehler : undefined }}>
+              <span style={{ fontSize: wortSchrift(groesse, laengstesWort(token.en), liste ? 32 : 0), fontWeight: 800, lineHeight: 1.1, color: verboten ? FARBE.fehler : undefined }}>
                 {token.en}
               </span>
             )}

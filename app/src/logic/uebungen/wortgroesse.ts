@@ -8,6 +8,11 @@ export function wortBreite(laenge: number, groesse: number): number {
   return laenge * groesse * WORTBREITE_EM;
 }
 
+/** Letters of the longest whitespace-separated word of `text`: a phrase wraps at its spaces, so only that word must fit. */
+export function laengstesWort(text: string): number {
+  return Math.max(1, ...text.split(/\s+/).map((w) => [...w].length));
+}
+
 /**
  * CSS font size of a big English word: `groesse` px, but never so big that the word (kept whole, not
  * broken) is wider than the viewport minus the sheet padding and `extraPx` (chip padding) — reflow at 320 px.

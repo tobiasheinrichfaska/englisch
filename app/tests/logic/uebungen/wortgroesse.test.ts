@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { wortPx, wortSchrift } from '../../../src/logic/uebungen/wortgroesse';
+import { laengstesWort, wortPx, wortSchrift } from '../../../src/logic/uebungen/wortgroesse';
 
 const VOCAB = '../data/vocab';
 const woerter: string[] = readdirSync(VOCAB)
@@ -34,5 +34,26 @@ describe('wortPx', () => {
 describe('wortSchrift', () => {
   it('is a CSS min() of the size and a viewport-relative value', () => {
     expect(wortSchrift(52, 10)).toBe('min(52px, calc((100vw - 24px) / 6.5))');
+  });
+});
+
+describe('laengstesWort', () => {
+  it('counts a single word whole and a phrase by its longest word', () => {
+    expect(laengstesWort('headphones')).toBe(10);
+    expect(laengstesWort('exercise book')).toBe(8);
+    expect(laengstesWort('Two hundred and ten')).toBe(7);
+    expect(laengstesWort('three hundred and seventy')).toBe(7);
+    expect(laengstesWort('')).toBe(1);
+  });
+  it('keeps a phrase at its size when its longest word fits (wraps at the spaces)', () => {
+    expect(wortPx(52, laengstesWort('exercise book'), 320)).toBeCloseTo(wortPx(52, 8, 320), 5);
+    expect(wortPx(52, laengstesWort('exercise book'), 320)).toBeGreaterThan(50);
+    expect(wortPx(34, laengstesWort('Two hundred and ten'), 320)).toBe(34);
+  });
+  it('lets the longest word of every vocabulary phrase fit whole at 320 px', () => {
+    for (const w of woerter.filter((x) => /\s/.test(x))) {
+      const n = laengstesWort(w);
+      expect(n * wortPx(52, n, 320) * BREITSTE_EM, w).toBeLessThanOrEqual(296);
+    }
   });
 });
