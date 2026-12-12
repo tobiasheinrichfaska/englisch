@@ -1626,6 +1626,13 @@ def test_an_exercise_without_a_name_is_reported_unless_it_is_a_single_reading_le
     assert validate_menu(menu_mit({"id": "x", "quelle": "day-at-the-zoo"}), DOCS) == []
 
 
+@pytest.mark.parametrize("name", ["", "   ", 5])
+def test_a_level_name_that_is_present_must_be_a_text(name):
+    level = [{"quelle": "day-at-the-zoo"}, {"quelle": "day-at-the-zoo", "name": name}]
+    assert validate_menu(menu_mit({"id": "x", "name": "X", "level": level}), DOCS) == [
+        "app exercise 'x', level 2: 'name' is a non-empty text"]
+
+
 def test_a_broken_level_list_is_reported_before_the_name():
     assert validate_menu(menu_mit({"id": "x", "level": "gibts-nicht"}), DOCS, VOCAB, INHALTE) == [
         "app exercise 'x': no level list 'gibts-nicht' in data/app/level.json"]
