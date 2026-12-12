@@ -21,16 +21,33 @@ APP_OUT = ROOT / "app" / "src" / "daten" / "uebungen.json"
 APP_TEXTE = ROOT / "app" / "src" / "daten" / "sprechtexte.json"
 
 
-def load_json(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
-class VokabelFehler(ValueError):
-    """A word list that cannot be stored; `datei` is the file to name in the FEHLER line."""
+class DatenFehler(ValueError):
+    """A data file that cannot be read; `datei` is the file to name in the FEHLER line."""
 
     def __init__(self, datei: str, text: str):
         super().__init__(text)
         self.datei = datei
+
+
+class VokabelFehler(DatenFehler):
+    """A word list that cannot be stored."""
+
+
+def load_json(path: Path) -> dict:
+    """Reads one data file; a byte-order mark is accepted, any other read failure names the file."""
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except json.JSONDecodeError as exc:
+        raise DatenFehler(_dateiname(path), f"kein gültiges JSON (Zeile {exc.lineno}, Spalte {exc.colno}): {exc.msg}") from exc
+    except UnicodeDecodeError as exc:
+        raise DatenFehler(_dateiname(path), f"keine gültige UTF-8-Datei (Byte {exc.start}): {exc.reason}") from exc
+
+
+def _dateiname(path: Path) -> str:
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return path.name
 
 
 def load_vocab_store(ordner: Path = DATA / "vocab") -> dict[str, dict]:
@@ -82,10 +99,14 @@ def load_documents(store: dict[str, dict], rohe: list[dict] | None = None) -> li
 def main(argv: list[str]) -> int:
     sys.stdout.reconfigure(encoding="utf-8")  # umlauts in Git Bash / piped output
     try:
-        vocab = load_vocab_store()
-    except VokabelFehler as exc:
+        return _main(argv)
+    except DatenFehler as exc:
         print(f"FEHLER {exc.datei}: {exc}")
         return 1
+
+
+def _main(argv: list[str]) -> int:
+    vocab = load_vocab_store()
     docs = load_documents(vocab)
     failed = False
     for doc in docs:
