@@ -12,6 +12,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import playwright from 'playwright';
+import { ausgeben, beenden, zusammenfassung } from './ausgabe.mjs';
 
 const SEITE = new URL('../../dist/index.html', import.meta.url).href;
 const DIST = fileURLToPath(new URL('../../dist/', import.meta.url));
@@ -43,7 +44,7 @@ const nurEine = process.argv[2];
 const engines = ['chromium', 'webkit'].filter((e) => !nurEine || e === nurEine);
 if (engines.length === 0) {
   console.error(`Unbekannte Engine „${nurEine}“ – erlaubt: chromium, webkit (oder ohne Argument beide).`);
-  process.exit(1);
+  await beenden(1);
 }
 let fehlgeschlagen = 0;
 let geprueft = 0;
@@ -3074,6 +3075,7 @@ async function fokusNachSystemZurueck(engine, pruefe) {
   await browser.close();
 }
 
+const alleZeilen = [];
 for (const engine of engines) {
   const zeilen = [];
   const pruefe = (titel, ok, info = '') => {
@@ -3095,12 +3097,13 @@ for (const engine of engines) {
   } catch (e) {
     pruefe('Lauf ohne Abbruch', false, abbruch(e));
   }
-  console.log(`== ${engine}\n${zeilen.join('\n')}`);
+  await ausgeben(`== ${engine}\n${zeilen.join('\n')}`);
+  alleZeilen.push(...zeilen);
 }
 netz.server.close();
 if (geprueft === 0) {
   console.error('Keine einzige Prüfung ist gelaufen.');
-  process.exit(1);
+  await beenden(1);
 }
-console.log(fehlgeschlagen === 0 ? 'ALLE PRÜFUNGEN BESTANDEN' : `${fehlgeschlagen} PRÜFUNG(EN) FEHLGESCHLAGEN`);
-process.exit(fehlgeschlagen === 0 ? 0 : 1);
+await ausgeben(zusammenfassung(alleZeilen));
+await beenden(fehlgeschlagen === 0 ? 0 : 1);
