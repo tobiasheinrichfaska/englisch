@@ -19,7 +19,7 @@
 4. Auf **„🔊 Anhören“** tippen.
    Danach: Die Aufgabe ohne Ergebnis wird vorgelesen (z. B. „Thirty-eight plus sixteen is“).
 5. Oben links auf **„Level 7“** tippen.
-   Danach: Wieder die Startseite mit der Level-Reihe; die 7 ist grün. **Nicht offensichtlich:** Auf der ersten Aufgabe fragt der Knopf nicht nach, es ist ja noch nichts geschafft.
+   Danach: Wieder die Startseite mit der Level-Reihe; die 7 ist grün. **Nicht offensichtlich:** Auf der ersten Aufgabe fragt der Knopf nur nach, wenn dort schon etwas getan ist (ein Wort aufgedeckt, eine Wahl, bei „Zahlen und Preise“ eine Münze gelegt oder eine Zahl gewählt); hier ist nur vorgelesen, es geht nichts verloren.
 5a. Noch einmal auf **„Los ▶“**, dann **„Weiter: … ▶“** tippen (zweite Aufgabe), dann oben links **„Level 7“**.
    Danach: Ein Feld „Neu anfangen?“ mit „Dann geht es wieder von vorn los.“ und zwei großen Knöpfen: „Nein, weiter“ (grün, hat den Fokus) und „Ja, neu“. Die Aufgabe dahinter ist unverändert.
 5b. Auf **„Nein, weiter“** tippen (oder mit der Tastatur Escape, oder die Zurück-Geste des Geräts).

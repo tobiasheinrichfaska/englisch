@@ -1359,6 +1359,21 @@ async function uebungen(engine, pruefe) {
     await zurueck();
   }
 
+  // On the first amount the „Level“ button asks once the child did something there: coins on the tray (Level 4) or a
+  // number chosen (Level 5) would be lost by a reset without the question.
+  const neuFrage = page.getByRole('group', { name: 'Neu anfangen?' });
+  await oeffne('Zahlen und Preise · Rechnen');
+  await levelKnopf('Level 1').catch(() => undefined);
+  await level(4);
+  await los();
+  await page.getByRole('group', { name: 'Münzen' }).getByRole('button').first().click();
+  await page.getByRole('button', { name: 'Level 4 – neu anfangen' }).click();
+  pruefe('Preise Level 4: Münze auf dem Tablett im ersten Betrag, „Level 4“ fragt „Neu anfangen?“', await neuFrage.isVisible());
+  await neuFrage.getByRole('button', { name: 'Nein, weiter' }).click();
+  pruefe('Preise Level 4: „Nein, weiter“ lässt die Münze auf dem Tablett',
+    (await neuFrage.count()) === 0 && (await page.getByRole('group', { name: 'Tablett' }).getByRole('button').count()) === 1);
+  await zurueck();
+
   await oeffne('Zahlen und Preise · Rechnen');
   await levelKnopf('Level 1').catch(() => undefined);
   await level(5);
@@ -1371,6 +1386,9 @@ async function uebungen(engine, pruefe) {
     gefunden = await page.getByText(/^Richtig! 🎉/).isVisible();
   }
   pruefe('Preise Level 5: die richtige Zahl wird erkannt', gefunden);
+  await page.getByRole('button', { name: 'Level 5 – neu anfangen' }).click();
+  pruefe('Preise Level 5: nach der Wahl im ersten Betrag fragt „Level 5“ „Neu anfangen?“', await neuFrage.isVisible());
+  await neuFrage.getByRole('button', { name: 'Nein, weiter' }).click();
   await zurueck();
 
   await oeffne('Zahlen und Preise · Rechnen');

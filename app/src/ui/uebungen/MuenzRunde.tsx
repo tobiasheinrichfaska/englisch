@@ -59,12 +59,15 @@ function Aufgabe({
   aufgabe,
   seed,
   onErledigt,
+  onBeruehrt,
   abspielen,
 }: {
   level: MuenzLevel;
   aufgabe: PreisAufgabe;
   seed: number;
   onErledigt: () => void;
+  /** The child did something here (laid, took off or cleared coins, checked, chose a number): a reset would lose it. */
+  onBeruehrt: () => void;
   abspielen: (text: string) => void;
 }) {
   const [gelegt, setGelegt] = useState<readonly number[]>([]);
@@ -83,6 +86,7 @@ function Aufgabe({
   const ziehen = level.modus === 'ziehen';
 
   const ablegen = (wert: number) => {
+    onBeruehrt();
     setGelegt((g) => [...g, wert]);
     setHinweis(undefined);
   };
@@ -96,11 +100,13 @@ function Aufgabe({
     onErledigt();
   };
   const pruefen = () => {
+    onBeruehrt();
     const u = urteil(summe(gelegt), aufgabe.betrag);
     if (u === 'richtig') geschafft();
     else setHinweis(u === 'zuwenig' ? 'Noch nicht genug. Lege noch mehr.' : 'Das ist zu viel. Nimm eine Münze weg.');
   };
   const waehle = (zahl: number) => {
+    onBeruehrt();
     if (zahl === aufgabe.betrag) geschafft();
     else {
       setFalsch((f) => [...f, zahl]);
@@ -256,6 +262,7 @@ function Aufgabe({
             aria-label={muenzeName(wert, 'wieder wegnehmen')}
             disabled={richtig}
             onClick={() => {
+              onBeruehrt();
               setGelegt((g) => g.filter((_, k) => k !== i));
               setHinweis(undefined);
             }}
@@ -271,6 +278,7 @@ function Aufgabe({
           Prüfen
         </button>
         <button type="button" data-fokus-weiter={MUENZEN_ZIEL} style={{ ...knopf, opacity: gelegt.length === 0 || richtig ? 0.4 : 1 }} disabled={gelegt.length === 0 || richtig} onClick={() => {
+            onBeruehrt();
             setGelegt([]);
             setHinweis(undefined);
           }}>
@@ -316,6 +324,8 @@ export function MuenzRunde({
   // -1 = the start (levels, who begins); aufgaben.length = the end.
   const [index, setIndex] = useState(-1);
   const [erledigt, setErledigt] = useState(false);
+  // Something was done on the current step: on the first one the „Level“ button then asks before it resets.
+  const [beruehrt, setBeruehrt] = useState(false);
   const [meldung, setMeldungText] = useState<string | undefined>(vorlesenFehler());
   const [meldungNr, setMeldungNr] = useState(0);
   const setMeldung = (neu: string | undefined) => {
@@ -337,6 +347,7 @@ export function MuenzRunde({
     anhalten();
     setMeldung(undefined);
     setErledigt(false);
+    setBeruehrt(false);
     setIndex(ziel);
   };
   const mehrLevel = levelNamen.length > 1;
@@ -344,7 +355,7 @@ export function MuenzRunde({
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
       <span style={{ display: 'flex', gap: 10, alignItems: 'center', color: FARBE.leise, fontSize: 16 }}>
         {mehrLevel && index >= 0 && (
-          <NeuAnfangen levelNr={levelNr} index={index} onNeu={() => gehe(-1)} />
+          <NeuAnfangen levelNr={levelNr} index={index} beruehrt={beruehrt} onNeu={() => gehe(-1)} />
         )}
         {aufgabe ? `${index + 1} von ${aufgaben.length}` : ''}
       </span>
@@ -411,7 +422,7 @@ export function MuenzRunde({
     <div ref={wurzel} style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
       {kopf}
       <h2 style={NUR_VORLESEN}>{`Aufgabe ${index + 1} von ${aufgaben.length}`}</h2>
-      <Aufgabe key={index} level={level} aufgabe={aufgabe} seed={seed + index} onErledigt={() => setErledigt(true)} abspielen={abspielen} />
+      <Aufgabe key={index} level={level} aufgabe={aufgabe} seed={seed + index} onErledigt={() => setErledigt(true)} onBeruehrt={() => setBeruehrt(true)} abspielen={abspielen} />
       {hinweis}
       <KlingtFalsch />
       <div
