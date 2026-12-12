@@ -205,11 +205,9 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
           </button>
         </div>
       )}
-      {meldung && (
-        <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
-          {hoerbar(meldung, meldungNr)}
-        </p>
-      )}
+      <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
+        {meldung ? hoerbar(meldung, meldungNr) : null}
+      </Ansage>
     </div>
   );
 }

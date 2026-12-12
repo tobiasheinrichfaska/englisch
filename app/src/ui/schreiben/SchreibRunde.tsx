@@ -1,3 +1,4 @@
+import { Ansage } from '../Ansage';
 import { useEffect, useId, useRef, useState } from 'react';
 import { geschichteLaden, geschichteSpeichern } from '../../io/geschichte';
 import { uebernehmen, eintragPruefen, gueltigeFigur, einfuegen, type Eintrag, type Gespeichert } from '../../logic/schreiben/geschichte';
@@ -150,10 +151,10 @@ export function SchreibRunde({
       </button>
     </div>
   );
-  const hinweis = (fehler || nichtGespeichert) && (
-    <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
-      {fehler !== undefined ? hoerbar(fehler, fehlerNr) : 'Die Geschichte wird auf diesem Gerät nicht gespeichert.'}
-    </p>
+  const hinweis = (
+    <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
+      {fehler ? hoerbar(fehler, fehlerNr) : nichtGespeichert ? 'Die Geschichte wird auf diesem Gerät nicht gespeichert.' : null}
+    </Ansage>
   );
   const neuAnfangen = () => {
     speichern({ figuren: stand.figuren, eintraege: [] });

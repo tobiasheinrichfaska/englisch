@@ -165,11 +165,9 @@ function Schritt({
           onAnhoeren={abspielen}
         />
       ) : null}
-      {meldung && (
-        <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
-          {hoerbar(meldung, meldungNr)}
-        </p>
-      )}
+      <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
+        {meldung ? hoerbar(meldung, meldungNr) : null}
+      </Ansage>
       <KlingtFalsch />
     </div>
   );
@@ -294,11 +292,9 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
                 Zurück zu den Übungen
               </button>
             )}
-            {meldung && (
-              <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
-                {hoerbar(meldung, meldungNr)}
-              </p>
-            )}
+            <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
+              {meldung ? hoerbar(meldung, meldungNr) : null}
+            </Ansage>
           </>
         ) : (
           <>

@@ -1802,8 +1802,9 @@ async function verbindung(engine, pruefe) {
   await gastgeber.getByRole('button', { name: 'Einladen (Lehrergerät)' }).click();
   if (!(await gastgeber.evaluate(() => typeof RTCPeerConnection === 'function'))) {
     // Playwright's WebKit on Windows has no WebRTC (Safari on the iPad has): the page must say so.
-    await gastgeber.getByRole('alert').waitFor({ timeout: 5000 }).catch(() => undefined);
-    const meldung = (await gastgeber.getByRole('alert').allTextContents()).join(' ');
+    // with text: the page's alert regions are in it before their message (empty, WCAG 4.1.3)
+    await gastgeber.getByRole('alert').filter({ hasText: /\S/ }).first().waitFor({ timeout: 5000 }).catch(() => undefined);
+    const meldung = (await gastgeber.getByRole('alert').filter({ hasText: /\S/ }).allTextContents()).join(' ');
     pruefe('Ohne WebRTC: verständliche Meldung statt Absturz', meldung.includes('WebRTC fehlt'), meldung.slice(0, 80));
     await browser.close();
     return;
@@ -1846,7 +1847,7 @@ async function verbindung(engine, pruefe) {
     await gastgeber.getByText('Einladung für das 2. iPad').waitFor({ timeout: 10000 });
     pruefe('Gleich die nächste Einladung', true);
   } catch (e) {
-    const meldung = await gastgeber.getByRole('alert').allTextContents();
+    const meldung = await gastgeber.getByRole('alert').filter({ hasText: /\S/ }).allTextContents();
     pruefe('Verbindung ohne Server: verbunden, Name vom Lehrergerät, Ping zurück', false, meldung.join(' ') || String(e).slice(0, 120));
     await browser.close();
     return;

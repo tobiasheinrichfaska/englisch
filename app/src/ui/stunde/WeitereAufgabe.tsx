@@ -15,7 +15,8 @@ export function WeitereAufgabe({ daten, onFertig }: { daten: AppDaten; onFertig:
   if (!stand) return null;
   return (
     <section aria-label="Weitere Aufgabe" style={{ display: 'flex', flexDirection: 'column', gap: 12, background: FARBE.flaeche, borderRadius: 14, padding: 12 }}>
-      <GeraeteUndKinder abgewaehlt={abgewaehlt} onAbgewaehlt={setAbgewaehlt} />
+      {/* The lesson message has its live region in the round (Fuss or the end page) below: said once. */}
+      <GeraeteUndKinder abgewaehlt={abgewaehlt} onAbgewaehlt={setAbgewaehlt} ansagen={false} />
       <UebungFuerAlle daten={daten} kinder={ausgewaehlt(stand, abgewaehlt)} onGestartet={onFertig} />
       <button type="button" style={{ ...knopf, alignSelf: 'flex-start' }} onClick={onFertig}>
         Schließen

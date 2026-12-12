@@ -49,11 +49,14 @@ describe('always-mounted live regions (Ansage)', () => {
     expect(renderToStaticMarkup(createElement(StatusZeile, { text: '' }))).toContain('position:absolute');
   });
   /** The message is the content of an `<Ansage>` (not of a role element mounted only together with it). */
-  const inAnsage = (quelle: string, text: string) => {
-    const stelle = quelle.indexOf(text);
-    expect(stelle, text).toBeGreaterThan(-1);
-    const auf = quelle.lastIndexOf('<Ansage', stelle);
-    return auf > -1 && !quelle.slice(auf, stelle).includes('</Ansage>') && !quelle.slice(auf, stelle).includes('role=');
+  const inAnsage = (quelle: string, text: string, vorkommen = 1) => {
+    // every place of the text in the file (a message shown in several branches is in a region in each)
+    const stellen = [...quelle.matchAll(new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'))].map((m) => m.index);
+    expect(stellen.length, text).toBe(vorkommen);
+    return stellen.every((stelle) => {
+      const auf = quelle.lastIndexOf('<Ansage', stelle);
+      return auf > -1 && !quelle.slice(auf, stelle).includes('</Ansage>') && !quelle.slice(auf, stelle).includes('role=');
+    });
   };
   it.each([
     ['stunde/GemeinsameRunde.tsx', 'Getrennt: ${'],
@@ -76,7 +79,22 @@ describe('always-mounted live regions (Ansage)', () => {
     ['uebungen/Runde.tsx', 'hoerbar(meldung, meldungNr)'],
     ['uebungen/Teilnehmer.tsx', 'hoerbar(fehler, fehlerNr)'],
     ['stunde/Fuss.tsx', 'Das Lehrergerät hat nicht geantwortet'],
-  ])('%s: „%s“ is said in an always-mounted region', (datei, text) => {
-    expect(inAnsage(readFileSync(`src/ui/${datei}`, 'utf8'), text)).toBe(true);
+    ['stunde/Fuss.tsx', 'hoerbar(meldung, meldungNr)'],
+    ['stunde/GemeinsameRunde.tsx', 'hoerbar(meldung, meldungNr)', 2],
+    ['netz/NetzSeite.tsx', 'für den Ton zu lang'],
+    ['netz/NetzSeite.tsx', '{hinweis}'],
+    ['netz/NetzSeite.tsx', '${wieder.hinweis'],
+    ['netz/NetzSeite.tsx', '{fehler}'],
+    ['schreiben/SchreibRunde.tsx', 'hoerbar(fehler, fehlerNr)'],
+    ['schreiben/SchreibRunde.tsx', 'nicht gespeichert.'],
+  ] as [string, string, number?][])('%s: „%s“ is said in an always-mounted region', (datei, text, vorkommen) => {
+    expect(inAnsage(readFileSync(`src/ui/${datei}`, 'utf8'), text, vorkommen)).toBe(true);
+  });
+  it('the lesson message of the device list has an always-mounted region, said once under „Weitere Aufgabe“', () => {
+    const quelle = readFileSync('src/ui/stunde/GeraeteUndKinder.tsx', 'utf8');
+    expect(quelle.match(/<Ansage rolle="alert"[^>]*>\s*\{meldung \? hoerbar\(meldung, meldungNr\) : null\}/g)).toHaveLength(2);
+    expect(quelle).not.toContain('role="alert"');
+    // the round's own region (Fuss or end page) says it there; the list only shows it
+    expect(readFileSync('src/ui/stunde/WeitereAufgabe.tsx', 'utf8')).toMatch(/<GeraeteUndKinder [^>]*ansagen=\{false\}/);
   });
 });

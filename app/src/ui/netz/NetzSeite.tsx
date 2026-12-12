@@ -391,11 +391,9 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
               <Ansage style={{ margin: 0, fontSize: 16, color: FARBE.leise }}>
                 {tonAn && !zuLang ? 'Der Ton läuft in Schleife. Auf dem iPad „Beitreten“ › „Mit dem Mikrofon hören“. Laut genug stellen.' : null}
               </Ansage>
-              {tonAn && zuLang && (
-                <p role="alert" style={{ margin: 0, fontSize: 16, color: FARBE.fehler }}>
-                  Diese Einladung ist für den Ton zu lang – bitte den Code scannen.
-                </p>
-              )}
+              <Ansage rolle="alert" style={{ margin: 0, fontSize: 16, color: FARBE.fehler }}>
+                {tonAn && zuLang ? 'Diese Einladung ist für den Ton zu lang – bitte den Code scannen.' : null}
+              </Ansage>
             </>
           ) : (
             kamera !== 'startet' &&
@@ -429,11 +427,9 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
           </button>
         </div>
       </details>
-      {hinweis && (
-        <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
-          {hinweis}
-        </p>
-      )}
+      <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
+        {hinweis}
+      </Ansage>
       <StatusZeile text={entfernt} style={{ fontSize: 18 }} />
       {stunde.verbunden.map((v) => {
         const code = v.getrennt ? wieder.codes.get(v.id) : undefined;
@@ -787,11 +783,9 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
       <Ansage style={{ margin: 0, fontSize: 20 }}>{getrennt && wieder.verbindet ? 'Verbinde wieder mit dem Lehrergerät …' : null}</Ansage>
       {getrennt && !wieder.verbindet && (
         <>
-          {stunde.meldung && (
-            <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 20 }}>
-              {stunde.meldung} {wieder.hinweis}
-            </p>
-          )}
+          <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 20 }}>
+            {stunde.meldung ? `${stunde.meldung} ${wieder.hinweis ?? ''}` : null}
+          </Ansage>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <button type="button" style={hauptknopf} onClick={nochmal}>
               Wieder beitreten
@@ -817,11 +811,9 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
           {name && <AmGeraet />}
         </>
       )}
-      {fehler && (
-        <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 20 }}>
-          {fehler}
-        </p>
-      )}
+      <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 20 }}>
+        {fehler}
+      </Ansage>
       {phase === 'fehler' && (
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
           <button type="button" style={knopf} onClick={nochmal}>
