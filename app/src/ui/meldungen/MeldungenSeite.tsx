@@ -59,7 +59,7 @@ export function MeldungenSeite({ onZurueck }: { onZurueck: () => void }) {
           <>
             <ul style={{ margin: 0, paddingLeft: 20, display: 'flex', flexDirection: 'column', gap: 6 }}>
               {liste.map((m) => (
-                <li key={`${m.von}|${m.text}`}>
+                <li key={`${m.von}|${m.text}`} style={{ overflowWrap: 'anywhere' }}>
                   <strong>
                     „<span lang="en">{m.text}</span>“
                   </strong>
