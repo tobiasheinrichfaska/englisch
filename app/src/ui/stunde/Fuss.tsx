@@ -2,6 +2,7 @@ import { Ansage } from '../Ansage';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { anhalten } from '../../io/vorlesen';
 import { ichTue, mitGeraet } from '../../logic/stunde/anzeige';
+import { zuhoerenMoeglich } from '../../logic/stunde/ablauf';
 import { darfBlaettern, dranBei, istGastgeber, kinderAn, kinderDerAufgabe, leserBei, schnappenDarf, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
 import { tippWirkt, type FussLage } from '../../logic/fokus/tipp';
 import { rundenSchritte } from '../../logic/uebungen/runde';
@@ -52,7 +53,9 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
   const darf = darfBlaettern(stand, ich, u.aufgabe);
   const schritt = rundenSchritte(level, u.seed, u.wahlen)[u.karte];
   const offeneWahl = schritt?.art === 'wahl' && schritt.gewaehlt === undefined;
-  const wartet = u.zuhoeren && !u.vorgelesen && !gastgeber;
+  // A secret card (Tabu) is never read out first, even if the task came with „Erst zuhören“ (stored or sent).
+  const mitZuhoeren = u.zuhoeren && zuhoerenMoeglich(level);
+  const wartet = mitZuhoeren && !u.vorgelesen && !gastgeber;
   const offen = u.modus === 'schnappen' && !leser;
   const duerfen = schnappenDarf(stand, u.aufgabe);
   const hier = gastgeber ? [] : kinderAn(stand, ich).filter((k) => kinderDerAufgabe(stand, u.aufgabe).some((x) => x.id === k.id));
@@ -163,7 +166,7 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
           )}
         </div>
       )}
-      {u.zuhoeren && !u.vorgelesen && (meinZug || (gastgeber && !offen)) && (
+      {mitZuhoeren && !u.vorgelesen && (meinZug || (gastgeber && !offen)) && (
         <button
           type="button"
           style={{ ...hauptknopf, alignSelf: 'flex-start', opacity: gesendet ? 0.5 : 1 }}

@@ -76,8 +76,10 @@ export function uebungBeenden(stand: Stand, aufgabe?: string): Ergebnis {
 export function weiter(stand: Stand, vonGeraet: string, beiKarte?: number, ablauf?: Ablauf, aufgabe?: string): Ergebnis {
   const u = aufgabeFuer(stand, vonGeraet, aufgabe);
   if (typeof u !== 'string' && u.karte < u.karten && darf(stand, u, vonGeraet) && (beiKarte === undefined || beiKarte === u.karte)) {
-    if (u.zuhoeren && !u.vorgelesen && !istGastgeber(stand, vonGeraet)) return nein('Erst „Vorgelesen ✓“ tippen.');
     const schritt = ablauf?.(u.id, u.level, u.seed, u.wahlen)?.[u.karte];
+    // A secret card (Tabu) is never read out first — even a task stored or sent with „Erst zuhören“ goes on.
+    const geheim = schritt?.art === 'karte' && schritt.geheim === true;
+    if (u.zuhoeren && !u.vorgelesen && !geheim && !istGastgeber(stand, vonGeraet)) return nein('Erst „Vorgelesen ✓“ tippen.');
     if (schritt?.art === 'wahl' && schritt.gewaehlt === undefined) return nein('Erst eine Antwort wählen.');
   }
   return blaettern(stand, vonGeraet, 1, beiKarte, aufgabe);
