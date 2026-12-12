@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { rundenLevel, zuhoerenVoreingestellt } from '../../logic/stunde/ablauf';
+import { rundenLevel, zuhoerenMoeglich, zuhoerenVoreingestellt } from '../../logic/stunde/ablauf';
 import { ichTue } from '../../logic/stunde/anzeige';
 import { ausgewaehlt, reiheFuer, type Modus } from '../../logic/stunde/stunde';
 import type { AppDaten } from '../../logic/uebungen/typen';
@@ -13,7 +13,7 @@ const wahl = { display: 'flex', gap: 10, alignItems: 'center', fontSize: 18, min
 /**
  * The host gives a task to the children ticked in „Geräte und Kinder“: exercise, level and „Erst zuhören“
  * (the others see the text only after the reader confirmed „Vorgelesen ✓“) — preset for
- * levels that are read — and how the readers are found: „Reihum“ or „Schnappen“. Only their
+ * levels that are read, not offered for a secret level (Tabu) — and how the readers are found: „Reihum“ or „Schnappen“. Only their
  * iPads show it, until it is done; iPads that already do a task are not free for another.
  */
 export function UebungFuerAlle({ daten, kinder, onGestartet }: { daten: AppDaten; kinder: readonly string[]; onGestartet?: () => void }) {
@@ -32,7 +32,9 @@ export function UebungFuerAlle({ daten, kinder, onGestartet }: { daten: AppDaten
   if (!stand) return null;
   const uebung = uebungen.find((u) => u.id === uebungId);
   const level = rundenLevel(daten, uebungId, levelNr);
-  const mitZuhoeren = zuhoeren ?? (level ? zuhoerenVoreingestellt(level) : false);
+  // A secret level (Tabu) has no „Erst zuhören“: the guessers never see the card, the explainer reads nothing out.
+  const zuhoerenFrei = level !== undefined && zuhoerenMoeglich(level);
+  const mitZuhoeren = zuhoerenFrei && (zuhoeren ?? zuhoerenVoreingestellt(level));
   const reihe = reiheFuer(stand, kinder);
   const niemand = reihe.length === 0;
   const namen = reihe.map((id) => stand.kinder.find((k) => k.id === id)?.name ?? id);
@@ -80,10 +82,12 @@ export function UebungFuerAlle({ daten, kinder, onGestartet }: { daten: AppDaten
           )}
         </select>
       </label>
-      <label style={wahl}>
-        <input type="checkbox" checked={mitZuhoeren} onChange={(e) => setZuhoeren(e.target.checked)} style={{ width: 24, height: 24 }} />
-        Erst zuhören – die anderen sehen den Text erst nach „Vorgelesen ✓“
-      </label>
+      {zuhoerenFrei && (
+        <label style={wahl}>
+          <input type="checkbox" checked={mitZuhoeren} onChange={(e) => setZuhoeren(e.target.checked)} style={{ width: 24, height: 24 }} />
+          Erst zuhören – die anderen sehen den Text erst nach „Vorgelesen ✓“
+        </label>
+      )}
       <fieldset style={{ display: 'flex', flexDirection: 'column', gap: 6, border: 'none', margin: 0, padding: 0 }}>
         <legend style={{ fontSize: 17, padding: 0, marginBottom: 4 }}>Wer ist dran?</legend>
         <label style={wahl}>

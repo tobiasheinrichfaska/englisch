@@ -2,7 +2,7 @@ import { Ansage } from '../Ansage';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { anhalten, ortSetzen, vorlesen, vorlesenFehler } from '../../io/vorlesen';
 import { dranZeile, ichTue, kartenVerborgen, meldungZu } from '../../logic/stunde/anzeige';
-import { rundenLevel } from '../../logic/stunde/ablauf';
+import { rundenLevel, zuhoerenMoeglich } from '../../logic/stunde/ablauf';
 import { aufgabeName, aufgabeVon, dranBei, geraeteDerAufgabe, istGastgeber, leserBei, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
 import { uebungMitId } from '../../logic/uebungen/menue';
 import { kartenStand, rundenSchritte, zufall, type KartenStand } from '../../logic/uebungen/runde';
@@ -106,7 +106,7 @@ function Schritt({
   if (!schritt || schrittFehlt(schritte, u.karte)) return <VersionHinweis />;
   // Tabu: the guessers' iPads show nothing of the card — no word, no forbidden words, no picture.
   const verborgen = kartenVerborgen(level, meinZug, gastgeber);
-  const zuhoeren = u.zuhoeren && !meinZug && !gastgeber && !u.vorgelesen && !offen && !verborgen;
+  const zuhoeren = u.zuhoeren && zuhoerenMoeglich(level) && !meinZug && !gastgeber && !u.vorgelesen && !offen && !verborgen;
   const name = leserBei(stand, u.karte, u.aufgabe)?.name ?? '…';
   const bild = schritt.art === 'karte' ? schritt.karte.bild : undefined;
 

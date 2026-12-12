@@ -15,7 +15,7 @@ import { meldungSpeichern } from '../../io/meldungen';
 import { abstandErreicht } from '../../logic/meldungen/meldungen';
 import { vorlesen } from '../../io/vorlesen';
 import { stundeSchuetzen } from '../../io/wachbleiben';
-import { ablaufAus } from '../../logic/stunde/ablauf';
+import { ablaufAus, zuhoerenFuer } from '../../logic/stunde/ablauf';
 import {
   anfrageText,
   anwenden,
@@ -424,7 +424,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
           return false;
         }
         const id = mehr.ersetzt ?? neueAufgabeId(s.stand);
-        const gestartet = neuerStand(uebungStarten(s.stand, uebungId, schritte.length, seed, { level, zuhoeren, kinder, ...mehr }));
+        const gestartet = neuerStand(uebungStarten(s.stand, uebungId, schritte.length, seed, { level, zuhoeren: zuhoerenFuer(schritte, zuhoeren), kinder, ...mehr }));
         if (gestartet) setAnsicht(id);
         return gestartet;
       },

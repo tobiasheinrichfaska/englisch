@@ -548,6 +548,8 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
    Danach: „🤫 Wer „Ich erkläre!“ tippt, sieht die Karte – die anderen raten.“, unten „Noch offen – wer erklärt?“ und „Ich erkläre!“-Knöpfe; **kein** „Rate mit – … erklärt“, keine Karte. Bei der Auswahl auf dem Lehrergerät hieß „Schnappen“: „… ist dran und sieht die Karte“ (nicht „alle sehen den Text“).
 7. Auf iPad 1 **„Ich erkläre! (Mia)“** tippen.
    Danach: iPad 1 zeigt die Karte, iPad 2 „🤫 Rate mit – Mia erklärt. Du siehst die Karte nicht.“
+8. Auf dem Lehrergerät „Aufgabe beenden“, dann bei **Sprechen › Erklären** die Auswahl ansehen und jedes Level einmal wählen.
+   Danach: Es gibt **kein** Kästchen „Erst zuhören“. Nach dem Start hat das iPad des erklärenden Kindes **keinen** „Vorgelesen ✓“-Knopf, und „Weiter ▶“ ist sofort frei (nicht „Erst „Vorgelesen ✓““). **Nicht offensichtlich:** Die Ratenden sehen die Karte nie, es gibt nichts vorzulesen.
 
 ## MT-82: Doppeltipp auf „Weiter ▶“ blättert nur eine Karte
 

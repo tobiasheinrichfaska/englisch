@@ -87,9 +87,12 @@ export interface LaufendeUebung {
   readonly rundeAb: number;
 }
 
-/** A step of the running exercise as the host knows it from the exercise data. */
+/**
+ * A step of the running exercise as the host knows it from the exercise data. `geheim`: a card of a secret level
+ * (Tabu) — only the explainer sees it, so there is nothing to read out first („Erst zuhören“ does not apply).
+ */
 export type SchrittArt =
-  | { readonly art: 'karte' }
+  | { readonly art: 'karte'; readonly geheim?: true }
   | { readonly art: 'wahl'; readonly optionen: number; readonly gewaehlt?: number };
 
 /**
