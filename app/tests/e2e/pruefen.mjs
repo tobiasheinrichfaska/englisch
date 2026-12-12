@@ -850,9 +850,21 @@ async function uebungen(engine, pruefe) {
   await page.getByRole('button', { name: 'Level 1' }).click();
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
-  pruefe('Tab über „Ja, neu“ hinaus schließt „Neu anfangen?“, der Fortschritt bleibt',
+  // The next control after the wrapper is „Namen ändern“ top right (the manual test MT-50 5c says so).
+  pruefe('Tab über „Ja, neu“ hinaus schließt „Neu anfangen?“, der Fortschritt bleibt, Fokus auf „Namen ändern“',
     (await frage.count()) === 0 && (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0
-    && (await page.evaluate(() => document.activeElement !== document.body)));
+    && (await page.getByRole('button', { name: 'Namen ändern' }).evaluate((e) => e === document.activeElement)),
+    await page.evaluate(() => document.activeElement?.textContent ?? ''));
+  // Shift-Tab from „Nein, weiter“ goes back to the Level button (still inside, the question stays); Escape there closes
+  // it too (it did nothing), focus stays on the button.
+  await page.getByRole('button', { name: 'Level 1' }).click();
+  await page.keyboard.press('Shift+Tab');
+  const aufKnopf = (await frage.count()) === 1
+    && (await page.getByRole('button', { name: /^Level 1/ }).evaluateAll((l) => l.some((e) => e === document.activeElement)));
+  await page.keyboard.press('Escape');
+  pruefe('Escape auf dem Level-Knopf schließt „Neu anfangen?“, Fokus bleibt auf dem Knopf', aufKnopf && (await frage.count()) === 0
+    && (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0
+    && (await page.getByRole('button', { name: 'Level 1' }).evaluate((e) => e === document.activeElement)));
   await page.getByRole('button', { name: 'Level 1' }).click();
   const daneben = await page.evaluate(() => {
     // A spot outside the question and the button that is no control (a tap there must do nothing else).

@@ -9,7 +9,8 @@ import { FARBE, hauptknopf, knopf } from './stil';
  * „Neu anfangen?“ (an element of the page, no history entry: the system's back closes the question first).
  * Focus goes to the safe „Nein, weiter“ and comes back to the button when the question closes.
  * It covers the round below it, so it also closes (no focus move) when focus leaves it, at a tap next to it, at Escape
- * outside it and when the round moves to another step.
+ * outside it and when the round moves to another step. Escape inside it (on the button too) closes it with focus on the
+ * button.
  */
 export function NeuAnfangen({
   levelNr,
@@ -82,6 +83,14 @@ export function NeuAnfangen({
       onBlur={(e) => {
         if (offen && aussenSchliesst(huelleRef.current, 'fokus', e.relatedTarget)) setOffen(false);
       }}
+      // Escape inside closes the question, in it and on the „Level N“ button itself (outside the group: it did nothing
+      // there); focus goes to (or stays on) the button.
+      onKeyDown={(e) => {
+        if (offen && e.key === 'Escape') {
+          e.stopPropagation();
+          schliessen();
+        }
+      }}
     >
       <button
         ref={knopfRef}
@@ -100,12 +109,6 @@ export function NeuAnfangen({
         <div
           role="group"
           aria-label="Neu anfangen?"
-          onKeyDown={(e) => {
-            if (e.key === 'Escape') {
-              e.stopPropagation();
-              schliessen();
-            }
-          }}
           style={{
             position: 'absolute',
             top: '100%',
