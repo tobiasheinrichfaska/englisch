@@ -3,6 +3,7 @@ import json
 
 import pytest
 
+import build
 from build import load_documents, load_vocab_store
 from src.logic.lesson import (SECTION_REQUIREMENTS, chunk, duplicate_errors, resolve_vocab, story_english, turn_labels,
                               validate_lesson)
@@ -291,6 +292,25 @@ def test_two_vocabulary_files_must_not_share_an_id(tmp_path):
         (tmp_path / f"{name}.json").write_text(json.dumps({"id": "ESSEN", "items": []}), encoding="utf-8")
     with pytest.raises(ValueError, match=r"ESSEN\.json.*TIERE\.json"):
         load_vocab_store(tmp_path)
+
+
+@pytest.mark.parametrize("inhalt", [{"items": []}, {"id": "", "items": []}, {"id": 5, "items": []}])
+def test_main_reports_a_vocabulary_file_without_a_valid_id(inhalt, tmp_path, monkeypatch, capsys):
+    """A missing id crashed `python build.py` with a bare KeyError naming no file."""
+    (tmp_path / "KAPUTT.json").write_text(json.dumps(inhalt), encoding="utf-8")
+    echt = build.load_vocab_store
+    monkeypatch.setattr(build, "load_vocab_store", lambda: echt(tmp_path))
+    assert build.main(["--check"]) == 1
+    assert "FEHLER KAPUTT.json:" in capsys.readouterr().out
+
+
+def test_main_reports_two_vocabulary_files_with_the_same_id(tmp_path, monkeypatch, capsys):
+    for name in ("ESSEN", "TIERE"):
+        (tmp_path / f"{name}.json").write_text(json.dumps({"id": "ESSEN", "items": []}), encoding="utf-8")
+    echt = build.load_vocab_store
+    monkeypatch.setattr(build, "load_vocab_store", lambda: echt(tmp_path))
+    assert build.main(["--check"]) == 1
+    assert "FEHLER TIERE.json:" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize("section", ["story", "abc_list"])

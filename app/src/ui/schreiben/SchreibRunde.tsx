@@ -8,7 +8,7 @@ import type { SchreibLevel, Token } from '../../logic/uebungen/typen';
 import { LevelWahl, type LevelName } from '../uebungen/LevelWahl';
 import { useSchrittSperre } from '../uebungen/entprellen';
 import { useFokusBei, useNachObenBei } from '../uebungen/fokus';
-import { FARBE, GLOSSE, NUR_VORLESEN, ZIEL, hauptknopf, klein, knopf, kopfknopf } from '../uebungen/stil';
+import { FARBE, LEVEL_GEWAEHLT, GLOSSE, NUR_VORLESEN, ZIEL, hauptknopf, klein, knopf, kopfknopf } from '../uebungen/stil';
 import { hoerbar } from '../../logic/meldungen/wiederholung';
 
 const englisch = (tokens: readonly Token[]) => tokens.map((t) => t.en).join(' ');
@@ -206,7 +206,7 @@ export function SchreibRunde({
                         figuren: dabei ? stand.figuren.filter((n) => n !== f.name) : alleFiguren.filter((n) => n === f.name || stand.figuren.includes(n)),
                       })
                     }
-                    style={{ ...klein, ...(dabei ? { background: FARBE.gruen, color: '#fff' } : {}) }}
+                    style={{ ...klein, ...(dabei ? LEVEL_GEWAEHLT : {}) }}
                   >
                     {f.bild} <span lang="en">{f.name}</span>
                   </button>
@@ -286,7 +286,7 @@ export function SchreibRunde({
             ['rede', '💬 Jemand sagt etwas'],
           ] as const
         ).map(([wert, beschriftung]) => (
-          <button key={wert} type="button" aria-pressed={art === wert} onClick={() => setArt(wert)} style={art === wert ? hauptknopf : knopf}>
+          <button key={wert} type="button" aria-pressed={art === wert} onClick={() => setArt(wert)} style={art === wert ? { ...knopf, ...LEVEL_GEWAEHLT } : knopf}>
             {beschriftung}
           </button>
         ))}
@@ -302,7 +302,7 @@ export function SchreibRunde({
                 type="button"
                 aria-pressed={figur === f.name}
                 onClick={() => setFigur(f.name)}
-                style={{ ...klein, ...(figur === f.name ? { background: FARBE.gruen, color: '#fff' } : {}) }}
+                style={{ ...klein, ...(figur === f.name ? LEVEL_GEWAEHLT : {}) }}
               >
                 {f.bild} <span lang="en">{f.name}</span>
               </button>

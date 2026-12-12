@@ -9,7 +9,7 @@ import { LevelWahl, type LevelName } from './LevelWahl';
 import { NeuAnfangen } from './NeuAnfangen';
 import { useFokusBei, useNachObenBei } from './fokus';
 import { useSchrittSperre } from './entprellen';
-import { FARBE, NAME_UMBRUCH, NUR_VORLESEN, hauptknopf, knopf, kopfknopf } from './stil';
+import { FARBE, LEVEL_GEWAEHLT, NAME_UMBRUCH, NUR_VORLESEN, hauptknopf, knopf, kopfknopf } from './stil';
 import { hoerbar } from '../../logic/meldungen/wiederholung';
 
 /** How far a finger may move and still count as a tap (px). */
@@ -203,7 +203,7 @@ function Aufgabe({
                   ...knopf,
                   fontSize: 44,
                   padding: '16px 28px',
-                  ...(gewaehlt ? { background: FARBE.gruen, color: '#fff' } : {}),
+                  ...(gewaehlt ? LEVEL_GEWAEHLT : {}),
                   ...(falsch.includes(z) ? { textDecoration: 'line-through', opacity: 0.4 } : {}),
                 }}
                 onClick={() => waehle(z)}
