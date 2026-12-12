@@ -1803,6 +1803,50 @@ async function namenAllerSeiten(engine, pruefe) {
   await browser.close();
 }
 
+/**
+ * WCAG 1.4.10: a 20-letter child name must not push the turn line (reader's iPad and teacher's device) or the
+ * „Ich lese! (Name)“ buttons (Schnappen) off a 320 px screen (iPad Slide Over). One iPad with two such children.
+ */
+async function langerNameRunde(engine, pruefe) {
+  const browser = await playwright[engine].launch();
+  const neu = async () => (await seiteMitTon(await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true }))).page;
+  const lang = ['W'.repeat(20), 'V'.repeat(20)];
+  const ipad = await neu();
+  await namenAufDemGeraet(ipad, lang);
+  const gastgeber = await neu();
+  await gastgeber.goto(NETZ_SEITE);
+  const box = await gastgeber.getByRole('button', { name: 'Per QR aufnehmen' }).boundingBox();
+  await gastgeber.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await gastgeber.getByRole('button', { name: 'Einladen (Lehrergerät)' }).click();
+  if (!(await gastgeber.evaluate(() => typeof RTCPeerConnection === 'function'))) {
+    await browser.close();
+    return;
+  }
+  try {
+    await gastgeber.getByRole('img', { name: 'Einladung' }).waitFor({ timeout: 10000 });
+    await einladungOeffnen(ipad, await gastgeber.getByTestId('einladung-link').inputValue());
+    await gastgeber.getByTestId('antwort-eingabe').fill(await ipad.getByTestId('antwort-text').inputValue());
+    await gastgeber.getByRole('button', { name: 'Verbinden' }).click();
+    await ipad.getByText('Dieses Gerät heißt jetzt „iPad 1“.').waitFor({ timeout: 20000 });
+    await gastgeber.getByText(/Verbunden mit iPad 1 ✓/).waitFor({ timeout: 20000 });
+    for (const s of [ipad, gastgeber]) await s.setViewportSize({ width: 320, height: 1000 });
+    // Anything of the round that starts right of the 320 px edge counts (the page itself clips instead of scrolling).
+    const ueberstand = (seite) => seite.evaluate(() => [...document.querySelectorAll('main *')].filter((e) => e.getBoundingClientRect().right > 321 && e.getClientRects().length > 0).map((e) => `${e.tagName} ${Math.round(e.getBoundingClientRect().right)}`));
+    for (const modus of ['Reihum', 'Schnappen']) {
+      await gastgeber.getByLabel(new RegExp(`^${modus}`)).check();
+      await gastgeber.getByRole('button', { name: /^Für 2 Kinder starten ▶$/ }).click();
+      await ipad.getByRole('button', { name: modus === 'Reihum' ? 'Vorgelesen ✓' : /^Ich /, exact: false }).first().waitFor({ timeout: 10000 });
+      const [a, b] = [await ueberstand(ipad), await ueberstand(gastgeber)];
+      pruefe(`Gemeinsame Runde (${modus}): zwei Kindernamen mit 20 Buchstaben bei 320 px – nichts ragt rechts hinaus (iPad und Lehrergerät)`,
+        a.length === 0 && b.length === 0, `iPad: ${a.slice(0, 3).join(', ') || 'nichts'}; Lehrergerät: ${b.slice(0, 3).join(', ') || 'nichts'}`);
+      await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).click();
+    }
+  } catch (e) {
+    pruefe('Gemeinsame Runde mit langem Namen ohne Abbruch', false, abbruch(e));
+  }
+  await browser.close();
+}
+
 async function verbindung(engine, pruefe) {
   const browser = await playwright[engine].launch();
   // With the sound hook (seiteMitTon): „🔊 Für alle“ is checked on every device of the lesson; and every peer
@@ -3113,6 +3157,7 @@ for (const engine of engines) {
     await namenAllerSeiten(engine, pruefe);
     await statusLesbar(engine, pruefe);
     await verbindung(engine, pruefe);
+    await langerNameRunde(engine, pruefe);
     await tonBeitritt(engine, pruefe);
     await antwortOhneVerbindung(engine, pruefe);
     await einladungVerbraucht(engine, pruefe);

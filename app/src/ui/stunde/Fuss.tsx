@@ -7,7 +7,7 @@ import { tippWirkt, type FussLage } from '../../logic/fokus/tipp';
 import { rundenSchritte } from '../../logic/uebungen/runde';
 import type { RundenLevel } from '../../logic/uebungen/typen';
 import { unterRand } from '../../logic/stunde/passung';
-import { FARBE, hauptknopf, knopf } from '../uebungen/stil';
+import { FARBE, NAME_UMBRUCH, hauptknopf, knopf } from '../uebungen/stil';
 import { FOKUS_NIE } from '../fokusRettung';
 import { LeserWahl } from './LeserWahl';
 import { useStunde } from './stunde';
@@ -129,7 +129,7 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
         </p>
       )}
       {offen && gastgeber && (
-        <p style={{ margin: 0, fontSize: 17, color: FARBE.leise }}>
+        <p style={{ margin: 0, fontSize: 17, color: FARBE.leise, ...NAME_UMBRUCH }}>
           {duerfen.length > 0 ? `Dürfen schnappen: ${duerfen.map((k) => mitGeraet(stand, k)).join(', ')}` : 'Niemand darf gerade schnappen.'}
         </p>
       )}
@@ -140,7 +140,7 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
               <button
                 key={k.id}
                 type="button"
-                style={{ ...hauptknopf, fontSize: 24, opacity: geschnappt ? 0.5 : 1 }}
+                style={{ ...hauptknopf, ...NAME_UMBRUCH, fontSize: 24, opacity: geschnappt ? 0.5 : 1 }}
                 // aria-disabled, not disabled: a disabled button drops the focus to the page while it waits.
                 aria-disabled={geschnappt || undefined}
                 data-fuss="schnappen"
@@ -155,7 +155,7 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
                 {hier.length > 1 ? ` (${k.name})` : ''}
               </button>
             ) : (
-              <span key={k.id} style={{ fontSize: 17, color: FARBE.leise }}>
+              <span key={k.id} style={{ fontSize: 17, color: FARBE.leise, ...NAME_UMBRUCH }}>
                 {k.name} war in dieser Runde schon dran – erst die anderen.
               </span>
             ),
