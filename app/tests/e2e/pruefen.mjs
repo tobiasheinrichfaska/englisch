@@ -1815,8 +1815,8 @@ async function langerNameRunde(engine, pruefe) {
   await namenAufDemGeraet(ipad, lang);
   const gastgeber = await neu();
   await gastgeber.goto(NETZ_SEITE);
-  const box = await gastgeber.getByRole('button', { name: 'Per QR aufnehmen' }).boundingBox();
-  await gastgeber.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  // By role, not by a measured box: the wheel lays itself out again once its size is known (see „Beitreten (iPad)“).
+  await gastgeber.getByRole('button', { name: 'Per QR aufnehmen' }).click();
   await gastgeber.getByRole('button', { name: 'Einladen (Lehrergerät)' }).click();
   if (!(await gastgeber.evaluate(() => typeof RTCPeerConnection === 'function'))) {
     await browser.close();
