@@ -1817,7 +1817,10 @@ const LANGE_NAMEN = ['W'.repeat(20), 'V'.repeat(20)];
 const namenUeberstand = (seite, namen) => seite.evaluate((namen) => {
   const wurzel = document.querySelector('main') ?? document.body;
   const raus = [wurzel, ...wurzel.querySelectorAll('*')]
-    .filter((e) => e.getClientRects().length > 0 && namen.some((n) => (e.textContent ?? '').includes(n)) && e.scrollWidth > e.clientWidth + 1)
+    // A <select> shows its chosen option cut to its box by design (the list opens in full), and its scrollWidth is the
+    // widest option on some platforms (Chromium on Windows): it counts only when the box itself leaves the screen.
+    .filter((e) => e.getClientRects().length > 0 && namen.some((n) => (e.textContent ?? '').includes(n))
+      && (e.tagName === 'SELECT' ? e.getBoundingClientRect().right > innerWidth + 1 : e.scrollWidth > e.clientWidth + 1))
     .map((e) => `${e.tagName} ${e.clientWidth}/${e.scrollWidth} „${(e.textContent ?? '').slice(0, 24)}“`);
   return { raus, breite: Math.max(wurzel.scrollWidth, document.documentElement.scrollWidth) };
 }, namen);
