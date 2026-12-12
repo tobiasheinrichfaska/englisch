@@ -1020,6 +1020,31 @@ async function uebungen(engine, pruefe) {
   await page.getByRole('button', { name: /^Hello!/ }).click();
   await page.getByRole('button', { name: /^Fertig ✓/ }).click();
   pruefe('Schreiben: Rex sagt etwas', await page.getByText('“Woof! Hello!”').isVisible());
+  {
+    // A long unbroken word (a 60-letter run) must break inside the story's paragraphs at 320 px (Slide Over), narration and speech alike.
+    await page.setViewportSize({ width: 320, height: 640 });
+    const lang = 'Supercalifragilisticexpialidocious'.repeat(2).slice(0, 60);
+    for (const art of ['erzaehlen', 'rede']) {
+      if (art === 'rede') {
+        await page.getByRole('button', { name: '💬 Jemand sagt etwas' }).click();
+        await page.getByRole('group', { name: 'Wer sagt es?' }).getByRole('button', { name: /Rex/ }).click();
+      } else {
+        await page.getByRole('group', { name: 'Was schreibst du?' }).getByRole('button').first().click();
+      }
+      await page.getByRole('textbox', { name: /auf Englisch|weitererzählen/ }).fill(lang);
+      await page.getByRole('button', { name: /^Fertig ✓/ }).click();
+      await page.waitForTimeout(450);
+    }
+    const mass = await page.evaluate((w) => [...document.querySelectorAll('p')].filter((p) => p.textContent.includes(w))
+      .map((p) => ({ breit: p.scrollWidth, innen: p.clientWidth, rechts: Math.round(p.getBoundingClientRect().right) })), lang);
+    pruefe('Schreiben: langes Wort bricht um (320 px), Erzählung und wörtliche Rede', mass.length >= 1 && mass.every((m) => m.breit <= m.innen && m.rechts <= 320), JSON.stringify(mass));
+    await ohneUeberlauf('Schreiben: langes Wort – kein waagerechter Überlauf (320)');
+    for (let i = 0; i < 2; i += 1) {
+      await page.getByRole('button', { name: /Letzten Teil zurücknehmen/ }).click();
+      await page.waitForTimeout(450);
+    }
+    await page.setViewportSize({ width: 820, height: 1180 });
+  }
   await page.reload();
   await page.waitForTimeout(700);
   await oeffne('Schreiben · Lesen');

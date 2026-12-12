@@ -9,7 +9,7 @@ import type { SchreibLevel, Token } from '../../logic/uebungen/typen';
 import { LevelWahl, type LevelName } from '../uebungen/LevelWahl';
 import { useSchrittSperre } from '../uebungen/entprellen';
 import { useFokusBei, useNachObenBei } from '../uebungen/fokus';
-import { FARBE, LEVEL_GEWAEHLT, GLOSSE, NUR_VORLESEN, ZIEL, hauptknopf, klein, knopf, kopfknopf } from '../uebungen/stil';
+import { FARBE, LEVEL_GEWAEHLT, GLOSSE, NAME_UMBRUCH, NUR_VORLESEN, ZIEL, hauptknopf, klein, knopf, kopfknopf } from '../uebungen/stil';
 import { hoerbar } from '../../logic/meldungen/wiederholung';
 
 const englisch = (tokens: readonly Token[]) => tokens.map((t) => t.en).join(' ');
@@ -45,18 +45,19 @@ function Chip({ tokens, onTippen }: { tokens: readonly Token[]; onTippen: () => 
   );
 }
 
-function Erzaehlung({ eintraege, figuren }: { eintraege: readonly Eintrag[]; figuren: SchreibLevel['figuren'] }) {
+/** The story so far; typed text has no break opportunity in a long unbroken word, so every line may break anywhere. */
+export function Erzaehlung({ eintraege, figuren }: { eintraege: readonly Eintrag[]; figuren: SchreibLevel['figuren'] }) {
   const bild = (name: string) => figuren.find((f) => f.name === name)?.bild ?? '💬';
   return (
     <div lang="en" style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 22, lineHeight: 1.35 }}>
       {eintraege.map((e, i) =>
         e.art === 'rede' ? (
-          <p key={i} style={{ margin: 0, background: FARBE.gruenHell, borderRadius: 14, padding: '8px 14px', alignSelf: 'flex-start' }}>
+          <p key={i} style={{ margin: 0, background: FARBE.gruenHell, borderRadius: 14, padding: '8px 14px', alignSelf: 'flex-start', ...NAME_UMBRUCH }}>
             <span aria-hidden="true">{bild(e.figur)} </span>
             <strong>{e.figur}:</strong> “{e.text}”
           </p>
         ) : (
-          <p key={i} style={{ margin: 0 }}>
+          <p key={i} style={{ margin: 0, ...NAME_UMBRUCH }}>
             {e.text}
           </p>
         ),
