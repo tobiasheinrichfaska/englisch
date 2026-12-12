@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { beiMeldungen, meldungenLaden, meldungenLeeren } from '../../io/meldungen';
 import { kopierStand, meldungenText, zeitText } from '../../logic/meldungen/meldungen';
+import { hoerbar } from '../../logic/meldungen/wiederholung';
 import { unterRand } from '../../logic/stunde/passung';
+import { StatusZeile } from '../netz/NetzSeite';
 import { FARBE, hauptknopf, klein, knopf } from '../uebungen/stil';
 
 /**
@@ -13,16 +15,19 @@ export function MeldungenSeite({ onZurueck }: { onZurueck: () => void }) {
   const [versuch, setVersuch] = useState<{ text: string; ok: boolean }>();
   useEffect(() => beiMeldungen(() => setListe(meldungenLaden())), []);
   const text = useMemo(() => meldungenText(liste), [liste]);
+  const [versuchNr, setVersuchNr] = useState(0);
   const stand = kopierStand(text, versuch);
   const kopieren = async () => {
     try {
       await navigator.clipboard.writeText(text);
       setVersuch({ text, ok: true });
+      setVersuchNr((n) => n + 1);
     } catch {
       // No clipboard (older Safari, file://): the text field below is selected for copying by hand.
       const feld = document.getElementById('meldungen-text');
       if (feld instanceof HTMLTextAreaElement) feld.select();
       setVersuch({ text, ok: false });
+      setVersuchNr((n) => n + 1);
     }
   };
   return (
@@ -82,11 +87,11 @@ export function MeldungenSeite({ onZurueck }: { onZurueck: () => void }) {
                 Liste leeren
               </button>
             </div>
-            {stand === 'von-hand' && (
-              <p role="alert" style={{ margin: 0, color: FARBE.fehler }}>
-                Kopieren ging nicht von selbst. Der Text oben ist markiert – bitte von Hand kopieren.
-              </p>
-            )}
+            {/* Always mounted, and the counter makes a repeated identical result change the text (WCAG 4.1.3). */}
+            <StatusZeile
+              text={stand === 'offen' ? '' : hoerbar(stand === 'kopiert' ? 'Kopiert.' : 'Kopieren ging nicht von selbst. Der Text oben ist markiert – bitte von Hand kopieren.', versuchNr)}
+              style={stand === 'von-hand' ? { color: FARBE.fehler } : undefined}
+            />
           </>
         )}
       </div>
