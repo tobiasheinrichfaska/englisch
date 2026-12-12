@@ -150,24 +150,24 @@ export function waehlen(stand: Stand, vonGeraet: string, beiKarte: number, optio
 
 /**
  * „Ich lese!“ (the children see what comes and may try to grab a text): a child at the asking iPad grabs the current card of its task. The first grab the host gets
- * wins — a later one is refused („Zu spät – Mia liest schon.“); a child who read in this round waits until
+ * wins — a later one is refused („Zu spät – Mia ist schon dran.“); a child who read in this round waits until
  * every child of the task had a card (`schnappenDarf`). The same child again changes nothing.
  */
 export function schnappen(stand: Stand, vonGeraet: string, kindId: string, beiKarte?: number, aufgabe?: string): Ergebnis {
   const u = aufgabeFuer(stand, vonGeraet, aufgabe);
   if (typeof u === 'string') return nein(u);
-  if (u.modus !== 'schnappen') return nein('Bei dieser Aufgabe wird reihum gelesen.');
+  if (u.modus !== 'schnappen') return nein('Bei dieser Aufgabe ist man reihum dran.');
   if (beiKarte !== undefined && beiKarte !== u.karte) return nein('Die Karte hat schon gewechselt.');
   if (u.karte >= u.karten) return nein('Die Übung ist schon geschafft.');
   const kind = kindMitId(stand, kindId);
   if (!kind) return nein(UNBEKANNTES_KIND);
   const schon = festerLeser(u, u.karte);
   if (schon === kindId) return ja(stand);
-  if (schon !== undefined) return nein(`Zu spät – ${kindMitId(stand, schon)?.name ?? 'ein anderes Kind'} liest schon.`);
+  if (schon !== undefined) return nein(`Zu spät – ${kindMitId(stand, schon)?.name ?? 'ein anderes Kind'} ist schon dran.`);
   if (geraetVon(stand, kindId)?.id !== vonGeraet) return nein(`„${kind.name}“ sitzt nicht an diesem Gerät.`);
   if (!aktuelleReihe(stand, u).some((k) => k.id === kindId)) return nein(`„${kind.name}“ macht bei dieser Aufgabe nicht mit.`);
   if (!rundeOffen(stand, u).some((k) => k.id === kindId)) {
-    return nein(`${kind.name} hat in dieser Runde schon gelesen – erst sind die anderen dran.`);
+    return nein(`${kind.name} war in dieser Runde schon dran – erst sind die anderen dran.`);
   }
   return ja(mitAufgabe(stand, { ...u, vergeben: { ...u.vergeben, [u.karte]: kindId }, vorgelesen: false }));
 }
