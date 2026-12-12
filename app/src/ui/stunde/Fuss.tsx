@@ -184,7 +184,8 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
         {keineAntwort && !u.vorgelesen ? 'Das Lehrergerät hat nicht geantwortet – bitte noch einmal „Vorgelesen ✓“ tippen.' : null}
       </Ansage>
       {darf && (
-        <div style={{ display: 'flex', gap: 10, justifyContent: 'space-between' }}>
+        // Wraps when both buttons do not fit (320 px, wider fonts: WebKit overflowed by 16 px); „Weiter“ stays right.
+        <div style={{ display: 'flex', gap: 10, justifyContent: 'space-between', flexWrap: 'wrap' }}>
           <button
             type="button"
             style={{ ...knopf, opacity: u.karte === 0 ? 0.4 : 1 }}
@@ -197,7 +198,7 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
           </button>
           <button
             type="button"
-            style={{ ...hauptknopf, opacity: wartet || offeneWahl ? 0.4 : 1 }}
+            style={{ ...hauptknopf, marginLeft: 'auto', opacity: wartet || offeneWahl ? 0.4 : 1 }}
             disabled={wartet || offeneWahl}
             data-fuss="weiter"
             onClick={() => { if (!schrittFrei(true)) return; merkeTipp('weiter', lage); anhalten(); if (!anfragen({ typ: 'weiter', aufgabe: u.aufgabe, karte: u.karte, leser: leser?.id ?? null })) vergissTipp(); }}

@@ -41,6 +41,12 @@ describe('long names in a shared round', () => {
     }
   });
 
+  it('the footer row „◀ Zurück“ / „Weiter“ wraps instead of overflowing at 320 px (WebKit, 16 px)', () => {
+    const q = quelle('Fuss.tsx');
+    expect(q).toMatch(/justifyContent: 'space-between', flexWrap: 'wrap' \}\}>\s*<button[^>]*?[\s\S]*?◀ Zurück/);
+    expect(q).toMatch(/\.\.\.hauptknopf, marginLeft: 'auto',[^\n]*\n[^\n]*\n[^\n]*data-fuss="weiter"/);
+  });
+
   it("the reader's line on the iPad breaks anywhere (WebKit overflowed it with break-word alone)", () => {
     expect(quelle('Fuss.tsx')).toMatch(/const zeile: CSSProperties = \{[^}]*\.\.\.NAME_UMBRUCH \}/);
   });
