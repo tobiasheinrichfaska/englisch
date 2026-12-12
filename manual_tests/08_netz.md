@@ -185,7 +185,7 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
 1. Auf dem Lehrergerät unter „Verbindung zu iPad 2 beendet“ auf **„iPad 2 entfernen“** tippen.
    Danach: iPad 2 verschwindet aus der Liste; Tom und Ben stehen unter „Ohne Gerät“ – das Lehrergerät kann sie in der Geräte-Auswahl an ein anderes iPad setzen.
 2. iPad 2 in Safari wieder öffnen (Seite neu laden).
-   Danach: iPad 2 zeigt „Wieder in die Stunde?“. Der Versuch endet nach etwa 8 Sekunden mit „Das Lehrergerät hat nicht geantwortet.“ iPad 2 erscheint auf dem Lehrergerät nicht wieder in der Liste. **Nicht offensichtlich:** Das iPad war beim Entfernen getrennt, deshalb erfährt es dort noch nichts davon.
+   Danach: iPad 2 zeigt „Wieder in die Stunde?“. Darunter steht „Verbinde wieder mit dem Lehrergerät …“, nach bis zu 8 Sekunden „Noch nicht zurück – das iPad versucht es gleich noch einmal.“ Es versucht es nach 5, 10, 20, 40 und dann alle 60 Sekunden (etwa 7 Minuten), danach steht „Von selbst ging es nicht zurück in die Stunde.“ iPad 2 erscheint auf dem Lehrergerät nicht wieder in der Liste. **Nicht offensichtlich:** Das iPad war beim Entfernen getrennt, deshalb erfährt es dort noch nichts davon.
 3. Auf dem Lehrergerät **„iPad aufnehmen“** tippen, auf iPad 2 „Beitreten“ öffnen (dort steht noch „Dieses iPad war „iPad 2“ in der Stunde: …“) und die Einladung des Lehrergeräts scannen.
    Danach: iPad 2 zeigt „Das Lehrergerät hat dieses iPad aus der Stunde genommen.“; auf der Beitreten-Seite steht weder „Wieder beitreten“ noch „… wieder aufnehmen“. Danach erneut per Einladung beitreten: iPad 2 kommt als **neues** iPad (nächste Nummer) und Tom sitzt nicht automatisch daran.
 4. Ganz unten auf **„Stunde beenden“** tippen.

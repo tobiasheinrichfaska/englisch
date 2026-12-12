@@ -426,7 +426,7 @@
    Danach: Der Satz klingt, die Sprechblase zeigt ihn nach der Wahl.
    Dann **„👥 Alle zusammen“** tippen. Danach: Der Satz klingt, darunter steht „Alle sprechen den Satz jetzt zusammen nach!“ – die Kinder sprechen im Chor.
 3. Bei einer Antwort **„Text zeigen“** tippen, dann oben **„📖 Text zeigen“**.
-   Danach: Erst dieser Satz, dann alle Sätze stehen da. **Nicht offensichtlich:** Beim nächsten Schritt sind die Sätze wieder verdeckt.
+   Danach: Erst dieser Satz, dann alle Sätze stehen da; der obere Knopf heißt jetzt „👂 Nur hören“ und verdeckt sie wieder. **Nicht offensichtlich:** Die Wahl oben bleibt von Schritt zu Schritt erhalten; nur das „Text zeigen“ bei einer einzelnen Antwort gilt für diesen Schritt und ist beim nächsten wieder zurückgesetzt.
 4. Dasselbe als gemeinsame Runde (zwei iPads, Aufgabe „Sprechen › Gespräche“).
    Danach: Auf dem iPad des Kindes, das dran ist, zeigt sich der Hörmodus; die anderen iPads folgen wie bisher.
 
@@ -483,7 +483,7 @@
 ## MT-BA: Bild je Antwort im Gespräch
 
 1. **Gespräche** → ein Level → **„Los“**.
-   Danach: Jede Antwort (A, B, C) hat links ein großes Bild (z. B. 👋 bei „Hello“, 🍕 bei „pizza“, 💷 bei „pounds“), auch im Modus **„👂 Nur hören“**, wo der Text verdeckt ist.
+   Danach: Jede Antwort (A, B, C) hat links ein großes Bild (z. B. 👋 bei „Hello“, 🍕 bei „pizza“, 💷 bei „pounds“), auch im Hörmodus (oben steht „📖 Text zeigen“), wo der Text verdeckt ist.
 2. Zwei Antworten nur anhand der Bilder unterscheiden, eine **„🔊 anhören“** und wählen.
    Danach: Das Kind findet die gehörte Antwort am Bild wieder; das Gespräch geht weiter.
 3. Die Bilder auf Unsinn prüfen (Gespräche, alle Level durchblättern).

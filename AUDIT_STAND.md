@@ -53,6 +53,8 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     sound sender refuses a low rate (`AbtastrateZuNiedrig`); #185 identical repeated feedback messages are
     re-announced to screen readers (`hoerbar()` appends a no-break space on every odd event). Caveat for #185:
     untested with a real screen reader; NVDA/JAWS in Firefox may stay silent on whitespace-only changes.
+  - Round 45: #187 identical repeated speaker and shared-round messages are re-announced.
+  - Round 46: wording of MT-39 step 2 (reload of a removed iPad) and of MT-HM step 3 / MT-BA step 1.
   - No finding: round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e.
 - The clean-round counter is **0**: every round so far had at least one finding (round 44 too). Goal: two consecutive clean
