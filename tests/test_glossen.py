@@ -27,6 +27,8 @@ VERBOTEN = [
     # "home" after a motion verb is "nach Hause", not "zuhause" (= at home); "Are you lost?" is "verirrt", not "verloren".
     (re.compile(r"\b(?:fly|go|goes|come|comes|walk|walks|run|runs|get|gets)=\S+\s+home\W*=zuhause", re.I), "motion verb + home=zuhause (use nach_Hause)"),
     (re.compile(r"\blost\W*=verloren", re.I), "lost=verloren (use verirrt)"),
+    # An adjective inside a title is lowercase in German (The=Der new=neue Boy=Junge), only nouns are capitalised.
+    (re.compile(r"[\w']+=[\w'?!.,]+\s+New=Neue\b"), "capitalised adjective New=Neue inside a title (use New=neue)"),
     (re.compile(r"\bTV=Fernseher\s+man=Mann\b"), "TV=Fernseher man=Mann (use TV_man=Fernsehmann)"),
 ]
 
