@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-12, after round 52)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-12, after round 53)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -33,7 +33,7 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
 
 ## State
 
-- `origin/test` at `a3eda14` (after #203; later commits: `git log origin/main..origin/test`). `main` is untouched by the audit.
+- `origin/test` at `3a02966` (after #207; later commits: `git log origin/main..origin/test`). `main` is untouched by the audit.
 - Rounds 37 and 38 (fixed, merged): #155 to #161 (accessible name of "⚑ Klingt falsch?", wheel label
   contrast, unpinned guards in publishing, Stunde, `io/` and the generator). The Dependabot alert on
   `minimatch` is stale (`test` locks 11.0.10); it clears with the release `test` → `main`, which also brings
@@ -76,10 +76,15 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     drained, which hid failing checks (new `app/tests/e2e/ausgabe.mjs`); #204 the double-tap step guard measured
     handler time, so on a slow device a double tap skipped a step; it now uses the event's own `timeStamp`
     (`entprellen.ts`). MT-82 on a real iPad remains the device check.
-  - No finding: round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
+  - Round 53: #207 long child names (20 letters) overflowed at 320 px in shared rounds (turn pill, Schnappen button,
+    Steuerung order list and chooser), fixed with `NAME_UMBRUCH`; #206 a JSON syntax error or invalid UTF-8 in a data
+    file ended `build.py` in a traceback that named no file, now a `DatenFehler` with `FEHLER <datei>: … Zeile/Spalte`
+    (a BOM is accepted). Found while fixing: #208 the browser check for the wrong-number focus in Münzrunde depended on
+    luck (it failed in about 1 of 730 runs and aborted the run); it now tries up to 20 times and has no stray „Zurück“.
+  - No finding: round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
-- The clean-round counter is **0** after round 52: round 51 was clean, round 52 had findings again. Goal: two
+- The clean-round counter is **0** after round 53: round 51 was clean, rounds 52 and 53 had findings. Goal: two
   consecutive clean whole-project rounds.
 
 ## Known and left (judgement calls, do not report again)
