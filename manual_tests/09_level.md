@@ -11,7 +11,7 @@
 
 **Schritte:**
 1. Die Seite ansehen.
-   Danach: Oben „Level“ mit den Knöpfen 1 bis 10, die **1** ist grün. Darunter „Level 1: Zahlen 1 bis 5“, dann „Es fängt an: **Mia**“ und „Los ▶“.
+   Danach: Oben „Level“ mit den Knöpfen 1 bis 10, die **1** ist grün. Darunter „Level 1: Zahlen 1 bis 5“, dann „Es fängt an: **Mia**“ und „Los ▶“. Ist eine andere Zahl grün, zuerst die **1** antippen.
 2. Auf die **7** tippen.
    Danach: Die 7 ist grün, darunter „Level 7: Bis 100, mit Übergang“.
 3. Auf **„Los ▶“** tippen.
@@ -71,7 +71,7 @@
 
 **Schritte:**
 1. Die Seite ansehen.
-   Danach: „Level 1: A Day at the Zoo“; die Knöpfe 1 bis 8.
+   Danach: „Level 1: A Day at the Zoo“; die Knöpfe 1 bis 8. Ist eine andere Zahl grün, zuerst die **1** antippen.
 2. Auf die **4** tippen und dann auf **„Los ▶“**.
    Danach: „Jetzt liest: **Mia**“ und die erste Zeile der Geschichte. Oben links nur „Level 4“, **keine** Angabe „1 von …“ – wie lang die Geschichte wird, hängt von der Wahl ab.
 3. Mit „Weiter: … ▶“ weiterlesen, bis „Jetzt wählt: …“ erscheint.
@@ -101,7 +101,7 @@
 
 ## MT-55: Geschichten schreiben
 
-**Voraussetzungen:** Mia und Tom sind gespeichert. Die Übung **Schreiben** (Bereich Lesen) ist offen.
+**Voraussetzungen:** Mia und Tom sind gespeichert. Die Übung **Schreiben** (Bereich Lesen) ist offen. In Schreiben gibt es noch keine Geschichte (sonst „Neue Geschichte“ › „Ja, Geschichte löschen“); MT-49 aus `07_app.md` lässt eine gespeicherte Geschichte zurück.
 
 **Schritte:**
 1. Die Seite ansehen.
