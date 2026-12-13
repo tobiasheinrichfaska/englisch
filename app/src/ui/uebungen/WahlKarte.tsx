@@ -67,7 +67,8 @@ export function WahlKarte({
           </button>
           {hoeren && (
             <p style={{ margin: 0, fontSize: 18, color: FARBE.leise }}>
-              Erst anhören, dann alle zusammen nachsprechen, dann einen Satz wählen.
+              {/* Only a device that may choose is told to choose (shared round: the iPads not on turn have no „sagen“). */}
+              {waehlbar ? 'Erst anhören, dann alle zusammen nachsprechen, dann einen Satz wählen.' : 'Erst anhören, dann alle zusammen nachsprechen.'}
             </p>
           )}
         </>
