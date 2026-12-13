@@ -17,6 +17,7 @@ import {
   zufall,
   type KartenStand,
   drangekommenText,
+  gespraechAnweisung,
 } from '../../logic/uebungen/runde';
 import type { Karte, RundenLevel, Token } from '../../logic/uebungen/typen';
 import { anhalten, vorlesen, vorlesenFehler } from '../../io/vorlesen';
@@ -272,7 +273,7 @@ export function Runde({
       )}
       {aktuell.art === 'wahl' && aktuell.rolle && level.art === 'geschichte' && level.rollen && (
         <span style={{ fontSize: 22, fontWeight: 700 }}>
-          {level.rollen[aktuell.rolle]} Was sagst du? Wähle einen Satz und lies ihn vor.
+          {level.rollen[aktuell.rolle]} {gespraechAnweisung(hoeren)}
         </span>
       )}
       {aktuell.art === 'karte' && stand ? (
