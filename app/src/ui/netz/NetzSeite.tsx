@@ -698,7 +698,9 @@ function Beitreten({ eingeladen, scannen }: { eingeladen?: Uint8Array | undefine
         </p>
       )}
       <Ansage style={{ margin: 0, fontSize: 20 }}>
-        {['bereit', 'scannen', 'fehler'].includes(phase) && !schonDabei && stunde.meldung ? stunde.meldung : null}
+        {/* Why the last lesson let this iPad go („… beendet“, „entfernt“, „voll“): news only (`meldungFrisch`), as at
+            the wheel — beside a later invitation it is no word of that one (R71-T1). */}
+        {['bereit', 'scannen', 'fehler'].includes(phase) && !schonDabei && stunde.meldungFrisch && stunde.meldung ? stunde.meldung : null}
       </Ansage>
       {phase === 'bereit' && (
         <>

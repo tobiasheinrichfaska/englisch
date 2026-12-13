@@ -215,6 +215,21 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
         // What the last lesson said on this device (as an iPad: „… hat die Stunde beendet.“, „entfernt“, „voll“)
         // is no word of the new one: it would stand in red under „Geräte und Kinder“ (regression).
         setMeldung(undefined);
+        // What this device kept as an iPad: its ended connection to a host („Verbindung zu Lehrergerät beendet“
+        // with „Lehrergerät entfernen“ in the new lesson, „Getrennt: Lehrergerät“ in every task — R71-S1), a
+        // channel not yet closed (a refused join closes after VOLL_SCHLIESSEN_MS), its clock samples, names and
+        // counters. Out of the map first, so a closing channel's handlers see they are replaced and do nothing.
+        const alte = [...kanaele.current.values()];
+        kanaele.current.clear();
+        alte.forEach((k) => k.schliessen());
+        verpasst.current.clear();
+        gesendet.current.clear();
+        gemeldet.current.clear();
+        uhr.current = [];
+        hatteKinder.current = false;
+        namenAusstehend.current = undefined;
+        setVerbunden([]);
+        setAnsicht(undefined);
         setzen({ rolle: 'gastgeber', ich: GASTGEBER_ID, stand: r.stand });
       },
       /** `platzFuer`: the connection came through that iPad's standing place — it is that iPad, whatever it says. */
