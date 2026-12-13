@@ -24,6 +24,12 @@ export function hinweisZuruecknehmen(hinweis: string | undefined): (jetzt: strin
 export const BEENDEN_SPERRE_MS = 800;
 
 /**
+ * A message of the lesson („Das Lehrergerät hat die Stunde beendet.“) is news this long: the wheel and the choice
+ * page of „Gerät aufnehmen“ show it until then, not until the next lesson.
+ */
+export const MELDUNG_FRISCH_MS = 20_000;
+
+/**
  * The join page's step: an iPad that is back by itself needs the camera, an old error or a pending answer
  * (QR code, waiting text) no longer.
  */

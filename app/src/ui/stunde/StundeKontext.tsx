@@ -29,7 +29,7 @@ import { ortszeit, probeDazu, versatz, VORLAUF_MS, type Probe } from '../../logi
 import { ANMELDE_MS, VOLL_SCHLIESSEN_MS, eimerNehmen, eimerNeu } from '../../logic/stunde/drossel';
 import { anAlle, endeSenden, nachholen } from '../../logic/stunde/nachholen';
 import { anmeldung, anspruchPruefen, MAX_IPADS, namenMerken, namenSenden, namenUebernommen, nachNeustart, wiederkehrer, type Ausweis } from '../../logic/stunde/wieder';
-import { BEENDEN_SPERRE_MS, hinweisZuruecknehmen, meldungZu } from '../../logic/stunde/anzeige';
+import { BEENDEN_SPERRE_MS, MELDUNG_FRISCH_MS, hinweisZuruecknehmen, meldungZu } from '../../logic/stunde/anzeige';
 import type { AppDaten } from '../../logic/uebungen/typen';
 import { Kontext, type Sitzung, type StundeApi, type Verbunden } from './stunde';
 import { Wiederaufnahme, WiederKontext, kommtZurueck, type Verbund, type WiederApi } from './wiederaufnahme';
@@ -83,10 +83,18 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
   const [verbunden, setVerbunden] = useState<readonly Verbunden[]>(start.verbunden);
   const [meldung, setMeldungText] = useState<string>();
   const [meldungNr, setMeldungNr] = useState(0);
+  // Fresh for MELDUNG_FRISCH_MS after each message that is set (the effect below fades it).
+  const [meldungFrisch, setMeldungFrisch] = useState(false);
   const setMeldung = (neu: string | undefined) => {
     setMeldungText(neu);
+    setMeldungFrisch(neu !== undefined);
     if (neu !== undefined) setMeldungNr((n) => n + 1);
   };
+  useEffect(() => {
+    if (!meldungFrisch) return undefined;
+    const t = window.setTimeout(() => setMeldungFrisch(false), MELDUNG_FRISCH_MS);
+    return () => window.clearTimeout(t);
+  }, [meldungFrisch, meldungNr]);
   const [ausweis, setAusweis] = useState<Ausweis | undefined>(start.ausweis);
   const sitzungRef = useRef<Sitzung | null>(start.sitzung);
   const ausweisRef = useRef<Ausweis | undefined>(start.ausweis);
@@ -188,6 +196,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
       verbunden: [],
       meldung: undefined,
       meldungNr: 0,
+      meldungFrisch: false,
       ausweis: undefined,
       naechste: 1,
       ansicht: undefined,
@@ -203,6 +212,9 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
         wieder.vergessen();
         zaehlerSetzen(0);
         entfernte.current.clear();
+        // What the last lesson said on this device (as an iPad: „… hat die Stunde beendet.“, „entfernt“, „voll“)
+        // is no word of the new one: it would stand in red under „Geräte und Kinder“ (regression).
+        setMeldung(undefined);
         setzen({ rolle: 'gastgeber', ich: GASTGEBER_ID, stand: r.stand });
       },
       /** `platzFuer`: the connection came through that iPad's standing place — it is that iPad, whatever it says. */
@@ -517,8 +529,8 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
   useEffect(() => wieder.beobachten(!ausFragment(window.location.hash)), [wieder]);
 
   const wert = useMemo(
-    () => ({ ...api, sitzung, verbunden, meldung, meldungNr, ausweis, naechste, ansicht, beendenGesperrt }),
-    [api, sitzung, verbunden, meldung, meldungNr, ausweis, naechste, ansicht, beendenGesperrt],
+    () => ({ ...api, sitzung, verbunden, meldung, meldungNr, meldungFrisch, ausweis, naechste, ansicht, beendenGesperrt }),
+    [api, sitzung, verbunden, meldung, meldungNr, meldungFrisch, ausweis, naechste, ansicht, beendenGesperrt],
   );
   const wiederWert = useMemo(
     (): WiederApi => ({

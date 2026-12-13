@@ -3190,6 +3190,14 @@ async function neuLaden(gastgeber, ipad1, ipad2, pruefe) {
   await ipad1.waitForTimeout(500);
   pruefe('Nach „Stunde beenden“: die Beitreten-Seite des iPads ist neu – kein „Wieder beitreten“, kein „wieder aufnehmen“',
     geoffnet && (await frischBeitreten()));
+  // The same iPad now leads a lesson of its own: what its last lesson told it (red under „Geräte und Kinder“)
+  // is no word of the new one (R70-S1).
+  await ipad1.getByRole('button', { name: '← Zurück zum Rad' }).click();
+  await ipad1.getByRole('button', { name: 'Per QR aufnehmen' }).click();
+  await ipad1.getByRole('button', { name: 'Einladen (Lehrergerät)' }).click();
+  const eigeneStunde = await ipad1.getByRole('region', { name: 'Geräte und Kinder' }).waitFor({ timeout: 15000 }).then(() => true, () => false);
+  pruefe('Ein iPad nach „Stunde beendet“ lädt selbst ein: die neue Stunde zeigt die alte Meldung nicht',
+    eigeneStunde && (await ipad1.getByText('Das Lehrergerät hat die Stunde beendet.').count()) === 0);
   await ipad1.goto(NETZ_SEITE);
   await gastgeber.reload();
   await gastgeber.waitForTimeout(500);

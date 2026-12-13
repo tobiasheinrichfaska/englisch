@@ -27,7 +27,6 @@ const geladen: { daten: AppDaten } | { fehler: string } = (() => {
 })();
 
 const nichts = () => undefined;
-const MELDUNG_AM_RAD_MS = 20_000;
 
 export function App() {
   if ('fehler' in geladen) {
@@ -48,7 +47,7 @@ export function App() {
 function Uebungen({ daten }: { daten: AppDaten }) {
   useFokusRettung();
   const baum = useMemo(() => baumAus(daten), [daten]);
-  const { sitzung, ausweis, anfragen, meldung } = useStunde();
+  const { sitzung, ausweis, anfragen, meldung, meldungFrisch } = useStunde();
   // The names stay on this device (localStorage): every exercise starts with them at once. While an iPad is in
   // a lesson the teacher's device holds the one record of who sits here: the iPad shows
   // those names (StundeKontext stores them), and „Namen ändern“ sends the change there.
@@ -62,15 +61,8 @@ function Uebungen({ daten }: { daten: AppDaten }) {
   // After the lesson the iPad keeps the names it last had there (adjusted while rendering, not in an effect).
   const [zuletzt, setZuletzt] = useState<string>();
   const nach = namenNachgefuehrt(amGeraet, zuletzt, amGeraet?.length === 0 ? namenLaden() : undefined);
-  // A message of the lesson stands on the wheel for a while, not until the next lesson.
-  const [verblasst, setVerblasst] = useState<string>();
-  if (meldung === undefined && verblasst !== undefined) setVerblasst(undefined);
-  useEffect(() => {
-    if (meldung === undefined) return undefined;
-    const t = window.setTimeout(() => setVerblasst(meldung), MELDUNG_AM_RAD_MS);
-    return () => window.clearTimeout(t);
-  }, [meldung]);
-  const amRad = meldung === verblasst ? undefined : meldung;
+  // A message of the lesson stands on the wheel for a while (MELDUNG_FRISCH_MS), not until the next lesson.
+  const amRad = meldungFrisch ? meldung : undefined;
   if (nach) {
     setZuletzt(nach.zuletzt);
     if (nach.lokal) setLokal(nach.lokal);
