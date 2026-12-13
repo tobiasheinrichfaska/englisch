@@ -125,6 +125,17 @@ describe('the choice page shows the lesson\'s message only while it is news (R70
     expect(html).not.toContain(ENDE);
   });
 
+  it('a new invitation link opened after the fade shows the invitation, not the old message (R71-T1)', () => {
+    const html = nachDemEnde({ eingeladen: EINLADUNG }, ENDE, async () => {}, false);
+    expect(html).toContain('Das Lehrergerät lädt dieses iPad in die Stunde ein.');
+    expect(html).not.toContain(ENDE);
+  });
+
+  it('the join page right after the end (or a refusal) still says why (MT-39, MT-85)', () => {
+    const html = nachDemEnde({ eingeladen: EINLADUNG }, ENDE, async () => {});
+    expect(html).toContain(ENDE);
+  });
+
   // No jsdom here: the fade is the provider's timer, checked in the source; the wheel and the page read it.
   it('the provider fades the message after MELDUNG_FRISCH_MS; the wheel uses the same flag', () => {
     const anbieter = readFileSync('src/ui/stunde/StundeKontext.tsx', 'utf8');
