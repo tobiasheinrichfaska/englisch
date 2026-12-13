@@ -10,6 +10,14 @@ export function meldungZu(ergebnis: 'mp3' | 'fehlt' | 'fehler', text: string): s
 }
 
 /**
+ * A clip that sounds after all, after its hint was shown (io/vorlesen.ts, `spaet`): the state update that takes the
+ * hint back — only while that hint still shows, a newer message stays.
+ */
+export function hinweisZuruecknehmen(hinweis: string | undefined): (jetzt: string | undefined) => string | undefined {
+  return (jetzt) => (hinweis !== undefined && jetzt === hinweis ? undefined : jetzt);
+}
+
+/**
  * After „Aufgabe beenden“ the button rests this long: the next running task moves into the same place, and a
  * second quick tap must not end it too.
  */

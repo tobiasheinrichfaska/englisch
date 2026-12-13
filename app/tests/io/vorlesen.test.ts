@@ -3,6 +3,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 // A fake audio element: `play` rejects while `blockiert` (autoplay refused), else it "starts" and fires onplaying.
 class FakeAudio {
   static blockiert = true;
+  static langsam = false;
+  static letzte: FakeAudio | undefined;
+  constructor() {
+    FakeAudio.letzte = this;
+  }
   muted = false;
   paused = true;
   src = '';
@@ -17,6 +22,7 @@ class FakeAudio {
     this.paused = true;
   }
   play() {
+    if (FakeAudio.langsam) return new Promise<void>(() => undefined); // the file is still on its way
     if (FakeAudio.blockiert) return Promise.reject(new DOMException('blocked', 'NotAllowedError'));
     this.paused = false;
     queueMicrotask(() => this.onplaying?.());
@@ -25,6 +31,8 @@ class FakeAudio {
 }
 
 afterEach(() => {
+  FakeAudio.langsam = false;
+  vi.useRealTimers();
   vi.unstubAllGlobals();
   vi.resetModules();
 });
@@ -51,5 +59,60 @@ describe('Klingt falsch? after a blocked clip', () => {
     hoerer.get('click')?.[0]?.();
     await new Promise((r) => setTimeout(r, 0));
     expect(gemeldet).toEqual([]);
+  });
+});
+
+describe('a clip that starts after its hint was shown', () => {
+  const fensterStub = () =>
+    vi.stubGlobal('window', {
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+      setTimeout: (f: () => void, ms: number) => setTimeout(f, ms),
+      clearTimeout: (id: number) => clearTimeout(id),
+    });
+
+  it('tells the caller when the clip sounds after the call resolved fehler (slow network)', async () => {
+    vi.useFakeTimers();
+    fensterStub();
+    vi.stubGlobal('Audio', FakeAudio);
+    FakeAudio.langsam = true;
+    const v = await import('../../src/io/vorlesen');
+    const ergebnisse: string[] = [];
+    let spaet = 0;
+    void v.vorlesen('Zoo', undefined, () => (spaet += 1)).then((r) => ergebnisse.push(r));
+    await vi.advanceTimersByTimeAsync(4001);
+    expect(ergebnisse).toEqual(['fehler']);
+    expect(spaet).toBe(0);
+    FakeAudio.letzte?.onplaying?.(); // the file came at last: the child hears it
+    expect(spaet).toBe(1);
+  });
+
+  it('does not call it for a clip that started in time', async () => {
+    vi.useFakeTimers();
+    fensterStub();
+    vi.stubGlobal('Audio', FakeAudio);
+    FakeAudio.langsam = true;
+    const v = await import('../../src/io/vorlesen');
+    let spaet = 0;
+    const r = v.vorlesen('Zoo', undefined, () => (spaet += 1));
+    FakeAudio.letzte?.onplaying?.();
+    FakeAudio.letzte?.onended?.();
+    expect(await r).toBe('mp3');
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(spaet).toBe(0);
+  });
+
+  it('does not call it for a call a newer tap replaced', async () => {
+    vi.useFakeTimers();
+    fensterStub();
+    vi.stubGlobal('Audio', FakeAudio);
+    FakeAudio.langsam = true;
+    const v = await import('../../src/io/vorlesen');
+    let spaet = 0;
+    void v.vorlesen('Zoo', undefined, () => (spaet += 1));
+    await vi.advanceTimersByTimeAsync(4001);
+    void v.vorlesen('Bus');
+    FakeAudio.letzte?.onplaying?.(); // „Bus“ sounds, not „Zoo“
+    expect(spaet).toBe(0);
   });
 });

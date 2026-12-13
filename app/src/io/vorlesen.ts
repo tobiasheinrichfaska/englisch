@@ -101,8 +101,10 @@ export function tonFreischaltenBeimErstenTipp(): void {
  * Plays the text's MP3 — at once (called straight from a tap: no await before `play`, iPad and Android allow
  * sound only in answer to a touch), or at `beginn` (Date.now() time; the teacher's device has it played on every
  * iPad at once, logic/stunde/uhr.ts). A call stopped by a newer one resolves 'mp3' (no hint).
+ * `spaet` is called when the clip starts to sound after all, though the call already resolved 'fehler' (slow network:
+ * the file came after START_MS) — the caller takes its hint back then.
  */
-export function vorlesen(text: string, beginn?: number): Promise<VorlesErgebnis> {
+export function vorlesen(text: string, beginn?: number, spaet?: () => void): Promise<VorlesErgebnis> {
   anhalten();
   const nr = aufruf;
   const pfad = liste ? mp3Fuer(liste, text) : undefined;
@@ -111,8 +113,13 @@ export function vorlesen(text: string, beginn?: number): Promise<VorlesErgebnis>
   t.muted = false;
   t.src = pfad;
   const warten = beginn === undefined ? 0 : wartezeit(beginn, undefined, Date.now());
-  return new Promise((fertig) => {
+  return new Promise((aufloesen) => {
     let start: number | undefined;
+    let ergebnis: VorlesErgebnis | undefined; // how the call resolved (the first answer counts)
+    const fertig = (r: VorlesErgebnis) => {
+      ergebnis ??= r;
+      aufloesen(r);
+    };
     // A clip that never starts must not fail silently (seen with Playwright's WebKit, which loaded
     // nothing and said nothing) — after START_MS without sound the page shows a hint.
     const frist = window.setTimeout(() => {
@@ -131,6 +138,7 @@ export function vorlesen(text: string, beginn?: number): Promise<VorlesErgebnis>
       freigegeben = true;
       window.clearTimeout(frist);
       for (const f of beimSpielen) f(gespielt);
+      if (ergebnis === 'fehler') spaet?.();
     };
     t.onended = () => {
       if (nr === aufruf) fertig('mp3');

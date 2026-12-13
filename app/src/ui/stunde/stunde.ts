@@ -61,8 +61,9 @@ export interface StundeApi {
   /**
    * „🔊 Für alle“ (synchronous playback on all devices): the host has the clip played on
    * every iPad of the task and here at the same moment, a little ahead (logic/stunde/uhr.ts). Elsewhere: only here.
+   * `spaet`: as in io/vorlesen.ts (the clip sounds here after all, after it resolved 'fehler').
    */
-  fuerAlle(aufgabe: string, text: string): Promise<VorlesErgebnis>;
+  fuerAlle(aufgabe: string, text: string, spaet?: () => void): Promise<VorlesErgebnis>;
   /** „Klingt falsch?“ on an iPad in the lesson: passed on to the teacher's device, which keeps it under the iPad's name. */
   melden(m: Meldung): void;
   ping(geraetId: string): void;

@@ -19,7 +19,8 @@ import {
   drangekommenText,
 } from '../../logic/uebungen/runde';
 import type { Karte, RundenLevel, Token } from '../../logic/uebungen/typen';
-import { anhalten, vorlesen, vorlesenFehler, type VorlesErgebnis } from '../../io/vorlesen';
+import { anhalten, vorlesen, vorlesenFehler } from '../../io/vorlesen';
+import { hinweisZuruecknehmen, meldungZu } from '../../logic/stunde/anzeige';
 import { scrollVerhalten } from '../../logic/uebungen/bewegung';
 import { useWenigBewegung } from '../navigation/farben';
 import { GespraechVerlauf } from './GespraechVerlauf';
@@ -32,12 +33,6 @@ import { useFokusBei, useNachObenBei } from './fokus';
 import { useSchrittSperre } from './entprellen';
 import { FARBE, NAME_UMBRUCH, NUR_VORLESEN, hauptknopf, klein, knopf, kopfknopf } from './stil';
 import { hoerbar } from '../../logic/meldungen/wiederholung';
-
-function meldungZu(ergebnis: VorlesErgebnis, text: string): string | undefined {
-  if (ergebnis === 'mp3') return undefined;
-  if (ergebnis === 'fehlt') return `Für „${text}“ fehlt die Aufnahme.`;
-  return 'Vorlesen hat nicht geklappt. Ist der Ton an? Bitte noch einmal tippen.';
-}
 
 /** A card: picture, rows word by word with „🔊“, „Aufdecken“ while something is hidden. */
 export function KartenAnsicht({
@@ -152,7 +147,12 @@ export function Runde({
   }, [gespraech, index, wahlen, wenigBewegung]);
   const abspielen = (text: string | undefined) => {
     if (!text) return;
-    void vorlesen(text).then((r) => setMeldung(meldungZu(r, text)));
+    let hinweis: string | undefined;
+    // A clip that sounds after its hint was shown takes the hint back.
+    void vorlesen(text, undefined, () => setMeldungText(hinweisZuruecknehmen(hinweis))).then((r) => {
+      hinweis = meldungZu(r, text);
+      setMeldung(hinweis);
+    });
   };
   const wort = (token: Token) => abspielen(token.wort);
   const aktuell = schritte[index];

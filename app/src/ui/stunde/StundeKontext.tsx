@@ -29,7 +29,7 @@ import { ortszeit, probeDazu, versatz, VORLAUF_MS, type Probe } from '../../logi
 import { ANMELDE_MS, VOLL_SCHLIESSEN_MS, eimerNehmen, eimerNeu } from '../../logic/stunde/drossel';
 import { anAlle, endeSenden, nachholen } from '../../logic/stunde/nachholen';
 import { anmeldung, anspruchPruefen, MAX_IPADS, namenMerken, namenSenden, namenUebernommen, nachNeustart, wiederkehrer, type Ausweis } from '../../logic/stunde/wieder';
-import { BEENDEN_SPERRE_MS, meldungZu } from '../../logic/stunde/anzeige';
+import { BEENDEN_SPERRE_MS, hinweisZuruecknehmen, meldungZu } from '../../logic/stunde/anzeige';
 import type { AppDaten } from '../../logic/uebungen/typen';
 import { Kontext, type Sitzung, type StundeApi, type Verbunden } from './stunde';
 import { Wiederaufnahme, WiederKontext, kommtZurueck, type Verbund, type WiederApi } from './wiederaufnahme';
@@ -343,8 +343,11 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
             } else if (v.t === 'zeit') uhr.current = probeDazu(uhr.current, { gesendet: v.a, gastgeber: v.b, zurueck: Date.now() });
             // „🔊 Für alle“ on the teacher's device: this iPad plays the clip when its clock shows the host's moment.
             else if (v.t === 'spielen') {
-              void vorlesen(v.text, ortszeit(v.um, versatz(uhr.current))).then((ergebnis) => {
-                const hinweis = meldungZu(ergebnis, v.text);
+              let hinweis: string | undefined;
+              // A clip that sounds after its hint was shown takes the hint back.
+              const spaet = () => setMeldungText(hinweisZuruecknehmen(hinweis));
+              void vorlesen(v.text, ortszeit(v.um, versatz(uhr.current)), spaet).then((ergebnis) => {
+                hinweis = meldungZu(ergebnis, v.text);
                 if (hinweis) setMeldung(hinweis);
               });
             }
@@ -438,13 +441,13 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
           setBeendenGesperrt(false);
         }, BEENDEN_SPERRE_MS);
       },
-      fuerAlle(aufgabe, text) {
+      fuerAlle(aufgabe, text, spaet) {
         const s = sitzungRef.current;
-        if (s?.rolle !== 'gastgeber') return vorlesen(text);
+        if (s?.rolle !== 'gastgeber') return vorlesen(text, undefined, spaet);
         const um = Date.now() + VORLAUF_MS;
         const nachricht = verbindungText({ t: 'spielen', text, um });
         for (const g of geraeteDerAufgabe(s.stand, aufgabe)) kanaele.current.get(g.id)?.senden(nachricht);
-        return vorlesen(text, um);
+        return vorlesen(text, um, spaet);
       },
       melden(m) {
         const s = sitzungRef.current;

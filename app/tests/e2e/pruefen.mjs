@@ -975,6 +975,29 @@ async function uebungen(engine, pruefe) {
     await oeffne('Zeitformen · Lesen');
     await los();
   }
+  {
+    // A clip that starts only after the 4-s limit (MP3 from a slow school network): the red hint shows, and goes away
+    // when the clip sounds after all — the child must not hear the word while being told it failed. The page is a
+    // file:// one (no request to hold back), so play() itself starts 5.5 s late here.
+    await page.evaluate(() => {
+      const play = HTMLMediaElement.prototype.play;
+      window.__playOrig = play;
+      HTMLMediaElement.prototype.play = function () {
+        if (this.muted) return play.call(this);
+        return new Promise((ok, nein) => setTimeout(() => play.call(this).then(ok, nein), 5500));
+      };
+    });
+    const hinweis = page.getByText('Vorlesen hat nicht geklappt', { exact: false });
+    await page.evaluate(() => (window.__beginn = []));
+    await page.getByRole('button', { name: '🔊 Anhören' }).nth(1).click();
+    const gezeigt = await hinweis.waitFor({ timeout: 5000 }).then(() => true, () => false);
+    const gespielt = await page.waitForFunction(() => window.__beginn.length > 0, null, { timeout: 10000 }).then(() => true, () => false);
+    const weg = await hinweis.waitFor({ state: 'detached', timeout: 2000 }).then(() => true, () => false);
+    await page.evaluate(() => { HTMLMediaElement.prototype.play = window.__playOrig; });
+    await page.waitForFunction(() => window.__tonElement?.paused || window.__tonElement?.ended, null, { timeout: 15000 }).catch(() => undefined);
+    pruefe('Vorlesen spät: der Hinweis „nicht geklappt“ verschwindet, wenn der Clip doch noch klingt', gezeigt && gespielt && weg,
+      `Hinweis gezeigt: ${gezeigt}, Clip begann: ${gespielt}, Hinweis weg: ${weg}`);
+  }
   await doppeltipp('Doppeltipp auf „Weiter“ (Zeitformen): genau ein Schritt, der Zähler wächst um 1');
   {
     // A held Enter on „Weiter“ (key repeat) moves exactly one step: the repeats are dropped, not only slowed to one per 350 ms.

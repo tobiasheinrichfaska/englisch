@@ -1,7 +1,7 @@
 import { Ansage } from '../Ansage';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { anhalten, ortSetzen, vorlesen, vorlesenFehler } from '../../io/vorlesen';
-import { dranZeile, ichTue, kartenVerborgen, meldungZu } from '../../logic/stunde/anzeige';
+import { dranZeile, hinweisZuruecknehmen, ichTue, kartenVerborgen, meldungZu } from '../../logic/stunde/anzeige';
 import { rundenLevel, zuhoerenMoeglich } from '../../logic/stunde/ablauf';
 import { aufgabeName, aufgabeVon, dranBei, geraeteDerAufgabe, istGastgeber, leserBei, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
 import { uebungMitId } from '../../logic/uebungen/menue';
@@ -99,7 +99,13 @@ function Schritt({
   const [alle, setAlle] = useState(fuerAlleGemerkt);
   const abspielen = (text: string | undefined) => {
     if (!text) return;
-    void (gastgeber && alle && !geheim ? fuerAlle(u.aufgabe, text) : vorlesen(text)).then((r) => setMeldung(meldungZu(r, text)));
+    let hinweis: string | undefined;
+    // A clip that sounds after its hint was shown takes the hint back.
+    const spaet = () => setMeldungText(hinweisZuruecknehmen(hinweis));
+    void (gastgeber && alle && !geheim ? fuerAlle(u.aufgabe, text, spaet) : vorlesen(text, undefined, spaet)).then((r) => {
+      hinweis = meldungZu(r, text);
+      setMeldung(hinweis);
+    });
   };
   const wort = (t: Token) => abspielen(t.wort);
   // Another app version on this iPad: no card to draw, so say so instead of leaving the page blank.
