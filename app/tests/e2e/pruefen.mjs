@@ -730,7 +730,7 @@ async function uebungen(engine, pruefe) {
     const k = page.getByRole('button', { name: `${name} entfernen` });
     await k.focus();
     await k.press('Enter');
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(450); // a second removal within 350 ms is refused (double tap)
   };
   // Max, Moritz, Zora: a name from the middle goes, the focus takes the NEXT name's „✕“ (the pressed button is gone,
   // so its place is remembered), then the last name goes: the one before it; the last of all: the names page.
@@ -757,10 +757,34 @@ async function uebungen(engine, pruefe) {
   pruefe('Namen: „Los geht\'s“ nimmt den getippten Namen mit', await page.getByText('Es fängt an:').isVisible());
   pruefe('Übung: genau eine Überschrift der Ebene 1 in der Runde', (await page.locator('h1').count()) === 1);
   await page.getByRole('button', { name: 'Namen ändern' }).click();
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(450);
   pruefe('Namen: beide Namen stehen in der Liste', (await page.locator('ol > li').count()) === 2 && (await page.locator('ol').innerText()).includes('Moritz'));
-  await entfernen('Moritz');
-  await entfernen('Max');
+  {
+    // After a removal the next chip's ✕ moves under the finger (names of the same width): a double tap removes one
+    // name, not two (with the last one the stored story would go too).
+    await entfernen('Moritz');
+    await page.getByLabel('Name').fill('Tom');
+    await page.getByRole('button', { name: 'Dazu' }).click();
+    await page.waitForTimeout(450);
+    const gespeichert = () => page.evaluate(() => localStorage.getItem('englisch-namen'));
+    await page.getByRole('button', { name: 'Max entfernen' }).dblclick();
+    await page.waitForTimeout(450);
+    pruefe('Namen: Doppeltipp auf „✕“ entfernt genau einen Namen', (await gespeichert()) === '["Tom"]', `gespeichert ${await gespeichert()}`);
+    // A held Enter on a ✕ removes one name too (the auto-repeat is dropped; focus moves on to the next ✕).
+    await page.getByLabel('Name').fill('Ida');
+    await page.getByRole('button', { name: 'Dazu' }).click();
+    await page.waitForTimeout(450);
+    await page.getByRole('button', { name: 'Tom entfernen' }).focus();
+    // Longer than the 350 ms of the step guard: the repeats must be dropped, not only slowed down.
+    for (let i = 0; i < 25; i++) {
+      await page.keyboard.down('Enter');
+      await page.waitForTimeout(33);
+    }
+    await page.keyboard.up('Enter');
+    await page.waitForTimeout(450);
+    pruefe('Namen: gehaltene Eingabetaste auf „✕“ entfernt genau einen Namen', (await gespeichert()) === '["Ida"]', `gespeichert ${await gespeichert()}`);
+    await entfernen('Ida');
+  }
   // A fresh page for the checks below (they start the first round of a page).
   await zurueck();
   await oeffne('Geschichten · Lesen');
@@ -774,6 +798,7 @@ async function uebungen(engine, pruefe) {
   await fokusAuf('Namen: nach „Namen ändern“ liegt der Fokus auf der Überschrift', 'H2');
   await page.getByRole('button', { name: /Los geht's mit 2 Personen/ }).click();
   await fokusAuf('Namen: nach „Los geht\'s“ (zurück in die Runde) liegt der Fokus nicht auf der Seite', 'DIV');
+  await page.waitForTimeout(450); // „Los ▶“ refuses a tap within 350 ms of „Los geht's“ (double tap)
   await bedienbar(pruefe, 'Startseite einer Runde: alles mindestens 44 px hoch', page);
   await mindestens44('Level-Zahlen sind mindestens 44 px hoch', page.getByRole('group', { name: 'Level wählen' }).getByRole('button'));
   await mindestens44('„Namen ändern“ ist mindestens 44 px hoch', page.getByRole('button', { name: 'Namen ändern' }));
@@ -894,6 +919,20 @@ async function uebungen(engine, pruefe) {
   await page.waitForTimeout(300);
   pruefe('„Neu anfangen?“ ist nach „Namen ändern“ und zurück geschlossen', (await page.locator('[aria-label="Neu anfangen?"]').count()) === 0
     && (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0);
+  {
+    // The second tap of a double tap on „Los geht's“ can land on „Weiter“ of the round shown in its place: it must not
+    // skip a card (the second tap is made on „Weiter“ itself, at once, whatever lies under the first one).
+    await page.waitForTimeout(450);
+    const vorher = await zaehlerNr();
+    await page.getByRole('button', { name: 'Namen ändern' }).click();
+    await page.waitForTimeout(450);
+    await page.getByRole('button', { name: /Los geht's mit 2 Personen/ }).click();
+    await page.getByRole('button', { name: /^Weiter/ }).click();
+    await page.waitForTimeout(450);
+    const nachher = await zaehlerNr();
+    pruefe('Namen: Doppeltipp auf „Los geht\'s“ – der zweite Tipp auf „Weiter“ überspringt keine Karte', vorher !== null && nachher === vorher,
+      `Zähler vorher ${vorher}, nachher ${nachher}`);
+  }
   await page.getByRole('button', { name: 'Level 1' }).click();
   await page.getByRole('button', { name: 'Ja, neu' }).click();
   pruefe('„Ja, neu“: zurück auf der Startseite der Übung', await page.getByRole('button', { name: 'Los ▶' }).isVisible());
@@ -1185,10 +1224,14 @@ async function uebungen(engine, pruefe) {
   await page.getByRole('textbox', { name: /auf Englisch|weitererzählen/ }).pressSequentially('Old line of the removed child.');
   await page.getByRole('button', { name: /^Fertig ✓/ }).click();
   await page.getByRole('button', { name: 'Namen ändern' }).click();
-  for (const name of ['Max', 'Moritz']) await page.getByRole('button', { name: `${name} entfernen` }).click();
+  for (const name of ['Max', 'Moritz']) {
+    await page.waitForTimeout(450); // ✕ and the round's steps refuse a tap within 350 ms of a page change (double tap)
+    await page.getByRole('button', { name: `${name} entfernen` }).click();
+  }
   await page.getByLabel('Name').fill('Zoe');
   await page.getByRole('button', { name: 'Dazu' }).click();
   await page.getByRole('button', { name: /Los geht's/ }).click();
+  await page.waitForTimeout(450);
   pruefe('Schreiben: nach dem letzten Namen ist die Geschichte der neuen Kinder leer',
     (await page.getByText('Old line of the removed child.').count()) === 0 && (await page.getByText('Eure Geschichte hat schon').count()) === 0);
   await los();
@@ -2614,10 +2657,12 @@ async function wiederverbinden(gastgeber, ipad1, ipad2, pruefe) {
   await ipad2.getByText(/Zed/).first().waitFor({ timeout: 5000 }).catch(() => {});
   await ipad2.getByRole('button', { name: 'Schreiben · Lesen' }).click();
   await ipad2.getByRole('button', { name: 'Namen ändern' }).click();
+  await ipad2.waitForTimeout(450); // ✕ refuses a tap within 350 ms of „Namen ändern“ (double tap)
   await ipad2.getByRole('button', { name: 'Zed entfernen' }).click();
   await ipad2.getByLabel('Name', { exact: true }).fill('Zoe');
   await ipad2.getByRole('button', { name: 'Dazu' }).click();
   await ipad2.getByRole('button', { name: /Los geht's/ }).click();
+  await ipad2.waitForTimeout(450);
   await ipad2.getByRole('button', { name: /Zurück/ }).last().click();
   const zoe = gastgeber.getByLabel('Name von Zoe', { exact: true });
   const zoeDa = await zoe.waitFor({ timeout: 10000 }).then(() => true, () => false);
@@ -2682,10 +2727,12 @@ async function wiederverbinden(gastgeber, ipad1, ipad2, pruefe) {
     // The name changes from elsewhere (an iPad swaps it): the field shows it and a blur sends nothing back.
     await ipad2.getByRole('button', { name: 'Schreiben · Lesen' }).click();
     await ipad2.getByRole('button', { name: 'Namen ändern' }).click();
+    await ipad2.waitForTimeout(450); // ✕ refuses a tap within 350 ms of „Namen ändern“ (double tap)
     await ipad2.getByRole('button', { name: 'Kurt entfernen' }).click();
     await ipad2.getByLabel('Name', { exact: true }).fill('Udo');
     await ipad2.getByRole('button', { name: 'Dazu' }).click();
     await ipad2.getByRole('button', { name: /Los geht's/ }).click();
+    await ipad2.waitForTimeout(450);
     await ipad2.getByRole('button', { name: /Zurück/ }).last().click();
     const udo = gastgeber.getByLabel('Name von Udo', { exact: true });
     const udoDa = await udo.waitFor({ timeout: 10000 }).then(() => true, () => false);

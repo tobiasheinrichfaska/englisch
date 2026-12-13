@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { nameEntfernen, nameHinzufuegen } from '../../logic/uebungen/runde';
 import { FARBE, ZIEL, hauptknopf, knopf } from './stil';
 import { useFokusBei } from './fokus';
+import { ohneTastenwiederholung, useSchrittSperre } from './entprellen';
 import { hoerbar } from '../../logic/meldungen/wiederholung';
 
 /**
@@ -25,6 +26,9 @@ export function Teilnehmer({
   // The page replaces the button just pressed („Namen ändern“): focus goes to its heading, not to the page.
   const ueberschrift = useFokusBei<HTMLHeadingElement>(true);
   const [eingabe, setEingabe] = useState('');
+  // After a removal the next chip's ✕ moves under the finger: the second tap of a double tap would remove that name
+  // too (and with the last name the stored story, io/namen.ts). Shared stamp with the round's steps (StempelKontext).
+  const schrittFrei = useSchrittSperre();
   const [fehler, setFehlerText] = useState<string>();
   const [fehlerNr, setFehlerNr] = useState(0);
   const setFehler = (neu: string | undefined) => {
@@ -58,6 +62,8 @@ export function Teilnehmer({
       data-fokus-bereich=""
       role="group"
       aria-label="Wer macht mit?"
+      // A held Enter or Space on a ✕ would remove one name per auto-repeat.
+      onKeyDownCapture={ohneTastenwiederholung}
       style={{ display: 'flex', flexDirection: 'column', gap: 16, color: FARBE.text, outline: 'none' }}
     >
       <div>
@@ -124,7 +130,10 @@ export function Teilnehmer({
               <button
                 type="button"
                 aria-label={`${name} entfernen`}
-                onClick={() => onNamen(nameEntfernen(namen, i))}
+                onClick={() => {
+                  if (!schrittFrei(true)) return;
+                  onNamen(nameEntfernen(namen, i));
+                }}
                 style={{ ...knopf, minWidth: ZIEL, minHeight: ZIEL, padding: '0 8px', fontSize: 18, background: 'transparent', borderRadius: 999 }}
               >
                 ✕
