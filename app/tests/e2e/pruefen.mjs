@@ -69,11 +69,14 @@ function abbruch(e) {
  * pages share the locator prototype).
  */
 let klickTaktAn = false;
+/** The click without the pacing: for the second tap of a double tap made with click() on purpose. */
+let klickSofort = (knopf) => knopf.click();
 function klickTakt(page) {
   if (klickTaktAn) return;
   klickTaktAn = true;
   const proto = Object.getPrototypeOf(page.locator('body'));
   const klick = proto.click;
+  klickSofort = (knopf, ...args) => klick.apply(knopf, args);
   let letzter = 0;
   proto.click = async function (...args) {
     const warte = 420 - (Date.now() - letzter);
@@ -3019,7 +3022,7 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
     // Card 2: once Mia's grab is won the bar gains „◀ Zurück“ under the finger. The second tap of a double tap (made on
     // „◀ Zurück“ itself, at once) must not send every device a card back.
     await ipad1.getByRole('button', { name: 'Ich lese! (Mia)' }).click();
-    await ipad1.getByRole('button', { name: '◀ Zurück' }).click();
+    await klickSofort(ipad1.getByRole('button', { name: '◀ Zurück' })); // at once: the second tap, not paced
     await ipad1.waitForTimeout(450);
     pruefe('Schnappen: Doppeltipp auf „Ich lese!“ – der zweite Tipp auf „◀ Zurück“ blättert nicht zurück',
       (await ipad1.getByText(/· 2 von \d+ ·/).count()) === 1 && (await ipad1.getByText('Du bist dran, Mia!').count()) === 1);
@@ -3036,7 +3039,7 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
     await ipad1.getByText('Du bist dran, Lea!').waitFor({ timeout: 5000 });
     await ipad1.waitForTimeout(450);
     await ipad1.getByRole('button', { name: '◀ Zurück' }).click();
-    await ipad1.getByRole('button', { name: 'Ich lese! (Lea)' }).click();
+    await klickSofort(ipad1.getByRole('button', { name: 'Ich lese! (Lea)' })); // at once: the second tap, not paced
     await ipad1.waitForTimeout(450);
     pruefe('Schnappen: Doppeltipp auf „◀ Zurück“ zu einer offenen Karte – der zweite Tipp schnappt sie nicht',
       (await ipad1.getByText(/· 3 von \d+ ·/).count()) === 1 && (await werDranImBild(ipad1)).text.startsWith('Noch offen'));
