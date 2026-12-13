@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-13, after round 68)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-13, after round 71)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -171,12 +171,33 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     Satz und sag ihn.“ while the text is hidden (MT-57 step 1, MT-HM). Not counted: an iPad that joined via the
     Netz page shows the Netz-page panel rather than the heading „Wieder in die Stunde?“; „Neue Karten ▶“ on fully
     shuffled levels only reorders.
+  - Round 69: Daten, Build/Doku and Ton/Shell were clean; findings fixed. #256 the app drops `netz.eingeladen` once
+    the device is an iPad in a lesson (`einmaligesVerbraucht` in `logic/navigation/zurueckSeite.ts`; the host keeps
+    it for the „leitet selbst eine Stunde“ warning), so after „Stunde beenden“ or a removal during a task the iPad
+    shows no „Beitreten ▶“ and no automatic `mitCode`; the „Gerät aufnehmen“ choice page shows the lesson message
+    when there is no session (MT-39 step 7). #255 the listening hint of `WahlKarte` has no „dann einen Satz
+    wählen“ on iPads that are not on turn. #257 a browser check fix, not an app defect: `geraetEntfernenDoppeltipp`
+    waits for the invitation and a still button (`stehtStill`); the WebKit failure was a click during layout shift.
+    Not counted: „Code scannen“ does not stamp the step guard (same class as „Per QR aufnehmen“).
+  - Round 70: Daten, Build/Doku and Ton/Shell were clean; two findings fixed. #258 the Schnappen pill says „Schnapp
+    dir den Text!“ only on a device that can grab (`kannSchnappen`, `offenFuer`); host „Noch offen – die Kinder
+    schnappen.“, other iPads „Noch offen.“ (MT-64). #259 `eroeffnen()` clears the message, and the 20 s fade
+    (`meldungFrisch`) now applies to the wheel and the Netz choice page (MT-39 step 8). Not counted: a teacher
+    device that opened an invitation link keeps it after its own „Stunde beenden“ (intended by #256); Daten
+    judgement calls („sheep“ helper word, Tom thirteen, „one pound five“).
+  - Round 71: Build/Doku was clean; two findings fixed. #260 the join page shows the message only while
+    `meldungFrisch`, and `eroeffnen()` also resets `verbunden`, `ansicht`, channels, missed/sent/reported lists,
+    clock, `hatteKinder` and `namenAusstehend` (no stale „Verbindung zu Lehrergerät beendet“ card, no late „hallo“
+    turning the new host into an iPad; MT-39 step 8). #261 `verbBei`: the story choice step says „wählt“ /
+    „Ich wähle!“ in the shared round (pill, Fuss, grab button), and the host pill with nobody able to grab says
+    „Noch offen – kein Kind kann schnappen. Unten ein Kind wählen oder weiterblättern.“ (MT-36 step 2, MT-64
+    step 6). Not counted: „… selbst sagen“ levels use the verb „liest“.
   - No finding: round 59 all five areas; round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
-- The clean-round counter is **0** after round 68: round 51 was clean, rounds 52 to 58 had findings, round 59 was
-  clean, rounds 60 to 65 had findings, round 66 was clean (counter 1), rounds 67 and 68 had findings (#230, #232,
-  #233, #235 to #239, #241 to #243, #245, #246, #248, #249, #251 to #253). Goal: two consecutive clean whole-project rounds.
+- The clean-round counter is **0** after round 71: round 51 was clean, rounds 52 to 58 had findings, round 59 was
+  clean, rounds 60 to 65 had findings, round 66 was clean (counter 1), rounds 67 to 71 had findings (#230, #232,
+  #233, #235 to #239, #241 to #243, #245, #246, #248, #249, #251 to #253, #255 to #261). Goal: two consecutive clean whole-project rounds.
 
 ## Known and left (judgement calls, do not report again)
 
