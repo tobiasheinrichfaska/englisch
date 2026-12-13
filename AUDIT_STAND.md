@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-13, after round 63)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-13, after round 64)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -142,11 +142,19 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     Enter on a name's „✕“ removed two names and could delete the stored story; now guarded by the shared step
     guard and `ohneTastenwiederholung`; „Los geht's“ stamps the guard too (its claimed card skip was not
     reproducible).
+  - Round 64: Daten, Ton/Shell and Build/Doku were clean (the full suite incl. 778 Chromium browser checks
+    passed); two groups of findings fixed. #245 manual tests: MT-ZP step 6 (with an amount of £1 „zu wenig“ is
+    impossible in level 1: lay it right first, check on the next task), MT-MZ step 3 (no longer promises the
+    round stays after a swipe; swiping back restarts it, known), MT-55 step 6 order „Mia und Rex“. #246
+    double-tap and held-Enter guards in the shared round: a child's „✕“ on the teacher device removed two
+    children, „iPad N entfernen“ removed two iPads, and a double tap on „Ich lese!“ sent all devices one card
+    back; now guarded (vitest and 3 browser checks). Not counted: MT-76 step 2 camera prompt before the mic
+    button; Safari 15 overscroll-behavior and worker-src (caught, harmless); the ↑/↓ double tap undoes itself.
   - No finding: round 59 all five areas; round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
-- The clean-round counter is **0** after round 63: round 51 was clean, rounds 52 to 58 had findings, round 59 was
-  clean, rounds 60 to 63 had findings (#230, #232, #233, #235 to #239, #241 to #243). Goal: two consecutive clean whole-project rounds.
+- The clean-round counter is **0** after round 64: round 51 was clean, rounds 52 to 58 had findings, round 59 was
+  clean, rounds 60 to 64 had findings (#230, #232, #233, #235 to #239, #241 to #243, #245, #246). Goal: two consecutive clean whole-project rounds.
 
 ## Known and left (judgement calls, do not report again)
 
