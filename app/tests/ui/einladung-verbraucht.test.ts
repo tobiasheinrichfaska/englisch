@@ -1,4 +1,5 @@
-import { createElement } from 'react';
+import { readFileSync } from 'node:fs';
+import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import roh from '../../src/daten/uebungen.json';
@@ -8,6 +9,13 @@ import { datenLesen } from '../../src/logic/uebungen/typen';
 import { NetzSeite } from '../../src/ui/netz/NetzSeite';
 import { Kontext, type StundeApi } from '../../src/ui/stunde/stunde';
 import { WiederKontext, type WiederApi } from '../../src/ui/stunde/wiederaufnahme';
+
+// A live region mounted with a text shows it only after a moment (Ansage.tsx), which the server renderer never
+// reaches: here it shows its text at once, so the page's messages can be read.
+vi.mock('../../src/ui/Ansage', async (original) => ({
+  ...(await original<typeof import('../../src/ui/Ansage')>()),
+  Ansage: ({ children }: { children?: ReactNode }) => createElement('p', { role: 'status' }, children),
+}));
 
 const ANGEBOT = {
   ufrag: 'Hu7c',
@@ -26,12 +34,13 @@ const getrennt = [{ id: 'gastgeber', name: 'Lehrergerät', weg: 'direkt im WLAN'
 type Netz = { readonly eingeladen?: Uint8Array; readonly ausUebung?: true; readonly scannen?: true };
 
 /** The Netz page as it mounts anew after the lesson ended under a task, with what App kept in `netz`. */
-function nachDemEnde(netz: Netz | null, meldung: string, mitCode: () => Promise<void>): string {
+function nachDemEnde(netz: Netz | null, meldung: string, mitCode: () => Promise<void>, meldungFrisch = true): string {
   const api = {
     sitzung: null,
     verbunden: getrennt,
     meldung,
     meldungNr: 1,
+    meldungFrisch,
     ausweis: undefined,
     naechste: 1,
     ansicht: undefined,
@@ -97,5 +106,29 @@ describe('the invitation of the link is used once (R69-S1)', () => {
   it('before the fix the same page held the invitation and offered it (the trigger)', () => {
     const html = nachDemEnde({ eingeladen: EINLADUNG }, 'Das Lehrergerät hat die Stunde beendet.', async () => {});
     expect(html).toContain('Beitreten ▶');
+  });
+});
+
+describe('the choice page shows the lesson\'s message only while it is news (R70-S1)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const ENDE = 'Das Lehrergerät hat die Stunde beendet.';
+
+  it('right after the end it says the lesson ended (MT-39 step 7)', () => {
+    const html = nachDemEnde({}, ENDE, async () => {});
+    expect(html).toContain('>Gerät aufnehmen</h1>');
+    expect(html).toContain(ENDE);
+  });
+
+  it('opened when the message has faded (as at the wheel), it says nothing old', () => {
+    const html = nachDemEnde({}, ENDE, async () => {}, false);
+    expect(html).toContain('>Gerät aufnehmen</h1>');
+    expect(html).not.toContain(ENDE);
+  });
+
+  // No jsdom here: the fade is the provider's timer, checked in the source; the wheel and the page read it.
+  it('the provider fades the message after MELDUNG_FRISCH_MS; the wheel uses the same flag', () => {
+    const anbieter = readFileSync('src/ui/stunde/StundeKontext.tsx', 'utf8');
+    expect(anbieter).toMatch(/setTimeout\(\(\) => setMeldungFrisch\(false\), MELDUNG_FRISCH_MS\)/);
+    expect(readFileSync('src/ui/App.tsx', 'utf8')).toMatch(/const amRad = meldungFrisch \? meldung : undefined;/);
   });
 });

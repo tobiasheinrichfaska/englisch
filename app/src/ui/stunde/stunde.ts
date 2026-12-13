@@ -28,6 +28,8 @@ export interface StundeApi {
   readonly meldung: string | undefined;
   /** Counts every `meldung` that is set; pass it to `hoerbar()` so a repeated identical message is announced again. */
   readonly meldungNr: number;
+  /** `meldung` was set less than MELDUNG_FRISCH_MS ago: news for the wheel and the choice page, not an old word. */
+  readonly meldungFrisch: boolean;
   /** An iPad out of the lesson (reloaded, connection lost) that may take its old place again. */
   readonly ausweis: Ausweis | undefined;
   /** The number the next new iPad gets („iPad 3“) — an iPad that comes back keeps its own. */

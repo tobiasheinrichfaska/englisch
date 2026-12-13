@@ -11,7 +11,7 @@ import { ausweisLaden, sicherungLaden } from '../../../src/io/stundeSpeicher';
 import { BEENDEN_SPERRE_MS } from '../../../src/logic/stunde/anzeige';
 import { anfrageText, standText } from '../../../src/logic/stunde/nachrichten';
 import { MAX_GERAETE, geraetDazu, namenAmGeraet, stundeNeu, type Stand } from '../../../src/logic/stunde/stunde';
-import { VOLL_TEXT, ZAEHLER_TEXT, verbindungText } from '../../../src/logic/stunde/verbindung';
+import { VOLL_TEXT, ZAEHLER_TEXT, verbindungText, type Verbindungsnachricht } from '../../../src/logic/stunde/verbindung';
 import { ANMELDE_MS, VOLL_SCHLIESSEN_MS } from '../../../src/logic/stunde/drossel';
 import { anmeldung, MAX_IPADS, VERSION_SPRUNG } from '../../../src/logic/stunde/wieder';
 import { datenLesen } from '../../../src/logic/uebungen/typen';
@@ -22,13 +22,18 @@ import { useStunde, type StundeApi } from '../../../src/ui/stunde/stunde';
 // Every string a state setter receives is noted (the message line is the only string state), so a test can
 // tell what the provider put on the screen without a browser.
 const angezeigt: string[] = [];
+// Every value any state setter receives, with the number of its useState call: a test finds the message line by
+// the setter that got a message, then sees what else that setter (or the one next to it) got later.
+const gesetzt: [number, unknown][] = [];
+let zustandNr = 0;
 vi.mock('react', async (original) => {
   const echt = await original<typeof import('react')>();
   return {
     ...echt,
     useState: (start: unknown) => {
       const [wert, setzer] = echt.useState(start);
-      return [wert, (neu: unknown) => (typeof neu === 'string' && angezeigt.push(neu), setzer(neu as never))];
+      const nr = zustandNr++;
+      return [wert, (neu: unknown) => (typeof neu === 'string' && angezeigt.push(neu), gesetzt.push([nr, neu]), setzer(neu as never))];
     },
     useSyncExternalStore: (_abonnieren: unknown, lesen: () => unknown) => lesen(),
   };
@@ -65,6 +70,7 @@ function ipad(api: StundeApi) {
 
 beforeEach(() => {
   angezeigt.length = 0;
+  gesetzt.length = 0;
   meldungenLeeren();
   vi.useFakeTimers();
   vi.stubGlobal('window', globalThis);
@@ -109,6 +115,41 @@ describe('removing an iPad (regression)', () => {
     empfangen(verbindungText({ t: 'entfernt' }));
     expect(angezeigt).toContain('Das Lehrergerät hat dieses iPad aus der Stunde genommen.');
     expect(zu.geschlossen).toBe(true);
+  });
+});
+
+describe('an iPad whose lesson ended opens a lesson of its own (R70-S1)', () => {
+  /** An iPad joins, is told `nachricht`; then this device leads a lesson itself. What the message line holds. */
+  function danachEinladen(nachricht: Verbindungsnachricht, text: string) {
+    const api = anbieter();
+    let empfangen: (t: string) => void = () => undefined;
+    api.beitreten({
+      weg: 'Test',
+      gegenueber: undefined,
+      senden: () => true,
+      schliessen: () => undefined,
+      beiNachricht: (f) => void (empfangen = f),
+      beiEnde: () => undefined,
+    });
+    empfangen(verbindungText(nachricht));
+    const stelle = gesetzt.findIndex(([, wert]) => wert === text);
+    expect(stelle).toBeGreaterThanOrEqual(0);
+    const [zeile] = gesetzt[stelle] ?? [-1];
+    const zuletzt = (nr: number) => gesetzt.filter(([n]) => n === nr).at(-1)?.[1];
+    // The message is news at first: the wheel and the choice page show it (MT-39 step 7).
+    const [frisch, istFrisch] = gesetzt[stelle + 1] ?? [-1];
+    expect(istFrisch).toBe(true);
+    api.eroeffnen();
+    return { meldung: zuletzt(zeile), frisch: zuletzt(frisch) };
+  }
+
+  it.each([
+    [{ t: 'ende' } as const, 'Das Lehrergerät hat die Stunde beendet.'],
+    [{ t: 'entfernt' } as const, 'Das Lehrergerät hat dieses iPad aus der Stunde genommen.'],
+    [{ t: 'voll' } as const, VOLL_TEXT],
+    [{ t: 'voll', grund: 'zaehler' } as const, ZAEHLER_TEXT],
+  ])('after %j its message is gone from the new lesson', (nachricht, text) => {
+    expect(danachEinladen(nachricht, text)).toEqual({ meldung: undefined, frisch: false });
   });
 });
 
