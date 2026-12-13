@@ -30,6 +30,12 @@ describe('exercise page: „Wer macht mit?“ and the round', () => {
     // The name arrives: the round shows without a second tap.
     expect(seitenAnsicht(namenGeaendert(unterwegs, 1), 1)).toEqual({ namen: false, runde: true });
   });
+  it("a refused „Los geht's“ (list stays empty) and then a name edit: „Wer macht mit?“ stays when the name arrives", () => {
+    // The page marks every edit on „Wer macht mit?“ with namenAendern (ui/uebungen/UebungSeite.tsx).
+    const abgelehnt = namenGeaendert(losGehts(seiteStart(0)), 0);
+    const dazu = namenAendern(abgelehnt);
+    expect(seitenAnsicht(namenGeaendert(dazu, 1), 1)).toEqual({ namen: true, runde: true });
+  });
   it('unchanged state is the same object (no render loop)', () => {
     const s = seiteStart(2);
     expect(namenGeaendert(s, 2)).toBe(s);

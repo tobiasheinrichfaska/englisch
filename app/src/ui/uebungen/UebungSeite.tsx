@@ -83,6 +83,13 @@ export function UebungSeite({
     schrittFrei(false);
     setSeite(namenAendern);
   };
+  // Any change of the names on „Wer macht mit?“ keeps that page open: after a refused „Los geht's“ (an iPad in a
+  // lesson, the list stays empty) the next name accepted must not jump into the round (regression). „Los geht's“
+  // passes its typed name first, so its own page change below still wins.
+  const namenBearbeiten = (neu: readonly string[]) => {
+    setSeite(namenAendern);
+    onNamen(neu);
+  };
   const losGehtsMit = () => {
     schrittFrei(false);
     setSeite(losGehts);
@@ -93,7 +100,7 @@ export function UebungSeite({
     <div onClickCapture={klickSperre} style={{ display: 'contents' }}>
       <h1 style={NUR_VORLESEN}>{uebung.name}</h1>
       {ansicht.namen && (
-        <Teilnehmer uebung={uebung.name} namen={namen} onNamen={onNamen} onLos={losGehtsMit} hinweis={hinweis} />
+        <Teilnehmer uebung={uebung.name} namen={namen} onNamen={namenBearbeiten} onLos={losGehtsMit} hinweis={hinweis} />
       )}
       {ansicht.runde && level && (
         <div ref={rundeRef} onKeyDownCapture={ohneTastenwiederholung} tabIndex={-1} data-fokus-bereich="" role="group" aria-label={uebung.name} hidden={ansicht.namen} style={{ outline: 'none' }}>
