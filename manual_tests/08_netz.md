@@ -115,7 +115,7 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
 1. Auf dem Lehrergerät den Haken bei **„iPad 1 macht mit“** entfernen, „Lesen › Geschichten“, Level **4** wählen, den Haken „Erst zuhören“ entfernen und **„Für 2 Kinder starten ▶“** tippen.
    Danach: iPad 2 zeigt „Du bist dran, Tom!“ und die erste Zeile. **iPad 1 zeigt keine Aufgabe** – dort können Mia und Lea mit den Rädern ganz normal weiterarbeiten.
 2. Mit „Weiter ▶“ (an iPad 2 oder am Lehrergerät) bis zur Frage weitertippen.
-   Danach: Auf iPad 2 und dem Lehrergerät stehen bei A und B die Knöpfe „A wählen“ und „B wählen“. Das Lehrergerät zeigt oben „Tom wählt“ und unten „Jetzt wählt:“ (**nicht** „liest“) – wie in der Runde auf einem Gerät.
+   Danach: Auf iPad 2 und dem Lehrergerät stehen bei A und B die Knöpfe „A wählen“ und „B wählen“. Das Lehrergerät zeigt oben „… wählt“ (das Kind, das dran ist) und unten „Jetzt wählt:“ (**nicht** „liest“) – wie in der Runde auf einem Gerät.
 3. Auf iPad 2 **„A wählen“** antippen.
    Danach: Auf iPad 2 und dem Lehrergerät ist A grün mit „A gewählt ✓“; „Weiter ▶“ führt in den Teil der Geschichte, der zu A gehört.
 4. Bis zum Ende weitertippen.
