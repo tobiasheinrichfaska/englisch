@@ -23,6 +23,8 @@ import { unterRand } from '../../logic/stunde/passung';
 import { FARBE, hauptknopf, klein, knopf, ZIEL } from '../uebungen/stil';
 import { abstandErreicht } from '../../logic/meldungen/meldungen';
 import { hoerbar } from '../../logic/meldungen/wiederholung';
+import { schrittVersuch, type Stempel } from '../../logic/navigation/entprellen';
+import { StempelKontext, ohneTastenwiederholung, schrittZeit } from '../uebungen/entprellen';
 
 /** The line of a „details“ opener: a 44 px tap target (24 px line + 2 × 10 px). */
 const summe = (extra: CSSProperties): CSSProperties => ({ cursor: 'pointer', lineHeight: '24px', padding: '10px 0', ...extra });
@@ -137,7 +139,7 @@ function KameraScan({
 function Verbindung({ v, onEntfernen, wiederLink }: { v: Verbunden; onEntfernen?: (() => void) | undefined; wiederLink?: string | undefined }) {
   const { ping } = useStunde();
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 12 }}>
+    <div onKeyDownCapture={ohneTastenwiederholung} style={{ display: 'flex', flexDirection: 'column', gap: 8, border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 12 }}>
       {/* The card arrives with its first text: Ansage shows it only once the region is in the page. */}
       <Ansage style={{ margin: 0, fontSize: 22, color: v.getrennt ? FARBE.fehler : FARBE.gruen, fontWeight: 700 }}>
         {v.getrennt ? `Verbindung zu ${v.name} beendet` : `Verbunden mit ${v.name} ✓ (${v.weg})`}
@@ -203,6 +205,8 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
   const [eingabe, setEingabe] = useState('');
   const [verbindet, setVerbindet] = useState(false);
   const [entfernt, setEntfernt] = useState('');
+  // Double-tap guard of the removals on this page: „… entfernen“ here and ✕ in „Geräte und Kinder“ (StempelKontext).
+  const stempel = useRef<Stempel>({ letzte: null });
   const aktuell = useRef<Einladung | undefined>(undefined);
   const gelesen = useRef(new Set<string>());
   const [beendenFragen, setBeendenFragen] = useState(false);
@@ -354,7 +358,7 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
   };
 
   return (
-    <>
+    <StempelKontext.Provider value={stempel}>
       <ol style={{ margin: 0, paddingLeft: 22, fontSize: 18, lineHeight: 1.5 }}>
         <li>Auf dem iPad diesen Code mit der Kamera scannen und „Beitreten ▶“ tippen (oder in der App oben „Per QR aufnehmen“ › „Beitreten“).</li>
         <li>Das iPad zeigt seine Antwort – sie vor die Kamera dieses Geräts halten.</li>
@@ -438,6 +442,8 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
             key={v.id}
             v={v}
             onEntfernen={() => {
+              // The next card's „… entfernen“ moves under the finger: a double tap removed two iPads.
+              if (!schrittVersuch(stempel.current, true, schrittZeit())) return;
               stunde.geraetEntfernen(v.id);
               setEntfernt(`${v.name} entfernt.`);
             }}
@@ -464,7 +470,7 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
           </button>
         )}
       </div>
-    </>
+    </StempelKontext.Provider>
   );
 }
 
