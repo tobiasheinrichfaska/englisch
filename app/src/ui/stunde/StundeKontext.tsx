@@ -322,7 +322,12 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
           const s = sitzungRef.current;
           if (s?.rolle !== 'gastgeber') return;
           const antwort = gastgeberEmpfaengt(s.stand, text, eigene, ablauf);
-          if (antwort.stand !== s.stand) setzen({ ...s, stand: antwort.stand });
+          if (antwort.stand !== s.stand) {
+            // A new state is news that replaces an old refusal, as on the iPad side: otherwise „„Mia“ ist schon
+            // dabei.“ stood under every card the children turned until the teacher did something (R73-S1).
+            setMeldung(undefined);
+            setzen({ ...s, stand: antwort.stand });
+          }
           for (const t of antwort.senden) {
             // A state goes to all only when it changed; an unchanged one (a repeated „hallo“) only to the asker.
             if (t.startsWith('{"typ":"stand"') && antwort.stand !== s.stand) rundsenden(t);
