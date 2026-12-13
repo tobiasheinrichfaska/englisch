@@ -360,6 +360,8 @@ die Prüfung, ob Safari auf dem iPad die feste Identität annimmt.
    Danach: „Verbinde wieder mit dem Lehrergerät …“, dann springt iPad 1 gleich in die laufende Übung, an dieselbe Karte, mit „… · iPad 1“ in der Kopfzeile – ohne „Beitreten ▶“, ohne Antwort-Code (die Meldung „Dieses Gerät heißt jetzt „iPad 1“.“ bleibt dabei praktisch unsichtbar). Auf dem Lehrergerät „Verbunden mit iPad 1 ✓“, der Code von iPad 1 verschwindet.
 4. Auf iPad 2 „Code scannen“ (oder „Wieder beitreten“) tippen und in der App den Code „iPad 2 wieder aufnehmen“ scannen.
    Danach: Ebenso zurück als „iPad 2“, Tom und Ben sitzen dort, alle Geräte zeigen wieder dieselbe Karte.
+5. Während die Übung auf iPad 2 läuft, das Lehrergerät noch einmal neu laden (oder an iPad 2 kurz das WLAN aus- und wieder einschalten).
+   Danach: iPad 2 zeigt „Verbinde wieder …“ und kommt von selbst zurück oder zeigt danach „Wieder beitreten“. **Nicht offensichtlich:** Die Kamera startet dabei nicht von selbst – „Code scannen“ aus Schritt 4 gilt nur einmal.
 
 **Wichtiges Ergebnis:** Klappt Schritt 3 nicht („Das Lehrergerät hat nicht geantwortet.“), bitte notieren, ob der Code
 des Lehrergeräts mit Kamera entstand (Schritt 2) – ohne Kamera muss das WLAN `.local`-Namen auflösen.

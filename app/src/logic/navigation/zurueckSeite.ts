@@ -23,6 +23,19 @@ export function seiteVon(s: Seiten): Seite | null {
 }
 
 /**
+ * „Code scannen“ of „Wieder in die Stunde?“ opens the Netz page with `scannen` (the camera at once). It is used up
+ * once this device is in a lesson again: the page stays open under a task that takes the screen, and when the
+ * connection ends there (the WLAN drops, the teacher's device reloads) the page comes back with its „Verbinde
+ * wieder …“ or „Wieder beitreten“ — not with a camera nobody asked for. The same object when nothing changes.
+ */
+export function scannenVerbraucht<N extends { readonly scannen?: true }>(netz: N | null, inStunde: boolean): N | null {
+  if (!netz?.scannen || !inStunde) return netz;
+  const { scannen, ...rest } = netz;
+  void scannen;
+  return rest as N;
+}
+
+/**
  * „schliessen“: the same as the page's own „Zurück“. „bleiben“: the page has no harmless way back (a running
  * round must neither end nor drop its connection; the rejoin page has only „Nicht mehr in der Stunde“), so
  * the gesture does nothing.

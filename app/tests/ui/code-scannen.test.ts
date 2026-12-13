@@ -3,6 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import roh from '../../src/daten/uebungen.json';
+import { scannenVerbraucht } from '../../src/logic/navigation/zurueckSeite';
 import { datenLesen } from '../../src/logic/uebungen/typen';
 import { NetzSeite } from '../../src/ui/netz/NetzSeite';
 import { Kontext, type StundeApi } from '../../src/ui/stunde/stunde';
@@ -12,7 +13,7 @@ const ausweis = { kennung: 'sabc', ich: 'ipad-1', name: 'iPad 1', gastgeber: 'ha
 /** The connection to the teacher's device ended without a reload: its entry stays, marked `getrennt`. */
 const getrennt = [{ id: 'gastgeber', name: 'Lehrergerät', weg: 'direkt im WLAN', getrennt: true, log: [] }];
 
-function seite(verbunden: unknown[], scannen?: boolean): string {
+function seite(verbunden: unknown[], scannen?: boolean, verbindet = false): string {
   const api = {
     sitzung: null,
     verbunden,
@@ -24,7 +25,7 @@ function seite(verbunden: unknown[], scannen?: boolean): string {
     beendenGesperrt: false,
     stundeBeenden() {},
   } as unknown as StundeApi;
-  const wieder = { codes: new Map(), verbindet: false, kannVersuchen: true, hinweis: undefined, bereitstellen() {}, versuchen() {}, mitCode: async () => {} } as unknown as WiederApi;
+  const wieder = { codes: new Map(), verbindet, kannVersuchen: true, hinweis: undefined, bereitstellen() {}, versuchen() {}, mitCode: async () => {} } as unknown as WiederApi;
   vi.stubGlobal('window', { location: { hash: '', href: 'https://x/' } });
   return renderToStaticMarkup(
     createElement(
@@ -58,5 +59,43 @@ describe('„Code scannen“ on „Wieder in die Stunde?“ (R67-S1)', () => {
     const app = readFileSync('src/ui/App.tsx', 'utf8');
     expect(app).toContain('<WiederBeitreten onScannen={() => setNetz({ scannen: true })} />');
     expect(app).toMatch(/scannen=\{netz\.scannen\}/);
+  });
+});
+
+describe('„Code scannen“ is used once (R68-T1, R68-S1)', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const sitzung = { rolle: 'geraet' };
+
+  it('is dropped once the iPad is in a lesson again, kept while it scans, other fields stay', () => {
+    const geoeffnet = { scannen: true } as const;
+    expect(scannenVerbraucht(geoeffnet, false)).toBe(geoeffnet);
+    expect(scannenVerbraucht(geoeffnet, true)).toEqual({});
+    const offen = {};
+    expect(scannenVerbraucht(offen, true)).toBe(offen);
+    expect(scannenVerbraucht(null, true)).toBeNull();
+    const eingeladen = { eingeladen: Uint8Array.from([1]), scannen: true } as const;
+    expect(scannenVerbraucht(eingeladen, true)).toEqual({ eingeladen: Uint8Array.from([1]) });
+  });
+
+  // Rejoined by „Code scannen“, a task took the screen (the Netz page unmounted, `netz` stayed); then the connection
+  // ends again: the page mounts anew with what App kept.
+  it.each([
+    ['the WLAN drops, the tries are over', false],
+    ['the teacher\'s device reloads, the iPad tries by itself', true],
+  ])('%s: no camera, the way back of a lost connection', (_, verbindet) => {
+    let netz: { readonly scannen?: true } | null = { scannen: true };
+    netz = scannenVerbraucht(netz, !!sitzung); // rejoined: a session, a task shows
+    netz = scannenVerbraucht(netz, false); // the connection ended: no session
+    const html = seite(getrennt, netz?.scannen, verbindet);
+    expect(html).not.toMatch(/<video/);
+    expect(html).not.toContain('Die Kamera auf den Code des Lehrergeräts halten.');
+    // While it tries, „Verbinde wieder …“ arrives in a live region (empty on the server); after it the panel.
+    if (!verbindet) expect(html).toContain('>Wieder beitreten<');
+    if (!verbindet) expect(html).toContain('>Noch einmal versuchen<');
+  });
+
+  it('App drops the flag while rendering, with its session', () => {
+    const app = readFileSync('src/ui/App.tsx', 'utf8');
+    expect(app).toMatch(/const netzOhneScan = scannenVerbraucht\(netz, !!sitzung\);\s*if \(netzOhneScan !== netz\) setNetz\(netzOhneScan\);/);
   });
 });
