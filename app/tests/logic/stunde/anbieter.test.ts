@@ -153,6 +153,51 @@ describe('an iPad whose lesson ended opens a lesson of its own (R70-S1)', () => 
   });
 });
 
+describe('an iPad that opens a lesson of its own leaves its iPad side behind (R71-S1)', () => {
+  /** This device joined as an iPad (the channel, its closed flag and its message handler). */
+  function alsIpad(api: StundeApi) {
+    const zu = { geschlossen: false };
+    let empfangen: (t: string) => void = () => undefined;
+    api.beitreten({
+      weg: 'Test',
+      gegenueber: undefined,
+      senden: () => true,
+      schliessen: () => void (zu.geschlossen = true),
+      beiNachricht: (f) => void (empfangen = f),
+      beiEnde: () => undefined,
+    });
+    return { zu, empfangen: (t: string) => empfangen(t) };
+  }
+  /** The last value the setter got that once received a value `erkennen` matches. */
+  const zuletztWie = (erkennen: (wert: unknown) => boolean) => {
+    const nr = gesetzt.find(([, wert]) => erkennen(wert))?.[0];
+    expect(nr).toBeDefined();
+    return gesetzt.filter(([n]) => n === nr).at(-1)?.[1];
+  };
+  const istHost = (wert: unknown) => (wert as { rolle?: string } | null)?.rolle === 'gastgeber';
+
+  it.each([{ t: 'ende' } as const, { t: 'entfernt' } as const, { t: 'voll' } as const])(
+    'after %j the new lesson lists no ended „Lehrergerät“',
+    (nachricht) => {
+      const api = anbieter();
+      const ipad = alsIpad(api);
+      ipad.empfangen(verbindungText(nachricht));
+      api.eroeffnen();
+      const verbundenZuletzt = zuletztWie((wert) => Array.isArray(wert) && (wert[0] as { id?: string } | undefined)?.id === 'gastgeber');
+      expect(verbundenZuletzt).toEqual([]);
+    },
+  );
+
+  it('a join still pending (no greeting yet) is closed and its late greeting does not turn the host into an iPad', () => {
+    const api = anbieter();
+    const ipad = alsIpad(api);
+    api.eroeffnen();
+    expect(ipad.zu.geschlossen).toBe(true);
+    ipad.empfangen(verbindungText({ t: 'hallo', name: 'iPad 1', id: 'ipad-1', gastgeber: 'haupt' }));
+    expect(istHost(zuletztWie(istHost))).toBe(true);
+  });
+});
+
 describe('a full lesson (regression)', () => {
   it('the iPad too many gets no greeting but a „voll“ message, then its connection is closed', () => {
     const api = anbieter();

@@ -3198,6 +3198,10 @@ async function neuLaden(gastgeber, ipad1, ipad2, pruefe) {
   const eigeneStunde = await ipad1.getByRole('region', { name: 'Geräte und Kinder' }).waitFor({ timeout: 15000 }).then(() => true, () => false);
   pruefe('Ein iPad nach „Stunde beendet“ lädt selbst ein: die neue Stunde zeigt die alte Meldung nicht',
     eigeneStunde && (await ipad1.getByText('Das Lehrergerät hat die Stunde beendet.').count()) === 0);
+  // Nor does its ended connection as an iPad stand there as a device of the new lesson (R71-S1).
+  pruefe('Ein iPad nach „Stunde beendet“ lädt selbst ein: kein Kasten „Verbindung zu Lehrergerät beendet“',
+    eigeneStunde && (await ipad1.getByText('Verbindung zu Lehrergerät beendet').count()) === 0
+    && (await ipad1.getByRole('button', { name: 'Lehrergerät entfernen' }).count()) === 0);
   await ipad1.goto(NETZ_SEITE);
   await gastgeber.reload();
   await gastgeber.waitForTimeout(500);
