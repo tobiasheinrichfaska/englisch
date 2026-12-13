@@ -445,7 +445,7 @@
    Danach: Sie wird ebenfalls aufs Tablett gelegt (für Kinder, die nicht ziehen können).
 5. Auf eine Münze **auf dem Tablett** tippen.
    Danach: Sie wird wieder weggenommen.
-6. Zu wenig legen und **„Prüfen“** tippen, dann zu viel.
+6. Zu wenig legen und **„Prüfen“** tippen, dann zu viel. Ist der Betrag £1, geht „zu wenig“ nicht (Level 1 hat nur £1 und £2, „Prüfen“ ist bei leerem Tablett gesperrt): dann zuerst Schritt 7 machen, auf **„Weiter“** tippen und diesen Schritt bei der nächsten Aufgabe prüfen.
    Danach: „Noch nicht genug. Lege noch mehr.“ und „Das ist zu viel. Nimm eine Münze weg.“ Der Betrag wird dabei **nicht** verraten.
 7. Richtig legen und **„Prüfen“** tippen.
    Danach: „Richtig! 🎉 <Betrag> – <Betrag in Worten>“ (z. B. „Richtig! 🎉 £3.00 – three pounds“; der Betrag ist der gehörte, nicht immer £3). **„Weiter“** ist erst jetzt frei.
@@ -551,7 +551,7 @@
 2. Eine Münze weit nach links oder rechts aus dem Tablett herausziehen und neben dem Tablett loslassen.
    Danach: Es liegt nichts Neues auf dem Tablett, und die Seite wechselt **nicht**.
 3. Mit dem Finger auf einer **leeren Fläche** (neben den Münzen und dem Tablett) kräftig waagerecht wischen.
-   Danach: Die Seite wechselt wie gewohnt zur Nachbarseite („‹ Geteilt“); die Aufgabe der Runde bleibt dieselbe. **Nicht offensichtlich:** Das Wischen auf freier Fläche darf durch den Schutz der Münzen nicht gesperrt sein.
+   Danach: Die Seite wechselt wie gewohnt zur Nachbarseite („‹ Geteilt“). **Nicht offensichtlich:** Das Wischen auf freier Fläche darf durch den Schutz der Münzen nicht gesperrt sein. Beim Zurückwischen beginnt die Runde wieder bei „Los ▶“ (bekannt, kein Fehler dieses Tests).
 
 ## MT-UE: Versteckte Überschriften mit dem VoiceOver-Rotor
 

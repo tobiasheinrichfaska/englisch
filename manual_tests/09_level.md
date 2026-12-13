@@ -115,7 +115,7 @@
 5. Auf **„Fertig ✓ – weiter: Tom ▶“** tippen.
    Danach: Oben im Rahmen steht der Satz; „Jetzt schreibt: **Tom**“; das Feld ist leer.
 6. Auf **„💬 Jemand sagt etwas“** tippen.
-   Danach: Der Knopf ist grün; darunter „Wer sagt es?“ mit 🐶 Rex und 👧 Mia; die Satzanfänge heißen jetzt z. B. „Hello!“, „Look!“, „I am …“.
+   Danach: Der Knopf ist grün; darunter „Wer sagt es?“ mit 👧 Mia und 🐶 Rex; die Satzanfänge heißen jetzt z. B. „Hello!“, „Look!“, „I am …“.
 7. Auf **„Fertig ✓ – weiter: Mia ▶“** tippen, ohne etwas zu schreiben.
    Danach: Rot „Bitte zuerst etwas auf Englisch schreiben.“
 8. Im Textfeld `Woof! I am hungry.` eintippen und **„Fertig ✓ – weiter: Mia ▶“** antippen.
