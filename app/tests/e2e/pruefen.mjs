@@ -3330,6 +3330,43 @@ async function antwortOhneVerbindung(engine, pruefe) {
 }
 
 /**
+ * An iPad in a lesson with no names: a name typed (not added with „Dazu“) and one tap on „Los geht's“ starts the
+ * round. The name is only asked of the teacher's device, so the list stays empty a moment; that was once taken for
+ * „the teacher emptied the list“ and kept „Wer macht mit?“ open until a second tap (regression).
+ */
+async function losOhneNamenImVerbund(engine, pruefe) {
+  const browser = await playwright[engine].launch();
+  const neu = async () => (await seiteMitTon(await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true }))).page;
+  const ipad = await neu();
+  const gastgeber = await neu();
+  await gastgeber.goto(NETZ_SEITE);
+  await gastgeber.getByRole('button', { name: 'Per QR aufnehmen' }).click();
+  await gastgeber.getByRole('button', { name: 'Einladen (Lehrergerät)' }).click();
+  if (!(await gastgeber.evaluate(() => typeof RTCPeerConnection === 'function'))) {
+    await browser.close();
+    return;
+  }
+  try {
+    await gastgeber.getByRole('img', { name: 'Einladung' }).waitFor({ timeout: 10000 });
+    await einladungOeffnen(ipad, await gastgeber.getByTestId('einladung-link').inputValue());
+    await gastgeber.getByTestId('antwort-eingabe').fill(await ipad.getByTestId('antwort-text').inputValue());
+    await gastgeber.getByRole('button', { name: 'Verbinden' }).click();
+    await ipad.getByText('Dieses Gerät heißt jetzt „iPad 1“.').waitFor({ timeout: 20000 });
+    await ipad.getByRole('button', { name: '← Zurück zum Rad' }).click();
+    await ipad.getByRole('button', { name: 'Geschichten · Lesen', exact: true }).click();
+    await ipad.getByLabel('Name', { exact: true }).fill('Ida');
+    await ipad.getByRole('button', { name: "Los geht's mit 1 Person ▶" }).click();
+    const gestartet = await ipad.getByText('Es fängt an:').waitFor({ timeout: 10000 }).then(() => true, () => false);
+    pruefe('iPad in der Stunde ohne Namen: ein getippter Name und ein Tipp auf „Los geht\'s“ starten die Runde',
+      gestartet && (await ipad.getByText('Wer macht mit?').count()) === 0
+      && (await gastgeber.getByLabel('Name von Ida', { exact: true }).waitFor({ timeout: 5000 }).then(() => true, () => false)));
+  } catch (e) {
+    pruefe('iPad in der Stunde ohne Namen: „Los geht\'s“ ohne Abbruch', false, abbruch(e));
+  }
+  await browser.close();
+}
+
+/**
  * An invitation link used up by „Zurück zum Rad“ must leave no #fragment on the entry the user ends on (a
  * reload would open the used-up invitation again), and opening and closing must not grow the history.
  */
@@ -3703,6 +3740,7 @@ for (const engine of engines) {
     await tonBeitritt(engine, pruefe);
     await antwortOhneVerbindung(engine, pruefe);
     await einladungVerbraucht(engine, pruefe);
+    await losOhneNamenImVerbund(engine, pruefe);
     await neuladenVerlauf(engine, pruefe);
     await geraetEntfernenDoppeltipp(engine, pruefe);
     await doppeltippSchmal(engine, pruefe);

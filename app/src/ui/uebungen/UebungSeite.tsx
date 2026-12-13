@@ -85,7 +85,7 @@ export function UebungSeite({
   };
   const losGehtsMit = () => {
     schrittFrei(false);
-    setSeite(losGehts());
+    setSeite(losGehts);
   };
   // The round stays mounted behind „Wer macht mit?“: unmounting it would lose where it stands.
   return (

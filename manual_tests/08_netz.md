@@ -426,6 +426,8 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
    Danach: Die Meldung erscheint, „Tom“ bleibt im Eingabefeld stehen.
 3. iPad 1: eine Übung öffnen, „Namen ändern“, bei Mia ✕ tippen.
    Danach: Die Liste ist leer, der Start-Knopf ist gesperrt. Auf dem Lehrergerät ist Mia verschwunden (nur Tom steht noch ohne Gerät). **Nicht offensichtlich:** Nur ein Kind mit laufender Aufgabe bliebe ohne Gerät stehen.
+4. iPad 1: `Ida` eintippen, **nicht** auf „Dazu“ tippen, und **einmal** auf **„Los geht's mit 1 Person ▶“** tippen.
+   Danach: Nach einem Augenblick startet die Runde mit „Es fängt an: **Ida**“ – ein zweiter Tipp ist nicht nötig. Auf dem Lehrergerät sitzt Ida an iPad 1. **Nicht offensichtlich:** Der Name geht erst an das Lehrergerät; bis er zurückkommt, ist die Liste auf dem iPad kurz leer.
 
 ## MT-73: Hinweise auf dem iPad sind zu sehen
 
