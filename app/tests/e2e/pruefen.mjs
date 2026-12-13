@@ -2758,6 +2758,7 @@ async function wiederverbinden(gastgeber, ipad1, ipad2, pruefe) {
       await neuesKind5.press('Enter');
       await gastgeber.getByLabel(`Name von ${n}`, { exact: true }).waitFor({ timeout: 5000 });
     }
+    await gastgeber.waitForTimeout(450); // a removal within 350 ms of the one before (Udo) is taken for a double tap
     await gastgeber.getByRole('button', { name: 'Ada aus der Stunde nehmen' }).focus();
     await gastgeber.keyboard.press('Enter');
     await gastgeber.getByLabel('Name von Ada', { exact: true }).waitFor({ state: 'detached', timeout: 5000 });
@@ -2765,10 +2766,15 @@ async function wiederverbinden(gastgeber, ipad1, ipad2, pruefe) {
     const f5 = await gastgeber.evaluate(() => ({ tag: document.activeElement?.tagName ?? '', label: document.activeElement?.getAttribute('aria-label') ?? '', text: document.activeElement?.textContent ?? '' }));
     pruefe('Enter auf „✕ aus der Stunde nehmen“: der Fokus liegt weder auf dem ✕ des nächsten Kindes noch auf der Seite (sondern auf „Dazu“ desselben iPads)',
       !/aus der Stunde nehmen/.test(f5.label) && f5.tag !== 'BODY' && f5.text === 'Dazu', JSON.stringify(f5));
-    for (const n of ['Bo', 'Cy']) {
-      const k = gastgeber.getByRole('button', { name: `${n} aus der Stunde nehmen` });
-      if (await k.count()) await k.click();
-    }
+    // After a removal the next child's ✕ moves under the finger: a double tap removes one child, not two.
+    await gastgeber.waitForTimeout(450);
+    await gastgeber.getByRole('button', { name: 'Bo aus der Stunde nehmen' }).dblclick();
+    await gastgeber.getByLabel('Name von Bo', { exact: true }).waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
+    await gastgeber.waitForTimeout(450);
+    pruefe('Doppeltipp auf „✕ aus der Stunde nehmen“ nimmt genau ein Kind heraus',
+      (await gastgeber.getByLabel('Name von Bo', { exact: true }).count()) === 0 && (await gastgeber.getByLabel('Name von Cy', { exact: true }).count()) === 1);
+    const cy = gastgeber.getByRole('button', { name: 'Cy aus der Stunde nehmen' });
+    if (await cy.count()) await cy.click();
     await gastgeber.getByLabel('Name von Cy', { exact: true }).waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
   }
 
@@ -2978,6 +2984,7 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
   await ipad2.getByRole('button', { name: 'Ich lese! (Tom)' }).click();
   await ipad2.getByText('Du bist dran, Tom!').waitFor({ timeout: 5000 });
   await fokusNichtAufSeite(pruefe, 'Nach „Ich lese!“ liegt der Fokus nicht auf der Seite', ipad2);
+  await ipad2.waitForTimeout(450); // „Ich lese!“ stamps the step guard: „Vorgelesen ✓“ within 350 ms is a double tap
   pruefe('Tom schnappt: iPad 2 liest vor, iPad 1 hört zu, das Lehrergerät sieht Tom',
     (await ipad1.getByText('Hör zu – Tom ist dran').waitFor({ timeout: 5000 }).then(() => true, () => false))
     && (await ipad1.getByRole('button', { name: /^Ich lese!/ }).count()) === 0
@@ -2991,6 +2998,15 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
     (await ipad2.getByRole('button', { name: 'Ich lese! (Tom)' }).count()) === 0
     && (await ipad2.getByText('Tom war in dieser Runde schon dran – erst die anderen.').isVisible())
     && (await ipad1.getByRole('button', { name: 'Ich lese! (Mia)' }).isVisible()));
+  {
+    // Card 2: once Mia's grab is won the bar gains „◀ Zurück“ under the finger. The second tap of a double tap (made on
+    // „◀ Zurück“ itself, at once) must not send every device a card back.
+    await ipad1.getByRole('button', { name: 'Ich lese! (Mia)' }).click();
+    await ipad1.getByRole('button', { name: '◀ Zurück' }).click();
+    await ipad1.waitForTimeout(450);
+    pruefe('Schnappen: Doppeltipp auf „Ich lese!“ – der zweite Tipp auf „◀ Zurück“ blättert nicht zurück',
+      (await ipad1.getByText(/· 2 von \d+ ·/).count()) === 1 && (await ipad1.getByText('Du bist dran, Mia!').count()) === 1);
+  }
   await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
   await gastgeber.getByLabel('Level', { exact: true }).waitFor({ timeout: 5000 });
   await ipad1.getByText('Dieses Gerät heißt jetzt „iPad 1“.').waitFor({ timeout: 5000 });
@@ -3282,6 +3298,45 @@ async function neuladenVerlauf(engine, pruefe) {
 }
 
 /**
+ * The teacher's device restores a lesson with three iPads, all disconnected („iPad N entfernen“ on each card). After
+ * one removal the next card's „entfernen“ moves under the finger: a double tap removes one iPad, not two.
+ */
+async function geraetEntfernenDoppeltipp(engine, pruefe) {
+  const browser = await playwright[engine].launch();
+  const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
+  const page = await context.newPage();
+  const stand = {
+    kennung: 'sdtip', version: 3,
+    geraete: [{ id: 'haupt', name: 'Lehrergerät' }, { id: 'ipad-1', name: 'iPad 1' }, { id: 'ipad-2', name: 'iPad 2' }, { id: 'ipad-3', name: 'iPad 3' }],
+    kinder: [{ id: 'k1', name: 'Mia' }, { id: 'k2', name: 'Lea' }, { id: 'k3', name: 'Tom' }],
+    sitzt: { k1: 'ipad-1', k2: 'ipad-2', k3: 'ipad-3' }, aufgaben: [],
+  };
+  await page.goto(NETZ_SEITE);
+  await page.evaluate((s) => localStorage.setItem('englisch-stunde-gastgeber', JSON.stringify({ stand: s, zaehler: 3, zeit: Date.now() })), stand);
+  await page.reload();
+  await page.getByRole('button', { name: 'Per QR aufnehmen' }).click();
+  const ipads = () => page.getByRole('region', { name: 'Geräte und Kinder' }).locator('strong').allInnerTexts();
+  try {
+    await page.getByRole('button', { name: 'iPad 1 entfernen' }).click();
+    await page.getByRole('button', { name: 'iPad 1 entfernen' }).waitFor({ state: 'detached', timeout: 5000 });
+    await page.waitForTimeout(450);
+    // The status line „iPad 1 entfernt.“ now stands: the next removal moves iPad 3's card exactly into iPad 2's place.
+    const k = page.getByRole('button', { name: 'iPad 2 entfernen' });
+    await k.scrollIntoViewIfNeeded();
+    const b = await k.boundingBox();
+    await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2);
+    await page.waitForTimeout(150);
+    await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2);
+    await page.waitForTimeout(450);
+    const rest = await ipads();
+    pruefe('Lehrergerät: Doppeltipp auf „iPad 2 entfernen“ entfernt genau ein iPad', rest.join(',') === 'iPad 3', rest.join(','));
+  } catch (e) {
+    pruefe('iPads entfernen ohne Abbruch', false, abbruch(e));
+  }
+  await browser.close();
+}
+
+/**
  * Reloading on the invitation-link page must not push a new history entry each time, and a forward onto the entry
  * of a closed page must not leave a page state behind that makes the next back do nothing.
  */
@@ -3430,6 +3485,7 @@ for (const engine of engines) {
     await antwortOhneVerbindung(engine, pruefe);
     await einladungVerbraucht(engine, pruefe);
     await neuladenVerlauf(engine, pruefe);
+    await geraetEntfernenDoppeltipp(engine, pruefe);
     await verlaufErweitert(engine, pruefe);
     await fokusNachSystemZurueck(engine, pruefe);
   } catch (e) {

@@ -4,6 +4,7 @@ import { abgewaehltBereinigt, aufgabeName, aufgabeVon, kinderAn, ohneGeraet, typ
 import { AUSWAHL, FARBE, ZIEL, hauptknopf, klein } from '../uebungen/stil';
 import { useStunde } from './stunde';
 import { hoerbar } from '../../logic/meldungen/wiederholung';
+import { ohneTastenwiederholung, useSchrittSperre } from '../uebungen/entprellen';
 
 const feld = { fontSize: 18, padding: 6, minHeight: ZIEL, boxSizing: 'border-box' as const, borderRadius: 8, border: `2px solid ${FARBE.feld}`, minWidth: 0 };
 /** The label around a checkbox is the tap area: at least ZIEL high and wide. */
@@ -18,6 +19,7 @@ function KindZeile({
   onWahl,
   gesperrt = false,
   onGesetzt,
+  schrittFrei,
 }: {
   stand: Stand;
   kind: Kind;
@@ -27,6 +29,8 @@ function KindZeile({
   gesperrt?: boolean;
   /** Called with the Gerät select just used, before the request (its row may move to another container). */
   onGesetzt: (kind: string, element: Element) => void;
+  /** The double-tap guard of the whole list (see GeraeteUndKinder): a row's own stamp would not survive its removal. */
+  schrittFrei: (pruefen: boolean) => boolean;
 }) {
   const { anfragen } = useStunde();
   const [name, setName] = useState(kind.name);
@@ -89,7 +93,9 @@ function KindZeile({
           </option>
         ))}
       </select>
-      <button type="button" data-fokus-nie="" style={klein} aria-label={`${kind.name} aus der Stunde nehmen`} onClick={() => anfragen({ typ: 'kindWeg', kind: kind.id })}>
+      <button type="button" data-fokus-nie="" style={klein} aria-label={`${kind.name} aus der Stunde nehmen`} onClick={() => {
+          if (schrittFrei(true)) anfragen({ typ: 'kindWeg', kind: kind.id });
+        }}>
         ✕
       </button>
     </div>
@@ -116,6 +122,10 @@ export function GeraeteUndKinder({
   ansagen?: boolean;
 }) {
   const { sitzung, verbunden, anfragen, meldung, meldungNr } = useStunde();
+  // The host applies a removal at once and the next child's ✕ moves under the finger: a double tap removed two
+  // children (and their iPad then keeps only the rest). One stamp for all rows; shared with „… entfernen“ of the
+  // connection list where the page provides one (NetzSeite, StempelKontext).
+  const schrittFrei = useSchrittSperre();
   const [neu, setNeu] = useState<Readonly<Record<string, string>>>({});
   const fokusRef = useRef<{ kind: string; element: Element; bis: number } | undefined>(undefined);
   const wurzel = useRef<HTMLElement>(null);
@@ -150,7 +160,7 @@ export function GeraeteUndKinder({
   };
 
   return (
-    <section ref={wurzel} aria-label="Geräte und Kinder" style={{ display: 'flex', flexDirection: 'column', gap: 14, border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 14 }}>
+    <section ref={wurzel} aria-label="Geräte und Kinder" onKeyDownCapture={ohneTastenwiederholung} style={{ display: 'flex', flexDirection: 'column', gap: 14, border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 14 }}>
       <h2 style={{ margin: 0, fontSize: 24 }}>Geräte und Kinder</h2>
       {ipads.length === 0 && <p style={{ margin: 0, color: FARBE.leise }}>Noch kein iPad verbunden.</p>}
       {ipads.map((g) => {
@@ -186,6 +196,7 @@ export function GeraeteUndKinder({
                 onWahl={(ja) => waehlen([k.id], ja)}
                 gesperrt={besetzt !== undefined}
                 onGesetzt={gesetzt}
+                schrittFrei={schrittFrei}
               />
             ))}
             <form
@@ -218,7 +229,7 @@ export function GeraeteUndKinder({
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, borderTop: `1px solid ${FARBE.rand}`, paddingTop: 10 }}>
           <h3 style={{ margin: 0, fontSize: 18, color: FARBE.leise }}>Ohne Gerät</h3>
           {ohne.map((k) => (
-            <KindZeile key={k.id} stand={stand} kind={k} onGesetzt={gesetzt} />
+            <KindZeile key={k.id} stand={stand} kind={k} onGesetzt={gesetzt} schrittFrei={schrittFrei} />
           ))}
         </div>
       )}
