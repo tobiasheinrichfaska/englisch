@@ -3020,6 +3020,11 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
     (await ipad1.getByRole('button', { name: /^hot/ }).count()) > 0 && (await ipad2.getByRole('button', { name: /^hot/ }).count()) > 0
     && (await ipad1.getByRole('button', { name: 'Ich lese! (Mia)' }).isVisible()) && (await ipad1.getByRole('button', { name: 'Ich lese! (Lea)' }).isVisible())
     && (await werDranImBild(ipad1)).text.startsWith('Noch offen'));
+  // Only a device with „Ich lese!“ is told to grab; the teacher's device has none (regression).
+  pruefe('Schnappen: oben „Schnapp dir den Text!“ nur an den iPads, das Lehrergerät „Noch offen – die Kinder schnappen.“',
+    (await ipad1.getByText('Wer liest? Schnapp dir den Text!', { exact: true }).isVisible())
+    && (await gastgeber.getByText('Wer liest? Noch offen – die Kinder schnappen.', { exact: true }).isVisible())
+    && (await gastgeber.getByText('Schnapp dir den Text!').count()) === 0);
   await ipad2.getByRole('button', { name: 'Ich lese! (Tom)' }).click();
   await ipad2.getByText('Du bist dran, Tom!').waitFor({ timeout: 5000 });
   await fokusNichtAufSeite(pruefe, 'Nach „Ich lese!“ liegt der Fokus nicht auf der Seite', ipad2);

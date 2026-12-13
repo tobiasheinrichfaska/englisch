@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-13, after round 65)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-13, after round 68)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -157,11 +157,26 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     level and removal buttons are guarded. Not counted: Daten bag = Tasche, missing glosses for names and „Oh“,
     ride/riding on the horse card, Lea pronounced „Lee“, Santa/sports teacher; Ton MT-83 wording, `vorlesenFehler`
     hint clear.
+  - Round 66: all five areas were clean (counter 1). Not counted: on a child iPad „Zurück zu den Übungen“ on the
+    finished page is unguarded (away from „Weiter ▶“, loses nothing); the 350 ms refusal after opening an exercise
+    or after „Zurück“ is the intended #249 guard.
+  - Round 67: Ton/Shell, Daten, Build/Doku and Übungen/UI were clean; Stunde/Netz had one finding, fixed in #251:
+    „Code scannen“ on „Wieder in die Stunde?“ now opens the camera directly also after a disconnect without a
+    reload (MT-38 step 4 note). Counter back to 0. Not counted: picture choices (❌ before 🚶🎬 in a question,
+    „Bring“ 🎁), „thank you=danke euch“ literal gloss; packed invitation below iPadOS 16.4 (known); choosing a level
+    on the Schreiben start page drops a half-typed line.
+  - Round 68: Daten and Build/Doku were clean; two findings fixed. #253 the `scannen` flag of #251 is single-use
+    (before, a later connection drop during a task turned the camera on and hid the rejoin panel; found by
+    Ton/Shell and Stunde/Netz; MT-68 step 5). #252 the conversation instruction fits listening mode: „Wähle einen
+    Satz und sag ihn.“ while the text is hidden (MT-57 step 1, MT-HM). Not counted: an iPad that joined via the
+    Netz page shows the Netz-page panel rather than the heading „Wieder in die Stunde?“; „Neue Karten ▶“ on fully
+    shuffled levels only reorders.
   - No finding: round 59 all five areas; round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
-- The clean-round counter is **0** after round 65: round 51 was clean, rounds 52 to 58 had findings, round 59 was
-  clean, rounds 60 to 65 had findings (#230, #232, #233, #235 to #239, #241 to #243, #245, #246, #248, #249). Goal: two consecutive clean whole-project rounds.
+- The clean-round counter is **0** after round 68: round 51 was clean, rounds 52 to 58 had findings, round 59 was
+  clean, rounds 60 to 65 had findings, round 66 was clean (counter 1), rounds 67 and 68 had findings (#230, #232,
+  #233, #235 to #239, #241 to #243, #245, #246, #248, #249, #251 to #253). Goal: two consecutive clean whole-project rounds.
 
 ## Known and left (judgement calls, do not report again)
 

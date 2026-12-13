@@ -1,6 +1,6 @@
 import type { RundenLevel } from '../uebungen/typen';
 import type { Kind, LaufendeUebung, Stand } from './stunde';
-import { geraetVon, kinderDerAufgabe } from './stunde';
+import { geraetVon, istGastgeber, kannSchnappen, kinderDerAufgabe, leserBei } from './stunde';
 
 /** What a click on a clip reports: undefined = it played, else the hint under the card. */
 export function meldungZu(ergebnis: 'mp3' | 'fehlt' | 'fehler', text: string): string | undefined {
@@ -50,11 +50,28 @@ export function mitGeraet(stand: Stand, kind: Kind): string {
 }
 
 /**
- * The pill above a card of a shared round. The reader is named even when the child sits at no iPad
- * (then only the teacher's device can go on); „Niemand“ only when nobody has the card.
+ * Who looks at a card still open to grab („Schnappen“): a device with a child who may grab it (`kannSchnappen`), the
+ * teacher's device, or an iPad without one (all its children read this round already).
  */
-export function dranZeile(leser: Kind | undefined, hatGeraet: boolean, meinZug: boolean, verb: string, offen: boolean): string {
-  if (offen) return `Wer ${verb}? Schnapp dir den Text!`;
+export type OffenFuer = 'schnappen' | 'gastgeber' | 'zusehen';
+
+/** What device `ich` makes of the current card of task `u`: false when it is not open to grab. */
+export function offenFuer(stand: Stand, ich: string, u: LaufendeUebung): OffenFuer | false {
+  if (u.modus !== 'schnappen' || leserBei(stand, u.karte, u.aufgabe)) return false;
+  if (istGastgeber(stand, ich)) return 'gastgeber';
+  return kannSchnappen(stand, ich, u.aufgabe) ? 'schnappen' : 'zusehen';
+}
+
+/**
+ * The pill above a card of a shared round. The reader is named even when the child sits at no iPad
+ * (then only the teacher's device can go on); „Niemand“ only when nobody has the card. An open card asks to grab it
+ * only where „Ich lese!“ is (regression: the teacher's device and an iPad whose children all read were told
+ * „Schnapp dir den Text!“ without a button).
+ */
+export function dranZeile(leser: Kind | undefined, hatGeraet: boolean, meinZug: boolean, verb: string, offen: OffenFuer | false): string {
+  if (offen === 'schnappen') return `Wer ${verb}? Schnapp dir den Text!`;
+  if (offen === 'gastgeber') return `Wer ${verb}? Noch offen – die Kinder schnappen.`;
+  if (offen === 'zusehen') return `Wer ${verb}? Noch offen.`;
   if (!leser) return 'Niemand sitzt an einem Gerät.';
   if (meinZug) return `Du bist dran, ${leser.name}!`;
   if (!hatGeraet) return `${leser.name} ${verb} – ohne iPad. Weiter geht es nur am Lehrergerät.`;

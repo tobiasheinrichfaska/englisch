@@ -223,6 +223,16 @@ export function schnappenDarf(stand: Stand, aufgabe?: string): readonly Kind[] {
   return rundeOffen(stand, u);
 }
 
+/**
+ * Whether this device has a „Ich lese!“ for the current card: a child of the task sits at it and may still grab
+ * (`schnappenDarf`). Never the host — it turns the cards, it does not grab them (the same rule as the bar, `Fuss`).
+ */
+export function kannSchnappen(stand: Stand, geraetId: string, aufgabe?: string): boolean {
+  if (istGastgeber(stand, geraetId)) return false;
+  const darf = schnappenDarf(stand, aufgabe);
+  return kinderAn(stand, geraetId).some((k) => darf.some((x) => x.id === k.id));
+}
+
 /** „Reihum“: the order from the next card on — who reads next first (the teacher moves children up and down in it). */
 export function naechsteReihe(stand: Stand, aufgabe?: string): readonly Kind[] {
   const u = welche(stand, aufgabe);
