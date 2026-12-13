@@ -9,7 +9,7 @@ import { KlingtFalsch } from '../meldungen/KlingtFalsch';
 import { LevelWahl, type LevelName } from './LevelWahl';
 import { NeuAnfangen } from './NeuAnfangen';
 import { useFokusBei, useNachObenBei } from './fokus';
-import { useSchrittSperre } from './entprellen';
+import { useGleichNachSchritt, useSchrittSperre } from './entprellen';
 import { FARBE, LEVEL_GEWAEHLT, NAME_UMBRUCH, NUR_VORLESEN, hauptknopf, knopf, kopfknopf } from './stil';
 import { hoerbar } from '../../logic/meldungen/wiederholung';
 
@@ -84,6 +84,9 @@ function Aufgabe({
   const tablett = useRef<HTMLDivElement>(null);
   const optionen = useMemo(() => zahlOptionen(aufgabe.betrag, seed), [aufgabe.betrag, seed]);
   const ziehen = level.modus === 'ziehen';
+  // A coin under the finger of the second tap of a double tap on „Los ▶“ or „Weiter“ must not be laid (in drag mode
+  // a tap is pointer events, not a click, so the app's click filter does not catch it).
+  const gleichNachSchritt = useGleichNachSchritt();
 
   const ablegen = (wert: number) => {
     onBeruehrt();
@@ -121,7 +124,7 @@ function Aufgabe({
           onPointerDown: (e: PointerEvent<HTMLButtonElement>) => {
             // One finger at a time, and only the main button of a mouse: a second finger or a right click must not
             // take over the coin of the first.
-            if (richtig || zug || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
+            if (richtig || zug || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0) || gleichNachSchritt()) return;
             e.currentTarget.setPointerCapture(e.pointerId);
             start.current = { x: e.clientX, y: e.clientY };
             setZug({ id: e.pointerId, wert, x: e.clientX, y: e.clientY, ueber: false });
@@ -367,6 +370,7 @@ export function MuenzRunde({
       <button
         type="button"
         onClick={() => {
+          if (!schrittFrei(true)) return;
           anhalten();
           onNamen();
         }}
@@ -404,6 +408,8 @@ export function MuenzRunde({
                 type="button"
                 style={levelNr < levelNamen.length - 1 ? knopf : hauptknopf}
                 onClick={() => {
+                  // Under the finger after „Fertig ✓“: asks the guard like every step change.
+                  if (!schrittFrei(true)) return;
                   onNeu();
                   gehe(-1);
                 }}

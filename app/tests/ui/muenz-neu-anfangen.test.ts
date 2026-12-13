@@ -60,14 +60,17 @@ function text(kinder: unknown): string {
 
 async function runde(modus: MuenzLevel['modus']) {
   const { MuenzRunde } = await import('../../src/ui/uebungen/MuenzRunde');
+  const { StempelKontext } = await import('../../src/ui/uebungen/entprellen');
   const nr = levels.findIndex((l) => l.modus === modus);
   const level = levels[nr];
   if (!level) throw new Error(`no coin level with mode ${modus}`);
   const zeichnen = () => {
     zustand.zaehler = new Map();
     zustand.props = [];
+    // A fresh stamp of the step guard for every render: the taps here come faster than any person's, and the guard
+    // (ui/uebungen/entprellen.ts, one stamp for the app) is not what this test is about.
     return renderToStaticMarkup(
-      createElement(MuenzRunde, {
+      createElement(StempelKontext.Provider, { value: { current: { letzte: null } } }, createElement(MuenzRunde, {
         level,
         levelNr: nr,
         levelNamen: levels,
@@ -76,7 +79,7 @@ async function runde(modus: MuenzLevel['modus']) {
         seed: 1,
         onNamen: () => undefined,
         onNeu: () => undefined,
-      }),
+      })),
     );
   };
   const tippe = (passt: (p: Record<string, unknown>) => boolean) => {

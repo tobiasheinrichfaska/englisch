@@ -60,8 +60,36 @@ function abbruch(e) {
   return `${zeilen[0].slice(0, 120)}${worauf ? ` | ${worauf.slice(0, 140)}` : ''}`;
 }
 
+/**
+ * The app ignores a second step change within 350 ms (a double tap must not skip a step), and on an exercise page
+ * every tap on a button within 350 ms of a step change (the second tap of a double tap must not press what the new
+ * view shows under the finger); the shared round's „Aufgabe beenden“ and „Für … starten ▶“ ask the guard too. The
+ * checks tap the step buttons and what follows them faster than any person: every click waits until 420 ms after the
+ * last click on a step button. The double-tap checks use dblclick or the touchscreen on purpose. Once per run (all
+ * pages share the locator prototype).
+ */
+let klickTaktAn = false;
+function klickTakt(page) {
+  if (klickTaktAn) return;
+  klickTaktAn = true;
+  const proto = Object.getPrototypeOf(page.locator('body'));
+  const klick = proto.click;
+  let letzter = 0;
+  proto.click = async function (...args) {
+    const warte = 420 - (Date.now() - letzter);
+    if (warte > 0) await new Promise((r) => setTimeout(r, warte));
+    const ergebnis = await klick.apply(this, args);
+    // After the click: the tap is only dispatched once its target is found, scrolled to and stable.
+    if (/Weiter|Fertig ✓|Los ▶|Zurück|Neue |Nächstes|Noch einmal|Nein, weiter|Ja, neu|Level \d|Namen ändern|beenden|löschen|entfernen|aus der Stunde nehmen|starten ▶|Gemeldete Aussprachen|Einladen \(|Beitreten \(/.test(String(this))) {
+      letzter = Date.now();
+    }
+    return ergebnis;
+  };
+}
+
 async function seiteMitTon(context) {
   const page = await context.newPage();
+  klickTakt(page);
   const fehler = [];
   page.on('console', (m) => {
     if (m.type() !== 'error') return;
@@ -437,22 +465,6 @@ async function uebungen(engine, pruefe) {
   const browser = await playwright[engine].launch();
   const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
   const { page, fehler } = await seiteMitTon(context);
-  // A round ignores a second step change within 350 ms (a double tap must not skip a step). The checks below tap
-  // „Weiter“, „Los ▶“ and the end buttons one after the other faster than any person: space those clicks out, except
-  // in the double-tap checks, which use dblclick on purpose.
-  {
-    const proto = Object.getPrototypeOf(page.locator('body'));
-    const klick = proto.click;
-    let letzter = 0;
-    proto.click = async function (...args) {
-      if (/Weiter|Fertig ✓|Los ▶|Zurück|Neue |Nächstes|Noch einmal|Nein, weiter/.test(String(this))) {
-        const warte = 420 - (Date.now() - letzter);
-        if (warte > 0) await new Promise((r) => setTimeout(r, warte));
-        letzter = Date.now();
-      }
-      return klick.apply(this, args);
-    };
-  }
   // Wait for what must show, not only a fixed time: on a slow run 700–800 ms can be too short and the next
   // click hangs.
   const rad = () => page.getByRole('button', { name: 'Per QR aufnehmen' });
@@ -753,7 +765,7 @@ async function uebungen(engine, pruefe) {
     (await page.getByText('„max“ ist schon dabei.').isVisible()) && (await page.getByText('Wer macht mit?').isVisible()));
   await page.getByLabel('Name').fill('Moritz');
   await page.getByRole('button', { name: /Los geht's mit 2 Personen/ }).click();
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(450); // „Namen ändern“ below asks the step guard: within 350 ms of „Los geht's“ it is ignored on purpose
   pruefe('Namen: „Los geht\'s“ nimmt den getippten Namen mit', await page.getByText('Es fängt an:').isVisible());
   pruefe('Übung: genau eine Überschrift der Ebene 1 in der Runde', (await page.locator('h1').count()) === 1);
   await page.getByRole('button', { name: 'Namen ändern' }).click();
@@ -794,8 +806,10 @@ async function uebungen(engine, pruefe) {
   }
   await page.getByRole('button', { name: /Los geht's mit 2 Personen/ }).click();
   await fokusAuf('Namen: nach „Los geht\'s“ liegt der Fokus auf „Los ▶“, nicht auf der Seite', 'BUTTON');
+  await page.waitForTimeout(450); // both page changes ask the step guard: a tap within 350 ms of the last is ignored on purpose
   await page.getByRole('button', { name: 'Namen ändern' }).click();
   await fokusAuf('Namen: nach „Namen ändern“ liegt der Fokus auf der Überschrift', 'H2');
+  await page.waitForTimeout(450);
   await page.getByRole('button', { name: /Los geht's mit 2 Personen/ }).click();
   await fokusAuf('Namen: nach „Los geht\'s“ (zurück in die Runde) liegt der Fokus nicht auf der Seite', 'DIV');
   await page.waitForTimeout(450); // „Los ▶“ refuses a tap within 350 ms of „Los geht's“ (double tap)
@@ -1886,6 +1900,7 @@ async function uebungen(engine, pruefe) {
 
   await oeffne('Schreiben · Lesen');
   await levelKnopf('Level 1').catch(() => undefined);
+  await page.waitForTimeout(450); // „Los ▶“ asks the step guard: within 350 ms of a level choice it is ignored on purpose
   if ((await page.getByRole('button', { name: 'Los ▶' }).count()) > 0) {
     await losTaste();
     await fokusNichtBody('Fokus: „Los ▶“ (Schreiben)');
@@ -2103,6 +2118,7 @@ async function langeNamen(engine, pruefe) {
       await ipad.getByRole('button', { name: modus === 'Reihum' ? 'Vorgelesen ✓' : /^Ich /, exact: false }).first().waitFor({ timeout: 10000 });
       await ohneNamenUeberstand(pruefe, `laufende Runde (${modus}), iPad`, ipad);
       await ohneNamenUeberstand(pruefe, `laufende Runde (${modus}), Lehrergerät`, gastgeber);
+      await gastgeber.waitForTimeout(400); // „Aufgabe beenden“ within 350 ms of the start is ignored on purpose (double tap)
       await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).click();
     }
   } catch (e) {
@@ -2246,6 +2262,7 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   await bedienbar(pruefe, 'Lehrergerät, Geräte und Kinder: Namen, Geräte, Kästchen (Fläche) und „aus der Stunde nehmen“ mindestens 44 px hoch, Felder mindestens 16 px', gastgeber, 'section[aria-label="Geräte und Kinder"]');
   const reihe = (await gastgeber.getByTestId('reihe').textContent()) ?? '';
   pruefe('Reihenfolge abwechselnd je Gerät, ohne Lea: Mia → Tom → Ben', reihe.includes('Mia → Tom → Ben'), reihe);
+  await gastgeber.waitForTimeout(400); // a tap within 350 ms of the removal of Ben above is ignored on purpose (double tap)
   await gastgeber.getByRole('button', { name: /^Für 3 Kinder starten ▶$/ }).click();
   await ipad1.getByText('Du bist dran, Mia!').waitFor({ timeout: 5000 });
   const satz = ipad1.getByRole('button', { name: /^hot/ }).first();
@@ -3340,6 +3357,105 @@ async function geraetEntfernenDoppeltipp(engine, pruefe) {
  * Reloading on the invitation-link page must not push a new history entry each time, and a forward onto the entry
  * of a closed page must not leave a page state behind that makes the next back do nothing.
  */
+/**
+ * Double taps at 320 × 568 (Slide Over, a small iPad window): the second tap of a double tap on a step button lands on
+ * whatever the new view shows there — a level button of the next start page (it chose and saved Level 11 instead of
+ * Level 2), a coin, an answer, a covered word, a figure. Each check taps a button twice 80–150 ms apart at the same spot
+ * and compares the page (text and storage) right after the first tap with the page after the second: they must be
+ * equal. A clip that starts to sound may add „⚑ Klingt falsch?“; that line is left out (sound is no step).
+ */
+async function doppeltippSchmal(engine, pruefe) {
+  const browser = await playwright[engine].launch();
+  const context = await browser.newContext({ viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true });
+  const page = await context.newPage();
+  const fehler = [];
+  page.on('pageerror', (e) => fehler.push(String(e).slice(0, 160)));
+  const zustand = () => page.evaluate(() => [
+    ...document.body.innerText.split('\n').filter((z) => z.trim() !== '⚑ Klingt falsch?'),
+    JSON.stringify(Object.fromEntries(Object.entries(localStorage).sort())),
+  ]);
+  const oeffne = async (stueck) => {
+    await page.goto(NETZ_SEITE);
+    await page.evaluate(() => {
+      localStorage.clear();
+      localStorage.setItem('englisch-namen', JSON.stringify(['Mia', 'Tom']));
+    });
+    await page.reload();
+    const g = page.getByRole('button', { name: stueck, exact: true });
+    await g.waitFor({ timeout: 10000 });
+    await g.focus();
+    await g.press('Enter');
+    await page.getByRole('button', { name: /^(Los ▶|Weiterschreiben ▶)$/ }).waitFor({ timeout: 10000 });
+    await page.waitForTimeout(450); // opening the page stamps the step guard: a tap within 350 ms is ignored on purpose
+  };
+  // One tap; then wait out the guard.
+  const tippe = async (knopf) => {
+    await knopf.scrollIntoViewIfNeeded();
+    const b = await knopf.boundingBox();
+    await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2);
+    await page.waitForTimeout(450);
+  };
+  const doppelt = async (titel, knopf, dx = 'mitte') => {
+    if ((await knopf.count()) === 0 || (await knopf.first().isDisabled())) {
+      pruefe(titel, false, 'Knopf nicht gefunden');
+      return;
+    }
+    await knopf.first().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(450);
+    const b = await knopf.first().boundingBox();
+    const x = dx === 'links' ? b.x + 20 : b.x + b.width / 2;
+    const y = b.y + b.height / 2;
+    await page.touchscreen.tap(x, y);
+    await page.waitForTimeout(80);
+    const nachEinem = await zustand();
+    await page.touchscreen.tap(x, y);
+    await page.waitForTimeout(700);
+    const nachZwei = await zustand();
+    const neu = nachZwei.filter((z) => !nachEinem.includes(z));
+    const weg = nachEinem.filter((z) => !nachZwei.includes(z));
+    pruefe(titel, neu.length === 0 && weg.length === 0, neu.length + weg.length ? `neu: ${neu.slice(0, 3).join(' / ')} | weg: ${weg.slice(0, 3).join(' / ')}` : '');
+  };
+  const los = () => page.getByRole('button', { name: /^(Los ▶|Weiterschreiben ▶)$/ });
+  try {
+    for (const stueck of ['Geschichten · Lesen', 'Gespräche · Sprechen', 'Plus · Rechnen', 'Zahlen und Preise · Rechnen', 'Schreiben · Lesen',
+      'Basiswortschatz · Vokabeln', 'Wörter in drei Schritten · Vokabeln']) {
+      await oeffne(stueck);
+      await doppelt(`Doppeltipp 320 px, ${stueck}: „Los ▶“ macht genau einen Schritt`, los());
+      const weiter = page.getByRole('button', { name: /^Weiter/ });
+      if ((await weiter.count()) && (await weiter.first().isEnabled())) {
+        await doppelt(`Doppeltipp 320 px, ${stueck}: „Weiter“ macht genau einen Schritt`, page.getByRole('button', { name: /^Weiter/ }));
+      }
+      await oeffne(stueck);
+      await doppelt(`Doppeltipp 320 px, ${stueck}: ein Level-Knopf wählt genau ein Level`, page.getByRole('button', { name: /^Level 2:/ }), 'links');
+      await doppelt(`Doppeltipp 320 px, ${stueck}: „Namen ändern“ öffnet nur „Wer macht mit?“`, page.getByRole('button', { name: 'Namen ändern' }));
+      await doppelt(`Doppeltipp 320 px, ${stueck}: „Los geht's“ schließt nur „Wer macht mit?“`, page.getByRole('button', { name: /^Los geht's/ }));
+    }
+    // The end page: „Nächstes Level ▶“ (once at its left edge, where Level 10 of the next start page lies, once in its
+    // middle) and „Neue Karten ▶“.
+    const zumEnde = async () => {
+      await oeffne('Basiswortschatz · Vokabeln');
+      await tippe(los());
+      for (let i = 0; i < 60 && !(await page.getByText('Geschafft! 🎉').isVisible()); i += 1) {
+        await tippe(page.getByRole('button', { name: /^(Weiter: .* ▶|Fertig ✓)$/ }));
+      }
+      return page.getByText('Geschafft! 🎉').isVisible();
+    };
+    if (await zumEnde()) {
+      const naechstes = page.getByRole('button', { name: 'Nächstes Level ▶' });
+      await doppelt('Doppeltipp 320 px auf „Nächstes Level ▶“ (links): der zweite Tipp wählt kein Level der neuen Startseite', naechstes, 'links');
+      const gespeichert = await page.evaluate(() => localStorage.getItem('englisch-level'));
+      const gewaehlt = await page.getByRole('group', { name: 'Level wählen' }).locator('[aria-pressed="true"]').allInnerTexts();
+      pruefe('Doppeltipp 320 px auf „Nächstes Level ▶“: Level 2 ist gewählt und gespeichert', gespeichert === '{"basis":1}' && gewaehlt.join() === '2',
+        `gespeichert ${gespeichert}, gewählt ${gewaehlt.join()}`);
+    } else pruefe('Doppeltipp 320 px: Basiswortschatz bis „Geschafft!“', false);
+    if (await zumEnde()) await doppelt('Doppeltipp 320 px auf „Nächstes Level ▶“ (Mitte)', page.getByRole('button', { name: 'Nächstes Level ▶' }));
+    if (await zumEnde()) await doppelt('Doppeltipp 320 px auf „Neue Karten ▶“', page.getByRole('button', { name: /^(Neue Karten|Noch einmal) ▶$/ }));
+    pruefe('Doppeltipp 320 px: keine Fehler auf der Seite', fehler.length === 0, fehler.join(' | '));
+  } finally {
+    await browser.close();
+  }
+}
+
 async function verlaufErweitert(engine, pruefe) {
   const browser = await playwright[engine].launch();
   const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
@@ -3486,6 +3602,7 @@ for (const engine of engines) {
     await einladungVerbraucht(engine, pruefe);
     await neuladenVerlauf(engine, pruefe);
     await geraetEntfernenDoppeltipp(engine, pruefe);
+    await doppeltippSchmal(engine, pruefe);
     await verlaufErweitert(engine, pruefe);
     await fokusNachSystemZurueck(engine, pruefe);
   } catch (e) {

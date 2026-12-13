@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useZurueckGeste } from './useZurueckGeste';
 import { ZIEL } from '../uebungen/stil';
+import { useSchrittSperre } from '../uebungen/entprellen';
 import { hintergrundradAn, verhaeltnis, zahnradzug } from '../../logic/navigation/getriebe';
 import { entfalten, sanft } from '../../logic/navigation/rad';
 import {
@@ -133,8 +134,11 @@ export function ReibNavi({
   const seiteJetzt = seiteBei(gl, t);
   const bereichJetzt = gl.seiten[seiteJetzt]?.gruppe ?? 0;
 
+  // Opening, going back and the neighbour buttons ask the app's step guard: the second tap of a double tap lands on what
+  // the new view shows there (an exercise's level or „Los ▶“, the wheel's piece under „Zurück“, the next neighbour button).
+  const schrittFrei = useSchrittSperre();
   const seiteOeffnen = (k: number) => {
-    if (stand || !gl.seiten[k]) return;
+    if (stand || !gl.seiten[k] || !schrittFrei(true)) return;
     lage.anhalten();
     if (gl.seiten[k]?.knoten.kinder) {
       oeffnen(k);
@@ -153,6 +157,15 @@ export function ReibNavi({
     if (k !== undefined) starte({ art: 'zu', k }, ZU_MS);
   };
   const eineEbene = () => zurueck(weg.length - 2);
+  // The buttons (breadcrumb, „Zurück“, the small wheel) ask the guard; the system's back gesture does not (it moved the
+  // history already).
+  const zurueckTipp = (i: number) => {
+    if (schrittFrei(true)) zurueck(i);
+  };
+  const eineEbeneTipp = () => zurueckTipp(weg.length - 2);
+  const wechselnTipp = (k: Parameters<typeof wechseln>[0]) => {
+    if (schrittFrei(true)) wechseln(k);
+  };
   useZurueckGeste(offen, eineEbene);
 
   const griff = useGriff(
@@ -223,7 +236,7 @@ export function ReibNavi({
     return (
       <Rahmen
         weg={weg.map((s) => s.knoten)}
-        onSprung={zurueck}
+        onSprung={zurueckTipp}
         onSchliessen={onSchliessen}
         uebung={uebung}
         status={status}
@@ -235,7 +248,7 @@ export function ReibNavi({
             if (ziel) wechseln(ziel);
           }}
         >
-          <Nachbarn vorige={vorige} naechste={naechste} onWechseln={wechseln} f={f} />
+          <Nachbarn vorige={vorige} naechste={naechste} onWechseln={wechselnTipp} f={f} />
           <div style={{ flex: 1, minHeight: 0 }}>
             <Einblenden>
               {echt ? (
@@ -274,14 +287,14 @@ export function ReibNavi({
                   knoten={hier.knoten}
                   farbe={farbeIn(baum, hier.knoten)}
                   zurueck={undefined}
-                  onZurueck={eineEbene}
+                  onZurueck={eineEbeneTipp}
                   hinweis={hinweis}
                 />
               )}
             </Einblenden>
           </div>
         </Wischflaeche>
-        <MiniRad baum={baum} eltern={ebene} hier={bereich} onZurueck={eineEbene} />
+        <MiniRad baum={baum} eltern={ebene} hier={bereich} onZurueck={eineEbeneTipp} />
       </Rahmen>
     );
   }
@@ -334,7 +347,7 @@ export function ReibNavi({
   return (
     <Rahmen
       weg={weg.map((s) => s.knoten)}
-      onSprung={zurueck}
+      onSprung={zurueckTipp}
       onSchliessen={onSchliessen}
       uebung={uebung}
       status={status}

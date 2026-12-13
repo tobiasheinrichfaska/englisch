@@ -27,7 +27,7 @@ export function Teilnehmer({
   const ueberschrift = useFokusBei<HTMLHeadingElement>(true);
   const [eingabe, setEingabe] = useState('');
   // After a removal the next chip's ✕ moves under the finger: the second tap of a double tap would remove that name
-  // too (and with the last name the stored story, io/namen.ts). Shared stamp with the round's steps (StempelKontext).
+  // too (and with the last name the stored story, io/namen.ts). Shared stamp with the round's steps (the app's, ui/uebungen/entprellen.ts).
   const schrittFrei = useSchrittSperre();
   const [fehler, setFehlerText] = useState<string>();
   const [fehlerNr, setFehlerNr] = useState(0);
@@ -49,11 +49,15 @@ export function Teilnehmer({
   const offen = eingabe.trim() !== '' ? nameHinzufuegen(namen, eingabe) : undefined;
   const anzahl = offen?.ok ? offen.namen.length : namen.length;
   const los = () => {
-    if (offen === undefined) return onLos();
-    if (!offen.ok) return setFehler(offen.fehler);
-    onNamen(offen.namen);
-    setEingabe('');
-    setFehler(undefined);
+    if (offen !== undefined && !offen.ok) return setFehler(offen.fehler);
+    // A page change: asks the guard (the second tap of a double tap on „Namen ändern“ must not close the page again).
+    // After the check of the typed name: a refused name changes nothing, so it stamps nothing.
+    if (!schrittFrei(true)) return;
+    if (offen !== undefined) {
+      onNamen(offen.namen);
+      setEingabe('');
+      setFehler(undefined);
+    }
     onLos();
   };
   return (

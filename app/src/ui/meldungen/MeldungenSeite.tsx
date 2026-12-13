@@ -5,6 +5,7 @@ import { hoerbar } from '../../logic/meldungen/wiederholung';
 import { unterRand } from '../../logic/stunde/passung';
 import { StatusZeile } from '../netz/NetzSeite';
 import { FARBE, hauptknopf, klein, knopf } from '../uebungen/stil';
+import { useSchrittSperre } from '../uebungen/entprellen';
 
 /**
  * „Gemeldete Aussprachen“: every „Klingt falsch?“ of this device — on the teacher's device also those of the
@@ -12,6 +13,9 @@ import { FARBE, hauptknopf, klein, knopf } from '../uebungen/stil';
  */
 export function MeldungenSeite({ onZurueck }: { onZurueck: () => void }) {
   const [liste, setListe] = useState(meldungenLaden);
+  // „← Zurück“ sits where „← Zurück zum Rad“ of the page behind does: a double tap must go back one page, not two.
+  // („Liste leeren“ asks with a system dialog, which a second tap cannot answer.)
+  const schrittFrei = useSchrittSperre();
   const [versuch, setVersuch] = useState<{ text: string; ok: boolean }>();
   useEffect(() => beiMeldungen(() => setListe(meldungenLaden())), []);
   const text = useMemo(() => meldungenText(liste), [liste]);
@@ -46,7 +50,7 @@ export function MeldungenSeite({ onZurueck }: { onZurueck: () => void }) {
       }}
     >
       <div style={{ maxWidth: 900, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <button type="button" style={{ ...klein, alignSelf: 'flex-start', fontSize: 16 }} onClick={onZurueck}>
+        <button type="button" style={{ ...klein, alignSelf: 'flex-start', fontSize: 16 }} onClick={() => { if (schrittFrei(true)) onZurueck(); }}>
           ← Zurück
         </button>
         <h1 style={{ margin: 0, fontSize: 30 }}>Gemeldete Aussprachen</h1>
