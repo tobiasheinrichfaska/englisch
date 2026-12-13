@@ -115,7 +115,7 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
 1. Auf dem Lehrergerät den Haken bei **„iPad 1 macht mit“** entfernen, „Lesen › Geschichten“, Level **4** wählen, den Haken „Erst zuhören“ entfernen und **„Für 2 Kinder starten ▶“** tippen.
    Danach: iPad 2 zeigt „Du bist dran, Tom!“ und die erste Zeile. **iPad 1 zeigt keine Aufgabe** – dort können Mia und Lea mit den Rädern ganz normal weiterarbeiten.
 2. Mit „Weiter ▶“ (an iPad 2 oder am Lehrergerät) bis zur Frage weitertippen.
-   Danach: Auf iPad 2 und dem Lehrergerät stehen bei A und B die Knöpfe „A wählen“ und „B wählen“.
+   Danach: Auf iPad 2 und dem Lehrergerät stehen bei A und B die Knöpfe „A wählen“ und „B wählen“. Das Lehrergerät zeigt oben „… wählt“ (das Kind, das dran ist) und unten „Jetzt wählt:“ (**nicht** „liest“) – wie in der Runde auf einem Gerät.
 3. Auf iPad 2 **„A wählen“** antippen.
    Danach: Auf iPad 2 und dem Lehrergerät ist A grün mit „A gewählt ✓“; „Weiter ▶“ führt in den Teil der Geschichte, der zu A gehört.
 4. Bis zum Ende weitertippen.
@@ -300,6 +300,7 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
    Danach: Dieses Kind ist dran – das Lehrergerät darf jede Karte jedem Kind der Aufgabe geben.
 6. Bei einer offenen Karte, die niemand schnappt, auf dem Lehrergerät **„Weiter ▶“** tippen.
    Danach: Die nächste Karte; die übersprungene zählt für niemanden. **Nicht offensichtlich:** Auf den iPads gibt es „Weiter ▶“ erst, wenn ein Kind die Karte hat.
+   **Nicht offensichtlich:** Kann gerade kein Kind schnappen (z. B. alle iPads der Aufgabe aus der Stunde genommen), zeigt das Lehrergerät oben „Noch offen – kein Kind kann schnappen. Unten ein Kind wählen oder weiterblättern.“ und unten „Niemand darf gerade schnappen.“ – nicht „die Kinder schnappen“.
 7. Auf dem Lehrergerät **„Aufgabe beenden“** tippen.
 
 ## MT-65: Das Lehrergerät lädt mit zwei Aufgaben neu

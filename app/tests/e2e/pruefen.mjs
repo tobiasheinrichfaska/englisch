@@ -2468,6 +2468,14 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   await ipad2.getByRole('button', { name: /^A wählen$/ }).waitFor({ timeout: 5000 });
   pruefe('Wahl: das iPad des Kindes, das dran ist, und das Lehrergerät können wählen',
     (await gastgeber.getByRole('button', { name: /^A wählen$/ }).count()) === 1);
+  // At a choice the child chooses: „wählt“ as in the single round, not the level's „liest“ (R71-D1).
+  {
+    const status = (await gastgeber.getByRole('status').allTextContents()).map((t) => t.trim()).filter(Boolean);
+    const unten = (await werDranImBild(gastgeber)).text;
+    pruefe('Wahl: das Lehrergerät zeigt oben „… wählt“ und unten „Jetzt wählt:“, nicht „liest“',
+      status.some((t) => /^(Tom|Ben) wählt$/.test(t)) && unten.startsWith('Jetzt wählt:') && !status.some((t) => / liest$/.test(t)),
+      `${status.join(' | ')} || ${unten.slice(0, 60)}`);
+  }
   // With the KEYBOARD (focus + Enter, as MT-FR): the choice must not remount the step, so the focus never falls to the page
   // (iPad of the reader) nor lands on „Tom später“ of the steering (teacher's device).
   const fokusText = (seite) => seite.evaluate(() => {

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { dranZeile, hinweisZuruecknehmen, ichTue, meldungZu, mitGeraet, beitrittBesteht, naechster, offenFuer, phaseNach } from '../../../src/logic/stunde/anzeige';
 import {
   geraetDazu,
+  geraetWeg,
   kindNeu,
   schnappen,
   stundeNeu,
@@ -36,6 +37,7 @@ describe('dranZeile', () => {
     expect(dranZeile(undefined, false, false, 'liest', 'schnappen')).toBe('Wer liest? Schnapp dir den Text!');
     expect(dranZeile(undefined, false, false, 'spricht', 'gastgeber')).toBe('Wer spricht? Noch offen – die Kinder schnappen.');
     expect(dranZeile(undefined, false, false, 'erklärt', 'zusehen')).toBe('Wer erklärt? Noch offen.');
+    expect(dranZeile(undefined, false, false, 'liest', 'niemand')).toBe('Noch offen – kein Kind kann schnappen. Unten ein Kind wählen oder weiterblättern.');
   });
   it('offenFuer: the teacher\'s device and an iPad whose children all read have no „Ich lese!“ (regression)', () => {
     let s = ok(stundeNeu(H, 'stunde-1'));
@@ -66,6 +68,23 @@ describe('dranZeile', () => {
     const ur = r.aufgaben[0];
     if (!ur) throw new Error('Aufgabe fehlt');
     expect([H, A].map((g) => offenFuer(r, g.id, ur))).toEqual([false, false]);
+  });
+});
+
+describe('offenFuer: nobody can grab (R71-U1)', () => {
+  it('the teacher\'s device is not told the children grab when no child can (all iPads of the task removed)', () => {
+    let s = ok(stundeNeu(H, 'stunde-1'));
+    for (const g of [A, B]) s = ok(geraetDazu(s, g));
+    s = ok(kindNeu(s, 'Mia', A.id));
+    s = ok(kindNeu(s, 'Tom', B.id));
+    s = ok(uebungStarten(s, 'zoo', 26, 7, { kinder: s.kinder.map((k) => k.id), modus: 'schnappen' }));
+    s = ok(geraetWeg(s, A.id));
+    s = ok(geraetWeg(s, B.id));
+    s = ok(weiter(s, H.id, 0));
+    const u = s.aufgaben[0];
+    if (!u) throw new Error('Aufgabe fehlt');
+    expect(offenFuer(s, H.id, u)).toBe('niemand');
+    expect(dranZeile(undefined, false, false, 'liest', offenFuer(s, H.id, u))).not.toContain('die Kinder schnappen');
   });
 });
 

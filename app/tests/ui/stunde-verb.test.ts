@@ -15,4 +15,9 @@ describe('shared round texts do not assume „liest“', () => {
     expect(s).not.toContain('liest vor\n');
     expect(s).toContain('Hör zu – {name} ist dran');
   });
+  it('the pill and the bar take the verb of the step, not of the level (R71-D1: „liest“ while a child chose)', () => {
+    for (const datei of ['GemeinsameRunde.tsx', 'Fuss.tsx']) expect(quelle(datei)).not.toMatch(/(dranZeile\([^)]*|Jetzt \{|wer \$\{|ichTue\()level\.verb/);
+    expect(quelle('Fuss.tsx')).toContain('verbBei(level, schritt)');
+  });
 });
+

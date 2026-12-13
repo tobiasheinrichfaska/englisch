@@ -18,6 +18,7 @@ import {
   type KartenStand,
   drangekommenText,
   gespraechAnweisung,
+  verbBei,
 } from '../../logic/uebungen/runde';
 import type { Karte, RundenLevel, Token } from '../../logic/uebungen/typen';
 import { anhalten, vorlesen, vorlesenFehler } from '../../io/vorlesen';
@@ -318,7 +319,7 @@ export function Runde({
             ...NAME_UMBRUCH,
           }}
         >
-          Jetzt {aktuell.art === 'wahl' && !aktuell.rolle ? 'wählt' : level.verb}: <strong>{sprecher(namen, index)}</strong>
+          Jetzt {verbBei(level, aktuell)}: <strong>{sprecher(namen, index)}</strong>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'space-between' }}>
           <button
