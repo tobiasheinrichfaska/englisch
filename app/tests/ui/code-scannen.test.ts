@@ -3,7 +3,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import roh from '../../src/daten/uebungen.json';
-import { scannenVerbraucht } from '../../src/logic/navigation/zurueckSeite';
+import { einmaligesVerbraucht } from '../../src/logic/navigation/zurueckSeite';
 import { datenLesen } from '../../src/logic/uebungen/typen';
 import { NetzSeite } from '../../src/ui/netz/NetzSeite';
 import { Kontext, type StundeApi } from '../../src/ui/stunde/stunde';
@@ -64,17 +64,17 @@ describe('„Code scannen“ on „Wieder in die Stunde?“ (R67-S1)', () => {
 
 describe('„Code scannen“ is used once (R68-T1, R68-S1)', () => {
   afterEach(() => vi.unstubAllGlobals());
-  const sitzung = { rolle: 'geraet' };
 
   it('is dropped once the iPad is in a lesson again, kept while it scans, other fields stay', () => {
     const geoeffnet = { scannen: true } as const;
-    expect(scannenVerbraucht(geoeffnet, false)).toBe(geoeffnet);
-    expect(scannenVerbraucht(geoeffnet, true)).toEqual({});
+    expect(einmaligesVerbraucht(geoeffnet, undefined)).toBe(geoeffnet);
+    expect(einmaligesVerbraucht(geoeffnet, 'geraet')).toEqual({});
+    expect(einmaligesVerbraucht(geoeffnet, 'gastgeber')).toEqual({});
     const offen = {};
-    expect(scannenVerbraucht(offen, true)).toBe(offen);
-    expect(scannenVerbraucht(null, true)).toBeNull();
-    const eingeladen = { eingeladen: Uint8Array.from([1]), scannen: true } as const;
-    expect(scannenVerbraucht(eingeladen, true)).toEqual({ eingeladen: Uint8Array.from([1]) });
+    expect(einmaligesVerbraucht(offen, 'geraet')).toBe(offen);
+    expect(einmaligesVerbraucht(null, 'geraet')).toBeNull();
+    const ausUebung = { ausUebung: true, scannen: true } as const;
+    expect(einmaligesVerbraucht(ausUebung, 'gastgeber')).toEqual({ ausUebung: true });
   });
 
   // Rejoined by „Code scannen“, a task took the screen (the Netz page unmounted, `netz` stayed); then the connection
@@ -84,8 +84,8 @@ describe('„Code scannen“ is used once (R68-T1, R68-S1)', () => {
     ['the teacher\'s device reloads, the iPad tries by itself', true],
   ])('%s: no camera, the way back of a lost connection', (_, verbindet) => {
     let netz: { readonly scannen?: true } | null = { scannen: true };
-    netz = scannenVerbraucht(netz, !!sitzung); // rejoined: a session, a task shows
-    netz = scannenVerbraucht(netz, false); // the connection ended: no session
+    netz = einmaligesVerbraucht(netz, 'geraet'); // rejoined: a session, a task shows
+    netz = einmaligesVerbraucht(netz, undefined); // the connection ended: no session
     const html = seite(getrennt, netz?.scannen, verbindet);
     expect(html).not.toMatch(/<video/);
     expect(html).not.toContain('Die Kamera auf den Code des Lehrergeräts halten.');
@@ -96,6 +96,6 @@ describe('„Code scannen“ is used once (R68-T1, R68-S1)', () => {
 
   it('App drops the flag while rendering, with its session', () => {
     const app = readFileSync('src/ui/App.tsx', 'utf8');
-    expect(app).toMatch(/const netzOhneScan = scannenVerbraucht\(netz, !!sitzung\);\s*if \(netzOhneScan !== netz\) setNetz\(netzOhneScan\);/);
+    expect(app).toMatch(/const netzVerbraucht = einmaligesVerbraucht\(netz, sitzung\?\.rolle\);\s*if \(netzVerbraucht !== netz\) setNetz\(netzVerbraucht\);/);
   });
 });

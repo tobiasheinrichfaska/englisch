@@ -861,7 +861,7 @@ export function NetzSeite({
   /** „Gemeldete Aussprachen“ (Klingt falsch?) of this device — on the teacher's device also the iPads'. */
   onMeldungen?: () => void;
 }) {
-  const { sitzung, ausweis, stundeBeenden } = useStunde();
+  const { sitzung, ausweis, meldung, stundeBeenden } = useStunde();
   // The page's own page changes ask the step guard: „← Zurück zum Rad“ sits where „← Zurück“ of the reports does, so a
   // double tap there went back two pages. (The wheel's „Per QR aufnehmen“ and „iPad aufnehmen“ do not stamp: the
   // buttons under them here only choose a role or open a list; the removals lie far below and ask the guard.)
@@ -902,6 +902,9 @@ export function NetzSeite({
         </div>
         <h1 style={{ margin: 0, fontSize: 30 }}>{rolle === 'gastgeber' ? 'Einladen' : rolle === 'beitreten' ? 'Beitreten' : 'Gerät aufnehmen'}</h1>
         <p style={{ margin: 0, color: FARBE.leise }}>Eine Stunde auf mehreren Geräten, ohne Server – alle im selben WLAN.</p>
+        {/* Back on the page after the lesson ended under a task (its invitation used up): what the lesson said
+            („Das Lehrergerät hat die Stunde beendet.“) stands here too, as on the join page and at the wheel. */}
+        {rolle === 'wahl' && <Ansage style={{ margin: 0, fontSize: 20 }}>{sitzung ? null : meldung}</Ansage>}
         {rolle === 'wahl' && (
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <button type="button" style={hauptknopf} onClick={() => zuRolle('gastgeber')}>
