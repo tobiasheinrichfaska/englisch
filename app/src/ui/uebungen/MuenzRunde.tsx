@@ -2,7 +2,7 @@ import { Ansage } from '../Ansage';
 import { useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import { anhalten, vorlesen, vorlesenFehler } from '../../io/vorlesen';
 import { aufgabenFuerRunde, betragAnzeige, muenzeAnzeige, muenzeName, summe, urteil, zahlOptionen } from '../../logic/muenzen/muenzen';
-import { meldungZu } from '../../logic/stunde/anzeige';
+import { hinweisZuruecknehmen, meldungZu } from '../../logic/stunde/anzeige';
 import { drangekommenText, schritt as weiter, sprecher } from '../../logic/uebungen/runde';
 import type { MuenzLevel, PreisAufgabe } from '../../logic/uebungen/typen';
 import { KlingtFalsch } from '../meldungen/KlingtFalsch';
@@ -339,7 +339,12 @@ export function MuenzRunde({
   // The pressed button of the end page (or of the names page) is gone: focus goes to „Los ▶“ of the start page.
   const losKnopf = useFokusBei<HTMLButtonElement>(!aufgabe && index < 0);
   const abspielen = (text: string) => {
-    void vorlesen(text).then((r) => setMeldung(meldungZu(r, text)));
+    let hinweis: string | undefined;
+    // A clip that sounds after its hint was shown takes the hint back.
+    void vorlesen(text, undefined, () => setMeldungText(hinweisZuruecknehmen(hinweis))).then((r) => {
+      hinweis = meldungZu(r, text);
+      setMeldung(hinweis);
+    });
   };
   const schrittFrei = useSchrittSperre(); // a double tap must not move two steps
   const gehe = (ziel: number) => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dranZeile, ichTue, meldungZu, mitGeraet, beitrittBesteht, naechster, phaseNach } from '../../../src/logic/stunde/anzeige';
+import { dranZeile, hinweisZuruecknehmen, ichTue, meldungZu, mitGeraet, beitrittBesteht, naechster, phaseNach } from '../../../src/logic/stunde/anzeige';
 import {
   geraetDazu,
   kindNeu,
@@ -32,6 +32,13 @@ describe('dranZeile', () => {
 });
 
 describe('anzeige', () => {
+  it('hinweisZuruecknehmen: takes back only the hint still showing', () => {
+    const hinweis = meldungZu('fehler', 'hi');
+    expect(hinweisZuruecknehmen(hinweis)(hinweis)).toBeUndefined();
+    expect(hinweisZuruecknehmen(hinweis)('Diese Übung kann nicht auf mehreren Geräten laufen.')).toBe('Diese Übung kann nicht auf mehreren Geräten laufen.');
+    expect(hinweisZuruecknehmen(undefined)('Für „hi“ fehlt die Aufnahme.')).toBe('Für „hi“ fehlt die Aufnahme.');
+    expect(hinweisZuruecknehmen(hinweis)(undefined)).toBeUndefined();
+  });
   it('meldungZu: nothing for a played clip, a hint otherwise', () => {
     expect(meldungZu('mp3', 'hi')).toBeUndefined();
     expect(meldungZu('fehlt', 'hi')).toBe('Für „hi“ fehlt die Aufnahme.');

@@ -282,7 +282,7 @@
 1. Im Kontrollzentrum den Flugmodus einschalten und das WLAN ausschalten.
    Danach: Die Seite bleibt, wie sie ist.
 2. Auf das große englische Wort tippen.
-   Danach: Kein Ton; spätestens nach etwa 4 Sekunden steht rot: „Vorlesen hat nicht geklappt. Ist der Ton an? Bitte noch einmal tippen.“ **Nicht offensichtlich:** Die Seite selbst geht ohne Internet weiter (aufdecken, weiterblättern) – nur die Tondateien kommen aus dem Netz. Wurde dieses Wort vorher schon einmal vorgelesen, kann es trotzdem klingen (der Browser hat die Datei noch); dann mit „Weiter: … ▶“ eine neue Karte nehmen und dort tippen.
+   Danach: Kein Ton; spätestens nach etwa 4 Sekunden steht rot: „Vorlesen hat nicht geklappt. Ist der Ton an? Bitte noch einmal tippen.“ **Nicht offensichtlich:** Die Seite selbst geht ohne Internet weiter (aufdecken, weiterblättern) – nur die Tondateien kommen aus dem Netz. Wurde dieses Wort vorher schon einmal vorgelesen, kann es trotzdem klingen (der Browser hat die Datei noch); dann mit „Weiter: … ▶“ eine neue Karte nehmen und dort tippen. Kommt die Tondatei bei langsamem WLAN erst nach dem Hinweis an und das Wort klingt doch noch, verschwindet der rote Hinweis in dem Moment, in dem das Wort zu hören ist.
 3. Flugmodus ausschalten, WLAN einschalten und warten, bis das iPad wieder verbunden ist.
    Danach: Das WLAN-Symbol ist wieder da.
 4. Noch einmal auf das Wort tippen.

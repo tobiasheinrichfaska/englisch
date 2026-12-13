@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFokusBei, useNachObenBei } from './fokus';
 import { useSchrittSperre } from './entprellen';
 import { anhalten, vorlesen, vorlesenFehler } from '../../io/vorlesen';
-import { meldungZu } from '../../logic/stunde/anzeige';
+import { hinweisZuruecknehmen, meldungZu } from '../../logic/stunde/anzeige';
 import { drangekommenText, schritt as weiter, sprecher } from '../../logic/uebungen/runde';
 import type { Begriff, BegriffeLevel } from '../../logic/uebungen/typen';
 import { STUFEN_NAMEN, wortRunde, type Stufe, type WortSchritt } from '../../logic/woerter/dreistufen';
@@ -156,7 +156,12 @@ export function WortRunde({
     if (index >= 0) ueberschrift.current?.focus({ preventScroll: true });
   }, [index]);
   const abspielen = (text: string) => {
-    void vorlesen(text).then((r) => setMeldung(meldungZu(r, text)));
+    let hinweis: string | undefined;
+    // A clip that sounds after its hint was shown takes the hint back.
+    void vorlesen(text, undefined, () => setMeldungText(hinweisZuruecknehmen(hinweis))).then((r) => {
+      hinweis = meldungZu(r, text);
+      setMeldung(hinweis);
+    });
   };
   const schrittFrei = useSchrittSperre(); // a double tap must not move two steps
   const gehe = (ziel: number) => {
