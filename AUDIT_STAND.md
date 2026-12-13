@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-13, after round 64)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-13, after round 65)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -150,11 +150,18 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     children, „iPad N entfernen“ removed two iPads, and a double tap on „Ich lese!“ sent all devices one card
     back; now guarded (vitest and 3 browser checks). Not counted: MT-76 step 2 camera prompt before the mic
     button; Safari 15 overscroll-behavior and worker-src (caught, harmless); the ↑/↓ double tap undoes itself.
+  - Round 65: Ton/Shell, Daten and Build/Doku were clean; two findings fixed. #248 „Ich lese!“ in Fuss refuses a
+    tap within 350 ms of a step change (a double tap Zurück → „Ich lese!“ no longer grabs an open card). #249 app-wide
+    step guard: the level buttons check and stamp it, so a double tap on the end-page „Nächstes Level ▶“ at 320x568 no
+    longer saves Level 10/11; the exercise page drops button taps within 350 ms of a step change; all page, step,
+    level and removal buttons are guarded. Not counted: Daten bag = Tasche, missing glosses for names and „Oh“,
+    ride/riding on the horse card, Lea pronounced „Lee“, Santa/sports teacher; Ton MT-83 wording, `vorlesenFehler`
+    hint clear.
   - No finding: round 59 all five areas; round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
-- The clean-round counter is **0** after round 64: round 51 was clean, rounds 52 to 58 had findings, round 59 was
-  clean, rounds 60 to 64 had findings (#230, #232, #233, #235 to #239, #241 to #243, #245, #246). Goal: two consecutive clean whole-project rounds.
+- The clean-round counter is **0** after round 65: round 51 was clean, rounds 52 to 58 had findings, round 59 was
+  clean, rounds 60 to 65 had findings (#230, #232, #233, #235 to #239, #241 to #243, #245, #246, #248, #249). Goal: two consecutive clean whole-project rounds.
 
 ## Known and left (judgement calls, do not report again)
 
@@ -193,7 +200,7 @@ investigated; the Rahmen status repeat of an identical "Namen werden … nicht g
 hint "Getrennt: … „Weiter ▶“" also shows on the finished page; `CLAUDE.md`'s hand-test list lacks MT-39 (new
 steps), MT-45 and MT-32 step 4 (listed in this file only); in round 50 not counted: "strawberries!" sits 14 px
 into the card padding, and a 72 px price is 1 px past the edge; in round 52 not counted: the stunden PDFs are not in
-`.gitignore`, and Tabu helper words share a stem with the term.
+`.gitignore`, and Tabu helper words share a stem with the term. Left unguarded on purpose against the step guard (#249): „Per QR aufnehmen“, „iPad aufnehmen“, the task tabs and „Liste leeren“ (it goes through a system dialog).
 
 ## What stays with the maintainer
 
