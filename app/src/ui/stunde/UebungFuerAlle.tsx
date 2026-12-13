@@ -5,6 +5,7 @@ import { ausgewaehlt, reiheFuer, type Modus } from '../../logic/stunde/stunde';
 import type { AppDaten } from '../../logic/uebungen/typen';
 import { AUSWAHL, FARBE, hauptknopf, ZIEL } from '../uebungen/stil';
 import { useStunde } from './stunde';
+import { useSchrittSperre } from '../uebungen/entprellen';
 
 const feld = { fontSize: 18, minHeight: ZIEL, padding: 8, borderRadius: 10, border: `2px solid ${FARBE.feld}`, ...AUSWAHL };
 /** A tick box or radio with its text: the whole label is the tap area, 44 px high. */
@@ -18,6 +19,8 @@ const wahl = { display: 'flex', gap: 10, alignItems: 'center', fontSize: 18, min
  */
 export function UebungFuerAlle({ daten, kinder, onGestartet }: { daten: AppDaten; kinder: readonly string[]; onGestartet?: () => void }) {
   const { sitzung, starten } = useStunde();
+  // Starting shows the task's view in place of this page: a page change, so it asks the step guard.
+  const schrittFrei = useSchrittSperre();
   const name = useId();
   const uebungen = daten.bereiche.flatMap((b) =>
     b.uebungen
@@ -120,6 +123,7 @@ export function UebungFuerAlle({ daten, kinder, onGestartet }: { daten: AppDaten
         style={{ ...hauptknopf, alignSelf: 'flex-start', opacity: niemand || !level ? 0.4 : 1 }}
         disabled={niemand || !level}
         onClick={() => {
+          if (!schrittFrei(true)) return;
           if (starten(uebungId, levelNr, mitZuhoeren, reihe, { modus })) onGestartet?.();
         }}
       >

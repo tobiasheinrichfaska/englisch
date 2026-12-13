@@ -3,6 +3,7 @@ import { unterRand } from '../../logic/stunde/passung';
 import { FARBE, hauptknopf, knopf } from '../uebungen/stil';
 import { useStunde } from './stunde';
 import { useWiederaufnahme } from './wiederaufnahme';
+import { useSchrittSperre } from '../uebungen/entprellen';
 
 /**
  * An iPad that was in a lesson and is out of it now — reloaded, or its connection ended (wieder.ts): with the
@@ -13,6 +14,9 @@ import { useWiederaufnahme } from './wiederaufnahme';
 export function WiederBeitreten({ onScannen }: { onScannen: () => void }) {
   const { ausweis, meldung, ohneStunde } = useStunde();
   const wieder = useWiederaufnahme();
+  // „Nicht mehr in der Stunde“ gives the place up: it asks the step guard, which „Noch einmal versuchen“ stamps (that
+  // one goes away while it tries, and „Nicht mehr in der Stunde“ can move under the finger).
+  const schrittFrei = useSchrittSperre();
   if (!ausweis) return null;
   return (
     <main
@@ -42,11 +46,11 @@ export function WiederBeitreten({ onScannen }: { onScannen: () => void }) {
                 Code scannen
               </button>
               {wieder.kannVersuchen && (
-                <button type="button" style={knopf} onClick={wieder.versuchen}>
+                <button type="button" style={knopf} onClick={() => { schrittFrei(false); wieder.versuchen(); }}>
                   Noch einmal versuchen
                 </button>
               )}
-              <button type="button" data-fokus-nie="" style={knopf} onClick={ohneStunde}>
+              <button type="button" data-fokus-nie="" style={knopf} onClick={() => { if (schrittFrei(true)) ohneStunde(); }}>
                 Nicht mehr in der Stunde
               </button>
             </div>

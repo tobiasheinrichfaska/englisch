@@ -30,7 +30,8 @@ vi.mock('react', async (original) => {
     useEffect: () => undefined,
     useLayoutEffect: () => undefined,
     useId: () => 'id',
-    useContext: () => undefined,
+    // The step guard's stamp (ui/uebungen/entprellen.ts): a fresh one, nothing changed before.
+    useContext: () => ({ current: { letzte: null } }),
   };
 });
 vi.mock('../../src/io/geschichte', () => ({

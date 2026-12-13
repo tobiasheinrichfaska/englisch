@@ -123,8 +123,8 @@ export function GeraeteUndKinder({
 }) {
   const { sitzung, verbunden, anfragen, meldung, meldungNr } = useStunde();
   // The host applies a removal at once and the next child's ✕ moves under the finger: a double tap removed two
-  // children (and their iPad then keeps only the rest). One stamp for all rows; shared with „… entfernen“ of the
-  // connection list where the page provides one (NetzSeite, StempelKontext).
+  // children (and their iPad then keeps only the rest). The app's one stamp (ui/uebungen/entprellen.ts), shared by all
+  // rows and with „… entfernen“ of the connection list (NetzSeite).
   const schrittFrei = useSchrittSperre();
   const [neu, setNeu] = useState<Readonly<Record<string, string>>>({});
   const fokusRef = useRef<{ kind: string; element: Element; bis: number } | undefined>(undefined);

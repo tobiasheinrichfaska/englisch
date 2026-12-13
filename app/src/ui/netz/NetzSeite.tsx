@@ -23,8 +23,7 @@ import { unterRand } from '../../logic/stunde/passung';
 import { FARBE, hauptknopf, klein, knopf, ZIEL } from '../uebungen/stil';
 import { abstandErreicht } from '../../logic/meldungen/meldungen';
 import { hoerbar } from '../../logic/meldungen/wiederholung';
-import { schrittVersuch, type Stempel } from '../../logic/navigation/entprellen';
-import { StempelKontext, ohneTastenwiederholung, schrittZeit } from '../uebungen/entprellen';
+import { ohneTastenwiederholung, useSchrittSperre } from '../uebungen/entprellen';
 
 /** The line of a „details“ opener: a 44 px tap target (24 px line + 2 × 10 px). */
 const summe = (extra: CSSProperties): CSSProperties => ({ cursor: 'pointer', lineHeight: '24px', padding: '10px 0', ...extra });
@@ -205,8 +204,9 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
   const [eingabe, setEingabe] = useState('');
   const [verbindet, setVerbindet] = useState(false);
   const [entfernt, setEntfernt] = useState('');
-  // Double-tap guard of the removals on this page: „… entfernen“ here and ✕ in „Geräte und Kinder“ (StempelKontext).
-  const stempel = useRef<Stempel>({ letzte: null });
+  // Double-tap guard (the app's stamp, ui/uebungen/entprellen.ts) of the removals and the end of the lesson on this page:
+  // „… entfernen“ here, ✕ in „Geräte und Kinder“, „Ja, Stunde beenden“.
+  const schrittFrei = useSchrittSperre();
   const aktuell = useRef<Einladung | undefined>(undefined);
   const gelesen = useRef(new Set<string>());
   const [beendenFragen, setBeendenFragen] = useState(false);
@@ -358,7 +358,7 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
   };
 
   return (
-    <StempelKontext.Provider value={stempel}>
+    <>
       <ol style={{ margin: 0, paddingLeft: 22, fontSize: 18, lineHeight: 1.5 }}>
         <li>Auf dem iPad diesen Code mit der Kamera scannen und „Beitreten ▶“ tippen (oder in der App oben „Per QR aufnehmen“ › „Beitreten“).</li>
         <li>Das iPad zeigt seine Antwort – sie vor die Kamera dieses Geräts halten.</li>
@@ -443,7 +443,7 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
             v={v}
             onEntfernen={() => {
               // The next card's „… entfernen“ moves under the finger: a double tap removed two iPads.
-              if (!schrittVersuch(stempel.current, true, schrittZeit())) return;
+              if (!schrittFrei(true)) return;
               stunde.geraetEntfernen(v.id);
               setEntfernt(`${v.name} entfernt.`);
             }}
@@ -457,7 +457,8 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
         {beendenFragen ? (
           <>
             <span role="alert" style={{ fontSize: 18 }}>Die Stunde auf allen Geräten beenden? Kinder und Plätze werden vergessen.</span>
-            <button type="button" data-fokus-nie="" style={knopf} onClick={() => { aktuell.current?.abbrechen(); aktuell.current = undefined; stunde.stundeBeenden(); onBeendet(); }}>
+            {/* Can sit where „Stunde beenden“ was: the second tap of a double tap on that one must not end the lesson. */}
+            <button type="button" data-fokus-nie="" style={knopf} onClick={() => { if (!schrittFrei(true)) return; aktuell.current?.abbrechen(); aktuell.current = undefined; stunde.stundeBeenden(); onBeendet(); }}>
               Ja, Stunde beenden
             </button>
             <button ref={beendenNein} type="button" style={knopf} onClick={() => { nachNein.current = true; setBeendenFragen(false); }}>
@@ -465,12 +466,12 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
             </button>
           </>
         ) : (
-          <button ref={beendenKnopf} type="button" data-fokus-nie="" style={knopf} onClick={() => setBeendenFragen(true)}>
+          <button ref={beendenKnopf} type="button" data-fokus-nie="" style={knopf} onClick={() => { schrittFrei(false); setBeendenFragen(true); }}>
             Stunde beenden
           </button>
         )}
       </div>
-    </StempelKontext.Provider>
+    </>
   );
 }
 
@@ -855,6 +856,13 @@ export function NetzSeite({
   onMeldungen?: () => void;
 }) {
   const { sitzung, ausweis, stundeBeenden } = useStunde();
+  // The page's own page changes ask the step guard: „← Zurück zum Rad“ sits where „← Zurück“ of the reports does, so a
+  // double tap there went back two pages. (The wheel's „Per QR aufnehmen“ and „iPad aufnehmen“ do not stamp: the
+  // buttons under them here only choose a role or open a list; the removals lie far below and ask the guard.)
+  const schrittFrei = useSchrittSperre();
+  const zuRolle = (neu: 'gastgeber' | 'beitreten') => {
+    if (schrittFrei(true)) setRolle(neu);
+  };
   // Back on the page during a lesson: straight to its view, never a second lesson; an iPad with an old
   // place in a lesson straight to joining.
   const [rolle, setRolle] = useState<'wahl' | 'gastgeber' | 'beitreten'>(
@@ -877,11 +885,11 @@ export function NetzSeite({
     >
       <div style={{ maxWidth: 900, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'space-between' }}>
-          <button type="button" style={{ ...klein, fontSize: 16 }} onClick={onZurueck}>
+          <button type="button" style={{ ...klein, fontSize: 16 }} onClick={() => { if (schrittFrei(true)) onZurueck(); }}>
             ← Zurück zum Rad
           </button>
           {onMeldungen && (
-            <button type="button" style={{ ...klein, fontSize: 16 }} onClick={onMeldungen}>
+            <button type="button" style={{ ...klein, fontSize: 16 }} onClick={() => { if (schrittFrei(true)) onMeldungen(); }}>
               ⚑ Gemeldete Aussprachen
             </button>
           )}
@@ -890,10 +898,10 @@ export function NetzSeite({
         <p style={{ margin: 0, color: FARBE.leise }}>Eine Stunde auf mehreren Geräten, ohne Server – alle im selben WLAN.</p>
         {rolle === 'wahl' && (
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-            <button type="button" style={hauptknopf} onClick={() => setRolle('gastgeber')}>
+            <button type="button" style={hauptknopf} onClick={() => zuRolle('gastgeber')}>
               Einladen (Lehrergerät)
             </button>
-            <button type="button" style={hauptknopf} onClick={() => setRolle('beitreten')}>
+            <button type="button" style={hauptknopf} onClick={() => zuRolle('beitreten')}>
               Beitreten (iPad)
             </button>
           </div>
@@ -910,6 +918,7 @@ export function NetzSeite({
               data-fokus-nie=""
               style={{ ...knopf, alignSelf: 'flex-start' }}
               onClick={() => {
+                if (!schrittFrei(true)) return;
                 stundeBeenden();
                 setRolle('beitreten');
               }}

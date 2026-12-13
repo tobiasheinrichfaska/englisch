@@ -183,6 +183,7 @@ export function WortRunde({
       <button
         type="button"
         onClick={() => {
+          if (!schrittFrei(true)) return;
           anhalten();
           onNamen();
         }}
@@ -220,6 +221,8 @@ export function WortRunde({
                 type="button"
                 style={levelNr < levelNamen.length - 1 ? knopf : hauptknopf}
                 onClick={() => {
+                  // Under the finger after „Fertig ✓“: asks the guard like every step change.
+                  if (!schrittFrei(true)) return;
                   onNeu();
                   gehe(-1);
                 }}

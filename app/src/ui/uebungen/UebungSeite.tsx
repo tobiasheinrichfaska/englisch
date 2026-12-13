@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Stempel } from '../../logic/navigation/entprellen';
 import { levelLaden, levelSpeichern } from '../../io/level';
 import { anhalten, ortSetzen } from '../../io/vorlesen';
 import { losGehts, namenAendern, namenGeaendert, seiteStart, seitenAnsicht } from '../../logic/uebungen/seite';
 import type { Uebung } from '../../logic/uebungen/typen';
 import { SchreibRunde } from '../schreiben/SchreibRunde';
 import { MuenzRunde } from './MuenzRunde';
-import { StempelKontext, ohneTastenwiederholung, schrittZeit } from './entprellen';
+import { ohneTastenwiederholung, useKlickSperre, useSchrittSperre } from './entprellen';
 import { Runde } from './Runde';
 import { WortRunde } from './WortRunde';
 import { Teilnehmer } from './Teilnehmer';
@@ -60,34 +59,38 @@ export function UebungSeite({
     }
     warNamen.current = ansicht.namen;
   }, [ansicht.namen]);
-  // The stamp of the last step change outlives the round: a level or seed jump mounts a new one (key below).
-  const stempel = useRef<Stempel>({ letzte: null });
-  const sprung = () => {
-    stempel.current.letzte = schrittZeit();
-  };
+  // The stamp of the last step change outlives the round (a level or seed jump mounts a new one, key below): it is
+  // the app's (ui/uebungen/entprellen.ts), which the wheel's opening tap stamped too.
+  const schrittFrei = useSchrittSperre();
+  // The second tap of a double tap on a step button must not press what the new view shows under the finger.
+  const klickSperre = useKlickSperre();
   const neueRunde = () => {
-    sprung();
+    schrittFrei(false); // after the round's own check („Neue Wörter ▶“ and the like)
     setSeed(neuerSeed());
   };
+  // A level button (LevelWahl) and „Nächstes Level ▶“ ask the guard: after „Nächstes Level ▶“ the new start page's level
+  // buttons sit where it was, and the second tap of a double tap chose and saved another level (regression).
   const waehleLevel = (neu: number) => {
-    sprung();
+    if (!schrittFrei(true)) return;
     setNr(neu);
     levelSpeichern(uebung.id, neu);
     setSeed(neuerSeed());
   };
-  // Both page changes stamp: the second tap of a double tap on „Namen ändern“ must not remove a name (✕ asks the
-  // guard), and the one on „Los geht's“ must not land on „Weiter“ of the round shown in its place.
+  // Both page changes stamp (the round and „Wer macht mit?“ asked the guard before calling them): the second tap of
+  // a double tap on „Namen ändern“ must not remove a name (✕ asks the guard), and the one on „Los geht's“ must not
+  // land on „Weiter“ of the round shown in its place.
   const zuDenNamen = () => {
-    sprung();
+    schrittFrei(false);
     setSeite(namenAendern);
   };
   const losGehtsMit = () => {
-    sprung();
+    schrittFrei(false);
     setSeite(losGehts());
   };
   // The round stays mounted behind „Wer macht mit?“: unmounting it would lose where it stands.
   return (
-    <StempelKontext.Provider value={stempel}>
+    // `display: contents`: only the click filter, no box of its own.
+    <div onClickCapture={klickSperre} style={{ display: 'contents' }}>
       <h1 style={NUR_VORLESEN}>{uebung.name}</h1>
       {ansicht.namen && (
         <Teilnehmer uebung={uebung.name} namen={namen} onNamen={onNamen} onLos={losGehtsMit} hinweis={hinweis} />
@@ -143,6 +146,6 @@ export function UebungSeite({
           )}
         </div>
       )}
-    </StempelKontext.Provider>
+    </div>
   );
 }

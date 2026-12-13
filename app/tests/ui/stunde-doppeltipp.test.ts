@@ -23,7 +23,7 @@ vi.mock('react', async (original) => {
     useEffect: () => undefined,
     useLayoutEffect: () => undefined,
     useId: () => 'id',
-    useContext: () => null,
+    useContext: () => stempel,
   };
 });
 vi.mock('../../src/ui/stunde/stunde', () => ({ useStunde: () => api }));

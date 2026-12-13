@@ -193,7 +193,8 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
   const { sitzung, beenden, beendenGesperrt, starten, meldung, meldungNr, verbunden, ansicht, ansehen } = useStunde();
   const [weitere, setWeitere] = useState(false);
   const [hoeren, setHoeren] = useState(true);
-  // Held here, not in Fuss: the bar is remounted with every card (see Fuss).
+  // Held here, not in Fuss: the bar is remounted with every card (see Fuss). The app's stamp: „Für … starten ▶“ stamps it
+  // too, so its second tap does not land on the bar's „Weiter ▶“.
   const schrittFrei = useSchrittSperre();
   const stand = sitzung?.stand;
   const gastgeber = !!sitzung && !!stand && istGastgeber(stand, sitzung.ich);
@@ -218,7 +219,15 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
   const fertig = u.karte >= u.karten;
   const naechstes = uebung && rundenLevel(daten, u.id, u.level + 1) ? u.level + 1 : undefined;
   const getrennte = verbunden.filter((v) => v.getrennt).map((v) => v.name);
-  const nochmal = (level: number) => starten(u.id, level, u.zuhoeren, u.reihe, { modus: u.modus, ersetzt: u.aufgabe });
+  // A new round (or the end of the task) changes what lies under the finger: ask the guard, like the bar's steps.
+  const nochmal = (level: number) => {
+    if (schrittFrei(true)) starten(u.id, level, u.zuhoeren, u.reihe, { modus: u.modus, ersetzt: u.aufgabe });
+  };
+  const aufgabeBeenden = () => {
+    if (!schrittFrei(true)) return;
+    anhalten();
+    beenden(u.aufgabe);
+  };
   const offen = u.modus === 'schnappen' && !leser;
   // The sticky bottom bar (Fuss) carries the safe-area padding itself; without it the page does.
   const mitFuss = !!level && !fertig;
@@ -267,7 +276,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
               <button type="button" style={kopfknopf} onClick={onAufnehmen}>
                 iPad aufnehmen
               </button>
-              <button type="button" data-fokus-nie="" disabled={beendenGesperrt} style={{ ...kopfknopf, opacity: beendenGesperrt ? 0.5 : 1 }} onClick={() => { anhalten(); beenden(u.aufgabe); }}>
+              <button type="button" data-fokus-nie="" disabled={beendenGesperrt} style={{ ...kopfknopf, opacity: beendenGesperrt ? 0.5 : 1 }} onClick={aufgabeBeenden}>
                 Aufgabe beenden
               </button>
             </span>
@@ -294,7 +303,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
                 <button type="button" style={knopf} onClick={() => nochmal(u.level)}>
                   Noch einmal ▶
                 </button>
-                <button type="button" data-fokus-nie="" disabled={beendenGesperrt} style={{ ...knopf, opacity: beendenGesperrt ? 0.5 : 1 }} onClick={() => beenden(u.aufgabe)}>
+                <button type="button" data-fokus-nie="" disabled={beendenGesperrt} style={{ ...knopf, opacity: beendenGesperrt ? 0.5 : 1 }} onClick={aufgabeBeenden}>
                   Aufgabe beenden
                 </button>
               </div>

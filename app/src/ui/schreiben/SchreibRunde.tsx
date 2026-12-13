@@ -130,11 +130,16 @@ export function SchreibRunde({
   const wurzel = useNachObenBei<HTMLDivElement>(phase);
   const schrittFrei = useSchrittSperre();
   const gehe = (neu?: Phase) => setSeite((s) => zuPhase(s, neu));
+  // A change of the phase asks the step guard (a double tap on „Los ▶“ landed on the writing page's buttons); the jump
+  // back to the start page („Level N“) only stamps, it is wanted at any time.
+  const schrittZu = (neu: Phase, pruefen = true) => {
+    if (schrittFrei(pruefen)) gehe(neu);
+  };
   const kopf = (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
       <span>
         {phase !== 'start' && levelNamen.length > 1 && (
-          <button type="button" onClick={() => gehe('start')} data-fokus-nie="" style={kopfknopf}>
+          <button type="button" onClick={() => schrittZu('start', false)} data-fokus-nie="" style={kopfknopf}>
             Level {levelNr + 1}
           </button>
         )}
@@ -142,6 +147,7 @@ export function SchreibRunde({
       <button
         type="button"
         onClick={() => {
+          if (!schrittFrei(true)) return;
           gehe();
           onNamen();
         }}
@@ -248,7 +254,7 @@ export function SchreibRunde({
         </p>
         {hinweis}
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          <button ref={losKnopf} type="button" style={hauptknopf} onClick={() => gehe('schreiben')}>
+          <button ref={losKnopf} type="button" style={hauptknopf} onClick={() => schrittZu('schreiben')}>
             {stand.eintraege.length > 0 ? 'Weiterschreiben ▶' : 'Los ▶'}
           </button>
           {stand.eintraege.length > 0 && neuKnopf}
@@ -367,7 +373,7 @@ export function SchreibRunde({
             ↩ Letzten Teil zurücknehmen
           </button>
         )}
-        <button type="button" data-fokus-nie="" style={knopf} onClick={() => gehe('ende')}>
+        <button type="button" data-fokus-nie="" style={knopf} onClick={() => schrittZu('ende')}>
           Geschichte beenden
         </button>
       </div>
