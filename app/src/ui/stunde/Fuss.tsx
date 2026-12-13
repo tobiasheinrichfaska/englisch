@@ -5,7 +5,7 @@ import { ichTue, mitGeraet } from '../../logic/stunde/anzeige';
 import { zuhoerenMoeglich } from '../../logic/stunde/ablauf';
 import { darfBlaettern, dranBei, istGastgeber, kinderAn, kinderDerAufgabe, leserBei, schnappenDarf, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
 import { tippWirkt, type FussLage } from '../../logic/fokus/tipp';
-import { rundenSchritte } from '../../logic/uebungen/runde';
+import { rundenSchritte, verbBei } from '../../logic/uebungen/runde';
 import type { RundenLevel } from '../../logic/uebungen/typen';
 import { unterRand } from '../../logic/stunde/passung';
 import { FARBE, NAME_UMBRUCH, hauptknopf, knopf } from '../uebungen/stil';
@@ -53,6 +53,8 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
   const darf = darfBlaettern(stand, ich, u.aufgabe);
   const schritt = rundenSchritte(level, u.seed, u.wahlen)[u.karte];
   const offeneWahl = schritt?.art === 'wahl' && schritt.gewaehlt === undefined;
+  // „wählt“ at a story's choice, as in the single round (regression: „Jetzt liest: Tom“ while Tom chose).
+  const verb = verbBei(level, schritt);
   // A secret card (Tabu) is never read out first, even if the task came with „Erst zuhören“ (stored or sent).
   const mitZuhoeren = u.zuhoeren && zuhoerenMoeglich(level);
   const wartet = mitZuhoeren && !u.vorgelesen && !gastgeber;
@@ -119,16 +121,16 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
     >
       {gastgeber ? (
         <label data-testid="wer-dran" style={{ ...zeile, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-          Jetzt {level.verb}:
+          Jetzt {verb}:
           <LeserWahl stand={stand} u={u} karte={u.karte} />
           {leser && !platz && <span style={{ fontSize: 16, color: FARBE.fehler }}>sitzt an keinem iPad – hier weiterblättern</span>}
         </label>
       ) : (
         <p data-testid="wer-dran" role="status" style={zeile}>
           {offen
-            ? `Noch offen – wer ${level.verb}?`
+            ? `Noch offen – wer ${verb}?`
             : leser
-              ? `Jetzt ${level.verb}: ${meinZug ? `${leser.name} – du bist dran!` : mitGeraet(stand, leser)}`
+              ? `Jetzt ${verb}: ${meinZug ? `${leser.name} – du bist dran!` : mitGeraet(stand, leser)}`
               : 'Niemand sitzt an einem Gerät.'}
         </p>
       )}
@@ -158,7 +160,7 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
                   if (!anfragen({ typ: 'schnappen', aufgabe: u.aufgabe, karte: u.karte, kind: k.id })) vergissTipp();
                 }}
               >
-                {ichTue(level.verb)}
+                {ichTue(verb)}
                 {hier.length > 1 ? ` (${k.name})` : ''}
               </button>
             ) : (

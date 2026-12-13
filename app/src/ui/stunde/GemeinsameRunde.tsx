@@ -5,7 +5,7 @@ import { dranZeile, hinweisZuruecknehmen, ichTue, kartenVerborgen, meldungZu, of
 import { rundenLevel, zuhoerenMoeglich } from '../../logic/stunde/ablauf';
 import { aufgabeName, aufgabeVon, dranBei, geraeteDerAufgabe, istGastgeber, leserBei, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
 import { uebungMitId } from '../../logic/uebungen/menue';
-import { gespraechAnweisung, kartenStand, rundenSchritte, zufall, type KartenStand } from '../../logic/uebungen/runde';
+import { gespraechAnweisung, kartenStand, rundenSchritte, verbBei, zufall, type KartenStand } from '../../logic/uebungen/runde';
 import type { AppDaten, RundenLevel, Token } from '../../logic/uebungen/typen';
 import { KlingtFalsch } from '../meldungen/KlingtFalsch';
 import { KartenAnsicht } from '../uebungen/Runde';
@@ -143,7 +143,7 @@ function Schritt({
       {verborgen && offen ? (
         // Nobody has grabbed the card yet: there is no explainer to name (regression: „Rate mit – … erklärt“ above „Ich erkläre!“).
         <p role="status" style={{ margin: 0, fontSize: 28, fontWeight: 700, ...NAME_UMBRUCH }}>
-          🤫 Wer „{ichTue(level.verb)}“ tippt, sieht die Karte – die anderen raten.
+          🤫 Wer „{ichTue(verbBei(level, schritt))}“ tippt, sieht die Karte – die anderen raten.
         </p>
       ) : verborgen ? (
         <p role="status" style={{ margin: 0, fontSize: 28, fontWeight: 700, ...NAME_UMBRUCH }}>
@@ -331,7 +331,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
                 ...NAME_UMBRUCH,
               }}
             >
-              {dranZeile(leser, !!platz, meinZug, level.verb, offenFuer(stand, ich, u))}
+              {dranZeile(leser, !!platz, meinZug, verbBei(level, rundenSchritte(level, u.seed, u.wahlen)[u.karte]), offenFuer(stand, ich, u))}
             </div>
             {/* No `wahlen` in the keys: a choice must not remount the step and the bar (the pressed button would lose the focus). */}
             <Schritt key={`${u.aufgabe}:${u.id}:${u.level}:${u.seed}:${u.karte}:${leser?.id ?? ''}`} stand={stand} u={u} level={level} ich={ich} hoeren={hoeren} onHoeren={setHoeren} />

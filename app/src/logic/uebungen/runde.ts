@@ -281,6 +281,13 @@ export function rundenSchritte(level: RundenLevel, seed: number, wahlen: readonl
 }
 
 /**
+ * What the child on turn does at step `schritt`: at a story's choice (no role speaking) it chooses — „wählt“ —
+ * otherwise the level's verb (liest, spricht …). The single round and the shared round say the same.
+ */
+export const verbBei = (level: RundenLevel, schritt: Schritt | undefined): string =>
+  schritt?.art === 'wahl' && !schritt.rolle ? 'wählt' : level.verb;
+
+/**
  * Choosing `option` at the choice that is step `index`: earlier choices stay, later ones are dropped. The
  * answer already chosen changes nothing.
  */

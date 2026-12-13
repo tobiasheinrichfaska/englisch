@@ -4,7 +4,8 @@ import { ablaufAus, rundenLevel, zuhoerenVoreingestellt } from '../../../src/log
 import { stundeNeu, geraetDazu, kindNeu, uebungStarten, vorgelesen, waehlen, weiter, type Ergebnis, type Stand } from '../../../src/logic/stunde/stunde';
 import { VOLL_TEXT, ZAEHLER_TEXT, verbindungLesen, vollText, verbindungText } from '../../../src/logic/stunde/verbindung';
 import { MAX_GERAETE } from '../../../src/logic/stunde/typen';
-import { rundenSchritte } from '../../../src/logic/uebungen/runde';
+import { rundenSchritte, verbBei } from '../../../src/logic/uebungen/runde';
+import { dranZeile, ichTue } from '../../../src/logic/stunde/anzeige';
 import { datenLesen } from '../../../src/logic/uebungen/typen';
 
 const daten = datenLesen(roh);
@@ -120,5 +121,30 @@ describe('Verbindungsnachrichten', () => {
     expect(ZAEHLER_TEXT).toContain('neu starten und neu einladen');
     expect(ZAEHLER_TEXT).not.toContain('höchstens');
     expect(VOLL_TEXT).not.toContain('neu einladen');
+  });
+});
+
+describe('the verb per step: a story\'s choice is „wählt“, in the single and the shared round (R71-D1)', () => {
+  it('Geschichten level 4: the cards „liest“, the open choice „wählt“ — also the pill and the Schnappen button', () => {
+    const level = rundenLevel(daten, 'geschichten', 3);
+    if (!level) throw new Error('Level fehlt');
+    const schritte = rundenSchritte(level, 1, []);
+    const wahl = schritte.at(-1);
+    expect(wahl?.art).toBe('wahl');
+    expect(verbBei(level, schritte[0])).toBe('liest');
+    expect(verbBei(level, wahl)).toBe('wählt');
+    expect(verbBei(level, undefined)).toBe('liest');
+    const tom = { id: 'k2', name: 'Tom' };
+    expect(dranZeile(tom, true, false, verbBei(level, wahl), false)).toBe('Tom wählt');
+    expect(dranZeile(undefined, false, false, verbBei(level, wahl), 'schnappen')).toBe('Wer wählt? Schnapp dir den Text!');
+    expect(ichTue(verbBei(level, wahl))).toBe('Ich wähle!');
+  });
+  it('a conversation\'s step (a role speaks) keeps the level\'s verb', () => {
+    const level = rundenLevel(daten, 'gespraeche', 0);
+    if (!level) throw new Error('Level fehlt');
+    const schritt = rundenSchritte(level, 1, [])[0];
+    expect(schritt?.art === 'wahl' && schritt.rolle !== undefined).toBe(true);
+    expect(verbBei(level, schritt)).toBe(level.verb);
+    expect(level.verb).not.toBe('wählt');
   });
 });

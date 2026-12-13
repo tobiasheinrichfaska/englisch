@@ -1,6 +1,6 @@
 import type { RundenLevel } from '../uebungen/typen';
 import type { Kind, LaufendeUebung, Stand } from './stunde';
-import { geraetVon, istGastgeber, kannSchnappen, kinderDerAufgabe, leserBei } from './stunde';
+import { geraetVon, istGastgeber, kannSchnappen, kinderDerAufgabe, leserBei, schnappenDarf } from './stunde';
 
 /** What a click on a clip reports: undefined = it played, else the hint under the card. */
 export function meldungZu(ergebnis: 'mp3' | 'fehlt' | 'fehler', text: string): string | undefined {
@@ -51,14 +51,15 @@ export function mitGeraet(stand: Stand, kind: Kind): string {
 
 /**
  * Who looks at a card still open to grab („Schnappen“): a device with a child who may grab it (`kannSchnappen`), the
- * teacher's device, or an iPad without one (all its children read this round already).
+ * teacher's device while children can grab it, the teacher's device when none can (`niemand`: the children left their
+ * iPads — only the teacher can give the card or turn on), or an iPad without one (all its children read this round).
  */
-export type OffenFuer = 'schnappen' | 'gastgeber' | 'zusehen';
+export type OffenFuer = 'schnappen' | 'gastgeber' | 'niemand' | 'zusehen';
 
 /** What device `ich` makes of the current card of task `u`: false when it is not open to grab. */
 export function offenFuer(stand: Stand, ich: string, u: LaufendeUebung): OffenFuer | false {
   if (u.modus !== 'schnappen' || leserBei(stand, u.karte, u.aufgabe)) return false;
-  if (istGastgeber(stand, ich)) return 'gastgeber';
+  if (istGastgeber(stand, ich)) return schnappenDarf(stand, u.aufgabe).length > 0 ? 'gastgeber' : 'niemand';
   return kannSchnappen(stand, ich, u.aufgabe) ? 'schnappen' : 'zusehen';
 }
 
@@ -71,6 +72,7 @@ export function offenFuer(stand: Stand, ich: string, u: LaufendeUebung): OffenFu
 export function dranZeile(leser: Kind | undefined, hatGeraet: boolean, meinZug: boolean, verb: string, offen: OffenFuer | false): string {
   if (offen === 'schnappen') return `Wer ${verb}? Schnapp dir den Text!`;
   if (offen === 'gastgeber') return `Wer ${verb}? Noch offen – die Kinder schnappen.`;
+  if (offen === 'niemand') return 'Noch offen – kein Kind kann schnappen. Unten ein Kind wählen oder weiterblättern.';
   if (offen === 'zusehen') return `Wer ${verb}? Noch offen.`;
   if (!leser) return 'Niemand sitzt an einem Gerät.';
   if (meinZug) return `Du bist dran, ${leser.name}!`;
@@ -78,8 +80,8 @@ export function dranZeile(leser: Kind | undefined, hatGeraet: boolean, meinZug: 
   return `${leser.name} ${verb}`;
 }
 
-/** „Ich lese!“ in the first person of the level's verb (liest, rechnet, übt, erklärt, spricht). */
-const ICH: Readonly<Record<string, string>> = { liest: 'Ich lese!', rechnet: 'Ich rechne!', übt: 'Ich übe!', erklärt: 'Ich erkläre!', spricht: 'Ich spreche!' };
+/** „Ich lese!“ in the first person of the verb (liest, rechnet, übt, erklärt, spricht; wählt at a story's choice). */
+const ICH: Readonly<Record<string, string>> = { liest: 'Ich lese!', rechnet: 'Ich rechne!', übt: 'Ich übe!', erklärt: 'Ich erkläre!', spricht: 'Ich spreche!', wählt: 'Ich wähle!' };
 export const ichTue = (verb: string) => (Object.hasOwn(ICH, verb) ? (ICH[verb] as string) : 'Ich bin dran!');
 
 /** Who reads card `karte` by the order alone — as if nobody had been given it by hand. */
