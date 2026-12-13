@@ -1063,7 +1063,7 @@ async function uebungen(engine, pruefe) {
     await page.keyboard.press('Enter');
     await page.waitForTimeout(60);
     await page.keyboard.press('Enter');
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(450);
     pruefe('Schreiben: Enter zweimal auf „Fertig ✓“: ein Eintrag, keine Fehlermeldung für das nächste Kind',
       // with text: an empty alert region may stay in the page (it is mounted before its message, WCAG 4.1.3)
       (await page.getByRole('alert').filter({ hasText: /\S/ }).count()) === 0 && (await page.getByText('Doppelt gedrückt.').count()) === 1);
@@ -1106,12 +1106,34 @@ async function uebungen(engine, pruefe) {
     }
     await page.setViewportSize({ width: 820, height: 1180 });
   }
+  {
+    // A double tap on „↩ Letzten Teil zurücknehmen“ takes back one part, not also the previous child's.
+    const teile = () => page.evaluate(() => JSON.parse(localStorage.getItem('englisch-geschichte') ?? '{"eintraege":[]}').eintraege.length);
+    await page.getByRole('textbox', { name: /auf Englisch|weitererzählen/ }).fill('Taken back.');
+    await page.getByRole('button', { name: /^Fertig ✓/ }).click();
+    await page.waitForTimeout(450);
+    const vorher = await teile();
+    await page.getByRole('button', { name: /Letzten Teil zurücknehmen/ }).dblclick();
+    await page.waitForTimeout(450);
+    const nachher = await teile();
+    pruefe('Schreiben: Doppeltipp auf „Letzten Teil zurücknehmen“ nimmt genau einen Teil zurück', vorher === 3 && nachher === 2, `vorher ${vorher}, nachher ${nachher}`);
+  }
   await page.reload();
   await page.waitForTimeout(700);
   await oeffne('Schreiben · Lesen');
   pruefe('Schreiben: Geschichte bleibt auf dem Gerät', await page.getByText('Eure Geschichte hat schon 2 Teile.').isVisible());
   await mindestens44('Schreiben: Figuren und „Lesen“ auf der Startseite sind mindestens 44 px hoch',
     page.getByRole('group', { name: 'Figuren' }).getByRole('button').or(page.locator('p').getByRole('button', { name: 'Lesen', exact: true })));
+  {
+    // The second tap of a double tap on „Neue Geschichte“ lands on „Ja, Geschichte löschen“: the story must stay.
+    await page.getByRole('button', { name: 'Neue Geschichte' }).dblclick();
+    await page.waitForTimeout(450);
+    pruefe('Schreiben: Doppeltipp auf „Neue Geschichte“ löscht die Geschichte nicht, die Frage bleibt offen',
+      (await page.evaluate(() => JSON.parse(localStorage.getItem('englisch-geschichte') ?? '{"eintraege":[]}').eintraege.length)) === 2
+        && (await page.getByRole('button', { name: 'Ja, Geschichte löschen' }).isVisible()));
+    await page.getByRole('button', { name: 'Nein', exact: true }).click();
+    await page.waitForTimeout(450);
+  }
   await page.getByRole('button', { name: 'Neue Geschichte' }).click();
   await fokusAuf('Schreiben: „Neue Geschichte“ – Fokus liegt auf „Nein“', 'BUTTON');
   pruefe('Schreiben: der Fokus ist auf „Nein“', await page.getByRole('button', { name: 'Nein', exact: true }).evaluate((e) => e === document.activeElement));
@@ -1125,6 +1147,7 @@ async function uebungen(engine, pruefe) {
   await page.getByRole('button', { name: 'Geschichte beenden' }).click();
   await fokusAuf('Schreiben: Ende – Fokus liegt auf der Überschrift', 'H2');
   await page.getByRole('button', { name: 'Neue Geschichte' }).click();
+  await page.waitForTimeout(450); // „Ja“ refuses a tap within 350 ms of „Neue Geschichte“ (double tap)
   await page.getByRole('button', { name: 'Ja, Geschichte löschen' }).click();
   await fokusAuf('Schreiben: nach „Ja, Geschichte löschen“ liegt der Fokus nicht auf der Seite', 'BUTTON');
   await los();
