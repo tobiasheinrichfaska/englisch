@@ -3167,8 +3167,13 @@ async function neuLaden(gastgeber, ipad1, ipad2, pruefe) {
   await gastgeber.getByRole('button', { name: 'Ja, Stunde beenden' }).click();
   await ipad1.getByText('Das Lehrergerät hat die Stunde beendet.').waitFor({ timeout: 5000 });
   await gastgeber.getByRole('button', { name: 'Einladen (Lehrergerät)' }).waitFor({ timeout: 5000 });
-  // The lesson is over and no place is kept: the join page (here still open, then again from the wheel, no reload)
-  // is a fresh one — no „Wieder beitreten“, no hint at a rejoin code that does not exist any more.
+  // iPad 1 came back by the camera app's link and sat in the task: the Netz page mounts anew, and the link's
+  // invitation was used up by the join — it must not offer „Beitreten ▶“ for the ended lesson (R69-S1).
+  pruefe('Nach „Stunde beenden“ in der Aufgabe: das iPad bietet die alte Einladung nicht wieder an',
+    (await ipad1.getByRole('button', { name: 'Beitreten ▶' }).count()) === 0
+    && (await ipad1.getByText('Das Lehrergerät lädt dieses iPad in die Stunde ein.').count()) === 0);
+  // The lesson is over and no place is kept: the page (here open again, then its join page from the wheel, no
+  // reload) is a fresh one — no „Wieder beitreten“, no hint at a rejoin code that does not exist any more.
   const frischBeitreten = async () =>
     (await ipad1.getByText(/wieder aufnehmen/).count()) === 0 && (await ipad1.getByRole('button', { name: 'Wieder beitreten' }).count()) === 0;
   const geoffnet = await frischBeitreten();
@@ -3360,6 +3365,32 @@ async function neuladenVerlauf(engine, pruefe) {
  * The teacher's device restores a lesson with three iPads, all disconnected („iPad N entfernen“ on each card). After
  * one removal the next card's „entfernen“ moves under the finger: a double tap removes one iPad, not two.
  */
+/**
+ * Waits until `knopf` has not moved for `ms` (checked every frame). Playwright's own „stable“ is two frames, and a click
+ * is a mousedown and a mouseup: when the page above moves the button in between, the mouseup lands on what lies there
+ * now and the browser sends the click to the common ancestor — the button never hears it.
+ */
+async function stehtStill(knopf, ms = 300) {
+  await knopf.evaluate(
+    (el, ruhe) =>
+      new Promise((fertig) => {
+        let oben = el.getBoundingClientRect().top;
+        let seit = performance.now();
+        const schauen = () => {
+          const jetzt = el.getBoundingClientRect().top;
+          if (jetzt !== oben) {
+            oben = jetzt;
+            seit = performance.now();
+          }
+          if (performance.now() - seit >= ruhe) fertig();
+          else requestAnimationFrame(schauen);
+        };
+        requestAnimationFrame(schauen);
+      }),
+    ms,
+  );
+}
+
 async function geraetEntfernenDoppeltipp(engine, pruefe) {
   const browser = await playwright[engine].launch();
   const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
@@ -3376,6 +3407,11 @@ async function geraetEntfernenDoppeltipp(engine, pruefe) {
   await page.getByRole('button', { name: 'Per QR aufnehmen' }).click();
   const ipads = () => page.getByRole('region', { name: 'Geräte und Kinder' }).locator('strong').allInnerTexts();
   try {
+    // The page settles first: the camera's failure opens „Antwort als Text einfügen“ and shows its reason, then the
+    // invitation (some seconds later, WebRTC) takes the place of „Einladung wird vorbereitet …“ and clears the reason.
+    // Each moves the cards below by 30 to 540 px; a click while they move hit the card, not „iPad 1 entfernen“.
+    await page.getByTestId('einladung-link').waitFor({ state: 'attached', timeout: 15000 });
+    await stehtStill(page.getByRole('button', { name: 'iPad 1 entfernen' }));
     await page.getByRole('button', { name: 'iPad 1 entfernen' }).click();
     await page.getByRole('button', { name: 'iPad 1 entfernen' }).waitFor({ state: 'detached', timeout: 5000 });
     await page.waitForTimeout(450);

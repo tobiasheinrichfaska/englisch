@@ -4,7 +4,7 @@ import { namenLaden, namenSpeichern } from '../io/namen';
 import { ausFragment } from '../logic/netz/einladung';
 import { aufgabeVon, imAuftrag, kinderAn } from '../logic/stunde/stunde';
 import { baumAus, uebungMitId } from '../logic/uebungen/menue';
-import { einladungImOffenenTab, type Seite, fragmentAbraeumen, scannenVerbraucht, seiteVon, zurueckAuf } from '../logic/navigation/zurueckSeite';
+import { einladungImOffenenTab, type Seite, einmaligesVerbraucht, fragmentAbraeumen, seiteVon, zurueckAuf } from '../logic/navigation/zurueckSeite';
 import { namenNachgefuehrt } from '../logic/uebungen/runde';
 import { datenLesen, type AppDaten } from '../logic/uebungen/typen';
 import { MeldungenSeite } from './meldungen/MeldungenSeite';
@@ -95,9 +95,10 @@ function Uebungen({ daten }: { daten: AppDaten }) {
     const eingeladen = ausFragment(window.location.hash);
     return eingeladen ? { eingeladen } : null;
   });
-  // Back in a lesson, „Code scannen“ is used up (adjusted while rendering, so a later remount never sees it).
-  const netzOhneScan = scannenVerbraucht(netz, !!sitzung);
-  if (netzOhneScan !== netz) setNetz(netzOhneScan);
+  // Back in a lesson, „Code scannen“ and the invitation of the link are used up (adjusted while rendering, so a
+  // later remount — after the lesson ended under a task — never sees them).
+  const netzVerbraucht = einmaligesVerbraucht(netz, sitzung?.rolle);
+  if (netzVerbraucht !== netz) setNetz(netzVerbraucht);
   // A task runs: the devices of its children show it, whatever they showed before (the others work on as normal)
   // — the host may step out to take an iPad on again („iPad aufnehmen“) and comes back to it with „Zurück“.
   // Several tasks run side by side: an iPad shows its own, the host steers all of them.
