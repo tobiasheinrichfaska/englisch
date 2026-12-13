@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-13, after round 62)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-13, after round 63)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -133,11 +133,20 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     Teil zurücknehmen“ and on „Neue Geschichte“ → „Ja, Geschichte löschen“ (vitest and browser checks). #239 a
     read-aloud clip that starts after the 4 s limit now clears its own „Vorlesen hat nicht geklappt“ hint (vitest
     and the browser check „Vorlesen spät“).
+  - Round 63: Ton/Shell and Build/Doku were clean (the full suite incl. 774 Chromium browser checks passed); three
+    groups of findings fixed. #241 manual tests: MT-39 step 3 (the invitation is already on the host's „Einladen“
+    page; iPad 2's answer goes to the teacher's camera before the removal message), MT-68 step 3 (the iPad goes
+    straight back into the running exercise; the name line is practically never seen), MT-60 (an iPad below 16.4
+    rejoins by itself first, else „Wieder beitreten“). #242 Erklären helper words: river „bank“ (was shore) and
+    cucumber „gherkin“ (was pickle), British English, with their MP3s and pytest pins. #243 a double tap or held
+    Enter on a name's „✕“ removed two names and could delete the stored story; now guarded by the shared step
+    guard and `ohneTastenwiederholung`; „Los geht's“ stamps the guard too (its claimed card skip was not
+    reproducible).
   - No finding: round 59 all five areas; round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
-- The clean-round counter is **0** after round 62: round 51 was clean, rounds 52 to 58 had findings, round 59 was
-  clean, rounds 60 to 62 had findings (#230, #232, #233, #235 to #239). Goal: two consecutive clean whole-project rounds.
+- The clean-round counter is **0** after round 63: round 51 was clean, rounds 52 to 58 had findings, round 59 was
+  clean, rounds 60 to 63 had findings (#230, #232, #233, #235 to #239, #241 to #243). Goal: two consecutive clean whole-project rounds.
 
 ## Known and left (judgement calls, do not report again)
 
