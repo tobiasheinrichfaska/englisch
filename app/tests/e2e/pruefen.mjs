@@ -83,7 +83,8 @@ function klickTakt(page) {
     if (warte > 0) await new Promise((r) => setTimeout(r, warte));
     const ergebnis = await klick.apply(this, args);
     // After the click: the tap is only dispatched once its target is found, scrolled to and stable.
-    if (/Weiter|Fertig ✓|Los ▶|Zurück|Neue |Nächstes|Noch einmal|Nein, weiter|Ja, neu|Level \d|Namen ändern|beenden|löschen|entfernen|aus der Stunde nehmen|starten ▶|Gemeldete Aussprachen|Einladen \(|Beitreten \(/.test(String(this))) {
+    // A wheel piece opens its exercise and stamps the step guard too (its buttons refuse a tap within 350 ms).
+    if (/Weiter|Fertig ✓|Los ▶|Zurück|Neue |Nächstes|Noch einmal|Nein, weiter|Ja, neu|Level \d|Namen ändern|beenden|löschen|entfernen|aus der Stunde nehmen|starten ▶|Gemeldete Aussprachen|Einladen \(|Beitreten \(| · (Lesen|Sprechen|Rechnen|Vokabeln)'|Übung öffnen/.test(String(this))) {
       letzter = Date.now();
     }
     return ergebnis;
