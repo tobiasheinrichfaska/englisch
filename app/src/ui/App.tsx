@@ -90,7 +90,8 @@ function Uebungen({ daten }: { daten: AppDaten }) {
   const [meldungen, setMeldungen] = useState(false);
   // „Per QR aufnehmen“: opened from the upper hub, or at once when this page came from an invitation link.
   // `ausUebung`: the host stepped out of a running exercise („iPad aufnehmen“) and returns to it with „Zurück“.
-  const [netz, setNetz] = useState<{ readonly eingeladen?: Uint8Array; readonly ausUebung?: true } | null>(() => {
+  // `scannen`: „Code scannen“ of „Wieder in die Stunde?“ — the iPad's camera starts at once.
+  const [netz, setNetz] = useState<{ readonly eingeladen?: Uint8Array; readonly ausUebung?: true; readonly scannen?: true } | null>(() => {
     const eingeladen = ausFragment(window.location.hash);
     return eingeladen ? { eingeladen } : null;
   });
@@ -158,12 +159,13 @@ function Uebungen({ daten }: { daten: AppDaten }) {
   }
   if (meldungen) return <MeldungenSeite onZurueck={() => setMeldungen(false)} />;
   // An iPad out of its lesson (reload, connection ended) asks first whether it joins again.
-  if (wieder) return <WiederBeitreten onScannen={() => setNetz({})} />;
+  if (wieder) return <WiederBeitreten onScannen={() => setNetz({ scannen: true })} />;
   if (netz) {
     return (
       <NetzSeite
         daten={daten}
         eingeladen={netz.eingeladen}
+        scannen={netz.scannen}
         onMeldungen={() => setMeldungen(true)}
         // A task started from the page opened out of another task: its view takes over, and „Einladen“ is
         // there again once the task ends.

@@ -483,19 +483,22 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
  * until the host has read it. A rejoin code („iPad 2 wieder aufnehmen“) needs neither the camera
  * nor an answer: the iPad takes the place the host keeps for it, at once.
  */
-function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
+function Beitreten({ eingeladen, scannen }: { eingeladen?: Uint8Array | undefined; scannen?: boolean | undefined }) {
   const stunde = useStunde();
   const wieder = useWiederaufnahme();
   const schonDabei = stunde.verbunden.length > 0 && beitrittBesteht(stunde.verbunden, stunde.ausweis);
   // The page came with a rejoin code — used once: back on this page later (the lesson went on) it is spent.
   const wiederCode = !schonDabei && eingeladen && platzCodeLesen(eingeladen) ? eingeladen : undefined;
+  // „Code scannen“ of „Wieder in die Stunde?“: the camera at once, also when the connection ended without a reload
+  // (its entries are kept as `getrennt`, which else shows „Wieder beitreten“ — a second tap for the same thing).
+  const sofortScannen = !!scannen && !stunde.sitzung && !eingeladen;
   const [phase, setPhase] = useState<'bereit' | 'scannen' | 'hoeren' | 'warten' | 'wieder' | 'antwort' | 'verbunden' | 'fehler'>(
-    schonDabei ? 'verbunden' : wiederCode ? 'wieder' : eingeladen ? 'bereit' : 'scannen',
+    sofortScannen ? 'scannen' : schonDabei ? 'verbunden' : wiederCode ? 'wieder' : eingeladen ? 'bereit' : 'scannen',
   );
   const [code, setCode] = useState('');
   const [fehler, setFehler] = useState<string>();
   const [ohneKamera, setOhneKamera] = useState(false);
-  const laeuft = useRef(schonDabei);
+  const laeuft = useRef(schonDabei && !sofortScannen);
   const fehlgeschlagen = useRef<{ text: string; von: number }>(undefined);
   /** The running attempt's number and how to give its connection up („Noch einmal scannen“). */
   const versuch = useRef(0);
@@ -843,12 +846,15 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
 export function NetzSeite({
   daten,
   eingeladen,
+  scannen,
   onZurueck,
   onMeldungen,
   onGestartet,
 }: {
   daten: AppDaten;
   eingeladen?: Uint8Array | undefined;
+  /** Opened by „Code scannen“ of „Wieder in die Stunde?“: an iPad out of its lesson starts with the camera. */
+  scannen?: boolean | undefined;
   onZurueck: () => void;
   /** The host started a task from here: its view takes over, also when this page was opened from another task. */
   onGestartet?: () => void;
@@ -928,7 +934,7 @@ export function NetzSeite({
           </div>
         )}
         {rolle === 'gastgeber' && <Gastgeber daten={daten} onBeendet={() => setRolle('wahl')} onGestartet={onGestartet} />}
-        {rolle === 'beitreten' && <Beitreten eingeladen={eingeladen} />}
+        {rolle === 'beitreten' && <Beitreten eingeladen={eingeladen} scannen={scannen} />}
       </div>
     </main>
   );

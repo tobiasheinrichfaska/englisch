@@ -2816,6 +2816,24 @@ async function wiederverbinden(gastgeber, ipad1, ipad2, pruefe) {
   const schritte = await ipad2.getByRole('button', { name: 'Code scannen' }).waitFor({ timeout: 15000 }).then(() => true, () => false);
   pruefe('… iPad 2: „Wieder in die Stunde?“ mit „Code scannen“ und dem Hinweis auf „iPad 2 wieder aufnehmen“',
     schritte && (await ipad2.getByText('„iPad 2 wieder aufnehmen“', { exact: false }).count()) > 0);
+  // Its connection ended without a reload (its entry is kept as ended): „Code scannen“ still opens the camera at
+  // once, not the „Wieder beitreten“ panel of the join page. A runner without a camera device (Windows) refuses it
+  // at once: then the camera's own error stands there instead of the hint — the camera was tried either way.
+  if (schritte) {
+    await ipad2.getByRole('button', { name: 'Code scannen' }).click();
+    const hinweis = ipad2.getByText('Die Kamera auf den Code des Lehrergeräts halten.');
+    const kameraFehler = ipad2.getByText('Alternativ den Code mit der Kamera-App des iPads scannen.', { exact: false });
+    const panel = ipad2.getByRole('button', { name: 'Wieder beitreten' });
+    await hinweis.or(kameraFehler).or(panel).first().waitFor({ timeout: 5000 }).catch(() => {});
+    const gesehen = {
+      hinweis: await hinweis.count(),
+      kameraFehler: await kameraFehler.count(),
+      wiederBeitreten: await panel.count(),
+      h1: (await ipad2.locator('h1').allTextContents()).join('|'),
+    };
+    pruefe('… iPad 2 (Verbindung ohne Neuladen beendet): „Code scannen“ öffnet gleich die Kamera, kein „Wieder beitreten“',
+      gesehen.hinweis + gesehen.kameraFehler > 0 && gesehen.wiederBeitreten === 0, JSON.stringify(gesehen));
+  }
   await gastgeber.waitForTimeout(500);
   const nabe = await gastgeber.getByRole('button', { name: 'Per QR aufnehmen' }).boundingBox();
   await gastgeber.mouse.click(nabe.x + nabe.width / 2, nabe.y + nabe.height / 2);
