@@ -194,6 +194,13 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
    Danach: Das Lehrergerät zeigt wieder „Einladen (Lehrergerät)“ / „Beitreten (iPad)“; iPad 1 zeigt „Das Lehrergerät hat die Stunde beendet.“ Auf der offenen Beitreten-Seite von iPad 1 steht weder „Wieder beitreten“ noch „… wieder aufnehmen“.
 6. Auf iPad 1 die Seite neu laden.
    Danach: Die Räder – **kein** „Wieder in die Stunde?“.
+7. Eine neue Stunde: iPad 1 tritt über die **Kamera-App** bei (den Code des Lehrergeräts mit der Kamera-App scannen, den
+   Link öffnen, „Beitreten ▶“, die Antwort vor die Kamera des Lehrergeräts halten). Eine Aufgabe für die Kinder an iPad 1
+   starten. Auf dem Lehrergerät oben „iPad aufnehmen“, dann ganz unten „Stunde beenden“ › „Ja, Stunde beenden“.
+   Danach: iPad 1 verlässt die Aufgabe und zeigt die Seite „Gerät aufnehmen“ mit „Das Lehrergerät hat die Stunde
+   beendet.“ und „Einladen (Lehrergerät)“ / „Beitreten (iPad)“ – **nicht** „Das Lehrergerät lädt dieses iPad in die Stunde ein.“ mit „Beitreten ▶“. **Nicht offensichtlich:**
+   Die Einladung des Links ist mit dem Beitreten verbraucht. Dasselbe gilt, wenn iPad 1 mit dem Code „iPad 1 wieder
+   aufnehmen“ über die Kamera-App zurückkam: nach dem Ende versucht es nicht von selbst, in die beendete Stunde zu kommen.
 
 ## MT-60: Bildschirm bleibt an
 

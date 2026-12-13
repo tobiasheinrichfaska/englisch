@@ -23,15 +23,26 @@ export function seiteVon(s: Seiten): Seite | null {
 }
 
 /**
- * „Code scannen“ of „Wieder in die Stunde?“ opens the Netz page with `scannen` (the camera at once). It is used up
- * once this device is in a lesson again: the page stays open under a task that takes the screen, and when the
- * connection ends there (the WLAN drops, the teacher's device reloads) the page comes back with its „Verbinde
- * wieder …“ or „Wieder beitreten“ — not with a camera nobody asked for. The same object when nothing changes.
+ * The one-shot fields of the Netz page that are used up once this device is in a lesson. The page stays open under a
+ * task that takes the screen (App keeps `netz`), and when the lesson or the connection ends there the page mounts
+ * anew with what App kept — it must come back with its „Verbinde wieder …“, „Wieder beitreten“ or a fresh join page:
+ * - `scannen` („Code scannen“ of „Wieder in die Stunde?“, the camera at once): used up with any session — else the
+ *   camera would start by itself when the WLAN drops or the teacher's device reloads.
+ * - `eingeladen` (the invitation or rejoin code of the camera app's link): used up once this iPad sits in a lesson
+ *   — else „Beitreten ▶“ would offer the old invitation after the lesson ended, and a rejoin code would knock at the
+ *   ended lesson by itself. A host keeps it: its page warns that it leads a lesson itself and offers to end it.
+ * The page itself stays (`{}`); the same object when nothing changes.
  */
-export function scannenVerbraucht<N extends { readonly scannen?: true }>(netz: N | null, inStunde: boolean): N | null {
-  if (!netz?.scannen || !inStunde) return netz;
-  const { scannen, ...rest } = netz;
-  void scannen;
+export function einmaligesVerbraucht<N extends { readonly scannen?: true; readonly eingeladen?: Uint8Array }>(
+  netz: N | null,
+  rolle: 'gastgeber' | 'geraet' | undefined,
+): N | null {
+  const ohneScan = !!netz?.scannen && rolle !== undefined;
+  const ohneEinladung = !!netz?.eingeladen && rolle === 'geraet';
+  if (!netz || (!ohneScan && !ohneEinladung)) return netz;
+  const rest: { -readonly [K in keyof N]?: N[K] } = { ...netz };
+  if (ohneScan) delete rest.scannen;
+  if (ohneEinladung) delete rest.eingeladen;
   return rest as N;
 }
 
