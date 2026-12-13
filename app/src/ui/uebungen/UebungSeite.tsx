@@ -75,13 +75,22 @@ export function UebungSeite({
     levelSpeichern(uebung.id, neu);
     setSeed(neuerSeed());
   };
-  const zuDenNamen = () => setSeite(namenAendern);
+  // Both page changes stamp: the second tap of a double tap on „Namen ändern“ must not remove a name (✕ asks the
+  // guard), and the one on „Los geht's“ must not land on „Weiter“ of the round shown in its place.
+  const zuDenNamen = () => {
+    sprung();
+    setSeite(namenAendern);
+  };
+  const losGehtsMit = () => {
+    sprung();
+    setSeite(losGehts());
+  };
   // The round stays mounted behind „Wer macht mit?“: unmounting it would lose where it stands.
   return (
     <StempelKontext.Provider value={stempel}>
       <h1 style={NUR_VORLESEN}>{uebung.name}</h1>
       {ansicht.namen && (
-        <Teilnehmer uebung={uebung.name} namen={namen} onNamen={onNamen} onLos={() => setSeite(losGehts())} hinweis={hinweis} />
+        <Teilnehmer uebung={uebung.name} namen={namen} onNamen={onNamen} onLos={losGehtsMit} hinweis={hinweis} />
       )}
       {ansicht.runde && level && (
         <div ref={rundeRef} onKeyDownCapture={ohneTastenwiederholung} tabIndex={-1} data-fokus-bereich="" role="group" aria-label={uebung.name} hidden={ansicht.namen} style={{ outline: 'none' }}>
