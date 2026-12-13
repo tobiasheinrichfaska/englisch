@@ -2816,6 +2816,14 @@ async function wiederverbinden(gastgeber, ipad1, ipad2, pruefe) {
   const schritte = await ipad2.getByRole('button', { name: 'Code scannen' }).waitFor({ timeout: 15000 }).then(() => true, () => false);
   pruefe('… iPad 2: „Wieder in die Stunde?“ mit „Code scannen“ und dem Hinweis auf „iPad 2 wieder aufnehmen“',
     schritte && (await ipad2.getByText('„iPad 2 wieder aufnehmen“', { exact: false }).count()) > 0);
+  // Its connection ended without a reload (its entry is kept as ended): „Code scannen“ still opens the camera at
+  // once, not the „Wieder beitreten“ panel of the join page.
+  if (schritte) {
+    await ipad2.getByRole('button', { name: 'Code scannen' }).click();
+    const kamera = await ipad2.getByText('Die Kamera auf den Code des Lehrergeräts halten.').waitFor({ timeout: 5000 }).then(() => true, () => false);
+    pruefe('… iPad 2 (Verbindung ohne Neuladen beendet): „Code scannen“ öffnet gleich die Kamera, kein „Wieder beitreten“',
+      kamera && (await ipad2.getByRole('button', { name: 'Wieder beitreten' }).count()) === 0);
+  }
   await gastgeber.waitForTimeout(500);
   const nabe = await gastgeber.getByRole('button', { name: 'Per QR aufnehmen' }).boundingBox();
   await gastgeber.mouse.click(nabe.x + nabe.width / 2, nabe.y + nabe.height / 2);

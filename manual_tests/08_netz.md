@@ -171,7 +171,7 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
 3. Auf dem Lehrergerät **„iPad aufnehmen“** tippen.
    Danach: Die Seite „Einladen“ mit einem Code.
 4. Auf iPad 1 **„Wieder beitreten“** (oder „Code scannen“) tippen.
-   Danach: Die Kamera des iPads startet.
+   Danach: Die Kamera des iPads startet. **Nicht offensichtlich:** Auch „Code scannen“ auf „Wieder in die Stunde?“ startet sie sofort, wenn das iPad nicht neu geladen hat – nicht erst die Seite mit „Wieder beitreten“.
 5. Mit iPad 1 den Code scannen, dann die Antwort vor die Kamera des Lehrergeräts halten.
    Danach: „Verbunden mit iPad 1 ✓“; Mia sitzt weiter an iPad 1.
 6. Für iPad 2 die Schritte 4 und 5 wiederholen (der nächste Code steht schon da).
