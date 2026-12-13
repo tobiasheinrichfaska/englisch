@@ -9,7 +9,8 @@ import { datenLesen } from '../../src/logic/uebungen/typen';
 // Double taps in the shared round. On the teacher's device a removal applies at once and the next row moves under the
 // finger: a double tap on a child's ✕ removed two children, one on „iPad N entfernen“ two iPads. On an iPad a won
 // grab („Ich lese!“) gives the bar „◀ Zurück“ / „Weiter“ under the finger, and the second tap of a double tap sent
-// every device of the task a card back. No jsdom here: the hooks are stubbed, the components are rendered as functions
+// every device of the task a card back; the other way round „◀ Zurück“ or „Weiter ▶“ onto an open card puts
+// „Ich lese!“ under the finger, and the second tap grabbed the card. No jsdom here: the hooks are stubbed, the components are rendered as functions
 // and the handlers are called at chosen tap times; the browser check (pruefen.mjs) does the real taps.
 let stempel = { current: { letzte: null as number | null } };
 let api: Record<string, unknown> = {};
@@ -171,5 +172,94 @@ describe('double taps in the shared round', () => {
     tippe(zurueck?.props.onClick, 1120);
     expect(anfragen.mock.calls.map(([a]) => a.typ)).toEqual(['schnappen']);
     expect(s.aufgaben[0]?.karte).toBe(1);
+  });
+
+  it('a double tap on „◀ Zurück“ onto an open card does not grab it with „Ich lese!“ shown in its place', async () => {
+    // MT-64 step 6: the teacher skipped open card 0 with „Weiter ▶“, Tom grabbed card 1 on his iPad. On his iPad
+    // „Ich lese!“ of the open card appears where „◀ Zurück“ was.
+    const daten = datenLesen(roh);
+    const ablauf = ablaufAus(daten);
+    let s = ok(S.stundeNeu({ id: 'haupt', name: 'Lehrergerät' }, 'sabc'));
+    s = ok(S.geraetDazu(s, { id: 'ipad-1', name: 'iPad 1' }));
+    s = ok(S.geraetDazu(s, { id: 'ipad-2', name: 'iPad 2' }));
+    s = ok(S.kindNeu(s, 'Mia', 'ipad-1'));
+    s = ok(S.kindNeu(s, 'Tom', 'ipad-2'));
+    const schritte = ablauf('geschichten', 0, 3, []);
+    if (!schritte) throw new Error('no steps');
+    s = ok(S.uebungStarten(s, 'geschichten', schritte.length, 3, { level: 0, kinder: ['k1', 'k2'], modus: 'schnappen' }));
+    const aufgabe = s.aufgaben[0]?.aufgabe ?? '';
+    s = ok(anwenden(s, { typ: 'weiter', aufgabe, karte: 0, leser: null }, 'haupt', ablauf));
+    s = ok(anwenden(s, { typ: 'schnappen', aufgabe, karte: 1, kind: 'k2' }, 'ipad-2', ablauf));
+    const level = rundenLevel(daten, 'geschichten', 0);
+    if (!level) throw new Error('no level');
+    const anfragen = vi.fn((a: Anfrage) => {
+      s = ok(anwenden(s, a, 'ipad-2', ablauf));
+      return true;
+    });
+    api = { anfragen, meldung: undefined, meldungNr: 0 };
+    const schrittFrei = (pruefen: boolean) => schrittVersuch(stempel.current, pruefen, performance.now());
+    const { Fuss } = await import('../../src/ui/stunde/Fuss');
+    const fuss = () => {
+      const u = s.aufgaben[0];
+      if (!u) throw new Error('no task');
+      return Fuss({ stand: s, u, level, ich: 'ipad-2', schrittFrei });
+    };
+    const knopfIm = (name: string) => finde(fuss(), (k) => k.type === 'button' && k.props['data-fuss'] === name);
+    tippe(knopfIm('zurueck')?.props.onClick, 1000);
+    expect(s.aufgaben[0]?.karte).toBe(0);
+    const ichLese = knopfIm('schnappen');
+    expect(ichLese).toBeDefined();
+    tippe(ichLese?.props.onClick, 1120);
+    expect(anfragen.mock.calls.map(([a]) => a.typ)).toEqual(['zurueck']);
+    expect(s.aufgaben[0]?.vergeben['0']).toBeUndefined();
+    // A real grab later still works, and stamps: a second tap on „◀ Zurück“ / „Weiter ▶“ now under the finger is refused.
+    tippe(knopfIm('schnappen')?.props.onClick, 1500);
+    expect(s.aufgaben[0]?.vergeben['0']).toBe('k2');
+    tippe(knopfIm('weiter')?.props.onClick, 1620);
+    expect(s.aufgaben[0]?.karte).toBe(0);
+    expect(anfragen.mock.calls.map(([a]) => a.typ)).toEqual(['zurueck', 'schnappen']);
+  });
+
+  it('a double tap on „Weiter ▶“ onto an open card does not grab it with „Ich lese!“', async () => {
+    // Mia read card 0, Tom card 1: the round starts again, and card 2 is open to Tom at once.
+    const daten = datenLesen(roh);
+    const ablauf = ablaufAus(daten);
+    let s = ok(S.stundeNeu({ id: 'haupt', name: 'Lehrergerät' }, 'sabc'));
+    s = ok(S.geraetDazu(s, { id: 'ipad-1', name: 'iPad 1' }));
+    s = ok(S.geraetDazu(s, { id: 'ipad-2', name: 'iPad 2' }));
+    s = ok(S.kindNeu(s, 'Mia', 'ipad-1'));
+    s = ok(S.kindNeu(s, 'Tom', 'ipad-2'));
+    const schritte = ablauf('geschichten', 0, 3, []);
+    if (!schritte) throw new Error('no steps');
+    s = ok(S.uebungStarten(s, 'geschichten', schritte.length, 3, { level: 0, kinder: ['k1', 'k2'], modus: 'schnappen' }));
+    const aufgabe = s.aufgaben[0]?.aufgabe ?? '';
+    s = ok(anwenden(s, { typ: 'schnappen', aufgabe, karte: 0, kind: 'k1' }, 'ipad-1', ablauf));
+    s = ok(anwenden(s, { typ: 'weiter', aufgabe, karte: 0, leser: 'k1' }, 'ipad-1', ablauf));
+    // The last child of the round gets card 1 without grabbing.
+    expect(S.leserBei(s, 1, aufgabe)?.id).toBe('k2');
+    const level = rundenLevel(daten, 'geschichten', 0);
+    if (!level) throw new Error('no level');
+    const anfragen = vi.fn((a: Anfrage) => {
+      s = ok(anwenden(s, a, 'ipad-2', ablauf));
+      return true;
+    });
+    api = { anfragen, meldung: undefined, meldungNr: 0 };
+    const schrittFrei = (pruefen: boolean) => schrittVersuch(stempel.current, pruefen, performance.now());
+    const { Fuss } = await import('../../src/ui/stunde/Fuss');
+    const fuss = () => {
+      const u = s.aufgaben[0];
+      if (!u) throw new Error('no task');
+      return Fuss({ stand: s, u, level, ich: 'ipad-2', schrittFrei });
+    };
+    const knopfIm = (name: string) => finde(fuss(), (k) => k.type === 'button' && k.props['data-fuss'] === name);
+    tippe(knopfIm('weiter')?.props.onClick, 1000);
+    expect(s.aufgaben[0]?.karte).toBe(2);
+    const ichLese = knopfIm('schnappen');
+    expect(ichLese).toBeDefined();
+    tippe(ichLese?.props.onClick, 1120);
+    expect(s.aufgaben[0]?.vergeben['2']).toBeUndefined();
+    tippe(knopfIm('schnappen')?.props.onClick, 1500);
+    expect(s.aufgaben[0]?.vergeben['2']).toBe('k2');
+    expect(anfragen.mock.calls.map(([a]) => a.typ)).toEqual(['weiter', 'schnappen']);
   });
 });
