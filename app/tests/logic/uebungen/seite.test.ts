@@ -11,7 +11,7 @@ describe('exercise page: „Wer macht mit?“ and the round', () => {
   it('regression: „Namen ändern“ keeps the round (hidden), so card, choices and typed text stay', () => {
     const s = namenAendern(seiteStart(2));
     expect(seitenAnsicht(s, 2)).toEqual({ namen: true, runde: true });
-    expect(seitenAnsicht(losGehts(), 3)).toEqual({ namen: false, runde: true });
+    expect(seitenAnsicht(losGehts(s), 3)).toEqual({ namen: false, runde: true });
   });
   it('removing every name while changing them keeps the round too', () => {
     const s = namenGeaendert(namenAendern(seiteStart(1)), 0);
@@ -21,6 +21,14 @@ describe('exercise page: „Wer macht mit?“ and the round', () => {
     const s = namenGeaendert(seiteStart(2), 0);
     expect(seitenAnsicht(s, 0)).toEqual({ namen: true, runde: true });
     expect(seitenAnsicht(namenGeaendert(s, 1), 1)).toEqual({ namen: true, runde: true });
+  });
+  it("regression: in a lesson „Los geht's“ with a typed name is not undone while the name is on its way", () => {
+    // An iPad in a lesson only asks the teacher's device for the name: the list stays empty a moment.
+    const los = losGehts(seiteStart(0));
+    const unterwegs = namenGeaendert(los, 0);
+    expect(seitenAnsicht(unterwegs, 0)).toEqual({ namen: true, runde: true });
+    // The name arrives: the round shows without a second tap.
+    expect(seitenAnsicht(namenGeaendert(unterwegs, 1), 1)).toEqual({ namen: false, runde: true });
   });
   it('unchanged state is the same object (no render loop)', () => {
     const s = seiteStart(2);

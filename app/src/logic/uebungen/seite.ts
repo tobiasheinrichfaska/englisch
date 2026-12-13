@@ -6,26 +6,32 @@ export interface SeitenStand {
   readonly aendert: boolean;
   /** There has been a round on this page. */
   readonly begonnen: boolean;
+  /** The list was empty when last looked at: only a change from some names to none counts as emptied. */
+  readonly leer: boolean;
 }
 
 export function seiteStart(anzahlNamen: number): SeitenStand {
-  return { aendert: anzahlNamen === 0, begonnen: anzahlNamen > 0 };
+  return { aendert: anzahlNamen === 0, begonnen: anzahlNamen > 0, leer: anzahlNamen === 0 };
 }
 
 export function namenAendern(stand: SeitenStand): SeitenStand {
   return { ...stand, aendert: true };
 }
 
-export function losGehts(): SeitenStand {
-  return { aendert: false, begonnen: true };
+export function losGehts(stand: SeitenStand): SeitenStand {
+  return { ...stand, aendert: false, begonnen: true };
 }
 
 /**
  * A list emptied from outside (the teacher took the children off this iPad) leads to „Wer macht mit?“ for
- * good, so the first name typed does not jump straight back into the round.
+ * good, so the first name typed does not jump straight back into the round. A list that stays empty is no
+ * such change: in a lesson the name typed with „Los geht's“ is only asked for, and the round shows when it
+ * arrives (regression: a second tap was needed).
  */
 export function namenGeaendert(stand: SeitenStand, anzahlNamen: number): SeitenStand {
-  return anzahlNamen === 0 && !stand.aendert ? namenAendern(stand) : stand;
+  const leer = anzahlNamen === 0;
+  if (leer === stand.leer) return stand;
+  return leer && !stand.aendert ? { ...stand, aendert: true, leer } : { ...stand, leer };
 }
 
 /** `runde`: the round exists — hidden while `namen` shows. */
