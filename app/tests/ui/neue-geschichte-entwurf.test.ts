@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 // „Neue Geschichte“ → „Ja, Geschichte löschen“ emptied the story but kept the draft: the new story opened with the
 // deleted story's half line, in „💬 Jemand sagt etwas“ mode with the old figure, and one „Fertig ✓“ saved it as its
@@ -26,7 +26,7 @@ vi.mock('react', async (original) => {
       if (start === '') return ['Woof! I am', setzen];
       return [typeof start === 'function' ? (start as () => unknown)() : start, setzen];
     },
-    useRef: () => ({ current: null }),
+    useRef: (start?: unknown) => ({ current: start ?? null }),
     useEffect: () => undefined,
     useLayoutEffect: () => undefined,
     useId: () => 'id',
@@ -58,7 +58,10 @@ function finde(knoten: unknown, text: string): Knoten | undefined {
 }
 
 describe('„Ja, Geschichte löschen“ clears the draft', () => {
+  afterEach(() => vi.unstubAllGlobals());
   it('the new story starts with an empty field in „Erzählen“ mode, no figure and the story hidden', async () => {
+    // „Ja“ asks the step guard, whose clock reads window.event.
+    vi.stubGlobal('window', { event: undefined });
     const { SchreibRunde } = await import('../../src/ui/schreiben/SchreibRunde');
     const baum = SchreibRunde({
       level: { figuren: [{ name: 'Rex', bild: '🐶' }] } as never,

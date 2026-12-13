@@ -158,6 +158,8 @@ export function SchreibRunde({
     </Ansage>
   );
   const neuAnfangen = () => {
+    // „Ja“ appears where „Neue Geschichte“ was: the second tap of a double tap on that one must not delete the story.
+    if (!schrittFrei(true)) return;
     speichern({ figuren: stand.figuren, eintraege: [] });
     setLoeschen(false);
     setFehler(undefined);
@@ -186,7 +188,16 @@ export function SchreibRunde({
       </button>
     </>
   ) : (
-    <button ref={neuRef} type="button" style={knopf} onClick={() => setLoeschen(true)}>
+    <button
+      ref={neuRef}
+      type="button"
+      style={knopf}
+      onClick={() => {
+        // Stamps only (asking is wanted at any time), so that „Ja“ refuses a second tap landing on it.
+        schrittFrei(false);
+        setLoeschen(true);
+      }}
+    >
       Neue Geschichte
     </button>
   );
@@ -342,10 +353,17 @@ export function SchreibRunde({
           Fertig ✓ – weiter: {danach} ▶
         </button>
         {stand.eintraege.length > 0 && (
-          <button type="button" data-fokus-nie="" style={knopf} onClick={() => {
+          <button
+            type="button"
+            data-fokus-nie=""
+            style={knopf}
+            onClick={() => {
+              // A double press would take back two parts: the second one is the previous child's, lost for good.
+              if (!schrittFrei(true)) return;
               setFehler(undefined);
               speichern({ ...stand, eintraege: stand.eintraege.slice(0, -1) });
-            }}>
+            }}
+          >
             ↩ Letzten Teil zurücknehmen
           </button>
         )}
