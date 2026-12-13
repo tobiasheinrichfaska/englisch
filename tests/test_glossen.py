@@ -291,3 +291,19 @@ def test_kangaroo_helper_word_is_pouch():
     hilfen = next(k["hilfen"] for k in karten if k["wort"] == "kangaroo")
     assert {"en": "bag", "de": "Beutel"} not in hilfen
     assert {"en": "pouch", "de": "Beutel"} in hilfen
+
+
+def test_river_helper_word_is_bank():
+    # British English: a river's Ufer is its "bank"; "shore" belongs to the sea or a lake.
+    karten = json.loads((DATA / "app" / "erklaeren.json").read_text(encoding="utf-8"))["karten"]
+    hilfen = next(k["hilfen"] for k in karten if k["wort"] == "river")
+    assert {"en": "shore", "de": "Ufer"} not in hilfen
+    assert {"en": "bank", "de": "Ufer"} in hilfen
+
+
+def test_cucumber_helper_word_is_gherkin():
+    # British English: an Essiggurke is a "gherkin"; "pickle" is North American in that sense.
+    karten = json.loads((DATA / "app" / "erklaeren.json").read_text(encoding="utf-8"))["karten"]
+    hilfen = next(k["hilfen"] for k in karten if k["wort"] == "cucumber")
+    assert {"en": "pickle", "de": "Essiggurke"} not in hilfen
+    assert {"en": "gherkin", "de": "Essiggurke"} in hilfen
