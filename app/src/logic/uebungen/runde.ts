@@ -111,6 +111,14 @@ export function drangekommenText(anzahlNamen: number, anzahlSchritte: number): s
   return `${anzahlSchritte} von ${anzahlNamen} sind drangekommen.`;
 }
 
+/**
+ * The instruction above a choice in a conversation. In listening mode the sentences are covered, so there is nothing
+ * to read aloud yet: the child picks a sentence by ear and says it.
+ */
+export function gespraechAnweisung(hoeren: boolean): string {
+  return hoeren ? 'Was sagst du? Wähle einen Satz und sag ihn.' : 'Was sagst du? Wähle einen Satz und lies ihn vor.';
+}
+
 /** One card forward or back, never past the first or the last. */
 export function schritt(index: number, anzahl: number, richtung: -1 | 1): number {
   return Math.min(Math.max(index + richtung, 0), Math.max(anzahl - 1, 0));

@@ -5,7 +5,7 @@ import { dranZeile, hinweisZuruecknehmen, ichTue, kartenVerborgen, meldungZu } f
 import { rundenLevel, zuhoerenMoeglich } from '../../logic/stunde/ablauf';
 import { aufgabeName, aufgabeVon, dranBei, geraeteDerAufgabe, istGastgeber, leserBei, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
 import { uebungMitId } from '../../logic/uebungen/menue';
-import { kartenStand, rundenSchritte, zufall, type KartenStand } from '../../logic/uebungen/runde';
+import { gespraechAnweisung, kartenStand, rundenSchritte, zufall, type KartenStand } from '../../logic/uebungen/runde';
 import type { AppDaten, RundenLevel, Token } from '../../logic/uebungen/typen';
 import { KlingtFalsch } from '../meldungen/KlingtFalsch';
 import { KartenAnsicht } from '../uebungen/Runde';
@@ -137,7 +137,7 @@ function Schritt({
       )}
       {!zuhoeren && schritt.art === 'wahl' && schritt.rolle && level.art === 'geschichte' && level.rollen && meinZug && (
         <span style={{ fontSize: 22, fontWeight: 700 }}>
-          {level.rollen[schritt.rolle]} Was sagst du? Wähle einen Satz und lies ihn vor.
+          {level.rollen[schritt.rolle]} {gespraechAnweisung(hoeren)}
         </span>
       )}
       {verborgen && offen ? (

@@ -421,12 +421,12 @@
 
 **Schritte:**
 1. **Sprechen › Gespräche**, Level 1 öffnen und auf **„Los ▶“** tippen.
-   Danach: Statt der Sätze stehen bei A und B je ein großer Knopf **„🔊 A anhören“** und ein Knopf **„Text zeigen“**; oben steht **„📖 Text zeigen“** (der Hörmodus ist aktiv), darunter der Hinweis zum gemeinsamen Nachsprechen.
+   Danach: Statt der Sätze stehen bei A und B je ein großer Knopf **„🔊 A anhören“** und ein Knopf **„Text zeigen“**; darüber „🐱 Was sagst du? Wähle einen Satz und sag ihn.“; oben steht **„📖 Text zeigen“** (der Hörmodus ist aktiv), darunter der Hinweis zum gemeinsamen Nachsprechen.
 2. **„🔊 B anhören“** tippen, alle Kinder sprechen den Satz zusammen nach, dann **„B sagen“**.
    Danach: Der Satz klingt; nach „B sagen“ erscheint noch keine Sprechblase, sie steht erst nach „Weiter“ im Verlauf.
    Dann **„👥 Alle zusammen“** tippen. Danach: Der Satz klingt, darunter steht „Alle sprechen den Satz jetzt zusammen nach!“ – die Kinder sprechen im Chor.
 3. Bei einer Antwort **„Text zeigen“** tippen, dann oben **„📖 Text zeigen“**.
-   Danach: Erst dieser Satz, dann alle Sätze stehen da; der obere Knopf heißt jetzt „👂 Nur hören“ und verdeckt sie wieder. **Nicht offensichtlich:** Die Wahl oben bleibt von Schritt zu Schritt erhalten; nur das „Text zeigen“ bei einer einzelnen Antwort gilt für diesen Schritt und ist beim nächsten wieder zurückgesetzt.
+   Danach: Erst dieser Satz, dann alle Sätze stehen da; der obere Knopf heißt jetzt „👂 Nur hören“ und verdeckt sie wieder, und die Zeile mit 🐱 heißt jetzt „… Wähle einen Satz und lies ihn vor.“ (mit „👂 Nur hören“ wieder „… und sag ihn.“). **Nicht offensichtlich:** Die Wahl oben bleibt von Schritt zu Schritt erhalten; nur das „Text zeigen“ bei einer einzelnen Antwort gilt für diesen Schritt und ist beim nächsten wieder zurückgesetzt.
 4. Dasselbe als gemeinsame Runde (zwei iPads, Aufgabe „Sprechen › Gespräche“).
    Danach: Auf dem iPad des Kindes, das dran ist, zeigt sich der Hörmodus; die anderen iPads folgen wie bisher.
 

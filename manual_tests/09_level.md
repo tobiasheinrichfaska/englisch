@@ -147,7 +147,7 @@
 
 **Schritte:**
 1. Auf die **1** tippen („Level 1: Hello!“) und dann auf **„Los ▶“**.
-   Danach: Oben „🐱 Was sagst du? Wähle einen Satz und lies ihn vor.“ und zwei Kästen A und B; unten grün „Jetzt spricht: **Mia**“ über dem blassen „Erst wählen“. Die Sätze sind zuerst **verdeckt** (Hörmodus): oben „📖 Text zeigen“ mit dem Hinweis „Erst anhören, dann alle zusammen nachsprechen, dann einen Satz wählen.“, in jedem Kasten „🔊 A anhören“ bzw. „🔊 B anhören“, „Text zeigen“, „👥 Alle zusammen“ und „A sagen“ bzw. „B sagen“. Mit „📖 Text zeigen“ erscheinen die Sätze (z. B. „Hello!“, „Good morning!“) mit Deutsch und „🔊 Anhören“. Der grüne Knopf unten heißt „Erst wählen“ und ist blass.
+   Danach: Oben „🐱 Was sagst du? Wähle einen Satz und sag ihn.“ und zwei Kästen A und B; unten grün „Jetzt spricht: **Mia**“ über dem blassen „Erst wählen“. Die Sätze sind zuerst **verdeckt** (Hörmodus): oben „📖 Text zeigen“ mit dem Hinweis „Erst anhören, dann alle zusammen nachsprechen, dann einen Satz wählen.“, in jedem Kasten „🔊 A anhören“ bzw. „🔊 B anhören“, „Text zeigen“, „👥 Alle zusammen“ und „A sagen“ bzw. „B sagen“. Mit „📖 Text zeigen“ erscheinen die Sätze (z. B. „Hello!“, „Good morning!“) mit Deutsch und „🔊 Anhören“, und oben steht jetzt „🐱 Was sagst du? Wähle einen Satz und lies ihn vor.“. Der grüne Knopf unten heißt „Erst wählen“ und ist blass.
 2. Auf **„A sagen“** tippen.
    Danach: Kasten A ist grün („A gewählt ✓“); unten „Weiter: Tom ▶“.
 3. Auf **„Weiter: Tom ▶“** tippen.
