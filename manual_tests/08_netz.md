@@ -123,8 +123,8 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
    **Nicht offensichtlich:** Mit eingeschaltetem VoiceOver sagt jedes iPad „Geschafft!“ an, auch die, auf denen nicht getippt wurde (dort bleibt der Fokus, wo er war).
 5. Auf iPad 2 **„Zurück zu den Übungen“** tippen.
    Danach: iPad 2 arbeitet wieder normal. **Nicht offensichtlich:** Tippt das Lehrergerät danach „Noch einmal ▶“, holt es iPad 2 wieder in die Aufgabe.
-6. Auf dem Lehrergerät **„Aufgabe beenden“** tippen und den Haken bei „iPad 1 macht mit“ wieder setzen.
-   Danach: Alle Kinder an beiden iPads haben wieder einen Haken.
+6. Auf dem Lehrergerät **„Aufgabe beenden“** tippen.
+   Danach: Alle Kinder an beiden iPads haben wieder einen Haken, auch „iPad 1 macht mit“ – nichts ist neu zu setzen. **Nicht offensichtlich:** Die Abwahl gilt nur für diese eine Aufgabe; nach „Aufgabe beenden“ beginnt die Seite „Geräte und Kinder“ mit lauter Haken. Ein Tipp auf einen Haken nimmt ihn jetzt weg.
 
 ## MT-37: Ein iPad lädt neu und behält seinen Platz
 
@@ -187,7 +187,7 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
 2. iPad 2 in Safari wieder öffnen (Seite neu laden).
    Danach: iPad 2 zeigt „Wieder in die Stunde?“. Darunter steht „Verbinde wieder mit dem Lehrergerät …“, nach bis zu 8 Sekunden „Noch nicht zurück – das iPad versucht es gleich noch einmal.“ Es versucht es nach 5, 10, 20, 40 und dann alle 60 Sekunden (etwa 7 Minuten), danach steht „Von selbst ging es nicht zurück in die Stunde.“ iPad 2 erscheint auf dem Lehrergerät nicht wieder in der Liste. **Nicht offensichtlich:** Das iPad war beim Entfernen getrennt, deshalb erfährt es dort noch nichts davon.
 3. Auf dem Lehrergerät **„iPad aufnehmen“** tippen, auf iPad 2 „Beitreten“ öffnen (dort steht noch „Dieses iPad war „iPad 2“ in der Stunde: …“) und die Einladung des Lehrergeräts scannen.
-   Danach: iPad 2 zeigt „Das Lehrergerät hat dieses iPad aus der Stunde genommen.“; auf der Beitreten-Seite steht weder „Wieder beitreten“ noch „… wieder aufnehmen“. Danach erneut per Einladung beitreten: iPad 2 kommt als **neues** iPad (nächste Nummer) und Tom sitzt nicht automatisch daran.
+   Danach: iPad 2 zeigt „Das Lehrergerät hat dieses iPad aus der Stunde genommen.“; auf der Beitreten-Seite steht weder „Wieder beitreten“ noch „… wieder aufnehmen“. Danach erneut per Einladung beitreten (Einladung scannen, dann die Antwort von iPad 2 vor die Kamera des Lehrergeräts halten): iPad 2 kommt als **neues** iPad (nächste Nummer). **Nicht offensichtlich:** Tom und Ben sitzen jetzt **automatisch** an diesem neuen iPad – iPad 2 hat „Tom, Ben“ noch gespeichert und schickt die Namen an das Lehrergerät, das die Kinder „Ohne Gerät“ dorthin setzt.
 4. Ganz unten auf **„Stunde beenden“** tippen.
    Danach: Die Rückfrage „Die Stunde auf allen Geräten beenden? Kinder und Plätze werden vergessen.“ mit „Ja, Stunde beenden“ und „Nein“.
 5. Auf **„Ja, Stunde beenden“** tippen.
@@ -553,7 +553,7 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
 
 ## MT-82: Doppeltipp auf „Weiter ▶“ blättert nur eine Karte
 
-**Voraussetzungen:** MT-34. Eine Aufgabe mit mehreren Karten läuft (zum Beispiel Lesen › Geschichten, Level 1, „Erst zuhören“ aus). Oben auf dem Lehrergerät steht „… · 2 von 26“.
+**Voraussetzungen:** MT-34. Eine Aufgabe mit mehreren Karten läuft (zum Beispiel Lesen › Geschichten, Level 1, „Erst zuhören“ an – die Schritte 2, 3 und 5 brauchen „Vorgelesen ✓“). Oben auf dem Lehrergerät steht „… · 2 von 26“.
 
 **Schritte:**
 1. Auf dem Lehrergerät **zweimal schnell hintereinander** auf **„Weiter ▶“** tippen (wie ein Doppelklick).
