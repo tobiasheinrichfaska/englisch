@@ -3024,6 +3024,26 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
     pruefe('Schnappen: Doppeltipp auf „Ich lese!“ – der zweite Tipp auf „◀ Zurück“ blättert nicht zurück',
       (await ipad1.getByText(/· 2 von \d+ ·/).count()) === 1 && (await ipad1.getByText('Du bist dran, Mia!').count()) === 1);
   }
+  {
+    // MT-64 step 6: the teacher skips open card 3 with „Weiter ▶“, Lea grabs card 4. A double tap on „◀ Zurück“ goes
+    // back to the open card 3, whose „Ich lese! (Lea)“ the second tap then hit: the card must stay open.
+    await gastgeber.getByRole('button', { name: 'Weiter ▶' }).click();
+    await ipad1.getByText(/· 3 von \d+ ·/).waitFor({ timeout: 5000 });
+    await gastgeber.waitForTimeout(450);
+    await gastgeber.getByRole('button', { name: 'Weiter ▶' }).click();
+    await ipad1.getByText(/· 4 von \d+ ·/).waitFor({ timeout: 5000 });
+    await ipad1.getByRole('button', { name: 'Ich lese! (Lea)' }).click();
+    await ipad1.getByText('Du bist dran, Lea!').waitFor({ timeout: 5000 });
+    await ipad1.waitForTimeout(450);
+    await ipad1.getByRole('button', { name: '◀ Zurück' }).click();
+    await ipad1.getByRole('button', { name: 'Ich lese! (Lea)' }).click();
+    await ipad1.waitForTimeout(450);
+    pruefe('Schnappen: Doppeltipp auf „◀ Zurück“ zu einer offenen Karte – der zweite Tipp schnappt sie nicht',
+      (await ipad1.getByText(/· 3 von \d+ ·/).count()) === 1 && (await werDranImBild(ipad1)).text.startsWith('Noch offen'));
+    await ipad1.getByRole('button', { name: 'Ich lese! (Lea)' }).click();
+    pruefe('Schnappen: ein eigener Tipp danach schnappt die offene Karte',
+      await ipad1.getByText('Du bist dran, Lea!').waitFor({ timeout: 5000 }).then(() => true, () => false));
+  }
   await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
   await gastgeber.getByLabel('Level', { exact: true }).waitFor({ timeout: 5000 });
   await ipad1.getByText('Dieses Gerät heißt jetzt „iPad 1“.').waitFor({ timeout: 5000 });

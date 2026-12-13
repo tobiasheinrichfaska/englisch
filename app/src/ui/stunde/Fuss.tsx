@@ -149,10 +149,10 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
                 aria-disabled={geschnappt || undefined}
                 data-fuss="schnappen"
                 onClick={() => {
-                  if (geschnappt) return;
-                  // Stamps the step guard: once the grab is won the bar gains „◀ Zurück“ / „Weiter“ under the finger,
-                  // and the second tap of a double tap went a card back (or on) on every device.
-                  schrittFrei(false);
+                  // Asks and stamps the step guard like „Weiter“: once the grab is won the bar gains „◀ Zurück“ /
+                  // „Weiter“ under the finger (the second tap went a card back on every device), and „Ich lese!“ of an
+                  // open card can appear where „◀ Zurück“ / „Weiter ▶“ was (the second tap grabbed the card).
+                  if (geschnappt || !schrittFrei(true)) return;
                   merkeTipp('schnappen', lage);
                   setGeschnapptBei(lesernr);
                   if (!anfragen({ typ: 'schnappen', aufgabe: u.aufgabe, karte: u.karte, kind: k.id })) vergissTipp();
