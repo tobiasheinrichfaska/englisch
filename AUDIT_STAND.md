@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-13, after round 61)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-13, after round 62)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -125,11 +125,19 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     wählen“, and MT-54 step 4 says the page asks „Neu anfangen?“ (answer „Ja, neu“); #233 MT-34 step 3 lists the
     children in registration order („Lea, Tom, Ben“), and MT-71 step 2 rejoins via „Code scannen“ / „Wieder
     beitreten“.
+  - Round 62: Build/Doku was clean; five groups of findings fixed. #235 manual tests: MT-39 step 3 says Tom and
+    Ben are seated automatically at the rejoined iPad and that its answer is held to the teacher's camera; MT-82
+    precondition „Erst zuhören“ on; MT-36 step 6 says the ticks are all set again after each task. #236
+    preconditions: MT-55 (no story yet), MT-53 and MT-50 (tap 1 if another level is green). #237 the kangaroo
+    helper word is „pouch“ instead of „bag“ (with its MP3 and a pytest pin). #238 double-tap guard on „↩ Letzten
+    Teil zurücknehmen“ and on „Neue Geschichte“ → „Ja, Geschichte löschen“ (vitest and browser checks). #239 a
+    read-aloud clip that starts after the 4 s limit now clears its own „Vorlesen hat nicht geklappt“ hint (vitest
+    and the browser check „Vorlesen spät“).
   - No finding: round 59 all five areas; round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
-- The clean-round counter is **0** after round 61: round 51 was clean, rounds 52 to 58 had findings, round 59 was
-  clean, rounds 60 and 61 had findings (#230, #232, #233). Goal: two consecutive clean whole-project rounds.
+- The clean-round counter is **0** after round 62: round 51 was clean, rounds 52 to 58 had findings, round 59 was
+  clean, rounds 60 to 62 had findings (#230, #232, #233, #235 to #239). Goal: two consecutive clean whole-project rounds.
 
 ## Known and left (judgement calls, do not report again)
 
@@ -215,3 +223,5 @@ class as „page swipe restarts a round“); the Schreiben header button is „L
 story, while MT-NM step 5 words the name generally.
 In round 61 not counted: picture choices 🎮 for „play“, 💪 for „try“ and 🆘 for „Can I help you?“; the children say
 „du“ to Oliver's grandma.
+In round 62 not counted: the wording of the host sample-rate hint (refuted); the ticks are unticked per task only (by
+design).
