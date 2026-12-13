@@ -281,11 +281,11 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
 
 **Schritte:**
 1. Auf dem Lehrergerät alle vier Kinder mit Haken, „Lesen › Geschichten“ („Erst zuhören“ ist gesetzt), bei „Wer ist dran?“ **„Schnappen“** wählen und **„Für 4 Kinder starten ▶“** tippen.
-   Danach: Beide iPads zeigen die erste Zeile mit Deutsch, oben „Wer liest? Schnapp dir den Text!“, unten „Noch offen – wer liest?“; iPad 1 hat **„Ich lese! (Mia)“** und **„Ich lese! (Lea)“**, iPad 2 „Ich lese! (Tom)“ und „Ich lese! (Ben)“. Das Lehrergerät zeigt unten „Jetzt liest: — offen —“ und „Dürfen schnappen: Mia (iPad 1), Tom (iPad 2), Lea (iPad 1), Ben (iPad 2)“.
+   Danach: Beide iPads zeigen die erste Zeile mit Deutsch, oben „Wer liest? Schnapp dir den Text!“, unten „Noch offen – wer liest?“; iPad 1 hat **„Ich lese! (Mia)“** und **„Ich lese! (Lea)“**, iPad 2 „Ich lese! (Tom)“ und „Ich lese! (Ben)“. Das Lehrergerät zeigt oben „Wer liest? Noch offen – die Kinder schnappen.“ (**nicht** „Schnapp dir den Text!“ – es hat kein „Ich lese!“), unten „Jetzt liest: — offen —“ und „Dürfen schnappen: Mia (iPad 1), Tom (iPad 2), Lea (iPad 1), Ben (iPad 2)“.
 2. Tom und Mia tippen möglichst gleichzeitig auf ihr „Ich lese!“.
    Danach: Wessen Tipp zuerst beim Lehrergerät ankam, ist dran (z. B. iPad 2 „Du bist dran, Tom!“); das andere iPad zeigt „Hör zu – Tom ist dran“, und war es zu spät, rot „Zu spät – Tom ist schon dran.“
 3. Tom liest vor, dann auf iPad 2 **„Vorgelesen ✓“** und **„Weiter ▶“**.
-   Danach: Auf iPad 2 steht „Tom war in dieser Runde schon dran – erst die anderen.“ und nur noch „Ich lese! (Ben)“; auf iPad 1 haben Mia und Lea „Ich lese!“.
+   Danach: Auf iPad 2 steht „Tom war in dieser Runde schon dran – erst die anderen.“ und nur noch „Ich lese! (Ben)“; auf iPad 1 haben Mia und Lea „Ich lese!“. Hätte ein iPad kein Kind mehr, das schnappen darf, stünde dort oben nur „Wer liest? Noch offen.“.
 4. Mia schnappt die nächste Karte, danach Ben die übernächste (jeweils vorlesen, „Vorgelesen ✓“, „Weiter ▶“).
    Danach: Bei der vierten Karte ist **Lea von selbst dran** („Du bist dran, Lea!“) – niemand muss schnappen. **Nicht offensichtlich:** Wer als Letzter übrig ist, bekommt die Karte; danach beginnt eine neue Runde, und alle vier dürfen wieder schnappen.
 5. Bei einer offenen Karte auf dem Lehrergerät unten bei „Jetzt liest:“ ein Kind wählen, das in dieser Runde schon gelesen hat.

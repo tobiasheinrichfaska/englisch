@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { dranZeile, hinweisZuruecknehmen, ichTue, meldungZu, mitGeraet, beitrittBesteht, naechster, phaseNach } from '../../../src/logic/stunde/anzeige';
+import { dranZeile, hinweisZuruecknehmen, ichTue, meldungZu, mitGeraet, beitrittBesteht, naechster, offenFuer, phaseNach } from '../../../src/logic/stunde/anzeige';
 import {
   geraetDazu,
   kindNeu,
+  schnappen,
   stundeNeu,
   uebungStarten,
+  weiter,
   type Ergebnis,
   type Geraet,
   type Stand,
@@ -12,6 +14,8 @@ import {
 
 const H: Geraet = { id: 'laptop', name: 'Laptop' };
 const A: Geraet = { id: 'ipad-1', name: 'iPad 1' };
+const B: Geraet = { id: 'ipad-2', name: 'iPad 2' };
+const C: Geraet = { id: 'ipad-3', name: 'iPad 3' };
 
 function ok(r: Ergebnis): Stand {
   if (!r.ok) throw new Error(`abgelehnt: ${r.fehler}`);
@@ -26,8 +30,42 @@ describe('dranZeile', () => {
   it('keeps the plain cases', () => {
     expect(dranZeile(mia, true, false, 'liest', false)).toBe('Mia liest');
     expect(dranZeile(mia, true, true, 'liest', false)).toBe('Du bist dran, Mia!');
-    expect(dranZeile(mia, true, false, 'liest', true)).toBe('Wer liest? Schnapp dir den Text!');
     expect(dranZeile(undefined, false, false, 'liest', false)).toBe('Niemand sitzt an einem Gerät.');
+  });
+  it('an open card: only a device that can grab is told to grab, each with the level\'s verb', () => {
+    expect(dranZeile(undefined, false, false, 'liest', 'schnappen')).toBe('Wer liest? Schnapp dir den Text!');
+    expect(dranZeile(undefined, false, false, 'spricht', 'gastgeber')).toBe('Wer spricht? Noch offen – die Kinder schnappen.');
+    expect(dranZeile(undefined, false, false, 'erklärt', 'zusehen')).toBe('Wer erklärt? Noch offen.');
+  });
+  it('offenFuer: the teacher\'s device and an iPad whose children all read have no „Ich lese!“ (regression)', () => {
+    let s = ok(stundeNeu(H, 'stunde-1'));
+    for (const g of [A, B, C]) s = ok(geraetDazu(s, g));
+    for (const [name, g] of [['Mia', A], ['Tom', B], ['Ben', C]] as const) s = ok(kindNeu(s, name, g.id));
+    s = ok(uebungStarten(s, 'zoo', 26, 7, { kinder: s.kinder.map((k) => k.id), modus: 'schnappen' }));
+    const u0 = s.aufgaben[0];
+    if (!u0) throw new Error('Aufgabe fehlt');
+    expect([H, A, B, C].map((g) => offenFuer(s, g.id, u0))).toEqual(['gastgeber', 'schnappen', 'schnappen', 'schnappen']);
+    const mia = s.kinder[0];
+    if (!mia) throw new Error('Mia fehlt');
+    s = ok(schnappen(s, A.id, mia.id, 0));
+    const gegriffen = s.aufgaben[0];
+    if (!gegriffen) throw new Error('Aufgabe fehlt');
+    expect([H, A, B].map((g) => offenFuer(s, g.id, gegriffen))).toEqual([false, false, false]);
+    s = ok(weiter(s, A.id, 0)); // card 1: Mia read this round, Tom and Ben may grab
+    const u1 = s.aufgaben[0];
+    if (!u1) throw new Error('Aufgabe fehlt');
+    expect([H, A, B, C].map((g) => offenFuer(s, g.id, u1))).toEqual(['gastgeber', 'zusehen', 'schnappen', 'schnappen']);
+    expect(dranZeile(undefined, false, false, 'liest', offenFuer(s, H.id, u1))).not.toContain('Schnapp dir');
+    expect(dranZeile(undefined, false, false, 'liest', offenFuer(s, A.id, u1))).not.toContain('Schnapp dir');
+    expect(dranZeile(undefined, false, false, 'liest', offenFuer(s, B.id, u1))).toBe('Wer liest? Schnapp dir den Text!');
+    // Reihum: never open.
+    let r = ok(stundeNeu(H, 'stunde-2'));
+    r = ok(geraetDazu(r, A));
+    r = ok(kindNeu(r, 'Mia', A.id));
+    r = ok(uebungStarten(r, 'zoo', 4, 1, { kinder: r.kinder.map((k) => k.id) }));
+    const ur = r.aufgaben[0];
+    if (!ur) throw new Error('Aufgabe fehlt');
+    expect([H, A].map((g) => offenFuer(r, g.id, ur))).toEqual([false, false]);
   });
 });
 

@@ -1,7 +1,7 @@
 import { Ansage } from '../Ansage';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { anhalten, ortSetzen, vorlesen, vorlesenFehler } from '../../io/vorlesen';
-import { dranZeile, hinweisZuruecknehmen, ichTue, kartenVerborgen, meldungZu } from '../../logic/stunde/anzeige';
+import { dranZeile, hinweisZuruecknehmen, ichTue, kartenVerborgen, meldungZu, offenFuer } from '../../logic/stunde/anzeige';
 import { rundenLevel, zuhoerenMoeglich } from '../../logic/stunde/ablauf';
 import { aufgabeName, aufgabeVon, dranBei, geraeteDerAufgabe, istGastgeber, leserBei, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
 import { uebungMitId } from '../../logic/uebungen/menue';
@@ -228,7 +228,6 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
     anhalten();
     beenden(u.aufgabe);
   };
-  const offen = u.modus === 'schnappen' && !leser;
   // The sticky bottom bar (Fuss) carries the safe-area padding itself; without it the page does.
   const mitFuss = !!level && !fertig;
 
@@ -332,7 +331,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
                 ...NAME_UMBRUCH,
               }}
             >
-              {dranZeile(leser, !!platz, meinZug, level.verb, offen)}
+              {dranZeile(leser, !!platz, meinZug, level.verb, offenFuer(stand, ich, u))}
             </div>
             {/* No `wahlen` in the keys: a choice must not remount the step and the bar (the pressed button would lose the focus). */}
             <Schritt key={`${u.aufgabe}:${u.id}:${u.level}:${u.seed}:${u.karte}:${leser?.id ?? ''}`} stand={stand} u={u} level={level} ich={ich} hoeren={hoeren} onHoeren={setHoeren} />
