@@ -425,7 +425,7 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
 2. In „＋ Kind an iPad 1“ „Tom“ eintippen und „Dazu“ tippen.
    Danach: Die Meldung erscheint, „Tom“ bleibt im Eingabefeld stehen.
 3. iPad 1: eine Übung öffnen, „Namen ändern“, bei Mia ✕ tippen.
-   Danach: Die Liste ist leer, der Start-Knopf ist gesperrt. Auf dem Lehrergerät ist Mia verschwunden (nur Tom steht noch ohne Gerät). **Nicht offensichtlich:** Nur ein Kind mit laufender Aufgabe bliebe ohne Gerät stehen.
+   Danach: Die Liste ist leer, der Start-Knopf ist gesperrt. Auf dem Lehrergerät ist Mia verschwunden (nur Tom steht noch ohne Gerät), und die Meldung aus Schritt 2 ist weg – eine Änderung von einem iPad ersetzt sie wie auf dem iPad. **Nicht offensichtlich:** Nur ein Kind mit laufender Aufgabe bliebe ohne Gerät stehen.
 
 ## MT-73: Hinweise auf dem iPad sind zu sehen
 

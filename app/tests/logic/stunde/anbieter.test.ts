@@ -627,6 +627,26 @@ describe('audit r38: the host dispatches what an iPad sends', () => {
     expect(gespeichert()).toEqual(vorher);
     expect(b.gesendet).toHaveLength(bVorher);
   });
+
+  it('a refusal on the teacher\'s device goes when the iPads turn the cards, and stays for a refused iPad request (R73-S1)', () => {
+    const { api, ipads } = stunde();
+    const a = ipads[0] as ReturnType<typeof strom>;
+    a.empfangen(anfrageText({ typ: 'namen', namen: ['Mia', 'Tom'] }));
+    expect(api.starten('geschichten', 0, false, ['k1', 'k2'])).toBe(true);
+    const text = '„Mia“ ist schon dabei.';
+    expect(api.anfragen({ typ: 'kindNeu', name: 'Mia', geraet: 'ipad-1' })).toBe(false);
+    const [zeile] = gesetzt.find(([, wert]) => wert === text) ?? [-1];
+    const zuletzt = () => gesetzt.filter(([n]) => n === zeile).at(-1)?.[1];
+    expect(zuletzt()).toBe(text);
+    // A request the host refuses changes nothing: the teacher's message stays.
+    a.empfangen(anfrageText({ typ: 'kindNeu', name: 'Lea', geraet: 'ipad-1' }));
+    expect(zuletzt()).toBe(text);
+    // The children turn a card on their iPad: a new state, the old refusal is gone (as on the iPad side).
+    const u = gespeichert()?.aufgaben[0];
+    a.empfangen(anfrageText({ typ: 'weiter', aufgabe: u?.aufgabe ?? '', karte: u?.karte ?? 0 }));
+    expect(gespeichert()?.aufgaben[0]?.karte).toBe(1);
+    expect(zuletzt()).toBeUndefined();
+  });
 });
 
 describe('audit r38: an iPad in a lesson', () => {
