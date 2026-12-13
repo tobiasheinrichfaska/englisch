@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-12, after round 60)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-13, after round 61)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -120,11 +120,16 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     Schreiben „Ja, Geschichte löschen“ now also resets the draft text, the mode „Erzählen“, the figure and „alle
     zeigen“ (before, a deleted story left these behind in the new one); vitest `neue-geschichte-entwurf.test.ts`
     and a browser check in `pruefen`.
+  - Round 61: Ton/Shell, Daten and Build/Doku were clean (the full Chromium `pruefen` run passed, 777 checks); four
+    manual-test wording findings. #232 MT-57 step 1 names the pill „Jetzt spricht“ at the bottom above „Erst
+    wählen“, and MT-54 step 4 says the page asks „Neu anfangen?“ (answer „Ja, neu“); #233 MT-34 step 3 lists the
+    children in registration order („Lea, Tom, Ben“), and MT-71 step 2 rejoins via „Code scannen“ / „Wieder
+    beitreten“.
   - No finding: round 59 all five areas; round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
-- The clean-round counter is **0** after round 60: round 51 was clean, rounds 52 to 58 had findings, round 59 was
-  clean, round 60 had one finding (#230). Goal: two consecutive clean whole-project rounds.
+- The clean-round counter is **0** after round 61: round 51 was clean, rounds 52 to 58 had findings, round 59 was
+  clean, rounds 60 and 61 had findings (#230, #232, #233). Goal: two consecutive clean whole-project rounds.
 
 ## Known and left (judgement calls, do not report again)
 
@@ -208,3 +213,5 @@ Tabu a guesser who shares the explainer's iPad sees the card (hiding is per devi
 In round 59 not counted: in Schreiben an unsaved draft is protected from a page swipe only on the writing page (same
 class as „page swipe restarts a round“); the Schreiben header button is „Level N“ because it does not reset the
 story, while MT-NM step 5 words the name generally.
+In round 61 not counted: picture choices 🎮 for „play“, 💪 for „try“ and 🆘 for „Can I help you?“; the children say
+„du“ to Oliver's grandma.
