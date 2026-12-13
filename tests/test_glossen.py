@@ -283,3 +283,11 @@ def test_adults_outside_the_family_are_addressed_with_sie():
             if (ANREDE_ERWACHSENER.search(rede) or any(s in text for s in stuecke)) and DU_FORM.search(rede):
                 treffer.append(f"{path.name}: {text}")
     assert not treffer, "\n".join(treffer)
+
+
+def test_kangaroo_helper_word_is_pouch():
+    # A kangaroo's Beutel is a "pouch"; "bag" is the Tasche of the book card.
+    karten = json.loads((DATA / "app" / "erklaeren.json").read_text(encoding="utf-8"))["karten"]
+    hilfen = next(k["hilfen"] for k in karten if k["wort"] == "kangaroo")
+    assert {"en": "bag", "de": "Beutel"} not in hilfen
+    assert {"en": "pouch", "de": "Beutel"} in hilfen
