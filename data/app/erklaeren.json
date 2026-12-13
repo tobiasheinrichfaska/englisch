@@ -1007,7 +1007,7 @@
         { "en": "boat", "de": "Boot" },
         { "en": "swim", "de": "schwimmen" },
         { "en": "long", "de": "lang" },
-        { "en": "shore", "de": "Ufer" },
+        { "en": "bank", "de": "Ufer" },
         { "en": "wet", "de": "nass" },
         { "en": "flow", "de": "fließen" }
       ]
@@ -1031,7 +1031,7 @@
         { "en": "fresh", "de": "frisch" },
         { "en": "crunchy", "de": "knackig" },
         { "en": "sandwich", "de": "Sandwich" },
-        { "en": "pickle", "de": "Essiggurke" },
+        { "en": "gherkin", "de": "Essiggurke" },
         { "en": "eat", "de": "essen" }
       ]
     },
