@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-13, after round 71)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-14, after round 76)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -33,7 +33,7 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
 
 ## State
 
-- `origin/test` at `3a02966` (after #207; later commits: `git log origin/main..origin/test`). `main` is untouched by the audit.
+- `origin/test` at `6a3739f` (after #265; later commits: `git log origin/main..origin/test`). `main` is untouched by the audit.
 - Rounds 37 and 38 (fixed, merged): #155 to #161 (accessible name of "⚑ Klingt falsch?", wheel label
   contrast, unpinned guards in publishing, Stunde, `io/` and the generator). The Dependabot alert on
   `minimatch` is stale (`test` locks 11.0.10); it clears with the release `test` → `main`, which also brings
@@ -192,12 +192,27 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     „Ich wähle!“ in the shared round (pill, Fuss, grab button), and the host pill with nobody able to grab says
     „Noch offen – kein Kind kann schnappen. Unten ein Kind wählen oder weiterblättern.“ (MT-36 step 2, MT-64
     step 6). Not counted: „… selbst sagen“ levels use the verb „liest“.
+  - Round 72 (base `c1c5e37`): all five areas were clean (counter 1).
+  - Round 73 (base `c1c5e37`): Daten, Ton/Shell and Build/Doku were clean; two findings fixed, counter back to 0.
+    #263 the teacher device kept a refused action's message while iPads changed the state; the host now clears
+    `meldung` when an accepted iPad request changes the state (MT-72 step 3). #264 on an iPad in a lesson without
+    names, „Los geht's“ with a typed name needed two taps (`leer` in `logic/uebungen/seite.ts`; MT-72 step 4).
+    #262 recorded rounds 69 to 71.
+  - Round 74 (base `5cc49de`): Daten, Ton/Shell and Build/Doku were clean; one finding fixed, a regression of #264
+    found by both Übungen/UI and Stunde/Netz. #265 after a refused „Los geht's“, the first name added with „Dazu“
+    jumped into the round; UebungSeite `onNamen` now also calls `namenAendern`. Not counted (decided): after a
+    refusal, the teacher device seating a child on that iPad starts the round.
+  - Round 75 (base `6a3739f`): all five areas were clean (counter 1).
+  - Round 76 (base `6a3739f`): all five areas were clean (counter 2). **Stop condition reached:** two consecutive
+    complete audits without a finding.
   - No finding: round 59 all five areas; round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
-- The clean-round counter is **0** after round 71: round 51 was clean, rounds 52 to 58 had findings, round 59 was
+- The clean-round counter is **2** after round 76: round 51 was clean, rounds 52 to 58 had findings, round 59 was
   clean, rounds 60 to 65 had findings, round 66 was clean (counter 1), rounds 67 to 71 had findings (#230, #232,
-  #233, #235 to #239, #241 to #243, #245, #246, #248, #249, #251 to #253, #255 to #261). Goal: two consecutive clean whole-project rounds.
+  #233, #235 to #239, #241 to #243, #245, #246, #248, #249, #251 to #253, #255 to #261), round 72 was clean
+  (counter 1), rounds 73 and 74 had findings (#263 to #265), rounds 75 and 76 were clean (counter 2). The goal of
+  two consecutive clean whole-project rounds is reached.
 
 ## Known and left (judgement calls, do not report again)
 
@@ -256,6 +271,10 @@ into the card padding, and a 72 px price is 1 px past the edge; in round 52 not 
 - Optional feature idea, not implemented: a reloaded removed iPad could be told "entfernt" without scanning
   an invitation.
 - Pronunciation of "read", "present", "close", "use" in the MP3 files was never listened to by an auditor.
+- Not counted in rounds 72 to 76, noted for a decision: the error page says „deine Namen bleiben erhalten“ even
+  when storage fails; an iPad on the released `main` build does not know the `entfernt` message (mixed versions
+  before the release only; not reproduced); MuenzRunde has no heading that takes the focus at a new task, unlike
+  WortRunde.
 
 ## Practical notes
 
