@@ -282,8 +282,10 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
    Danach: iPad 1 „Du bist dran, Lea!“.
 5. Auf dem Lehrergerät **„Aufgabe beenden“** tippen.
    Danach: „Geräte und Kinder“ ohne Mia und Ben. Für weitere Fälle beide wieder eintragen („＋ Kind an iPad …“, „Dazu“).
-6. **Mit externer Tastatur:** Mia und Ben wieder eintragen, die Aufgabe wie in den Voraussetzungen starten, „＋ Weitere Aufgabe“ öffnen, mit Tab zu Mias **„✕“** gehen (sie liest gerade) und Eingabe drücken.
-   Danach: Mia ist weg, Tom ist dran. Der Fokus liegt in „Geräte und Kinder“ (z. B. auf „Dazu“), **nicht** auf einem „↑“/„↓“ im Kasten „Reihenfolge ab der nächsten Karte“. **Nicht offensichtlich:** Das „↑“ des neuen ersten Kindes wird dabei frei; läge der Fokus darauf, würde eine zweite Eingabe die Kinder umsortieren.
+6. **Mit externer Tastatur:** Erst Mia an iPad 1, dann Ben an iPad 2 wieder eintragen und die Aufgabe wie in den Voraussetzungen starten.
+   Danach: Wieder eingetragene Kinder stehen hinten in der Liste, deshalb ist die Reihenfolge jetzt **Lea → Tom → Mia → Ben**: Lea liest die erste Karte, im Kasten steht „1. Tom (iPad 2) 2. Mia (iPad 1) 3. Ben (iPad 2) 4. Lea (iPad 1)“.
+7. **Mit externer Tastatur:** „＋ Weitere Aufgabe“ öffnen, mit Tab zu **Leas** **„✕“** gehen (sie liest gerade) und Eingabe drücken.
+   Danach: Lea ist weg, auf derselben Karte ist Tom dran (iPad 2 „Du bist dran, Tom!“). Der Fokus liegt in „Geräte und Kinder“ (z. B. auf „Dazu“), **nicht** auf einem „↑“/„↓“ im Kasten „Reihenfolge ab der nächsten Karte“. **Nicht offensichtlich:** Tom rückt im Kasten vom ersten auf den letzten Platz („1. Mia 2. Ben 3. Tom“), dadurch wird sein „↑“ frei (das „↑“ von Mia, jetzt vorn, wird gesperrt); läge der Fokus auf Toms „↑“, würde eine zweite Eingabe die Kinder umsortieren. Wer Mia statt Lea herausnimmt, prüft nichts: Dann bleibt Tom vorn und kein Knopf wird frei.
 
 ## MT-64: Schnappen – wer zuerst „Ich lese!“ tippt
 
