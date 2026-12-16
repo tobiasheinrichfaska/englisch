@@ -282,6 +282,8 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
    Danach: iPad 1 „Du bist dran, Lea!“.
 5. Auf dem Lehrergerät **„Aufgabe beenden“** tippen.
    Danach: „Geräte und Kinder“ ohne Mia und Ben. Für weitere Fälle beide wieder eintragen („＋ Kind an iPad …“, „Dazu“).
+6. **Mit externer Tastatur:** Mia und Ben wieder eintragen, die Aufgabe wie in den Voraussetzungen starten, „＋ Weitere Aufgabe“ öffnen, mit Tab zu Mias **„✕“** gehen (sie liest gerade) und Eingabe drücken.
+   Danach: Mia ist weg, Tom ist dran. Der Fokus liegt in „Geräte und Kinder“ (z. B. auf „Dazu“), **nicht** auf einem „↑“/„↓“ im Kasten „Reihenfolge ab der nächsten Karte“. **Nicht offensichtlich:** Das „↑“ des neuen ersten Kindes wird dabei frei; läge der Fokus darauf, würde eine zweite Eingabe die Kinder umsortieren.
 
 ## MT-64: Schnappen – wer zuerst „Ich lese!“ tippt
 

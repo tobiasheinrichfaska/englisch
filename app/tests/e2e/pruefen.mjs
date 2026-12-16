@@ -3097,6 +3097,46 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
   await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
   await zuteilenBereit(gastgeber);
   await ipad1.getByText('Dieses Gerät heißt jetzt „iPad 1“.').waitFor({ timeout: 5000 });
+
+  {
+    // R78-S1 (MT-80 step 3 with the keyboard): Enter on the reader's „✕ … aus der Stunde nehmen“ under „＋ Weitere
+    // Aufgabe“ rotates the order, and the first child's ↑ wakes up. The focus must not land there (a second Enter would
+    // reorder the children), nor anywhere in „Reihenfolge und nächste Karten“. A fifth child, Zed, reads and is removed.
+    const neuesKind = gastgeber.getByLabel('Neues Kind an iPad 2', { exact: true });
+    await neuesKind.fill('Zed');
+    await neuesKind.press('Enter');
+    await gastgeber.getByLabel('Name von Zed', { exact: true }).waitFor({ timeout: 5000 });
+    await gastgeber.getByLabel('Übung', { exact: true }).selectOption({ label: 'Lesen › Geschichten' });
+    for (const feld of [gastgeber.getByLabel(/^Schnappen/), gastgeber.getByLabel(/Erst zuhören/)]) if (await feld.isChecked()) await feld.uncheck();
+    await gastgeber.getByRole('button', { name: /^Für 5 Kinder starten ▶$/ }).click();
+    await gastgeber.getByTestId('reihe').waitFor({ timeout: 5000 });
+    for (let i = 0; i < 6 && (await gastgeber.getByText('Zed liest', { exact: true }).count()) === 0; i += 1) {
+      await gastgeber.getByRole('button', { name: 'Weiter ▶' }).click();
+      await gastgeber.waitForTimeout(300);
+    }
+    await gastgeber.getByText('Zed liest', { exact: true }).waitFor({ timeout: 5000 });
+    await gastgeber.getByRole('button', { name: '＋ Weitere Aufgabe' }).click();
+    const zedWeg = gastgeber.getByRole('button', { name: 'Zed aus der Stunde nehmen' });
+    await zedWeg.waitFor({ timeout: 5000 });
+    await stehtStill(zedWeg);
+    await gastgeber.waitForTimeout(450); // keyboard presses are not paced by klickTakt: a step within 350 ms is a double tap
+    const reiheVorher = await gastgeber.getByTestId('reihe').textContent();
+    await zedWeg.focus();
+    await gastgeber.keyboard.press('Enter');
+    await gastgeber.getByLabel('Name von Zed', { exact: true }).waitFor({ state: 'detached', timeout: 5000 });
+    await gastgeber.waitForTimeout(500);
+    const f = await gastgeber.evaluate(() => ({
+      tag: document.activeElement?.tagName ?? '',
+      label: document.activeElement?.getAttribute('aria-label') ?? '',
+      bereich: document.activeElement?.closest('section')?.getAttribute('aria-label') ?? '',
+    }));
+    pruefe('Enter auf „✕ … aus der Stunde nehmen“ des Lesers unter „Weitere Aufgabe“: der Fokus liegt nicht in „Reihenfolge und nächste Karten“ (nicht auf „… früher“) und nicht auf der Seite',
+      f.bereich !== 'Reihenfolge und nächste Karten' && !/ (früher|später)$/.test(f.label) && f.tag !== 'BODY',
+      `${JSON.stringify(f)} · ${reiheVorher} → ${await gastgeber.getByTestId('reihe').textContent()}`);
+    await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
+    await zuteilenBereit(gastgeber);
+    await ipad1.getByText('Dieses Gerät heißt jetzt „iPad 1“.').waitFor({ timeout: 5000 });
+  }
 }
 
 /** An iPad opens the host's invitation link as the camera app does and taps „Beitreten ▶“. */
