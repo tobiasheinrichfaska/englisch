@@ -113,18 +113,11 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
 - The browser checks run in Chromium on Windows and in WebKit on Linux (the Windows runner has no audio device
   and its WebKit has no WebRTC); a hung run can be started again.
 
-## Open points (2026-12-06)
+## Open points (2026-12-16)
 
-- `test` is published to the test area and ahead of `main` (live). By theme, `test` holds beyond `main`: new
-  exercises (secret Tabu with terms, listening mode and practice conversations, „Zahlen und Preise“, the
-  three-period vocabulary lesson, a picture per conversation answer); data and glosses audits (German glosses,
-  shop and market prices, fitting pictures, word grouping, conversation graphs); shared-round hardening (held
-  places bound to the iPad, host rate limit and resend, storage and clock fixes, join and camera cleanup);
-  navigation (system back gesture, history at an invitation link, error boundary, confirmation before the Level
-  button resets a round); operability (44 px tap targets, 16 px fields, kept focus). `git log
-  origin/main..origin/test --oneline` is the full list; this list is not edited for every small fix. A
-  maintainer tries the test area first, then `test` → `main`.
-- Hand tests on real iPads before the release: MT-HM, MT-BF, MT-ZP, MT-DS, MT-BA, MT-VG, MT-FR, MT-MZ, MT-UE, MT-NM (`manual_tests/07_app.md`), MT-82 (double tap and held key, needs a real iPad), MT-83 (hint „Bitte die Seite neu laden“ at a different app version) and MT-85 (refused iPad, reason text) (`manual_tests/08_netz.md`) (MT-VG: system back gesture, reload and forward on a real iPad; MT-FR: focus rescue with an external keyboard and VoiceOver; MT-MZ: dragging a coin must not swipe the page; MT-UE: hidden headings in the VoiceOver rotor; MT-NM: what VoiceOver and voice control read for covered words, conversation lines, cards, levels and answers).
+- Released 2026-12-16 (#267): `main` and `test` hold the same state. New work goes to `test` first and
+  reaches `main` by the same workflow.
+- Hand tests still open on real iPads (not tried before the release of 2026-12-16): MT-HM, MT-BF, MT-ZP, MT-DS, MT-BA, MT-VG, MT-FR, MT-MZ, MT-UE, MT-NM (`manual_tests/07_app.md`), MT-82 (double tap and held key, needs a real iPad), MT-83 (hint „Bitte die Seite neu laden“ at a different app version) and MT-85 (refused iPad, reason text) (`manual_tests/08_netz.md`) (MT-VG: system back gesture, reload and forward on a real iPad; MT-FR: focus rescue with an external keyboard and VoiceOver; MT-MZ: dragging a coin must not swipe the page; MT-UE: hidden headings in the VoiceOver rotor; MT-NM: what VoiceOver and voice control read for covered words, conversation lines, cards, levels and answers).
 - Not tried on real devices: sound join (MT-76 and following). Open from the audit, waiting for that test:
   `resume()` timeout, 20 s hint and receiver buffer cap in `logic/ton/modem.ts` and `io/ton.ts`.
 - To decide: after a task, „Zurück zu den Übungen“ on an iPad shows the join page it came from, not the

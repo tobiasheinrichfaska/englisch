@@ -33,11 +33,11 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
 
 ## State
 
-- `origin/test` at `6a3739f` (after #265; later commits: `git log origin/main..origin/test`). `main` is untouched by the audit.
+- `origin/test` at `6a3739f` (after #265; later commits: `git log origin/main..origin/test`). `main` was released from `test` via #267 (2026-12-16).
 - Rounds 37 and 38 (fixed, merged): #155 to #161 (accessible name of "⚑ Klingt falsch?", wheel label
   contrast, unpinned guards in publishing, Stunde, `io/` and the generator). The Dependabot alert on
-  `minimatch` is stale (`test` locks 11.0.10); it clears with the release `test` → `main`, which also brings
-  the fixed `cross-spawn`.
+  `minimatch` is stale (`test` locks 11.0.10); resolved by the release `test` → `main` (#267, 2026-12-16), which
+  also brought the fixed `cross-spawn`.
 - Rounds 39 to 44 are done, with the counting rule above. Findings and PRs merged into `test`:
   - Round 40: #168 coin accessible names (£/p).
   - Round 41: #169 live regions for a removed iPad and for "Kopieren"; #170 the sound sender resumes after an
@@ -255,7 +255,7 @@ into the card padding, and a 72 px price is 1 px past the edge; in round 52 not 
 
 ## What stays with the maintainer
 
-- Merge `test` → `main` after trying the test area.
+- Done: merge `test` → `main` (#267, 2026-12-16). The hand tests on real iPads below are still open.
 - Hand tests on real iPads: MT-HM, MT-BF, MT-ZP, MT-DS, MT-BA, MT-VG, MT-FR, MT-MZ, MT-UE, MT-NM
   (`manual_tests/07_app.md`), MT-82, MT-83, MT-85 and MT-39 (new steps) (`manual_tests/08_netz.md`); MT-45 now asks to re-enter the
   names; MT-32 step 4 (camera refused on the teacher device: the red hint must stay next to the first
