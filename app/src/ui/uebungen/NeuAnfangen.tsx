@@ -1,7 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { aussenSchliesst } from '../../logic/navigation/aufklapper';
+import { schrittVersuch } from '../../logic/navigation/entprellen';
 import { neuAnfangenFragen } from '../../logic/uebungen/seite';
 import { useInnereEbene } from '../navigation/innereEbenen';
+import { schrittZeit, StempelKontext, useSchrittSperre } from './entprellen';
 import { FARBE, hauptknopf, knopf } from './stil';
 
 /**
@@ -10,7 +12,8 @@ import { FARBE, hauptknopf, knopf } from './stil';
  * Focus goes to the safe „Nein, weiter“ and comes back to the button when the question closes.
  * It covers the round below it, so it also closes (no focus move) when focus leaves it, at a tap next to it, at Escape
  * outside it and when the round moves to another step. Escape inside it (on the button too) closes it with focus on the
- * button.
+ * button. A tap on „Nein, weiter“ and a tap next to it only close it: both stamp the step guard, so neither that tap
+ * nor the second tap of a double tap presses the answer, coin or button now under the finger.
  */
 export function NeuAnfangen({
   levelNr,
@@ -35,6 +38,8 @@ export function NeuAnfangen({
   const knopfRef = useRef<HTMLButtonElement>(null);
   const neinRef = useRef<HTMLButtonElement>(null);
   const huelleRef = useRef<HTMLSpanElement>(null);
+  const schrittSperre = useSchrittSperre();
+  const stempel = useContext(StempelKontext);
   const schliessen = () => {
     setOffen(false);
     knopfRef.current?.focus();
@@ -58,11 +63,14 @@ export function NeuAnfangen({
   }, [offen]);
   // A tap next to the question or Escape with focus outside it closes it (focus stays where it is). Capture phase: a
   // control that stops the event still closes it. Safari gives no relatedTarget to the blur of a tap, so the tap is
-  // caught here, not by onBlur.
+  // caught here, not by onBlur. The tap only closes it: it stamps the step guard, so its click (`useKlickSperre`) and a
+  // coin laid by its pointer events (`useGleichNachSchritt`) are dropped — this listener runs before both.
   useEffect(() => {
     if (!offen) return;
     const tipp = (e: PointerEvent) => {
-      if (aussenSchliesst(huelleRef.current, 'tipp', e.target)) setOffenBei(null);
+      if (!aussenSchliesst(huelleRef.current, 'tipp', e.target)) return;
+      schrittVersuch(stempel.current, false, schrittZeit());
+      setOffenBei(null);
     };
     const taste = (e: KeyboardEvent) => {
       if (aussenSchliesst(huelleRef.current, 'escape', e.target, e.key)) setOffenBei(null);
@@ -73,7 +81,7 @@ export function NeuAnfangen({
       document.removeEventListener('pointerdown', tipp, true);
       document.removeEventListener('keydown', taste, true);
     };
-  }, [offen]);
+  }, [offen, stempel]);
   return (
     <span
       ref={huelleRef}
@@ -133,7 +141,17 @@ export function NeuAnfangen({
         >
           <strong style={{ fontSize: 22 }}>Neu anfangen?</strong>
           <span style={{ fontSize: 18 }}>Dann geht es wieder von vorn los.</span>
-          <button ref={neinRef} type="button" style={{ ...hauptknopf, minHeight: 48 }} onClick={schliessen}>
+          {/* Stamps the step guard like „Ja, neu“ (its reset stamps it): the popup is gone at once, and the second tap of a
+              double tap would press what lay under it (a number choice, a coin). */}
+          <button
+            ref={neinRef}
+            type="button"
+            style={{ ...hauptknopf, minHeight: 48 }}
+            onClick={() => {
+              schrittSperre(false);
+              schliessen();
+            }}
+          >
             Nein, weiter
           </button>
           <button type="button" style={{ ...knopf, minHeight: 48 }} onClick={onNeu}>

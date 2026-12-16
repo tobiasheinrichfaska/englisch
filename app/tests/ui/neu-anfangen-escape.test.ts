@@ -20,6 +20,7 @@ vi.mock('react', async (original) => {
     },
     useRef: () => ({ current: { focus: fokus } }),
     useEffect: () => undefined,
+    useContext: () => ({ current: { letzte: null } }),
   };
 });
 vi.mock('../../src/ui/navigation/innereEbenen', () => ({ useInnereEbene: () => undefined }));
