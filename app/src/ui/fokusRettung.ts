@@ -32,7 +32,8 @@ export const FOKUS_WEITER = 'data-fokus-weiter';
 /**
  * Attribute of a row whose controls belong to one thing that moves (a child's ↑/↓ in the order list): when the
  * pressed control turns disabled (the child reached the end), the focus goes to the usable control of the same row,
- * never to another row's control that woke up at the same time.
+ * never to another row's control that woke up at the same time. A row control that woke up never takes the focus
+ * from a control elsewhere either (removing the reader under „Weitere Aufgabe“ enables the new first child's ↑).
  */
 export const FOKUS_ZEILE = 'data-fokus-zeile';
 
@@ -98,7 +99,8 @@ function steuerungen(wurzel: ParentNode) {
 /**
  * The control that should take the focus from the pressed one. One rule for button gone and button disabled:
  *  1. a control after it that could not be used at the press and can now („Weiter“ after the right answer), in
- *     the area (one before it that woke up, like „◀ Zurück“ on the next step, is a side effect, not the way on);
+ *     the area (one before it that woke up, like „◀ Zurück“ on the next step, is a side effect, not the way on;
+ *     so is a FOKUS_ZEILE row's ↑/↓ that woke up because the order changed, e.g. after a child was removed);
  *  2. the next usable control after the pressed one in its group (the button's parent, then at most two levels
  *     up, up to the area or the first role=group), the group as it stood at the press so a vanished button
  *     still has its place;
@@ -119,6 +121,7 @@ function nachbarVon(b: Beobachtung, bereich: HTMLElement | undefined): HTMLEleme
   const neu = neuFreigegeben(
     jetzt.map((e) => b.danach.get(e)),
     jetzt.map((e) => !gesperrt(e) && !e.hasAttribute(FOKUS_NIE)),
+    jetzt.map((e) => e.closest(`[${FOKUS_ZEILE}]`) !== null),
   );
   if (neu !== undefined) return jetzt[neu];
   let stufe = 0;

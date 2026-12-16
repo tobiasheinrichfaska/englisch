@@ -1,0 +1,84 @@
+"""Printed fit of story pages and sentence cards (calibrated against Chromium, see src/logic/fit.py)."""
+
+import copy
+
+import pytest
+
+from build import load_documents, load_vocab_store
+from src.logic import fit
+from src.logic.lesson import validate_lesson
+from src.render.html_page import CSS
+
+DOCS = {d["id"]: d for d in load_documents(load_vocab_store())}
+
+
+@pytest.mark.parametrize("doc_id", ["day-at-the-zoo", "feelings"])
+def test_the_lessons_fit_as_they_are(doc_id):
+    assert validate_lesson(DOCS[doc_id]) == []
+
+
+@pytest.mark.parametrize("per_page", [13, 14, 20])
+def test_a_zoo_page_with_too_many_lines_is_refused(per_page):
+    """linesPerPage 14 and 20 passed (only 1..40 was checked), and Chromium cut lines off at the bottom."""
+    doc = copy.deepcopy(DOCS["day-at-the-zoo"])
+    doc["story"]["linesPerPage"] = per_page
+    assert any(e.startswith("story page 1 ") and "linesPerPage" in e for e in validate_lesson(doc))
+
+
+def test_twelve_zoo_lines_still_fit():
+    """In Chromium twelve zoo lines end at 282 mm, inside the 284 mm the page has."""
+    doc = copy.deepcopy(DOCS["day-at-the-zoo"])
+    doc["story"]["linesPerPage"] = 12
+    assert validate_lesson(doc) == []
+
+
+def test_an_overlong_card_sentence_is_refused():
+    """A long sentence passed and ran out of its 87 mm sentence card."""
+    doc = copy.deepcopy(DOCS["day-at-the-zoo"])
+    doc["sections"] = ["cards"]
+    doc["story"]["lines"][1]["text"] += " " + " ".join(["unbelievably=unglaublich wonderful=wunderbar"] * 3)
+    assert [e for e in validate_lesson(doc) if e.startswith("sentence card 2:")]
+
+
+def test_card_rows_follow_the_render():
+    # Chromium: these take 3 rows (they fit) and 4 rows (cut off) on a card.
+    three = " ".join(["elephants=Elefanten"] * 9)
+    four = " ".join(["elephants=Elefanten"] * 10)
+    assert fit.interlinear_rows(three, fit.CARD_PX, fit.CARD_TEXT_WIDTH_MM) == 3
+    assert fit.interlinear_rows(four, fit.CARD_PX, fit.CARD_TEXT_WIDTH_MM) == 4 > fit.CARD_MAX_ROWS
+
+
+def test_story_line_heights_follow_the_render():
+    # Chromium: 17.4 mm for one row, 42.9 mm for three.
+    assert fit.line_mm("Hello,=Hallo, zoo!=Zoo!") == pytest.approx(17.4, abs=0.1)
+    assert fit.line_mm(" ".join(["big=groß"] * 30)) == pytest.approx(42.9, abs=0.1)
+
+
+def test_a_word_wider_than_the_card_is_refused():
+    story = copy.deepcopy(DOCS["feelings"]["story"])
+    story["lines"][0]["text"] = "_".join(["fish"] * 20) + "=Fisch"
+    assert any("wider than the card" in e for e in fit.card_fit_errors(story))
+    assert any("wider than the line" in e for e in fit.story_fit_errors(story, 1))
+
+
+def test_the_story_check_only_runs_for_a_printed_story():
+    doc = copy.deepcopy(DOCS["day-at-the-zoo"])
+    doc["story"]["linesPerPage"] = 20
+    doc["sections"] = [s for s in doc["sections"] if s != "story"]
+    assert not [e for e in validate_lesson(doc) if e.startswith("story page")]
+
+
+@pytest.mark.parametrize("rule", [
+    ".page{width:210mm;height:296mm;padding:13mm 14mm 12mm;",
+    ".sline{display:flex;gap:3mm;align-items:flex-start;padding:3.2mm 0;border-bottom:1px dotted #ccc;font-size:22px}",
+    ".sline .role{width:22mm;", ".sline .no{width:6mm;", ".sline .turn{margin:0 13mm 0 0;width:9mm}",
+    ".scard{height:87mm;border:2px dashed #bbb;border-radius:4px;padding:5mm 7mm;",
+    ".scard .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5mm}",
+    ".scard .il{font-size:30px;row-gap:.6em;", ".scard .turn{width:14mm;height:14mm;",
+    ".il{display:flex;flex-wrap:wrap;column-gap:.42em;row-gap:.35em;", ".tok .de{font-size:.56em;",
+    ".story-title{font-size:30px;margin-bottom:2mm}", ".sub{margin:0 0 6mm;color:#666;font-size:13px}",
+    ".legend{display:flex;gap:2mm;margin-bottom:5mm;flex-wrap:wrap}",
+])
+def test_the_page_css_matches_the_fit_estimate(rule):
+    """fit.py mirrors these sizes; change both together (and measure again in Chromium)."""
+    assert rule in CSS

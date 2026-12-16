@@ -71,6 +71,11 @@ describe('neuFreigegeben', () => {
     expect(neuFreigegeben([true, true], [true, true])).toBeUndefined();
     expect(neuFreigegeben([undefined, undefined], [true, true])).toBeUndefined();
   });
+
+  it('ignores a control of a moving row that woke up as a side effect (R78-S1: „Tom früher“ after removing the reader)', () => {
+    expect(neuFreigegeben([false, false], [true, false], [true, false])).toBeUndefined();
+    expect(neuFreigegeben([false, false], [true, true], [true, false])).toBe(1);
+  });
 });
 
 describe('ersteFreie', () => {
