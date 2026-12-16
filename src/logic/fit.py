@@ -1,4 +1,4 @@
-"""Does a story page or a sentence card fit on its printed A4 sheet? Pure — no HTML.
+"""Does a story page, a sentence card or an ABC list word fit on its printed A4 sheet? Pure — no HTML.
 
 `.page` has a fixed height with `overflow:hidden`, `.scard` a fixed height: what does not fit is cut off
 without a warning. This module estimates the printed height from the text, mirroring the sizes in
@@ -64,6 +64,13 @@ SPEAKER_NAME_MAX_MM = SPEAKER_PILL_MM - 1.1 / 2 - 3 - 1
 CARD_PX = 30
 CARD_TEXT_WIDTH_MM = CONTENT_WIDTH_MM - 2 * 7 - 1.1
 CARD_MAX_ROWS = 3
+
+# ABC list (`.abc`): two columns with a 6 mm gap; per column the letter box 13 mm + 2.5 mm margin, then two
+# word cells with a 2.5 mm gap; per cell the picture 8 mm + 1.8 mm gap. The English word (17 px bold) is
+# nowrap: a longer one runs into the next cell's picture.
+ABC_EN_PX = 17
+ABC_CELL_MM = ((CONTENT_WIDTH_MM - 6) / 2 - 13 - 2.5 - 2.5) / 2
+ABC_TEXT_WIDTH_MM = ABC_CELL_MM - 8 - 1.8
 
 GAP_EM = 0.42  # `.il` column gap
 
@@ -162,4 +169,15 @@ def card_fit_errors(story: dict) -> list[str]:
                           "– shorten the line")
         for word in too_wide_tokens(line["text"], CARD_PX, CARD_TEXT_WIDTH_MM):
             errors.append(f"sentence card {n}: '{word}' is wider than the card")
+    return errors
+
+
+def abc_fit_errors(items: list[dict]) -> list[str]:
+    """Words of the ABC list wider than their cell. Expects items with an English word."""
+    errors = []
+    for item in items:
+        width = text_width_mm(item["en"], ABC_EN_PX)
+        if width > ABC_TEXT_WIDTH_MM:
+            errors.append(f"abc '{item['en']}': about {ceil(width)} mm wide, only {ABC_TEXT_WIDTH_MM:.0f} mm fit in "
+                          "its cell of the ABC list – use a shorter word")
     return errors

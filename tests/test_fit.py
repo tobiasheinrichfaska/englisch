@@ -6,10 +6,11 @@ import pytest
 
 from build import load_documents, load_vocab_store
 from src.logic import fit
-from src.logic.lesson import validate_lesson
+from src.logic.lesson import resolve_vocab, validate_lesson
 from src.render.html_page import CSS
 
-DOCS = {d["id"]: d for d in load_documents(load_vocab_store())}
+STORE = load_vocab_store()
+DOCS = {d["id"]: d for d in load_documents(STORE)}
 
 
 @pytest.mark.parametrize("doc_id", ["day-at-the-zoo", "feelings"])
@@ -115,7 +116,38 @@ def test_the_story_check_only_runs_for_a_printed_story():
     ".il{display:flex;flex-wrap:wrap;column-gap:.42em;row-gap:.35em;", ".tok .de{font-size:.56em;",
     ".story-title{font-size:30px;margin-bottom:2mm}", ".sub{margin:0 0 6mm;color:#666;font-size:13px}",
     ".legend{display:flex;gap:2mm;margin-bottom:5mm;flex-wrap:wrap}",
+    ".abc{display:grid;grid-template-columns:1fr 1fr;column-gap:6mm;", ".arow .L{width:13mm;", "margin-right:2.5mm}",
+    ".arow .ws{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;column-gap:2.5mm;",
+    ".aw{display:flex;align-items:center;gap:1.8mm;", ".aw .emo{font-size:25px;line-height:1;flex:none;width:8mm;",
+    ".aw .en{font-size:17px;font-weight:700;line-height:1.1;white-space:nowrap}",
 ])
 def test_the_page_css_matches_the_fit_estimate(rule):
     """fit.py mirrors these sizes; change both together (and measure again in Chromium)."""
     assert rule in CSS
+
+
+def _abc_lesson(vocab_set: str) -> dict:
+    doc = copy.deepcopy(DOCS["day-at-the-zoo"])
+    doc["sections"] = ["abc_list"]
+    del doc["story"]
+    return resolve_vocab(dict(doc, vocab=vocab_set, source=None), STORE)
+
+
+def test_a_word_wider_than_its_abc_cell_is_refused():
+    """„playground“ passed and ran over the 25 mm text space of its cell into the next word's picture."""
+    errors = validate_lesson(_abc_lesson("FREIZEIT"))
+    assert any(e.startswith("abc 'playground':") and "cell" in e for e in errors)
+
+
+@pytest.mark.parametrize("vocab_set, too_wide", [
+    # Chromium: every one of these runs over its cell (basketball by 1.1 mm, exercise book by 9.9 mm) ...
+    ("FREIZEIT", {"video game", "playground", "basketball", "skateboard"}),
+    ("SCHULE", {"exercise book", "pencil case", "headphones", "homework"}),
+    ("ZUHAUSE", {"living room", "toothbrush"}),
+    ("ESSEN", {"strawberry"}),
+    # ... and every other word fits (the widest, mountain and computer, with about 1 mm to spare).
+    ("START", set()), ("SATZ", set()),
+])
+def test_abc_widths_follow_the_render(vocab_set, too_wide):
+    assert {e.split("'")[1] for e in fit.abc_fit_errors(STORE[vocab_set]["items"])} == too_wide
+    assert fit.ABC_TEXT_WIDTH_MM == pytest.approx(25.21, abs=0.05)

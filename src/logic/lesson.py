@@ -4,7 +4,7 @@ import re
 
 from src.logic.abc import validate_abc
 from src.logic.decode import contains_phrase, english, parse_decoded
-from src.logic.fit import card_fit_errors, story_fit_errors
+from src.logic.fit import abc_fit_errors, card_fit_errors, story_fit_errors
 
 # Section name -> lesson key it needs.
 SECTION_REQUIREMENTS = {
@@ -144,7 +144,7 @@ def validate_lesson(lesson: dict) -> list[str]:
             errors.append(f"vocab {i}: needs 'emoji', 'en' and 'de'")
 
     if "abc_list" in lesson.get("sections", []):
-        errors += validate_abc(worded)
+        errors += validate_abc(worded) + abc_fit_errors(worded)
     return errors
 
 
