@@ -1,7 +1,9 @@
 import copy
+import json
 
 import pytest
 
+import build
 from build import load_documents, load_vocab_store
 from src.logic.lesson import (SECTION_REQUIREMENTS, chunk, duplicate_errors, resolve_vocab, story_english, turn_labels,
                               validate_lesson)
@@ -182,7 +184,7 @@ def test_stories_decode_it_and_at_literally(doc_id):
     for t in tokens:
         by_en.setdefault(t.en.strip("“”!?.,").lower(), set()).add(t.de.strip("“”!?.,").lower())
     assert by_en.get("it", {"es"}) == {"es"}
-    assert by_en.get("at", {"an"}) == {"an"}
+    assert by_en.get("at", {"an"}) <= {"an", "in"}  # "in" only in "at the zoo" = im Zoo
 
 
 def _story(roles, chorus=None):
@@ -282,3 +284,143 @@ def test_a_page_size_below_one_is_refused():
     doc = _printable()
     doc["story"]["linesPerPage"] = 0
     assert validate_lesson(doc) != []
+
+
+def test_two_vocabulary_files_must_not_share_an_id(tmp_path):
+    """A copied word list with the same `id` silently replaced the first one."""
+    for name in ("ESSEN", "TIERE"):
+        (tmp_path / f"{name}.json").write_text(json.dumps({"id": "ESSEN", "items": []}), encoding="utf-8")
+    with pytest.raises(ValueError, match=r"ESSEN\.json.*TIERE\.json"):
+        load_vocab_store(tmp_path)
+
+
+@pytest.mark.parametrize("inhalt", [{"items": []}, {"id": "", "items": []}, {"id": 5, "items": []}])
+def test_main_reports_a_vocabulary_file_without_a_valid_id(inhalt, tmp_path, monkeypatch, capsys):
+    """A missing id crashed `python build.py` with a bare KeyError naming no file."""
+    (tmp_path / "KAPUTT.json").write_text(json.dumps(inhalt), encoding="utf-8")
+    echt = build.load_vocab_store
+    monkeypatch.setattr(build, "load_vocab_store", lambda: echt(tmp_path))
+    assert build.main(["--check"]) == 1
+    assert "FEHLER KAPUTT.json:" in capsys.readouterr().out
+
+
+def test_main_reports_two_vocabulary_files_with_the_same_id(tmp_path, monkeypatch, capsys):
+    for name in ("ESSEN", "TIERE"):
+        (tmp_path / f"{name}.json").write_text(json.dumps({"id": "ESSEN", "items": []}), encoding="utf-8")
+    echt = build.load_vocab_store
+    monkeypatch.setattr(build, "load_vocab_store", lambda: echt(tmp_path))
+    assert build.main(["--check"]) == 1
+    assert "FEHLER TIERE.json:" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("section", ["story", "abc_list"])
+def test_a_word_without_english_is_reported_instead_of_crashing(section):
+    """The collected message was lost in a KeyError from the ABC list and the story check."""
+    lesson = minimal_lesson()
+    del lesson["vocab"][0]["en"]
+    if section == "abc_list":
+        lesson["vocab"][0]["find"] = []
+        lesson["sections"].append("abc_list")
+    else:
+        lesson["vocab"][0]["find"] = ["plane"]  # not in the story: its message used the English word
+    assert "vocab 1: needs 'emoji', 'en' and 'de'" in validate_lesson(lesson)
+
+
+def test_story_title_is_checked_as_decoded_text():
+    """`--check` said OK and the rendering then stopped with a ValueError."""
+    lesson = minimal_lesson()
+    lesson["story"]["title"] = "A=Ein you="
+    assert any(e.startswith("story title:") for e in validate_lesson(lesson))
+
+
+def test_story_role_color_must_be_one_the_css_defines():
+    lesson = minimal_lesson()
+    lesson["story"]["roles"]["M"]["color"] = "pink"
+    errors = validate_lesson(lesson)
+    assert any("unknown color 'pink'" in e and "green" in e and "red" in e for e in errors)
+
+
+@pytest.mark.parametrize("file", ["../x", "a/b", "a.b", "a b", "ä"])
+def test_lesson_file_must_be_a_plain_name(file):
+    lesson = minimal_lesson()
+    lesson["file"] = file
+    assert any(e.startswith("file ") for e in validate_lesson(lesson))
+
+
+def test_duplicate_files_and_ids_ignore_case():
+    docs = [{"id": "A", "file": "Sheet"}, {"id": "a", "file": "sheet"}]
+    assert len(duplicate_errors(docs)) == 2
+
+
+@pytest.mark.parametrize("value", [True, 0, 41, 2.5, "9"])
+def test_lines_per_page_is_a_sensible_whole_number(value):
+    lesson = minimal_lesson()
+    lesson["story"]["linesPerPage"] = value
+    assert any("linesPerPage" in e for e in validate_lesson(lesson))
+
+
+def test_a_vocab_set_missing_a_key_is_not_reported_as_unknown():
+    store = {"X": {"id": "X", "color": "green", "items": [], "source": "s"}}
+    docs = load_documents(store, [{"id": "t", "vocab": "X"}])
+    assert "lacks 'label'" in docs[0]["_error"]
+    assert "unknown" not in docs[0]["_error"]
+    docs = load_documents({}, [{"id": "t", "vocab": "X"}])
+    assert "unknown vocab set" in docs[0]["_error"]
+
+
+def test_a_set_without_source_is_refused_unless_the_lesson_names_its_own_source():
+    store = {"X": {"id": "X", "label": "x", "color": "green", "items": []}, "A": STORE_FIXTURE["A"]}
+    with pytest.raises(ValueError, match="vocab set 'X' lacks 'source'"):
+        resolve_vocab({"vocab": "X"}, store)
+    with pytest.raises(ValueError, match="vocab set 'X' lacks 'source'"):
+        resolve_vocab({"vocab": ["A", "X"]}, store)  # the first set has one, the second does not
+    assert resolve_vocab({"vocab": "X", "source": "Mine"}, store)["source"] == "Mine"
+
+
+def test_a_vocab_entry_that_is_not_an_object_is_reported_with_its_number():
+    lesson = minimal_lesson()
+    lesson["vocab"] = [lesson["vocab"][0], "train"]
+    assert validate_lesson(lesson) == ["vocab 2: unresolved reference 'train'"]
+
+
+@pytest.mark.parametrize("text", ["", "   "])
+def test_a_story_line_without_text_is_reported(text):
+    lesson = minimal_lesson()
+    lesson["story"]["lines"].append({"role": "M", "text": text})
+    assert validate_lesson(lesson) == ["story line 2: empty text"]
+
+
+@pytest.mark.parametrize("inhalt", [b'{"id": "X", "items": [,}', b'{"id": "X", "items": ["\xff"]}'])
+def test_main_names_a_data_file_that_is_no_valid_json(inhalt, tmp_path, monkeypatch, capsys):
+    """A JSON syntax error ended `python build.py` in a bare JSONDecodeError traceback naming no file."""
+    (tmp_path / "KAPUTT.json").write_bytes(inhalt)
+    echt = build.load_vocab_store
+    monkeypatch.setattr(build, "load_vocab_store", lambda: echt(tmp_path))
+    assert build.main(["--check"]) == 1
+    assert "FEHLER KAPUTT.json:" in capsys.readouterr().out
+
+
+def test_main_names_a_broken_app_data_file(tmp_path, monkeypatch, capsys):
+    (tmp_path / "app").mkdir()
+    (tmp_path / "app" / "verben.json").write_text('{"verben": [,', encoding="utf-8")
+    monkeypatch.setattr(build, "DATA", tmp_path)
+    assert build.main(["--check"]) == 1
+    out = capsys.readouterr().out
+    assert "FEHLER verben.json:" in out and "Zeile 1" in out
+
+
+def test_main_names_a_story_and_a_conversation_of_the_same_name(tmp_path, monkeypatch, capsys):
+    """Regression: a plain ValueError ended `python build.py` in a traceback naming no file."""
+    for ordner in ("geschichten", "gespraeche"):
+        (tmp_path / ordner).mkdir()
+        (tmp_path / ordner / "gleich.json").write_text("{}", encoding="utf-8")
+    echt = build.load_geschichten
+    monkeypatch.setattr(build, "load_geschichten", lambda: echt(tmp_path))
+    assert build.main(["--check"]) == 1
+    out = capsys.readouterr().out
+    assert out.startswith("FEHLER ") and "gleich.json:" in out and "both named 'gleich'" in out
+
+
+def test_load_json_accepts_a_byte_order_mark(tmp_path):
+    (tmp_path / "START.json").write_bytes(b'\xef\xbb\xbf{"id": "START", "items": []}')
+    assert build.load_json(tmp_path / "START.json") == {"id": "START", "items": []}

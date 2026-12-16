@@ -14,6 +14,11 @@ Python-Generator prüft sie, schreibt die App-Daten und druckbare Blätter.
 
 ## Loslegen
 
+Mindestens: iPadOS 15.4 / Safari 15.4 (ältere Geräte zeigen nur eine leere Seite; der Bau prüft das, `app/tests/build/browser.test.ts`).
+Ein Beitrittscode, der gepackt ist (Kompression), lässt sich erst ab Safari 16.4 lesen; Bildschirm-wach-halten (Wake Lock) gibt es ab 16.4, davor fehlt nur es.
+
+Voraussetzungen: Node.js ab Version 22.18 (steht auch in `app/package.json`), für den Generator Python 3.
+
 ```bash
 npm --prefix app ci
 npm --prefix app run build      # app/dist/ (index.html + MP3)
@@ -24,7 +29,9 @@ Inhalte ändern:
 
 ```bash
 python build.py                 # prüfen und erzeugen
-python tools/vorlesen.py        # MP3 für neue Texte (Piper einrichten: siehe CLAUDE.md)
+# MP3 für neue Texte, mit dem Python aus dem Piper-venv (einrichten: siehe CLAUDE.md)
+.tmp/piper/venv/bin/python -I tools/vorlesen.py                # Linux
+# .tmp\piper\venv\Scripts\python.exe -I tools\vorlesen.py      # Windows (PowerShell)
 npm --prefix app test
 ```
 
@@ -34,7 +41,7 @@ npm --prefix app test
 python -m pip install -r requirements-dev.txt && python -m pytest
 npm --prefix app run lint
 npm --prefix app test
-npm --prefix app run pruefen    # Browserprüfung, einmalig: npx --prefix app playwright install chromium webkit
+npm --prefix app run pruefen    # Browserprüfung, einmalig: npx --prefix app playwright install chromium webkit (auf frischem Linux mit `--with-deps`)
 ```
 
 Handtests für Menschen: [`manual_tests/`](manual_tests/README.md).
@@ -57,5 +64,5 @@ product, a commercial license is available. Contact: tobias.a.w.heinrich@gmail.c
 See [LICENSE](LICENSE) for the full AGPLv3 text.
 See [LICENSE_COMMERCIAL.md](LICENSE_COMMERCIAL.md) for commercial licensing terms.
 
-Third-party parts of the built app: React and React DOM (MIT), qrcode-generator (MIT), jsQR (Apache-2.0).
+Third-party parts of the built app: React, React DOM and scheduler (MIT), qrcode-generator (MIT), jsQR (Apache-2.0).
 Voice: Piper with the voice `en_GB-cori-high` (public domain).

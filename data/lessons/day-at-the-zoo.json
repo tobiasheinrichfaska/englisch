@@ -18,7 +18,7 @@
     "subtitle": "Schreib zu jedem Buchstaben ein englisches Wort, das dir einfällt. Ein Buchstabe bleibt leer? Kein Problem – weiter zum nächsten."
   },
   "story": {
-    "title": "A=Ein Day=Tag at=an the=dem Zoo=Zoo",
+    "title": "A=Ein Day=Tag at=in the=dem Zoo=Zoo",
     "plainTitle": "A Day at the Zoo",
     "subtitle": "Lesetext · mit Mia und Tom · Die blaue Zeile ist die Wort-für-Wort-Übersetzung.",
     "linesPerPage": 9,
@@ -138,7 +138,7 @@
       },
       {
         "role": "A",
-        "text": "Yes!=Ja! A=Ein very=sehr good=guter day=Tag at=an the=dem zoo!=Zoo!"
+        "text": "Yes!=Ja! A=Ein very=sehr good=guter day=Tag at=in the=dem zoo!=Zoo!"
       }
     ]
   }

@@ -1,20 +1,32 @@
-import { useEffect, useRef, useState } from 'react';
-import { ausBase64url, ausFragment, base64url, einladungsLink, gleicheId } from '../../logic/netz/einladung';
+import { Ansage } from '../Ansage';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { fragmentAbraeumen } from '../../logic/navigation/zurueckSeite';
+import { ausBase64url,ausFragment, base64url, einladungsLink, gleicheId } from '../../logic/netz/einladung';
 import { platzCodeLesen } from '../../logic/netz/identitaet';
+import { KEINE_ANTWORT, einmalLesen, nachFehlschlag, nurAktuell } from '../../logic/netz/beitritt';
+import { kameraHinweis } from '../../logic/netz/kamera-hinweis';
 import { qrBild } from '../../logic/netz/qr';
 import { eigeneIdentitaet } from '../../io/identitaet';
 import { kameraFehler, kameraFreigabe, scannerStarten } from '../../io/kamera';
-import { einladungHoeren, einladungsSender, mikrofonFehler, type Sender, type Ton } from '../../io/ton';
+import { MIKROFON_WEG, einladungHoeren, einladungsSender, mikrofonFehler, type Sender, type Ton } from '../../io/ton';
 import { MAX_BYTES } from '../../logic/ton/modem';
 import { anbieten, antworten, beschreibungLesen, beschreibungPacken, neueId, type Kanal } from '../../io/netz';
 import type { AppDaten } from '../../logic/uebungen/typen';
 import { ausgewaehlt } from '../../logic/stunde/stunde';
-import { phaseNach } from '../../logic/stunde/anzeige';
+import { beitrittBesteht, phaseNach } from '../../logic/stunde/anzeige';
 import { AmGeraet, GeraeteUndKinder } from '../stunde/GeraeteUndKinder';
 import { UebungFuerAlle } from '../stunde/UebungFuerAlle';
 import { useStunde, type Verbunden } from '../stunde/stunde';
+import { langeWeg } from '../../logic/stunde/wiederzeiten';
 import { useWiederaufnahme } from '../stunde/wiederaufnahme';
-import { FARBE, hauptknopf, knopf } from '../uebungen/stil';
+import { unterRand } from '../../logic/stunde/passung';
+import { FARBE, hauptknopf, klein, knopf, ZIEL } from '../uebungen/stil';
+import { abstandErreicht } from '../../logic/meldungen/meldungen';
+import { hoerbar } from '../../logic/meldungen/wiederholung';
+import { ohneTastenwiederholung, useSchrittSperre } from '../uebungen/entprellen';
+
+/** The line of a „details“ opener: a 44 px tap target (24 px line + 2 × 10 px). */
+const summe = (extra: CSSProperties): CSSProperties => ({ cursor: 'pointer', lineHeight: '24px', padding: '10px 0', ...extra });
 
 /** A code that just failed is not read again from the camera this soon (it would fail again every frame). */
 const NICHT_NOCHMAL_MS = 5000;
@@ -40,14 +52,37 @@ function QrAnzeige({ text, beschriftung, breite = 520 }: { text: string; beschri
   );
 }
 
-function Textfeld({ wert, testid }: { wert: string; testid: string }) {
+/**
+ * A live region that is mounted before its text arrives (a region inserted together with its text is often not
+ * announced by screen readers); empty it takes no room (`Ansage`).
+ */
+export function StatusZeile({ text, style }: { text: string; style?: CSSProperties }) {
+  return <Ansage style={{ margin: 0, fontSize: 16, color: FARBE.leise, ...style }}>{text}</Ansage>;
+}
+
+export function Textfeld({ wert, testid, name }: { wert: string; testid: string; name: string }) {
+  const [rueckmeldung, setRueckmeldungText] = useState('');
+  const [rueckmeldungNr, setRueckmeldungNr] = useState(0);
+  const setRueckmeldung = (neu: string) => {
+    setRueckmeldungText(neu);
+    setRueckmeldungNr((n) => n + 1);
+  };
+  const kopieren = () => {
+    const zwischenablage = navigator.clipboard;
+    if (!zwischenablage) return setRueckmeldung('Kopieren geht hier nicht – den Text markieren und selbst kopieren.');
+    zwischenablage.writeText(wert).then(
+      () => setRueckmeldung('Kopiert.'),
+      () => setRueckmeldung('Kopieren hat nicht geklappt – den Text markieren und selbst kopieren.'),
+    );
+  };
   return (
     <details>
-      <summary style={{ cursor: 'pointer', color: FARBE.leise }}>Code als Text</summary>
-      <textarea readOnly value={wert} data-testid={testid} rows={3} style={{ width: '100%', fontSize: 12 }} />
-      <button type="button" style={{ ...knopf, padding: '6px 12px', fontSize: 15 }} onClick={() => void navigator.clipboard?.writeText(wert).catch(() => undefined)}>
+      <summary style={summe({ color: FARBE.leise })}>Code als Text</summary>
+      <textarea readOnly value={wert} data-testid={testid} aria-label={name} rows={3} style={{ width: '100%', fontSize: 16, boxSizing: 'border-box' }} />
+      <button type="button" style={{ ...klein, fontSize: 15 }} onClick={kopieren}>
         Kopieren
       </button>
+      <StatusZeile text={rueckmeldung === '' ? '' : hoerbar(rueckmeldung, rueckmeldungNr)} />
     </details>
   );
 }
@@ -103,10 +138,11 @@ function KameraScan({
 function Verbindung({ v, onEntfernen, wiederLink }: { v: Verbunden; onEntfernen?: (() => void) | undefined; wiederLink?: string | undefined }) {
   const { ping } = useStunde();
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 12 }}>
-      <p role="status" style={{ margin: 0, fontSize: 22, color: v.getrennt ? FARBE.fehler : FARBE.gruen, fontWeight: 700 }}>
+    <div onKeyDownCapture={ohneTastenwiederholung} style={{ display: 'flex', flexDirection: 'column', gap: 8, border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 12 }}>
+      {/* The card arrives with its first text: Ansage shows it only once the region is in the page. */}
+      <Ansage style={{ margin: 0, fontSize: 22, color: v.getrennt ? FARBE.fehler : FARBE.gruen, fontWeight: 700 }}>
         {v.getrennt ? `Verbindung zu ${v.name} beendet` : `Verbunden mit ${v.name} ✓ (${v.weg})`}
-      </p>
+      </Ansage>
       {v.getrennt && onEntfernen && wiederLink && (
         <>
           <p style={{ margin: 0, fontSize: 17 }}>
@@ -114,7 +150,7 @@ function Verbindung({ v, onEntfernen, wiederLink }: { v: Verbunden; onEntfernen?
             muss keine Antwort zeigen, die Kinder sitzen weiter dort. Kommt es von selbst zurück, verschwindet der Code.
           </p>
           <QrAnzeige text={wiederLink} beschriftung={`${v.name} wieder aufnehmen`} breite={300} />
-          <Textfeld wert={wiederLink} testid={`wieder-link-${v.id}`} />
+          <Textfeld wert={wiederLink} testid={`wieder-link-${v.id}`} name={`Link zum Wiederaufnehmen von ${v.name} als Text`} />
         </>
       )}
       {v.getrennt && onEntfernen && (
@@ -124,14 +160,14 @@ function Verbindung({ v, onEntfernen, wiederLink }: { v: Verbunden; onEntfernen?
               Die Kinder bleiben an {v.name}: tritt es wieder bei (dieselbe Einladung wie für ein neues iPad), hat es seinen alten Platz.
             </p>
           )}
-          <button type="button" style={{ ...knopf, alignSelf: 'flex-start', padding: '8px 14px', fontSize: 17 }} onClick={onEntfernen}>
+          <button type="button" data-fokus-nie="" style={{ ...klein, alignSelf: 'flex-start' }} onClick={onEntfernen}>
             {v.name} entfernen
           </button>
         </>
       )}
       <button
         type="button"
-        style={{ ...hauptknopf, alignSelf: 'flex-start', padding: '8px 14px', fontSize: 17 }}
+        style={{ ...klein, background: FARBE.gruen, color: '#fff', alignSelf: 'flex-start' }}
         disabled={v.getrennt}
         onClick={() => ping(v.id)}
       >
@@ -167,17 +203,36 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
   const [hinweis, setHinweis] = useState<string>();
   const [eingabe, setEingabe] = useState('');
   const [verbindet, setVerbindet] = useState(false);
+  const [entfernt, setEntfernt] = useState('');
+  // Double-tap guard (the app's stamp, ui/uebungen/entprellen.ts) of the removals and the end of the lesson on this page:
+  // „… entfernen“ here, ✕ in „Geräte und Kinder“, „Ja, Stunde beenden“.
+  const schrittFrei = useSchrittSperre();
   const aktuell = useRef<Einladung | undefined>(undefined);
   const gelesen = useRef(new Set<string>());
   const [beendenFragen, setBeendenFragen] = useState(false);
+  // The question is new elements: focus goes to the safe „Nein“ when it opens, and back to the opener when „Nein“ closes it.
+  const beendenNein = useRef<HTMLButtonElement>(null);
+  const beendenKnopf = useRef<HTMLButtonElement>(null);
+  const nachNein = useRef(false);
+  useEffect(() => {
+    if (beendenFragen) beendenNein.current?.focus({ preventScroll: true });
+    else if (nachNein.current) {
+      nachNein.current = false;
+      beendenKnopf.current?.focus({ preventScroll: true });
+    }
+  }, [beendenFragen]);
   const [abgewaehlt, setAbgewaehlt] = useState<ReadonlySet<string>>(new Set());
   const stand = stunde.sitzung?.rolle === 'gastgeber' ? stunde.sitzung.stand : undefined;
 
   /** The page was left: an invitation still being made is closed again, none is started. */
   const weg = useRef(false);
-  const neueEinladung = async () => {
+  const [einladungFehlt, setEinladungFehlt] = useState(false);
+  /** `hinweisBehalten`: after a failed answer the reason stays next to the fresh invitation. */
+  const neueEinladung = async (hinweisBehalten = false) => {
     if (weg.current) return;
     setEinladung(undefined);
+    setEinladungFehlt(false);
+    if (!hinweisBehalten) setHinweis(undefined);
     try {
       const angebot = await anbieten();
       const id = neueId();
@@ -190,16 +245,18 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
       setEinladung(aktuell.current);
     } catch (e) {
       setHinweis(meldung(e));
+      setEinladungFehlt(true);
     }
   };
   const gestartet = useRef(false);
   const kameraEntschieden = (an: boolean, fehler?: string) => {
     setKamera(an ? 'an' : 'aus');
-    if (fehler) setHinweis(`${fehler} Die Antwort des iPads kann dann als Text eingefügt werden.`);
+    const { hinweis: grund, hinweisBehalten } = kameraHinweis(fehler);
+    if (grund) setHinweis(grund);
     if (!gestartet.current) {
       gestartet.current = true;
       stunde.eroeffnen();
-      void neueEinladung();
+      void neueEinladung(hinweisBehalten); // else it clears the reason set just above
       // The rejoin codes too: made now, with the camera on, they name this device's real address.
       wieder.bereitstellen(an);
     }
@@ -245,28 +302,59 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
     };
   }, []);
 
-  const antwortEinlesen = async (text: string) => {
+  /** False when the text could not be looked at (no open invitation): the camera may read it again. */
+  // The open invitation holds the addresses of the moment it was made: after a long sleep or a WLAN switch
+  // (like the rejoin places, wiederaufnahme.ts) it is made anew — unless an answer is being read just now.
+  useEffect(() => {
+    let verstecktSeit: number | undefined;
+    const neu = () => {
+      if (!aktuell.current || !gestartet.current) return;
+      aktuell.current.abbrechen();
+      aktuell.current = undefined;
+      void neueEinladung();
+    };
+    const sichtbar = () => {
+      if (document.visibilityState === 'hidden') {
+        verstecktSeit ??= Date.now();
+        return;
+      }
+      if (langeWeg(verstecktSeit, Date.now())) neu();
+      verstecktSeit = undefined;
+    };
+    document.addEventListener('visibilitychange', sichtbar);
+    window.addEventListener('online', neu);
+    return () => {
+      document.removeEventListener('visibilitychange', sichtbar);
+      window.removeEventListener('online', neu);
+    };
+  }, []);
+
+  const antwortEinlesen = async (text: string): Promise<boolean> => {
     const e = aktuell.current;
-    if (!e || verbindet) return;
+    if (!e || verbindet) return false;
     const bytes = ausBase64url(text.trim());
     const n = bytes ? await beschreibungLesen(bytes) : undefined;
     if (!n || n.art !== 'antwort' || !gleicheId(n.id, e.id)) {
-      setHinweis('Das ist keine Antwort auf diese Einladung.');
-      return;
+      setHinweis(KEINE_ANTWORT);
+      return true;
     }
     aktuell.current = undefined;
+    setEinladung(undefined); // used up: neither shown nor played any more
     setVerbindet(true);
     setHinweis(undefined);
+    let gescheitert = false;
     try {
       const kanal = await e.verbinden(n.sdp);
       stunde.aufnehmen(kanal);
       setEingabe('');
     } catch (err) {
-      setHinweis(meldung(err));
+      gescheitert = true;
+      setHinweis(nachFehlschlag(meldung(err)));
     } finally {
       setVerbindet(false);
-      void neueEinladung(); // the next iPad gets a fresh invitation at once
+      void neueEinladung(gescheitert); // the next iPad gets a fresh invitation at once
     }
+    return true;
   };
 
   return (
@@ -281,7 +369,7 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
         </li>
       </ol>
       <details>
-        <summary style={{ cursor: 'pointer', fontSize: 18 }}>Damit die Verbindung hält</summary>
+        <summary style={summe({ fontSize: 18 })}>Damit die Verbindung hält</summary>
         <ul style={{ margin: '8px 0 0', paddingLeft: 22, fontSize: 16, lineHeight: 1.5 }}>
           <li>
             iPads: „Automatische Sperre“ für die Stunde auf „Nie“ (Einstellungen › Anzeige &amp; Helligkeit); die App nicht verlassen – am
@@ -292,39 +380,34 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
           <li>Alle Geräte im selben WLAN lassen; ein Wechsel des WLANs trennt.</li>
         </ul>
       </details>
-      {kamera === 'startet' && (
-        <p role="status" style={{ margin: 0, fontSize: 18 }}>
-          Kamera wird gestartet – bitte erlauben …
-        </p>
-      )}
-      {verbindet && (
-        <p role="status" style={{ margin: 0, fontSize: 18 }}>
-          Verbinde …
-        </p>
-      )}
+      <Ansage style={{ margin: 0, fontSize: 18 }}>{kamera === 'startet' ? 'Kamera wird gestartet – bitte erlauben …' : null}</Ansage>
+      <Ansage style={{ margin: 0, fontSize: 18 }}>{verbindet ? 'Verbinde …' : null}</Ansage>
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'flex-start' }}>
         <div style={{ flex: '1 1 300px', display: 'flex', flexDirection: 'column', gap: 8 }}>
           {einladung ? (
             <>
               <QrAnzeige text={einladung.link} beschriftung="Einladung" breite={420} />
               <span style={{ color: FARBE.leise }}>Einladung für das {stunde.naechste}. iPad</span>
-              <Textfeld wert={einladung.link} testid="einladung-link" />
-              <button type="button" style={{ ...knopf, alignSelf: 'flex-start' }} aria-pressed={tonAn} onClick={tonSchalten}>
+              <Textfeld wert={einladung.link} testid="einladung-link" name="Einladungslink als Text" />
+              <button type="button" style={{ ...knopf, alignSelf: 'flex-start' }} onClick={tonSchalten}>
                 {tonAn ? '🔇 Ton aus' : '🔊 Einladung als Ton senden'}
               </button>
-              {tonAn && !zuLang && (
-                <p role="status" style={{ margin: 0, fontSize: 16, color: FARBE.leise }}>
-                  Der Ton läuft in Schleife. Auf dem iPad „Beitreten“ › „Mit dem Mikrofon hören“. Laut genug stellen.
-                </p>
-              )}
-              {tonAn && zuLang && (
-                <p role="alert" style={{ margin: 0, fontSize: 16, color: FARBE.fehler }}>
-                  Diese Einladung ist für den Ton zu lang – bitte den Code scannen.
-                </p>
-              )}
+              <Ansage style={{ margin: 0, fontSize: 16, color: FARBE.leise }}>
+                {tonAn && !zuLang ? 'Der Ton läuft in Schleife. Auf dem iPad „Beitreten“ › „Mit dem Mikrofon hören“. Laut genug stellen.' : null}
+              </Ansage>
+              <Ansage rolle="alert" style={{ margin: 0, fontSize: 16, color: FARBE.fehler }}>
+                {tonAn && zuLang ? 'Diese Einladung ist für den Ton zu lang – bitte den Code scannen.' : null}
+              </Ansage>
             </>
           ) : (
-            kamera !== 'startet' && <p style={{ margin: 0 }}>Einladung wird vorbereitet …</p>
+            kamera !== 'startet' &&
+            (einladungFehlt ? (
+              <button type="button" style={knopf} onClick={() => void neueEinladung()}>
+                Noch einmal
+              </button>
+            ) : (
+              <p style={{ margin: 0 }}>Einladung wird vorbereitet …</p>
+            ))
           )}
         </div>
         {kamera !== 'aus' && (
@@ -333,37 +416,37 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
               breite={360}
               onBereit={() => kameraEntschieden(true)}
               onFehler={(text) => kameraEntschieden(false, text)}
-              onText={(text) => {
-                if (gelesen.current.has(text)) return;
-                gelesen.current.add(text);
-                void antwortEinlesen(text);
-              }}
+              onText={(text) => void einmalLesen(gelesen.current, text, antwortEinlesen)}
             />
             <span style={{ color: FARBE.leise }}>Hier die Antwort des iPads vor die Kamera halten.</span>
           </div>
         )}
       </div>
       <details open={kamera === 'aus'}>
-        <summary style={{ cursor: 'pointer', fontSize: 18 }}>Antwort als Text einfügen</summary>
+        <summary style={summe({ fontSize: 18 })}>Antwort als Text einfügen</summary>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
-          <textarea value={eingabe} onChange={(e) => setEingabe(e.target.value)} rows={2} data-testid="antwort-eingabe" aria-label="Antwort des iPads" />
+          <textarea value={eingabe} onChange={(e) => setEingabe(e.target.value)} rows={2} data-testid="antwort-eingabe" aria-label="Antwort des iPads" style={{ fontSize: 16, minHeight: ZIEL }} />
           <button type="button" style={{ ...hauptknopf, alignSelf: 'flex-start' }} onClick={() => void antwortEinlesen(eingabe)}>
             Verbinden
           </button>
         </div>
       </details>
-      {hinweis && (
-        <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
-          {hinweis}
-        </p>
-      )}
+      <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
+        {hinweis}
+      </Ansage>
+      <StatusZeile text={entfernt} style={{ fontSize: 18 }} />
       {stunde.verbunden.map((v) => {
         const code = v.getrennt ? wieder.codes.get(v.id) : undefined;
         return (
           <Verbindung
             key={v.id}
             v={v}
-            onEntfernen={() => stunde.geraetEntfernen(v.id)}
+            onEntfernen={() => {
+              // The next card's „… entfernen“ moves under the finger: a double tap removed two iPads.
+              if (!schrittFrei(true)) return;
+              stunde.geraetEntfernen(v.id);
+              setEntfernt(`${v.name} entfernt.`);
+            }}
             wiederLink={code && einladungsLink(window.location.href, code)}
           />
         );
@@ -373,16 +456,17 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', borderTop: `2px solid ${FARBE.rand}`, paddingTop: 14 }}>
         {beendenFragen ? (
           <>
-            <span style={{ fontSize: 18 }}>Die Stunde auf allen Geräten beenden? Kinder und Plätze werden vergessen.</span>
-            <button type="button" style={knopf} onClick={() => { aktuell.current?.abbrechen(); aktuell.current = undefined; stunde.stundeBeenden(); onBeendet(); }}>
+            <span role="alert" style={{ fontSize: 18 }}>Die Stunde auf allen Geräten beenden? Kinder und Plätze werden vergessen.</span>
+            {/* Can sit where „Stunde beenden“ was: the second tap of a double tap on that one must not end the lesson. */}
+            <button type="button" data-fokus-nie="" style={knopf} onClick={() => { if (!schrittFrei(true)) return; aktuell.current?.abbrechen(); aktuell.current = undefined; stunde.stundeBeenden(); onBeendet(); }}>
               Ja, Stunde beenden
             </button>
-            <button type="button" style={knopf} onClick={() => setBeendenFragen(false)}>
+            <button ref={beendenNein} type="button" style={knopf} onClick={() => { nachNein.current = true; setBeendenFragen(false); }}>
               Nein
             </button>
           </>
         ) : (
-          <button type="button" style={knopf} onClick={() => setBeendenFragen(true)}>
+          <button ref={beendenKnopf} type="button" data-fokus-nie="" style={knopf} onClick={() => { schrittFrei(false); setBeendenFragen(true); }}>
             Stunde beenden
           </button>
         )}
@@ -399,26 +483,34 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
  * until the host has read it. A rejoin code („iPad 2 wieder aufnehmen“) needs neither the camera
  * nor an answer: the iPad takes the place the host keeps for it, at once.
  */
-function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
+function Beitreten({ eingeladen, scannen }: { eingeladen?: Uint8Array | undefined; scannen?: boolean | undefined }) {
   const stunde = useStunde();
   const wieder = useWiederaufnahme();
-  const schonDabei = stunde.verbunden.length > 0;
+  const schonDabei = stunde.verbunden.length > 0 && beitrittBesteht(stunde.verbunden, stunde.ausweis);
   // The page came with a rejoin code — used once: back on this page later (the lesson went on) it is spent.
   const wiederCode = !schonDabei && eingeladen && platzCodeLesen(eingeladen) ? eingeladen : undefined;
+  // „Code scannen“ of „Wieder in die Stunde?“: the camera at once, also when the connection ended without a reload
+  // (its entries are kept as `getrennt`, which else shows „Wieder beitreten“ — a second tap for the same thing).
+  const sofortScannen = !!scannen && !stunde.sitzung && !eingeladen;
   const [phase, setPhase] = useState<'bereit' | 'scannen' | 'hoeren' | 'warten' | 'wieder' | 'antwort' | 'verbunden' | 'fehler'>(
-    schonDabei ? 'verbunden' : wiederCode ? 'wieder' : eingeladen ? 'bereit' : 'scannen',
+    sofortScannen ? 'scannen' : schonDabei ? 'verbunden' : wiederCode ? 'wieder' : eingeladen ? 'bereit' : 'scannen',
   );
   const [code, setCode] = useState('');
   const [fehler, setFehler] = useState<string>();
   const [ohneKamera, setOhneKamera] = useState(false);
-  const laeuft = useRef(schonDabei);
-  const fehlgeschlagen = useRef<{ text: string; bis: number }>(undefined);
+  const laeuft = useRef(schonDabei && !sofortScannen);
+  const fehlgeschlagen = useRef<{ text: string; von: number }>(undefined);
+  /** The running attempt's number and how to give its connection up („Noch einmal scannen“). */
+  const versuch = useRef(0);
+  /** The camera hold of an answer still being made, so leaving the page can release it. */
+  const freigabeHalten = useRef<{ stop(): void }>(undefined);
+  const aufgeben = useRef<() => void>(undefined);
 
   /** A rejoin code, scanned or from the link: back into the old place — true when it worked. */
   const wiederAnnehmen = async (bytes: Uint8Array, inDerApp: boolean): Promise<boolean> => {
     try {
       await wieder.mitCode(bytes);
-      if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      fragmentAbraeumen(window);
       setFehler(undefined);
       setPhase('verbunden');
       return true;
@@ -444,8 +536,15 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
    */
   const annehmen = async (bytes: Uint8Array, freigeben: () => Promise<{ stop(): void }> = kameraFreigabe): Promise<boolean> => {
     let freigabe: { stop(): void } | undefined;
+    const nr = (versuch.current += 1);
     try {
       freigabe = await freigeben();
+      freigabeHalten.current = freigabe;
+      if (nr !== versuch.current) {
+        // The page was left while the camera was being asked for.
+        freigabe.stop();
+        return true;
+      }
       setOhneKamera(false);
     } catch {
       setOhneKamera(true); // the answer still goes out — it works where the WLAN resolves *.local names
@@ -462,12 +561,20 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
       // With this iPad's identity in the answer the host can let it back in later without any code from it.
       const a = await antworten(n.sdp, await eigeneIdentitaet());
       freigabe?.stop(); // the address is in the answer now
+      if (nr !== versuch.current) {
+        a.abbrechen(); // the page was left meanwhile
+        return true;
+      }
       setCode(base64url(await beschreibungPacken('antwort', n.id, a.sdp)));
       setFehler(undefined);
+      aufgeben.current = a.abbrechen;
       setPhase('antwort');
-      stunde.beitreten(await a.verbunden());
+      const kanal = await nurAktuell(() => nr === versuch.current, a.verbunden());
+      if (!kanal) return true;
+      stunde.beitreten(kanal);
+      aufgeben.current = undefined; // joined: leaving the page must not close the live connection
       // The invitation is used up: a reload must ask „Wieder in die Stunde?“, not answer it again.
-      if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      fragmentAbraeumen(window);
       setPhase('verbunden');
     } catch (e) {
       freigabe?.stop();
@@ -497,6 +604,10 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
     () => () => {
       hoerNr.current += 1;
       horchen.current?.stop();
+      // A pending answer must not join this iPad later, unseen, nor keep a connection or the camera alive.
+      versuch.current += 1;
+      aufgeben.current?.();
+      freigabeHalten.current?.stop();
     },
     [],
   );
@@ -513,6 +624,14 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
     setFehler(undefined);
     setGehoert({ teile: 0, gesamt: 0, laut: 0 });
     setPhase('hoeren');
+    const mikrofonWeg = () => {
+      // Once the invitation is heard, a microphone that goes no longer matters.
+      if (nr !== hoerNr.current || fertig) return;
+      mikrofonAus();
+      laeuft.current = false;
+      setFehler(MIKROFON_WEG);
+      setPhase('fehler');
+    };
     einladungHoeren((stand, laut) => {
       if (nr !== hoerNr.current || fertig) return;
       setGehoert({ teile: stand.teile, gesamt: stand.gesamt, laut });
@@ -523,7 +642,7 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
         setOhneKamera(false);
         return { stop: mikrofonAus };
       });
-    }).then(
+    }, mikrofonWeg).then(
       (t) => {
         if (nr !== hoerNr.current) t.stop();
         else horchen.current = t;
@@ -536,11 +655,25 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
       },
     );
   };
+  // A still pending answer is dropped once the iPad is in the lesson (rejoin worked): it must not join a second time.
+  const inStunde = stunde.sitzung?.rolle === 'geraet';
+  useEffect(() => {
+    if (!inStunde) return;
+    versuch.current += 1;
+    aufgeben.current?.();
+    aufgeben.current = undefined;
+  }, [inStunde]);
   // Back by itself (a retry, a way back) while the camera was on: the camera view goes (adjusted while rendering).
-  if (phaseNach(phase, stunde.sitzung?.rolle === 'geraet') !== phase) {
+  if (phaseNach(phase, inStunde) !== phase) {
     setPhase('verbunden');
     setFehler(undefined);
   }
+  // The lesson ended (or this iPad was sent away) and no place is kept: nothing to rejoin, so a fresh join page.
+  const frisch = phase === 'verbunden' && !stunde.sitzung && stunde.verbunden.length > 0 && !schonDabei;
+  if (frisch) setPhase('scannen');
+  useEffect(() => {
+    if (frisch) laeuft.current = false;
+  }, [frisch]);
   const name = stunde.sitzung?.rolle === 'geraet' ? stunde.sitzung.name : undefined;
   // Joined before, now out of the lesson (connection ended): scan again — the host gives the old place back.
   const getrennt = phase === 'verbunden' && !stunde.sitzung;
@@ -548,6 +681,12 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
     laeuft.current = false;
     setFehler(undefined);
     setPhase('scannen');
+  };
+  // The host never read the answer, or could not use it: give this one up and scan the new invitation.
+  const nochmalScannen = () => {
+    versuch.current += 1;
+    aufgeben.current?.();
+    nochmal();
   };
 
   return (
@@ -558,6 +697,11 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
           wieder hier.
         </p>
       )}
+      <Ansage style={{ margin: 0, fontSize: 20 }}>
+        {/* Why the last lesson let this iPad go („… beendet“, „entfernt“, „voll“): news only (`meldungFrisch`), as at
+            the wheel — beside a later invitation it is no word of that one (R71-T1). */}
+        {['bereit', 'scannen', 'fehler'].includes(phase) && !schonDabei && stunde.meldungFrisch && stunde.meldung ? stunde.meldung : null}
+      </Ansage>
       {phase === 'bereit' && (
         <>
           <p style={{ margin: 0, fontSize: 20 }}>Das Lehrergerät lädt dieses iPad in die Stunde ein.</p>
@@ -576,19 +720,19 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
             onText={(text) => {
               const bytes = ausFragment(text);
               const zuletzt = fehlgeschlagen.current;
-              if (!bytes || laeuft.current || (zuletzt?.text === text && Date.now() < zuletzt.bis)) return;
+              if (!bytes || laeuft.current || (zuletzt?.text === text && !abstandErreicht(zuletzt.von, Date.now(), NICHT_NOCHMAL_MS))) return;
               laeuft.current = true;
               if (platzCodeLesen(bytes)) {
                 setPhase('wieder');
                 void wiederAnnehmen(bytes, true).then((ok) => {
-                  if (!ok) fehlgeschlagen.current = { text, bis: Date.now() + NICHT_NOCHMAL_MS };
+                  if (!ok) fehlgeschlagen.current = { text, von: Date.now() };
                 });
                 return;
               }
               setPhase('warten');
               // A code that is no invitation would else be read again at once, round and round.
               void annehmen(bytes).then((ok) => {
-                if (!ok) fehlgeschlagen.current = { text, bis: Date.now() + NICHT_NOCHMAL_MS };
+                if (!ok) fehlgeschlagen.current = { text, von: Date.now() };
               });
             }}
             onFehler={(text) => {
@@ -625,21 +769,15 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
           </button>
         </>
       )}
-      {phase === 'warten' && (
-        <p role="status" style={{ fontSize: 20 }}>
-          Antwort wird vorbereitet …
-        </p>
-      )}
-      {phase === 'wieder' && (
-        <p role="status" style={{ fontSize: 20 }}>
-          Verbinde wieder mit dem Lehrergerät …
-        </p>
-      )}
+      {/* `margin` stays the paragraph's own (1em) while there is text, as before. */}
+      <Ansage style={{ fontSize: 20 }}>
+        {phase === 'warten' ? 'Antwort wird vorbereitet …' : phase === 'wieder' ? 'Verbinde wieder mit dem Lehrergerät …' : null}
+      </Ansage>
       {phase === 'antwort' && (
         <>
           <p style={{ margin: 0, fontSize: 20 }}>Diesen Code vor die Kamera des Lehrergeräts halten:</p>
           <QrAnzeige text={code} beschriftung="Antwort" />
-          <Textfeld wert={code} testid="antwort-text" />
+          <Textfeld wert={code} testid="antwort-text" name="Antwortcode als Text" />
           {ohneKamera && (
             <p data-testid="ohne-kamera" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
               Ohne Kamera findet das iPad das Lehrergerät im WLAN vielleicht nicht. Klappt es nicht: die Kamera für diese Seite
@@ -649,20 +787,17 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
           <p role="status" style={{ margin: 0, color: FARBE.leise }}>
             Warte, bis das Lehrergerät die Antwort gelesen hat …
           </p>
+          <button type="button" style={{ ...knopf, alignSelf: 'flex-start' }} onClick={nochmalScannen}>
+            Noch einmal scannen
+          </button>
         </>
       )}
-      {getrennt && wieder.verbindet && (
-        <p role="status" style={{ margin: 0, fontSize: 20 }}>
-          Verbinde wieder mit dem Lehrergerät …
-        </p>
-      )}
+      <Ansage style={{ margin: 0, fontSize: 20 }}>{getrennt && wieder.verbindet ? 'Verbinde wieder mit dem Lehrergerät …' : null}</Ansage>
       {getrennt && !wieder.verbindet && (
         <>
-          {stunde.meldung && (
-            <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 20 }}>
-              {stunde.meldung} {wieder.hinweis}
-            </p>
-          )}
+          <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 20 }}>
+            {stunde.meldung ? `${stunde.meldung} ${wieder.hinweis ?? ''}` : null}
+          </Ansage>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             <button type="button" style={hauptknopf} onClick={nochmal}>
               Wieder beitreten
@@ -688,11 +823,9 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
           {name && <AmGeraet />}
         </>
       )}
-      {fehler && (
-        <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 20 }}>
-          {fehler}
-        </p>
-      )}
+      <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 20 }}>
+        {fehler}
+      </Ansage>
       {phase === 'fehler' && (
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
           <button type="button" style={knopf} onClick={nochmal}>
@@ -715,19 +848,29 @@ function Beitreten({ eingeladen }: { eingeladen?: Uint8Array | undefined }) {
 export function NetzSeite({
   daten,
   eingeladen,
+  scannen,
   onZurueck,
   onMeldungen,
   onGestartet,
 }: {
   daten: AppDaten;
   eingeladen?: Uint8Array | undefined;
+  /** Opened by „Code scannen“ of „Wieder in die Stunde?“: an iPad out of its lesson starts with the camera. */
+  scannen?: boolean | undefined;
   onZurueck: () => void;
   /** The host started a task from here: its view takes over, also when this page was opened from another task. */
   onGestartet?: () => void;
   /** „Gemeldete Aussprachen“ (Klingt falsch?) of this device — on the teacher's device also the iPads'. */
   onMeldungen?: () => void;
 }) {
-  const { sitzung, ausweis } = useStunde();
+  const { sitzung, ausweis, meldung, meldungFrisch, stundeBeenden } = useStunde();
+  // The page's own page changes ask the step guard: „← Zurück zum Rad“ sits where „← Zurück“ of the reports does, so a
+  // double tap there went back two pages. (The wheel's „Per QR aufnehmen“ and „iPad aufnehmen“ do not stamp: the
+  // buttons under them here only choose a role or open a list; the removals lie far below and ask the guard.)
+  const schrittFrei = useSchrittSperre();
+  const zuRolle = (neu: 'gastgeber' | 'beitreten') => {
+    if (schrittFrei(true)) setRolle(neu);
+  };
   // Back on the page during a lesson: straight to its view, never a second lesson; an iPad with an old
   // place in a lesson straight to joining.
   const [rolle, setRolle] = useState<'wahl' | 'gastgeber' | 'beitreten'>(
@@ -739,38 +882,65 @@ export function NetzSeite({
         position: 'fixed',
         inset: 0,
         overflowY: 'auto',
+        // A scroll container has its own touch behaviour: the root's 'manipulation' does not reach inside it.
+        touchAction: 'manipulation',
         background: '#fff',
         color: FARBE.text,
         fontFamily: 'system-ui, sans-serif',
-        padding: '16px 16px 40px',
+        padding: `16px 16px ${unterRand(40)}`,
         boxSizing: 'border-box',
       }}
     >
       <div style={{ maxWidth: 900, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'space-between' }}>
-          <button type="button" style={{ ...knopf, padding: '8px 14px', fontSize: 16 }} onClick={onZurueck}>
+          <button type="button" style={{ ...klein, fontSize: 16 }} onClick={() => { if (schrittFrei(true)) onZurueck(); }}>
             ← Zurück zum Rad
           </button>
           {onMeldungen && (
-            <button type="button" style={{ ...knopf, padding: '8px 14px', fontSize: 16 }} onClick={onMeldungen}>
+            <button type="button" style={{ ...klein, fontSize: 16 }} onClick={() => { if (schrittFrei(true)) onMeldungen(); }}>
               ⚑ Gemeldete Aussprachen
             </button>
           )}
         </div>
         <h1 style={{ margin: 0, fontSize: 30 }}>{rolle === 'gastgeber' ? 'Einladen' : rolle === 'beitreten' ? 'Beitreten' : 'Gerät aufnehmen'}</h1>
         <p style={{ margin: 0, color: FARBE.leise }}>Eine Stunde auf mehreren Geräten, ohne Server – alle im selben WLAN.</p>
+        {/* Back on the page after the lesson ended under a task (its invitation used up): what the lesson said
+            („Das Lehrergerät hat die Stunde beendet.“) stands here too, as on the join page and at the wheel — and,
+            as at the wheel, only while it is news (`meldungFrisch`): opened an hour later, the page says nothing old. */}
+        {rolle === 'wahl' && <Ansage style={{ margin: 0, fontSize: 20 }}>{sitzung || !meldungFrisch ? null : meldung}</Ansage>}
         {rolle === 'wahl' && (
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-            <button type="button" style={hauptknopf} onClick={() => setRolle('gastgeber')}>
+            <button type="button" style={hauptknopf} onClick={() => zuRolle('gastgeber')}>
               Einladen (Lehrergerät)
             </button>
-            <button type="button" style={hauptknopf} onClick={() => setRolle('beitreten')}>
+            <button type="button" style={hauptknopf} onClick={() => zuRolle('beitreten')}>
               Beitreten (iPad)
             </button>
           </div>
         )}
+        {/* Never by itself: it may be the real lesson, and the link opened on the wrong device. */}
+        {rolle === 'gastgeber' && eingeladen && sitzung?.rolle === 'gastgeber' && (
+          <div role="alert" style={{ display: 'flex', flexDirection: 'column', gap: 8, border: `2px solid ${FARBE.fehler}`, borderRadius: 14, padding: 12 }}>
+            <p style={{ margin: 0, fontSize: 20 }}>
+              Dieses Gerät leitet selbst eine Stunde und tritt deshalb der Einladung nicht bei. Beim Beenden werden ihre Kinder und Plätze
+              vergessen.
+            </p>
+            <button
+              type="button"
+              data-fokus-nie=""
+              style={{ ...knopf, alignSelf: 'flex-start' }}
+              onClick={() => {
+                if (!schrittFrei(true)) return;
+                stundeBeenden();
+                setRolle('beitreten');
+              }}
+            >
+              Eigene Stunde beenden und beitreten
+            </button>
+          </div>
+        )}
         {rolle === 'gastgeber' && <Gastgeber daten={daten} onBeendet={() => setRolle('wahl')} onGestartet={onGestartet} />}
-        {rolle === 'beitreten' && <Beitreten eingeladen={eingeladen} />}
+        {rolle === 'beitreten' && <Beitreten eingeladen={eingeladen} scannen={scannen} />}
       </div>
     </main>
   );

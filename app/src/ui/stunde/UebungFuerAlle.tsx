@@ -1,21 +1,26 @@
 import { useId, useState } from 'react';
-import { rundenLevel, zuhoerenVoreingestellt } from '../../logic/stunde/ablauf';
+import { rundenLevel, zuhoerenMoeglich, zuhoerenVoreingestellt } from '../../logic/stunde/ablauf';
+import { ichTue } from '../../logic/stunde/anzeige';
 import { ausgewaehlt, reiheFuer, type Modus } from '../../logic/stunde/stunde';
 import type { AppDaten } from '../../logic/uebungen/typen';
-import { FARBE, hauptknopf } from '../uebungen/stil';
+import { AUSWAHL, FARBE, hauptknopf, ZIEL } from '../uebungen/stil';
 import { useStunde } from './stunde';
+import { useSchrittSperre } from '../uebungen/entprellen';
 
-const feld = { fontSize: 18, padding: 8, borderRadius: 10, border: `2px solid ${FARBE.rand}`, maxWidth: '100%' };
-const wahl = { display: 'flex', gap: 10, alignItems: 'center', fontSize: 18 } as const;
+const feld = { fontSize: 18, minHeight: ZIEL, padding: 8, borderRadius: 10, border: `2px solid ${FARBE.feld}`, ...AUSWAHL };
+/** A tick box or radio with its text: the whole label is the tap area, 44 px high. */
+const wahl = { display: 'flex', gap: 10, alignItems: 'center', fontSize: 18, minHeight: ZIEL } as const;
 
 /**
  * The host gives a task to the children ticked in „Geräte und Kinder“: exercise, level and „Erst zuhören“
  * (the others see the text only after the reader confirmed „Vorgelesen ✓“) — preset for
- * levels that are read — and how the readers are found: „Reihum“ or „Schnappen“. Only their
+ * levels that are read, not offered for a secret level (Tabu) — and how the readers are found: „Reihum“ or „Schnappen“. Only their
  * iPads show it, until it is done; iPads that already do a task are not free for another.
  */
 export function UebungFuerAlle({ daten, kinder, onGestartet }: { daten: AppDaten; kinder: readonly string[]; onGestartet?: () => void }) {
   const { sitzung, starten } = useStunde();
+  // Starting shows the task's view in place of this page: a page change, so it asks the step guard.
+  const schrittFrei = useSchrittSperre();
   const name = useId();
   const uebungen = daten.bereiche.flatMap((b) =>
     b.uebungen
@@ -30,7 +35,9 @@ export function UebungFuerAlle({ daten, kinder, onGestartet }: { daten: AppDaten
   if (!stand) return null;
   const uebung = uebungen.find((u) => u.id === uebungId);
   const level = rundenLevel(daten, uebungId, levelNr);
-  const mitZuhoeren = zuhoeren ?? (level ? zuhoerenVoreingestellt(level) : false);
+  // A secret level (Tabu) has no „Erst zuhören“: the guessers never see the card, the explainer reads nothing out.
+  const zuhoerenFrei = level !== undefined && zuhoerenMoeglich(level);
+  const mitZuhoeren = zuhoerenFrei && (zuhoeren ?? zuhoerenVoreingestellt(level));
   const reihe = reiheFuer(stand, kinder);
   const niemand = reihe.length === 0;
   const namen = reihe.map((id) => stand.kinder.find((k) => k.id === id)?.name ?? id);
@@ -78,10 +85,12 @@ export function UebungFuerAlle({ daten, kinder, onGestartet }: { daten: AppDaten
           )}
         </select>
       </label>
-      <label style={wahl}>
-        <input type="checkbox" checked={mitZuhoeren} onChange={(e) => setZuhoeren(e.target.checked)} style={{ width: 24, height: 24 }} />
-        Erst zuhören – die anderen sehen den Text erst nach „Vorgelesen ✓“
-      </label>
+      {zuhoerenFrei && (
+        <label style={wahl}>
+          <input type="checkbox" checked={mitZuhoeren} onChange={(e) => setZuhoeren(e.target.checked)} style={{ width: 24, height: 24 }} />
+          Erst zuhören – die anderen sehen den Text erst nach „Vorgelesen ✓“
+        </label>
+      )}
       <fieldset style={{ display: 'flex', flexDirection: 'column', gap: 6, border: 'none', margin: 0, padding: 0 }}>
         <legend style={{ fontSize: 17, padding: 0, marginBottom: 4 }}>Wer ist dran?</legend>
         <label style={wahl}>
@@ -90,7 +99,10 @@ export function UebungFuerAlle({ daten, kinder, onGestartet }: { daten: AppDaten
         </label>
         <label style={wahl}>
           <input type="radio" name={name} checked={modus === 'schnappen'} onChange={() => setModus('schnappen')} style={{ width: 22, height: 22 }} />
-          Schnappen – alle sehen den Text, wer zuerst „Ich lese!“ tippt, ist dran
+          {level?.art === 'karten' && level.geheim === true
+            ? // A secret card (Tabu) is shown only to the child who grabbed it, not to all.
+              `Schnappen – wer zuerst „${ichTue(level.verb)}“ tippt, ist dran und sieht die Karte`
+            : `Schnappen – alle sehen den Text, wer zuerst „${level ? ichTue(level.verb) : 'Ich bin dran!'}“ tippt, ist dran`}
         </label>
       </fieldset>
       {niemand ? (
@@ -111,6 +123,7 @@ export function UebungFuerAlle({ daten, kinder, onGestartet }: { daten: AppDaten
         style={{ ...hauptknopf, alignSelf: 'flex-start', opacity: niemand || !level ? 0.4 : 1 }}
         disabled={niemand || !level}
         onClick={() => {
+          if (!schrittFrei(true)) return;
           if (starten(uebungId, levelNr, mitZuhoeren, reihe, { modus })) onGestartet?.();
         }}
       >

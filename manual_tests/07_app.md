@@ -4,7 +4,7 @@
 > Safari; am PC gehen Edge oder Chrome.
 > **Lautstärke am iPad aufdrehen** und **Internet anlassen** — jede Tondatei wird erst beim Tippen geladen.
 > Die Fälle bauen aufeinander auf: MT-21 trägt die Namen **Mia** und **Tom** ein, die späteren Fälle brauchen sie.
-> Jede Übung einzeln: MT-22 – MT-25 und MT-40 – MT-43; Ton und Namen: MT-23, MT-44 – MT-47.
+> Jede Übung einzeln: MT-22 – MT-25 und MT-40 – MT-43; Ton und Namen: MT-23, MT-44 – MT-47, MT-49.
 > Jede Startseite einer Übung zeigt zuerst die Level-Reihe; jeder Fall nennt das Level, das er prüft. Das Gerät
 > merkt sich pro Übung das zuletzt gewählte Level. Level, Tabu in drei Varianten, Geschichten mit Wahl und
 > Schreiben: `09_level.md`.
@@ -15,15 +15,15 @@
 
 **Schritte:**
 1. Die Startseite ansehen.
-   Danach: Unten ein Rad mit **Lesen**, **Sprechen**, **Rechnen** und **Vokabeln**, darüber ein großes Rad mit den Übungen, dazwischen Zahnräder. Oben links steht „englisch“. Im oberen Rad sitzt ein runder Knopf „QR aufnehmen“ – er gehört zum Verbindungstest (08_netz.md), nicht zu diesem Test. **Nicht offensichtlich:** **Rechnen** ist unten breiter als die anderen Bereiche – es hat oben vier Übungen, die anderen je zwei.
+   Danach: Unten ein Rad mit **Lesen**, **Sprechen**, **Rechnen** und **Vokabeln**, darüber ein großes Rad mit den Übungen, dazwischen Zahnräder. Oben links steht „englisch“. Im oberen Rad sitzt ein runder Knopf „QR aufnehmen“ – er gehört zum Verbindungstest (08_netz.md), nicht zu diesem Test. **Nicht offensichtlich:** **Rechnen** ist unten breiter als die anderen Bereiche – es hat oben fünf Übungen, Lesen und Sprechen je drei, Vokabeln drei.
 2. Das untere Rad mit dem Finger ein Stück drehen und loslassen.
    Danach: Das obere Rad dreht sich in die andere Richtung mit, die Zahnräder auch. Beim Loslassen rastet das Rad so ein, dass genau eine Übung am Berührpunkt der beiden Räder steht.
 3. Unten auf den Bereich **Rechnen** tippen.
-   Danach: Die Räder drehen sich, bis Rechnen am Berührpunkt steht; oben steht dort eine der Übungen **Plus**, **Minus**, **Mal** oder **Geteilt**.
+   Danach: Die Räder drehen sich, bis Rechnen am Berührpunkt steht; oben steht dort eine der Übungen **Plus**, **Minus**, **Mal**, **Geteilt** oder **Zahlen und Preise**.
 4. Auf **„Los!“** in der Mitte des unteren Rads tippen.
    Danach: Die Übung am Berührpunkt öffnet sich. Oben steht der Weg, z. B. „englisch › Rechnen › Minus“, darunter klein die Nachbar-Übungen, z. B. „‹ Plus“ und „Mal ›“. Die Seite fragt „Wer macht mit?“.
 5. Unter dem Weg auf eine Nachbar-Übung tippen (z. B. „Mal ›“).
-   Danach: Diese Übung öffnet sich; der Weg zeigt ihren Namen. **Nicht offensichtlich:** Nach links oder rechts wischen wechselt genauso – aber nur innerhalb eines Bereichs. Bei der ersten bzw. letzten Übung eines Bereichs fehlt der Nachbar auf dieser Seite.
+   Danach: Diese Übung öffnet sich; der Weg zeigt ihren Namen. **Nicht offensichtlich:** Nach links oder rechts wischen wechselt genauso – aber nur innerhalb eines Bereichs. Bei der ersten bzw. letzten Übung eines Bereichs fehlt der Nachbar auf dieser Seite. Mit zwei Fingern in die Seite hineinzoomen und mit einem Finger verschieben: Die Übung wechselt dabei nicht. **Schreiben:** Steht im Textfeld ungespeicherter Text, wechselt das Wischen die Übung nicht (der Entwurf bleibt); Rad und „Zurück“ führen weiterhin hinaus. Ist das Feld leer, wischt es wie gewohnt.
 6. Auf das kleine Rad unten rechts tippen.
    Danach: Die großen Räder erscheinen wieder.
 7. Unten auf den Bereich **Lesen** tippen.
@@ -46,12 +46,17 @@
    Danach: Rot: „„mia“ ist schon dabei.“ Die Liste bleibt bei zwei Namen. **Nicht offensichtlich:** Groß- und Kleinschreibung zählen nicht.
 5. Das Feld leeren und auf **„Dazu“** tippen.
    Danach: Rot: „Bitte einen Namen eintippen.“
+5a. `Ida` eintippen, aber **nicht** auf „Dazu“ tippen.
+   Danach: Die Liste bleibt bei zwei Namen, der Knopf heißt aber schon „Los geht's mit 3 Personen ▶“ – ein getippter, noch nicht übernommener Name zählt mit. **Nicht offensichtlich:** Tippt man jetzt auf „Los geht's mit 3 Personen ▶“, nimmt der Knopf den Namen selbst mit auf (Schritt 8 prüft das mit Tom). Hier stattdessen das Feld leeren; der Knopf heißt wieder „Los geht's mit 2 Personen ▶“.
+5b. `mia` eintippen (der Name ist schon da) und auf **„Los geht's mit 2 Personen ▶“** tippen.
+   Danach: Die Runde startet nicht. Der Knopf behielt die alte Zahl („… 2 Personen ▶“), und rot steht: „„mia“ ist schon dabei.“ Das Feld leeren.
 6. Bei „Tom“ auf **✕** tippen.
    Danach: Tom ist weg; der Knopf heißt „Los geht's mit 1 Person ▶“.
 7. `Tom` eintippen und auf **„Dazu“** tippen.
    Danach: „2. Tom“ ist wieder da.
+7a. Das Feld bleibt leer. Auf dem Knopf steht „Los geht's mit 2 Personen ▶“.
 8. Auf **„Los geht's mit 2 Personen ▶“** tippen.
-   Danach: Die Startseite der Runde: die Level-Reihe 1 bis 8 mit „Level 1: A Day at the Zoo“, der Titel „A Day at the Zoo“ mit „Ein Tag an dem Zoo“ darunter, „Es fängt an: **Mia**“, der Knopf „Los ▶“, oben rechts „Namen ändern“. **Nicht offensichtlich:** Die Namen sind jetzt auf diesem iPad gespeichert – die nächste Übung fragt nicht mehr (MT-45).
+   Danach: Die Startseite der Runde: die Level-Reihe 1 bis 8 mit „Level 1: A Day at the Zoo“, der Titel „A Day at the Zoo“ mit „Ein Tag in dem Zoo“ darunter, „Es fängt an: **Mia**“, der Knopf „Los ▶“, oben rechts „Namen ändern“. **Nicht offensichtlich:** Die Namen sind jetzt auf diesem iPad gespeichert – die nächste Übung fragt nicht mehr (MT-45).
 
 ## MT-22: Geschichte reihum lesen (Geschichten, Level 1: Im Zoo)
 
@@ -59,7 +64,7 @@
 
 **Schritte:**
 1. Auf **„Los ▶“** tippen.
-   Danach: Oben links der Knopf „Level 1“ und „1 von 26“, oben rechts „Namen ändern“. Grün „Jetzt liest: **Mia**“. Darunter groß der Satz „It is a hot day. The sun is very hot.“, unter jedem Wort klein, blau und schräg das deutsche Wort („Es ist ein heißer Tag. …“), darunter der Knopf „🔊 Anhören“. Ganz unten „◀ Zurück“ (blass) und „Weiter: Tom ▶“. Es gibt keinen Knopf „Aufdecken“ – hier ist nichts verdeckt.
+   Danach: Oben links der Knopf „Level 1“ und „1 von 26“, oben rechts „Namen ändern“. Groß der Satz „It is a hot day. The sun is very hot.“, unter jedem Wort klein und blau das deutsche Wort („Es ist ein heißer Tag. …“), darunter der Knopf „🔊 Anhören“. Darunter grün „Jetzt liest: **Mia**“, ganz unten „◀ Zurück“ (blass) und „Weiter: Tom ▶“. Es gibt keinen Knopf „Aufdecken“ – hier ist nichts verdeckt.
 2. Auf **„Weiter: Tom ▶“** tippen.
    Danach: „2 von 26“, „Jetzt liest: **Tom**“; der Knopf heißt jetzt „Weiter: Mia ▶“.
 3. Auf **„◀ Zurück“** tippen.
@@ -123,7 +128,7 @@
 6. Mit „Weiter: … ▶“ bis „10 von 10“ tippen.
    Danach: Zehn verschiedene Aufgaben; die beiden Zahlen vor dem „=“ liegen immer zwischen 1 und 5.
 7. Auf **„Fertig ✓“** tippen.
-   Danach: „Geschafft! 🎉“ und der Knopf „Neue Karten ▶“.
+   Danach: „Geschafft! 🎉“ mit „Nächstes Level ▶“ und „Neue Karten ▶“.
 8. Auf **„Neue Karten ▶“** tippen.
    Danach: Wieder die Startseite. **Nicht offensichtlich:** Die neue Runde ist neu gemischt – andere Aufgaben oder eine andere Reihenfolge.
 9. Unter dem Weg auf **„Minus ›“** tippen.
@@ -207,13 +212,13 @@
 1. Auf die **3** tippen.
    Danach: „Level 3: Nur Hilfswörter“, „Es fängt an: **Mia**“ und „Los ▶“.
 2. Auf **„Los ▶“** tippen.
-   Danach: „1 von 12“, „Jetzt erklärt: **Mia**“. Groß ein Bild (z. B. 🐘), darunter sehr groß das Wort (z. B. „elephant“) mit dem deutschen Wort darunter („Elefant“) und dem Knopf „🔊 Anhören“. Darunter die graue Überschrift „Hilfswörter“ und 9 oder 10 Kärtchen, jedes mit einem englischen Wort und dem deutschen darunter (z. B. „big / groß“, „grey / grau“, „nose / Nase“). Kein Knopf „Aufdecken“. **Nicht offensichtlich:** Nichts ist verdeckt – Wort und Hilfswörter sind sofort zu sehen (umgedrehtes Tabu: die Hilfswörter darf man benutzen).
+   Danach: „1 von 12“, „Jetzt erklärt: **Mia**“. Groß ein Bild (z. B. 🐘), darunter sehr groß das Wort (z. B. „elephant“) mit dem deutschen Wort darunter („Elefant“) und dem Knopf „🔊 Anhören“. Darunter die graue Überschrift „Hilfswörter“ und je nach Karte etwa 9 bis 12 Kärtchen, jedes mit einem englischen Wort und dem deutschen darunter (z. B. „big / groß“, „grey / grau“, „nose / Nase“). Kein Knopf „Aufdecken“. **Nicht offensichtlich:** Nichts ist verdeckt – Wort und Hilfswörter sind sofort zu sehen (umgedrehtes Tabu: die Hilfswörter darf man benutzen).
 3. Auf ein Hilfswort-Kärtchen tippen (z. B. „nose“).
    Danach: Nur dieses Wort wird gelesen.
 4. Auf **„🔊 Anhören“** tippen.
    Danach: Nur das große Wort wird gelesen (z. B. „elephant“).
 5. Mit „Weiter: … ▶“ bis „12 von 12“ tippen.
-   Danach: Zwölf von 40 Wörtern (Tiere, Essen, Schule, Zuhause, Wetter …) in gemischter Reihenfolge; das Wort selbst steht nie unter seinen eigenen Hilfswörtern.
+   Danach: Zwölf von 46 Wörtern (Tiere, Essen, Schule, Zuhause, Wetter …) in gemischter Reihenfolge; das Wort selbst steht nie unter seinen eigenen Hilfswörtern.
 6. Auf **„Fertig ✓“** tippen.
    Danach: „Geschafft! 🎉“ mit „Nächstes Level ▶“ und „Neue Karten ▶“. Die anderen Tabu-Varianten (ganze Sätze, rote verbotene Wörter): MT-52 in `09_level.md`.
 
@@ -229,13 +234,13 @@
 3. Auf **„🔊 Anhören“** tippen.
    Danach: Das englische Wort wird gelesen, obwohl das Deutsche noch verdeckt ist.
 4. Auf **„Deutsch?“** tippen.
-   Danach: Das deutsche Wort erscheint (blau, schräg); der Knopf „Aufdecken“ verschwindet.
+   Danach: Das deutsche Wort erscheint (blau); der Knopf „Aufdecken“ verschwindet.
 5. Auf **„Weiter: Tom ▶“** tippen.
    Danach: Eine neue Karte mit „Jetzt übt: **Tom**“; das Deutsche ist wieder verdeckt.
 6. Auf **„Aufdecken“** tippen.
    Danach: Das deutsche Wort erscheint.
 7. Mit „Weiter: … ▶“ bis „15 von 15“ tippen.
-   Danach: 15 verschiedene Startwörter (z. B. apple, zoo, lion). **Nicht offensichtlich:** Die Satzwörter (I, you, am …) kommen in Level 2; abstrakte haben nur ein Zeichen als Bild (🟰 für am, is und are; 🙋 für I und my; 🫵 für you und your).
+   Danach: 15 verschiedene Startwörter (z. B. apple, zoo, lion). **Nicht offensichtlich:** Die Satzwörter (I, you, am …) kommen in Level 2; abstrakte haben nur ein Zeichen als Bild (⚖️ für am, is und are; 🙋 für I und my; 👉 für you und your).
 8. Auf **„Fertig ✓“** tippen.
    Danach: „Geschafft! 🎉“ mit „Nächstes Level ▶“ und „Neue Karten ▶“. **Nicht offensichtlich:** Aus den 30 Startwörtern kommen je Runde 15, jede Runde neu gemischt.
 
@@ -277,7 +282,7 @@
 1. Im Kontrollzentrum den Flugmodus einschalten und das WLAN ausschalten.
    Danach: Die Seite bleibt, wie sie ist.
 2. Auf das große englische Wort tippen.
-   Danach: Kein Ton; spätestens nach etwa 4 Sekunden steht rot: „Vorlesen hat nicht geklappt. Ist der Ton an? Bitte noch einmal tippen.“ **Nicht offensichtlich:** Die Seite selbst geht ohne Internet weiter (aufdecken, weiterblättern) – nur die Tondateien kommen aus dem Netz. Wurde dieses Wort vorher schon einmal vorgelesen, kann es trotzdem klingen (der Browser hat die Datei noch); dann mit „Weiter: … ▶“ eine neue Karte nehmen und dort tippen.
+   Danach: Kein Ton; spätestens nach etwa 4 Sekunden steht rot: „Vorlesen hat nicht geklappt. Ist der Ton an? Bitte noch einmal tippen.“ **Nicht offensichtlich:** Die Seite selbst geht ohne Internet weiter (aufdecken, weiterblättern) – nur die Tondateien kommen aus dem Netz. Wurde dieses Wort vorher schon einmal vorgelesen, kann es trotzdem klingen (der Browser hat die Datei noch); dann mit „Weiter: … ▶“ eine neue Karte nehmen und dort tippen. Kommt die Tondatei bei langsamem WLAN erst nach dem Hinweis an und das Wort klingt doch noch, verschwindet der rote Hinweis in dem Moment, in dem das Wort zu hören ist.
 3. Flugmodus ausschalten, WLAN einschalten und warten, bis das iPad wieder verbunden ist.
    Danach: Das WLAN-Symbol ist wieder da.
 4. Noch einmal auf das Wort tippen.
@@ -323,13 +328,40 @@
 10. Die Seite neu laden.
     Danach: Die Räder.
 11. Unten auf den Bereich **Vokabeln** tippen.
-    Danach: Vokabeln steht am Berührpunkt; oben sind **Basiswortschatz** und **Unregelmäßige** zu sehen.
+    Danach: Vokabeln steht am Berührpunkt; oben sind **Basiswortschatz**, **Unregelmäßige** und **Wörter in drei Schritten** zu sehen.
 12. Oben auf **Basiswortschatz** tippen.
     Danach: Gleich die Startseite mit „Es fängt an: **Mia**“.
 13. Oben rechts auf **„Namen ändern“** tippen.
     Danach: Die Liste zeigt Mia, Tom und Ben.
 14. Bei allen drei Namen auf **✕** tippen.
     Danach: Die Liste ist leer; der grüne Knopf ist blass und heißt „Erst Namen eintragen“. **Nicht offensichtlich:** Damit sind auch die gespeicherten Namen gelöscht – jede Übung fragt wieder „Wer macht mit?“. Die Namen liegen nur auf diesem iPad in diesem Browser; nichts geht an den Server, ein anderes iPad hat seine eigene Liste.
+15. **MT-21 wiederholen** (Mia und Tom neu eintragen), bevor MT-49 und die folgenden Fälle laufen – sie setzen die gespeicherten Namen voraus.
+
+## MT-49: „Namen ändern“ mitten in der Übung
+
+**Voraussetzungen:** Mia und Tom sind gespeichert (MT-21). In **Schreiben** gibt es noch keine Geschichte (sonst dort „Neue Geschichte“ › „Ja, Geschichte löschen“).
+
+**Schritte:**
+1. **Vokabeln › Basiswortschatz** öffnen, Level 1, **„Los ▶“**, dann **„Aufdecken“** tippen.
+   Danach: Eine Karte mit sichtbarem deutschem Wort. Das englische Wort merken.
+2. Oben rechts **„Namen ändern“** tippen.
+   Danach: „Wer macht mit?“ mit Mia und Tom.
+3. Auf **„Los geht's mit 2 Personen ▶“** tippen.
+   Danach: Dieselbe Karte, das deutsche Wort ist noch aufgedeckt.
+4. **Lesen › Geschichten** öffnen, Level 4, **„Los ▶“**, bis zur Frage weitertippen und **„A wählen“** tippen.
+   Danach: „A gewählt ✓“.
+5. **„Namen ändern“** tippen, dann **„Los geht's mit 2 Personen ▶“**.
+   Danach: Dieselbe Frage, A ist noch gewählt.
+6. **Lesen › Schreiben** öffnen, **„Los ▶“** und `The dog is` in das Textfeld tippen (nicht auf „Fertig ✓“).
+   Danach: Die halbe Zeile steht im Feld.
+7. **„Namen ändern“** tippen, dann **„Los geht's mit 2 Personen ▶“**.
+   Danach: Wieder die Schreibseite, „The dog is“ steht noch im Feld.
+8. Auf **„Fertig ✓ – weiter: Tom ▶“** tippen, dann auf **„Geschichte beenden“**.
+   Danach: „Unsere Geschichte 🎉“ mit der Zeile und dem Knopf **„Neue Geschichte“**.
+9. Auf **„Neue Geschichte“** tippen.
+   Danach: **„Ja, Geschichte löschen“** und „Nein“.
+10. **„Namen ändern“** tippen, dann **„Los geht's mit 2 Personen ▶“**.
+    Danach: Wieder „Unsere Geschichte 🎉“, die Zeile ist noch da, und der Knopf heißt wieder **„Neue Geschichte“**. **Nicht offensichtlich:** Löschen muss man neu verlangen – „Ja, Geschichte löschen“ bleibt nicht scharf stehen.
 
 ## MT-47: Schwierige Aufnahmen klingen klar
 
@@ -340,9 +372,9 @@
    Danach: Drei Formen, jede für sich klar, mit einer kurzen Pause dazwischen (z. B. „go – went – gone“). **Nicht offensichtlich:** Jede Form wird einzeln gesprochen; in einem Zug gesprochen (ohne Lücke, undeutlich) wäre ein Fehler.
 2. Weitertippen, bis **kommen** erscheint, und wieder auf **„🔊 Alle drei anhören“** tippen.
    Danach: „come – came – come“, drei getrennte Wörter. **Nicht offensichtlich:** „sagen“ („say – said – said“) kommt erst ab Level 3 vor.
-3. **Sprechen › Gespräche**, Level 2: als A „Hi! How are you?“ sagen, als B „I am happy! I have an ice cream.“, dann als A **„So cool! I like ice cream!“** wählen und auf **„🔊“** tippen.
+3. **Sprechen › Gespräche**, Level 2: als A „Hi! How are you?“ sagen, als B „I am happy! I have an ice cream.“, dann als A bei der passenden Antwort **„Text zeigen“** tippen, **„So cool! I like ice cream!“** mit **„A sagen“** wählen und auf **„🔊 Anhören“** tippen (die Sätze sind zuerst verdeckt).
    Danach: „So cool“ mit hörbarem „k“. **Nicht offensichtlich:** Ein „Cool!“ allein spricht die Stimme wie „Ooh!“ – deshalb heißt es überall „So cool!“.
-4. **Lesen › Geschichten**, Level 4 („A Night in the Tent“), **„Los ▶“**, einmal **„Weiter“** und auf der zweiten Karte (⛺) **„🔊“** tippen.
+4. **Lesen › Geschichten**, Level 4 („A Night in the Tent“), **„Los ▶“**, zweimal **„Weiter: … ▶“** und auf der dritten Karte (⛺) **„🔊“** tippen.
    Danach: „Mia and Tom are in a tent. The tent is in the garden.“ – „garden“ ist deutlich zu hören und geht nicht im Satz unter.
 5. Bis zum Ende blättern (eine Wahl treffen), auf der letzten Karte **„🔊“** tippen.
    Danach: „This is the end.“ ist klar zu verstehen.
@@ -363,10 +395,197 @@
 2. Unter der Karte auf **„⚑ Klingt falsch?“** tippen.
    Danach: „Gemeldet ✓ – danke! Sie steht unter „⚑ Gemeldete Aussprachen“.“ **Nicht offensichtlich:** Der Knopf steht nur etwa 20 Sekunden nach einem Clip da.
 3. Zum Rad zurück, oben in der Mitte **„QR aufnehmen“** und dort **„⚑ Gemeldete Aussprachen“** tippen.
-   Danach: Die Meldung steht in der Liste („„Five minus three is“ · Rechnen › … · dieses Gerät · Uhrzeit“), darunter ein Textfeld.
+   Danach: Die Meldung steht in der Liste („„Five minus three is“ · Minus · Level 1 · dieses Gerät · Uhrzeit“), darunter ein Textfeld.
 4. Auf **„Text kopieren“** tippen und den Text z. B. in Notizen einfügen.
    Danach: Die erste Zeile heißt „Gemeldete Aussprachen – englisch (1)“, darunter eine Zeile je Meldung mit Datei.
 5. **„Liste leeren“** tippen und bestätigen.
    Danach: „Noch keine Meldung.“
 6. **Geschichten**, Level 2 (A Picnic in the Park) öffnen und durchblättern.
    Danach: Die Geschichte hat 40 Karten, darunter z. B. „They sit under a big tree.“ und am Ende Lea mit ihrem Hund.
+
+## MT-BF: Gespräche „Sorry? Slowly, please.“ und „How much is it?“
+
+**Voraussetzungen:** Mia und Tom sind gespeichert (MT-21). Ton an, Hörmodus (MT-HM) bekannt.
+
+**Schritte:**
+1. **Sprechen › Gespräche**, Level 9 („Sorry? Slowly, please.“) spielen; als Kind B bei der passenden Antwort **„Text zeigen“** tippen und **„Sorry? Slowly, please.“** wählen (Knopf „A sagen“ bzw. „B sagen“).
+   Danach: Das Gegenüber (🧑‍💼) wiederholt; jeder Satz hat Ton, auch „Sorry?“ und „Slowly, please.“.
+2. Level 10 („How much is it?“) spielen; Preise wie „two pounds fifty“ anhören (Antwort mit „🔊 A anhören“ bzw. „🔊 B anhören“, oder nach „Text zeigen“ mit „🔊 Anhören“).
+   Danach: Die Zahlen sind gut zu verstehen; „fifty“ klingt nicht wie „fifteen“. **Nicht offensichtlich:** Die Stimme spricht „two pounds fifty“ als Preis, nicht als zwei Zahlen.
+3. Beide Level mit zwei Kindern an einem iPad durchspielen (Rollen wechseln).
+   Danach: Jedes Kind hat eigene Einsätze, das große „Jetzt spricht: …“ steht unten.
+
+## MT-HM: Gespräche im Hörmodus (ein iPad für mehrere Kinder)
+
+**Voraussetzungen:** Mia und Tom sind gespeichert (MT-21). Ton an.
+
+**Schritte:**
+1. **Sprechen › Gespräche**, Level 1 öffnen und auf **„Los ▶“** tippen.
+   Danach: Statt der Sätze stehen bei A und B je ein großer Knopf **„🔊 A anhören“** und ein Knopf **„Text zeigen“**; darüber „🐱 Was sagst du? Wähle einen Satz und sag ihn.“; oben steht **„📖 Text zeigen“** (der Hörmodus ist aktiv), darunter der Hinweis zum gemeinsamen Nachsprechen.
+2. **„🔊 B anhören“** tippen, alle Kinder sprechen den Satz zusammen nach, dann **„B sagen“**.
+   Danach: Der Satz klingt; nach „B sagen“ erscheint noch keine Sprechblase, sie steht erst nach „Weiter“ im Verlauf.
+   Dann **„👥 Alle zusammen“** tippen. Danach: Der Satz klingt, darunter steht „Alle sprechen den Satz jetzt zusammen nach!“ – die Kinder sprechen im Chor.
+3. Bei einer Antwort **„Text zeigen“** tippen, dann oben **„📖 Text zeigen“**.
+   Danach: Erst dieser Satz, dann alle Sätze stehen da; der obere Knopf heißt jetzt „👂 Nur hören“ und verdeckt sie wieder, und die Zeile mit 🐱 heißt jetzt „… Wähle einen Satz und lies ihn vor.“ (mit „👂 Nur hören“ wieder „… und sag ihn.“). **Nicht offensichtlich:** Die Wahl oben bleibt von Schritt zu Schritt erhalten; nur das „Text zeigen“ bei einer einzelnen Antwort gilt für diesen Schritt und ist beim nächsten wieder zurückgesetzt.
+4. Dasselbe als gemeinsame Runde (zwei iPads, Aufgabe „Sprechen › Gespräche“).
+   Danach: Auf dem iPad des Kindes, das dran ist, zeigt sich der Hörmodus; die anderen iPads folgen wie bisher.
+
+## MT-ZP: Zahlen und Preise (Münzen ziehen)
+
+**Voraussetzungen:** Mia und Tom sind gespeichert (MT-21). Ton an, am besten mit Kopfhörern. Ein echtes iPad.
+
+**Schritte:**
+1. **Rechnen › Zahlen und Preise**, Level 1 („Pfund legen“), auf **„Los ▶“** tippen und **„🔊 Betrag anhören“** tippen.
+   Danach: Eine Stimme sagt z. B. „three pounds“. Der Betrag steht **nicht** da. **Nicht offensichtlich:** Oben steht „Hör den Betrag. Zieh Münzen auf das Tablett.“
+2. Eine **£1-Münze** mit dem Finger auf das **Tablett** ziehen.
+   Danach: Die Münze liegt auf dem Tablett, darunter steht „Auf dem Tablett: £1.00“. Beim Ziehen färbt sich das Tablett grün, sobald der Finger darüber ist.
+3. Eine Münze loslassen, **neben** dem Tablett.
+   Danach: Es liegt nichts Neues auf dem Tablett.
+4. Eine Münze nur **kurz antippen**.
+   Danach: Sie wird ebenfalls aufs Tablett gelegt (für Kinder, die nicht ziehen können).
+5. Auf eine Münze **auf dem Tablett** tippen.
+   Danach: Sie wird wieder weggenommen.
+6. Zu wenig legen und **„Prüfen“** tippen, dann zu viel. Ist der Betrag £1, geht „zu wenig“ nicht (Level 1 hat nur £1 und £2, „Prüfen“ ist bei leerem Tablett gesperrt): dann zuerst Schritt 7 machen, auf **„Weiter“** tippen und diesen Schritt bei der nächsten Aufgabe prüfen.
+   Danach: „Noch nicht genug. Lege noch mehr.“ und „Das ist zu viel. Nimm eine Münze weg.“ Der Betrag wird dabei **nicht** verraten.
+7. Richtig legen und **„Prüfen“** tippen.
+   Danach: „Richtig! 🎉 <Betrag> – <Betrag in Worten>“ (z. B. „Richtig! 🎉 £3.00 – three pounds“; der Betrag ist der gehörte, nicht immer £3). **„Weiter“** ist erst jetzt frei.
+8. Level 2 und 3 (Pence, Pfund und Pence): Klingt „fifty pence“ nicht wie „fifteen“, „two pounds fifty“ als ein Preis?
+9. Level 4 („antippen“): Münzen lassen sich nur antippen, nicht ziehen.
+10. Level 5 („Welche Zahl ist es?“): Drei Zahlen, eine falsche antippen.
+    Danach: „Nicht ganz. Hör den Betrag noch einmal.“ Die falsche Zahl ist durchgestrichen und nicht mehr wählbar.
+11. Level 6 („Preis selbst sagen“): Preisschild lesen, laut sagen, dann **„Zum Vergleich anhören“**.
+    Danach: „Weiter“ ist sofort frei.
+12. Mit zwei Kindern an einem iPad durchspielen.
+    Danach: Jedes Kind hat eigene Einsätze, unten steht „Jetzt legt: Mia“.
+
+## MT-DS: Wörter in drei Schritten (ohne Lesen)
+
+**Voraussetzungen:** Mia und Tom sind gespeichert (MT-21). Ton an. Ein echtes iPad.
+
+**Schritte:**
+1. **Vokabeln › Wörter in drei Schritten**, Level 1 („Start-Wörter“), **„Los ▶“** tippen.
+   Danach: Überschrift „1 · Das ist …“, ein großes Bild, **kein** Wort. **Nicht offensichtlich:** Es stehen immer drei Wörter an, jedes dreimal in drei Schritten (neun Schritte).
+2. **„🔊 Anhören“** tippen, dann **„Wort zeigen“**.
+   Danach: Das Wort klingt klar; erst jetzt stehen das gehörte Wort und sein deutsches Wort da (z. B. „apple“ und „Apfel“; welches Wort zuerst kommt, ist gemischt).
+3. Dreimal **„Weiter“** (die drei Wörter nacheinander).
+   Danach: „2 · Zeig mir …“. **„Weiter“** gibt es erst nach dem richtigen Bild.
+4. Das Wort anhören, ein **falsches** Bild antippen, dann das richtige.
+   Danach: Das falsche Bild wird blass und ist nicht mehr wählbar („Nicht ganz. Hör noch einmal.“); das richtige zeigt „Richtig! 🎉 <Wort> – <Deutsch>“ (z. B. „Richtig! 🎉 apple – Apfel“; das Wort ist das gehörte).
+5. Schritt 3 „Was ist das?“: das Wort laut sagen, dann **„🔊 Zum Vergleich anhören“**.
+   Danach: Das Kind hört sich selbst und das Vorbild; „Weiter“ ist sofort frei.
+6. Mit zwei oder drei Kindern an einem iPad durchspielen.
+   Danach: Jeder Schritt gehört dem nächsten Kind („Jetzt übt: Mia“).
+7. Das letzte Level („Alle Wörter gemischt“).
+   Danach: Sechs Wörter, 18 Schritte, nie zwei Wörter mit gleichem Bild in einer Gruppe.
+8. **Nur mit VoiceOver:** VoiceOver einschalten, in Schritt 2 („Zeig mir …“) die Bilder nacheinander antippen bzw. mit Wischen ansteuern.
+   Danach: VoiceOver liest „Bild 1“, „Bild 2“, „Bild 3“ (nach einem falschen Tipp „Bild 2, falsch“) – **nicht** das Wort. **Nicht offensichtlich:** Die Bezeichnung nennt nur die Stelle, sonst wäre die Antwort verraten.
+
+## MT-BA: Bild je Antwort im Gespräch
+
+1. **Gespräche** → ein Level → **„Los“**.
+   Danach: Jede Antwort (A, B, C) hat links ein großes Bild (z. B. 👋 bei „Hello“, 🍕 bei „pizza“, 💷 bei „pounds“), auch im Hörmodus (oben steht „📖 Text zeigen“), wo der Text verdeckt ist.
+2. Zwei Antworten nur anhand der Bilder unterscheiden, eine mit **„🔊 A anhören“** (bzw. „B“, „C“) anhören und mit „A sagen“ (bzw. „B“, „C“) wählen.
+   Danach: Das Kind findet die gehörte Antwort am Bild wieder; das Gespräch geht weiter.
+3. Die Bilder auf Unsinn prüfen (Gespräche, alle Level durchblättern).
+   Danach: Falsche oder störende Bilder notieren (Satz und Bild) — sie stehen in `data/app/bilder.json` und lassen sich dort ändern.
+
+## MT-VG: Zurück-Geste des Systems, Neuladen und Vorwärts
+
+**Voraussetzungen:** Die veröffentlichte App ist im Safari-Tab (oder als installierte App) offen und zeigt die Räder. (Ist stattdessen eine Übung offen, bleibt sie beim Öffnen des Links unberührt und es erscheint keine Seite „Beitreten“.) Für Schritt 5 liegt ein Einladungslink bereit (Lehrergerät: „Per QR aufnehmen“ → den Link aus dem Textfeld unter dem QR-Code kopieren), sonst Schritt 5 und 6 auslassen.
+
+**Schritte:**
+1. Eine Übung öffnen („Los!“), dann vom linken Rand nach rechts wischen (System-Zurück).
+   Danach: Die Räder erscheinen; die App wird nicht verlassen. Mit VoiceOver: Der Fokus liegt auf „Navigation“ (wie nach dem Knopf „Zurück“), nicht auf der Seite.
+2. Vom rechten Rand nach links wischen (Vorwärts), dann sofort wieder vom linken Rand nach rechts (Zurück).
+   Danach: Nach dem Vorwärts bleiben die Räder sichtbar, die Übung öffnet sich nicht. Das nächste Zurück verlässt die App (die Seite davor erscheint) — es gibt kein „totes“ Zurück, bei dem nichts passiert.
+3. Eine Übung öffnen und die Seite neu laden (Neuladen-Knopf in der Safari-Adressleiste).
+   Danach: Die Räder erscheinen. Ein einziges Zurück verlässt die App.
+4. Das Rad „Per QR aufnehmen“ öffnen und mit dem Wisch zurück schließen; ebenso „⚑ Gemeldete Aussprachen“ (Meldungen).
+   Danach: Die Räder erscheinen (nach den Meldungen die Seite „Zurück zum Rad“ darunter). Mit VoiceOver: Nach der Netz-Seite liegt der Fokus wie nach einer Übung auf „Navigation“, nach den Meldungen auf dem Hauptbereich, jeweils so wie nach dem Knopf „Zurück“ der Seite, nie auf der Seite selbst.
+5. Den Einladungslink im selben Tab in die Adressleiste einfügen (oder aus einer anderen App antippen, die den offenen Tab nutzt); die Seite „Beitreten“ erscheint, ohne dass die App neu lädt. Dreimal hintereinander neu laden, dann einmal Zurück wischen.
+   Danach: Nach jedem Neuladen erscheint wieder die Beitreten-Seite. Ein Zurück schließt sie (Räder); nach dem Neuladen waren nicht mehrere Zurück nötig.
+6. Noch einmal Zurück wischen.
+   Danach: Die App wird verlassen (die Seite davor erscheint), die Räder kommen nicht noch einmal.
+
+## MT-FR: Fokus bleibt in der Übung (Tastatur und VoiceOver)
+
+**Voraussetzungen:** iPad mit externer Tastatur; für Schritt 4 bis 6 und 10 (und optional 12) zusätzlich VoiceOver (Einstellungen → Bedienungshilfen). Für Schritt 8 bis 10 laufen zwei iPads in einer gemeinsamen Runde (Einrichten: MT-30 bis MT-32 in `08_netz.md`); für Schritt 11 eine gemeinsame Geschichtenrunde mit „Erst zuhören“ (für „Vorgelesen ✓“) bzw. „Schnappen“ (für „Ich lese!“). Die veröffentlichte App ist offen.
+
+**Schritte:**
+1. Mit der externen Tastatur in **Geschichten** eine Geschichte öffnen und mit Tab zu **„Los ▶“** gehen, dann Leertaste oder Eingabe drücken.
+   Danach: Der Knopf verschwindet, der Fokus liegt auf der Übung selbst (ein Bereich ohne sichtbaren Fokusrahmen; VoiceOver nennt die Übung), nicht am Seitenanfang. Die nächste Tab-Taste geht in der Übung weiter.
+2. Die Seite **„Wer macht mit?“** öffnen (sie erscheint nur, wenn auf dem iPad noch keine Namen gespeichert sind, oder über **„Namen ändern“**), mit Tab zu **„Mia entfernen“** (Beschriftung „<Name> entfernen“, mit dem Namen, der dort steht) gehen und drücken.
+   Danach: Der Fokus bleibt auf der Namensseite, nicht oben auf der Seite: Bleiben weitere Namen stehen, liegt er auf einem Knopf dieser Liste (z. B. beim nächsten Namen). Wird der **letzte** Name mit **„✕“** entfernt (Beschriftung „<Name> entfernen“), liegt er auf dem Eingabefeld **„Name“**.
+3. In **Zahlen und Preise**, Level 5 **„Welche Zahl ist es?“** (nur dort gibt es eine falsche Zahl zur Wahl), eine **falsche** Zahl wählen, sodass der Knopf gesperrt wird.
+   Danach: Der Fokus bleibt in der Aufgabe; Tab erreicht weiter die anderen Antworten.
+4. **Nur mit VoiceOver:** Schritt 1 mit Wischen und Doppeltippen auf **„Los ▶“** wiederholen.
+   Danach: VoiceOver liest als Nächstes ein Element der Übung, **nicht** den Seitenkopf oder die Titelleiste.
+5. **Nur mit VoiceOver:** Schritt 2 wiederholen („Mia entfernen“ doppeltippen).
+   Danach: VoiceOver bleibt auf der Namensseite und springt nicht zum Seitenanfang.
+6. **Nur mit VoiceOver:** Schritt 3 wiederholen (falsche Zahl doppeltippen).
+   Danach: VoiceOver bleibt in der Aufgabe. **Nicht offensichtlich:** Ohne Rettung des Fokus liest VoiceOver nach dem Sperren des Knopfes plötzlich den Seitenanfang.
+7. Mit der externen Tastatur in einer Übung mit mehreren Seiten (z. B. eine Geschichte) mit Tab zu **„Weiter: … ▶“** (in der gemeinsamen Runde **„Weiter ▶“**) gehen und drücken.
+   Danach: Die nächste Seite erscheint, der Knopf „Weiter: … ▶“ bleibt bestehen und behält den Fokus (sichtbarer Fokusrahmen, nur der Beschriftungstext wechselt), der Fokus springt nicht an den Seitenanfang. Die nächste Tab-Taste geht in der Übung weiter.
+8. In einer gemeinsamen Runde (zwei iPads in derselben Aufgabe): Bis zur letzten Karte weiterblättern. **Einmal „Fertig ✓“** drücken, und zwar auf dem Gerät, das blättern darf (das Kind am Zug bzw. das Lehrergerät); das andere iPad hat diesen Knopf nicht.
+   Danach: Der Zustand der Aufgabe ist geteilt, ein einziges „Fertig ✓“ beendet die Runde auf **allen** iPads dieser Aufgabe: Überall steht „Geschafft! 🎉“. Der Fokus liegt nur auf dem Gerät, auf dem gedrückt wurde, auf dieser Überschrift (die nächste Tab-Taste geht von dort weiter).
+9. Das andere iPad beobachten.
+   Danach: Dort steht ebenfalls „Geschafft! 🎉“, aber der Fokus springt **nicht** dorthin; er bleibt, wo er war. **Nicht offensichtlich:** Wenn ein anderes Gerät die Runde beendet, darf es dem iPad den Fokus nicht wegnehmen, während dort noch gelesen oder getippt wird.
+10. **Nur mit VoiceOver:** Schritt 7 und 8 wiederholen (doppeltippen).
+    Danach: VoiceOver liest nach dem Seitenwechsel ein Element der Übung, nicht den Seitenkopf; auf dem Gerät mit dem „Fertig ✓“ liest es „Geschafft!“, auf dem anderen iPad wird der Fokus nicht auf die Überschrift gesetzt.
+11. In einer gemeinsamen Geschichtenrunde (Tastatur): Als lesendes Kind **„Vorgelesen ✓“** drücken (Modus „Erst zuhören“), und in einer Runde im Modus „Schnappen“ als wartendes Kind **„Ich lese!“** drücken, solange die Lehrkraft noch nicht geantwortet hat.
+    Danach: Der Fokus bleibt auf dem gedrückten Knopf (sichtbarer Fokusrahmen), auch während das iPad auf die Lehrkraft wartet. Er springt nicht an den Seitenanfang. Ein wartender Knopf ist nur „aria-disabled“ (nicht gesperrt), deshalb bleibt der Fokus darauf. Wird „Ich lese!“ abgelehnt, bleibt der Knopf bis zu 4 Sekunden ausgegraut und kann danach erneut gedrückt werden; kommt auf „Vorgelesen ✓“ 4 Sekunden lang keine Antwort, erscheint „Das Lehrergerät hat nicht geantwortet …“. **Nicht offensichtlich:** Nach einem angenommenen „Vorgelesen ✓“ bzw. „Ich lese!“ verschwindet der Knopf; der Fokus wandert dann nach der Regel der Fußleiste (auf den gleichnamigen Knopf des neuen Zustands, sonst auf „Weiter“, sonst auf die Fußleiste selbst; nie auf „◀ Zurück“), nicht an den Seitenanfang.
+12. In **Zahlen und Preise** ein Münz-Level (z. B. Level 1 „Pfund legen“) öffnen, mit der Tastatur eine Münze aus der Gruppe **„Münzen“** auf das Tablett legen (Tab zur Münze, Eingabe), dann mit Tab zu **„… wieder wegnehmen“** gehen und die **einzige** Münze wegnehmen. Danach noch einmal zwei Münzen legen und **„Leeren“** drücken.
+    Danach: Nach dem Wegnehmen der letzten Münze und nach „Leeren“ liegt der Fokus auf der **ersten Münze der Gruppe „Münzen“** (nicht auf dem Tablett oder der Übung, nicht am Seitenanfang); Eingabe legt dort gleich die nächste Münze. Wird von zwei Münzen nur eine weggenommen, bleibt der Fokus auf der Münze, die auf dem Tablett bleibt („… wieder wegnehmen“). Mit VoiceOver (Doppeltippen) liest VoiceOver als Nächstes die erste Münze, nicht den Seitenkopf.
+13. In einer gemeinsamen Geschichtenrunde mit Wahl (Tastatur): Auf dem iPad des lesenden Kindes mit Tab zu **„A wählen“** gehen und Eingabe drücken; danach auf dem Lehrergerät zu **„B wählen“** gehen und Eingabe drücken.
+    Danach: Auf beiden Geräten bleibt der Fokus auf dem gedrückten Knopf (er heißt jetzt „… gewählt ✓“); „Weiter ▶“ ist freigeschaltet und mit Tab erreichbar. Der Fokus fällt nicht an den Seitenanfang und liegt auf dem Lehrergerät nie auf „später“ der Steuerung (eine weitere Eingabe dort würde die Kinder umsortieren).
+14. In einer gemeinsamen Runde auf dem Lehrergerät (Tastatur, kurzes Fenster oder iPad quer) mit **Tab** durch die ganze Seite gehen, bis wieder der Seitenanfang kommt.
+    Danach: Jedes Steuerelement, das den Fokus bekommt, liegt über der unteren Leiste mit „Weiter ▶“ (die Seite rollt nach, nichts verschwindet dahinter). Das Halten von Eingabe auf einem Knopf blättert nur einen Schritt (siehe MT-82 in `08_netz.md`).
+
+## MT-MZ: Münze ziehen blättert nicht um (Zahlen und Preise)
+
+**Voraussetzungen:** Ein echtes iPad. **Rechnen › Zahlen und Preise**, Level 1 („Pfund legen“), „Los ▶“ ist getippt.
+
+**Schritte:**
+1. Eine **£1-Münze** mit dem Finger auf das Tablett ziehen, dabei **waagerecht** (nach links oder rechts) über das Tablett fahren und loslassen.
+   Danach: Die Münze liegt auf dem Tablett. Die Seite wechselt **nicht** zur Nachbarseite („‹ Geteilt“).
+2. Eine Münze weit nach links oder rechts aus dem Tablett herausziehen und neben dem Tablett loslassen.
+   Danach: Es liegt nichts Neues auf dem Tablett, und die Seite wechselt **nicht**.
+3. Mit dem Finger auf einer **leeren Fläche** (neben den Münzen und dem Tablett) kräftig waagerecht wischen.
+   Danach: Die Seite wechselt wie gewohnt zur Nachbarseite („‹ Geteilt“). **Nicht offensichtlich:** Das Wischen auf freier Fläche darf durch den Schutz der Münzen nicht gesperrt sein. Beim Zurückwischen beginnt die Runde wieder bei „Los ▶“ (bekannt, kein Fehler dieses Tests).
+
+## MT-UE: Versteckte Überschriften mit dem VoiceOver-Rotor
+
+**Voraussetzungen:** Ein echtes iPad mit eingeschaltetem VoiceOver (Einstellungen › Bedienungshilfen). Namen sind eingetragen (MT-21). Für Teil B zusätzlich ein zweites iPad, das der Stunde beigetreten ist (08_netz.md).
+
+**Schritte:**
+1. Teil A, allein: **Lesen › Geschichten**, Level 1, „Los ▶“ tippen. Den Rotor mit zwei Fingern drehen, bis „Überschriften“ gewählt ist, und mit einem Finger nach unten streichen.
+   Danach: VoiceOver nennt zuerst die Überschrift der Ebene 1 mit dem Namen der Übung („Geschichten“), dann eine Überschrift der Ebene 2: „Karte 1 von 26“. Auf dem Bildschirm sind diese beiden Überschriften nicht zu sehen.
+2. Auf **„Weiter: Tom ▶“** tippen und den Rotor wieder auf „Überschriften“ stellen.
+   Danach: Die Überschrift der Ebene 2 heißt „Karte 2 von 26“. **Nicht offensichtlich:** Es gibt je Seite genau eine Überschrift der Ebene 1 und eine Karten-Überschrift, keine alte „Karte 1 von 26“ daneben.
+3. Dasselbe in einer zweiten Übung, z. B. **Rechnen › Plus**.
+   Danach: Die Überschrift der Ebene 1 heißt „Plus“, darunter „Karte 1 von …“ mit der Kartenzahl der Übung.
+   Danach, in **Sprechen › Gespräche** (Level 1, nach „Weiter“): Die Überschrift der Ebene 2 heißt „Zeile 2“, nie „Karte 2 von 2“. **Nicht offensichtlich:** Ein Gespräch wächst mit jeder Wahl, darum gibt es hier keine Gesamtzahl.
+4. Teil B, gemeinsame Runde: Auf dem Lehrer-iPad eine Aufgabe an das zweite iPad schicken; auf dem zweiten iPad mit dem Rotor „Überschriften“ durchstreichen.
+   Danach: Auch hier eine Überschrift der Ebene 1 mit dem Namen der Übung und eine der Ebene 2 „Karte N von M“; nach „Weiter“ des Lehrers zählt N mit.
+
+**Ergebnis:** Der Rotor findet auf jeder Seite einen Namen der Übung und die Nummer der Karte; sichtbar ändert sich nichts.
+
+## MT-NM: Was VoiceOver und Sprachsteuerung vorlesen (Namen der Bedienelemente)
+
+**Voraussetzungen:** Ein echtes iPad mit eingeschaltetem VoiceOver (Einstellungen › Bedienungshilfen); für Schritt 6 zusätzlich Sprachsteuerung. Namen sind eingetragen (MT-21).
+
+**Schritte:**
+1. **Sprechen › Gefühle**, Level 3 „Sätze selbst sagen“ öffnen und mit Wischen auf ein verdecktes Wort („?“) gehen.
+   Danach: VoiceOver liest „verdeckt: <Deutsch> – antippen zum Aufdecken“ (ohne das englische Wort). Steht dasselbe deutsche Wort zweimal im Satz, heißt es zusätzlich „– 1. von 2“ bzw. „– 2. von 2“. Nach dem Doppeltippen liest VoiceOver das englische Wort (samt Deutsch).
+2. **Lesen › Geschichten**, Level 8 „A Dragon in the Park – Deutsch verdeckt“, „Los ▶“, auf einen Knopf „Deutsch?“ wischen.
+   Danach: VoiceOver liest „Deutsch? zu <englisches Wort> aufdecken“ (bei zwei gleichen Wörtern mit „– 1. von 2“ usw.).
+3. **Sprechen › Gespräche**, ein Gespräch beginnen, zwei Antworten wählen und durch die Blasen unter „Gespräch bisher“ wischen.
+   Danach: Jede Blase ist eine Gruppe „Zeile N, Rolle A“ bzw. „Zeile N, Rolle B“.
+4. **Lesen › Zeitformen**, Level 1 (Karten mit mehreren Zeilen) durchwischen.
+   Danach: Jede Zeile einer Karte ist eine Gruppe, genannt nach ihrer Zeilenbeschriftung (z. B. „Present · Gegenwart“), sonst „Satz N“. Eine Karte mit nur einer Zeile hat keine solche Gruppe. Bei **Sprechen › Erklären**, Level 1, heißt die Zeile mit dem großen Wort „Das Wort“, die Sätze darunter „Satz 1“, „Satz 2“, … (ohne Lücke; die Überschrift „So kannst du es erklären“ steht sichtbar über dem ersten).
+5. Die Knöpfe unter „Level wählen“ durchwischen; dann den Knopf „Level N“ der Kopfzeile der Übung.
+   Danach: Die Wahlknöpfe heißen „Level N: <Name des Levels>“ (der aktuelle ist „gedrückt“). Der Knopf in der Kopfzeile heißt „Level N – neu anfangen“ (er erscheint nur dort, nicht bei den Wahlknöpfen).
+6. In einem Gespräch die Antwortkarten durchwischen; mit Sprachsteuerung „Tippe B sagen“ sagen.
+   Danach: Jede Karte ist eine Gruppe „Antwort A“, „Antwort B“, „Antwort C“, darin die Knöpfe „A anhören“ bzw. „B anhören“ und „Text zeigen“ (die Sätze sind zuerst verdeckt), „Alle zusammen“ und „B sagen“. Sprachsteuerung tippt den Knopf mit dem sichtbaren Text („B sagen“); die Gruppe selbst ist kein Knopf.
+
+**Ergebnis:** Alle genannten Elemente haben einen verständlichen Namen mit Nummer bzw. Rolle; sichtbar ändert sich nichts.

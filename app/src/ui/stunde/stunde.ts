@@ -26,6 +26,10 @@ export interface StundeApi {
   readonly verbunden: readonly Verbunden[];
   /** Why the last request was refused, or what went wrong. */
   readonly meldung: string | undefined;
+  /** Counts every `meldung` that is set; pass it to `hoerbar()` so a repeated identical message is announced again. */
+  readonly meldungNr: number;
+  /** `meldung` was set less than MELDUNG_FRISCH_MS ago: news for the wheel and the choice page, not an old word. */
+  readonly meldungFrisch: boolean;
   /** An iPad out of the lesson (reloaded, connection lost) that may take its old place again. */
   readonly ausweis: Ausweis | undefined;
   /** The number the next new iPad gets („iPad 3“) — an iPad that comes back keeps its own. */
@@ -33,11 +37,10 @@ export interface StundeApi {
   /** The host opens the lesson (the first „Einladen“). */
   eroeffnen(): void;
   /** The host took a device on: its first message says whether it comes back (same place) or is new. */
-  aufnehmen(kanal: Kanal): void;
+  aufnehmen(kanal: Kanal, platzFuer?: string): void;
   /** An iPad is connected to the host: it says who it was, the host's greeting tells it its name. */
   beitreten(kanal: Kanal): void;
-  /** A request: on the host applied at once, on an iPad sent to the host. */
-  /** False when the teacher's device refused it (`meldung` says why); an iPad only sends, so true. */
+  /** A request: on the host applied at once, on an iPad sent to the host. False when the teacher's device refused it (`meldung` says why); an iPad only sends, so true. */
   anfragen(anfrage: Anfrage): boolean;
   /**
    * The host gives a task to chosen children (their ids): only their devices show it until it is done; several
@@ -51,16 +54,18 @@ export interface StundeApi {
     kinder: readonly string[],
     mehr?: { readonly modus?: Modus; readonly ersetzt?: string },
   ): boolean;
-  /** The host ends one task; the others run on. */
+  /** The host ends one task; the others run on. Ignored for a moment after one ended (`beendenGesperrt`). */
   beenden(aufgabe: string): void;
+  readonly beendenGesperrt: boolean;
   /** The task the host looks at (its tab) — the first one when this one is not running (any more). */
   readonly ansicht: string | undefined;
   ansehen(aufgabe: string): void;
   /**
    * „🔊 Für alle“ (synchronous playback on all devices): the host has the clip played on
    * every iPad of the task and here at the same moment, a little ahead (logic/stunde/uhr.ts). Elsewhere: only here.
+   * `spaet`: as in io/vorlesen.ts (the clip sounds here after all, after it resolved 'fehler').
    */
-  fuerAlle(aufgabe: string, text: string): Promise<VorlesErgebnis>;
+  fuerAlle(aufgabe: string, text: string, spaet?: () => void): Promise<VorlesErgebnis>;
   /** „Klingt falsch?“ on an iPad in the lesson: passed on to the teacher's device, which keeps it under the iPad's name. */
   melden(m: Meldung): void;
   ping(geraetId: string): void;

@@ -2,11 +2,31 @@ import { useContext, useEffect, useRef, useState } from 'react';
 import { meldungSpeichern } from '../../io/meldungen';
 import { beimAbspielen, type Gespielt } from '../../io/vorlesen';
 import { EIGENES, gesperrt, type Meldung } from '../../logic/meldungen/meldungen';
+import { bereichFokussieren } from '../fokusRettung';
 import { Kontext } from '../stunde/stunde';
-import { FARBE, knopf } from '../uebungen/stil';
+import { FARBE, klein } from '../uebungen/stil';
 
 /** How long „Klingt falsch?“ stays after a clip started to sound. */
 const OFFEN_MS = 20000;
+
+/** Visible text of the button; its accessible name starts with it (Label in Name, WCAG 2.5.3). */
+export const KNOPF_TEXT = 'Klingt falsch?';
+
+/** The report button; its name continues the visible text with what it reports. */
+export function MeldeKnopf({ text, onMelden, knopfRef }: { text: string; onMelden: () => void; knopfRef?: React.Ref<HTMLButtonElement> }) {
+  return (
+    <button
+      ref={knopfRef}
+      type="button"
+      onClick={onMelden}
+      data-fokus-nie=""
+      style={{ ...klein, alignSelf: 'flex-start', fontSize: 15, fontWeight: 600, color: FARBE.leise }}
+      aria-label={`${KNOPF_TEXT} Aussprache von „${text}“ melden`}
+    >
+      ⚑ {KNOPF_TEXT}
+    </button>
+  );
+}
 
 /**
  * „⚑ Klingt falsch?“ under the card for a while after a clip played, to report a wrong
@@ -18,6 +38,7 @@ export function KlingtFalsch() {
   const imUnterricht = stunde?.sitzung?.rolle === 'geraet';
   const [zuletzt, setZuletzt] = useState<Gespielt | undefined>();
   const letzter = useRef(-Infinity);
+  const knopfRef = useRef<HTMLButtonElement>(null);
   const [gemeldet, setGemeldet] = useState<string | undefined>();
   useEffect(() => {
     let frist: number | undefined;
@@ -25,7 +46,15 @@ export function KlingtFalsch() {
       setZuletzt(g);
       setGemeldet(undefined);
       window.clearTimeout(frist);
-      frist = window.setTimeout(() => setZuletzt(undefined), OFFEN_MS);
+      frist = window.setTimeout(() => {
+        // The button vanishes without a press: a person focused on it keeps a place (the card's area), not the page.
+        const knopf = knopfRef.current;
+        if (knopf && document.activeElement === knopf) {
+          const bereich = knopf.closest<HTMLElement>('[data-fokus-bereich]') ?? knopf.closest<HTMLElement>('main');
+          if (bereich) bereichFokussieren(bereich);
+        }
+        setZuletzt(undefined);
+      }, OFFEN_MS);
     });
     return () => {
       weg();
@@ -33,13 +62,6 @@ export function KlingtFalsch() {
     };
   }, []);
   if (!zuletzt) return null;
-  if (gemeldet === zuletzt.text) {
-    return (
-      <p style={{ margin: 0, color: FARBE.leise, fontSize: 15 }}>
-        {imUnterricht ? 'Gemeldet ✓ – danke! Die Meldung geht ans Lehrergerät.' : 'Gemeldet ✓ – danke! Sie steht unter „⚑ Gemeldete Aussprachen“.'}
-      </p>
-    );
-  }
   const melden = () => {
     if (gesperrt(letzter.current, Date.now())) return;
     letzter.current = Date.now();
@@ -48,14 +70,17 @@ export function KlingtFalsch() {
     if (imUnterricht) stunde.melden(m);
     setGemeldet(zuletzt.text);
   };
+  // The live region is there before the report is made, so the confirmation is announced (focus moves on to „Weiter“).
+  const bestaetigt = gemeldet === zuletzt.text;
   return (
-    <button
-      type="button"
-      onClick={melden}
-      style={{ ...knopf, alignSelf: 'flex-start', padding: '6px 12px', fontSize: 15, fontWeight: 600, color: FARBE.leise }}
-      aria-label={`Aussprache von „${zuletzt.text}“ melden`}
-    >
-      ⚑ Klingt falsch?
-    </button>
+    <div style={{ alignSelf: 'flex-start' }}>
+      {!bestaetigt && (
+        <MeldeKnopf text={zuletzt.text} onMelden={melden} knopfRef={knopfRef} />
+      )}
+      <p role="status" style={{ margin: 0, color: FARBE.leise, fontSize: 15 }}>
+        {bestaetigt &&
+          (imUnterricht ? 'Gemeldet ✓ – danke! Die Meldung geht ans Lehrergerät.' : 'Gemeldet ✓ – danke! Sie steht unter „⚑ Gemeldete Aussprachen“.')}
+      </p>
+    </div>
   );
 }

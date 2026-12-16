@@ -1,6 +1,10 @@
+import { Ansage } from '../Ansage';
 import { useState } from 'react';
 import { nameEntfernen, nameHinzufuegen } from '../../logic/uebungen/runde';
-import { FARBE, hauptknopf, knopf } from './stil';
+import { FARBE, ZIEL, hauptknopf, knopf } from './stil';
+import { useFokusBei } from './fokus';
+import { ohneTastenwiederholung, useSchrittSperre } from './entprellen';
+import { hoerbar } from '../../logic/meldungen/wiederholung';
 
 /**
  * „Wer macht mit?“ — shown while no names are stored on the device and from „Namen ändern“ (the names stay, not typed again for every exercise); several people at one iPad each
@@ -19,8 +23,18 @@ export function Teilnehmer({
   onLos: () => void;
   hinweis?: string | undefined;
 }) {
+  // The page replaces the button just pressed („Namen ändern“): focus goes to its heading, not to the page.
+  const ueberschrift = useFokusBei<HTMLHeadingElement>(true);
   const [eingabe, setEingabe] = useState('');
-  const [fehler, setFehler] = useState<string>();
+  // After a removal the next chip's ✕ moves under the finger: the second tap of a double tap would remove that name
+  // too (and with the last name the stored story, io/namen.ts). Shared stamp with the round's steps (the app's, ui/uebungen/entprellen.ts).
+  const schrittFrei = useSchrittSperre();
+  const [fehler, setFehlerText] = useState<string>();
+  const [fehlerNr, setFehlerNr] = useState(0);
+  const setFehler = (neu: string | undefined) => {
+    setFehlerText(neu);
+    if (neu !== undefined) setFehlerNr((n) => n + 1);
+  };
   const dazu = () => {
     const r = nameHinzufuegen(namen, eingabe);
     if (r.ok) {
@@ -31,11 +45,34 @@ export function Teilnehmer({
       setFehler(r.fehler);
     }
   };
+  // A name typed but not yet added with „Dazu“ takes part too: „Los geht's“ takes it in through the same check.
+  const offen = eingabe.trim() !== '' ? nameHinzufuegen(namen, eingabe) : undefined;
+  const anzahl = offen?.ok ? offen.namen.length : namen.length;
+  const los = () => {
+    if (offen !== undefined && !offen.ok) return setFehler(offen.fehler);
+    // A page change: asks the guard (the second tap of a double tap on „Namen ändern“ must not close the page again).
+    // After the check of the typed name: a refused name changes nothing, so it stamps nothing.
+    if (!schrittFrei(true)) return;
+    if (offen !== undefined) {
+      onNamen(offen.namen);
+      setEingabe('');
+      setFehler(undefined);
+    }
+    onLos();
+  };
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, color: FARBE.text }}>
+    <div
+      tabIndex={-1}
+      data-fokus-bereich=""
+      role="group"
+      aria-label="Wer macht mit?"
+      // A held Enter or Space on a ✕ would remove one name per auto-repeat.
+      onKeyDownCapture={ohneTastenwiederholung}
+      style={{ display: 'flex', flexDirection: 'column', gap: 16, color: FARBE.text, outline: 'none' }}
+    >
       <div>
         <p style={{ margin: 0, color: FARBE.leise, fontSize: 16 }}>{uebung}</p>
-        <h2 style={{ margin: '4px 0 0', fontSize: 30 }}>Wer macht mit?</h2>
+        <h2 ref={ueberschrift} tabIndex={-1} style={{ margin: '4px 0 0', fontSize: 30, outline: 'none' }}>Wer macht mit?</h2>
         <p style={{ margin: '6px 0 0', fontSize: 16, color: FARBE.leise }}>
           Jeden Namen eintippen und „Dazu“ antippen. Sitzen mehrere Kinder an einem iPad, alle
           eintragen – jedes Kind bekommt eigene Einsätze. Ein Vorname reicht.
@@ -55,6 +92,8 @@ export function Teilnehmer({
           placeholder="Name"
           autoComplete="off"
           autoCapitalize="words"
+          autoCorrect="off"
+          spellCheck={false}
           enterKeyHint="done"
           style={{
             flex: 1,
@@ -62,40 +101,44 @@ export function Teilnehmer({
             fontSize: 22,
             padding: '12px 14px',
             borderRadius: 12,
-            border: `2px solid ${FARBE.rand}`,
+            border: `2px solid ${FARBE.feld}`,
           }}
         />
         <button type="submit" style={knopf}>
           Dazu
         </button>
       </form>
-      {(fehler ?? hinweis) && (
-        <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
-          {fehler ?? hinweis}
-        </p>
-      )}
+      <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
+        {fehler !== undefined ? hoerbar(fehler, fehlerNr) : hinweis}
+      </Ansage>
       {namen.length > 0 && (
-        <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        <ol data-fokus-weiter='input[aria-label="Name"]' style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: 14 }}>
           {namen.map((name, i) => (
             <li
               key={name}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 6,
+                gap: 8,
                 background: FARBE.gruenHell,
                 borderRadius: 999,
-                padding: '6px 6px 6px 14px',
+                padding: '4px 4px 4px 14px',
                 fontSize: 20,
                 fontWeight: 600,
+                overflowWrap: 'anywhere',
+                maxWidth: '100%',
+                boxSizing: 'border-box',
               }}
             >
               <span style={{ color: FARBE.leise, fontSize: 15 }}>{i + 1}.</span> {name}
               <button
                 type="button"
                 aria-label={`${name} entfernen`}
-                onClick={() => onNamen(nameEntfernen(namen, i))}
-                style={{ ...knopf, padding: '2px 10px', fontSize: 18, background: 'transparent' }}
+                onClick={() => {
+                  if (!schrittFrei(true)) return;
+                  onNamen(nameEntfernen(namen, i));
+                }}
+                style={{ ...knopf, minWidth: ZIEL, minHeight: ZIEL, padding: '0 8px', fontSize: 18, background: 'transparent', borderRadius: 999 }}
               >
                 ✕
               </button>
@@ -105,13 +148,13 @@ export function Teilnehmer({
       )}
       <button
         type="button"
-        disabled={namen.length === 0}
-        onClick={onLos}
-        style={{ ...hauptknopf, opacity: namen.length === 0 ? 0.4 : 1, alignSelf: 'flex-start' }}
+        disabled={anzahl === 0 && offen === undefined}
+        onClick={los}
+        style={{ ...hauptknopf, opacity: anzahl === 0 && offen === undefined ? 0.4 : 1, alignSelf: 'flex-start' }}
       >
-        {namen.length === 0
+        {anzahl === 0
           ? 'Erst Namen eintragen'
-          : `Los geht's mit ${namen.length === 1 ? '1 Person' : `${namen.length} Personen`} ▶`}
+          : `Los geht's mit ${anzahl === 1 ? '1 Person' : `${anzahl} Personen`} ▶`}
       </button>
     </div>
   );

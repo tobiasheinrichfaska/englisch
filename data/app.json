@@ -11,11 +11,11 @@
             { "quelle": "day-at-the-zoo" },
             { "geschichte": "g2-picnic" },
             { "geschichte": "g3-birthday-cake" },
-            { "name": "A Night in the Tent – mit 1 Entscheidung", "geschichte": "g4-night-in-the-tent" },
-            { "name": "Where is Bobo? – mit 2 Entscheidungen", "geschichte": "g5-where-is-bobo" },
-            { "name": "The New Boy – mit 3 Entscheidungen", "geschichte": "g6-the-new-boy" },
-            { "name": "A Robot in the Class – mit 3 Entscheidungen", "geschichte": "g7-robot-in-the-class" },
-            { "name": "A Dragon in the Park – Deutsch verdeckt", "geschichte": "g8-dragon-in-the-park", "verdecken": "de" }
+            { "name": "{A Night in the Tent} – mit 1 Entscheidung", "geschichte": "g4-night-in-the-tent" },
+            { "name": "{Where is Bobo?} – mit 2 Entscheidungen", "geschichte": "g5-where-is-bobo" },
+            { "name": "{The New Boy} – mit 3 Entscheidungen", "geschichte": "g6-the-new-boy" },
+            { "name": "{A Robot in the Class} – mit 3 Entscheidungen", "geschichte": "g7-robot-in-the-class" },
+            { "name": "{A Dragon in the Park} – Deutsch verdeckt", "geschichte": "g8-dragon-in-the-park", "verdecken": "de" }
           ]
         },
         {
@@ -24,8 +24,8 @@
             { "name": "Drei Zeitformen mit Deutsch", "saetze": [1, 8] },
             { "name": "Neue Sätze", "saetze": [9, 32], "mischen": true, "anzahl": 8 },
             { "name": "Deutsch verdeckt", "saetze": [1, 32], "deutsch": false, "mischen": true, "anzahl": 8 },
-            { "name": "Present gegeben – Past und Future selbst sagen", "saetze": [1, 32], "sichtbar": "present", "mischen": true, "anzahl": 8 },
-            { "name": "Past gegeben – Present und Future selbst sagen", "saetze": [1, 32], "sichtbar": "past", "mischen": true, "anzahl": 8 },
+            { "name": "{Present} gegeben – {Past} und {Future} selbst sagen", "saetze": [1, 32], "sichtbar": "present", "mischen": true, "anzahl": 8 },
+            { "name": "{Past} gegeben – {Present} und {Future} selbst sagen", "saetze": [1, 32], "sichtbar": "past", "mischen": true, "anzahl": 8 },
             { "name": "Eine Zeitform gegeben – die anderen selbst sagen", "saetze": [1, 32], "sichtbar": "wechselnd", "mischen": true, "anzahl": 8 },
             { "name": "Fragen in drei Zeitformen", "saetze": [33, 40] },
             { "name": "Fragen – eine Zeitform gegeben", "saetze": [33, 40], "sichtbar": "wechselnd", "mischen": true, "anzahl": 8 },
@@ -50,14 +50,14 @@
           "id": "gefuehle", "name": "Gefühle",
           "level": [
             { "name": "Gefühle-Wörter", "art": "wortliste", "datei": "gefuehle", "liste": "woerter", "anzahl": 12 },
-            { "name": "Sätze: I am happy", "quelle": "feelings" },
+            { "name": "Sätze: {I am happy}", "quelle": "feelings" },
             { "name": "Sätze selbst sagen", "quelle": "feelings", "verdecken": "en" },
             { "name": "Fragen und Antworten", "art": "dialog", "datei": "gefuehle", "liste": "fragen" },
             { "name": "Antwort selbst sagen", "art": "dialog", "datei": "gefuehle", "liste": "fragen", "verdecken": "antwort" },
-            { "name": "Warum? – because", "art": "satzliste", "datei": "gefuehle", "liste": "weil" },
-            { "name": "Why? – Fragen und Antworten", "art": "dialog", "datei": "gefuehle", "liste": "warum" },
-            { "name": "Why? – Antwort selbst sagen", "art": "dialog", "datei": "gefuehle", "liste": "warum", "verdecken": "antwort" },
-            { "name": "because-Sätze selbst sagen", "art": "satzliste", "datei": "gefuehle", "liste": "weil", "verdecken": "en" }
+            { "name": "Warum? – {because}", "art": "satzliste", "datei": "gefuehle", "liste": "weil" },
+            { "name": "{Why?} – Fragen und Antworten", "art": "dialog", "datei": "gefuehle", "liste": "warum" },
+            { "name": "{Why?} – Antwort selbst sagen", "art": "dialog", "datei": "gefuehle", "liste": "warum", "verdecken": "antwort" },
+            { "name": "{because}-Sätze selbst sagen", "art": "satzliste", "datei": "gefuehle", "liste": "weil", "verdecken": "en" }
           ]
         },
         {
@@ -70,7 +70,9 @@
             { "gespraech": "d5-plans" },
             { "gespraech": "d6-weekend" },
             { "gespraech": "d7-market" },
-            { "gespraech": "d8-town" }
+            { "gespraech": "d8-town" },
+            { "gespraech": "d9-help" },
+            { "gespraech": "d10-shop" }
           ]
         },
         {
@@ -94,7 +96,18 @@
         { "id": "plus", "name": "Plus", "art": "rechnen", "rechenart": "plus", "anzahl": 10, "level": "plus-minus" },
         { "id": "minus", "name": "Minus", "art": "rechnen", "rechenart": "minus", "anzahl": 10, "level": "plus-minus" },
         { "id": "einmaleins", "name": "Mal", "art": "rechnen", "rechenart": "mal", "anzahl": 10, "level": "mal-geteilt" },
-        { "id": "geteilt", "name": "Geteilt", "art": "rechnen", "rechenart": "geteilt", "anzahl": 10, "level": "mal-geteilt" }
+        { "id": "geteilt", "name": "Geteilt", "art": "rechnen", "rechenart": "geteilt", "anzahl": 10, "level": "mal-geteilt" },
+        {
+          "id": "preise", "name": "Zahlen und Preise", "art": "preise", "anzahl": 8,
+          "level": [
+            { "name": "Pfund legen", "modus": "ziehen", "muenzen": [100, 200], "von": 100, "bis": 1000, "schritt": 100 },
+            { "name": "Pence legen", "modus": "ziehen", "muenzen": [5, 10, 20, 50], "von": 10, "bis": 95, "schritt": 5 },
+            { "name": "Pfund und Pence legen", "modus": "ziehen", "muenzen": [5, 10, 20, 50, 100, 200], "von": 105, "bis": 495, "schritt": 5 },
+            { "name": "Pfund und Pence antippen", "modus": "tippen", "muenzen": [5, 10, 20, 50, 100, 200], "von": 105, "bis": 995, "schritt": 5 },
+            { "name": "Welche Zahl ist es?", "modus": "zahl", "von": 5, "bis": 995, "schritt": 5 },
+            { "name": "Preis selbst sagen", "modus": "sagen", "von": 5, "bis": 995, "schritt": 5 }
+          ]
+        }
       ]
     },
     {
@@ -128,6 +141,18 @@
             { "name": "25 Verben – eine Form gegeben", "erste": 25, "anzahl": 15 },
             { "name": "Alle 70 – eine Form gegeben", "anzahl": 15 },
             { "name": "Alle 70 – nur Deutsch gegeben", "modus": "deutsch", "anzahl": 15 }
+          ]
+        },
+        {
+          "id": "dreistufen", "name": "Wörter in drei Schritten", "art": "dreistufen", "anzahl": 3,
+          "level": [
+            { "name": "Start-Wörter", "sets": ["START"] },
+            { "name": "Satz-Wörter", "sets": ["SATZ"] },
+            { "name": "Schule", "sets": ["SCHULE"] },
+            { "name": "Zuhause", "sets": ["ZUHAUSE"] },
+            { "name": "Essen", "sets": ["ESSEN"] },
+            { "name": "Freizeit", "sets": ["FREIZEIT"] },
+            { "name": "Alle Wörter gemischt", "sets": ["START", "SATZ", "SCHULE", "ZUHAUSE", "ESSEN", "FREIZEIT"], "anzahl": 6 }
           ]
         }
       ]

@@ -64,7 +64,7 @@
       "id": "katze-gross",
       "rolle": "B",
       "optionen": [
-        { "text": "No,=Nein, it=es is=ist small.=klein. And=Und your=dein weekend?=Wochenende?", "ziel": "erzaehlen" },
+        { "text": "No,=Nein, it=sie is=ist small.=klein. And=Und your=dein weekend?=Wochenende?", "ziel": "erzaehlen" },
         { "text": "Yes!=Ja! It=Es is=ist a=ein tiger!=Tiger!", "ziel": "tiger" }
       ]
     },
@@ -145,7 +145,7 @@
       "id": "mag",
       "rolle": "A",
       "optionen": [
-        { "text": "I=Ich like=mag dogs.=Hunde. My=Mein grandpa=Opa has=hat a=einen dog.=Hund.", "ziel": "opa-hund" },
+        { "text": "I=Ich like=mag dogs.=Hunde. I=Ich visit=besuche my=meinen grandpa.=Opa. He=Er has=hat a=einen dog.=Hund.", "ziel": "opa-hund" },
         { "text": "I=Ich like=mag fish!=Fisch! Yum!=Lecker!", "ziel": "fisch" }
       ]
     },
@@ -161,7 +161,7 @@
       "id": "samstag",
       "rolle": "A",
       "optionen": [
-        { "text": "So=So cool!=cool! What=Was time?=Zeit?", "ziel": "zeit" },
+        { "text": "So=So cool!=cool! What=Wie time?=spät?", "ziel": "zeit" },
         { "text": "Saturday?=Samstag? Sorry,=Entschuldigung, I=ich visit=besuche my=meinen grandpa.=Opa.", "ziel": "sorry" }
       ]
     },
@@ -257,8 +257,8 @@
       "id": "zeit",
       "rolle": "B",
       "optionen": [
-        { "text": "At=An ten.=zehn. See=Sehe you!=dich!", "ziel": "tschuess-a" },
-        { "text": "At=An four.=vier. Bring=Bring a=einen ball!=Ball!", "ziel": "ball" }
+        { "text": "At=Um ten.=zehn. See_you!=Bis_bald!", "ziel": "tschuess-a" },
+        { "text": "At=Um four.=vier. Bring=Bring a=einen ball!=Ball!", "ziel": "ball" }
       ]
     },
     {
@@ -281,8 +281,8 @@
       "id": "samstag-b",
       "rolle": "B",
       "optionen": [
-        { "text": "So=So cool!=cool! What=Was time?=Zeit?", "ziel": "zeit-a" },
-        { "text": "So=So cool!=cool! See=Sehe you=dich on=am Saturday!=Samstag!", "ziel": "tschuess-a" }
+        { "text": "So=So cool!=cool! What=Wie time?=spät?", "ziel": "zeit-a" },
+        { "text": "So=So cool!=cool! See_you=Bis_bald on=am Saturday!=Samstag!", "ziel": "tschuess-a" }
       ]
     },
     {
@@ -290,7 +290,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "Yes!=Ja! Come=Komm on=am Sunday!=Sonntag!", "ziel": "sonntag" },
-        { "text": "No!=Nein! It=Es is=ist my=mein cake!=Kuchen!", "ziel": "mein-kuchen" }
+        { "text": "No!=Nein! It=Er is=ist my=mein cake!=Kuchen!", "ziel": "mein-kuchen" }
       ]
     },
     {
@@ -314,15 +314,15 @@
       "rolle": "A",
       "optionen": [
         { "text": "Yes,=Ja, very=sehr big!=groß! Bye!=Tschüss!", "ziel": "tschuess-b" },
-        { "text": "No,=Nein, it=es is=ist small=klein and=und very=sehr cool.=cool." }
+        { "text": "No,=Nein, it=er is=ist small=klein and=und very=sehr cool.=cool." }
       ]
     },
     {
       "id": "mitkommen",
       "rolle": "A",
       "optionen": [
-        { "text": "Yes!=Ja! Come=Komm on=am Saturday!=Samstag!" },
-        { "text": "Yes,=Ja, cool!=cool! See=Sehe you=dich on=am Saturday!=Samstag!" }
+        { "text": "Yes!=Ja! Come=Komm on=am Sunday!=Sonntag!" },
+        { "text": "Yes,=Ja, cool!=cool! See_you=Bis_bald on=am Sunday!=Sonntag!" }
       ]
     },
     {
@@ -346,22 +346,22 @@
       "rolle": "A",
       "optionen": [
         { "text": "So=So cool!=cool! Thank=Danke you!=dir!" },
-        { "text": "Yes,=Ja, please!=bitte! Come=Komm on=am Saturday!=Samstag!" }
+        { "text": "Yes,=Ja, please!=bitte! Come=Komm on=am Sunday!=Sonntag!" }
       ]
     },
     {
       "id": "zeit-a",
       "rolle": "A",
       "optionen": [
-        { "text": "At=An four.=vier. See=Sehe you!=dich!" },
-        { "text": "At=An ten.=zehn. Bring=Bring a=einen ball!=Ball!" }
+        { "text": "At=Um four.=vier. See_you!=Bis_bald!" },
+        { "text": "At=Um ten.=zehn. Bye!=Tschüss!" }
       ]
     },
     {
       "id": "ball",
       "rolle": "A",
       "optionen": [
-        { "text": "OK!=OK! See=Sehe you!=dich!" },
+        { "text": "OK!=OK! See_you!=Bis_bald!" },
         { "text": "A=Einen ball?=Ball? I=Ich have=habe two!=zwei!" }
       ]
     },
@@ -370,7 +370,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "Yes!=Ja! Sunday=Sonntag is=ist cool!=cool!" },
-        { "text": "OK!=OK! See=Sehe you=dich on=am Sunday!=Sonntag!" }
+        { "text": "OK!=OK! See_you=Bis_bald on=am Sunday!=Sonntag!" }
       ]
     },
     {
@@ -386,14 +386,14 @@
       "rolle": "A",
       "optionen": [
         { "text": "Goodbye!=Tschüss!" },
-        { "text": "Bye!=Tschüss! See=Sehe you!=dich!" }
+        { "text": "Bye!=Tschüss! See_you!=Bis_bald!" }
       ]
     },
     {
       "id": "hilfe",
       "rolle": "B",
       "optionen": [
-        { "text": "Yes,=Ja, I=ich can!=kann! See=Sehe you=dich on=am Saturday!=Samstag!" },
+        { "text": "Yes,=Ja, I=ich can!=kann! See_you=Bis_bald on=am Sunday!=Sonntag!" },
         { "text": "Yes!=Ja! Come=Komm on=am Sunday!=Sonntag!" }
       ]
     },
@@ -402,7 +402,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "Goodbye!=Tschüss!" },
-        { "text": "Bye!=Tschüss! See=Sehe you!=dich!" }
+        { "text": "Bye!=Tschüss! See_you!=Bis_bald!" }
       ]
     }
   ]

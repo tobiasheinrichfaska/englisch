@@ -118,6 +118,16 @@ export function ausgewaehlt(stand: Stand, abgewaehlt: ReadonlySet<string>): read
     .flatMap((g) => kinderAn(stand, g.id).map((k) => k.id).filter((id) => !abgewaehlt.has(id)));
 }
 
+/**
+ * The unticked children that are still in the lesson. A child id may come back for another child
+ * (`neueKindId`), so a mark of a child taken out must not stay.
+ */
+export function abgewaehltBereinigt(stand: Stand, abgewaehlt: ReadonlySet<string>): ReadonlySet<string> {
+  const da = new Set(stand.kinder.map((k) => k.id));
+  const rest = [...abgewaehlt].filter((id) => da.has(id));
+  return rest.length === abgewaehlt.size ? abgewaehlt : new Set(rest);
+}
+
 /** The reader a card was given by hand (`vergeben`), if any. */
 export function festerLeser(u: LaufendeUebung, karte: number): string | undefined {
   const k = String(karte);
@@ -211,6 +221,16 @@ export function schnappenDarf(stand: Stand, aufgabe?: string): readonly Kind[] {
   const u = welche(stand, aufgabe);
   if (!u || u.modus !== 'schnappen' || u.karte >= u.karten || festerLeser(u, u.karte) !== undefined) return [];
   return rundeOffen(stand, u);
+}
+
+/**
+ * Whether this device has a „Ich lese!“ for the current card: a child of the task sits at it and may still grab
+ * (`schnappenDarf`). Never the host — it turns the cards, it does not grab them (the same rule as the bar, `Fuss`).
+ */
+export function kannSchnappen(stand: Stand, geraetId: string, aufgabe?: string): boolean {
+  if (istGastgeber(stand, geraetId)) return false;
+  const darf = schnappenDarf(stand, aufgabe);
+  return kinderAn(stand, geraetId).some((k) => darf.some((x) => x.id === k.id));
 }
 
 /** „Reihum“: the order from the next card on — who reads next first (the teacher moves children up and down in it). */

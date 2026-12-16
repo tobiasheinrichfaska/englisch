@@ -1,12 +1,17 @@
-import { useState } from 'react';
+import { Ansage } from '../Ansage';
+import { useEffect, useId, useRef, useState } from 'react';
 import { geschichteLaden, geschichteSpeichern } from '../../io/geschichte';
-import { uebernehmen, eintragPruefen, einfuegen, type Eintrag, type Gespeichert } from '../../logic/schreiben/geschichte';
+import { uebernehmen, eintragPruefen, gueltigeFigur, einfuegen, type Eintrag, type Gespeichert } from '../../logic/schreiben/geschichte';
+import { WISCH_GESPERRT, wischGesperrt } from '../../logic/navigation/wischsperre';
+import { zuPhase, type Phase, type SchreibSeite } from '../../logic/schreiben/seite';
 import { sprecher } from '../../logic/uebungen/runde';
 import type { SchreibLevel, Token } from '../../logic/uebungen/typen';
-import { LevelWahl } from '../uebungen/LevelWahl';
-import { FARBE, hauptknopf, knopf } from '../uebungen/stil';
+import { LevelWahl, type LevelName } from '../uebungen/LevelWahl';
+import { useSchrittSperre } from '../uebungen/entprellen';
+import { useFokusBei, useNachObenBei } from '../uebungen/fokus';
+import { FARBE, LEVEL_GEWAEHLT, GLOSSE, NAME_UMBRUCH, NUR_VORLESEN, ZIEL, hauptknopf, klein, knopf, kopfknopf } from '../uebungen/stil';
+import { hoerbar } from '../../logic/meldungen/wiederholung';
 
-const klein = { ...knopf, padding: '8px 14px', fontSize: 17 };
 const englisch = (tokens: readonly Token[]) => tokens.map((t) => t.en).join(' ');
 
 /** A tap inserts the English into the text; the German stands small under it. */
@@ -16,9 +21,11 @@ function Chip({ tokens, onTippen }: { tokens: readonly Token[]; onTippen: () => 
       type="button"
       onClick={onTippen}
       style={{
-        border: `2px solid ${FARBE.rand}`,
+        border: `2px solid ${FARBE.feld}`,
         borderRadius: 12,
         padding: '6px 12px',
+        minHeight: ZIEL,
+        minWidth: ZIEL,
         background: '#fff',
         display: 'inline-flex',
         flexDirection: 'column',
@@ -31,25 +38,26 @@ function Chip({ tokens, onTippen }: { tokens: readonly Token[]; onTippen: () => 
       <span lang="en" style={{ fontSize: 20, fontWeight: 800 }}>
         {englisch(tokens)}
       </span>
-      <span lang="de" style={{ fontSize: 14, color: FARBE.deutsch, fontStyle: 'italic' }}>
+      <span lang="de" style={{ fontSize: GLOSSE, color: FARBE.deutsch }}>
         {tokens.map((t) => t.de).join(' ')}
       </span>
     </button>
   );
 }
 
-function Erzaehlung({ eintraege, figuren }: { eintraege: readonly Eintrag[]; figuren: SchreibLevel['figuren'] }) {
+/** The story so far; typed text has no break opportunity in a long unbroken word, so every line may break anywhere. */
+export function Erzaehlung({ eintraege, figuren }: { eintraege: readonly Eintrag[]; figuren: SchreibLevel['figuren'] }) {
   const bild = (name: string) => figuren.find((f) => f.name === name)?.bild ?? '💬';
   return (
     <div lang="en" style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 22, lineHeight: 1.35 }}>
       {eintraege.map((e, i) =>
         e.art === 'rede' ? (
-          <p key={i} style={{ margin: 0, background: FARBE.gruenHell, borderRadius: 14, padding: '8px 14px', alignSelf: 'flex-start' }}>
+          <p key={i} style={{ margin: 0, background: FARBE.gruenHell, borderRadius: 14, padding: '8px 14px', alignSelf: 'flex-start', ...NAME_UMBRUCH }}>
             <span aria-hidden="true">{bild(e.figur)} </span>
             <strong>{e.figur}:</strong> “{e.text}”
           </p>
         ) : (
-          <p key={i} style={{ margin: 0 }}>
+          <p key={i} style={{ margin: 0, ...NAME_UMBRUCH }}>
             {e.text}
           </p>
         ),
@@ -73,19 +81,25 @@ export function SchreibRunde({
 }: {
   level: SchreibLevel;
   levelNr: number;
-  levelNamen: readonly string[];
+  levelNamen: readonly LevelName[];
   onLevel: (nr: number) => void;
   namen: readonly string[];
   onNamen: () => void;
 }) {
   const alleFiguren = level.figuren.map((f) => f.name);
+  const textId = useId();
   const [stand, setStand] = useState<Gespeichert>(() => geschichteLaden(alleFiguren));
-  const [phase, setPhase] = useState<'start' | 'schreiben' | 'ende'>('start');
+  const [seite, setSeite] = useState<SchreibSeite>({ phase: 'start', loeschen: false });
+  const { phase, fehler, loeschen } = seite;
+  const [fehlerNr, setFehlerNr] = useState(0);
+  const setFehler = (neu: string | undefined) => {
+    setSeite((s) => ({ ...s, fehler: neu }));
+    if (neu !== undefined) setFehlerNr((n) => n + 1);
+  };
+  const setLoeschen = (neu: boolean) => setSeite((s) => ({ ...s, loeschen: neu }));
   const [art, setArt] = useState<Eintrag['art']>('beschreibung');
-  const [figur, setFigur] = useState<string>();
+  const [gewaehlt, setFigur] = useState<string>();
   const [text, setText] = useState('');
-  const [fehler, setFehler] = useState<string>();
-  const [loeschen, setLoeschen] = useState(false);
   const [alleZeigen, setAlleZeigen] = useState(false);
   const [nichtGespeichert, setNichtGespeichert] = useState(false);
   const speichern = (neu: Gespeichert) => {
@@ -93,49 +107,103 @@ export function SchreibRunde({
     setNichtGespeichert(!geschichteSpeichern(neu));
   };
   const figuren = stand.figuren.length > 0 ? stand.figuren : alleFiguren;
+  const figur = gueltigeFigur(gewaehlt, figuren);
   const wer = sprecher(namen, stand.eintraege.length) ?? '';
   const danach = sprecher(namen, stand.eintraege.length + 1) ?? '';
 
-  /** An old „Die Geschichte ist voll“ must not follow into another step. */
-  const zuPhase = (neu: typeof phase) => {
-    setFehler(undefined);
-    setPhase(neu);
+  // The pressed button is gone with its page: focus goes to the end heading, and to the safe „Nein“ of the question.
+  const endeUeberschrift = useFokusBei<HTMLHeadingElement>(phase === 'ende');
+  const neinRef = useRef<HTMLButtonElement>(null);
+  // After „Ja, Geschichte löschen“ the pressed button and „Nein“ are gone: focus goes to the main button („Los ▶“).
+  const losKnopf = useFokusBei<HTMLButtonElement>(phase !== 'schreiben' && stand.eintraege.length === 0);
+  // „Nein“ is gone after its press: focus goes back to „Neue Geschichte“, the button that opened the question (not a
+  // „Level N“ / „Namen ändern“ control: those are data-fokus-nie). „Ja“ is not handled here: see „Los ▶“ above.
+  const neuRef = useRef<HTMLButtonElement>(null);
+  const nachNein = useRef(false);
+  useEffect(() => {
+    if (loeschen) neinRef.current?.focus({ preventScroll: true });
+    else if (nachNein.current) {
+      nachNein.current = false;
+      neuRef.current?.focus({ preventScroll: true });
+    }
+  }, [loeschen]);
+  const wurzel = useNachObenBei<HTMLDivElement>(phase);
+  const schrittFrei = useSchrittSperre();
+  const gehe = (neu?: Phase) => setSeite((s) => zuPhase(s, neu));
+  // A change of the phase asks the step guard (a double tap on „Los ▶“ landed on the writing page's buttons); the jump
+  // back to the start page („Level N“) only stamps, it is wanted at any time.
+  const schrittZu = (neu: Phase, pruefen = true) => {
+    if (schrittFrei(pruefen)) gehe(neu);
   };
   const kopf = (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
       <span>
         {phase !== 'start' && levelNamen.length > 1 && (
-          <button type="button" onClick={() => zuPhase('start')} style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}>
+          <button type="button" onClick={() => schrittZu('start', false)} data-fokus-nie="" style={kopfknopf}>
             Level {levelNr + 1}
           </button>
         )}
       </span>
-      <button type="button" onClick={onNamen} style={{ ...knopf, padding: '6px 12px', fontSize: 15 }}>
+      <button
+        type="button"
+        onClick={() => {
+          if (!schrittFrei(true)) return;
+          gehe();
+          onNamen();
+        }}
+        data-fokus-nie=""
+        style={kopfknopf}
+      >
         Namen ändern
       </button>
     </div>
   );
-  const hinweis = (fehler || nichtGespeichert) && (
-    <p role="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
-      {fehler ?? 'Die Geschichte wird auf diesem Gerät nicht gespeichert.'}
-    </p>
+  const hinweis = (
+    <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
+      {fehler ? hoerbar(fehler, fehlerNr) : nichtGespeichert ? 'Die Geschichte wird auf diesem Gerät nicht gespeichert.' : null}
+    </Ansage>
   );
   const neuAnfangen = () => {
+    // „Ja“ appears where „Neue Geschichte“ was: the second tap of a double tap on that one must not delete the story.
+    if (!schrittFrei(true)) return;
     speichern({ figuren: stand.figuren, eintraege: [] });
     setLoeschen(false);
     setFehler(undefined);
+    // The deleted story's half-typed line, mode and figure must not open the new story (regression: one „Fertig ✓“
+    // saved them as its first part).
+    setText('');
+    setArt('beschreibung');
+    setFigur(undefined);
+    setAlleZeigen(false);
   };
   const neuKnopf = loeschen ? (
     <>
       <button type="button" style={{ ...knopf, background: FARBE.fehlerHell, color: FARBE.fehler }} onClick={neuAnfangen}>
         Ja, Geschichte löschen
       </button>
-      <button type="button" style={knopf} onClick={() => setLoeschen(false)}>
+      <button
+        ref={neinRef}
+        type="button"
+        style={knopf}
+        onClick={() => {
+          nachNein.current = true;
+          setLoeschen(false);
+        }}
+      >
         Nein
       </button>
     </>
   ) : (
-    <button type="button" style={knopf} onClick={() => setLoeschen(true)}>
+    <button
+      ref={neuRef}
+      type="button"
+      style={knopf}
+      onClick={() => {
+        // Stamps only (asking is wanted at any time), so that „Ja“ refuses a second tap landing on it.
+        schrittFrei(false);
+        setLoeschen(true);
+      }}
+    >
       Neue Geschichte
     </button>
   );
@@ -143,9 +211,9 @@ export function SchreibRunde({
   if (phase !== 'schreiben') {
     const ende = phase === 'ende';
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
+      <div ref={wurzel} style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
         {kopf}
-        {ende ? <h2 style={{ margin: 0, fontSize: 34 }}>Unsere Geschichte 🎉</h2> : <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />}
+        {ende ? <h2 ref={endeUeberschrift} tabIndex={-1} style={{ margin: 0, fontSize: 34, outline: 'none' }}>Unsere Geschichte 🎉</h2> : <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />}
         {!ende && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <span style={{ fontSize: 18, fontWeight: 700 }}>Wer kommt in der Geschichte vor?</span>
@@ -163,9 +231,9 @@ export function SchreibRunde({
                         figuren: dabei ? stand.figuren.filter((n) => n !== f.name) : alleFiguren.filter((n) => n === f.name || stand.figuren.includes(n)),
                       })
                     }
-                    style={{ ...klein, ...(dabei ? { background: FARBE.gruen, color: '#fff' } : {}) }}
+                    style={{ ...klein, ...(dabei ? LEVEL_GEWAEHLT : {}) }}
                   >
-                    {f.bild} {f.name}
+                    {f.bild} <span lang="en">{f.name}</span>
                   </button>
                 );
               })}
@@ -186,7 +254,7 @@ export function SchreibRunde({
         </p>
         {hinweis}
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          <button type="button" style={hauptknopf} onClick={() => zuPhase('schreiben')}>
+          <button ref={losKnopf} type="button" style={hauptknopf} onClick={() => schrittZu('schreiben')}>
             {stand.eintraege.length > 0 ? 'Weiterschreiben ▶' : 'Los ▶'}
           </button>
           {stand.eintraege.length > 0 && neuKnopf}
@@ -196,6 +264,8 @@ export function SchreibRunde({
   }
 
   const fertig = () => {
+    // A double press: the first saves and clears the text, the second would find it empty and show the alert.
+    if (!schrittFrei(true)) return;
     const r = eintragPruefen(art, text, wer, figur, figuren);
     if (!r.ok) {
       setFehler(r.fehler);
@@ -214,9 +284,14 @@ export function SchreibRunde({
   };
   const letzte = alleZeigen ? stand.eintraege : stand.eintraege.slice(-4);
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, color: FARBE.text }}>
+    <div
+      ref={wurzel}
+      {...(wischGesperrt(text) ? { [WISCH_GESPERRT]: '' } : {})}
+      style={{ display: 'flex', flexDirection: 'column', gap: 16, color: FARBE.text }}
+    >
       {kopf}
-      <div role="status" style={{ alignSelf: 'flex-start', background: FARBE.gruenHell, color: FARBE.gruen, borderRadius: 999, padding: '8px 18px', fontSize: 24 }}>
+      <h2 style={NUR_VORLESEN}>Geschichte schreiben</h2>
+      <div role="status" style={{ alignSelf: 'flex-start', background: FARBE.gruenHell, color: FARBE.gruen, borderRadius: 999, padding: '8px 18px', fontSize: 24, ...NAME_UMBRUCH }}>
         Jetzt schreibt: <strong>{wer}</strong>
       </div>
       {stand.eintraege.length > 0 && (
@@ -236,7 +311,7 @@ export function SchreibRunde({
             ['rede', '💬 Jemand sagt etwas'],
           ] as const
         ).map(([wert, beschriftung]) => (
-          <button key={wert} type="button" aria-pressed={art === wert} onClick={() => setArt(wert)} style={art === wert ? hauptknopf : knopf}>
+          <button key={wert} type="button" aria-pressed={art === wert} onClick={() => setArt(wert)} style={art === wert ? { ...knopf, ...LEVEL_GEWAEHLT } : knopf}>
             {beschriftung}
           </button>
         ))}
@@ -252,9 +327,9 @@ export function SchreibRunde({
                 type="button"
                 aria-pressed={figur === f.name}
                 onClick={() => setFigur(f.name)}
-                style={{ ...klein, ...(figur === f.name ? { background: FARBE.gruen, color: '#fff' } : {}) }}
+                style={{ ...klein, ...(figur === f.name ? LEVEL_GEWAEHLT : {}) }}
               >
-                {f.bild} {f.name}
+                {f.bild} <span lang="en">{f.name}</span>
               </button>
             ))}
         </div>
@@ -267,37 +342,44 @@ export function SchreibRunde({
         </div>
       )}
       <label style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 18 }}>
-        {art === 'rede' ? `${figur ?? 'Die Figur'} sagt (auf Englisch):` : 'Auf Englisch weitererzählen:'}
+        <span id={textId}>{art === 'rede' ? `${figur ?? 'Die Figur'} sagt (auf Englisch):` : 'Auf Englisch weitererzählen:'}</span>
         <textarea
           lang="en"
           value={text}
           onChange={(e) => setText(e.target.value)}
           rows={3}
           autoCapitalize="sentences"
-          aria-label="Text auf Englisch"
-          style={{ fontSize: 22, padding: 10, borderRadius: 10, border: `2px solid ${FARBE.rand}`, fontFamily: 'inherit' }}
+          aria-labelledby={textId}
+          style={{ fontSize: 22, padding: 10, borderRadius: 10, border: `2px solid ${FARBE.feld}`, fontFamily: 'inherit' }}
         />
       </label>
       {hinweis}
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-        <button type="button" style={hauptknopf} onClick={fertig}>
+        <button type="button" style={{ ...hauptknopf, ...NAME_UMBRUCH }} onClick={fertig}>
           Fertig ✓ – weiter: {danach} ▶
         </button>
         {stand.eintraege.length > 0 && (
-          <button type="button" style={knopf} onClick={() => {
+          <button
+            type="button"
+            data-fokus-nie=""
+            style={knopf}
+            onClick={() => {
+              // A double press would take back two parts: the second one is the previous child's, lost for good.
+              if (!schrittFrei(true)) return;
               setFehler(undefined);
               speichern({ ...stand, eintraege: stand.eintraege.slice(0, -1) });
-            }}>
+            }}
+          >
             ↩ Letzten Teil zurücknehmen
           </button>
         )}
-        <button type="button" style={knopf} onClick={() => zuPhase('ende')}>
+        <button type="button" data-fokus-nie="" style={knopf} onClick={() => schrittZu('ende')}>
           Geschichte beenden
         </button>
       </div>
       {level.woerter && (
         <details>
-          <summary style={{ cursor: 'pointer', fontSize: 18, color: FARBE.leise }}>Wörter zum Einfügen</summary>
+          <summary style={{ cursor: 'pointer', fontSize: 18, color: FARBE.leise, lineHeight: '24px', padding: '10px 0' }}>Wörter zum Einfügen</summary>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
             {level.woerter.map((w, i) => (
               <Chip key={i} tokens={[w]} onTippen={() => setText(einfuegen(text, w.en))} />

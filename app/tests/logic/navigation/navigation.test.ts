@@ -35,6 +35,7 @@ import {
   gruppenKeil,
   gruppenMitte,
   reibmasse,
+  oberKnopf,
   schriftFuerStrahl,
   seiteBei,
   seiteUnter,
@@ -45,6 +46,7 @@ import {
   zuGruppe,
   nachbar,
   wischen,
+  wischErlaubt,
   type Lage,
 } from '../../../src/logic/navigation/ring';
 
@@ -269,6 +271,22 @@ describe('Reibräder', () => {
     }
   });
 
+  it('upper hub button: whole on the screen at every size, unchanged on tablets', () => {
+    for (let h = 200; h <= 1200; h += 10) {
+      for (const b of [320, 568, 667, 844, 1024, 1366]) {
+        const m = reibmasse(b, h);
+        const k = oberKnopf(m.rOben, m.obenY);
+        expect(k.y - k.r, `${b}x${h} top`).toBeGreaterThanOrEqual(0);
+        expect(k.y + k.r, `${b}x${h} bottom`).toBeLessThanOrEqual(h);
+      }
+    }
+    // the normal tablet sizes keep their place
+    const a = reibmasse(820, 1180);
+    expect(oberKnopf(a.rOben, a.obenY).y).toBeCloseTo(64, 9);
+    const q = reibmasse(1024, 480);
+    expect(oberKnopf(q.rOben, q.obenY).y).toBeCloseTo(45.712, 9);
+  });
+
   it('a gear: every tooth four corners, root and tip radius, one tooth at the top', () => {
     const pfad = zahnradPfad(12, 30, 38);
     expect(pfad.match(/[ML]/g)).toHaveLength(48);
@@ -387,6 +405,13 @@ describe('Reibräder', () => {
 });
 
 describe('swiping between the pages of an area', () => {
+  it('a swipe counts only on an unzoomed page', () => {
+    expect(wischErlaubt(undefined)).toBe(true);
+    expect(wischErlaubt(1)).toBe(true);
+    expect(wischErlaubt(1.01)).toBe(true);
+    expect(wischErlaubt(1.02)).toBe(false);
+    expect(wischErlaubt(2.5)).toBe(false);
+  });
   it('a quick sideways swipe goes on; short, slow or up/down ones do not', () => {
     expect(wischen(-120, 10, 250)).toBe(1);
     expect(wischen(120, -20, 250)).toBe(-1);

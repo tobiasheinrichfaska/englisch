@@ -17,7 +17,7 @@
       "optionen": [
         { "text": "Yes,=Ja, please.=bitte. A=Ein chocolate=Schokoladen ice_cream,=Eis, please.=bitte.", "ziel": "schoko" },
         { "text": "Yes,=Ja, please.=bitte. An=Einen orange=Orangen juice,=Saft, please.=bitte.", "ziel": "saft" },
-        { "text": "Hello!=Hallo! What=Was ice_cream=Eis do=tut you=ihr have?=haben?", "ziel": "sorten" }
+        { "text": "Hello!=Hallo! What=Was ice_cream=Eis do=tust you=du have?=haben?", "ziel": "sorten" }
       ]
     },
     {
@@ -49,7 +49,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "We=Wir have=haben vanilla=Vanille and=und orange.=Orange.", "ziel": "auswahl" },
-        { "text": "We=Wir have=haben ten!=zehn! Look=Schau at=an the=das picture.=Bild.", "ziel": "bild" }
+        { "text": "We=Wir have=haben ten!=zehn! One=Eins is=ist green.=grün.", "ziel": "bild" }
       ]
     },
     {
@@ -80,7 +80,7 @@
       "id": "keine",
       "rolle": "B",
       "optionen": [
-        { "text": "Oh=Oh no!=nein! What=Was do=tut you=ihr have?=haben?", "ziel": "sorten" },
+        { "text": "Oh=Oh no!=nein! What=Was do=tust you=du have?=haben?", "ziel": "sorten" },
         { "text": "OK.=OK. Vanilla,=Vanille, please.=bitte.", "ziel": "vanille" }
       ]
     },
@@ -169,7 +169,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "Here=Hier you=du are.=bist. Water=Wasser is=ist free.=gratis.", "ziel": "gratis" },
-        { "text": "A=Ein big=großes or=oder a=ein small=kleines water?=Wasser?", "ziel": "groesse" }
+        { "text": "Water?=Wasser? It=Es is=ist free=gratis today!=heute!", "ziel": "gratis" }
       ]
     },
     {
@@ -225,7 +225,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "Goodbye!=Tschüss!" },
-        { "text": "Bye!=Tschüss! See=Sehe you!=dich!" }
+        { "text": "Bye!=Tschüss! See_you!=Bis_bald!" }
       ]
     },
     {

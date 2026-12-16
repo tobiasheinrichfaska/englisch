@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { useZurueckGeste } from './useZurueckGeste';
+import { ZIEL } from '../uebungen/stil';
+import { useSchrittSperre } from '../uebungen/entprellen';
 import { hintergrundradAn, verhaeltnis, zahnradzug } from '../../logic/navigation/getriebe';
 import { entfalten, sanft } from '../../logic/navigation/rad';
 import {
   OBEN,
   reibmasse,
+  oberKnopf,
   gliederung,
   gruppenMitte,
   einrastenSeite,
@@ -17,20 +20,24 @@ import {
   zuGruppe,
   nachbar,
   wischen,
+  wischErlaubt,
   type Lage,
 } from '../../logic/navigation/ring';
+import { WISCH_GESPERRT } from '../../logic/navigation/wischsperre';
 import {
   OHNE_KASTEN,
+  fokusMarke,
   farbeIn,
   flaechen,
   getriebeFarben,
   useDunkel,
   useWenigBewegung,
   type Flaechen,
+  DURCHSICHT,
 } from './farben';
 import { Nabenraeder, RaederwerkHinten } from './Getriebe';
 import { useGriff, useLage, useRingWeg, useVerlauf } from './lage';
-import { MiniRad } from './MiniRad';
+import { MiniRad, RAD_FREIRAUM } from './MiniRad';
 import type { Knoten } from '../../logic/navigation/baum';
 import type { NaviProps } from './NaviProps';
 import { Ring, Ringgeist, type Ringstueck } from './Ring';
@@ -116,8 +123,7 @@ export function ReibNavi({
   // The upper hub button („Per QR aufnehmen“ sits in the middle of the upper wheel).
   // On an iPad the upper wheel's centre lies above the screen — the button then sits as high in the
   // wheel's inner hole as stays visible; on a phone exactly in the middle.
-  const knopfR = Math.max(26, Math.min(rOben * 0.12, 54));
-  const knopfY = Math.min(Math.max(obenY, knopfR + 10), obenY + innenOben - knopfR - 6);
+  const { r: knopfR, y: knopfY } = oberKnopf(rOben, obenY);
   const cx = groesse.b / 2;
   // The gear train from hub to hub (its geometry only changes with the screen).
   const zug = useMemo(
@@ -128,8 +134,11 @@ export function ReibNavi({
   const seiteJetzt = seiteBei(gl, t);
   const bereichJetzt = gl.seiten[seiteJetzt]?.gruppe ?? 0;
 
+  // Opening, going back and the neighbour buttons ask the app's step guard: the second tap of a double tap lands on what
+  // the new view shows there (an exercise's level or „Los ▶“, the wheel's piece under „Zurück“, the next neighbour button).
+  const schrittFrei = useSchrittSperre();
   const seiteOeffnen = (k: number) => {
-    if (stand || !gl.seiten[k]) return;
+    if (stand || !gl.seiten[k] || !schrittFrei(true)) return;
     lage.anhalten();
     if (gl.seiten[k]?.knoten.kinder) {
       oeffnen(k);
@@ -148,6 +157,15 @@ export function ReibNavi({
     if (k !== undefined) starte({ art: 'zu', k }, ZU_MS);
   };
   const eineEbene = () => zurueck(weg.length - 2);
+  // The buttons (breadcrumb, „Zurück“, the small wheel) ask the guard; the system's back gesture does not (it moved the
+  // history already).
+  const zurueckTipp = (i: number) => {
+    if (schrittFrei(true)) zurueck(i);
+  };
+  const eineEbeneTipp = () => zurueckTipp(weg.length - 2);
+  const wechselnTipp = (k: Parameters<typeof wechseln>[0]) => {
+    if (schrittFrei(true)) wechseln(k);
+  };
   useZurueckGeste(offen, eineEbene);
 
   const griff = useGriff(
@@ -212,13 +230,13 @@ export function ReibNavi({
     // a page may divide the height itself (`seiteGanz`)
     const blattMasse: CSSProperties = ganz
       ? { height: '100%', overflow: 'hidden' }
-      : { minHeight: '100%', padding: '12px 12px 112px' };
+      : { minHeight: '100%', padding: `12px 12px ${RAD_FREIRAUM}px` };
     const vorige = nachbar(bereich, hier.knoten, -1);
     const naechste = nachbar(bereich, hier.knoten, 1);
     return (
       <Rahmen
         weg={weg.map((s) => s.knoten)}
-        onSprung={zurueck}
+        onSprung={zurueckTipp}
         onSchliessen={onSchliessen}
         uebung={uebung}
         status={status}
@@ -230,7 +248,7 @@ export function ReibNavi({
             if (ziel) wechseln(ziel);
           }}
         >
-          <Nachbarn vorige={vorige} naechste={naechste} onWechseln={wechseln} f={f} />
+          <Nachbarn vorige={vorige} naechste={naechste} onWechseln={wechselnTipp} f={f} />
           <div style={{ flex: 1, minHeight: 0 }}>
             <Einblenden>
               {echt ? (
@@ -242,6 +260,9 @@ export function ReibNavi({
                   style={{
                     height: '100%',
                     overflowY: ganz ? 'hidden' : 'auto',
+                    // scrollIntoView and focus scrolling stop above the small wheel, not under it
+                    scrollPaddingBottom: RAD_FREIRAUM,
+                    touchAction: 'manipulation',
                     WebkitOverflowScrolling: 'touch',
                   }}
                 >
@@ -266,14 +287,14 @@ export function ReibNavi({
                   knoten={hier.knoten}
                   farbe={farbeIn(baum, hier.knoten)}
                   zurueck={undefined}
-                  onZurueck={eineEbene}
+                  onZurueck={eineEbeneTipp}
                   hinweis={hinweis}
                 />
               )}
             </Einblenden>
           </div>
         </Wischflaeche>
-        <MiniRad baum={baum} eltern={ebene} hier={bereich} onZurueck={eineEbene} />
+        <MiniRad baum={baum} eltern={ebene} hier={bereich} onZurueck={eineEbeneTipp} />
       </Rahmen>
     );
   }
@@ -289,6 +310,10 @@ export function ReibNavi({
     deckung,
     markiert: BEREICH_UMRANDET && !stand && i === bereichJetzt,
     waehlen: () => lage.gleiten(einrastenSeite(zuGruppe(gl, i, lage.jetzt.current))),
+    zeigen: (sichtbar) => {
+      // A glide under way still moves the piece: it counts as visible only once the wheel rests.
+      if (!stand && !(sichtbar && !lage.bewegt())) lage.gleiten(einrastenSeite(zuGruppe(gl, i, lage.jetzt.current)));
+    },
   }));
   const seiten: Ringstueck[] = gl.seiten.map((s, k) => ({
     id: `seite-${s.knoten.id}`,
@@ -298,6 +323,11 @@ export function ReibNavi({
     deckung: k === bewegt ? 0 : deckung,
     markiert: !stand && k === seiteJetzt,
     waehlen: () => seiteOeffnen(k),
+    zeigen: (sichtbar) => {
+      if (stand || (sichtbar && !lage.bewegt())) return;
+      const n = gl.seiten.length;
+      lage.gleiten(k + Math.round((lage.jetzt.current - k) / n) * n);
+    },
     // a page standing in two areas: say which one
     bezeichnung: `${s.knoten.name} · ${gl.gruppen[s.gruppe]?.knoten.name ?? ''}`,
   }));
@@ -317,7 +347,7 @@ export function ReibNavi({
   return (
     <Rahmen
       weg={weg.map((s) => s.knoten)}
-      onSprung={zurueck}
+      onSprung={zurueckTipp}
       onSchliessen={onSchliessen}
       uebung={uebung}
       status={status}
@@ -356,7 +386,7 @@ export function ReibNavi({
             innen={innenUnten}
             aussen={rUnten}
             schriftGrund={15}
-            durchsicht={0.84}
+            durchsicht={DURCHSICHT}
             f={f}
           />
           <Ring
@@ -366,7 +396,7 @@ export function ReibNavi({
             innen={innenOben}
             aussen={rOben}
             schriftGrund={16}
-            durchsicht={0.84}
+            durchsicht={DURCHSICHT}
             f={f}
           />
           {/* the hub gears, different in size; the train between them makes the ratio right */}
@@ -383,6 +413,8 @@ export function ReibNavi({
               tabIndex={0}
               aria-label={obenMitte.name}
               style={OHNE_KASTEN}
+              onFocus={(e) => fokusMarke(e.currentTarget, true, f.text)}
+              onBlur={(e) => fokusMarke(e.currentTarget, false, f.text)}
               opacity={deckung}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -426,6 +458,8 @@ export function ReibNavi({
             tabIndex={0}
             aria-label={`${mitte} – Übung öffnen`}
             style={OHNE_KASTEN}
+            onFocus={(e) => fokusMarke(e.currentTarget, true, f.text)}
+            onBlur={(e) => fokusMarke(e.currentTarget, false, f.text)}
             opacity={deckung}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
@@ -440,7 +474,8 @@ export function ReibNavi({
             <circle
               cx={cx}
               cy={untenY}
-              r={Math.max(16, rUnten * 0.14)}
+              // at least a 44 px target (r 22); the hub (innenUnten >= 37 px) still holds it
+              r={Math.max(22, rUnten * 0.14)}
               fill={f.grund}
               opacity={0.9}
             />
@@ -484,7 +519,8 @@ export function ReibNavi({
 
 /**
  * A page's area for swiping to the page beside it. Not when the finger starts
- * on something that scrolls sideways itself (a wide table) or takes text.
+ * on something that scrolls sideways itself (a wide table) or takes text, nor while the page holds unsaved text
+ * (an element with `data-wisch-gesperrt`).
  */
 function Wischflaeche({
   onWisch,
@@ -500,7 +536,8 @@ function Wischflaeche({
       onTouchStart={(e) => {
         const p = e.touches[0];
         start.current =
-          e.touches.length === 1 && p && !eigeneGeste(e.target, e.currentTarget)
+          e.touches.length === 1 && p && wischErlaubt(window.visualViewport?.scale) && !eigeneGeste(e.target, e.currentTarget) &&
+          !e.currentTarget.querySelector(`[${WISCH_GESPERRT}]`)
             ? { x: p.clientX, y: p.clientY, t: e.timeStamp }
             : null;
       }}
@@ -508,7 +545,8 @@ function Wischflaeche({
         const s = start.current;
         const p = e.changedTouches[0];
         start.current = null;
-        if (!s || !p) return;
+        // zoomed in by now (pinch slip): the drag panned the page, it is no swipe
+        if (!s || !p || !wischErlaubt(window.visualViewport?.scale)) return;
         const r = wischen(p.clientX - s.x, p.clientY - s.y, e.timeStamp - s.t);
         if (r !== 0) onWisch(r);
       }}
@@ -518,10 +556,13 @@ function Wischflaeche({
   );
 }
 
-/** The target scrolls sideways itself or is a field to type in: its own gesture. */
+/**
+ * The target scrolls sideways itself, is a field to type in, or marks its own drag (`data-ohne-wisch`, e.g. the coins
+ * of „Zahlen und Preise“, which also set touch-action: none): its own gesture.
+ */
 function eigeneGeste(ziel: EventTarget, bis: Element): boolean {
   for (let el = ziel instanceof Element ? ziel : null; el && el !== bis; el = el.parentElement) {
-    if (el.matches('input, textarea, select, canvas, video, [aria-label="Kind wählen"]'))
+    if (el.matches('input, textarea, select, canvas, video, [aria-label="Kind wählen"], [data-ohne-wisch]'))
       return true;
     // the page's own scroll box scrolls up and down only
     if (el.hasAttribute('data-seitenscroll')) continue;
@@ -544,30 +585,37 @@ function Nachbarn({
   f: Flaechen;
 }) {
   if (!vorige && !naechste) return null;
-  const knopf = (k: Knoten | undefined, text: string, rechts: boolean) => (
-    <button
-      type="button"
-      disabled={!k}
-      aria-label={k ? `Nebenan: ${k.name}` : undefined}
-      onClick={() => k && onWechseln(k)}
-      style={{
-        ...OHNE_KASTEN,
-        background: 'none',
-        border: 'none',
-        color: k ? f.text : 'transparent',
-        fontSize: 14,
-        padding: '6px 4px',
-        textAlign: rechts ? 'right' : 'left',
-        flex: 1,
-        minWidth: 0,
-        whiteSpace: 'nowrap',
-        overflow: 'hidden',
-        textOverflow: 'ellipsis',
-      }}
-    >
-      {text}
-    </button>
-  );
+  // No neighbour on this side (first or last page of the area): a spacer of the same size, not an unnamed
+  // disabled button.
+  const knopf = (k: Knoten | undefined, text: string, rechts: boolean) => {
+    if (!k) return <div aria-hidden="true" style={{ flex: 1, minWidth: 0, minHeight: ZIEL }} />;
+    return (
+      <button
+        type="button"
+        aria-label={`Nebenan: ${k.name}`}
+        onClick={() => onWechseln(k)}
+        onFocus={(e) => fokusMarke(e.currentTarget, true, f.text)}
+        onBlur={(e) => fokusMarke(e.currentTarget, false, f.text)}
+        style={{
+          ...OHNE_KASTEN,
+          background: 'none',
+          border: 'none',
+          color: f.text,
+          fontSize: 14,
+          padding: '6px 4px',
+          minHeight: ZIEL,
+          textAlign: rechts ? 'right' : 'left',
+          flex: 1,
+          minWidth: 0,
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+        }}
+      >
+        {text}
+      </button>
+    );
+  };
   return (
     <div style={{ display: 'flex', maxWidth: 680, width: '100%', margin: '0 auto', flexShrink: 0 }}>
       {knopf(vorige, vorige ? `‹ ${vorige.name}` : '', false)}

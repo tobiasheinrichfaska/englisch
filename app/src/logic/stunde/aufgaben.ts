@@ -76,8 +76,10 @@ export function uebungBeenden(stand: Stand, aufgabe?: string): Ergebnis {
 export function weiter(stand: Stand, vonGeraet: string, beiKarte?: number, ablauf?: Ablauf, aufgabe?: string): Ergebnis {
   const u = aufgabeFuer(stand, vonGeraet, aufgabe);
   if (typeof u !== 'string' && u.karte < u.karten && darf(stand, u, vonGeraet) && (beiKarte === undefined || beiKarte === u.karte)) {
-    if (u.zuhoeren && !u.vorgelesen && !istGastgeber(stand, vonGeraet)) return nein('Erst „Vorgelesen ✓“ tippen.');
     const schritt = ablauf?.(u.id, u.level, u.seed, u.wahlen)?.[u.karte];
+    // A secret card (Tabu) is never read out first — even a task stored or sent with „Erst zuhören“ goes on.
+    const geheim = schritt?.art === 'karte' && schritt.geheim === true;
+    if (u.zuhoeren && !u.vorgelesen && !geheim && !istGastgeber(stand, vonGeraet)) return nein('Erst „Vorgelesen ✓“ tippen.');
     if (schritt?.art === 'wahl' && schritt.gewaehlt === undefined) return nein('Erst eine Antwort wählen.');
   }
   return blaettern(stand, vonGeraet, 1, beiKarte, aufgabe);
@@ -94,7 +96,7 @@ export function nichtErlaubt(stand: Stand, u: LaufendeUebung, vonGeraet: string,
   if (darf(stand, u, vonGeraet)) return undefined;
   const d = platzIn(stand, u, u.karte);
   return d
-    ? `Gerade ist ${d.kind.name} dran – ${tun} dürfen nur das Gerät von ${d.kind.name} und das Lehrergerät.`
+    ? `Gerade ist ${d.kind.name} dran – ${tun[0]?.toUpperCase() ?? ''}${tun.slice(1)} dürfen nur das Gerät von ${d.kind.name} und das Lehrergerät.`
     : `${tun[0]?.toUpperCase() ?? ''}${tun.slice(1)} darf gerade nur das Lehrergerät.`;
 }
 
@@ -139,6 +141,8 @@ export function waehlen(stand: Stand, vonGeraet: string, beiKarte: number, optio
   if (!schritte || schritt?.art !== 'wahl') return nein('Hier gibt es nichts zu wählen.');
   if (!ganzeZahl(option, 0, schritt.optionen - 1)) return nein('Diese Antwort gibt es nicht.');
   const vorher = schritte.slice(0, u.karte).filter((x) => x.art === 'wahl').length;
+  // the same answer again is no new way on
+  if (u.wahlen[vorher] === option) return ja(stand);
   const wahlen = [...u.wahlen.slice(0, vorher), option];
   const danach = ablauf(u.id, u.level, u.seed, wahlen);
   if (!danach || !ganzeZahl(danach.length, 1, MAX_KARTEN) || wahlen.length > MAX_WAHLEN) return nein('Die Geschichte geht so nicht weiter.');
@@ -147,25 +151,25 @@ export function waehlen(stand: Stand, vonGeraet: string, beiKarte: number, optio
 }
 
 /**
- * „Ich lese!“ (the children see what comes and may try to grab a text): a child at the asking iPad grabs the current card of its task. The first grab the host gets
- * wins — a later one is refused („Zu spät – Mia liest schon.“); a child who read in this round waits until
+ * „Ich lese!“ or the level's own wording, see `ichTue` (the children see what comes and may try to grab a text): a child at the asking iPad grabs the current card of its task. The first grab the host gets
+ * wins — a later one is refused („Zu spät – Mia ist schon dran.“); a child who read in this round waits until
  * every child of the task had a card (`schnappenDarf`). The same child again changes nothing.
  */
 export function schnappen(stand: Stand, vonGeraet: string, kindId: string, beiKarte?: number, aufgabe?: string): Ergebnis {
   const u = aufgabeFuer(stand, vonGeraet, aufgabe);
   if (typeof u === 'string') return nein(u);
-  if (u.modus !== 'schnappen') return nein('Bei dieser Aufgabe wird reihum gelesen.');
+  if (u.modus !== 'schnappen') return nein('Bei dieser Aufgabe ist man reihum dran.');
   if (beiKarte !== undefined && beiKarte !== u.karte) return nein('Die Karte hat schon gewechselt.');
   if (u.karte >= u.karten) return nein('Die Übung ist schon geschafft.');
   const kind = kindMitId(stand, kindId);
   if (!kind) return nein(UNBEKANNTES_KIND);
   const schon = festerLeser(u, u.karte);
   if (schon === kindId) return ja(stand);
-  if (schon !== undefined) return nein(`Zu spät – ${kindMitId(stand, schon)?.name ?? 'ein anderes Kind'} liest schon.`);
+  if (schon !== undefined) return nein(`Zu spät – ${kindMitId(stand, schon)?.name ?? 'ein anderes Kind'} ist schon dran.`);
   if (geraetVon(stand, kindId)?.id !== vonGeraet) return nein(`„${kind.name}“ sitzt nicht an diesem Gerät.`);
   if (!aktuelleReihe(stand, u).some((k) => k.id === kindId)) return nein(`„${kind.name}“ macht bei dieser Aufgabe nicht mit.`);
   if (!rundeOffen(stand, u).some((k) => k.id === kindId)) {
-    return nein(`${kind.name} hat in dieser Runde schon gelesen – erst sind die anderen dran.`);
+    return nein(`${kind.name} war in dieser Runde schon dran – erst sind die anderen dran.`);
   }
   return ja(mitAufgabe(stand, { ...u, vergeben: { ...u.vergeben, [u.karte]: kindId }, vorgelesen: false }));
 }
@@ -188,12 +192,46 @@ export function reiheAendern(stand: Stand, neu: readonly string[], aufgabe?: str
   // Card k reads reihe[k mod n]: the next card (karte + 1) gets the first of `neu`.
   const reihe = jetzt.map((_, i) => neu[(((i - u.karte - 1) % n) + n) % n] as string);
   if (reihe.every((id, i) => id === jetzt[i])) return ja(stand);
+  return ja(mitAufgabe(stand, { ...u, reihe, vergeben: gelesenFest(u, jetzt, u.karte) }));
+}
+
+/** `vergeben` with the readers by the order `jetzt` written down for the cards up to `bis` (RUECKBLICK back). */
+function gelesenFest(u: LaufendeUebung, jetzt: readonly string[], bis: number): Record<string, string> {
   const vergeben: Record<string, string> = { ...u.vergeben };
-  for (let k = Math.max(0, u.karte - RUECKBLICK); k <= u.karte; k += 1) {
-    const id = jetzt[k % n];
+  for (let k = Math.max(0, u.karte - RUECKBLICK); k <= Math.min(bis, u.karten - 1); k += 1) {
+    const id = jetzt[k % jetzt.length];
     if (!Object.hasOwn(vergeben, String(k)) && id) vergeben[String(k)] = id;
   }
-  return ja(mitAufgabe(stand, { ...u, reihe, vergeben }));
+  return vergeben;
+}
+
+/**
+ * „Reihum“: task `u` without child `kindId`, who is about to be taken out of the lesson. Whoever reads the
+ * current card keeps it and the cards before stay with who read them; then the order goes on from there. Is it
+ * the reader who leaves, the next in the order takes the card over and reads it anew.
+ */
+export function aufgabeOhne(stand: Stand, u: LaufendeUebung, kindId: string): LaufendeUebung {
+  const jetzt = aktuelleReihe(stand, u).map((k) => k.id);
+  if (u.modus !== 'reihum' || !jetzt.includes(kindId)) return u;
+  const n = jetzt.length;
+  const rest = jetzt.filter((id) => id !== kindId);
+  const leser = leserIn(stand, u, u.karte)?.id;
+  const vorgelesen = u.vorgelesen && leser !== kindId;
+  // The last child of the order: no turns left, and `reihe` stays as it is (an empty one no device accepts).
+  if (rest.length === 0) return { ...u, vorgelesen };
+  // Cards before, and the current one when its reader stays; nothing is written down for the child who leaves.
+  const bleibt = leser !== undefined && leser !== kindId;
+  const vergeben = Object.fromEntries(
+    Object.entries(gelesenFest(u, jetzt, bleibt ? u.karte : u.karte - 1)).filter(([, id]) => id !== kindId),
+  );
+  // A card given by hand does not move the order: it goes on with the card after it.
+  const fest = festerLeser(u, u.karte);
+  const ab = fest !== undefined && fest !== kindId ? u.karte + 1 : u.karte;
+  const erster = jetzt[ab % n] === kindId ? jetzt[(ab + 1) % n] : jetzt[ab % n];
+  const start = rest.indexOf(erster as string);
+  // Card k reads reihe[k mod rest.length]; children no longer in the lesson stay named at the end.
+  const reihe = rest.map((_, i) => rest[(((start + i - ab) % rest.length) + rest.length) % rest.length] as string);
+  return { ...u, reihe: [...reihe, ...u.reihe.filter((id) => !rest.includes(id))], vergeben, vorgelesen };
 }
 
 /**

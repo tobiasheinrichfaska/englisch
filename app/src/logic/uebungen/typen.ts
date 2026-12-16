@@ -23,6 +23,10 @@ export interface KartenZeile {
   /** What it reads while an English word of the row is hidden (none: nothing until uncovered). */
   readonly sprechenVerdeckt?: string;
   readonly label?: string;
+  /** The label in parts when some of it is English (joined they are `label`). */
+  readonly labelTeile?: readonly NamenTeil[];
+  /** The row's name for a screen reader when the label does not say what the row is (not shown). */
+  readonly name?: string;
   readonly gross?: boolean;
   /** Words to pick from (each a chip), not a sentence. */
   readonly liste?: boolean;
@@ -43,6 +47,8 @@ export interface Option {
   readonly zeile: KartenZeile;
   /** The scene this reaction leads to; none = it ends the conversation (Gespräche). */
   readonly ziel?: string;
+  /** Pictures of what the sentence is about (conversations), so it can be told apart without reading. */
+  readonly bild?: string;
 }
 
 export interface Wahl {
@@ -65,9 +71,17 @@ export interface Szene {
   readonly weiter?: string;
 }
 
+/** A stretch of a level name; `en` = English (the page marks it lang="en"). */
+export interface NamenTeil {
+  readonly t: string;
+  readonly en?: true;
+}
+
 interface LevelBasis {
   /** Shown in the level list („Level 3 · Bis 20, ohne Zehnerübergang“). */
   readonly name: string;
+  /** The name in parts when some of it is English (the parts joined are `name`); absent = all German. */
+  readonly nameTeile?: readonly NamenTeil[];
   /** „liest“, „rechnet“ … — in „Jetzt liest: Mia“. */
   readonly verb: string;
   readonly titel?: readonly Token[];
@@ -79,6 +93,8 @@ export interface KartenLevel extends LevelBasis {
   /** Cards per round (none = all); `mischen` = in a shuffled order. */
   readonly anzahl?: number;
   readonly mischen?: boolean;
+  /** Tabu: the card names the word to guess, so only the child who explains sees it (never the other iPads). */
+  readonly geheim?: boolean;
 }
 
 export interface GeschichtsLevel extends LevelBasis {
@@ -102,9 +118,47 @@ export interface SchreibLevel extends LevelBasis {
   readonly woerter?: readonly Token[];
 }
 
+/** How an amount is practised: laid with coins by dragging or by tapping, the number chosen, or the price said. */
+export type PreisModus = 'ziehen' | 'tippen' | 'zahl' | 'sagen';
+
+/** An amount in pence and what is read aloud for it („two pounds fifty“). */
+export interface PreisAufgabe {
+  readonly betrag: number;
+  readonly sprechen: string;
+}
+
+/** Zahlen und Preise: amounts to lay with coins (or to choose, or to say); none of it is cards or a story. */
+export interface MuenzLevel extends LevelBasis {
+  readonly art: 'muenzen';
+  readonly modus: PreisModus;
+  /** The coins in pence (5, 10, 20, 50, 100, 200); none for choosing and saying. */
+  readonly muenzen: readonly number[];
+  readonly aufgaben: readonly PreisAufgabe[];
+  /** Amounts per round (none = all), in a shuffled order. */
+  readonly anzahl?: number;
+}
+
+/** A word of the three-period lesson: picture, English, German and what is read aloud. */
+export interface Begriff {
+  readonly en: string;
+  readonly de: string;
+  readonly bild: string;
+  readonly sprechen: string;
+  /** Near-sets (ids from the data): two words sharing one are never in one group (both pictures would fit either word). */
+  readonly nah?: readonly string[];
+}
+
+/** Wörter in drei Schritten: „Das ist …“, „Zeig mir …“, „Was ist das?“ — three words at a time, without reading. */
+export interface BegriffeLevel extends LevelBasis {
+  readonly art: 'begriffe';
+  readonly begriffe: readonly Begriff[];
+  /** Words per round (groups of three); none = three. */
+  readonly anzahl?: number;
+}
+
 /** A level played as a round of steps (cards, or a story with choices). */
 export type RundenLevel = KartenLevel | GeschichtsLevel;
-export type Level = RundenLevel | SchreibLevel;
+export type Level = RundenLevel | SchreibLevel | MuenzLevel | BegriffeLevel;
 
 export interface Uebung {
   readonly id: string;
@@ -152,6 +206,8 @@ function zeile(x: unknown, wo: string): KartenZeile {
     ...(istText(x.sprechen) ? { sprechen: x.sprechen } : {}),
     ...(istText(x.sprechenVerdeckt) ? { sprechenVerdeckt: x.sprechenVerdeckt } : {}),
     ...(istText(x.label) ? { label: x.label } : {}),
+    ...(istText(x.label) && x.labelTeile !== undefined ? { labelTeile: namenTeile(x.labelTeile, x.label, wo) } : {}),
+    ...(istText(x.name) ? { name: x.name } : {}),
     ...(x.gross === true ? { gross: true } : {}),
     ...(x.liste === true ? { liste: true } : {}),
     ...(x.einesZeigen === true ? { einesZeigen: true } : {}),
@@ -179,7 +235,11 @@ function wahl(x: unknown, ort: string): Wahl {
     ...(x.frage !== undefined ? { frage: zeile(x.frage, `${ort}, Frage`) } : {}),
     optionen: x.optionen.map((o, i) => {
       if (!istObjekt(o) || (o.ziel !== undefined && !istText(o.ziel))) throw new Error(`${ort}, Antwort ${i + 1}: Ziel ungültig`);
-      return { zeile: zeile(o.zeile, `${ort}, Antwort ${i + 1}`), ...(istText(o.ziel) ? { ziel: o.ziel } : {}) };
+      return {
+        zeile: zeile(o.zeile, `${ort}, Antwort ${i + 1}`),
+        ...(istText(o.ziel) ? { ziel: o.ziel } : {}),
+        ...(istText(o.bild) ? { bild: o.bild } : {}),
+      };
     }),
   };
 }
@@ -244,17 +304,90 @@ function rollen(x: unknown, ort: string): { rollen?: Record<Rolle, string> } {
   return { rollen: { A: x.A, B: x.B } };
 }
 
+const MODI: readonly PreisModus[] = ['ziehen', 'tippen', 'zahl', 'sagen'];
+
+function muenzLevel(x: Roh, ort: string): Omit<MuenzLevel, 'name' | 'verb' | 'titel'> {
+  const modus = MODI.find((m) => m === x.modus);
+  if (!modus) throw new Error(`${ort}: modus ist ${MODI.join(', ')}`);
+  const muenzen = x.muenzen === undefined ? [] : x.muenzen;
+  if (!Array.isArray(muenzen) || !muenzen.every((m) => typeof m === 'number' && Number.isInteger(m) && m > 0)) {
+    throw new Error(`${ort}: muenzen sind ganze Zahlen (Pence)`);
+  }
+  if ((modus === 'ziehen' || modus === 'tippen') && muenzen.length === 0) throw new Error(`${ort}: ohne Münzen`);
+  if (!Array.isArray(x.aufgaben) || x.aufgaben.length === 0) throw new Error(`${ort}: keine Aufgaben`);
+  const aufgaben = x.aufgaben.map((a, i): PreisAufgabe => {
+    if (!istObjekt(a) || typeof a.betrag !== 'number' || !Number.isInteger(a.betrag) || a.betrag < 1 || !istText(a.sprechen)) {
+      throw new Error(`${ort}, Aufgabe ${i + 1}: betrag oder sprechen fehlt`);
+    }
+    return { betrag: a.betrag, sprechen: a.sprechen };
+  });
+  if (x.anzahl !== undefined && (typeof x.anzahl !== 'number' || !Number.isInteger(x.anzahl) || x.anzahl < 1)) {
+    throw new Error(`${ort}: anzahl ist eine ganze Zahl ab 1`);
+  }
+  return { art: 'muenzen', modus, muenzen, aufgaben, ...(typeof x.anzahl === 'number' ? { anzahl: x.anzahl } : {}) };
+}
+
+/** Two words that cannot stand in one group: one picture, one word or a shared near-set. */
+export function verwechselbar(a: Begriff, b: Begriff): boolean {
+  return a.bild === b.bild || a.en === b.en || (a.nah ?? []).some((n) => (b.nah ?? []).includes(n));
+}
+
+function dreiVerschieden(w: readonly Begriff[]): boolean {
+  for (let i = 0; i < w.length; i++) {
+    for (let j = i + 1; j < w.length; j++) {
+      const a = w[i] as Begriff;
+      const b = w[j] as Begriff;
+      if (verwechselbar(a, b)) continue;
+      for (let k = j + 1; k < w.length; k++) {
+        const c = w[k] as Begriff;
+        if (!verwechselbar(a, c) && !verwechselbar(b, c)) return true;
+      }
+    }
+  }
+  return false;
+}
+
+function begriffeLevel(x: Roh, ort: string): Omit<BegriffeLevel, 'name' | 'verb' | 'titel'> {
+  if (!Array.isArray(x.begriffe) || x.begriffe.length < 3) throw new Error(`${ort}: mindestens drei Wörter`);
+  const begriffe = x.begriffe.map((b, i): Begriff => {
+    if (!istObjekt(b) || !istText(b.en) || !istText(b.de) || !istText(b.bild) || !istText(b.sprechen)) {
+      throw new Error(`${ort}, Wort ${i + 1}: en, de, bild oder sprechen fehlt`);
+    }
+    const nah = Array.isArray(b.nah) && b.nah.every(istText) ? (b.nah as string[]) : [];
+    return { en: b.en, de: b.de, bild: b.bild, sprechen: b.sprechen, ...(nah.length > 0 ? { nah } : {}) };
+  });
+  if (x.anzahl !== undefined && (typeof x.anzahl !== 'number' || !Number.isInteger(x.anzahl) || x.anzahl < 3 || x.anzahl % 3 !== 0)) {
+    throw new Error(`${ort}: anzahl ist 3, 6, 9 …`);
+  }
+  // The lesson takes three words that differ in picture and word; without them it would have no step at all.
+  if (!dreiVerschieden(begriffe)) throw new Error(`${ort}: keine drei Wörter mit verschiedenen Bildern`);
+  return { art: 'begriffe', begriffe, ...(typeof x.anzahl === 'number' ? { anzahl: x.anzahl } : {}) };
+}
+
+function namenTeile(x: unknown, name: string, ort: string): readonly NamenTeil[] {
+  if (!Array.isArray(x) || x.length === 0) throw new Error(`${ort}: nameTeile ist eine Liste`);
+  const teile = x.map((t, i): NamenTeil => {
+    if (!istObjekt(t) || !istText(t.t) || (t.en !== undefined && t.en !== true)) throw new Error(`${ort}, Namensteil ${i + 1}: t oder en falsch`);
+    return t.en === true ? { t: t.t, en: true } : { t: t.t };
+  });
+  if (teile.map((t) => t.t).join('') !== name) throw new Error(`${ort}: nameTeile ergeben nicht den name`);
+  return teile;
+}
+
 function level(x: unknown, wo: string): Level {
   if (!istObjekt(x) || !istText(x.name) || !istText(x.verb)) throw new Error(`${wo}: name oder verb fehlt`);
   const ort = `${wo} „${x.name}“`;
   const basis = {
     name: x.name,
+    ...(x.nameTeile !== undefined ? { nameTeile: namenTeile(x.nameTeile, x.name, ort) } : {}),
     verb: x.verb,
     ...(x.titel !== undefined ? { titel: tokens(x.titel, `${ort}, Titel`) } : {}),
   };
   if (x.art === 'geschichte') return { ...basis, art: 'geschichte', ...szenen(x.szenen, x.start, ort), ...rollen(x.rollen, ort) };
   if (x.art === 'schreiben') return { ...basis, ...schreiben(x, ort) };
-  if (x.art !== 'karten') throw new Error(`${ort}: art ist karten, geschichte oder schreiben`);
+  if (x.art === 'muenzen') return { ...basis, ...muenzLevel(x, ort) };
+  if (x.art === 'begriffe') return { ...basis, ...begriffeLevel(x, ort) };
+  if (x.art !== 'karten') throw new Error(`${ort}: art ist karten, geschichte, schreiben, muenzen oder begriffe`);
   if (x.anzahl !== undefined && (typeof x.anzahl !== 'number' || !Number.isInteger(x.anzahl) || x.anzahl < 1)) {
     throw new Error(`${ort}: anzahl ist eine ganze Zahl ab 1`);
   }
@@ -264,6 +397,7 @@ function level(x: unknown, wo: string): Level {
     karten: karten(x.karten, ort),
     ...(typeof x.anzahl === 'number' ? { anzahl: x.anzahl } : {}),
     ...(x.mischen === true ? { mischen: true } : {}),
+    ...(x.geheim === true ? { geheim: true } : {}),
   };
 }
 
@@ -297,6 +431,9 @@ export function datenLesen(x: unknown): AppDaten {
 /** Every row a level can show (cards, and in a story every scene's cards, questions and reactions). */
 export function levelZeilen(l: Level): KartenZeile[] {
   if (l.art === 'schreiben') return []; // typed text is never read aloud
+  // Coin levels say an amount: a row without words, only what is read aloud.
+  if (l.art === 'muenzen') return l.aufgaben.map((a) => ({ tokens: [], sprechen: a.sprechen }));
+  if (l.art === 'begriffe') return l.begriffe.map((b) => ({ tokens: [], sprechen: b.sprechen }));
   if (l.art === 'karten') return l.karten.flatMap((k) => [...k.zeilen]);
   return [...l.szenen.values()].flatMap((s) => [
     ...s.karten.flatMap((k) => [...k.zeilen]),

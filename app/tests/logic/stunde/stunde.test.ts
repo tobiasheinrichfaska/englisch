@@ -14,6 +14,7 @@ import {
   MAX_VERGEBEN,
   aufgabeMitId,
   aufgabeVon,
+  abgewaehltBereinigt,
   ausgewaehlt,
   darfBlaettern,
   dran,
@@ -36,6 +37,7 @@ import {
   kinderDerAufgabe,
   geraeteDerAufgabe,
   leserBei,
+  freierName,
   namenAmGeraet,
   ohneGeraet,
   reiheFuer,
@@ -363,6 +365,40 @@ describe('Namen eines iPads (it brings its stored names; the host takes them ove
     expect(t.kinder).toHaveLength(4);
   });
 
+  it('a full lesson refuses a duplicate name from a device instead of searching for a free one forever', () => {
+    let s = ok(geraetDazu(neu(), A));
+    s = ok(geraetDazu(s, B));
+    for (let i = 1; i <= MAX_TEILNEHMER; i += 1) s = ok(kindNeu(s, i === 1 ? 'Mia' : `K${i}`, A.id));
+    expect(s.kinder).toHaveLength(MAX_TEILNEHMER);
+    expect(nein(namenAmGeraet(s, B.id, ['Mia']))).toContain(`${MAX_TEILNEHMER}`);
+    expect(freierName(s, 'Mia', B)).toBeUndefined();
+  });
+
+  it('a long clashing name is shortened so the addition fits, never split inside an emoji or accent', () => {
+    const ende = ' (iPad 2)';
+    for (const lang of ['Maximilian-Josef', 'Maximilian-Josefine!', 'q\u0301'.repeat(10), '👨‍👩‍👧'.repeat(4), 'a'.repeat(20)]) {
+      let s = ok(geraetDazu(beispiel(), C));
+      s = ok(kindNeu(s, lang, A.id));
+      const frei = freierName(s, lang, B);
+      expect(frei).toBeDefined();
+      expect([...(frei ?? '')].length).toBeLessThanOrEqual(20);
+      expect(frei).toMatch(/ \(iPad 2\)$/);
+      expect(frei?.endsWith(ende)).toBe(true);
+      const basis = (frei ?? '').slice(0, -ende.length);
+      expect(lang.startsWith(basis)).toBe(true);
+      if (lang.startsWith('q')) expect(basis.endsWith('\u0301')).toBe(true);
+      if (lang.startsWith('👨')) expect(basis.length % '👨‍👩‍👧'.length).toBe(0);
+      expect(basis).not.toBe('');
+    }
+  });
+
+  it('two iPads with the same long name: the second child keeps its name in a shortened form, not „Kind n“', () => {
+    let s = ok(geraetDazu(beispiel(), C));
+    s = ok(namenAmGeraet(s, B.id, ['Maximilian-Josef']));
+    s = ok(namenAmGeraet(s, C.id, ['Maximilian-Josef']));
+    expect(namen(kinderAn(s, C.id))).toEqual(['Maximilian- (iPad 3)']);
+  });
+
   it('a name another iPad has comes as „Mia (iPad 3)“ for the host to rename — nobody is taken away', () => {
     const s = ok(geraetDazu(beispiel(), C));
     const t = ok(namenAmGeraet(s, C.id, ['Mia', 'Ida']));
@@ -383,15 +419,118 @@ describe('Namen eines iPads (it brings its stored names; the host takes them ove
     expect(namen(kinderAn(t, 'tisch2'))).toEqual(['Kind 4']);
   });
 
-  it('names no longer in the list leave the iPad — they stay in the lesson, without a device', () => {
+  it('names no longer in the list leave the iPad and, in no task, the lesson (no orphan after a rename)', () => {
     const s = beispiel();
     const t = ok(namenAmGeraet(s, A.id, ['Mia']));
     expect(namen(kinderAn(t, A.id))).toEqual(['Mia']);
-    expect(namen(ohneGeraet(t))).toEqual(['Ben', 'Lea']);
+    expect(namen(ohneGeraet(t))).toEqual(['Lea']);
+    expect(namen(t.kinder)).toEqual(['Mia', 'Tom', 'Lea']);
+    const umbenannt = ok(namenAmGeraet(s, A.id, ['Mia', 'Bo']));
+    expect(namen(umbenannt.kinder)).toEqual(['Mia', 'Tom', 'Lea', 'Bo']);
     expect(t.version).toBe(s.version + 1);
     const leer = ok(namenAmGeraet(s, A.id, []));
     expect(kinderAn(leer, A.id)).toEqual([]);
-    expect(leer.kinder).toEqual(s.kinder);
+    expect(namen(leer.kinder)).not.toContain('Mia');
+    expect(namen(leer.kinder)).not.toContain('Ben');
+  });
+
+  describe('a full lesson (the leavers go before the new names are added)', () => {
+    /** iPad 1 holds only „Anna“, iPad 2 the other MAX_TEILNEHMER - 1 children. */
+    function voll(): Stand {
+      let s = ok(geraetDazu(ok(geraetDazu(neu(), A)), B));
+      s = ok(kindNeu(s, 'Anna', A.id));
+      for (let i = 2; i <= MAX_TEILNEHMER; i += 1) s = ok(kindNeu(s, `K${i}`, B.id));
+      expect(s.kinder).toHaveLength(MAX_TEILNEHMER);
+      return s;
+    }
+
+    it('a one-for-one swap on one iPad succeeds, also through the host’s handling of the request', () => {
+      const s = voll();
+      const t = ok(namenAmGeraet(s, A.id, ['Berta']));
+      expect(namen(kinderAn(t, A.id))).toEqual(['Berta']);
+      expect(t.kinder).toHaveLength(MAX_TEILNEHMER);
+      expect(namen(t.kinder)).not.toContain('Anna');
+      const a = anwenden(s, { typ: 'namen', namen: ['Berta'] }, A.id);
+      expect(a.ok).toBe(true);
+    });
+
+    it('a leaver in a task stays in the lesson and counts: the swap is refused with the cap message, nothing changes', () => {
+      const s = voll();
+      const imAuftrag = ok(uebungStarten(s, 'zoo', 26, 7, { kinder: [kid(s, 'Anna')] }));
+      const r = namenAmGeraet(imAuftrag, A.id, ['Berta']);
+      expect(nein(r)).toBe(`Mehr als ${MAX_TEILNEHMER} Personen gehen nicht.`);
+      expect(namen(imAuftrag.kinder)).toContain('Anna');
+      expect(kinderAn(imAuftrag, A.id)).toHaveLength(1);
+    });
+
+    it('a genuinely further name is still refused', () => {
+      const s = voll();
+      expect(nein(namenAmGeraet(s, A.id, ['Anna', 'Berta']))).toBe(`Mehr als ${MAX_TEILNEHMER} Personen gehen nicht.`);
+    });
+
+    it('property: whatever list an iPad sends, the lesson never exceeds the cap and its state is readable', () => {
+      let z = 12345;
+      const zufallZahl = (n: number) => {
+        z = (z * 1103515245 + 12345) % 2147483648;
+        return z % n;
+      };
+      const pool = ['Anna', 'Berta', 'K2', 'K3', 'Mia', 'Ben', 'Zoe', 'Ida', 'K30'];
+      for (let runde = 0; runde < 200; runde += 1) {
+        let s = voll();
+        if (zufallZahl(2) === 0) s = ok(uebungStarten(s, 'zoo', 26, 7, { kinder: [kid(s, 'Anna')] }));
+        const liste = Array.from({ length: zufallZahl(4) }, () => pool[zufallZahl(pool.length)] ?? 'Anna');
+        const r = namenAmGeraet(s, zufallZahl(2) === 0 ? A.id : B.id, liste);
+        const nach = r.ok ? r.stand : s;
+        expect(nach.kinder.length).toBeLessThanOrEqual(MAX_TEILNEHMER);
+        expect(hostNachrichtLesen(standText(nach)).ok).toBe(true);
+      }
+    });
+  });
+
+  describe('a child id never goes to another child within one change', () => {
+    it('a one-for-one swap (the only child renamed on the iPad) gives the new child a fresh id', () => {
+      let s = ok(geraetDazu(neu(), A));
+      s = ok(kindNeu(s, 'Mia', A.id));
+      expect(kid(s, 'Mia')).toBe('k1');
+      const t = ok(namenAmGeraet(s, A.id, ['Mie']));
+      expect(t.kinder).toEqual([{ id: 'k2', name: 'Mie' }]);
+      expect(geraetVon(t, 'k2')).toEqual(A);
+    });
+
+    it('the unticked mark of the old child does not carry over to the renamed one', () => {
+      let s = ok(geraetDazu(neu(), A));
+      s = ok(kindNeu(s, 'Mia', A.id));
+      const marke: ReadonlySet<string> = new Set(['k1']);
+      const t = ok(namenAmGeraet(s, A.id, ['Mie']));
+      const rest = abgewaehltBereinigt(t, marke);
+      expect(rest.size).toBe(0);
+      expect(ausgewaehlt(t, rest)).toEqual([kid(t, 'Mie')]);
+    });
+
+    it('property: no id of a child removed in a call appears among the children added in it; ids stay unique', () => {
+      const r = zufall(77);
+      const pool = ['Anna', 'Berta', 'Mia', 'Mie', 'Ben', 'Zoe', 'Ida'];
+      const wahl = (n: number) => Math.floor(r() * n);
+      for (let runde = 0; runde < 300; runde += 1) {
+        let s = ok(geraetDazu(ok(geraetDazu(neu(), A)), B));
+        for (let schritt = 0; schritt < 8; schritt += 1) {
+          const dev = wahl(2) === 0 ? A.id : B.id;
+          const liste = Array.from({ length: wahl(4) }, () => pool[wahl(pool.length)] ?? 'Anna');
+          if (wahl(4) === 0 && s.kinder.length > 0) {
+            const gest = uebungStarten(s, 'zoo', 26, 7, { kinder: [s.kinder[0]?.id ?? 'k1'] });
+            if (gest.ok) s = gest.stand;
+          }
+          const res = namenAmGeraet(s, dev, liste);
+          if (!res.ok) continue;
+          const gleich = (x: Kind, y: Kind) => x.id === y.id && x.name === y.name;
+          const weg = s.kinder.filter((k) => !res.stand.kinder.some((x) => gleich(x, k)));
+          const dazu = res.stand.kinder.filter((k) => !s.kinder.some((x) => gleich(x, k)));
+          for (const k of dazu) expect(weg.map((x) => x.id)).not.toContain(k.id);
+          expect(new Set(res.stand.kinder.map((k) => k.id)).size).toBe(res.stand.kinder.length);
+          s = res.stand;
+        }
+      }
+    });
   });
 
   it('never at the teacher’s device or an unknown one; a name that breaks the rules refuses the whole list', () => {
@@ -539,7 +678,7 @@ describe('Wer ist dran', () => {
 });
 
 describe('Weiter und zurück', () => {
-  const nurMia = 'Gerade ist Mia dran – blättern dürfen nur das Gerät von Mia und das Lehrergerät.';
+  const nurMia = 'Gerade ist Mia dran – Blättern dürfen nur das Gerät von Mia und das Lehrergerät.';
 
   it('the host and the device of the child whose turn it is may turn — no one else', () => {
     const s = gestartet(beispiel()); // Mia at iPad 1
@@ -550,7 +689,7 @@ describe('Weiter und zurück', () => {
     const t = ok(weiter(s, A.id)); // Tom at iPad 2
     expect(t.aufgaben[0]?.karte).toBe(1);
     expect(nein(weiter(t, A.id))).toBe(
-      'Gerade ist Tom dran – blättern dürfen nur das Gerät von Tom und das Lehrergerät.',
+      'Gerade ist Tom dran – Blättern dürfen nur das Gerät von Tom und das Lehrergerät.',
     );
     expect(ok(zurueck(t, B.id)).aufgaben[0]?.karte).toBe(0);
     expect(ok(weiter(t, H.id)).aufgaben[0]?.karte).toBe(2);
@@ -601,8 +740,8 @@ describe('Mitten in der Aufgabe (the order is fixed at the start)', () => {
   it('a child taken out of the lesson drops out of the order', () => {
     const s = vor(gestartet(beispiel()), 2); // card 2: Ben
     const t = ok(kindWeg(s, kid(s, 'Tom')));
-    expect(leser(t, 0, 3)).toEqual(['Mia', 'Ben', 'Mia', 'Ben']);
-    expect(dran(t)?.kind.name).toBe('Mia'); // card 2 of the shorter order
+    expect(dran(t)?.kind.name).toBe('Ben'); // who is reading keeps the card
+    expect(leser(t, 0, 3)).toEqual(['Mia', 'Mia', 'Ben', 'Mia']); // card 0 stays Mia's; after Ben its successor
     expect(hostNachrichtLesen(standText(t))).toEqual({ ok: true, nachricht: { typ: 'stand', stand: t } });
   });
 
@@ -665,6 +804,21 @@ describe('Version', () => {
     expect(ok(namenAmGeraet(s, A.id, ['Mia', 'Ben']))).toBe(s);
     expect(nein(kindNeu(s, 'Mia'))).toBe('„Mia“ ist schon dabei.');
     expect(s).toEqual(vorher);
+  });
+});
+
+describe('Stand: the start of a round (rundeAb)', () => {
+  it('must be a whole number from 0 to the number of cards — else the state is refused', () => {
+    const roh = JSON.parse(standText(gestartet(beispiel()))) as { stand: { aufgaben: { karten: number; rundeAb: unknown }[] } };
+    const lauf = roh.stand.aufgaben[0];
+    if (!lauf) throw new Error('setup');
+    const lesen = (rundeAb: unknown) => {
+      lauf.rundeAb = rundeAb;
+      return hostNachrichtLesen(JSON.stringify(roh)).ok;
+    };
+    expect(lesen(0)).toBe(true);
+    expect(lesen(lauf.karten)).toBe(true);
+    for (const schlecht of [-1, lauf.karten + 1, 1.5, '0', null]) expect(lesen(schlecht)).toBe(false);
   });
 });
 
@@ -806,7 +960,7 @@ describe('anwenden (on the host)', () => {
     const t = ok(anwenden(s, { typ: 'namen', namen: ['Mia', 'Ida'] }, A.id));
     expect(namen(kinderAn(t, A.id))).toEqual(['Mia', 'Ida']);
     expect(namen(kinderAn(t, B.id))).toEqual(['Tom']);
-    expect(namen(ohneGeraet(t))).toEqual(['Ben', 'Lea']);
+    expect(namen(ohneGeraet(t))).toEqual(['Lea']);
     expect(nein(anwenden(s, { typ: 'namen', namen: ['Ida'] }, H.id))).toBe(AM_LEHRERGERAET);
   });
 
@@ -968,7 +1122,7 @@ describe('Im Raum (every message reaches everyone)', () => {
       senden: [abgelehntText(B.id, 'Unbekannte Anfrage.')],
     });
     expect(gastgeberEmpfaengt(gestartet(s), anfrageText({ typ: 'weiter', aufgabe: 'a1', karte: 0 }), B.id).senden).toEqual([
-      abgelehntText(B.id, 'Gerade ist Mia dran – blättern dürfen nur das Gerät von Mia und das Lehrergerät.'),
+      abgelehntText(B.id, 'Gerade ist Mia dran – Blättern dürfen nur das Gerät von Mia und das Lehrergerät.'),
     ]);
   });
 
@@ -1203,7 +1357,7 @@ describe('Zufällige Abläufe (invariants)', () => {
     expect(namensListen).toBeGreaterThan(30);
     expect(gestartetZaehler).toBeGreaterThan(20);
     expect(parallel).toBeGreaterThan(100);
-    expect(geschnappt).toBeGreaterThan(1);
+    expect(geschnappt).toBeGreaterThan(0); // the fixed seed grabs once or twice; a name list now drops task-less children
     expect(zuSpaet).toBeGreaterThan(10);
     expect(vergeben).toBeGreaterThan(30);
   });
@@ -1261,7 +1415,7 @@ describe('Erst zuhören und Geschichten mit Wahl', () => {
     expect(nein(weiter(ok(vorgelesen(s, A.id)), A.id, 2, geschichte))).toBe('Erst eine Antwort wählen.');
     // Choosing may come before reading out (a conversation: pick the line, then say it) — „Weiter“ still waits.
     expect(nein(weiter(ok(waehlen(s, A.id, 2, 0, geschichte)), A.id, 2, geschichte))).toBe('Erst „Vorgelesen ✓“ tippen.');
-    expect(nein(waehlen(s, B.id, 2, 0, geschichte))).toMatch(/^Gerade ist Ben dran – wählen dürfen nur/);
+    expect(nein(waehlen(s, B.id, 2, 0, geschichte))).toMatch(/^Gerade ist Ben dran – Wählen dürfen nur/);
     s = ok(vorgelesen(s, A.id, 2));
     expect(nein(waehlen(s, A.id, 2, 2, geschichte))).toBe('Diese Antwort gibt es nicht.');
     s = ok(waehlen(s, A.id, 2, 0, geschichte));

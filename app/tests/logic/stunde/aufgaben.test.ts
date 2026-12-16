@@ -162,7 +162,7 @@ describe('Parallele Aufgaben', () => {
     const t = ok(weiter(s, A.id, 0)); // Mia's iPad turns its own task
     expect([an(t, 'a1').karte, an(t, 'a2').karte]).toEqual([1, 0]);
     // iPad 1 cannot turn the other task — the rights are per task.
-    expect(nein(weiter(s, A.id, 0, undefined, 'a2'))).toBe('Gerade ist Tom dran – blättern dürfen nur das Gerät von Tom und das Lehrergerät.');
+    expect(nein(weiter(s, A.id, 0, undefined, 'a2'))).toBe('Gerade ist Tom dran – Blättern dürfen nur das Gerät von Tom und das Lehrergerät.');
     expect(nein(anwenden(s, { typ: 'weiter', aufgabe: 'a2', karte: 0 }, A.id))).toMatch(/^Gerade ist Tom dran/);
     expect(an(ok(anwenden(s, { typ: 'weiter', aufgabe: 'a2', karte: 0 }, B.id)), 'a2').karte).toBe(1);
     // The host: which one?
@@ -379,6 +379,24 @@ describe('Karte vergeben (the teacher gives a card to another child)', () => {
     s = ok(anwenden(s, { typ: 'waehlen', aufgabe: 'a1', karte: 1, option: 1 }, H.id, geschichte));
     expect(an(s, 'a1').vergeben).toEqual({ 1: kid(s0, 'Mia') });
   });
+
+  it('regression: tapping the chosen answer again keeps the later answers and readers', () => {
+    const geschichte = (_id: string, _level: number, _seed: number, wahlen: readonly number[]) => [
+      { art: 'wahl' as const, optionen: 2, ...(wahlen[0] !== undefined ? { gewaehlt: wahlen[0] } : {}) },
+      { art: 'wahl' as const, optionen: 2, ...(wahlen[1] !== undefined ? { gewaehlt: wahlen[1] } : {}) },
+      { art: 'karte' as const },
+    ];
+    const s0 = beispiel();
+    let s = ok(uebungStarten(s0, 'geschichten', 2, 1, { kinder: ids(s0, 'Mia', 'Tom') }));
+    s = ok(anwenden(s, { typ: 'waehlen', aufgabe: 'a1', karte: 0, option: 0 }, H.id, geschichte));
+    s = ok(weiter(s, H.id));
+    s = ok(anwenden(s, { typ: 'waehlen', aufgabe: 'a1', karte: 1, option: 1 }, H.id, geschichte));
+    s = ok(karteVergeben(s, 2, kid(s0, 'Mia')));
+    s = ok(zurueck(s, H.id));
+    s = ok(anwenden(s, { typ: 'waehlen', aufgabe: 'a1', karte: 0, option: 0 }, H.id, geschichte));
+    expect(an(s, 'a1').wahlen).toEqual([0, 1]);
+    expect(an(s, 'a1').vergeben).toEqual({ 2: kid(s0, 'Mia') });
+  });
 });
 
 describe('a child taken out while it holds a card (regression)', () => {
@@ -397,6 +415,76 @@ describe('a child taken out while it holds a card (regression)', () => {
     const tom = ok(schnappen(schnapp(), B.id, kid(s0, 'Tom'), 0));
     const u = ok(kindWeg(tom, kid(s0, 'Tom')));
     expect(namen(schnappenDarf(u))).toEqual(['Mia', 'Ben']);
+  });
+
+  it('Schnappen: the one who holds the current card leaves — it is read out anew', () => {
+    const s0 = beispiel();
+    let s = ok(schnappen(schnapp(beispiel(), true), B.id, kid(s0, 'Tom'), 0));
+    s = ok(vorgelesen(s, H.id));
+    expect(an(s, 'a1').vorgelesen).toBe(true);
+    // Another child leaving does not touch it …
+    expect(an(ok(kindWeg(s, kid(s0, 'Mia'))), 'a1').vorgelesen).toBe(true);
+    // … the reader leaving does.
+    expect(an(ok(kindWeg(s, kid(s0, 'Tom'))), 'a1').vorgelesen).toBe(false);
+  });
+});
+
+describe('„Vorgelesen“ on a finished task', () => {
+  it('is refused', () => {
+    const s0 = beispiel();
+    let s = ok(uebungStarten(s0, 'zoo', 2, 1, { kinder: ids(s0, 'Mia', 'Tom'), zuhoeren: true }));
+    s = ok(weiter(ok(vorgelesen(s, H.id)), H.id, 0));
+    s = ok(weiter(ok(vorgelesen(s, H.id)), H.id, 1));
+    expect(an(s, 'a1').karte).toBe(2);
+    expect(nein(vorgelesen(s, H.id))).toBe('Die Übung ist schon geschafft.');
+  });
+});
+
+describe('Reihum: a child taken out in the middle of a card (regression)', () => {
+  const s0 = beispiel();
+  const k = (name: string) => kid(s0, name);
+  // Mia → Tom → Ben with „Erst zuhören“: card 1 is Tom's and read out.
+  const mitten = (): Stand => {
+    const s = ok(uebungStarten(s0, 'zoo', 26, 7, { kinder: ids(s0, 'Mia', 'Tom', 'Ben'), zuhoeren: true }));
+    return ok(vorgelesen(ok(weiter(s, H.id, 0)), H.id));
+  };
+  const leser = (s: Stand, ...karten: number[]) => karten.map((n) => leserBei(s, n)?.name);
+
+  it('another child: the reader keeps the card, its successor follows', () => {
+    for (const [weg, rest] of [['Mia', ['Tom', 'Ben', 'Tom']], ['Ben', ['Tom', 'Mia', 'Tom']]] as const) {
+      const t = ok(kindWeg(mitten(), k(weg)));
+      expect(leser(t, 1, 2, 3)).toEqual(rest);
+      expect(an(t, 'a1').vorgelesen).toBe(true);
+    }
+  });
+
+  it('cards before stay with who read them', () => {
+    let s = mitten();
+    for (const karte of [1, 2]) s = ok(weiter(s, H.id, karte)); // card 3: Mia again
+    expect(leser(ok(kindWeg(s, k('Tom'))), 0, 2, 3)).toEqual(['Mia', 'Ben', 'Mia']);
+    expect(leser(ok(kindWeg(mitten(), k('Ben'))), 0)).toEqual(['Mia']);
+  });
+
+  it('the reader itself: its successor takes over and reads anew', () => {
+    const t = ok(kindWeg(mitten(), k('Tom')));
+    expect(leser(t, 0, 1, 2, 3)).toEqual(['Mia', 'Ben', 'Mia', 'Ben']);
+    expect(an(t, 'a1').vorgelesen).toBe(false);
+    expect(hostNachrichtLesen(standText(t)).ok).toBe(true);
+  });
+
+  it('a card given by hand: nobody is skipped when the child whose place it took leaves', () => {
+    const t = ok(kindWeg(ok(karteVergeben(mitten(), 1, k('Mia'))), k('Tom')));
+    expect(leser(t, 1, 2, 3)).toEqual(['Mia', 'Ben', 'Mia']);
+  });
+
+  it('all of them taken out: the order is never empty, every device takes the state', () => {
+    let s = mitten();
+    for (const name of ['Tom', 'Mia', 'Ben']) {
+      s = ok(kindWeg(s, k(name)));
+      expect(hostNachrichtLesen(standText(s)).ok).toBe(true);
+    }
+    expect(an(s, 'a1').reihe.length).toBeGreaterThan(0);
+    expect(leserBei(s, 1)).toBeUndefined();
   });
 });
 
@@ -417,7 +505,7 @@ describe('Schnappen', () => {
     const s = schnapp();
     const tom = ok(schnappen(s, B.id, kid(s, 'Tom'), 0));
     expect(dran(tom)).toEqual({ kind: { id: kid(s, 'Tom'), name: 'Tom' }, geraet: B });
-    expect(nein(schnappen(tom, A.id, kid(s, 'Mia'), 0))).toBe('Zu spät – Tom liest schon.');
+    expect(nein(schnappen(tom, A.id, kid(s, 'Mia'), 0))).toBe('Zu spät – Tom ist schon dran.');
     expect(ok(schnappen(tom, B.id, kid(s, 'Tom'), 0))).toBe(tom);
     expect(schnappenDarf(tom)).toEqual([]);
     // Now Tom's iPad reads: „Weiter“ there, as in a round.
@@ -428,7 +516,7 @@ describe('Schnappen', () => {
   it('who read waits until everyone had a card; the last one gets it by itself; then a new round', () => {
     let s = ok(weiter(ok(schnappen(schnapp(), B.id, kid(beispiel(), 'Tom'), 0)), B.id, 0)); // card 1
     expect(namen(schnappenDarf(s))).toEqual(['Mia', 'Ben']);
-    expect(nein(schnappen(s, B.id, kid(s, 'Tom'), 1))).toBe('Tom hat in dieser Runde schon gelesen – erst sind die anderen dran.');
+    expect(nein(schnappen(s, B.id, kid(s, 'Tom'), 1))).toBe('Tom war in dieser Runde schon dran – erst sind die anderen dran.');
     s = ok(schnappen(s, A.id, kid(s, 'Ben'), 1));
     s = ok(weiter(s, A.id, 1)); // card 2: only Mia has not read — she has it at once
     expect(leserBei(s, 2)?.name).toBe('Mia');
@@ -470,7 +558,7 @@ describe('Schnappen', () => {
     expect(nein(schnappen(vor(s, 'a1', 26), A.id, kid(s, 'Mia'), 26))).toBe('Die Übung ist schon geschafft.');
     const s0 = beispiel();
     const rund = ok(uebungStarten(s0, 'zoo', 26, 7, { kinder: ids(s0, 'Mia', 'Tom') }));
-    expect(nein(schnappen(rund, A.id, kid(s0, 'Mia'), 0))).toBe('Bei dieser Aufgabe wird reihum gelesen.');
+    expect(nein(schnappen(rund, A.id, kid(s0, 'Mia'), 0))).toBe('Bei dieser Aufgabe ist man reihum dran.');
     // An iPad of another task may not grab here.
     const zwei = ok(uebungStarten(s, 'plus', 10, 1, { kinder: ids(s0, 'Ida') }));
     expect(nein(anwenden(zwei, { typ: 'schnappen', aufgabe: 'a1', karte: 0, kind: kid(s0, 'Ida') }, C.id))).toBe('„Ida“ macht bei dieser Aufgabe nicht mit.');
@@ -520,7 +608,7 @@ describe('Schnappen', () => {
     s = ok(uebungStarten(s, 'zoo', 5, 1, { kinder: ids(s0, 'Tom', 'Lea'), modus: 'schnappen' }));
     s = ok(anwenden(s, { typ: 'schnappen', aufgabe: 'a2', karte: 0, kind: kid(s0, 'Lea') }, B.id));
     expect([leserBei(s, 0, 'a1'), leserBei(s, 0, 'a2')?.name]).toEqual([undefined, 'Lea']);
-    expect(nein(anwenden(s, { typ: 'schnappen', aufgabe: 'a2', karte: 0, kind: kid(s0, 'Mia') }, A.id))).toBe('Zu spät – Lea liest schon.');
+    expect(nein(anwenden(s, { typ: 'schnappen', aufgabe: 'a2', karte: 0, kind: kid(s0, 'Mia') }, A.id))).toBe('Zu spät – Lea ist schon dran.');
   });
 });
 
@@ -659,14 +747,14 @@ describe('Nachrichten mit Aufgabe (read strictly)', () => {
     // Tom (iPad 2) and Ben (iPad 1) grab card 0 of a1 at once — Tom's comes first.
     zustellen(B.id, { typ: 'schnappen', aufgabe: 'a1', karte: 0, kind: kid(host, 'Tom') });
     zustellen(A.id, { typ: 'schnappen', aufgabe: 'a1', karte: 0, kind: kid(host, 'Ben') });
-    expect(meldungen).toEqual(['ipad-1: Zu spät – Tom liest schon.']);
+    expect(meldungen).toEqual(['ipad-1: Zu spät – Tom ist schon dran.']);
     for (const x of bei.values()) expect(x).toEqual(host);
     // iPad 3 does its own task meanwhile.
     zustellen(C.id, { typ: 'weiter', aufgabe: 'a2', karte: 0 });
     expect([an(host, 'a1').karte, an(host, 'a2').karte]).toEqual([0, 1]);
     // An iPad cannot turn the other task.
     zustellen(C.id, { typ: 'weiter', aufgabe: 'a1', karte: 0 });
-    expect(meldungen.at(-1)).toBe('ipad-3: Gerade ist Tom dran – blättern dürfen nur das Gerät von Tom und das Lehrergerät.');
+    expect(meldungen.at(-1)).toBe('ipad-3: Gerade ist Tom dran – Blättern dürfen nur das Gerät von Tom und das Lehrergerät.');
     expect(gastgeberEmpfaengt(host, anfrageText({ typ: 'vergeben', aufgabe: 'a1', karte: 0, kind: null }), A.id).senden).toEqual([
       abgelehntText(A.id, NUR_LEHRERGERAET),
     ]);
@@ -709,7 +797,7 @@ describe('Ein Tipp unterwegs zählt nicht für ein anderes Kind', () => {
     const t = ok(karteVergeben(s, 0, kid(s, 'Ben')));
     for (const typ of ['vorgelesen', 'weiter'] as const) {
       expect(gastgeberEmpfaengt(t, anfrageText({ typ, aufgabe: 'a1', karte: 0, leser: mia }), A.id).senden).toEqual([
-        abgelehntText(A.id, 'Diese Karte liest jetzt Ben.'),
+        abgelehntText(A.id, 'Diese Karte hat jetzt Ben.'),
       ]);
     }
     // Ben's own tap and one without `leser` (older pages) still count.

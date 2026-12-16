@@ -6,8 +6,8 @@ from functools import cache
 import pytest
 
 from build import APP_MENU, load_app_inhalte, load_documents, load_geschichten, load_vocab_store
-from src.logic.app_export import (ALLEIN_GESPROCHEN, RECHENARTEN, app_daten, dialogkarte, gespraech_daten, schreib_daten, erklaerkarte, geschichte_daten, level_zeilen,
-                                  rechenaufgaben, rechenkarte, satz_text, satzzeile, sprech_text, sprechtexte, validate_menu, verbkarte,
+from src.logic.app_export import (satzkarte, name_teile, antwort_bild, nah_fehler, ALLEIN_GESPROCHEN, RECHENARTEN, app_daten, dialogkarte, gespraech_daten, schreib_daten, erklaerkarte, geschichte_daten, level_zeilen,
+                                  dreistufenwoerter, preis_sprechen, preisaufgaben, rechenaufgaben, rechenkarte, satz_text, satzzeile, sprech_text, sprechtexte, validate_menu, verbkarte,
                                   verboten_anzahl, vokabelkarte, wort_text, zahlwort, zeitformenkarte)
 
 VOCAB = load_vocab_store()
@@ -64,7 +64,7 @@ def test_reading_exercise_one_card_per_line_with_picture_and_what_to_read():
     uebung = erste(menu_mit(lesen("g", "feelings")))
     assert set(uebung) == {"id", "name", "level"}
     level = uebung["level"][0]
-    assert set(level) == {"name", "verb", "art", "titel", "karten"}
+    assert set(level) == {"name", "nameTeile", "verb", "art", "titel", "karten"}
     assert level["verb"] == "liest" and level["art"] == "karten"
     assert level["karten"][0] == {"bild": "😊", "zeilen": [{"sprechen": "I am happy.", "tokens": [
         {"en": "I", "de": "Ich", "wort": "I"},
@@ -128,7 +128,7 @@ def test_ids_must_be_simple_and_unique():
 def test_unknown_kind_is_reported():
     assert validate_menu(menu_mit({"id": "x", "name": "X", "art": "quiz"}), DOCS) == [
         "app exercise 'x': 'art' is one of lesen, rechnen, vokabeln, verben, erklaeren, zeitformen, wortliste, "
-        "satzliste, dialog, schreiben, gespraech"]
+        "satzliste, dialog, schreiben, gespraech, preise, dreistufen"]
 
 
 def test_menu_needs_title_and_areas():
@@ -175,8 +175,9 @@ def test_real_exercises_climb_in_gentle_levels():
     anzahl = {u["id"]: len(u["level"]) for b in daten()["bereiche"] for u in b["uebungen"]}
     # New levels only at the end — a device remembers its
     # level by number, so the old numbers keep their meaning.
-    assert anzahl == {"geschichten": 8, "zeitformen": 9, "schreiben": 3, "gefuehle": 9, "gespraeche": 8, "erklaeren": 7,
-                      "plus": 10, "minus": 10, "einmaleins": 8, "geteilt": 8, "basis": 14, "verben": 5}
+    assert anzahl == {"geschichten": 8, "zeitformen": 9, "schreiben": 3, "gefuehle": 9, "gespraeche": 10, "erklaeren": 7,
+                      "plus": 10, "minus": 10, "einmaleins": 8, "geteilt": 8, "basis": 14, "verben": 5,
+                      "preise": 6, "dreistufen": 7}
     for level in alle_level(daten()):
         assert level["name"] and level["verb"]
 
@@ -204,6 +205,9 @@ FESTE_LEVEL = {
               "Start, Satz, Schule, Zuhause: Deutsch → Englisch"],
     "verben": ["Die 10 wichtigsten – alle drei Formen sehen", "Die 10 wichtigsten – eine Form gegeben", "25 Verben – eine Form gegeben",
                "Alle 70 – eine Form gegeben", "Alle 70 – nur Deutsch gegeben"],
+    "preise": ["Pfund legen", "Pence legen", "Pfund und Pence legen", "Pfund und Pence antippen", "Welche Zahl ist es?",
+               "Preis selbst sagen"],
+    "dreistufen": ["Start-Wörter", "Satz-Wörter", "Schule", "Zuhause", "Essen", "Freizeit", "Alle Wörter gemischt"],
 }
 
 
@@ -345,6 +349,8 @@ def test_real_arithmetic_levels_get_harder_and_stay_whole():
 
 def test_every_card_has_rows_with_word_pairs_and_only_known_hiding():
     for level in alle_level(daten()):
+        if level["art"] in ("muenzen", "begriffe"):
+            continue  # their „rows“ are only what is said (checked with the coin and three-period levels)
         for zeile in level_zeilen(level):
             assert zeile["tokens"] and all(t["en"] and t["de"] for t in zeile["tokens"])
             assert {t.get("verdeckt") for t in zeile["tokens"]} <= {None, "en", "de", "beide"}
@@ -413,10 +419,22 @@ def test_every_sentence_with_live_or_lives_was_checked_with_the_voice():
     """In a sentence the voice decides live/lives by the words around it: „Lions and monkeys live there.“ comes out
     /laɪv/. These were checked with the phonemizer of en_GB-cori-high (lˈɪv, lˈɪvz) — a new sentence with live
     or lives: check it the same way, then add it here."""
-    muster = re.compile(r"\b(?:%s)\b" % "|".join(ALLEIN_GESPROCHEN), re.IGNORECASE)
+    muster = re.compile(r"\b(?:live|lives)\b", re.IGNORECASE)
     assert {t for t in sprechtexte(daten()) if muster.search(t)} == {
         "It lives in Africa.", "It lives on the ice.", "It lives in Australia.", "It lives on a farm.",
-        "Lions and monkeys live in it."}
+        "Lions and monkeys live in it.", "It lives in a nest."}
+
+
+def test_every_sentence_with_use_or_close_was_checked_with_the_voice():
+    """Alone „use“ is the noun (jˈuːs) and „close“ the adjective (klˈəʊs); the tap plays the respellings „yooz“
+    (jˈuːz) and „cloze“ (klˈəʊz) instead. In a sentence the voice decides by the words around: „They use it.“
+    jˈuːz, but „Police cars … use it.“ jˈuːs — so the siren card says „can use it“ (jˈuːz). Checked with the
+    phonemizer of en_GB-cori-high; check a new sentence with use or close the same way, then add it here."""
+    assert ALLEIN_GESPROCHEN["use"] == "yooz" and ALLEIN_GESPROCHEN["close"] == "cloze"
+    muster = re.compile(r"\b(?:use|close)\b", re.IGNORECASE)
+    assert {t for t in sprechtexte(daten()) if muster.search(t) and " " in t} == {
+        "Police cars and fire engines can use it.", "Mrs Green says, Now we close the cage!"}
+    assert {"yooz", "cloze"} <= set(sprechtexte(daten()))
 
 
 def test_sentence_text_drops_quote_marks_and_lone_dashes():
@@ -558,7 +576,7 @@ def test_explain_card_word_big_and_helper_words_as_a_list():
     assert karte["bild"] == "🐘"
     gross, hilfen = karte["zeilen"]
     assert gross == {"tokens": [{"en": "elephant", "de": "Elefant", "wort": "elephant"}], "sprechen": "elephant",
-                     "gross": True}
+                     "gross": True, "name": "Das Wort"}
     assert hilfen["liste"] is True and hilfen["label"] == "Hilfswörter"
     assert [t["wort"] for t in hilfen["tokens"]] == ["big", "grey"]
 
@@ -571,6 +589,9 @@ def test_explain_with_whole_sentences_first_then_words():
         (None, ["It", "is", "big."], False), (None, ["It", "is", "grey."], False),
         (None, ["It", "has", "a", "long", "nose."], False)]
     assert satz["zeilen"][4]["sprechen"] == "It has a long nose."
+    # Screen-reader names: the word, then the sentences numbered among themselves (regression: the word was
+    # „Satz 1“, the sentences after the first „Satz 3“, „Satz 4“…).
+    assert [z.get("name") for z in satz["zeilen"]] == ["Das Wort", "Satz 1", "Satz 2", "Satz 3", "Satz 4"]
     beides = erklaerkarte(KARTE, saetze=2)
     assert [z[0] for z in zeilen_von(beides)] == [None, "So kannst du es erklären", None, "Hilfswörter"]
 
@@ -607,7 +628,7 @@ def test_tabu_faults_are_reported(stufe, karte, fehler):
 def test_real_tabu_in_three_variants_over_the_levels():
     levels = uebung_mit("erklaeren")["level"]
     karten = INHALTE["erklaeren"]["karten"]
-    assert len(karten) == 40 and all(len(k["saetze"]) == 4 for k in karten)
+    assert len(karten) == 46 and all(len(k["saetze"]) == 4 for k in karten)
     assert len({k["wort"].lower() for k in karten}) == len(karten)
     erste_karte = [zeilen_von(lv["karten"][0]) for lv in levels]
     assert [len(z) for z in erste_karte[:1]] == [5]  # the word + four sentences
@@ -616,6 +637,12 @@ def test_real_tabu_in_three_variants_over_the_levels():
         0, 2, (len(karten[0]["hilfen"]) + 1) // 2, len(karten[0]["hilfen"])]
     assert len(erste_karte[6]) == 1  # level 7: only the word and its picture — explained freely
     assert all(lv["anzahl"] == 12 and lv["mischen"] is True for lv in levels)
+
+
+def test_tabu_levels_are_secret_so_other_ipads_never_show_the_card():
+    # Regression: in a shared round the other iPads showed the word to guess and the forbidden words.
+    assert all(lv["geheim"] is True for lv in uebung_mit("erklaeren")["level"])
+    assert all("geheim" not in lv for lv in uebung_mit("zeitformen")["level"])
 
 
 # --- tenses ---
@@ -947,7 +974,7 @@ def test_writing_faults_are_reported(stufe, inhalt, fehler):
 # --- guided conversations (the other side gets options again) ---
 
 GESPRAECH = {"titel": "Hello!=Hallo!", "rollen": {"A": "👧", "B": "👦"}, "start": "a1", "schritte": [
-    {"id": "a1", "rolle": "A", "optionen": [{"text": "Hello!=Hallo!", "ziel": "b1"}, {"text": "Hi!=Hi!", "ziel": "b1"}]},
+    {"id": "a1", "rolle": "A", "optionen": [{"text": "Hello!=Hallo!", "ziel": "b1"}, {"text": "Hi!=Hi!", "ziel": "b1", "bild": "🙂"}]},
     {"id": "b1", "rolle": "B", "optionen": [{"text": "Hello!=Hallo! How=Wie are=bist you?=du?", "ziel": "a2"},
                                             {"text": "Bye!=Tschüss!"}]},
     {"id": "a2", "rolle": "A", "optionen": [{"text": "I=Ich am=bin fine.=gut."}, {"text": "I=Ich am=bin tired.=müde."}]}]}
@@ -963,9 +990,51 @@ def test_a_conversation_is_a_story_of_choices_with_roles():
     assert (level["name"], level["verb"], level["art"], level["rollen"]) == ("Hello!", "spricht", "geschichte", {"A": "👧", "B": "👦"})
     a1, b1, a2 = level["szenen"]
     assert (a1["rolle"], a1["karten"], [o["zeile"]["sprechen"] for o in a1["wahl"]["optionen"]]) == ("A", [], ["Hello!", "Hi!"])
-    assert "frage" not in a1["wahl"] and b1["wahl"]["optionen"][1] == {"zeile": b1["wahl"]["optionen"][1]["zeile"]}
+    assert "frage" not in a1["wahl"] and "ziel" not in b1["wahl"]["optionen"][1]
     assert [o.get("ziel") for o in a2["wahl"]["optionen"]] == [None, None]  # both end the conversation
     assert {"Hello! How are you?", "Bye!", "I am tired."} <= set(sprechtexte({"bereiche": [{"uebungen": [{"level": [level]}]}]}))
+
+
+BILDER = {"hello": "👋", "hi": "👋", "tired": "😴", "bye": "👋", "how": "❓", "you": "🧑"}
+
+
+def test_every_conversation_option_gets_pictures_from_its_words():
+    inhalte = {**INHALTE, "bilder": {**BILDER, "fine": "👍"}}
+    assert validate_menu(gespraech_menu(), DOCS, VOCAB, inhalte, {"d": GESPRAECH}) == []
+    level = erste(gespraech_menu(), geschichten={"d": GESPRAECH}, inhalte=inhalte)["level"][0]
+    bilder = [[o["bild"] for o in s["wahl"]["optionen"]] for s in level["szenen"]]
+    assert bilder[1][0] == "👋 ❓ 🧑"  # in the order the words are said, no repeats
+    assert gespraech_daten(GESPRAECH, BILDER)["szenen"][0]["wahl"]["optionen"][0]["bild"] == "👋"
+
+
+def test_an_option_may_bring_its_own_picture_and_one_without_any_is_refused():
+    inhalte = {**INHALTE, "bilder": BILDER}
+    eigen = gespraech_mit(a2={"optionen": [{"text": "I=Ich am=bin fine.=gut.", "bild": "🙂"}, {"text": "I=Ich am=bin tired.=müde."}]})
+    assert validate_menu(gespraech_menu(), DOCS, VOCAB, inhalte, {"d": eigen}) == []
+    assert gespraech_daten(eigen, BILDER)["szenen"][2]["wahl"]["optionen"][0]["bild"] == "🙂"
+    meldungen = validate_menu(gespraech_menu(), DOCS, VOCAB, inhalte, {"d": GESPRAECH})
+    assert any("step 'a2', option 1: no picture" in m for m in meldungen)
+    schlecht = {**INHALTE, "bilder": {"Hello": "👋"}}
+    assert any("bilder.json maps lowercase English words" in m
+               for m in validate_menu(gespraech_menu(), DOCS, VOCAB, schlecht, {"d": GESPRAECH}))
+
+
+def test_the_real_conversations_have_a_picture_on_every_option():
+    daten = [s for u in uebung_mit("gespraeche")["level"] for s in u["szenen"]]
+    optionen = [o for s in daten for o in s["wahl"]["optionen"]]
+    assert len(optionen) > 600 and all(o.get("bild") for o in optionen)
+
+
+def test_two_options_of_a_step_with_the_same_picture_are_refused_and_phrases_and_directions_are_kept():
+    inhalte = {**INHALTE, "bilder": {**BILDER, "left": "⬅️", "go": "🚶", "park": "🌳", "zoo": "🦁", "see you": "🔜", "see": "👀"}}
+    gleich = gespraech_mit(a1={"optionen": [{"text": "Hello!=Hallo!", "ziel": "b1"}, {"text": "Hi!=Hi!", "ziel": "b1"}]})
+    assert any("a1': two options have the same picture" in m
+               for m in validate_menu(gespraech_menu(), DOCS, VOCAB, inhalte, {"d": gleich}))
+    # a phrase wins over its single words ("see you" is not "see"), and a left arrow never falls off the end
+    assert antwort_bild({"text": "Bye!=Tschüss! See=Bis you!=bald!"}, inhalte["bilder"]) == "👋 🔜"
+    assert antwort_bild({"text": "I=Ich can=kann see=sehen it.=es."}, inhalte["bilder"]) == "👀"
+    lang = {"text": "Go=Geh to=zum the=den zoo,=Zoo, park,=Park, left.=links. hello=hallo hi=hi"}
+    assert antwort_bild(lang, inhalte["bilder"]).endswith("⬅️") and len(antwort_bild(lang, inhalte["bilder"]).split()) == 4
 
 
 def gespraech_mit(**aenderung):
@@ -1018,7 +1087,21 @@ def test_real_conversations_two_roles_in_turn_every_way_ends():
                     yield n
 
         alle = list(laengen(level["start"]))
-        assert 6 <= min(alle) and max(alle) <= 10, (level["name"], min(alle), max(alle))
+        # The first eight are full conversations (6–10 lines a way); the practice ones (asking for help,
+        # buying something) have short ways too: a way is at least 3 lines.
+        untere = 6 if levels.index(level) < 8 else 3
+        assert untere <= min(alle) and max(alle) <= 10, (level["name"], min(alle), max(alle))
+
+
+def test_practice_conversations_for_asking_and_ordering_exist_and_use_the_help_sentences():
+    levels = {lv["name"]: lv for lv in uebung_mit("gespraeche")["level"]}
+    assert list(levels)[-2:] == ["Sorry? Slowly, please.", "How much is it?"]
+    # Regression of the aim: every way of the help conversation can ask „Slowly, please.“ and the shop can ask a price.
+    def zeilen(level):
+        return {"".join(t["en"] + " " for t in o["zeile"]["tokens"]).strip()
+                for s in level["szenen"] for o in s["wahl"]["optionen"]}
+    assert any("Slowly" in z for z in zeilen(levels["Sorry? Slowly, please."]))
+    assert any(z.startswith("How much is") for z in zeilen(levels["How much is it?"]))
 
 
 def test_a_story_and_a_conversation_of_the_same_name_are_refused(tmp_path):
@@ -1038,3 +1121,683 @@ def test_tabu_without_any_help_shows_only_word_and_picture():
     assert validate_menu(menu, DOCS, VOCAB, {"probe": {"karten": [KARTE]}}) == []
     karte = erklaerkarte(KARTE, saetze=0, hilfen=False)
     assert karte["bild"] == KARTE["bild"] and len(karte["zeilen"]) == 1 and karte["zeilen"][0]["gross"] is True
+
+
+@pytest.mark.parametrize("key", ["emoji", "en", "de"])
+@pytest.mark.parametrize("value", [None, "", " "], ids=["missing", "empty", "blank"])
+def test_incomplete_word_of_a_set_only_the_app_uses_is_reported(key, value):
+    """The build stopped with a bare KeyError, or an empty German word made a card without German."""
+    vocab = copy.deepcopy(VOCAB)
+    if value is None:
+        del vocab["ESSEN"]["items"][1][key]
+    else:
+        vocab["ESSEN"]["items"][1][key] = value
+    assert validate_menu(MENU, DOCS, vocab, INHALTE, GESCHICHTEN) == [
+        "vocabulary set 'ESSEN', entry 2: needs 'emoji', 'en' and 'de'"]
+
+
+@pytest.mark.parametrize("items", [None, [], "bread"], ids=["missing", "empty", "text"])
+def test_a_set_without_a_word_list_is_reported(items):
+    vocab = {**VOCAB, "ESSEN": {**VOCAB["ESSEN"], "items": items}}
+    assert validate_menu(MENU, DOCS, vocab, INHALTE, GESCHICHTEN) == ["vocabulary set 'ESSEN': needs a list 'items'"]
+
+
+@pytest.mark.parametrize("value", [None, 5, ["bread"]], ids=["none", "number", "list"])
+def test_a_set_word_with_a_non_text_english_is_reported_for_a_three_period_lesson(value):
+    """`.lower()` ran on the 'en' of every word before its type was checked: AttributeError, not a message."""
+    vocab = copy.deepcopy(VOCAB)
+    vocab["ZUHAUSE"]["items"][7]["en"] = value
+    menu = copy.deepcopy(MENU)
+    fehler = validate_menu(menu, DOCS, vocab, INHALTE, GESCHICHTEN)
+    assert "vocabulary set 'ZUHAUSE', entry 8: needs 'emoji', 'en' and 'de'" in fehler
+
+
+def test_a_word_that_is_not_an_object_is_reported():
+    vocab = {**VOCAB, "ESSEN": {**VOCAB["ESSEN"], "items": ["bread"]}}
+    assert validate_menu(MENU, DOCS, vocab, INHALTE, GESCHICHTEN) == [
+        "vocabulary set 'ESSEN', entry 1: needs 'emoji', 'en' and 'de'"]
+
+
+# --- Zahlen und Preise (coins) ---
+
+PREIS = {"modus": "ziehen", "muenzen": [100, 200], "von": 100, "bis": 500, "schritt": 100}
+
+
+@pytest.mark.parametrize("pence,text", [
+    (5, "five pence"), (50, "fifty pence"), (100, "one pound"), (105, "one pound five"), (200, "two pounds"),
+    (250, "two pounds fifty"), (995, "nine pounds ninety-five"), (110, "one pound ten"),
+])
+def test_price_is_spoken_the_british_way(pence, text):
+    assert preis_sprechen(pence) == text
+
+
+def test_price_tasks_run_from_to_in_steps_with_what_is_spoken():
+    assert preisaufgaben(PREIS) == [{"betrag": b, "sprechen": preis_sprechen(b)} for b in (100, 200, 300, 400, 500)]
+
+
+def preis_menu(**stufe):
+    return menu_mit({"id": "p", "name": "Preise", "art": "preise", "anzahl": 3, "level": [{"name": "L", **PREIS, **stufe}]})
+
+
+def preis_level(**stufe):
+    return erste(preis_menu(**stufe))["level"][0]
+
+
+def test_price_level_holds_coins_mode_and_tasks_and_no_cards():
+    level = preis_level()
+    assert level["art"] == "muenzen" and level["verb"] == "legt" and level["modus"] == "ziehen"
+    assert level["muenzen"] == [100, 200] and level["anzahl"] == 3
+    assert [a["betrag"] for a in level["aufgaben"]] == [100, 200, 300, 400, 500]
+    assert "karten" not in level
+
+
+def test_price_modes_without_coins_have_their_own_verbs():
+    assert preis_level(modus="zahl")["verb"] == "wählt" and preis_level(modus="sagen")["verb"] == "sagt"
+
+
+@pytest.mark.parametrize("stufe,fehler", [
+    ({"modus": "werfen"}, "'modus' is one of"),
+    ({"muenzen": [3]}, "'muenzen' lists coins"),
+    ({"muenzen": []}, "'muenzen' lists coins"),
+    ({"von": 3}, "'von', 'bis' and 'schritt'"),
+    ({"von": 600}, "'von', 'bis' and 'schritt'"),
+    ({"schritt": 7}, "'von', 'bis' and 'schritt'"),
+    ({"muenzen": [200], "von": 100}, "cannot be paid with these coins"),
+    ({"muenzen": [5, 10], "von": 110, "bis": 120, "schritt": 5}, ""),
+])
+def test_price_faults_are_reported(stufe, fehler):
+    meldungen = validate_menu(preis_menu(**stufe), DOCS, VOCAB, INHALTE)
+    if fehler:
+        assert any(fehler in m for m in meldungen), meldungen
+    else:
+        assert meldungen == []
+
+
+def test_price_texts_are_read_aloud_so_they_get_their_mp3():
+    texte = sprechtexte(app_daten(preis_menu(), DOCS, VOCAB, INHALTE))
+    assert "two pounds" in texte and "five pounds" in texte
+    assert level_zeilen(preis_level()) == [{"tokens": [], "sprechen": preis_sprechen(b)} for b in (100, 200, 300, 400, 500)]
+
+
+def test_real_prices_climb_from_laying_to_saying_and_every_amount_is_paid_with_its_coins():
+    levels = uebung_mit("preise")["level"]
+    assert [lv["modus"] for lv in levels] == ["ziehen", "ziehen", "ziehen", "tippen", "zahl", "sagen"]
+    assert all(lv["art"] == "muenzen" for lv in levels)
+    assert all(a["sprechen"] == preis_sprechen(a["betrag"]) for lv in levels for a in lv["aufgaben"])
+
+
+# --- Wörter in drei Schritten (three-period lesson) ---
+
+def drei_menu(**stufe):
+    return menu_mit({"id": "d", "name": "Drei", "art": "dreistufen", "level": [{"name": "L", "sets": ["START"], **stufe}]})
+
+
+def test_three_period_level_holds_the_words_with_picture_and_what_is_said():
+    level = erste(drei_menu())["level"][0]
+    assert level["art"] == "begriffe" and level["verb"] == "übt" and level["anzahl"] == 3
+    assert len(level["begriffe"]) == len(VOCAB["START"]["items"])
+    erstes = level["begriffe"][0]
+    assert erstes == {"en": "apple", "de": "Apfel", "bild": "🍎", "sprechen": "apple"}
+    assert dreistufenwoerter(["START"], VOCAB) == level["begriffe"]
+
+
+def test_three_period_lesson_leaves_out_words_a_picture_cannot_show():
+    satz = {"id": "SATZ", "items": [{"en": "the", "de": "der", "bild": "👆"}, {"en": "is", "de": "ist", "bild": "🟰"}, {"en": "big", "de": "groß", "bild": "🐘"}]}
+    assert [w["en"] for w in dreistufenwoerter(["SATZ"], {"SATZ": satz})] == ["big"]
+    echt = [w["en"] for u in daten()["bereiche"] for x in u["uebungen"] if x["id"] == "dreistufen"
+            for l in x["level"] for w in l["begriffe"]]
+    assert echt and not {"the", "is", "am", "are", "a", "in", "it", "what", "where"} & set(echt)
+
+
+def test_three_period_words_are_said_with_the_same_text_as_the_vocabulary_cards():
+    # No new MP3: what is said here is exactly what the vocabulary exercise already has.
+    gesprochen = {z["sprechen"] for u in daten()["bereiche"] for lv in u["uebungen"] if lv["id"] == "basis"
+                  for l in lv["level"] for k in l["karten"] for z in k["zeilen"]}
+    assert {w["sprechen"] for w in uebung_mit("dreistufen")["level"][-1]["begriffe"]} <= gesprochen
+
+
+@pytest.mark.parametrize("stufe,fehler", [
+    ({"sets": []}, "'sets' lists vocabulary sets"),
+    ({"sets": ["GIBTSNICHT"]}, "unknown vocabulary set"),
+    ({"anzahl": 4}, "'anzahl' is 3, 6, 9"),
+    ({"anzahl": 0}, "'anzahl' is 3, 6, 9"),
+    ({"anzahl": 60}, "'anzahl' is 3, 6, 9"),
+])
+def test_three_period_faults_are_reported(stufe, fehler):
+    meldungen = validate_menu(drei_menu(**stufe), DOCS, VOCAB, INHALTE)
+    assert any(fehler in m for m in meldungen), meldungen
+
+
+def test_three_period_level_needs_three_words_of_different_pictures():
+    # Three words but one picture: the lesson would build no group and jump to „Geschafft“.
+    gleich = {"X": {"id": "X", "items": [{"en": w, "de": w, "bild": "🍎"} for w in ("a1", "b2", "c3")]}}
+    menu = menu_mit({"id": "d", "name": "Drei", "art": "dreistufen", "level": [{"name": "L", "sets": ["X"]}]})
+    meldungen = validate_menu(menu, DOCS, {**VOCAB, **gleich}, INHALTE)
+    assert any("no three words with different pictures" in m for m in meldungen), meldungen
+    assert not any("no three words" in m for m in validate_menu(drei_menu(), DOCS, VOCAB, INHALTE))
+
+
+def test_three_period_words_need_no_new_clip_and_the_real_levels_follow_the_vocabulary_sets():
+    levels = uebung_mit("dreistufen")["level"]
+    assert [lv["name"] for lv in levels][:6] == ["Start-Wörter", "Satz-Wörter", "Schule", "Zuhause", "Essen", "Freizeit"]
+    assert all(lv["art"] == "begriffe" for lv in levels)
+    assert all("karten" not in lv for lv in levels)
+
+
+# --- near-sets: words whose pictures both fit either heard word (house/home, drink/juice/water, …) ---
+
+def test_near_sets_of_the_real_vocabulary_are_valid_and_carried_into_the_lesson_words():
+    assert nah_fehler(VOCAB) == []  # every id on at least two words, lists of unique non-empty ids
+    ids = {n for s in VOCAB.values() for i in s["items"] for n in i.get("nah", [])}
+    assert {"haus", "getraenk", "heissgetraenk", "buch", "bad", "wetter", "kalt", "stift", "familie"} <= ids
+    nah = {w["en"]: w.get("nah", []) for u in daten()["bereiche"] for x in u["uebungen"] if x["id"] == "dreistufen"
+           for l in x["level"] for w in l["begriffe"]}
+    assert set(nah["house"]) & set(nah["home"]) and set(nah["tea"]) & set(nah["coffee"])
+    assert set(nah["drink"]) & set(nah["juice"]) & set(nah["water"]) & set(nah["milk"]) & set(nah["tea"]) & set(nah["coffee"])
+    assert set(nah["game"]) & set(nah["video game"]) and set(nah["birthday"]) & set(nah["cake"])
+    assert set(nah["hot"]) & set(nah["sun"]) and set(nah["meat"]) & set(nah["chicken"])
+    assert not set(nah["house"]) & set(nah["kitchen"])
+
+
+def _bildfamilie(emoji: str) -> str:
+    """The emoji without variation selector, ZWJ, skin tones and gender signs: 👩‍🏫 and 🧑‍🏫 share one family."""
+    ohne = {0xFE0F, 0x200D, 0x2640, 0x2642} | set(range(0x1F3FB, 0x1F400))
+    return "".join(c for c in emoji if ord(c) not in ohne)
+
+
+# Pictures that look alike to a child although they are different emoji (maintained by hand): each group of words
+# must share a near-set id, else the three-period lesson may show them together although both fit.
+BILD_AEHNLICH = [
+    {"friend", "sister", "brother"},  # people holding hands or standing together
+    {"morning", "sun"},  # sunrise and sun
+    {"listen", "headphones", "music"},  # ear, headphones, note: all fit „zuhören“
+]
+
+
+def test_look_alike_pictures_share_a_near_set_in_every_vocabulary_set():
+    woerter = {i["en"]: i for s in VOCAB.values() for i in s["items"]}
+    gruppen = [{en for en, i in woerter.items() if _bildfamilie(i["emoji"]) == fam}
+               for fam in {_bildfamilie(i["emoji"]) for i in woerter.values()}]
+    gruppen = [g for g in gruppen if len(g) > 1] + BILD_AEHNLICH
+    fehler = []
+    for g in gruppen:
+        for a in sorted(g):
+            for b in sorted(g):
+                if a < b and woerter[a]["emoji"] != woerter[b]["emoji"] and not set(woerter[a].get("nah", ())) & set(woerter[b].get("nah", ())):
+                    fehler.append(f"{a} {woerter[a]['emoji']} / {b} {woerter[b]['emoji']}")
+    assert fehler == [], fehler
+
+
+def test_near_set_faults_are_reported():
+    def vocab(*nah):
+        return {"X": {"items": [{"emoji": "🍎", "en": f"w{i}", "de": "x", **({"nah": n} if n is not None else {})}
+                                for i, n in enumerate(nah)]}}
+    assert nah_fehler(vocab(["a"], ["a", "b"], ["b"])) == []
+    assert any("only one word" in m for m in nah_fehler(vocab(["a"], None)))
+    assert any("unique near-set ids" in m for m in nah_fehler(vocab([], ["a"], ["a"])))
+    assert any("unique near-set ids" in m for m in nah_fehler(vocab("a", ["a"], ["a"])))
+    assert any("unique near-set ids" in m for m in nah_fehler(vocab(["a", "a"], ["a"])))
+    assert any("unique near-set ids" in m for m in nah_fehler(vocab([" a"], ["a"], ["a"])))  # whitespace in an id
+
+
+def test_three_period_level_needs_three_words_outside_one_near_set():
+    store = {"X": {"id": "X", "items": [{"emoji": f"e{i}", "en": f"w{i}", "de": "x", "nah": ["s"]} for i in range(3)]}}
+    menu = menu_mit({"id": "d", "name": "Drei", "art": "dreistufen", "level": [{"name": "L", "sets": ["X"]}]})
+    assert any("no three words" in m for m in validate_menu(menu, DOCS, {**VOCAB, **store}, INHALTE))
+    store["X"]["items"][2].pop("nah")
+    store["X"]["items"].append({"emoji": "e9", "en": "w9", "de": "x"})
+    assert not any("no three words" in m for m in validate_menu(menu, DOCS, {**VOCAB, **store}, INHALTE))
+
+
+def test_three_period_group_needs_the_second_and_third_word_to_differ_too():
+    # a differs from b and c, but b and c share a picture (or a near-set): no group of three exists.
+    def meldungen(b, c):
+        items = [{"emoji": "🍎", "en": "a1", "de": "x"}, {"en": "b2", "de": "x", **b}, {"en": "c3", "de": "x", **c}]
+        menu = menu_mit({"id": "d", "name": "Drei", "art": "dreistufen", "level": [{"name": "L", "sets": ["X"]}]})
+        return validate_menu(menu, DOCS, {**VOCAB, "X": {"id": "X", "items": items}}, INHALTE)
+    assert any("no three words" in m for m in meldungen({"emoji": "🍌"}, {"emoji": "🍌"}))
+    assert any("no three words" in m for m in meldungen({"emoji": "🍌", "nah": ["s"]}, {"emoji": "🍇", "nah": ["s"]}))
+    assert not any("no three words" in m for m in meldungen({"emoji": "🍌"}, {"emoji": "🍇"}))
+
+
+# English parts of a level name carry lang="en" in the app: the data says which ones (never a guess from " – ").
+def test_name_teile_marks_english_parts_in_braces():
+    assert name_teile("{Where is Bobo?} – mit 2 Entscheidungen") == (
+        "Where is Bobo? – mit 2 Entscheidungen",
+        [{"t": "Where is Bobo?", "en": True}, {"t": " – mit 2 Entscheidungen"}])
+    assert name_teile("{Present} gegeben – {Past} und {Future}")[1][-1] == {"t": "Future", "en": True}
+    assert name_teile("Zahlen 1 bis 5") == ("Zahlen 1 bis 5", [])
+
+
+def test_level_names_of_stories_and_conversations_are_english_parts():
+    for uebung in ("geschichten", "gespraeche"):
+        for level in next(u for b in daten()["bereiche"]
+                          for u in b["uebungen"] if u["id"] == uebung)["level"]:
+            assert level["nameTeile"][0] == {"t": level["nameTeile"][0]["t"], "en": True}
+            assert "".join(t["t"] for t in level["nameTeile"]) == level["name"]
+
+
+def test_mixed_level_name_splits_english_title_from_german_suffix():
+    stufen = next(u for b in daten()["bereiche"]
+                  for u in b["uebungen"] if u["id"] == "geschichten")["level"]
+    bobo = next(l for l in stufen if l["name"].startswith("Where is Bobo?"))
+    assert bobo["name"] == "Where is Bobo? – mit 2 Entscheidungen"
+    assert bobo["nameTeile"] == [{"t": "Where is Bobo?", "en": True}, {"t": " – mit 2 Entscheidungen"}]
+
+
+def test_level_name_with_unclosed_brace_is_refused():
+    menu = menu_mit({**lesen(), "level": [{"quelle": "day-at-the-zoo", "name": "{Zoo – kaputt"}]})
+    assert any("braces" in f for f in validate_menu(menu, DOCS))
+
+
+# --- validator guards: one failing input per guard, each with its own message (audit r37) ---
+
+def story_fehler(story):
+    return validate_menu(geschichte_menu(), DOCS, VOCAB, INHALTE, {"linear": LINEAR, "v": story})
+
+
+def gespraech_fehler(g, bilder=None):
+    inhalte = INHALTE if bilder is None else {**INHALTE, "bilder": bilder}
+    return validate_menu(gespraech_menu(), DOCS, VOCAB, inhalte, {"d": g})
+
+
+@pytest.mark.parametrize("story", ["nope", [], 5], ids=["text", "list", "number"])
+def test_a_story_file_that_is_not_an_object_is_reported(story):
+    assert story_fehler(story) == ["story 'v': not an object"]
+
+
+@pytest.mark.parametrize("szenen", [[], "a", None], ids=["empty", "text", "missing"])
+def test_a_story_without_a_list_of_scenes_is_reported(szenen):
+    assert story_fehler({**VERZWEIGT, "szenen": szenen}) == ["story 'v': needs a list 'szenen'"]
+
+
+@pytest.mark.parametrize("szene", ["a", {"zeilen": [{"text": "Hi"}]}, {"id": "Bad", "zeilen": [{"text": "Hi"}]},
+                                   {"id": "", "zeilen": [{"text": "Hi"}]}, {"id": 5, "zeilen": [{"text": "Hi"}]}])
+def test_a_story_scene_needs_a_simple_id(szene):
+    story = {**VERZWEIGT, "szenen": [*VERZWEIGT["szenen"], szene]}
+    assert story_fehler(story) == ["story 'v', scene 6: 'id' is lowercase a–z, 0–9 or -"]
+
+
+def test_a_story_scene_id_used_twice_is_reported_once_and_the_copy_is_not_read():
+    kopie = {"id": "d", "zeilen": []}  # read as a scene it would add „needs 'zeilen'“
+    story = {**VERZWEIGT, "szenen": [*VERZWEIGT["szenen"], kopie]}
+    assert story_fehler(story) == ["story 'v': scene id 'd' is used twice"]
+
+
+def test_a_story_line_that_is_not_an_object_is_reported():
+    assert story_fehler(kaputt(c={"zeilen": ["Hi", {"text": "Tom="}], "weiter": "e"})) == [
+        "story 'v', scene 'c', line 1: not an object", "story 'v', scene 'c', line 2: incomplete token 'Tom=' in 'Tom='"]
+
+
+@pytest.mark.parametrize("bild", [5, "", " ", None])
+def test_a_story_line_picture_must_be_text(bild):
+    assert story_fehler(kaputt(c={"zeilen": [{"text": "Hi", "bild": bild}], "weiter": "e"})) == [
+        "story 'v', scene 'c', line 1: 'bild' is one picture (emoji)"]
+    assert story_fehler(kaputt(c={"zeilen": [{"text": "Hi", "bild": "🐕"}], "weiter": "e"})) == []
+
+
+def test_a_story_question_is_checked_as_decoded_text():
+    wahl = {"frage": "What=", "optionen": VERZWEIGT["szenen"][0]["wahl"]["optionen"]}
+    assert story_fehler(kaputt(a={"zeilen": [{"text": "Hi"}], "wahl": wahl})) == [
+        "story 'v', scene 'a', question: incomplete token 'What=' in 'What='"]
+
+
+@pytest.mark.parametrize("option", [{"text": "Hi!=Hi!"}, {"text": "Hi!=Hi!", "ziel": ""}, "Hi", None],
+                         ids=["no ziel", "blank ziel", "text", "none"])
+def test_a_story_option_needs_text_and_target(option):
+    optionen = [VERZWEIGT["szenen"][0]["wahl"]["optionen"][0], option]
+    assert story_fehler(kaputt(a={"zeilen": [{"text": "Hi"}], "wahl": {"frage": "Hm?", "optionen": optionen}})) == [
+        "story 'v', scene 'a', option 2: needs 'text' and 'ziel'"]
+
+
+def test_a_story_option_text_is_checked_as_decoded_text():
+    optionen = [VERZWEIGT["szenen"][0]["wahl"]["optionen"][0], {"text": "Ja.=", "ziel": "c"}]
+    assert story_fehler(kaputt(a={"zeilen": [{"text": "Hi"}], "wahl": {"frage": "Hm?", "optionen": optionen}})) == [
+        "story 'v', scene 'a', option 2: incomplete token 'Ja.=' in 'Ja.='"]
+
+
+@pytest.mark.parametrize("weiter", ["", " ", 5])
+def test_a_story_scene_must_name_the_next_scene(weiter):
+    assert story_fehler(kaputt(b={"zeilen": [{"text": "Hi"}], "weiter": weiter})) == [
+        "story 'v', scene 'b': 'weiter' names a scene"]
+
+
+@pytest.mark.parametrize("g", ["nope", [], 5], ids=["text", "list", "number"])
+def test_a_conversation_file_that_is_not_an_object_is_reported(g):
+    assert gespraech_fehler(g) == ["conversation 'd': not an object"]
+
+
+@pytest.mark.parametrize("schritte", [[], "a1", None], ids=["empty", "text", "missing"])
+def test_a_conversation_without_a_list_of_steps_is_reported(schritte):
+    assert gespraech_fehler({**GESPRAECH, "schritte": schritte}) == ["conversation 'd': needs a list 'schritte'"]
+
+
+@pytest.mark.parametrize("schritt", ["a", {"rolle": "B"}, {"id": "Bad", "rolle": "B"}, {"id": "", "rolle": "B"}, {"id": 5}])
+def test_a_conversation_step_needs_a_simple_id(schritt):
+    g = {**GESPRAECH, "schritte": [*GESPRAECH["schritte"], schritt]}
+    assert gespraech_fehler(g) == ["conversation 'd', step 4: 'id' is lowercase a–z, 0–9 or -"]
+
+
+def test_a_conversation_step_id_used_twice_is_reported_once_and_the_copy_is_not_read():
+    kopie = {"id": "a2", "rolle": "C", "optionen": []}  # read as a step it would add two more faults
+    g = {**GESPRAECH, "schritte": [*GESPRAECH["schritte"], kopie]}
+    assert gespraech_fehler(g) == ["conversation 'd': step id 'a2' is used twice"]
+
+
+@pytest.mark.parametrize("rolle", ["C", "a", None, ""])
+def test_a_conversation_step_belongs_to_role_a_or_b(rolle):
+    assert gespraech_fehler(gespraech_mit(a2={"rolle": rolle})) == ["conversation 'd', step 'a2': 'rolle' is A or B"]
+
+
+@pytest.mark.parametrize("optionen", [None, "text"], ids=["missing", "text"])
+def test_a_conversation_step_without_options_stops_at_its_own_message(optionen):
+    assert gespraech_fehler(gespraech_mit(a2={"optionen": optionen})) == [
+        "conversation 'd', step 'a2': needs 2–3 'optionen'"]
+
+
+@pytest.mark.parametrize("option", ["Hi", None, {"text": "Hi!=Hi!", "ziel": ""}, {"text": "Hi!=Hi!", "ziel": 5}],
+                         ids=["text", "none", "blank ziel", "number ziel"])
+def test_a_conversation_option_is_an_object_with_text_and_maybe_a_target(option):
+    optionen = [{"text": "I=Ich am=bin fine.=gut."}, option]
+    assert gespraech_fehler(gespraech_mit(a2={"optionen": optionen})) == [
+        "conversation 'd', step 'a2', option 2: needs 'text' and maybe 'ziel'"]
+
+
+@pytest.mark.parametrize("bild", [5, "", " ", None])
+def test_a_conversation_option_picture_must_be_text(bild):
+    optionen = [{"text": "I=Ich am=bin fine.=gut.", "bild": bild}, {"text": "I=Ich am=bin tired.=müde."}]
+    assert gespraech_fehler(gespraech_mit(a2={"optionen": optionen})) == [
+        "conversation 'd', step 'a2', option 1: 'bild' is a text"]
+
+
+@pytest.mark.parametrize("start", ["zz", None, ""])
+def test_a_conversation_start_must_name_a_step_instead_of_crashing(start):
+    """Without the check the next line looked the start up and raised a KeyError."""
+    assert gespraech_fehler({**GESPRAECH, "start": start}) == ["conversation 'd': 'start' names a step"]
+
+
+def test_a_fault_in_a_conversation_step_stops_before_the_start_is_read():
+    # a fault of the options stops before the start is read: one message, not a second one about the start
+    g = {**gespraech_mit(a2={"rolle": "C"}), "start": "zz"}
+    assert gespraech_fehler(g) == ["conversation 'd', step 'a2': 'rolle' is A or B"]
+
+
+INHALTE_STUFE = {"probe": {
+    "woerter": [{"en": "sad", "de": "traurig", "bild": "😢"}],
+    "weil": [{"text": "I=Ich am=bin sad.=traurig."}],
+    "fragen": [{"frage": "Are=Bist you=du sad?=traurig?", "antwort": "No.=Nein."}],
+    "verben": [{"de": "gehen", "formen": ["go", "went", "gone"]}],
+    "karten": [KARTE],
+}}
+
+
+def stufe_fehler(art, **stufe):
+    return validate_menu(menu_mit({"id": "x", "name": "X", "art": art, "datei": "probe", **stufe}), DOCS, VOCAB, INHALTE_STUFE)
+
+
+@pytest.mark.parametrize("art,stufe", [
+    ("vokabeln", {"sets": ["START"]}), ("verben", {"liste": "verben"}), ("erklaeren", {}),
+    ("wortliste", {"liste": "woerter"}), ("satzliste", {"liste": "weil"}), ("dialog", {"liste": "fragen"})])
+@pytest.mark.parametrize("mischen", ["ja", 1, None])
+def test_shuffling_is_true_or_false_for_every_kind_of_list(art, stufe, mischen):
+    assert stufe_fehler(art, mischen=mischen, **stufe) == ["app exercise 'x': 'mischen' is true or false"]
+    assert stufe_fehler(art, mischen=False, **stufe) == []
+
+
+@pytest.mark.parametrize("sets", [None, [], "START"], ids=["missing", "empty", "text"])
+def test_vocabulary_needs_a_list_of_sets(sets):
+    assert stufe_fehler("vokabeln", sets=sets) == ["app exercise 'x': 'sets' lists vocabulary sets"]
+
+
+@pytest.mark.parametrize("saetze", [7, -1, 1.5, "2", True])
+def test_tabu_sentence_count_is_a_whole_number(saetze):
+    assert stufe_fehler("erklaeren", saetze=saetze) == ["app exercise 'x': 'saetze' is a whole number 0–6"]
+
+
+@pytest.mark.parametrize("hilfen", ["ja", 1, None])
+def test_tabu_helper_words_are_true_or_false(hilfen):
+    assert stufe_fehler("erklaeren", hilfen=hilfen) == ["app exercise 'x': 'hilfen' is true or false"]
+
+
+def test_tenses_german_is_true_or_false():
+    inhalte = {"probe": {"saetze": [SATZ]}}
+    menu = menu_mit(eintrag("zeitformen", datei="probe", deutsch="ja"))
+    assert validate_menu(menu, DOCS, VOCAB, inhalte) == ["app exercise 'x': 'deutsch' is true or false"]
+    assert validate_menu(menu_mit(eintrag("zeitformen", datei="probe", deutsch=False)), DOCS, VOCAB, inhalte) == []
+
+
+@pytest.mark.parametrize("art,liste,schluessel,wert,fehler", [
+    ("wortliste", "woerter", "richtung", "hin", "'richtung' is en-de or de-en"),
+    ("satzliste", "weil", "verdecken", "beide", "'verdecken' is en or de"),
+    ("dialog", "fragen", "verdecken", "frage", "'verdecken' is antwort"),
+    ("dialog", "fragen", "verdecken", "en", "'verdecken' is antwort"),
+])
+def test_a_list_exercise_checks_the_setting_of_its_own_kind(art, liste, schluessel, wert, fehler):
+    assert stufe_fehler(art, liste=liste, **{schluessel: wert}) == [f"app exercise 'x': {fehler}"]
+
+
+def test_each_list_kind_takes_its_own_settings_only():
+    assert stufe_fehler("wortliste", liste="woerter", richtung="de-en") == []
+    assert stufe_fehler("satzliste", liste="weil", verdecken="de") == []
+    assert stufe_fehler("dialog", liste="fragen", verdecken="antwort") == []
+    # the settings of another kind are not read: a conversation list is not checked for a direction
+    assert stufe_fehler("dialog", liste="fragen", richtung="hin") == []
+    assert stufe_fehler("satzliste", liste="weil", richtung="hin") == []
+
+
+@pytest.mark.parametrize("art,liste", [("wortliste", "woerter"), ("satzliste", "weil"), ("dialog", "fragen"),
+                                       ("verben", "verben")])
+def test_a_list_entry_that_is_not_an_object_is_reported(art, liste):
+    inhalte = {"probe": {liste: ["sad"]}}
+    assert validate_menu(menu_mit(eintrag(art, datei="probe", liste=liste)), DOCS, VOCAB, inhalte) == [
+        f"data/app/probe.json '{liste}', entry 1: not an object"]
+
+
+def test_a_tabu_card_needs_word_german_and_picture():
+    for fehlt in ("wort", "de", "bild"):
+        karte = {k: v for k, v in KARTE.items() if k != fehlt}
+        meldungen = validate_menu(menu_mit(eintrag("erklaeren", datei="probe")), DOCS, VOCAB, {"probe": {"karten": [karte]}})
+        assert meldungen == ["data/app/probe.json 'karten', entry 1: needs 'wort', 'de' and 'bild'"]
+
+
+def test_a_writing_exercise_without_its_file_is_reported():
+    assert validate_menu(menu_mit(eintrag("schreiben", datei="fehlt", sets=["START"])), DOCS, VOCAB, {}) == [
+        "app exercise 'x': no file data/app/fehlt.json"]
+    assert validate_menu(menu_mit(eintrag("schreiben", datei="probe", sets=["START"])), DOCS, VOCAB,
+                         {"probe": ["kein", "Objekt"]}) == ["app exercise 'x': no file data/app/probe.json"]
+
+
+def test_three_period_group_needs_three_words_that_all_differ_pairwise():
+    # a and b share a picture, c differs from both: there are still only two kinds of word
+    def meldungen(items, **stufe):
+        menu = menu_mit({"id": "d", "name": "Drei", "art": "dreistufen", "level": [{"name": "L", "sets": ["X"], **stufe}]})
+        return validate_menu(menu, DOCS, {**VOCAB, "X": {"id": "X", "items": items}}, INHALTE)
+    wort = lambda n, emoji: {"emoji": emoji, "en": f"w{n}", "de": "x"}
+    assert meldungen([wort(1, "🍎"), wort(2, "🍎"), wort(3, "🍌")]) == [
+        "app exercise 'd': no three words with different pictures and different words (the lesson would be empty)"]
+    assert meldungen([wort(1, "🍎"), wort(2, "🍇"), wort(3, "🍌")]) == []
+    # fewer words than one lesson of `anzahl` asks for
+    assert meldungen([wort(i, f"e{i}") for i in range(4)], anzahl=6) == ["app exercise 'd': the sets have fewer than 6 words"]
+    assert meldungen([wort(i, f"e{i}") for i in range(6)], anzahl=6) == []
+
+
+def test_an_exercise_without_a_name_is_reported_unless_it_is_a_single_reading_level():
+    assert validate_menu(menu_mit({"id": "x", "art": "rechnen", "rechenart": "mal", "a": [2, 4], "b": [2, 4], "anzahl": 5}),
+                         DOCS) == ["app exercise 'x': needs 'name'"]
+    assert validate_menu(menu_mit({"id": "x", "level": [{"quelle": "day-at-the-zoo"}, {"quelle": "day-at-the-zoo"}]}),
+                         DOCS) == ["app exercise 'x': needs 'name'"]
+    assert validate_menu(menu_mit({"id": "x", "quelle": "day-at-the-zoo"}), DOCS) == []
+
+
+@pytest.mark.parametrize("name", ["", "   ", 5])
+def test_a_level_name_that_is_present_must_be_a_text(name):
+    level = [{"quelle": "day-at-the-zoo"}, {"quelle": "day-at-the-zoo", "name": name}]
+    assert validate_menu(menu_mit({"id": "x", "name": "X", "level": level}), DOCS) == [
+        "app exercise 'x', level 2: 'name' is a non-empty text"]
+
+
+def test_a_broken_level_list_is_reported_before_the_name():
+    assert validate_menu(menu_mit({"id": "x", "level": "gibts-nicht"}), DOCS, VOCAB, INHALTE) == [
+        "app exercise 'x': no level list 'gibts-nicht' in data/app/level.json"]
+
+
+@pytest.mark.parametrize("bereich", [{"id": "b", "uebungen": [lesen()]}, {"id": "b", "name": "B", "uebungen": []},
+                                     {"id": "b", "name": "B"}, {"id": "b", "name": "", "uebungen": [lesen()]}])
+def test_an_area_needs_a_name_and_exercises(bereich):
+    meldungen = validate_menu({"titel": "T", "bereiche": [bereich]}, DOCS)
+    assert "app area 'b': needs 'name' and 'uebungen'" in meldungen
+
+
+def test_a_refusal_with_a_comma_after_not_is_no_refusal_of_what_follows():
+    """„I am not, thank you.“ leaves the picture of „I like dogs“ with its own ❌ only where a refusal governs it."""
+    bilder = {"not": "❌", "thank": "🙏", "dog": "🐶"}
+    assert antwort_bild({"text": "I=Ich am=bin not,=nicht thank=danke you.=du. I=Ich like=mag dog.=Hund."}, bilder) == "❌ 🙏 🐶"
+    assert antwort_bild({"text": "No,=Nein, I=Ich like=mag dog.=Hund."}, bilder | {"no": "❌"}) == "🐶"
+
+
+@pytest.mark.parametrize("bilder", [None, {}])
+def test_without_any_known_pictures_an_option_has_none_and_nothing_crashes(bilder):
+    """`inhalte.get("bilder")` is None when data/app/bilder.json is missing; a lookup in it raised an AttributeError."""
+    assert antwort_bild({"text": "Hello!=Hallo!"}, bilder) == ""
+    assert antwort_bild({"text": "Hello!=Hallo!", "bild": "👋"}, bilder) == "👋"
+    assert "bild" not in gespraech_daten(GESPRAECH)["szenen"][1]["wahl"]["optionen"][0]
+    assert gespraech_daten(GESPRAECH, bilder)["szenen"][0]["wahl"]["optionen"][1]["bild"] == "🙂"
+
+
+def test_a_short_refusal_keeps_its_cross_when_the_statement_after_it_is_negated_too():
+    """„No, I do not like dogs.“ is no refusal followed by an affirmed statement: both negations stay."""
+    bilder = {"no": "🚫", "not": "❌", "dog": "🐶", "like": "👍"}
+    assert antwort_bild({"text": "No,=Nein, I=Ich do=tue not=nicht like=mag dog.=Hund."}, bilder) == "🚫 ❌ 👍 🐶"
+    assert antwort_bild({"text": "No,=Nein, I=Ich like=mag dog.=Hund."}, bilder) == "👍 🐶"
+
+
+# --- numeric limits of the validators, pinned at both sides of each boundary ---
+
+
+def schreib_fehler(figuren):
+    menu = menu_mit(eintrag("schreiben", datei="probe", sets=[], hilfen="keine"))
+    return validate_menu(menu, DOCS, VOCAB, {"probe": {**SCHREIBEN, "figuren": figuren}})
+
+
+FIGUREN_FEHLER = ["data/app/probe.json: 'figuren' lists 1–12 characters with 'name' (≤ 20) and 'bild'"]
+
+
+def figuren(n):
+    return [{"name": f"Figur{i}", "bild": "🙂"} for i in range(n)]
+
+
+def test_a_character_name_is_at_most_twenty_characters():
+    assert schreib_fehler([{"name": "x" * 20, "bild": "👧"}]) == []
+    assert schreib_fehler([{"name": "x" * 21, "bild": "👧"}]) == FIGUREN_FEHLER
+    assert schreib_fehler([{"name": "Mia", "bild": "👧"}, {"name": "x" * 50, "bild": "🐶"}]) == FIGUREN_FEHLER
+
+
+def test_a_writing_story_has_one_to_twelve_characters():
+    assert schreib_fehler(figuren(1)) == []
+    assert schreib_fehler(figuren(12)) == []
+    assert schreib_fehler(figuren(13)) == FIGUREN_FEHLER
+    assert schreib_fehler([]) == FIGUREN_FEHLER
+    assert schreib_fehler([{"name": "Mia"}]) == FIGUREN_FEHLER  # a picture is needed
+
+
+def tabu_fehler(hilfen):
+    karte = {**KARTE, "hilfen": hilfen}
+    menu = menu_mit(eintrag("erklaeren", datei="probe"))
+    return validate_menu(menu, DOCS, VOCAB, {"probe": {"karten": [karte]}})
+
+
+def test_a_tabu_card_has_one_to_twelve_helper_words():
+    wort = [{"en": f"help{i}", "de": f"Hilfe{i}"} for i in range(13)]
+    fehler = ["data/app/probe.json 'karten', entry 1: needs 1–12 'hilfen' with 'en' and 'de'"]
+    assert tabu_fehler(wort[:1]) == [] and tabu_fehler(wort[:12]) == []
+    assert tabu_fehler(wort) == fehler and tabu_fehler([]) == fehler
+
+
+def test_a_conversation_step_has_two_to_three_options():
+    option = {"text": "I=Ich am=bin fine.=gut."}
+    fehler = ["conversation 'd', step 'a2': needs 2–3 'optionen'"]
+    assert gespraech_fehler(gespraech_mit(a2={"optionen": [option] * 4})) == fehler
+    assert gespraech_fehler(gespraech_mit(a2={"optionen": [option]})) == fehler
+    assert fehler[0] not in gespraech_fehler(gespraech_mit(a2={"optionen": [option] * 3}))
+    assert fehler[0] not in gespraech_fehler(gespraech_mit(a2={"optionen": [option] * 2}))
+
+
+def test_a_story_choice_has_two_to_three_options():
+    gut = VERZWEIGT["szenen"][0]["wahl"]["optionen"][0]
+    fehler = ["story 'v', scene 'a': 'wahl' needs 'frage' and 2–3 'optionen'"]
+    for anzahl in (1, 4):
+        wahl = {"frage": "Hm?", "optionen": [gut] * anzahl}
+        assert story_fehler(kaputt(a={"zeilen": [{"text": "Hi=Hi"}], "wahl": wahl})) == fehler
+    for anzahl in (2, 3):
+        wahl = {"frage": "Hm?", "optionen": [gut] * anzahl}
+        assert fehler[0] not in story_fehler(kaputt(a={"zeilen": [{"text": "Hi=Hi"}], "wahl": wahl}))
+
+
+PREIS_GRENZEN = "'von', 'bis' and 'schritt' are pence, multiples of 5, 5–2000, von <= bis"
+
+
+@pytest.mark.parametrize("stufe", [{"von": 0}, {"von": 0, "bis": 0}, {"schritt": 0}, {"bis": 2005}, {"von": 2005, "bis": 2005}])
+def test_price_pence_stay_within_five_to_two_thousand(stufe):
+    assert validate_menu(preis_menu(modus="zahl", **stufe), DOCS, VOCAB, INHALTE) == [
+        f"app exercise 'p': {PREIS_GRENZEN}"]
+
+
+def test_price_pence_boundaries_are_valid():
+    assert validate_menu(preis_menu(modus="zahl", von=5, bis=5, schritt=5), DOCS, VOCAB, INHALTE) == []
+    assert validate_menu(preis_menu(modus="zahl", von=2000, bis=2000, schritt=2000), DOCS, VOCAB, INHALTE) == []
+
+
+@pytest.mark.parametrize("muenzen", [[3], [100, 3], [5, 1000], [1], "100", 100, None])
+def test_every_price_coin_must_be_a_known_coin(muenzen):
+    meldungen = validate_menu(preis_menu(muenzen=muenzen), DOCS, VOCAB, INHALTE)
+    assert meldungen == ["app exercise 'p': 'muenzen' lists coins in pence from 5, 10, 20, 50, 100, 200"]
+
+
+def test_every_known_price_coin_is_accepted():
+    assert validate_menu(preis_menu(muenzen=[5, 10, 20, 50, 100, 200], von=5, bis=100, schritt=5), DOCS, VOCAB, INHALTE) == []
+
+
+def rechnen_fehler(**stufe):
+    ohne_b = {k: v for k, v in rechnen().items() if k != "b"}
+    return validate_menu(menu_mit({**ohne_b, **stufe}), DOCS)
+
+
+REIHEN = "app exercise 'e': 'reihen' lists different times-table rows 1–10"
+
+
+@pytest.mark.parametrize("reihen", [[11], [2, 11], [0], [], "2", [2, 2], [True]])
+def test_times_table_rows_are_one_to_ten_and_different(reihen):
+    assert rechnen_fehler(reihen=reihen) == [REIHEN]
+
+
+def test_times_table_rows_up_to_ten_are_valid():
+    assert rechnen_fehler(reihen=[1, 10]) == []
+    assert rechnen_fehler(reihen=[10]) == []
+
+
+@pytest.mark.parametrize("key", ["min", "max"])
+def test_rechnen_min_and_max_are_whole_numbers_up_to_a_thousand(key):
+    fehler = [f"app exercise 'e': '{key}' is a whole number 0–1000"]
+    assert validate_menu(menu_mit(rechnen("plus", **{key: 1001})), DOCS) == fehler
+    assert validate_menu(menu_mit(rechnen("plus", **{key: -1})), DOCS) == fehler
+    assert fehler[0] not in validate_menu(menu_mit(rechnen("plus", **{key: 1000})), DOCS)
+
+
+@pytest.mark.parametrize("verboten", [13, -1, 1.5, "viele", True])
+def test_tabu_forbidden_words_are_a_number_up_to_twelve_or_haelfte_or_alle(verboten):
+    assert stufe_fehler("erklaeren", verboten=verboten) == ["app exercise 'x': 'verboten' is a number, haelfte or alle"]
+
+
+@pytest.mark.parametrize("verboten", [0, 1, 12, "haelfte", "alle"])
+def test_tabu_forbidden_words_that_are_allowed(verboten):
+    assert stufe_fehler("erklaeren", verboten=verboten) == []
+
+
+def test_a_sentence_card_without_picture_has_no_picture_key():
+    assert satzkarte("Hi=Hallo", None) == {"zeilen": [satzzeile("Hi=Hallo", None)]}
+    assert "bild" not in satzkarte("Hi=Hallo", "")
+    assert satzkarte("Hi=Hallo", "👋")["bild"] == "👋"
+    assert all("bild" not in k for k in geschichte_daten(LINEAR_OHNE_BILD)["karten"])
+
+
+LINEAR_OHNE_BILD = {"titel": "A=Ein Test=Test", "start": "a", "szenen": [{"id": "a", "zeilen": [{"text": "Mia=Mia runs.=rennt."}]}]}

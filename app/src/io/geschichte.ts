@@ -14,6 +14,9 @@ export function geschichteLaden(figuren: readonly string[]): Gespeichert {
   }
 }
 
+/** Deletes the stored story. */
+export const geschichteVergessen = (): boolean => loeschen(SCHLUESSEL);
+
 /** Saves the story; false if this browser keeps nothing (the page then says so). */
 export function geschichteSpeichern(stand: Gespeichert): boolean {
   if (stand.eintraege.length === 0 && stand.figuren.length === 0) return loeschen(SCHLUESSEL);

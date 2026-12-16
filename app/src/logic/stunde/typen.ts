@@ -1,4 +1,6 @@
-import { MAX_NAME } from '../uebungen/runde';
+import { FALSCHE_ZEICHEN, MAX_NAME, UNSICHTBAR, nameNormal, nameSauber, namenSchluessel } from '../uebungen/runde';
+
+export { FALSCHE_ZEICHEN, UNSICHTBAR };
 
 export const MAX_GERAETE = 20;
 export const MAX_KARTEN = 500;
@@ -24,15 +26,12 @@ export const UNBEKANNTES_KIND = 'Dieses Kind gibt es in der Stunde nicht.';
 export const KEINE_UEBUNG = 'Gerade läuft keine Übung.';
 export const KEINE_AUFGABE = 'Diese Aufgabe läuft nicht mehr.';
 export const WELCHE_AUFGABE = 'Welche Aufgabe? Bitte oben eine Aufgabe wählen.';
-export const FALSCHE_ZEICHEN = 'Im Namen stehen Zeichen, die nicht gehen.';
 export const AM_LEHRERGERAET = 'Am Lehrergerät sitzen keine Kinder – bitte ein iPad wählen.';
 export const NUR_LEHRERGERAET = 'Das geht nur am Lehrergerät.';
 
 export const KENNUNG = /^[A-Za-z0-9_-]{1,64}$/;
 export const KIND_ID = /^k[1-9][0-9]{0,5}$/;
 export const AUFGABE_ID = /^a[1-9][0-9]?$/;
-// Control characters and lone surrogates would travel unseen to every screen.
-export const UNSICHTBAR = /[\p{Cc}\p{Cs}]/u;
 
 export interface Geraet {
   readonly id: string;
@@ -88,9 +87,12 @@ export interface LaufendeUebung {
   readonly rundeAb: number;
 }
 
-/** A step of the running exercise as the host knows it from the exercise data. */
+/**
+ * A step of the running exercise as the host knows it from the exercise data. `geheim`: a card of a secret level
+ * (Tabu) — only the explainer sees it, so there is nothing to read out first („Erst zuhören“ does not apply).
+ */
 export type SchrittArt =
-  | { readonly art: 'karte' }
+  | { readonly art: 'karte'; readonly geheim?: true }
   | { readonly art: 'wahl'; readonly optionen: number; readonly gewaehlt?: number };
 
 /**
@@ -127,18 +129,17 @@ export type Aenderung = Partial<Pick<Stand, 'geraete' | 'kinder' | 'sitzt' | 'au
 
 export const ja = (stand: Stand): Ergebnis => ({ ok: true, stand });
 export const nein = (fehler: string): Ergebnis => ({ ok: false, fehler });
-export const normal = (eingabe: string) => eingabe.replace(/\s+/g, ' ').trim();
+export const normal = nameNormal;
 
 export const istKennung = (x: unknown): x is string => typeof x === 'string' && KENNUNG.test(x);
 export const istKindId = (x: unknown): x is string => typeof x === 'string' && KIND_ID.test(x);
 export const istAufgabeId = (x: unknown): x is string => typeof x === 'string' && AUFGABE_ID.test(x);
 export const ganzeZahl = (x: unknown, von: number, bis: number): x is number =>
   typeof x === 'number' && Number.isSafeInteger(x) && x >= von && x <= bis;
-export const gleicherName = (a: string, b: string): boolean =>
-  a.toLocaleLowerCase('de') === b.toLocaleLowerCase('de');
+export const gleicherName = (a: string, b: string): boolean => namenSchluessel(a) === namenSchluessel(b);
 /** A name as the host keeps it: trimmed, 1 to MAX_NAME characters, nothing invisible. */
 export const istName = (x: unknown): x is string =>
-  typeof x === 'string' && x !== '' && normal(x) === x && [...x].length <= MAX_NAME && !UNSICHTBAR.test(x);
+  typeof x === 'string' && x !== '' && normal(x) === x && [...x].length <= MAX_NAME && nameSauber(x);
 
 /** „Aufgabe 1“ for a1 — how the teacher's device names a task. */
 export const aufgabeName = (aufgabe: string): string => `Aufgabe ${aufgabe.slice(1)}`;

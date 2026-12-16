@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EIGENES, SPERRE_MS, gesperrt, kopierStand, MAX_JE_GERAET,MAX_MELDUNGEN, meldungDazu, meldungLesen, meldungenLesen, meldungenText, type Meldung } from '../../../src/logic/meldungen/meldungen';
+import { EIGENES, SPERRE_MS, abstandErreicht, gesperrt, kopierStand, MAX_JE_GERAET,MAX_MELDUNGEN, meldungDazu, meldungLesen, meldungenLesen, meldungenText, type Meldung } from '../../../src/logic/meldungen/meldungen';
 
 const DATEI = `${'a'.repeat(40)}.mp3`;
 const m = (text: string, mehr: Partial<Meldung> = {}): Meldung => ({
@@ -106,5 +106,14 @@ describe('gesperrt', () => {
     expect(gesperrt(-Infinity, 5000)).toBe(false);
     expect(gesperrt(5000, 5999)).toBe(true);
     expect(gesperrt(5000, 6000)).toBe(false);
+  });
+});
+
+describe('clock set back (negative difference)', () => {
+  it('does not lock or drop reports after a backwards jump', () => {
+    expect(gesperrt(5000, 4000)).toBe(false);
+    expect(abstandErreicht(5000, 4000, 1000)).toBe(true);
+    expect(abstandErreicht(5000, 5999, 1000)).toBe(false);
+    expect(abstandErreicht(5000, 6000, 1000)).toBe(true);
   });
 });

@@ -11,7 +11,7 @@
 
 **Schritte:**
 1. Die Seite ansehen.
-   Danach: Oben „Level“ mit den Knöpfen 1 bis 10, die **1** ist grün. Darunter „Level 1: Zahlen 1 bis 5“, dann „Es fängt an: **Mia**“ und „Los ▶“.
+   Danach: Oben „Level“ mit den Knöpfen 1 bis 10, die **1** ist grün. Darunter „Level 1: Zahlen 1 bis 5“, dann „Es fängt an: **Mia**“ und „Los ▶“. Ist eine andere Zahl grün, zuerst die **1** antippen.
 2. Auf die **7** tippen.
    Danach: Die 7 ist grün, darunter „Level 7: Bis 100, mit Übergang“.
 3. Auf **„Los ▶“** tippen.
@@ -19,7 +19,15 @@
 4. Auf **„🔊 Anhören“** tippen.
    Danach: Die Aufgabe ohne Ergebnis wird vorgelesen (z. B. „Thirty-eight plus sixteen is“).
 5. Oben links auf **„Level 7“** tippen.
-   Danach: Wieder die Startseite mit der Level-Reihe; die 7 ist grün.
+   Danach: Wieder die Startseite mit der Level-Reihe; die 7 ist grün. **Nicht offensichtlich:** Auf der ersten Aufgabe fragt der Knopf nur nach, wenn dort schon etwas getan ist (ein Wort aufgedeckt, eine Wahl, bei „Zahlen und Preise“ eine Münze gelegt oder eine Zahl gewählt); hier ist nur vorgelesen, es geht nichts verloren.
+5a. Noch einmal auf **„Los ▶“**, dann **„Weiter: … ▶“** tippen (zweite Aufgabe), dann oben links **„Level 7“**.
+   Danach: Ein Feld „Neu anfangen?“ mit „Dann geht es wieder von vorn los.“ und zwei großen Knöpfen: „Nein, weiter“ (grün, hat den Fokus) und „Ja, neu“. Die Aufgabe dahinter ist unverändert.
+5b. Auf **„Nein, weiter“** tippen (oder mit der Tastatur Escape, oder die Zurück-Geste des Geräts).
+   Danach: Das Feld ist zu, man ist noch bei „2 von 10“ (die Zurück-Geste schließt nur das Feld, die Übung bleibt offen). Mit der Tastatur steht der Fokus wieder auf „Level 7“.
+5c. Wieder auf **„Level 7“**, dann neben das Feld auf eine leere Stelle tippen. Noch einmal öffnen und mit einer Tastatur zweimal Tab drücken.
+   Danach: Beide Male ist das Feld zu, man ist noch bei „2 von 10“. **Nicht offensichtlich:** Das Feld bleibt nie über der Aufgabe stehen, wenn der Fokus woanders ist; nach dem zweiten Tab steht der Fokus auf „Namen ändern“ oben rechts – dort nicht Enter drücken oder tippen, sonst öffnet sich „Wer macht mit?“.
+5d. Wieder auf **„Level 7“**, dann auf **„Ja, neu“** tippen.
+   Danach: Die Startseite mit der Level-Reihe; die Runde fängt wieder von vorn an.
 6. Mit dem kleinen Rad unten rechts zurück zu den Rädern und **Plus** wieder öffnen.
    Danach: Die **7** ist grün. **Nicht offensichtlich:** Das Level gilt nur für dieses Gerät und nur für diese Übung – Minus startet weiter bei seinem eigenen Level.
 7. Auf die **1** tippen.
@@ -63,7 +71,7 @@
 
 **Schritte:**
 1. Die Seite ansehen.
-   Danach: „Level 1: A Day at the Zoo“; die Knöpfe 1 bis 8.
+   Danach: „Level 1: A Day at the Zoo“; die Knöpfe 1 bis 8. Ist eine andere Zahl grün, zuerst die **1** antippen.
 2. Auf die **4** tippen und dann auf **„Los ▶“**.
    Danach: „Jetzt liest: **Mia**“ und die erste Zeile der Geschichte. Oben links nur „Level 4“, **keine** Angabe „1 von …“ – wie lang die Geschichte wird, hängt von der Wahl ab.
 3. Mit „Weiter: … ▶“ weiterlesen, bis „Jetzt wählt: …“ erscheint.
@@ -88,12 +96,12 @@
    Danach: Das englische Wort erscheint (z. B. „apple“) und der Knopf „🔊 Anhören“ ist da.
 3. Auf **„🔊 Anhören“** tippen.
    Danach: Das englische Wort wird vorgelesen.
-4. Oben links auf **„Level 3“** tippen und die **5** wählen.
+4. Oben links auf **„Level 3“** tippen – es fragt „Neu anfangen?“ (auf Karte 1 ist schon aufgedeckt) –, „Ja, neu“ tippen und die **5** wählen.
    Danach: „Level 5: Schule: Englisch → Deutsch“ – neue Wörter wie „pencil“, „ruler“, „homework“.
 
 ## MT-55: Geschichten schreiben
 
-**Voraussetzungen:** Mia und Tom sind gespeichert. Die Übung **Schreiben** (Bereich Lesen) ist offen.
+**Voraussetzungen:** Mia und Tom sind gespeichert. Die Übung **Schreiben** (Bereich Lesen) ist offen. In Schreiben gibt es noch keine Geschichte (sonst „Neue Geschichte“ › „Ja, Geschichte löschen“); MT-49 aus `07_app.md` lässt eine gespeicherte Geschichte zurück.
 
 **Schritte:**
 1. Die Seite ansehen.
@@ -107,7 +115,7 @@
 5. Auf **„Fertig ✓ – weiter: Tom ▶“** tippen.
    Danach: Oben im Rahmen steht der Satz; „Jetzt schreibt: **Tom**“; das Feld ist leer.
 6. Auf **„💬 Jemand sagt etwas“** tippen.
-   Danach: Der Knopf ist grün; darunter „Wer sagt es?“ mit 🐶 Rex und 👧 Mia; die Satzanfänge heißen jetzt z. B. „Hello!“, „Look!“, „I am …“.
+   Danach: Der Knopf ist grün; darunter „Wer sagt es?“ mit 👧 Mia und 🐶 Rex; die Satzanfänge heißen jetzt z. B. „Hello!“, „Look!“, „I am …“.
 7. Auf **„Fertig ✓ – weiter: Mia ▶“** tippen, ohne etwas zu schreiben.
    Danach: Rot „Bitte zuerst etwas auf Englisch schreiben.“
 8. Im Textfeld `Woof! I am hungry.` eintippen und **„Fertig ✓ – weiter: Mia ▶“** antippen.
@@ -139,13 +147,13 @@
 
 **Schritte:**
 1. Auf die **1** tippen („Level 1: Hello!“) und dann auf **„Los ▶“**.
-   Danach: „Jetzt spricht: **Mia**“, darunter „🐱 Was sagst du? Wähle einen Satz und lies ihn vor.“ und zwei Kästen A und B (z. B. „Hello!“, „Good morning!“), jeder mit Deutsch, „🔊 Anhören“ und „A sagen“ bzw. „B sagen“. Der grüne Knopf unten heißt „Erst wählen“ und ist blass.
+   Danach: Oben „🐱 Was sagst du? Wähle einen Satz und sag ihn.“ und zwei Kästen A und B; unten grün „Jetzt spricht: **Mia**“ über dem blassen „Erst wählen“. Die Sätze sind zuerst **verdeckt** (Hörmodus): oben „📖 Text zeigen“ mit dem Hinweis „Erst anhören, dann alle zusammen nachsprechen, dann einen Satz wählen.“, in jedem Kasten „🔊 A anhören“ bzw. „🔊 B anhören“, „Text zeigen“, „👥 Alle zusammen“ und „A sagen“ bzw. „B sagen“. Mit „📖 Text zeigen“ erscheinen die Sätze (z. B. „Hello!“, „Good morning!“) mit Deutsch und „🔊 Anhören“, und oben steht jetzt „🐱 Was sagst du? Wähle einen Satz und lies ihn vor.“. Der grüne Knopf unten heißt „Erst wählen“ und ist blass.
 2. Auf **„A sagen“** tippen.
    Danach: Kasten A ist grün („A gewählt ✓“); unten „Weiter: Tom ▶“.
 3. Auf **„Weiter: Tom ▶“** tippen.
    Danach: Oben links eine Sprechblase mit 🐱 und dem gewählten Satz; „Jetzt spricht: **Tom**“ steht **unten direkt über „Weiter“**, darüber 🐶 und zwei Antworten, die zum Satz passen (z. B. „Hello! How are you?“). **Nicht offensichtlich:** Wird das Gespräch länger als der Bildschirm, rollt die Seite bei jedem Schritt so, dass „Jetzt spricht“ und „Weiter“ zu sehen sind.
 4. Abwechselnd wählen und weitertippen, bis „Fertig ✓“ erscheint, und darauf tippen.
-   Danach: „Geschafft! 🎉“. **Nicht offensichtlich:** Die Sprechblasen stehen für Rolle A links, für Rolle B rechts; manche Sätze beenden das Gespräch früher („Goodbye!“), andere führen weiter – jedes Gespräch hat 6 bis 10 Sätze.
+   Danach: „Geschafft! 🎉“. **Nicht offensichtlich:** Die Sprechblasen stehen für Rolle A links, für Rolle B rechts; manche Sätze beenden das Gespräch früher („Goodbye!“), andere führen weiter – jedes Gespräch hat 3 bis 10 Sätze.
 5. Auf **„Noch einmal ▶“** tippen und diesmal immer **„B sagen“** wählen.
    Danach: Das Gespräch nimmt einen anderen Verlauf.
 
@@ -167,6 +175,6 @@
 6. **Geschichten** öffnen, Level **8** „A Dragon in the Park – Deutsch verdeckt“ und „Los ▶“.
    Danach: Unter jedem Wort steht „Deutsch?“; ein Tipp zeigt das deutsche Wort. Nach den ersten Zeilen kommt eine Wahl mit zwei Reaktionen.
 7. **Gespräche** öffnen, Level **7** „At the market“.
-   Danach: Wer dran ist, wählt einen Satz („A sagen“); die Preise bleiben auf jedem Weg gleich (z. B. Brot 2 €).
+   Danach: Wer dran ist, hört die Sätze an (oder zeigt sie mit „Text zeigen“) und wählt einen („A sagen“); die üblichen Preise bleiben auf jedem Weg gleich (z. B. Brot £2 / „two pounds“); Scherzzeilen dürfen einen Rabatt geben.
 8. **Basiswortschatz** öffnen, Level **14** „Alle 200 Wörter: Deutsch → Englisch“.
    Danach: Wörter aus allen sechs Sets, auch Essen (z. B. „Brot“) und Freizeit (z. B. „Drachen“); das Englische ist verdeckt.

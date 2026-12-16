@@ -15,6 +15,11 @@ const SYMBOL_S = 0.09;
 /** The part of a symbol that is analysed (the rest is left to echo and timing). */
 const FENSTER_S = 0.044;
 const SCHRITT_S = 0.01;
+/**
+ * Where the middle of a marker lies after the first window that saw it (clean signals: 55 to 75 ms).
+ * Reverberation draws out the end of a marker but not its start, so this is the second place to try.
+ */
+const MITTE_AB_BEGINN_S = 0.065;
 const BLENDE_S = 0.006;
 const BASIS_HZ = 1500;
 const ABSTAND_HZ = 93.75;
@@ -25,6 +30,16 @@ const MARKE_HZ = [11250, 11906.25] as const;
 const PAKET_BYTES = 5 + DATEN_JE_PAKET + 2;
 const SYMBOLE = Math.ceil(PAKET_BYTES / BYTES_JE_SYMBOL);
 const MIN_RATE = 32000;
+
+/** The audio device runs too slowly for the marker tones (some Bluetooth headsets switch to 16 kHz). */
+export class AbtastrateZuNiedrig extends Error {
+  constructor() {
+    super('Dieses Gerät gibt den Ton zu grob wieder (zu niedrige Abtastrate) – bitte stattdessen den Code mit der Kamera scannen.');
+    this.name = 'AbtastrateZuNiedrig';
+  }
+}
+
+export const abtastrateReicht = (rate: number) => Number.isFinite(rate) && rate >= MIN_RATE;
 /** Both marker tones must be this much stronger than the frequencies beside them. */
 const MARKE_UEBER = 12;
 
@@ -113,7 +128,7 @@ export interface Empfaenger {
 }
 
 export function empfaenger(rate: number): Empfaenger {
-  if (!Number.isFinite(rate) || rate < MIN_RATE) throw new Error('Ton: diese Abtastrate ist zu niedrig');
+  if (!abtastrateReicht(rate)) throw new AbtastrateZuNiedrig();
   const symbol = SYMBOL_S * rate;
   const laenge = Math.round(FENSTER_S * rate);
   const schritt = Math.round(SCHRITT_S * rate);
@@ -125,8 +140,9 @@ export function empfaenger(rate: number): Empfaenger {
   let suche = 0;
   let markeSeit: number | undefined;
   let markeBis = 0;
-  /** Centres of markers whose symbols are not all here yet. */
-  const offen: number[] = [];
+  /** Markers whose symbols are not all here yet: first window that saw each, and the middle of all that did. */
+  const offen: { seit: number; mitte: number }[] = [];
+  const abBeginn = MITTE_AB_BEGINN_S * rate;
   let kennung = -1;
   let gesamtLaenge = 0;
   const teile = new Map<number, Uint8Array>();
@@ -145,7 +161,8 @@ export function empfaenger(rate: number): Empfaenger {
       return hier > MARKE_UEBER * daneben && hier > 1e-6 * laenge * laenge;
     });
   };
-  const paketLesen = (mitte: number) => {
+  /** Reads the packet behind a marker centred there; false if the check value does not fit. */
+  const paketLesen = (mitte: number): boolean => {
     const bytes = new Uint8Array(SYMBOLE * BYTES_JE_SYMBOL);
     for (let s = 0; s < SYMBOLE; s += 1) {
       const f = fenster(Math.round(mitte + (s + 1) * symbol - laenge / 2));
@@ -164,9 +181,9 @@ export function empfaenger(rate: number): Empfaenger {
       }
     }
     const p = pruefwert(bytes.subarray(0, 5 + DATEN_JE_PAKET));
-    if (bytes[5 + DATEN_JE_PAKET] !== p >> 8 || bytes[6 + DATEN_JE_PAKET] !== (p & 255)) return;
+    if (bytes[5 + DATEN_JE_PAKET] !== p >> 8 || bytes[6 + DATEN_JE_PAKET] !== (p & 255)) return false;
     const [hoch = 0, tief = 0, nr = 0, anzahl = 0, len = 0] = bytes;
-    if (len < 1 || len > MAX_BYTES || anzahl !== Math.ceil(len / DATEN_JE_PAKET) || nr >= anzahl) return;
+    if (len < 1 || len > MAX_BYTES || anzahl !== Math.ceil(len / DATEN_JE_PAKET) || nr >= anzahl) return false;
     const diese = (hoch << 8) | tief;
     if (diese !== kennung || len !== gesamtLaenge) {
       kennung = diese;
@@ -176,11 +193,12 @@ export function empfaenger(rate: number): Empfaenger {
     }
     gesamt = anzahl;
     teile.set(nr, bytes.slice(5, 5 + DATEN_JE_PAKET));
-    if (teile.size < anzahl) return;
+    if (teile.size < anzahl) return true;
     const ganz = new Uint8Array(anzahl * DATEN_JE_PAKET);
     for (const [i, daten] of teile) ganz.set(daten, i * DATEN_JE_PAKET);
     const nachricht = ganz.slice(0, len);
     if (pruefwert(nachricht) === kennung) fertig = nachricht;
+    return true;
   };
 
   return {
@@ -196,13 +214,16 @@ export function empfaenger(rate: number): Empfaenger {
           markeBis = suche;
         } else if (markeSeit !== undefined) {
           // The windows that saw the marker lie around its middle.
-          if (markeBis - markeSeit >= 2 * schritt) offen.push((markeSeit + markeBis + laenge) / 2);
+          if (markeBis - markeSeit >= 2 * schritt) offen.push({ seit: markeSeit, mitte: (markeSeit + markeBis + laenge) / 2 });
           markeSeit = undefined;
         }
       }
-      while (offen.length > 0 && (offen[0] as number) + SYMBOLE * symbol + laenge / 2 <= ende) paketLesen(offen.shift() as number);
+      for (let m = offen[0]; m && Math.max(m.mitte, m.seit + abBeginn) + SYMBOLE * symbol + laenge / 2 <= ende; m = offen[0]) {
+        offen.shift();
+        if (!paketLesen(m.mitte)) paketLesen(m.seit + abBeginn);
+      }
       // Keep only what an open marker or the search still needs.
-      const ab = Math.floor(Math.min(suche, markeSeit ?? suche, offen[0] ?? suche));
+      const ab = Math.floor(Math.min(suche, markeSeit ?? suche, offen[0]?.seit ?? suche));
       if (ab > anfang) {
         puffer = puffer.slice(ab - anfang);
         anfang = ab;

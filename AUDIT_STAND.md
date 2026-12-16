@@ -1,0 +1,306 @@
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-14, after round 76)
+
+For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
+did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
+
+## Standing order from the maintainer
+
+- Fix the defects found. Run full audit waves with **refutation and repair**: every finding is first checked
+  by an independent read-only skeptic (it must confirm or refute with evidence), only a confirmed finding is
+  fixed, with a test that fails before the fix (mutation-proven).
+- Merge your own fix PRs into `test` once both checks are green and the PR is `clean`; keep working.
+- **The goal is two consecutive whole-project waves without any finding** in all five areas below.
+- **What counts as a finding (maintainer decision, from round 39):** behaviour defects, accessibility defects,
+  docs or manual tests that mislead a tester, and breaches of the `CLAUDE.md` rules. Unpinned guards,
+  surviving mutants and missing tests do **not** count; mutation testing is only a tool to expose real
+  defects. (Rounds 37 and 38 each found one real defect and many unpinned guards; the guards kept the
+  counter at 0 without improving the product.)
+- **Never merge into `main`.** Only the maintainer does, after trying the test area. A `test` → `main` PR is
+  opened only after the maintainer's approval.
+
+## The five audit areas of a wave
+
+1. Stunde/Netz: shared round, `logic/stunde/*`, `ui/stunde/*`, `io/netz.ts`, `io/wiederaufnahme.ts`.
+2. Ton/Shell: sound modem (`logic/ton/modem.ts`, `io/ton.ts`), app shell, navigation, focus rescue.
+3. Daten/Generator: `data/`, `src/`, `build.py`, pictures, glosses, conversation graphs, MP3 manifest.
+4. Übungen/UI: all exercises, keyboard and touch operation, 44 px targets, accessible names.
+5. Build/Doku/e2e: CI workflow, publishing, CSP, licence notices, `manual_tests/`, docs against code, test
+   gaps found by mutating guards and re-running the suites.
+
+Method that worked: one brief per wave (the common rules, the current `origin/test` hash, a summary of earlier
+rounds, the list below of "known and left"), one read-only auditor per area, one skeptic per finding, one fixer
+per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutation-prove every new check.
+
+## State
+
+- `origin/test` at `6a3739f` (after #265; later commits: `git log origin/main..origin/test`). `main` is untouched by the audit.
+- Rounds 37 and 38 (fixed, merged): #155 to #161 (accessible name of "⚑ Klingt falsch?", wheel label
+  contrast, unpinned guards in publishing, Stunde, `io/` and the generator). The Dependabot alert on
+  `minimatch` is stale (`test` locks 11.0.10); it clears with the release `test` → `main`, which also brings
+  the fixed `cross-spawn`.
+- Rounds 39 to 44 are done, with the counting rule above. Findings and PRs merged into `test`:
+  - Round 40: #168 coin accessible names (£/p).
+  - Round 41: #169 live regions for a removed iPad and for "Kopieren"; #170 the sound sender resumes after an
+    interruption; #171 `lang=en` on the Meldungen text; #172 an open invitation is renewed after sleep or
+    going online; #173 forced-colors button borders and the chosen level underlined.
+  - Round 42: #174 the hub button "Per QR aufnehmen" stays visible on short landscape screens; #175 Schreiben
+    showed a stale speaker; #176 wording of MT-85.
+  - Round 43: #177 MT-45 (re-enter the names; README note `--with-deps` for Playwright); #178 the end page
+    line "Alle sind drangekommen." is made true (`drangekommenText`); #179 long names wrap at 320 px; #180 a reader without an iPad is named
+    (`dranZeile`); #181 the end of a round is announced to screen readers.
+  - Round 44: #183 the camera denied/missing hint on the teacher device was cleared at once by the first
+    invitation (`kameraHinweis`); #184 a clear German message for a too-low microphone sample rate, and the
+    sound sender refuses a low rate (`AbtastrateZuNiedrig`); #185 identical repeated feedback messages are
+    re-announced to screen readers (`hoerbar()` appends a no-break space on every odd event). Caveat for #185:
+    untested with a real screen reader; NVDA/JAWS in Firefox may stay silent on whitespace-only changes.
+  - Round 45: #187 identical repeated speaker and shared-round messages are re-announced.
+  - Round 47: #189 verb-neutral refusal texts; #190 forced-colors underline for the chosen Schreiben/Aufgaben/coin
+    answer; #191 a vocab id without a valid form is a FEHLER.
+  - Round 48: #192 the Meldungen "Text kopieren" status line is announced (`hoerbar`); #193 Schnappen and "Hör zu"
+    texts are verb-aware and "Blättern" is capitalised; #194 an empty or blank level `name` is a FEHLER.
+  - Round 46: wording of MT-39 step 2 (reload of a removed iPad) and of MT-HM step 3 / MT-BA step 1.
+  - Round 49: #195 the navigation frame's `role=status` is always mounted (WCAG 4.1.3), plus a browser-check fix:
+    the hub is clicked by role after returning to the wheel (a raw `mouse.click` at a box read before the
+    ResizeObserver resize missed the hub; it caused the CI timeouts at "Beitreten (iPad)" on #189 and #195);
+    #196 long English words shrink to fit 320 px (`wortgroesse.ts`, CSS `min()`).
+  - Round 50: #199 live regions in Stunde/Netz were mounted together with their text, so the text was not
+    announced (WCAG 4.1.3); a new `ui/Ansage.tsx` keeps the regions always mounted in NetzSeite, GemeinsameRunde,
+    Fuss, GeraeteUndKinder, AmGeraet, WiederBeitreten, WortRunde, MuenzRunde, WahlKarte, Runde, Teilnehmer and
+    SchreibRunde; regions that mount with their page, phase or card are deliberately left. #198 a regression of
+    #196: a multi-word token was shrunk by its whole length instead of its longest word (`laengstesWort`).
+  - Round 51: no finding in all five areas (the first clean round).
+  - Round 52: #201 the manual tests in `manual_tests/07_app.md`, `08_netz.md` and `09_level.md` described Gespräche
+    as if the text were visible from the start, but the conversations open in listening mode; #202 a long unbroken
+    word in a written story ran past the card at 320 px (`NAME_UMBRUCH` in SchreibRunde Erzaehlung and the Meldungen
+    list). Found while fixing: #203 `pruefen.mjs` output was cut at 64 KiB because of `process.exit` before stdout
+    drained, which hid failing checks (new `app/tests/e2e/ausgabe.mjs`); #204 the double-tap step guard measured
+    handler time, so on a slow device a double tap skipped a step; it now uses the event's own `timeStamp`
+    (`entprellen.ts`). MT-82 on a real iPad remains the device check.
+  - Round 53: #207 long child names (20 letters) overflowed at 320 px in shared rounds (turn pill, Schnappen button,
+    Steuerung order list and chooser), fixed with `NAME_UMBRUCH`; #206 a JSON syntax error or invalid UTF-8 in a data
+    file ended `build.py` in a traceback that named no file, now a `DatenFehler` with `FEHLER <datei>: … Zeile/Spalte`
+    (a BOM is accepted). Found while fixing: #208 the browser check for the wrong-number focus in Münzrunde depended on
+    luck (it failed in about 1 of 730 runs and aborted the run); it now tries up to 20 times and has no stray „Zurück“.
+  - Round 54: findings in Stunde/Netz, Daten and Übungen/UI; Ton/Shell and Build/Doku were clean (the full Chromium
+    `pruefen` run passed in Build/Doku). #210 four stories said „X goes red.“ where the text must read „is red“
+    (MP3s regenerated), and `build.py` now rejects a story and a conversation with the same name; #211 long names and
+    wide selects overflowed at 320 px: root `overflow-wrap: break-word` (`main.tsx`), `NAME_UMBRUCH` on the
+    SchreibRunde chip and the „Fertig ✓ – weiter“ button, the selects in `ui/stunde` use the style `AUSWAHL`
+    (`maxWidth` 100%, `minWidth` 0, `contain: paint`, because WebKit counts a select's widest option into the scroll
+    width of its ancestors), the Fuss reader line has `NAME_UMBRUCH` and its button row wraps, new browser check
+    `langeNamen`; #212 `RAD_FREIRAUM` padding so that „Weiter“ is never under the wheel.
+  - Round 55: Stunde/Netz, Ton/Shell and Build/Doku were clean (the full Chromium `pruefen` run passed, 774 checks);
+    findings in Daten and Übungen/UI. #214 the g6 title gloss reads „Der neue Junge“ (adjective in lower case, pinned
+    in `tests/test_glossen.py`); #215 `manual_tests/07`: the glosses of MT-22 and MT-42 are upright („klein und blau“,
+    italic removed since #109), MT-22 has the turn pill below the card and „🔊 Anhören“, in MT-HM the bubble appears
+    after „Weiter“; #216 the „Neu anfangen?“ popup has the width `min(280px, 100vw − 24px)` and `border-box` (it was
+    8 px past a 320 px screen).
+  - Round 56: Ton/Shell and Build/Doku were clean (the full Chromium `pruefen` run passed, 760 checks); findings in
+    Daten, Stunde/Netz and Übungen/UI. #218 children address the teacher with „Sie“ in the German glosses (g5, g7;
+    pinned in `tests/test_glossen.py`; the conversations keep „du“ throughout on purpose); #219 Tabu with „Schnappen“:
+    an open card no longer says „Rate mit – … erklärt“ but „🤫 Wer „Ich erkläre!“ tippt, sieht die Karte – die anderen
+    raten.“, the Schnappen label for secret levels no longer claims „alle sehen den Text“, MT-81 steps 6 and 7;
+    #220 „Neu anfangen?“ closes when focus leaves it, on a tap or Escape outside, and on a step change
+    (`logic/navigation/aufklapper.ts`, `pruefen` checks, MT step 5c in `09_level.md`).
+  - Round 57: Daten and Build/Doku were clean (the full Chromium `pruefen` run passed, 767 checks; the local WebRTC
+    timeouts of round 56 did not reproduce); findings in Ton/Shell, Stunde/Netz and Übungen/UI. #222 secret Tabu
+    levels never use „Erst zuhören“ (checkbox hidden, the host ignores the flag, no „Vorgelesen ✓“ lock; MT-81
+    step 8); #223 MT-50 step 5c names „Namen ändern“ as the focus after two Tabs, and Escape on the „Level N“ button
+    closes „Neu anfangen?“; #224 MT-DS and MT-ZP no longer name a fixed shuffled word or amount; #225 „Zahlen und
+    Preise“ asks „Neu anfangen?“ on the first amount once the child did something there.
+  - Round 58: Stunde/Netz, Ton/Shell, Daten and Build/Doku were clean (the full Chromium `pruefen` run passed, 773
+    checks); one finding in Übungen/UI. #227 the rows of an explain (Erklären) card have screen-reader names by what
+    they are: „Das Wort“ for the big word, „Satz 1…N“ for the example sentences without a gap (before: „Satz 1“ for
+    the word, the heading „So kannst du es erklären“ as the name of the first sentence, then „Satz 3…“); the generic
+    „Satz N“ counts only unnamed rows (`zeilenName` in `app/src/logic/uebungen/runde.ts`).
+  - Round 59: no finding in all five areas (the second clean round overall, the first after round 58): the full
+    Chromium `pruefen` run passed (776 checks), layout sweeps of every exercise at 320x568 and 1024x768, 770
+    accessibility snapshots, render sweeps of every shared-round mode.
+  - Round 60: Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku were clean; one finding in Übungen/UI. #230
+    Schreiben „Ja, Geschichte löschen“ now also resets the draft text, the mode „Erzählen“, the figure and „alle
+    zeigen“ (before, a deleted story left these behind in the new one); vitest `neue-geschichte-entwurf.test.ts`
+    and a browser check in `pruefen`.
+  - Round 61: Ton/Shell, Daten and Build/Doku were clean (the full Chromium `pruefen` run passed, 777 checks); four
+    manual-test wording findings. #232 MT-57 step 1 names the pill „Jetzt spricht“ at the bottom above „Erst
+    wählen“, and MT-54 step 4 says the page asks „Neu anfangen?“ (answer „Ja, neu“); #233 MT-34 step 3 lists the
+    children in registration order („Lea, Tom, Ben“), and MT-71 step 2 rejoins via „Code scannen“ / „Wieder
+    beitreten“.
+  - Round 62: Build/Doku was clean; five groups of findings fixed. #235 manual tests: MT-39 step 3 says Tom and
+    Ben are seated automatically at the rejoined iPad and that its answer is held to the teacher's camera; MT-82
+    precondition „Erst zuhören“ on; MT-36 step 6 says the ticks are all set again after each task. #236
+    preconditions: MT-55 (no story yet), MT-53 and MT-50 (tap 1 if another level is green). #237 the kangaroo
+    helper word is „pouch“ instead of „bag“ (with its MP3 and a pytest pin). #238 double-tap guard on „↩ Letzten
+    Teil zurücknehmen“ and on „Neue Geschichte“ → „Ja, Geschichte löschen“ (vitest and browser checks). #239 a
+    read-aloud clip that starts after the 4 s limit now clears its own „Vorlesen hat nicht geklappt“ hint (vitest
+    and the browser check „Vorlesen spät“).
+  - Round 63: Ton/Shell and Build/Doku were clean (the full suite incl. 774 Chromium browser checks passed); three
+    groups of findings fixed. #241 manual tests: MT-39 step 3 (the invitation is already on the host's „Einladen“
+    page; iPad 2's answer goes to the teacher's camera before the removal message), MT-68 step 3 (the iPad goes
+    straight back into the running exercise; the name line is practically never seen), MT-60 (an iPad below 16.4
+    rejoins by itself first, else „Wieder beitreten“). #242 Erklären helper words: river „bank“ (was shore) and
+    cucumber „gherkin“ (was pickle), British English, with their MP3s and pytest pins. #243 a double tap or held
+    Enter on a name's „✕“ removed two names and could delete the stored story; now guarded by the shared step
+    guard and `ohneTastenwiederholung`; „Los geht's“ stamps the guard too (its claimed card skip was not
+    reproducible).
+  - Round 64: Daten, Ton/Shell and Build/Doku were clean (the full suite incl. 778 Chromium browser checks
+    passed); two groups of findings fixed. #245 manual tests: MT-ZP step 6 (with an amount of £1 „zu wenig“ is
+    impossible in level 1: lay it right first, check on the next task), MT-MZ step 3 (no longer promises the
+    round stays after a swipe; swiping back restarts it, known), MT-55 step 6 order „Mia und Rex“. #246
+    double-tap and held-Enter guards in the shared round: a child's „✕“ on the teacher device removed two
+    children, „iPad N entfernen“ removed two iPads, and a double tap on „Ich lese!“ sent all devices one card
+    back; now guarded (vitest and 3 browser checks). Not counted: MT-76 step 2 camera prompt before the mic
+    button; Safari 15 overscroll-behavior and worker-src (caught, harmless); the ↑/↓ double tap undoes itself.
+  - Round 65: Ton/Shell, Daten and Build/Doku were clean; two findings fixed. #248 „Ich lese!“ in Fuss refuses a
+    tap within 350 ms of a step change (a double tap Zurück → „Ich lese!“ no longer grabs an open card). #249 app-wide
+    step guard: the level buttons check and stamp it, so a double tap on the end-page „Nächstes Level ▶“ at 320x568 no
+    longer saves Level 10/11; the exercise page drops button taps within 350 ms of a step change; all page, step,
+    level and removal buttons are guarded. Not counted: Daten bag = Tasche, missing glosses for names and „Oh“,
+    ride/riding on the horse card, Lea pronounced „Lee“, Santa/sports teacher; Ton MT-83 wording, `vorlesenFehler`
+    hint clear.
+  - Round 66: all five areas were clean (counter 1). Not counted: on a child iPad „Zurück zu den Übungen“ on the
+    finished page is unguarded (away from „Weiter ▶“, loses nothing); the 350 ms refusal after opening an exercise
+    or after „Zurück“ is the intended #249 guard.
+  - Round 67: Ton/Shell, Daten, Build/Doku and Übungen/UI were clean; Stunde/Netz had one finding, fixed in #251:
+    „Code scannen“ on „Wieder in die Stunde?“ now opens the camera directly also after a disconnect without a
+    reload (MT-38 step 4 note). Counter back to 0. Not counted: picture choices (❌ before 🚶🎬 in a question,
+    „Bring“ 🎁), „thank you=danke euch“ literal gloss; packed invitation below iPadOS 16.4 (known); choosing a level
+    on the Schreiben start page drops a half-typed line.
+  - Round 68: Daten and Build/Doku were clean; two findings fixed. #253 the `scannen` flag of #251 is single-use
+    (before, a later connection drop during a task turned the camera on and hid the rejoin panel; found by
+    Ton/Shell and Stunde/Netz; MT-68 step 5). #252 the conversation instruction fits listening mode: „Wähle einen
+    Satz und sag ihn.“ while the text is hidden (MT-57 step 1, MT-HM). Not counted: an iPad that joined via the
+    Netz page shows the Netz-page panel rather than the heading „Wieder in die Stunde?“; „Neue Karten ▶“ on fully
+    shuffled levels only reorders.
+  - Round 69: Daten, Build/Doku and Ton/Shell were clean; findings fixed. #256 the app drops `netz.eingeladen` once
+    the device is an iPad in a lesson (`einmaligesVerbraucht` in `logic/navigation/zurueckSeite.ts`; the host keeps
+    it for the „leitet selbst eine Stunde“ warning), so after „Stunde beenden“ or a removal during a task the iPad
+    shows no „Beitreten ▶“ and no automatic `mitCode`; the „Gerät aufnehmen“ choice page shows the lesson message
+    when there is no session (MT-39 step 7). #255 the listening hint of `WahlKarte` has no „dann einen Satz
+    wählen“ on iPads that are not on turn. #257 a browser check fix, not an app defect: `geraetEntfernenDoppeltipp`
+    waits for the invitation and a still button (`stehtStill`); the WebKit failure was a click during layout shift.
+    Not counted: „Code scannen“ does not stamp the step guard (same class as „Per QR aufnehmen“).
+  - Round 70: Daten, Build/Doku and Ton/Shell were clean; two findings fixed. #258 the Schnappen pill says „Schnapp
+    dir den Text!“ only on a device that can grab (`kannSchnappen`, `offenFuer`); host „Noch offen – die Kinder
+    schnappen.“, other iPads „Noch offen.“ (MT-64). #259 `eroeffnen()` clears the message, and the 20 s fade
+    (`meldungFrisch`) now applies to the wheel and the Netz choice page (MT-39 step 8). Not counted: a teacher
+    device that opened an invitation link keeps it after its own „Stunde beenden“ (intended by #256); Daten
+    judgement calls („sheep“ helper word, Tom thirteen, „one pound five“).
+  - Round 71: Build/Doku was clean; two findings fixed. #260 the join page shows the message only while
+    `meldungFrisch`, and `eroeffnen()` also resets `verbunden`, `ansicht`, channels, missed/sent/reported lists,
+    clock, `hatteKinder` and `namenAusstehend` (no stale „Verbindung zu Lehrergerät beendet“ card, no late „hallo“
+    turning the new host into an iPad; MT-39 step 8). #261 `verbBei`: the story choice step says „wählt“ /
+    „Ich wähle!“ in the shared round (pill, Fuss, grab button), and the host pill with nobody able to grab says
+    „Noch offen – kein Kind kann schnappen. Unten ein Kind wählen oder weiterblättern.“ (MT-36 step 2, MT-64
+    step 6). Not counted: „… selbst sagen“ levels use the verb „liest“.
+  - Round 72 (base `c1c5e37`): all five areas were clean (counter 1).
+  - Round 73 (base `c1c5e37`): Daten, Ton/Shell and Build/Doku were clean; two findings fixed, counter back to 0.
+    #263 the teacher device kept a refused action's message while iPads changed the state; the host now clears
+    `meldung` when an accepted iPad request changes the state (MT-72 step 3). #264 on an iPad in a lesson without
+    names, „Los geht's“ with a typed name needed two taps (`leer` in `logic/uebungen/seite.ts`; MT-72 step 4).
+    #262 recorded rounds 69 to 71.
+  - Round 74 (base `5cc49de`): Daten, Ton/Shell and Build/Doku were clean; one finding fixed, a regression of #264
+    found by both Übungen/UI and Stunde/Netz. #265 after a refused „Los geht's“, the first name added with „Dazu“
+    jumped into the round; UebungSeite `onNamen` now also calls `namenAendern`. Not counted (decided): after a
+    refusal, the teacher device seating a child on that iPad starts the round.
+  - Round 75 (base `6a3739f`): all five areas were clean (counter 1).
+  - Round 76 (base `6a3739f`): all five areas were clean (counter 2). **Stop condition reached:** two consecutive
+    complete audits without a finding.
+  - No finding: round 59 all five areas; round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
+    Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
+    Build/Doku.
+- The clean-round counter is **2** after round 76: round 51 was clean, rounds 52 to 58 had findings, round 59 was
+  clean, rounds 60 to 65 had findings, round 66 was clean (counter 1), rounds 67 to 71 had findings (#230, #232,
+  #233, #235 to #239, #241 to #243, #245, #246, #248, #249, #251 to #253, #255 to #261), round 72 was clean
+  (counter 1), rounds 73 and 74 had findings (#263 to #265), rounds 75 and 76 were clean (counter 2). The goal of
+  two consecutive clean whole-project rounds is reached.
+
+## Known and left (judgement calls, do not report again)
+
+Zoo/animals, "six" in zahl, run/bike, homework/paper pictures; `sicherungSpeichern` ignoring a failed write;
+voice-control duplicate "Text zeigen"; `pruefen.mjs` has no overall timeout; the single-word clip "a"; a second
+tab as second host (documented in CLAUDE.md); a rare focus pull-back (#129); "Aufgabe beenden" without
+confirmation (800 ms guard); "Jetzt liest:" accessible name includes the warning; the d6 `katze-gross` joke;
+`data-fokus-nie` on "Eigene Stunde beenden und beitreten"; wheel SVG unmount with a finger down;
+`GemeinsameRunde` not resetting `ortSetzen` on unmount; a misplaced comment in `MuenzRunde`; "Los ▶" within
+350 ms of a level tap is swallowed (documented); `entfernte` in `StundeKontext.tsx` is memory-only, so a removed
+iPad is told "entfernt" only until the teacher device reloads (documented in CLAUDE.md); the equivalent
+mutations in `muenzen.ts` (~l.50, ~l.82) and `Array.isArray` in `verbindungLesen`; two equivalent mutations in
+`modem.ts` (`len > MAX_BYTES` removed, `len < 1` removed); a page swipe away from a running round in the other
+exercises (e.g. Plus card 4 of 10) restarts it on return (only the Schreiben draft is guarded, round 40);
+Schreiben
+"Geschichte beenden" on an empty story shows "Unsere Geschichte 🎉" with no content (minor); the invitation
+text "Einladung für das 100. iPad" after 99 iPads; a name collision after truncation can read
+"Mia (iPad 2 (iPad 3)"; pointer: right-click or Ctrl-click on the wheel without an `e.button` check
+(unverified); the document title is always "englisch" and the start screen has no `<main>`/`<h1>` (weak
+WCAG 2.4.1/2.4.2); printable pages mark German parts only through the page `lang=en`; the optional `bild`
+field in `data/app/*.json` (gefuehle, zeitformen) is not type-checked, and a wrong-TYPE data value in general gives a Python
+traceback instead of a FEHLER message; a lesson file without `id` prints FEHLER, then a KeyError traceback (exit
+non-zero); the d9/d10 Gespräche are much shorter than d6 to d8; Gefühle level 9
+order; no hand test for the wheel on a landscape or short screen (hub button); `pruefen`, WebKit and audio
+cannot be verified in agent sessions; `pruefen.mjs` `englischMitLang` defaults to `mindestens=0`, so some
+checks can pass with zero English words; `if (hinweisDa)` and isVisible guards in `namenAllerSeiten` skip
+checks silently; console/pageerror is asserted only in `uebungen()`, not in the shared-round sections; the
+`nameOhneText` sweep does not cover `summary` and `[role=link]` (none in the app); the level "Zahlen 1 bis 5"
+also shows 10−5 and up to 25÷5; "OK" vs "okay" spelling; Gespräche "Weiter" leaves focus on the round group; at
+400% zoom on a laptop the fixed wheel covers content; Meldungen reopens after a round ends if it was open
+when the round took over; opening Meldungen from Netz aborts an open invitation (user-initiated); other
+`NetzSeite` status lines were not audited for the screen-reader repeat of #185; the "Beitreten (iPad)" timeout of the
+Chromium e2e is fixed (#195); one unexplained 10 s timeout remains, waiting for the img "Einladung" in "Lauf ohne
+Abbruch" (#189, second run): the invitation build (WebRTC) is probably slow on the Windows runner, not
+investigated; the Rahmen status repeat of an identical "Namen werden … nicht gespeichert" is not re-announced; the
+hint "Getrennt: … „Weiter ▶“" also shows on the finished page; `CLAUDE.md`'s hand-test list lacks MT-39 (new
+steps), MT-45 and MT-32 step 4 (listed in this file only); in round 50 not counted: "strawberries!" sits 14 px
+into the card padding, and a 72 px price is 1 px past the edge; in round 52 not counted: the stunden PDFs are not in
+`.gitignore`, and Tabu helper words share a stem with the term. Left unguarded on purpose against the step guard (#249): „Per QR aufnehmen“, „iPad aufnehmen“, the task tabs and „Liste leeren“ (it goes through a system dialog).
+
+## What stays with the maintainer
+
+- Merge `test` → `main` after trying the test area.
+- Hand tests on real iPads: MT-HM, MT-BF, MT-ZP, MT-DS, MT-BA, MT-VG, MT-FR, MT-MZ, MT-UE, MT-NM
+  (`manual_tests/07_app.md`), MT-82, MT-83, MT-85 and MT-39 (new steps) (`manual_tests/08_netz.md`); MT-45 now asks to re-enter the
+  names; MT-32 step 4 (camera refused on the teacher device: the red hint must stay next to the first
+  invitation, #183).
+- Joining by sound has never been tried on real devices (MT-76 and following, including an interruption on
+  the teacher side); open from the audit while
+  waiting for that test: `resume()` timeout, the 20 s hint and the receiver buffer cap in `logic/ton/modem.ts`
+  and `io/ton.ts`.
+- Listen to the new d4-cafe MP3.
+- Check the vocabulary card "headphones" at 320 px on a real iPad (Slide Over).
+- Try #185 with a real screen reader (VoiceOver on the iPad, NVDA/JAWS in Firefox): a repeated identical
+  feedback message must be spoken again.
+- Optional feature idea, not implemented: a reloaded removed iPad could be told "entfernt" without scanning
+  an invitation.
+- Pronunciation of "read", "present", "close", "use" in the MP3 files was never listened to by an auditor.
+- Not counted in rounds 72 to 76, noted for a decision: the error page says „deine Namen bleiben erhalten“ even
+  when storage fails; an iPad on the released `main` build does not know the `entfernt` message (mixed versions
+  before the release only; not reproduced); MuenzRunde has no heading that takes the focus at a new task, unlike
+  WortRunde.
+
+## Practical notes
+
+- Safari floor is 15.4 (`build.target` `safari15.4`); `app/tests/build/browser.test.ts` scans the bundle.
+- Never use `git stash`; one fixer per worktree; run `git worktree prune` now and then.
+- Browser checks: the installed Chromium revision may not match Playwright; the CI runs the real checks
+  (Chromium on Windows, WebKit on Linux). A cancelled WebKit job: re-run once, or merge `origin/test` into the
+  branch.
+- Fixers must also run `npm --prefix app run typecheck` (exactOptionalPropertyTypes); `npm test` does not type-check.
+- Commits and PRs are made on a branch from `test`; commit messages and code comments are English; in round 54 not counted: MT-30/31 describe a QR of 49×49 modules, but a
+`*.local` address gives 53×53; a stale scan error stays visible for under 1 s; the host button „Verbinden“ does
+nothing, silently, without an invitation; dragging a coin at 568x320 is awkward (tapping works).
+In round 55 not counted: the focused button's corner sits partly under the small wheel at 568x320 and 740x360
+(partial, not hidden); „Einladung für das N. iPad“ shows the next new number when an old iPad rejoins; the disabled
+„Ping senden“ keeps its full colour; „Getrennt: …“ lists every disconnected iPad, not only those of the task on screen.
+In round 56 not counted: a failed teacher-side „Ton“ start overwrites an earlier red hint; MT-23/25/41 list „Jetzt …:
+Mia“ before the card content (a list, not a layout claim); literal word-for-word glosses („Me=Mir“, „Hier du bist“);
+the conversations (shop, café, market) use „du“ for adults on purpose.
+In round 57 not counted: WortRunde step 1 resets without asking (stage 1 is listen-only, nothing to lose).
+In round 58 not counted: the listening status line may flicker between „Noch nichts gehört.“ and „Ton kommt an …“ on
+real microphone levels (to watch in MT-76); „Level N“ on the „Geschafft!“ page still asks „Neu anfangen?“; in secret
+Tabu a guesser who shares the explainer's iPad sees the card (hiding is per device by design).
+In round 59 not counted: in Schreiben an unsaved draft is protected from a page swipe only on the writing page (same
+class as „page swipe restarts a round“); the Schreiben header button is „Level N“ because it does not reset the
+story, while MT-NM step 5 words the name generally.
+In round 61 not counted: picture choices 🎮 for „play“, 💪 for „try“ and 🆘 for „Can I help you?“; the children say
+„du“ to Oliver's grandma.
+In round 62 not counted: the wording of the host sample-rate hint (refuted); the ticks are unticked per task only (by
+design).

@@ -1,7 +1,10 @@
 // Messages of the connection itself, next to the lesson's (nachrichten.ts): a device that connected first says
 // who it was („anmelden“ — empty for a new iPad, its old place after a reload, wieder.ts); the host greets it
 // with the name and id it gave it and its own id; „Ping senden“ is answered with a „pong“; „ende“ = the host
-// closed the lesson, the device forgets its place. „uhr“/„zeit“ = an iPad learns how far its
+// closed the lesson, the device forgets its place; „entfernt“ = the host took this one iPad out of the lesson, the
+// device forgets its place too (an old app refuses the unknown message and treats the close as a lost connection); „voll“ = the host refuses this iPad because the lesson has no
+// place left (`grund`: 'platz' = all places are taken, 'zaehler' = the host has numbered 99 iPads in total; absent
+// = 'platz', as the first version sent it; the device shows a fixed text per reason). „uhr“/„zeit“ = an iPad learns how far its
 // clock is from the host's (uhr.ts), „spielen“ = the host has a clip played on the iPads of a task at a moment of
 // its clock, „meldung“ = an iPad passes on a „Klingt falsch?“ to the teacher's device; „platz“ = the host's
 // standing place for this iPad as a rejoin code (logic/netz/identitaet.ts): the iPad keeps it and takes it by
@@ -10,17 +13,29 @@ import { meldungLesen } from '../meldungen/meldungen';
 import { ausBase64url } from '../netz/einladung';
 import { platzCodeLesen } from '../netz/identitaet';
 import { istKennung } from './stunde';
+import { MAX_GERAETE } from './typen';
+
+/** Why the host refuses an iPad: no free place now, or the lesson has numbered its iPads up to the limit. */
+export type VollGrund = 'platz' | 'zaehler';
 
 export type Verbindungsnachricht =
   | { readonly t: 'ping' | 'pong'; readonly n: number }
   | { readonly t: 'hallo'; readonly name: string; readonly id: string; readonly gastgeber: string }
   | { readonly t: 'anmelden'; readonly id?: string; readonly kennung?: string }
   | { readonly t: 'ende' }
+  | { readonly t: 'entfernt' }
+  | { readonly t: 'voll'; readonly grund?: VollGrund }
   | { readonly t: 'uhr'; readonly a: number }
   | { readonly t: 'zeit'; readonly a: number; readonly b: number }
   | { readonly t: 'spielen'; readonly text: string; readonly um: number }
   | { readonly t: 'meldung'; readonly text: string; readonly datei: string; readonly wo: string }
   | { readonly t: 'platz'; readonly kennung: string; readonly code: string };
+
+/** What a refused iPad shows (the host holds at most MAX_GERAETE devices, itself included). */
+export const VOLL_TEXT = `Die Stunde ist voll – es passen höchstens ${MAX_GERAETE - 1} iPads. Bitte beim Lehrergerät nachfragen.`;
+/** What an iPad shows when the lesson has used up its iPad numbers: only the teacher can help. */
+export const ZAEHLER_TEXT = 'Diese Stunde hat schon sehr viele iPads gesehen. Das Lehrergerät muss die Stunde neu starten und neu einladen.';
+export const vollText = (grund: VollGrund | undefined): string => (grund === 'zaehler' ? ZAEHLER_TEXT : VOLL_TEXT);
 
 const NAME = /^iPad \d{1,2}$/;
 /** A rejoin code as base64url: far more than one with four candidates needs (about 200). */
@@ -58,6 +73,9 @@ export function verbindungLesen(text: string): Verbindungsnachricht | undefined 
     return felder === 3 && istKennung(o.kennung) && istPlatzCode(o.code) ? { t: 'platz', kennung: o.kennung, code: o.code } : undefined;
   }
   if (o.t === 'ende' && felder === 1) return { t: 'ende' };
+  if (o.t === 'entfernt' && felder === 1) return { t: 'entfernt' };
+  if (o.t === 'voll' && felder === 1) return { t: 'voll' };
+  if (o.t === 'voll' && felder === 2 && (o.grund === 'platz' || o.grund === 'zaehler')) return { t: 'voll', grund: o.grund };
   const zeitpunkt = (x: unknown): x is number => Number.isSafeInteger(x) && (x as number) >= 0;
   if (o.t === 'uhr' && felder === 2 && zeitpunkt(o.a)) return { t: 'uhr', a: o.a };
   if (o.t === 'zeit' && felder === 3 && zeitpunkt(o.a) && zeitpunkt(o.b)) return { t: 'zeit', a: o.a, b: o.b };

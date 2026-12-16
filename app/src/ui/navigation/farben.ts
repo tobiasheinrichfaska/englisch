@@ -17,18 +17,24 @@ function useMedia(query: string): boolean {
 export const useDunkel = () => useMedia('(prefers-color-scheme: dark)');
 export const useWenigBewegung = () => useMedia('(prefers-reduced-motion: reduce)');
 
-/** One colour per area (nine), in the order of the tree — neighbours on the wheel differ. */
-const BEREICHE = [
-  '#e0481f',
-  '#2563c9',
-  '#7a4fc9',
-  '#1a7f37',
-  '#b45309',
-  '#0e7490',
+/**
+ * One colour per area (nine), in the order of the tree — neighbours on the wheel differ. White piece labels stand on
+ * them at `DURCHSICHT` over the page background: every colour keeps 4.5:1 there (WCAG AA), light and dark.
+ */
+export const BEREICHE = [
+  '#af3818',
+  '#225bb9',
+  '#6e47b5',
+  '#166d2f',
+  '#9b4708',
+  '#0c6780',
   '#a21caf',
-  '#4d7c0f',
+  '#41680d',
   '#4338ca',
 ] as const;
+
+/** Fill opacity of the wheel pieces; the label contrast is pinned for exactly this value. */
+export const DURCHSICHT = 0.84;
 
 export function bereichsfarbe(index: number): string {
   return BEREICHE[((index % BEREICHE.length) + BEREICHE.length) % BEREICHE.length] ?? BEREICHE[0];
@@ -37,7 +43,12 @@ export function bereichsfarbe(index: number): string {
 /** Fields below an area: the area's colour, a little darker for each further field. */
 export function feldfarbe(farbe: string, index: number): string {
   const anteil = [100, 84, 70][index % 3] ?? 100;
-  return anteil === 100 ? farbe : `color-mix(in srgb, ${farbe} ${anteil}%, black)`;
+  if (anteil === 100) return farbe;
+  // Computed, not `color-mix()`: Safari below 16.2 would drop the whole declaration and show no colour.
+  const hex = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(farbe);
+  if (!hex) return farbe;
+  const kanal = (h: string | undefined) => Math.round((parseInt(h ?? '0', 16) * anteil) / 100).toString(16).padStart(2, '0');
+  return `#${kanal(hex[1])}${kanal(hex[2])}${kanal(hex[3])}`;
 }
 
 export interface Flaechen {
@@ -80,7 +91,8 @@ export function farbeIn(baum: Knoten, knoten: Knoten): string {
 
 /**
  * Fields are shapes, not boxes: Safari's tap highlight and the focus ring both draw the element's box — a rectangle
- * around a wheel piece. Both off; a field reached by keyboard shows it in its own outline instead.
+ * around a wheel piece. Both off; a field reached by keyboard shows it in its own outline instead
+ * (`fokusMarke`).
  */
 export const OHNE_KASTEN = { WebkitTapHighlightColor: 'transparent', outline: 'none' } as const;
 
@@ -90,6 +102,37 @@ export function tastaturFokus(el: Element): boolean {
     return el.matches(':focus-visible');
   } catch {
     return false;
+  }
+}
+
+/**
+ * Marks (or unmarks) the keyboard focus on a field. Only a focus from the keyboard shows anything, so a tap leaves no
+ * ring. An SVG piece gets a stroke on its own shape (not a box), a real button an outline. Written through the CSSOM
+ * (`el.style`), which the CSP allows; removing the property restores what the element's attributes say.
+ */
+export function fokusMarke(el: Element, an: boolean, farbe: string): void {
+  const stil = (el as HTMLElement | SVGElement).style;
+  if (!stil) return;
+  if (an && !tastaturFokus(el)) return;
+  if (el instanceof SVGElement) {
+    const form = el.querySelector('path, circle');
+    const f = (form as SVGElement | null)?.style;
+    if (!f) return;
+    if (an) {
+      f.stroke = farbe;
+      f.strokeOpacity = '1';
+      f.strokeWidth = '3.5';
+    } else {
+      f.removeProperty('stroke');
+      f.removeProperty('stroke-opacity');
+      f.removeProperty('stroke-width');
+    }
+  } else if (an) {
+    stil.outline = `2px solid ${farbe}`;
+    stil.outlineOffset = '-2px';
+  } else {
+    stil.outline = 'none';
+    stil.removeProperty('outline-offset');
   }
 }
 

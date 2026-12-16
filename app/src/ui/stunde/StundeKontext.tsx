@@ -12,9 +12,10 @@ import {
   sicherungVergessen,
 } from '../../io/stundeSpeicher';
 import { meldungSpeichern } from '../../io/meldungen';
+import { abstandErreicht } from '../../logic/meldungen/meldungen';
 import { vorlesen } from '../../io/vorlesen';
 import { stundeSchuetzen } from '../../io/wachbleiben';
-import { ablaufAus } from '../../logic/stunde/ablauf';
+import { ablaufAus, zuhoerenFuer } from '../../logic/stunde/ablauf';
 import {
   anfrageText,
   anwenden,
@@ -22,11 +23,13 @@ import {
   geraetEmpfaengt,
   standText,
 } from '../../logic/stunde/nachrichten';
-import { geraetDazu, geraeteDerAufgabe, geraetWeg, kinderAn, neueAufgabeId, stundeNeu, uebungBeenden, uebungStarten, type Ergebnis } from '../../logic/stunde/stunde';
-import { verbindungLesen, verbindungText, type Verbindungsnachricht } from '../../logic/stunde/verbindung';
+import { geraetDazu, geraeteDerAufgabe, geraetWeg, keinPlatz, kinderAn, neueAufgabeId, stundeNeu, uebungBeenden, uebungStarten, type Ergebnis } from '../../logic/stunde/stunde';
+import { vollText, verbindungLesen, verbindungText, type Verbindungsnachricht, type VollGrund } from '../../logic/stunde/verbindung';
 import { ortszeit, probeDazu, versatz, VORLAUF_MS, type Probe } from '../../logic/stunde/uhr';
-import { anmeldung, MAX_IPADS, namenSenden, wiederkehrer, type Ausweis } from '../../logic/stunde/wieder';
-import { meldungZu } from '../../logic/stunde/anzeige';
+import { ANMELDE_MS, VOLL_SCHLIESSEN_MS, eimerNehmen, eimerNeu } from '../../logic/stunde/drossel';
+import { anAlle, endeSenden, nachholen } from '../../logic/stunde/nachholen';
+import { anmeldung, anspruchPruefen, MAX_IPADS, namenMerken, namenSenden, namenUebernommen, nachNeustart, wiederkehrer, type Ausweis } from '../../logic/stunde/wieder';
+import { BEENDEN_SPERRE_MS, MELDUNG_FRISCH_MS, hinweisZuruecknehmen, meldungZu } from '../../logic/stunde/anzeige';
 import type { AppDaten } from '../../logic/uebungen/typen';
 import { Kontext, type Sitzung, type StundeApi, type Verbunden } from './stunde';
 import { Wiederaufnahme, WiederKontext, kommtZurueck, type Verbund, type WiederApi } from './wiederaufnahme';
@@ -52,9 +55,10 @@ const zufallsKennung = () => `s${Array.from(crypto.getRandomValues(new Uint8Arra
 function anfang(jetzt: number) {
   const s = sicherungLaden(jetzt);
   if (s) {
-    const [haupt, ...andere] = s.stand.geraete;
+    const stand = nachNeustart(s.stand);
+    const [haupt, ...andere] = stand.geraete;
     return {
-      sitzung: { rolle: 'gastgeber', ich: haupt.id, stand: s.stand } as Sitzung,
+      sitzung: { rolle: 'gastgeber', ich: haupt.id, stand } as Sitzung,
       verbunden: andere.map((g): Verbunden => ({ id: g.id, name: g.name, weg: '', getrennt: true, log: [] })),
       zaehler: s.zaehler,
       ausweis: undefined,
@@ -77,17 +81,39 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
   const [start] = useState(() => anfang(Date.now()));
   const [sitzung, setSitzung] = useState<Sitzung | null>(start.sitzung);
   const [verbunden, setVerbunden] = useState<readonly Verbunden[]>(start.verbunden);
-  const [meldung, setMeldung] = useState<string>();
+  const [meldung, setMeldungText] = useState<string>();
+  const [meldungNr, setMeldungNr] = useState(0);
+  // Fresh for MELDUNG_FRISCH_MS after each message that is set (the effect below fades it).
+  const [meldungFrisch, setMeldungFrisch] = useState(false);
+  const setMeldung = (neu: string | undefined) => {
+    setMeldungText(neu);
+    setMeldungFrisch(neu !== undefined);
+    if (neu !== undefined) setMeldungNr((n) => n + 1);
+  };
+  useEffect(() => {
+    if (!meldungFrisch) return undefined;
+    const t = window.setTimeout(() => setMeldungFrisch(false), MELDUNG_FRISCH_MS);
+    return () => window.clearTimeout(t);
+  }, [meldungFrisch, meldungNr]);
   const [ausweis, setAusweis] = useState<Ausweis | undefined>(start.ausweis);
   const sitzungRef = useRef<Sitzung | null>(start.sitzung);
   const ausweisRef = useRef<Ausweis | undefined>(start.ausweis);
   const kanaele = useRef(new Map<string, Kanal>());
   const gesendet = useRef(new Map<string, number>());
+  /** iPads whose last send was skipped (full buffer): they get the current state when they next speak (nachholen.ts). */
+  const verpasst = useRef(new Set<string>());
+  /** Ids the teacher took out of this lesson (cleared when the lesson ends); a claim of one is answered „entfernt“. */
+  const entfernte = useRef(new Set<string>());
   const zaehler = useRef(start.zaehler);
   const [naechste, setNaechste] = useState(start.zaehler + 1);
   const [ansicht, setAnsicht] = useState<string>();
+  // A task just ended: the ref decides at once, the state greys the button out.
+  const gesperrt = useRef(false);
+  const [beendenGesperrt, setBeendenGesperrt] = useState(false);
   /** An iPad had children from the host in this connection: from then on an empty list is the host's word too. */
   const hatteKinder = useRef(false);
+  /** Names sent to the host and not yet seen in its state (it may refuse the list): kept, sent again, not in the Ausweis. */
+  const namenAusstehend = useRef<readonly string[] | undefined>(undefined);
   /** On an iPad: its clock samples against the host's (uhr.ts), for clips the host has played on every iPad. */
   const uhr = useRef<readonly Probe[]>([]);
   /** On the host: when each iPad last sent a report — at most one a second counts. */
@@ -124,7 +150,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
     const geraetAendern = (id: string, f: (v: Verbunden) => Verbunden) => setVerbunden((alle) => alle.map((v) => (v.id === id ? f(v) : v)));
     const protokoll = (id: string, zeile: string) => geraetAendern(id, (v) => ({ ...v, log: [zeile, ...v.log].slice(0, 6) }));
     const rundsenden = (text: string) => {
-      for (const k of kanaele.current.values()) k.senden(text);
+      anAlle(kanaele.current, text, verpasst.current);
     };
     /** The host's state changed: keep it and send it to every device. False when it was refused. */
     const neuerStand = (r: Ergebnis): boolean => {
@@ -169,9 +195,12 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
       sitzung: null,
       verbunden: [],
       meldung: undefined,
+      meldungNr: 0,
+      meldungFrisch: false,
       ausweis: undefined,
       naechste: 1,
       ansicht: undefined,
+      beendenGesperrt: false,
       ansehen(aufgabe) {
         setAnsicht(aufgabe);
       },
@@ -182,6 +211,25 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
         ausweisSetzen(undefined); // this device leads now; an old iPad place of it is no use
         wieder.vergessen();
         zaehlerSetzen(0);
+        entfernte.current.clear();
+        // What the last lesson said on this device (as an iPad: „… hat die Stunde beendet.“, „entfernt“, „voll“)
+        // is no word of the new one: it would stand in red under „Geräte und Kinder“ (regression).
+        setMeldung(undefined);
+        // What this device kept as an iPad: its ended connection to a host („Verbindung zu Lehrergerät beendet“
+        // with „Lehrergerät entfernen“ in the new lesson, „Getrennt: Lehrergerät“ in every task — R71-S1), a
+        // channel not yet closed (a refused join closes after VOLL_SCHLIESSEN_MS), its clock samples, names and
+        // counters. Out of the map first, so a closing channel's handlers see they are replaced and do nothing.
+        const alte = [...kanaele.current.values()];
+        kanaele.current.clear();
+        alte.forEach((k) => k.schliessen());
+        verpasst.current.clear();
+        gesendet.current.clear();
+        gemeldet.current.clear();
+        uhr.current = [];
+        hatteKinder.current = false;
+        namenAusstehend.current = undefined;
+        setVerbunden([]);
+        setAnsicht(undefined);
         setzen({ rolle: 'gastgeber', ich: GASTGEBER_ID, stand: r.stand });
       },
       /** `platzFuer`: the connection came through that iPad's standing place — it is that iPad, whatever it says. */
@@ -194,18 +242,40 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
             kanal.schliessen();
             return undefined;
           }
-          const zurueck = wiederkehrer(s.stand, platzFuer ? { id: platzFuer, kennung: s.stand.kennung } : anspruch);
+          const zurueck = wiederkehrer(s.stand, platzFuer
+              ? { id: platzFuer, kennung: s.stand.kennung }
+              : // A bare claim must come from the iPad the host knows for that id (else it joins as a new iPad).
+                anspruchPruefen(anspruch, anspruch.id ? wieder.identitaet(anspruch.id) : undefined, kanal.gegenueber),
+          );
+          // An iPad the teacher took out while it was away: its old place is gone, so it is told now (its
+          // „entfernt“ could not reach it then) — it forgets the place and joins afresh, as a new iPad, by invitation.
+          // Only a claim of THIS lesson counts; ids are never reused (the next number), so no new iPad is hit.
+          const beansprucht = platzFuer ?? (anspruch.kennung === s.stand.kennung ? anspruch.id : undefined);
+          if (beansprucht && entfernte.current.has(beansprucht)) {
+            kanal.senden(verbindungText({ t: 'entfernt' }));
+            window.setTimeout(() => kanal.schliessen(), VOLL_SCHLIESSEN_MS);
+            return undefined;
+          }
           if (platzFuer && !zurueck) {
             kanal.schliessen(); // its iPad was taken out of the lesson meanwhile
             return undefined;
           }
-          if (!zurueck && zaehler.current >= MAX_IPADS) {
-            setMeldung(`Mehr als ${MAX_IPADS} iPads gehen in einer Stunde nicht – bitte „Stunde beenden“ und neu einladen.`);
-            kanal.schliessen();
+          // Refused before anything is noted: an iPad the lesson has no place for must not count as connected.
+          const grund: VollGrund | undefined = zurueck ? undefined : zaehler.current >= MAX_IPADS ? 'zaehler' : keinPlatz(s.stand) ? 'platz' : undefined;
+          if (grund) {
+            setMeldung(
+              grund === 'zaehler'
+                ? `Mehr als ${MAX_IPADS} iPads gehen in einer Stunde nicht – bitte „Stunde beenden“ und neu einladen.`
+                : keinPlatz(s.stand),
+            );
+            // Tell the iPad why, then close after a moment (a close right behind the send may drop it).
+            kanal.senden(verbindungText({ t: 'voll', grund }));
+            window.setTimeout(() => kanal.schliessen(), VOLL_SCHLIESSEN_MS);
             return undefined;
           }
           if (!zurueck) zaehlerSetzen(zaehler.current + 1);
           const geraet = zurueck ?? { id: `ipad-${zaehler.current}`, name: `iPad ${zaehler.current}` };
+          verpasst.current.delete(geraet.id); // a new connection is caught up below
           const vorher = kanaele.current.get(geraet.id);
           kanaele.current.set(geraet.id, kanal);
           vorher?.schliessen(); // its old connection: only the new one counts (beiEnde below)
@@ -217,20 +287,31 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
           wieder.angenommen(geraet.id, kanal.gegenueber); // its next standing place, sent over this channel
           return geraet.id;
         };
+        // A channel that never says „anmelden“ is not in `kanaele`, so nothing else would ever close it.
+        const anmeldeFrist = window.setTimeout(() => {
+          if (id === undefined) kanal.schliessen();
+        }, ANMELDE_MS);
+        let eimer = eimerNeu(Date.now());
         kanal.beiNachricht((text) => {
+          // Too many messages from one iPad: the excess is dropped before it is read or stored.
+          const r = eimerNehmen(eimer, Date.now());
+          eimer = r.eimer;
+          if (!r.erlaubt) return;
           const v = verbindungLesen(text);
           if (id === undefined) {
+            window.clearTimeout(anmeldeFrist);
             id = annehmen(v?.t === 'anmelden' ? v : {});
             if (id === undefined || v?.t === 'anmelden') return;
           }
           const eigene = id;
           if (kanaele.current.get(eigene) !== kanal) return; // replaced by a newer connection of the same iPad
+          nachholen(kanal, eigene, verpasst.current, () => (sitzungRef.current?.rolle === 'gastgeber' ? standText(sitzungRef.current.stand) : undefined));
           if (v) {
             if (v.t === 'uhr') kanal.senden(verbindungText({ t: 'zeit', a: v.a, b: Date.now() }));
             // „Klingt falsch?“ on an iPad: kept here under the iPad's name (never the name the iPad gives itself).
             else if (v.t === 'meldung') {
               const jetzt = Date.now();
-              if (jetzt - (gemeldet.current.get(eigene) ?? 0) >= MELDUNG_ABSTAND_MS) {
+              if (abstandErreicht(gemeldet.current.get(eigene) ?? 0, jetzt, MELDUNG_ABSTAND_MS)) {
                 gemeldet.current.set(eigene, jetzt);
                 meldungSpeichern({ text: v.text, datei: v.datei, wo: v.wo, von: nameVon(eigene), zeit: jetzt });
               }
@@ -241,13 +322,20 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
           const s = sitzungRef.current;
           if (s?.rolle !== 'gastgeber') return;
           const antwort = gastgeberEmpfaengt(s.stand, text, eigene, ablauf);
-          if (antwort.stand !== s.stand) setzen({ ...s, stand: antwort.stand });
+          if (antwort.stand !== s.stand) {
+            // A new state is news that replaces an old refusal, as on the iPad side: otherwise „„Mia“ ist schon
+            // dabei.“ stood under every card the children turned until the teacher did something (R73-S1).
+            setMeldung(undefined);
+            setzen({ ...s, stand: antwort.stand });
+          }
           for (const t of antwort.senden) {
-            if (t.startsWith('{"typ":"stand"')) rundsenden(t);
-            else kanal.senden(t); // a refusal: only for the device that asked
+            // A state goes to all only when it changed; an unchanged one (a repeated „hallo“) only to the asker.
+            if (t.startsWith('{"typ":"stand"') && antwort.stand !== s.stand) rundsenden(t);
+            else kanal.senden(t); // a refusal or a catch-up: only for the device that asked
           }
         });
         kanal.beiEnde(() => {
+          window.clearTimeout(anmeldeFrist);
           if (id === undefined || kanaele.current.get(id) !== kanal) return;
           kanaele.current.delete(id);
           // The device keeps its place and its children stay seated: a reloaded iPad comes back as itself;
@@ -287,16 +375,26 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
             } else if (v.t === 'zeit') uhr.current = probeDazu(uhr.current, { gesendet: v.a, gastgeber: v.b, zurueck: Date.now() });
             // „🔊 Für alle“ on the teacher's device: this iPad plays the clip when its clock shows the host's moment.
             else if (v.t === 'spielen') {
-              void vorlesen(v.text, ortszeit(v.um, versatz(uhr.current))).then((ergebnis) => {
-                const hinweis = meldungZu(ergebnis, v.text);
+              let hinweis: string | undefined;
+              // A clip that sounds after its hint was shown takes the hint back.
+              const spaet = () => setMeldungText(hinweisZuruecknehmen(hinweis));
+              void vorlesen(v.text, ortszeit(v.um, versatz(uhr.current)), spaet).then((ergebnis) => {
+                hinweis = meldungZu(ergebnis, v.text);
                 if (hinweis) setMeldung(hinweis);
               });
             }
-            else if (v.t === 'ende') {
+            else if (v.t === 'voll') {
+              if (sitzungRef.current?.rolle === 'geraet') return; // only a refused newcomer takes it; a seated iPad ignores it
+              // Refused: no place left. Not a lost connection, so no rejoin attempt (beiEnde below ignores it).
+              vomGastgeberGetrennt(vollText(v.grund));
+              kanal.schliessen();
+            } else if (v.t === 'ende' || v.t === 'entfernt') {
+              // The place is gone on the host (the lesson ended, or this iPad was taken out): no rejoin by it.
               ausweisRef.current = undefined;
+              namenAusstehend.current = undefined;
               ausweisVergessen();
               wieder.vergessen();
-              vomGastgeberGetrennt('Das Lehrergerät hat die Stunde beendet.');
+              vomGastgeberGetrennt(v.t === 'ende' ? 'Das Lehrergerät hat die Stunde beendet.' : 'Das Lehrergerät hat dieses iPad aus der Stunde genommen.');
               kanal.schliessen();
             } else if (v.t === 'platz') wieder.platzEmpfangen(v.kennung, v.code);
             else pingBeantworten(kanal, ZUM_GASTGEBER, v, GASTGEBER_NAME);
@@ -311,23 +409,31 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
             if (erstmals) {
               // Into a lesson it was not part of, the names stored here go to the teacher's device, which seats
               // them (or renames a clash). Read before the host's (still empty) list could overwrite them.
-              const neuHier = namenSenden(erstmals.vorher, e.stand.kennung, s.ich);
+              const neuHier = namenSenden(erstmals.vorher, e.stand.kennung, s.ich) || namenAusstehend.current !== undefined;
               // Coming back, the host's list counts even when it is empty: the teacher took the children off.
               hatteKinder.current = !neuHier;
-              if (neuHier) kanal.senden(anfrageText({ typ: 'namen', namen: namenLaden() }));
+              if (neuHier) {
+                const namen = namenLaden();
+                namenAusstehend.current = namen;
+                kanal.senden(anfrageText({ typ: 'namen', namen }));
+              }
               erstmals = undefined;
             }
             // One record of who sits here: the device keeps exactly the names the host gave
             // it. Before the host answered the names it was sent, an empty list there is no reason to forget them.
             const hier = kinderAn(e.stand, s.ich).map((k) => k.name);
-            if (hier.length > 0 || hatteKinder.current) {
+            // Sent names count as handed over only when the host's state shows them; until then nothing is wiped.
+            const ausstehend = namenAusstehend.current;
+            if (ausstehend && namenUebernommen(ausstehend, hier)) namenAusstehend.current = undefined;
+            const wartet = namenAusstehend.current !== undefined;
+            if (!wartet && (hier.length > 0 || hatteKinder.current)) {
               hatteKinder.current = hier.length > 0 || hatteKinder.current;
-              namenSpeichern(hier);
+              namenSpeichern(namenMerken(namenLaden(), hier));
             }
             // Its place in this lesson, for a reload (kept on the device only; the screen shows it after one).
             const a = { kennung: e.stand.kennung, ich: s.ich, name: s.name, gastgeber: s.gastgeber, zeit: Date.now() };
             ausweisRef.current = a;
-            ausweisSpeichern(a);
+            if (!wartet) ausweisSpeichern(a);
           } else if (e.art === 'abgelehnt' || e.art === 'fehler') setMeldung(e.fehler);
         });
         kanal.beiEnde(() => {
@@ -353,21 +459,27 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
           return false;
         }
         const id = mehr.ersetzt ?? neueAufgabeId(s.stand);
-        const gestartet = neuerStand(uebungStarten(s.stand, uebungId, schritte.length, seed, { level, zuhoeren, kinder, ...mehr }));
+        const gestartet = neuerStand(uebungStarten(s.stand, uebungId, schritte.length, seed, { level, zuhoeren: zuhoerenFuer(schritte, zuhoeren), kinder, ...mehr }));
         if (gestartet) setAnsicht(id);
         return gestartet;
       },
       beenden(aufgabe) {
         const s = sitzungRef.current;
-        if (s?.rolle === 'gastgeber') neuerStand(uebungBeenden(s.stand, aufgabe));
+        if (s?.rolle !== 'gastgeber' || gesperrt.current || !neuerStand(uebungBeenden(s.stand, aufgabe))) return;
+        gesperrt.current = true;
+        setBeendenGesperrt(true);
+        window.setTimeout(() => {
+          gesperrt.current = false;
+          setBeendenGesperrt(false);
+        }, BEENDEN_SPERRE_MS);
       },
-      fuerAlle(aufgabe, text) {
+      fuerAlle(aufgabe, text, spaet) {
         const s = sitzungRef.current;
-        if (s?.rolle !== 'gastgeber') return vorlesen(text);
+        if (s?.rolle !== 'gastgeber') return vorlesen(text, undefined, spaet);
         const um = Date.now() + VORLAUF_MS;
         const nachricht = verbindungText({ t: 'spielen', text, um });
         for (const g of geraeteDerAufgabe(s.stand, aufgabe)) kanaele.current.get(g.id)?.senden(nachricht);
-        return vorlesen(text, um);
+        return vorlesen(text, um, spaet);
       },
       melden(m) {
         const s = sitzungRef.current;
@@ -385,7 +497,14 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
         if (s?.rolle !== 'gastgeber') return;
         const kanal = kanaele.current.get(geraetId);
         kanaele.current.delete(geraetId);
-        kanal?.schliessen();
+        verpasst.current.delete(geraetId);
+        entfernte.current.add(geraetId); // an iPad that was away (no channel) hears it when it comes back
+        // Tell the iPad first (it would take a bare close for a lost connection and ask to rejoin its old place),
+        // then close after a moment: a close right behind the send may drop it.
+        if (kanal) {
+          kanal.senden(verbindungText({ t: 'entfernt' }));
+          window.setTimeout(() => kanal.schliessen(), VOLL_SCHLIESSEN_MS);
+        }
         wieder.entfernen(geraetId);
         setVerbunden((alle) => alle.filter((v) => v.id !== geraetId));
         neuerStand(geraetWeg(s.stand, geraetId));
@@ -394,7 +513,9 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
         if (sitzungRef.current?.rolle !== 'gastgeber') return;
         const alle = [...kanaele.current.values()];
         kanaele.current.clear();
-        for (const k of alle) k.senden(verbindungText({ t: 'ende' }));
+        endeSenden(alle, verbindungText({ t: 'ende' }));
+        verpasst.current.clear();
+        entfernte.current.clear();
         window.setTimeout(() => alle.forEach((k) => k.schliessen()), ENDE_MS);
         wieder.beenden();
         sicherungVergessen();
@@ -428,8 +549,8 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
   useEffect(() => wieder.beobachten(!ausFragment(window.location.hash)), [wieder]);
 
   const wert = useMemo(
-    () => ({ ...api, sitzung, verbunden, meldung, ausweis, naechste, ansicht }),
-    [api, sitzung, verbunden, meldung, ausweis, naechste, ansicht],
+    () => ({ ...api, sitzung, verbunden, meldung, meldungNr, meldungFrisch, ausweis, naechste, ansicht, beendenGesperrt }),
+    [api, sitzung, verbunden, meldung, meldungNr, meldungFrisch, ausweis, naechste, ansicht, beendenGesperrt],
   );
   const wiederWert = useMemo(
     (): WiederApi => ({

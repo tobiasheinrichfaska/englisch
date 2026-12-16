@@ -144,6 +144,18 @@ export function reibmasse(breite: number, hoehe: number, rand = 10): Reibmasse {
 }
 
 /**
+ * The upper hub button ("Per QR aufnehmen"): radius and centre height. It sits in the upper wheel's inner
+ * hole, but never so high that it leaves the screen: on short landscape screens the hole lies above the
+ * top edge, so the button stays whole at the top (4 px margin) instead.
+ */
+export function oberKnopf(rOben: number, obenY: number): { readonly r: number; readonly y: number } {
+  const r = Math.max(26, Math.min(rOben * 0.12, 54));
+  const innenOben = rOben * 0.42;
+  const imLoch = Math.min(Math.max(obenY, r + 10), obenY + innenOben - r - 6);
+  return { r, y: Math.max(imLoch, r + 4) };
+}
+
+/**
  * Rotation (degrees, SVG) of a name written along a ray at `winkel`, facing outward: it reads outward on the upper half and the right; in the lower left it would stand
  * on its head, so there it reads inward.
  */
@@ -167,6 +179,14 @@ export function schriftFuerStrahl(name: string, laenge: number, grund = 16): num
 export function wischen(dx: number, dy: number, ms: number): -1 | 0 | 1 {
   if (ms > 800 || Math.abs(dx) < 60 || Math.abs(dx) < 2 * Math.abs(dy)) return 0;
   return dx < 0 ? 1 : -1;
+}
+
+/**
+ * Whether a swipe may switch pages: only on an unzoomed page. Pinch zoom stays on purpose, and a one-finger drag
+ * on a zoomed page pans it. `skala` is `visualViewport.scale` (undefined where the browser has none).
+ */
+export function wischErlaubt(skala: number | undefined): boolean {
+  return skala === undefined || skala <= 1.01;
 }
 
 /** The page beside `seite` in its area, or none at the area's end (no wrap around). */

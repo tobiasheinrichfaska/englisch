@@ -2,6 +2,7 @@
 // the old one. MP3 only — no voice of the device ever speaks (device voices differ and sound
 // poor): without a file the page says that the recording is missing.
 import roh from '../daten/vorlesen.json';
+import { wartezeit } from '../logic/stunde/uhr';
 import { mp3Fuer } from '../logic/uebungen/sprechen';
 import { vorlesenLesen, type Vorlesen } from '../logic/uebungen/typen';
 
@@ -100,8 +101,10 @@ export function tonFreischaltenBeimErstenTipp(): void {
  * Plays the text's MP3 — at once (called straight from a tap: no await before `play`, iPad and Android allow
  * sound only in answer to a touch), or at `beginn` (Date.now() time; the teacher's device has it played on every
  * iPad at once, logic/stunde/uhr.ts). A call stopped by a newer one resolves 'mp3' (no hint).
+ * `spaet` is called when the clip starts to sound after all, though the call already resolved 'fehler' (slow network:
+ * the file came after START_MS) — the caller takes its hint back then.
  */
-export function vorlesen(text: string, beginn?: number): Promise<VorlesErgebnis> {
+export function vorlesen(text: string, beginn?: number, spaet?: () => void): Promise<VorlesErgebnis> {
   anhalten();
   const nr = aufruf;
   const pfad = liste ? mp3Fuer(liste, text) : undefined;
@@ -109,9 +112,14 @@ export function vorlesen(text: string, beginn?: number): Promise<VorlesErgebnis>
   const t = (ton ??= new Audio());
   t.muted = false;
   t.src = pfad;
-  const warten = beginn === undefined ? 0 : Math.max(0, beginn - Date.now());
-  return new Promise((fertig) => {
+  const warten = beginn === undefined ? 0 : wartezeit(beginn, undefined, Date.now());
+  return new Promise((aufloesen) => {
     let start: number | undefined;
+    let ergebnis: VorlesErgebnis | undefined; // how the call resolved (the first answer counts)
+    const fertig = (r: VorlesErgebnis) => {
+      ergebnis ??= r;
+      aufloesen(r);
+    };
     // A clip that never starts must not fail silently (seen with Playwright's WebKit, which loaded
     // nothing and said nothing) — after START_MS without sound the page shows a hint.
     const frist = window.setTimeout(() => {
@@ -124,10 +132,13 @@ export function vorlesen(text: string, beginn?: number): Promise<VorlesErgebnis>
     };
     const gespielt: Gespielt = { text, datei: pfad.split('/').pop() ?? '', wo: ort };
     t.onplaying = () => {
-      if (nr !== aufruf) return;
+      // The first-tap unlock plays another clip muted on this element: that is no sound of this clip (which may
+      // have been refused earlier and still holds `nr === aufruf`).
+      if (nr !== aufruf || t.muted) return;
       freigegeben = true;
       window.clearTimeout(frist);
       for (const f of beimSpielen) f(gespielt);
+      if (ergebnis === 'fehler') spaet?.();
     };
     t.onended = () => {
       if (nr === aufruf) fertig('mp3');

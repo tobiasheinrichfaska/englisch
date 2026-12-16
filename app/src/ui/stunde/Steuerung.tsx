@@ -1,14 +1,12 @@
-import type { CSSProperties } from 'react';
 import { mitGeraet } from '../../logic/stunde/anzeige';
 import { naechsteReihe, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
-import { FARBE, knopf } from '../uebungen/stil';
+import { FOKUS_ZEILE } from '../fokusRettung';
+import { FARBE, NAME_UMBRUCH, kopfknopf } from '../uebungen/stil';
 import { LeserWahl } from './LeserWahl';
 import { useStunde } from './stunde';
 
 /** On the teacher's device: the readers of this many cards after the current one can be changed. */
 const NAECHSTE_KARTEN = 3;
-
-const kleinerKnopf: CSSProperties = { ...knopf, padding: '6px 12px', fontSize: 15 };
 
 
 /**
@@ -16,7 +14,7 @@ const kleinerKnopf: CSSProperties = { ...knopf, padding: '6px 12px', fontSize: 1
  * child: „Reihum“ the order from the
  * next card on with ↑/↓ — who read stays as it was —, and who reads the next cards.
  */
-export function Steuerung({ stand, u, verb }: { stand: Stand; u: LaufendeUebung; verb: string }) {
+export function Steuerung({ stand, u }: { stand: Stand; u: LaufendeUebung }) {
   const { anfragen } = useStunde();
   const reihe = naechsteReihe(stand, u.aufgabe);
   const schieben = (i: number, richtung: -1 | 1) => {
@@ -34,19 +32,19 @@ export function Steuerung({ stand, u, verb }: { stand: Stand; u: LaufendeUebung;
   return (
     <section aria-label="Reihenfolge und nächste Karten" style={{ display: 'flex', gap: 18, flexWrap: 'wrap', border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 12 }}>
       {reihe.length > 1 && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: '1 1 260px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: '1 1 260px', ...NAME_UMBRUCH }}>
           <h3 style={{ margin: 0, fontSize: 18 }}>Reihenfolge ab der nächsten Karte</h3>
           <ol data-testid="reihe" style={{ margin: 0, paddingLeft: 24, display: 'flex', flexDirection: 'column', gap: 4 }}>
             {reihe.map((k, i) => (
-              <li key={k.id} style={{ fontSize: 18 }}>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+              <li key={k.id} {...{ [FOKUS_ZEILE]: '' }} style={{ fontSize: 18, ...NAME_UMBRUCH }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', flexWrap: 'wrap', gap: 8, ...NAME_UMBRUCH }}>
                   {mitGeraet(stand, k)}
-                  <button type="button" style={{ ...kleinerKnopf, opacity: i === 0 ? 0.4 : 1 }} disabled={i === 0} aria-label={`${k.name} früher`} onClick={() => schieben(i, -1)}>
+                  <button type="button" style={{ ...kopfknopf, opacity: i === 0 ? 0.4 : 1 }} disabled={i === 0} aria-label={`${k.name} früher`} onClick={() => schieben(i, -1)}>
                     ↑
                   </button>
                   <button
                     type="button"
-                    style={{ ...kleinerKnopf, opacity: i === reihe.length - 1 ? 0.4 : 1 }}
+                    style={{ ...kopfknopf, opacity: i === reihe.length - 1 ? 0.4 : 1 }}
                     disabled={i === reihe.length - 1}
                     aria-label={`${k.name} später`}
                     onClick={() => schieben(i, 1)}
@@ -60,12 +58,12 @@ export function Steuerung({ stand, u, verb }: { stand: Stand; u: LaufendeUebung;
         </div>
       )}
       {naechste.length > 0 && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: '1 1 260px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: '1 1 260px', ...NAME_UMBRUCH }}>
           <h3 style={{ margin: 0, fontSize: 18 }}>Nächste Karten</h3>
           {naechste.map((k) => (
-            <label key={k} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 17 }}>
+            <label key={k} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 17, ...NAME_UMBRUCH }}>
               Karte {k + 1}:
-              <LeserWahl stand={stand} u={u} karte={k} verb={verb} />
+              <LeserWahl stand={stand} u={u} karte={k} />
             </label>
           ))}
         </div>

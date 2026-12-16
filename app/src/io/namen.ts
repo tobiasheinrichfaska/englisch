@@ -2,6 +2,7 @@
 // again for every exercise. Nothing leaves the device. Storage can be off (private mode, blocked):
 // then the names live as long as the page is open.
 import { namenLesen } from '../logic/uebungen/runde';
+import { geschichteVergessen } from './geschichte';
 import { lesen, loeschen, schreiben } from './speicher';
 
 const SCHLUESSEL = 'englisch-namen';
@@ -17,5 +18,10 @@ export function namenLaden(): readonly string[] {
 
 /** Saves the names; false if this browser keeps nothing (the page then says so). */
 export function namenSpeichern(namen: readonly string[]): boolean {
-  return namen.length === 0 ? loeschen(SCHLUESSEL) : schreiben(SCHLUESSEL, JSON.stringify(namen));
+  // The story is written with the children's names: with the last name gone, it goes too.
+  if (namen.length === 0) {
+    geschichteVergessen();
+    return loeschen(SCHLUESSEL);
+  }
+  return schreiben(SCHLUESSEL, JSON.stringify(namen));
 }

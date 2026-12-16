@@ -1,5 +1,6 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import type { Knoten } from '../../logic/navigation/baum';
+import { ZIEL } from '../uebungen/stil';
 import { OHNE_KASTEN, flaechen, useDunkel, useWenigBewegung } from './farben';
 
 const ohneRahmen: CSSProperties = {
@@ -9,6 +10,9 @@ const ohneRahmen: CSSProperties = {
   color: 'inherit',
   padding: '6px 4px',
   cursor: 'pointer',
+  // A step of the way is a tap target for a child (iPad): 44 px high, the text centred in it.
+  minHeight: ZIEL,
+  minWidth: ZIEL,
 };
 
 /**
@@ -81,28 +85,32 @@ export function Rahmen({
                   {k.name}
                 </button>
               ) : (
-                <strong style={{ padding: '6px 4px' }}>{k.name}</strong>
+                <strong style={{ padding: '6px 4px', minHeight: ZIEL, display: 'inline-flex', alignItems: 'center' }}>{k.name}</strong>
               )}
             </span>
           ))}
         </div>
-        {status && (
-          <span
-            role="status"
-            title={status}
-            style={{
-              fontSize: 12,
-              color: f.leise,
-              maxWidth: '45%',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-              padding: '0 6px',
-            }}
-          >
-            {status}
-          </span>
-        )}
+        {/* always mounted: a live region inserted together with its text is often not announced (WCAG 4.1.3);
+            empty it is out of the flex flow (absolute), so it takes no room and adds no gap */}
+        <span
+          role="status"
+          title={status || undefined}
+          style={
+            status
+              ? {
+                  fontSize: 12,
+                  color: f.leise,
+                  maxWidth: '45%',
+                  // wraps (never cut off with an ellipsis): the whole text must be readable without hover
+                  overflowWrap: 'anywhere',
+                  lineHeight: 1.25,
+                  padding: '0 6px',
+                }
+              : { position: 'absolute', width: 1, height: 1, overflow: 'hidden' }
+          }
+        >
+          {status}
+        </span>
         {onSchliessen && (
           <button
             type="button"
@@ -114,20 +122,21 @@ export function Rahmen({
           </button>
         )}
       </nav>
-      {uebung && (
-        <div
-          role="status"
-          style={{
-            margin: '0 10px 8px',
-            padding: '8px 12px',
-            borderRadius: 10,
-            background: dunkel ? '#3b2f0b' : '#fff4d6',
-            fontWeight: 600,
-          }}
-        >
-          {uebung}
-        </div>
-      )}
+      <div role="status">
+        {uebung && (
+          <div
+            style={{
+              margin: '0 10px 8px',
+              padding: '8px 12px',
+              borderRadius: 10,
+              background: dunkel ? '#3b2f0b' : '#fff4d6',
+              fontWeight: 600,
+            }}
+          >
+            {uebung}
+          </div>
+        )}
+      </div>
       <div style={{ flex: 1, minHeight: 0, position: 'relative' }}>
         {children}
       </div>

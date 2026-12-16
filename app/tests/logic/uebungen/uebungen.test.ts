@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import roh from '../../../src/daten/uebungen.json';
 import vorlesenRoh from '../../../src/daten/vorlesen.json';
 import sprechtexte from '../../../src/daten/sprechtexte.json';
+import { kartenVerborgen } from '../../../src/logic/stunde/anzeige';
 import { baumAus, uebungMitId } from '../../../src/logic/uebungen/menue';
 import {
   MAX_NAME,
@@ -12,6 +13,7 @@ import {
   etwasVerdeckt,
   fertigNach,
   geschichtsSchritte,
+  drangekommenText,
   kartenFuerRunde,
   kartenStand,
   levelLesen,
@@ -24,6 +26,7 @@ import {
   sprecher,
   waehlen,
   wortZustand,
+  zeilenName,
   zeilenText,
   zufall,
 } from '../../../src/logic/uebungen/runde';
@@ -36,6 +39,7 @@ import {
   type Karte,
   type KartenLevel,
   type Level,
+  type RundenLevel,
   type Uebung,
 } from '../../../src/logic/uebungen/typen';
 import { gliederung } from '../../../src/logic/navigation/ring';
@@ -71,15 +75,22 @@ const allesWasVorgelesenWird = (): string[] =>
     ),
   );
 
+describe('no endless loops', () => {
+  it('a shuffled level without cards gives an empty round', () => {
+    const l = { ...kartenLevel('einmaleins'), karten: [], anzahl: 5 };
+    expect(kartenFuerRunde(l, 1)).toEqual([]);
+  });
+});
+
 describe('Übungsdaten (from python build.py)', () => {
   it('the real file reads: Lesen, Sprechen, Rechnen, Vokabeln with their exercises and levels', () => {
     expect(daten.bereiche.map((b) => [b.name, b.uebungen.map((u) => u.name)])).toEqual([
       ['Lesen', ['Geschichten', 'Zeitformen', 'Schreiben']],
       ['Sprechen', ['Gefühle', 'Gespräche', 'Erklären']],
-      ['Rechnen', ['Plus', 'Minus', 'Mal', 'Geteilt']],
-      ['Vokabeln', ['Basiswortschatz', 'Unregelmäßige']],
+      ['Rechnen', ['Plus', 'Minus', 'Mal', 'Geteilt', 'Zahlen und Preise']],
+      ['Vokabeln', ['Basiswortschatz', 'Unregelmäßige', 'Wörter in drei Schritten']],
     ]);
-    expect(daten.bereiche.flatMap((b) => b.uebungen.map((u) => u.level.length))).toEqual([8, 9, 3, 9, 8, 7, 10, 10, 8, 8, 14, 5]);
+    expect(daten.bereiche.flatMap((b) => b.uebungen.map((u) => u.level.length))).toEqual([8, 9, 3, 9, 10, 7, 10, 10, 8, 8, 6, 14, 5, 7]);
     expect(kartenLevel('geschichten').karten).toHaveLength(26);
     expect(level('geschichten').name).toBe('A Day at the Zoo');
     expect(level('geschichten').verb).toBe('liest');
@@ -100,7 +111,16 @@ describe('Übungsdaten (from python build.py)', () => {
     expect(() => datenLesen(mit([{ zeilen: [{ tokens: [{ en: 'Hi', de: 'Hallo', verdeckt: 'alles' }] }] }]))).toThrow(
       'verdeckt ist en, de oder beide',
     );
-    expect(() => datenLesen(mitLevel([{ name: 'L', verb: 'liest', art: 'quiz' }]))).toThrow('art ist karten, geschichte oder schreiben');
+    expect(() => datenLesen(mitLevel([{ name: 'L', verb: 'liest', art: 'quiz' }]))).toThrow('art ist karten, geschichte, schreiben, muenzen oder begriffe');
+    const wort = (en: string, bild: string) => ({ en, de: en, bild, sprechen: en });
+    const begriffe = (b: unknown) => mitLevel([{ name: 'L', verb: 'übt', art: 'begriffe', begriffe: b }]);
+    expect(() => datenLesen(begriffe([wort('a', '🍎'), wort('b', '🍎'), wort('c', '🍎')]))).toThrow('keine drei Wörter mit verschiedenen Bildern');
+    expect(() => datenLesen(begriffe([wort('a', '🍎'), wort('b', '🍎'), wort('c', '🍌')]))).toThrow('keine drei Wörter');
+    expect(() => datenLesen(begriffe([wort('a', '🍎'), wort('b', '🍌'), wort('c', '🍇')]))).not.toThrow();
+    // a differs from b and c, but b and c are one picture or one near-set: still no group of three
+    expect(() => datenLesen(begriffe([wort('a', '🍎'), wort('b', '🍌'), wort('c', '🍌')]))).toThrow('keine drei Wörter');
+    const nah = (en: string, bild: string) => ({ ...wort(en, bild), nah: ['s'] });
+    expect(() => datenLesen(begriffe([wort('a', '🍎'), nah('b', '🍌'), nah('c', '🍇')]))).toThrow('keine drei Wörter');
     expect(() => datenLesen(mitLevel([{ name: 'L', verb: 'schreibt', art: 'schreiben', figuren: [] }]))).toThrow('keine Figuren');
   });
 
@@ -132,9 +152,9 @@ describe('Übungsdaten (from python build.py)', () => {
     const baum = baumAus(daten);
     expect(baum.name).toBe('englisch');
     const gl = gliederung(baum);
-    expect(gl.gruppen.map((g) => g.anzahl)).toEqual([3, 3, 4, 2]);
+    expect(gl.gruppen.map((g) => g.anzahl)).toEqual([3, 3, 5, 3]);
     expect(gl.seiten.map((s) => s.knoten.seite)).toEqual([
-      'geschichten', 'zeitformen', 'schreiben', 'gefuehle', 'gespraeche', 'erklaeren', 'plus', 'minus', 'einmaleins', 'geteilt', 'basis', 'verben',
+      'geschichten', 'zeitformen', 'schreiben', 'gefuehle', 'gespraeche', 'erklaeren', 'plus', 'minus', 'einmaleins', 'geteilt', 'preise', 'basis', 'verben', 'dreistufen',
     ]);
   });
 });
@@ -184,6 +204,12 @@ describe('Runde (one person after the other)', () => {
     expect(namenLesen('Mia')).toEqual([]);
     expect(namenLesen(null)).toEqual([]);
     expect(namenLesen(Array.from({ length: 40 }, (_, i) => `K${i}`))).toHaveLength(MAX_TEILNEHMER);
+  });
+
+  it('the end page claims everyone had a turn only when that is true', () => {
+    expect(drangekommenText(3, 10)).toBe('Alle sind drangekommen.');
+    expect(drangekommenText(10, 10)).toBe('Alle sind drangekommen.');
+    expect(drangekommenText(30, 10)).toBe('10 von 30 sind drangekommen.');
   });
 
   it('every card one person, in turn; two at one iPad both get turns', () => {
@@ -382,6 +408,27 @@ describe('Level und Geschichten mit Wahl', () => {
     expect(levelMerken(undefined, 'plus', 0)).toEqual({ plus: 0 });
   });
 
+  it('names each row of an explain card for a screen reader: the word, then the sentences 1…N', () => {
+    // Regression: the word row was „Satz 1“, the sentences „So kannst du es erklären“, „Satz 3“, „Satz 4“…
+    const level = uebung('erklaeren').level[0];
+    const karte = level?.art === 'karten' ? level.karten[0] : undefined;
+    if (!karte) throw new Error('keine Karte');
+    const namen = karte.zeilen.map((_, z) => zeilenName(karte, z));
+    expect(namen).toEqual(['Das Wort', ...karte.zeilen.slice(1).map((_, i) => `Satz ${i + 1}`)]);
+    expect(karte.zeilen[1]?.label).toBe('So kannst du es erklären');
+    expect(namen.length).toBeGreaterThan(2);
+    const helfer = uebung('erklaeren').level[2];
+    const mitHilfen = helfer?.art === 'karten' ? helfer.karten[0] : undefined;
+    if (!mitHilfen) throw new Error('keine Karte');
+    expect(mitHilfen.zeilen.map((_, z) => zeilenName(mitHilfen, z))).toEqual(['Das Wort', 'Hilfswörter']);
+  });
+
+  it('numbers „Satz N“ only among the rows without a name or label', () => {
+    const zeile = (label?: string) => ({ tokens: [], ...(label ? { label } : {}) });
+    const karte = { zeilen: [zeile(), zeile('Vorher'), zeile(), zeile()] };
+    expect(karte.zeilen.map((_, z) => zeilenName(karte, z))).toEqual(['Satz 1', 'Vorher', 'Satz 2', 'Satz 3']);
+  });
+
   it('the real Tabu climbs from whole sentences to all words forbidden (red)', () => {
     const zeilen = uebung('erklaeren').level.map((l) => (l.art === 'karten' ? (l.karten[0]?.zeilen ?? []) : []));
     expect(zeilen[0]?.some((z) => z.label === 'So kannst du es erklären')).toBe(true);
@@ -389,6 +436,18 @@ describe('Level und Geschichten mit Wahl', () => {
     expect(zeilen[2]?.map((z) => z.label)).toEqual([undefined, 'Hilfswörter']);
     expect(zeilen[3]?.find((z) => z.verboten)?.tokens).toHaveLength(2);
     expect(zeilen[5]?.filter((z) => z.liste).every((z) => z.verboten)).toBe(true);
+  });
+});
+
+describe('Tabu in der gemeinsamen Runde', () => {
+  it('only the explaining child and the teacher see the card; the others never do', () => {
+    const tabu = uebung('erklaeren').level[0] as RundenLevel;
+    expect(tabu.art === 'karten' && tabu.geheim).toBe(true);
+    expect(kartenVerborgen(tabu, false, false)).toBe(true);
+    expect(kartenVerborgen(tabu, true, false)).toBe(false);
+    expect(kartenVerborgen(tabu, false, true)).toBe(false);
+    const gewoehnlich = uebung('zeitformen').level[0] as RundenLevel;
+    expect(kartenVerborgen(gewoehnlich, false, false)).toBe(false);
   });
 });
 
@@ -434,14 +493,40 @@ describe('Gespräche: ein geführter Dialog, das Gegenüber bekommt auch wieder 
     expect(() => datenLesen(mit({ id: 'a', karten: [] }))).toThrow('keine Karten'); // no cards and no choice
   });
 
-  it('the real conversations: eight levels, two roles, the first step is role A', () => {
+  it('the real conversations: ten levels, two roles, the first step is role A', () => {
     const levels = uebung('gespraeche').level;
-    expect(levels).toHaveLength(8);
+    expect(levels).toHaveLength(10);
     for (const l of levels) {
       expect(l.art === 'geschichte' && l.rollen && l.verb).toBe('spricht');
       const erster = l.art === 'geschichte' ? geschichtsSchritte(l, [])[0] : undefined;
       expect(erster?.art === 'wahl' && erster.rolle).toBe('A');
     }
   });
+
+  it('every answer of the real conversations has pictures to tell it apart without reading', () => {
+    const optionen = uebung('gespraeche').level.flatMap((l) =>
+      l.art === 'geschichte' ? [...l.szenen.values()].flatMap((s) => s.wahl?.optionen ?? []) : [],
+    );
+    expect(optionen.length).toBeGreaterThan(600);
+    expect(optionen.filter((o) => !o.bild)).toEqual([]);
+  });
 });
 
+
+describe('Level names with English parts', () => {
+  const geladen = datenLesen(roh);
+  const alle = geladen.bereiche.flatMap((b) => b.uebungen.flatMap((u) => u.level));
+  it('the parts joined are the name, and a story or conversation is named in English', () => {
+    for (const l of alle) if (l.nameTeile) expect(l.nameTeile.map((t) => t.t).join('')).toBe(l.name);
+    const bobo = alle.find((l) => l.name === 'Where is Bobo? – mit 2 Entscheidungen');
+    expect(bobo?.nameTeile).toEqual([{ t: 'Where is Bobo?', en: true }, { t: ' – mit 2 Entscheidungen' }]);
+    expect(alle.find((l) => l.name === 'Hello!')?.nameTeile).toEqual([{ t: 'Hello!', en: true }]);
+  });
+  it('parts that do not give the name are refused', () => {
+    const kaputt = structuredClone(roh) as typeof roh;
+    const erstes = kaputt.bereiche[0]?.uebungen[0]?.level[0] as { nameTeile?: unknown } | undefined;
+    if (!erstes) throw new Error('kein Level');
+    erstes.nameTeile = [{ t: 'anders', en: true }];
+    expect(() => datenLesen(kaputt)).toThrow(/nameTeile/);
+  });
+});

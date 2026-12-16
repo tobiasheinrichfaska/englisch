@@ -1,15 +1,21 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { levelLaden, levelSpeichern } from '../../io/level';
-import { ortSetzen } from '../../io/vorlesen';
+import { anhalten, ortSetzen } from '../../io/vorlesen';
+import { losGehts, namenAendern, namenGeaendert, seiteStart, seitenAnsicht } from '../../logic/uebungen/seite';
 import type { Uebung } from '../../logic/uebungen/typen';
 import { SchreibRunde } from '../schreiben/SchreibRunde';
+import { MuenzRunde } from './MuenzRunde';
+import { ohneTastenwiederholung, useKlickSperre, useSchrittSperre } from './entprellen';
 import { Runde } from './Runde';
+import { WortRunde } from './WortRunde';
 import { Teilnehmer } from './Teilnehmer';
+import { NUR_VORLESEN } from './stil';
 
 const neuerSeed = () => Math.floor(Math.random() * 2 ** 31);
 
 /**
- * An exercise: „Wer macht mit?“ only while no names are stored, then the round of the chosen level.
+ * An exercise: „Wer macht mit?“ while no names are stored or they are being changed, and the round of the
+ * chosen level (logic/uebungen/seite.ts).
  * The device remembers the level last used per exercise (io/level.ts).
  */
 export function UebungSeite({
@@ -25,7 +31,7 @@ export function UebungSeite({
   hinweis?: string | undefined;
 }) {
   // Names stored from before: straight into the round (not typed again for every exercise).
-  const [phase, setPhase] = useState<'namen' | 'runde'>(namen.length > 0 ? 'runde' : 'namen');
+  const [seite, setSeite] = useState(() => seiteStart(namen.length));
   const [seed, setSeed] = useState(neuerSeed);
   const [nr, setNr] = useState(() => levelLaden(uebung.id, uebung.level.length));
   const level = uebung.level[nr] ?? uebung.level[0];
@@ -34,43 +40,119 @@ export function UebungSeite({
     ortSetzen(`${uebung.name} · Level ${nr + 1}`);
     return () => ortSetzen('');
   }, [uebung.name, nr]);
-  // The list emptied from outside (the teacher took the children off this iPad): back to „Wer macht mit?“ for
-  // good, so the first name typed does not jump straight into the round.
-  if (namen.length === 0 && phase === 'runde') setPhase('namen');
-  if (phase === 'namen' || namen.length === 0) {
-    return <Teilnehmer uebung={uebung.name} namen={namen} onNamen={onNamen} onLos={() => setPhase('runde')} hinweis={hinweis} />;
-  }
-  if (!level) return null;
-  const levelNamen = uebung.level.map((l) => l.name);
+  // Leaving the page (wheel, breadcrumb, swipe) ends a clip that is still sounding.
+  useEffect(() => anhalten, []);
+  // With the last name gone the stored story is gone too (io/namen.ts): every round starts afresh, so no
+  // in-memory state of the removed children survives to be written back or shown to the next ones.
+  const [gruppe, setGruppe] = useState({ nr: 0, leer: namen.length === 0 });
+  if (gruppe.leer !== (namen.length === 0)) setGruppe({ nr: gruppe.nr + (namen.length === 0 ? 1 : 0), leer: namen.length === 0 });
+  const nachgefuehrt = namenGeaendert(seite, namen.length);
+  if (nachgefuehrt !== seite) setSeite(nachgefuehrt);
+  const ansicht = seitenAnsicht(nachgefuehrt, namen.length);
+  const levelNamen = uebung.level;
+  // „Los geht's“ closes the names page, which holds the focus: it goes to the round (unless the round took it already).
+  const rundeRef = useRef<HTMLDivElement>(null);
+  const warNamen = useRef(ansicht.namen);
+  useEffect(() => {
+    if (warNamen.current && !ansicht.namen && (!document.activeElement || document.activeElement === document.body)) {
+      rundeRef.current?.focus({ preventScroll: true });
+    }
+    warNamen.current = ansicht.namen;
+  }, [ansicht.namen]);
+  // The stamp of the last step change outlives the round (a level or seed jump mounts a new one, key below): it is
+  // the app's (ui/uebungen/entprellen.ts), which the wheel's opening tap stamped too.
+  const schrittFrei = useSchrittSperre();
+  // The second tap of a double tap on a step button must not press what the new view shows under the finger.
+  const klickSperre = useKlickSperre();
+  const neueRunde = () => {
+    schrittFrei(false); // after the round's own check („Neue Wörter ▶“ and the like)
+    setSeed(neuerSeed());
+  };
+  // A level button (LevelWahl) and „Nächstes Level ▶“ ask the guard: after „Nächstes Level ▶“ the new start page's level
+  // buttons sit where it was, and the second tap of a double tap chose and saved another level (regression).
   const waehleLevel = (neu: number) => {
+    if (!schrittFrei(true)) return;
     setNr(neu);
     levelSpeichern(uebung.id, neu);
     setSeed(neuerSeed());
   };
-  if (level.art === 'schreiben') {
-    return (
-      <SchreibRunde
-        key={nr}
-        level={level}
-        levelNr={nr}
-        levelNamen={levelNamen}
-        onLevel={waehleLevel}
-        namen={namen}
-        onNamen={() => setPhase('namen')}
-      />
-    );
-  }
+  // Both page changes stamp (the round and „Wer macht mit?“ asked the guard before calling them): the second tap of
+  // a double tap on „Namen ändern“ must not remove a name (✕ asks the guard), and the one on „Los geht's“ must not
+  // land on „Weiter“ of the round shown in its place.
+  const zuDenNamen = () => {
+    schrittFrei(false);
+    setSeite(namenAendern);
+  };
+  // Any change of the names on „Wer macht mit?“ keeps that page open: after a refused „Los geht's“ (an iPad in a
+  // lesson, the list stays empty) the next name accepted must not jump into the round (regression). „Los geht's“
+  // passes its typed name first, so its own page change below still wins.
+  const namenBearbeiten = (neu: readonly string[]) => {
+    setSeite(namenAendern);
+    onNamen(neu);
+  };
+  const losGehtsMit = () => {
+    schrittFrei(false);
+    setSeite(losGehts);
+  };
+  // The round stays mounted behind „Wer macht mit?“: unmounting it would lose where it stands.
   return (
-    <Runde
-      key={`${nr}:${seed}`}
-      level={level}
-      levelNr={nr}
-      levelNamen={levelNamen}
-      onLevel={waehleLevel}
-      namen={namen}
-      seed={seed}
-      onNamen={() => setPhase('namen')}
-      onNeu={() => setSeed(neuerSeed())}
-    />
+    // `display: contents`: only the click filter, no box of its own.
+    <div onClickCapture={klickSperre} style={{ display: 'contents' }}>
+      <h1 style={NUR_VORLESEN}>{uebung.name}</h1>
+      {ansicht.namen && (
+        <Teilnehmer uebung={uebung.name} namen={namen} onNamen={namenBearbeiten} onLos={losGehtsMit} hinweis={hinweis} />
+      )}
+      {ansicht.runde && level && (
+        <div ref={rundeRef} onKeyDownCapture={ohneTastenwiederholung} tabIndex={-1} data-fokus-bereich="" role="group" aria-label={uebung.name} hidden={ansicht.namen} style={{ outline: 'none' }}>
+          {level.art === 'schreiben' ? (
+            <SchreibRunde
+              key={`${nr}:${gruppe.nr}`}
+              level={level}
+              levelNr={nr}
+              levelNamen={levelNamen}
+              onLevel={waehleLevel}
+              namen={namen}
+              onNamen={zuDenNamen}
+            />
+          ) : level.art === 'muenzen' ? (
+            <MuenzRunde
+              key={`${nr}:${seed}:${gruppe.nr}`}
+              level={level}
+              levelNr={nr}
+              levelNamen={levelNamen}
+              onLevel={waehleLevel}
+              namen={namen}
+              seed={seed}
+              onNamen={zuDenNamen}
+              onNeu={neueRunde}
+            />
+          ) : level.art === 'begriffe' ? (
+            <WortRunde
+              key={`${nr}:${seed}:${gruppe.nr}`}
+              level={level}
+              levelNr={nr}
+              levelNamen={levelNamen}
+              onLevel={waehleLevel}
+              namen={namen}
+              seed={seed}
+              onNamen={zuDenNamen}
+              onNeu={neueRunde}
+            />
+          ) : (
+            <Runde
+              key={`${nr}:${seed}:${gruppe.nr}`}
+              level={level}
+              levelNr={nr}
+              levelNamen={levelNamen}
+              onLevel={waehleLevel}
+              namen={namen}
+              seed={seed}
+              onNamen={zuDenNamen}
+              onNeu={neueRunde}
+            />
+          )}
+        </div>
+      )}
+    </div>
   );
 }

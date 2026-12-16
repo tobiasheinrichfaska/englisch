@@ -5,13 +5,20 @@
 // the host also keeps each iPad's identity (logic/netz/identitaet.ts), and an iPad keeps the
 // standing place the host sent it (`Rueckweg`): with it the iPad comes back by itself, without any code.
 // Pure: what is stored is read strictly, old entries are dropped.
-import { identitaetLesen, identitaetText, type Identitaet } from '../netz/identitaet';
+import { gleicheIdentitaet, identitaetLesen, identitaetText, type Identitaet } from '../netz/identitaet';
 import { hostNachrichtLesen, standText } from './nachrichten';
-import { ganzeZahl, istKennung, type Geraet, type Stand } from './stunde';
+import { ganzeZahl, gleicherName, istKennung, istName, normal, type Geraet, type Stand } from './stunde';
 import { istPlatzCode, type Verbindungsnachricht } from './verbindung';
 
 /** After this long a stored lesson or device place counts as gone (far longer than a lesson). */
 export const MAX_ALTER_MS = 6 * 60 * 60 * 1000;
+/**
+ * The host's version after a reload: the stored one may be older than the last one broadcast (a write that failed),
+ * and an iPad drops a state with a version not above its own. The jump is far above what unsaved changes could add.
+ */
+export const VERSION_SPRUNG = 1000;
+export const nachNeustart = (stand: Stand): Stand => ({ ...stand, version: Math.min(Number.MAX_SAFE_INTEGER, stand.version + VERSION_SPRUNG) });
+
 /** iPads are named „iPad 1“ … „iPad 99“ (verbindung.ts). */
 export const MAX_IPADS = 99;
 
@@ -47,8 +54,10 @@ export interface Rueckweg {
 }
 
 const istObjekt = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
+/** A clock set back a little must not drop a stored lesson: a timestamp this far ahead of now still counts. */
+export const UHR_TOLERANZ_MS = 5 * 60 * 1000;
 const frisch = (zeit: unknown, jetzt: number): zeit is number =>
-  typeof zeit === 'number' && Number.isFinite(zeit) && zeit <= jetzt && jetzt - zeit <= MAX_ALTER_MS;
+  typeof zeit === 'number' && Number.isFinite(zeit) && zeit <= jetzt + UHR_TOLERANZ_MS && jetzt - zeit <= MAX_ALTER_MS;
 
 export function ausweisLesen(x: unknown, jetzt: number): Ausweis | undefined {
   if (!istObjekt(x) || Object.keys(x).length !== 5) return undefined;
@@ -74,6 +83,32 @@ function ipadsLesen(x: unknown, stand: Stand): Map<string, Identitaet> | undefin
   return ipads;
 }
 
+/**
+ * A stored lesson of an older version may hold a name the rules of today refuse (not NFC, marks only, twice after
+ * NFC). Such a name is made right on its own — composed, else replaced by „Kind n“ / „iPad n“ (the entry keeps
+ * its id, so seats and tasks stay) — instead of dropping the whole lesson with all its places. Everything else
+ * is left as stored and then judged strictly.
+ */
+function namenRetten(stand: unknown): unknown {
+  if (!istObjekt(stand)) return stand;
+  const bearbeitet: Record<string, unknown> = { ...stand };
+  for (const [feld, ersatz] of [['geraete', 'iPad'], ['kinder', 'Kind']] as const) {
+    const liste = stand[feld];
+    if (!Array.isArray(liste)) continue;
+    const eintraege: readonly unknown[] = liste;
+    const vergeben: string[] = [];
+    bearbeitet[feld] = eintraege.map((e, i) => {
+      if (!istObjekt(e) || typeof e.name !== 'string') return e;
+      let name = normal(e.name);
+      if (feld === 'geraete' && i === 0 && !istName(name)) name = 'Lehrergerät';
+      for (let n = i + 1; !istName(name) || vergeben.some((v) => gleicherName(v, name)); n++) name = `${ersatz} ${n}`;
+      vergeben.push(name);
+      return { ...e, name };
+    });
+  }
+  return bearbeitet;
+}
+
 /** A stored lesson only if its state keeps every rule a device would check (nachrichten.ts). */
 export function sicherungLesen(x: unknown, jetzt: number): Sicherung | undefined {
   if (!istObjekt(x) || !frisch(x.zeit, jetzt)) return undefined;
@@ -82,7 +117,7 @@ export function sicherungLesen(x: unknown, jetzt: number): Sicherung | undefined
   if (felder.length !== (felder.includes('ipads') ? 4 : 3)) return undefined;
   let text: string;
   try {
-    text = JSON.stringify({ typ: 'stand', stand: x.stand });
+    text = JSON.stringify({ typ: 'stand', stand: namenRetten(x.stand) });
   } catch {
     return undefined;
   }
@@ -130,6 +165,31 @@ export const namenSenden = (vorher: Pick<Ausweis, 'kennung' | 'ich'> | undefined
   vorher?.kennung !== kennung || vorher.ich !== ich;
 
 /**
+ * Whether the host took over the names an iPad sent: it answers all or nothing, so after a state with
+ * names sent, the iPad must sit with some of them. Until then the iPad keeps its stored names and does not
+ * count them as handed over (else a refused list would be deleted at the next reconnect).
+ */
+export const namenUebernommen = (gesendet: readonly string[], hier: readonly string[]): boolean =>
+  gesendet.length === 0 || hier.length > 0;
+
+/** A name the host gave as a last resort when no better one fitted: „Kind 2“. */
+const NOTNAME = /^Kind \d+$/;
+
+/**
+ * The names a device remembers for itself: what the host shows at it (`hier`), except that a „Kind n“ the host
+ * made up for a child whose real name it could not keep stands for the stored name nobody at the device has any
+ * more (in order). So a refused long name is not lost from the device; a name the teacher chose by hand differs
+ * from the pattern or from the stored ones and is taken over as it is.
+ */
+export function namenMerken(gespeichert: readonly string[], hier: readonly string[]): string[] {
+  const vermisst = gespeichert.filter((g) => !hier.some((h) => gleicherName(g, h) || h.startsWith(`${g} (`)));
+  return hier.map((h) => {
+    if (!NOTNAME.test(h) || gespeichert.some((g) => gleicherName(g, h))) return h;
+    return vermisst.shift() ?? h;
+  });
+}
+
+/**
  * The place an iPad claims when it joins again: its old device of this lesson — if the lesson is the same and
  * the device is still in it (not the host). A connection that still seems to hold it is taken over: after a
  * reload the old one may need many seconds to count as closed. Else (undefined) it is a new iPad.
@@ -139,4 +199,18 @@ export function wiederkehrer(stand: Stand, anspruch: { readonly id?: string | un
   if (!id || kennung !== stand.kennung) return undefined;
   const [, ...andere] = stand.geraete;
   return andere.find((g) => g.id === id);
+}
+
+/**
+ * A bare claim of a seat (a join by invitation, no standing place) counts only for an iPad that proves to be the
+ * one the host knows for that id: its stored identity is missing (host reloaded, first join) or equals the joining
+ * channel's. Else the claim is dropped and the joiner becomes a new iPad — the real one stays untouched.
+ */
+export function anspruchPruefen<T extends { readonly id?: string | undefined }>(
+  anspruch: T,
+  bekannt: Identitaet | undefined,
+  gegenueber: Identitaet | undefined,
+): T | Record<string, never> {
+  if (!bekannt) return anspruch;
+  return gegenueber && gleicheIdentitaet(bekannt, gegenueber) ? anspruch : {};
 }

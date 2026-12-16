@@ -7,6 +7,54 @@ import type { GeschichtsLevel, Karte, KartenLevel, KartenZeile, Rolle, RundenLev
 
 export const MAX_NAME = 20;
 export const MAX_TEILNEHMER = 30;
+export const FALSCHE_ZEICHEN = 'Im Namen stehen Zeichen, die nicht gehen.';
+
+/**
+ * Characters that must not be in a name: control characters, lone surrogates, format characters (zero-width,
+ * bidi controls, soft hyphen, …) and blank-looking fillers. Kept: the zero-width joiner U+200D, the variation
+ * selector U+FE0F and the tag characters U+E0020–E007F, which emoji sequences (family, flags) are made of.
+ * The zero-width NON-joiner U+200C is allowed too (Persian, Kurdish and Indic names use it) but only between
+ * characters, see `zwnjFalsch`. This list is only a first filter; what makes a
+ * name usable is the positive rule below.
+ */
+export const UNSICHTBAR = /[\p{Cc}\p{Cs}\u2800\u115F\u1160\u3164\uFFA0]|(?!\u200C|\u200D|[\u{E0020}-\u{E007F}])\p{Cf}/u;
+/** A ZWNJ that does not sit after a letter, digit or mark and before a letter or digit (leading, trailing, doubled). */
+const ZWNJ_VORHER = /^[\p{L}\p{N}\p{M}]$/u;
+const ZWNJ_NACHHER = /^[\p{L}\p{N}]$/u;
+// No lookbehind in the pattern: Safari below 16.4 cannot even parse one and the page would stay blank.
+const zwnjFalsch = (name: string): boolean => {
+  const zeichen = [...name];
+  return zeichen.some(
+    (z, i) => z === '\u200C' && !(ZWNJ_VORHER.test(zeichen[i - 1] ?? '') && ZWNJ_NACHHER.test(zeichen[i + 1] ?? '')),
+  );
+};
+/** Tag characters U+E0020–E007F: only inside a flag sequence (black flag, tags, cancel tag), see `tagsFalsch`. */
+const TAG = /[\u{E0020}-\u{E007F}]/u;
+const tagsFalsch = (name: string): boolean => {
+  const zeichen = [...name];
+  for (let i = 0; i < zeichen.length; i++) {
+    if (!TAG.test(zeichen[i] ?? '')) continue;
+    // a run of tags must follow U+1F3F4 and end with the cancel tag U+E007F (no lookbehind: Safari below 16.4)
+    if (i === 0 || !(zeichen[i - 1] === '\u{1F3F4}' || TAG.test(zeichen[i - 1] ?? ''))) return true;
+    if (!TAG.test(zeichen[i + 1] ?? '') && zeichen[i] !== '\u{E007F}') return true;
+  }
+  return false;
+};
+/** Emoji glue and marks that show nothing by themselves (joiner, variation selectors, Khmer/Mongolian invisibles). */
+const NUR_ZUSATZ = /\u200D|[\uFE00-\uFE0F]|\u034F|[\u17B4\u17B5]|[\u180B-\u180D]|[\u{E0020}-\u{E007F}]/gu;
+/** The same without the tag range: tags tell the flags of England and Scotland apart, so they stay in the key. */
+const NUR_ZUSATZ_SCHLUESSEL = /\u200D|[\uFE00-\uFE0F]|\u034F|[\u17B4\u17B5]|[\u180B-\u180D]/gu;
+/** Something to see on its own: a letter, digit, symbol (emoji), or punctuation. Marks (\p{M}) never count. */
+const SICHTBAR = /[\p{L}\p{N}\p{S}\p{P}\p{Extended_Pictographic}]/u;
+
+/** A name as it is kept: spaces squeezed and trimmed, canonically composed (NFC) so that é and e+U+0301 are one. */
+export const nameNormal = (eingabe: string): string => eingabe.normalize('NFC').replace(/\s+/g, ' ').trim();
+
+/** A name usable at all: nothing invisible, and at least one visible base character besides glue and marks. */
+export const nameSauber = (name: string): boolean => !UNSICHTBAR.test(name) && !zwnjFalsch(name) && !tagsFalsch(name) && SICHTBAR.test(name.replace(NUR_ZUSATZ, ''));
+
+/** The name by which two names count as the same: any case, NFC, without glue and marks that show nothing by themselves (a ZWNJ does count: Persian words differ by it). */
+export const namenSchluessel = (name: string): string => name.normalize('NFC').replace(NUR_ZUSATZ_SCHLUESSEL, '').toLocaleLowerCase('de');
 
 export type NamenErgebnis =
   | { readonly ok: true; readonly namen: readonly string[] }
@@ -14,12 +62,13 @@ export type NamenErgebnis =
 
 /** Adds a name typed in: trimmed, not empty, not too long, not twice (any case). */
 export function nameHinzufuegen(namen: readonly string[], eingabe: string): NamenErgebnis {
-  const name = eingabe.replace(/\s+/g, ' ').trim();
+  const name = nameNormal(eingabe);
   if (name === '') return { ok: false, fehler: 'Bitte einen Namen eintippen.' };
   if ([...name].length > MAX_NAME) {
     return { ok: false, fehler: `Höchstens ${MAX_NAME} Zeichen – ein Vorname oder Spitzname reicht.` };
   }
-  if (namen.some((n) => n.toLocaleLowerCase('de') === name.toLocaleLowerCase('de'))) {
+  if (!nameSauber(name)) return { ok: false, fehler: FALSCHE_ZEICHEN };
+  if (namen.some((n) => namenSchluessel(n) === namenSchluessel(name))) {
     return { ok: false, fehler: `„${name}“ ist schon dabei.` };
   }
   if (namen.length >= MAX_TEILNEHMER) {
@@ -53,6 +102,23 @@ export function sprecher(namen: readonly string[], karte: number): string | unde
   return namen[karte % namen.length];
 }
 
+/**
+ * The line on the end page: only true when every name had a turn. Steps are given out in turn from the first name, so
+ * with more names than steps the later names never came up.
+ */
+export function drangekommenText(anzahlNamen: number, anzahlSchritte: number): string {
+  if (anzahlNamen <= anzahlSchritte) return 'Alle sind drangekommen.';
+  return `${anzahlSchritte} von ${anzahlNamen} sind drangekommen.`;
+}
+
+/**
+ * The instruction above a choice in a conversation. In listening mode the sentences are covered, so there is nothing
+ * to read aloud yet: the child picks a sentence by ear and says it.
+ */
+export function gespraechAnweisung(hoeren: boolean): string {
+  return hoeren ? 'Was sagst du? Wähle einen Satz und sag ihn.' : 'Was sagst du? Wähle einen Satz und lies ihn vor.';
+}
+
 /** One card forward or back, never past the first or the last. */
 export function schritt(index: number, anzahl: number, richtung: -1 | 1): number {
   return Math.min(Math.max(index + richtung, 0), Math.max(anzahl - 1, 0));
@@ -79,7 +145,8 @@ export function kartenFuerRunde(level: KartenLevel, seed: number): Karte[] {
   const r = zufall(seed);
   const anzahl = level.anzahl ?? level.karten.length;
   const ergebnis: Karte[] = [];
-  while (ergebnis.length < anzahl) {
+  // No cards: nothing can fill the round (the loop would never end).
+  while (level.karten.length > 0 && ergebnis.length < anzahl) {
     const runde = [...level.karten];
     for (let i = runde.length - 1; i > 0; i--) {
       const j = Math.floor(r() * (i + 1));
@@ -148,6 +215,19 @@ export function zeilenText(karte: Karte, stand: KartenStand, z: number): string 
   return englischVerdeckt ? zeile.sprechenVerdeckt : zeile.sprechen;
 }
 
+/**
+ * A row's name for a screen reader (each row of a card with several rows is a named group): its `name`,
+ * else its label, else „Satz N“ — numbered among the rows without either (regression: the explain card
+ * announced the word as „Satz 1“ and its sentences as „Satz 3“, „Satz 4“, skipping 2).
+ */
+export function zeilenName(karte: Karte, z: number): string {
+  const zeile = karte.zeilen[z];
+  if (zeile?.name !== undefined) return zeile.name;
+  if (zeile?.label !== undefined) return zeile.label;
+  const n = karte.zeilen.slice(0, z + 1).filter((x) => x.name === undefined && x.label === undefined).length;
+  return `Satz ${n}`;
+}
+
 /** One turn of a round: a card — or, in a story, a choice (with the option chosen, once chosen). */
 export type Schritt =
   | { readonly art: 'karte'; readonly karte: Karte }
@@ -200,10 +280,34 @@ export function rundenSchritte(level: RundenLevel, seed: number, wahlen: readonl
   return kartenFuerRunde(level, seed).map((karte) => ({ art: 'karte', karte }));
 }
 
-/** Choosing `option` at the choice that is step `index`: earlier choices stay, later ones are dropped. */
+/**
+ * What the child on turn does at step `schritt`: at a story's choice (no role speaking) it chooses — „wählt“ —
+ * otherwise the level's verb (liest, spricht …). The single round and the shared round say the same.
+ */
+export const verbBei = (level: RundenLevel, schritt: Schritt | undefined): string =>
+  schritt?.art === 'wahl' && !schritt.rolle ? 'wählt' : level.verb;
+
+/**
+ * Choosing `option` at the choice that is step `index`: earlier choices stay, later ones are dropped. The
+ * answer already chosen changes nothing.
+ */
 export function waehlen(schritte: readonly Schritt[], wahlen: readonly number[], index: number, option: number): number[] {
   const vorher = schritte.slice(0, index).filter((s) => s.art === 'wahl').length;
+  if (wahlen[vorher] === option) return [...wahlen];
   return [...wahlen.slice(0, vorher), option];
+}
+
+/** A tap on an answer: another one changes the way on, so the cards after it start afresh. */
+export function nachWahl(
+  schritte: readonly Schritt[],
+  wahlen: readonly number[],
+  staende: ReadonlyMap<number, KartenStand>,
+  index: number,
+  option: number,
+): { readonly wahlen: readonly number[]; readonly staende: ReadonlyMap<number, KartenStand> } {
+  const s = schritte[index];
+  if (s?.art === 'wahl' && s.gewaehlt === option) return { wahlen, staende };
+  return { wahlen: waehlen(schritte, wahlen, index, option), staende: new Map([...staende].filter(([i]) => i <= index)) };
 }
 
 /**

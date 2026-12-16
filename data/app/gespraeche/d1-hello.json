@@ -144,7 +144,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "Goodbye,=Tschüss, Alex!=Alex!" },
-        { "text": "Bye,=Tschüss, Alex!=Alex! See=Sehe you!=dich!" }
+        { "text": "Bye,=Tschüss, Alex!=Alex! See_you!=Bis_bald!" }
       ]
     },
     {
@@ -160,7 +160,7 @@
       "rolle": "B",
       "optionen": [
         { "text": "Goodbye,=Tschüss, Sam!=Sam!" },
-        { "text": "Bye,=Tschüss, Sam!=Sam! See=Sehe you!=dich!" }
+        { "text": "Bye,=Tschüss, Sam!=Sam! See_you!=Bis_bald!" }
       ]
     },
     {
@@ -176,7 +176,7 @@
       "rolle": "A",
       "optionen": [
         { "text": "Thank=Danke you!=dir! Goodbye,=Tschüss, Alex!=Alex!" },
-        { "text": "Thank=Danke you!=dir! See=Sehe you,=dich, Alex!=Alex!" }
+        { "text": "Thank=Danke you!=dir! See_you,=Bis_bald, Alex!=Alex!" }
       ]
     }
   ]

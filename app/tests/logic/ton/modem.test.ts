@@ -39,6 +39,26 @@ const raum = (s: Float32Array, rate: number, rauschen: number) => {
   return Float32Array.from(s, (x, i) => 0.2 * x + 0.1 * (s[i - echo] ?? 0) + rauschen * (r() * 2 - 1));
 };
 
+/**
+ * A reverberant room: 500 decaying echoes (RT60 0.5 s) behind a direct sound only 10 dB stronger than all
+ * of them together, plus a little noise — a device a few metres from the loudspeaker.
+ */
+const hall = (s: Float32Array, rate: number, seed: number) => {
+  const r = zufall(seed);
+  const echos = Array.from({ length: 500 }, () => {
+    const t = 0.004 + r() * 0.4;
+    return { versatz: Math.round(t * rate), a: (r() < 0.5 ? -1 : 1) * 10 ** ((-3 * t) / 0.5) };
+  });
+  const g = Math.sqrt(0.1 / echos.reduce((summe, e) => summe + e.a * e.a, 0));
+  const aus = Float32Array.from(s);
+  for (const { versatz, a } of echos) {
+    const w = a * g;
+    for (let i = versatz; i < s.length; i += 1) aus[i] = (aus[i] as number) + w * (s[i - versatz] as number);
+  }
+  for (let i = 0; i < aus.length; i += 1) aus[i] = 0.3 * (aus[i] as number) + 0.001 * (r() * 2 - 1);
+  return aus;
+};
+
 describe('the invitation as sound', () => {
   const botschaft = einladung(87, 1);
 
@@ -62,6 +82,11 @@ describe('the invitation as sound', () => {
     const gesendet = wiederholt(schleife(botschaft, 48000), 3);
     const ton = raum(umgerechnet(gesendet, 48000, 44100), 44100, 0.02);
     expect(hoeren(ton, 44100, 1024).nachricht).toEqual(botschaft);
+  });
+
+  it.each([1, 4, 7, 8])('regression: reverberation that draws the markers out does not spoil the packets (room %i)', (seed) => {
+    const ton = hall(wiederholt(schleife(botschaft, 48000), 3), 48000, seed);
+    expect(hoeren(ton, 48000).nachricht).toEqual(botschaft);
   });
 
   it('says how much has arrived', () => {

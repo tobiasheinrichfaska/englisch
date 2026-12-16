@@ -174,4 +174,21 @@ describe('service worker (public/sw.js): never a copy of the page', () => {
       'does not answer the page (Chrome ignores an empty fetch handler)',
     ]);
   });
+
+  it('takes over at once: install calls skipWaiting, activate claims the open windows', async () => {
+    const aufrufe: string[] = [];
+    const handler = new Map<string, Handler>();
+    const kontext: Record<string, unknown> = {
+      addEventListener: (typ: string, h: Handler) => handler.set(typ, h),
+      skipWaiting: () => aufrufe.push('skipWaiting'),
+      clients: { claim: () => (aufrufe.push('claim'), Promise.resolve()) },
+    };
+    kontext.self = kontext;
+    vm.runInContext(SW, vm.createContext(kontext));
+    handler.get('install')?.({ waitUntil: () => {} });
+    const warten: unknown[] = [];
+    handler.get('activate')?.({ waitUntil: (p: unknown) => warten.push(p) });
+    await Promise.all(warten);
+    expect(aufrufe).toEqual(['skipWaiting', 'claim']);
+  });
 });

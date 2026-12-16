@@ -25,14 +25,22 @@ function schreiben(schluessel: string, text: string | undefined): void {
   else speichern(schluessel, text);
 }
 
-export const sicherungLaden = (jetzt: number): Sicherung | undefined => sicherungLesen(lesen(GASTGEBER), jetzt);
+// A stored entry that reads back as nothing (expired or invalid) is deleted: it holds children's names and must not
+// stay on the device.
+function laden<T>(schluessel: string, lesenAls: (x: unknown, jetzt: number) => T | undefined, jetzt: number): T | undefined {
+  const r = lesenAls(lesen(schluessel), jetzt);
+  if (r === undefined) loeschen(schluessel); // nothing stored, expired or broken: removing is harmless or wanted
+  return r;
+}
+
+export const sicherungLaden = (jetzt: number): Sicherung | undefined => laden(GASTGEBER, sicherungLesen, jetzt);
 export const sicherungSpeichern = (s: Sicherung): void => schreiben(GASTGEBER, sicherungText(s));
 export const sicherungVergessen = (): void => schreiben(GASTGEBER, undefined);
 
-export const ausweisLaden = (jetzt: number): Ausweis | undefined => ausweisLesen(lesen(GERAET), jetzt);
+export const ausweisLaden = (jetzt: number): Ausweis | undefined => laden(GERAET, ausweisLesen, jetzt);
 export const ausweisSpeichern = (a: Ausweis): void => schreiben(GERAET, JSON.stringify(a));
 export const ausweisVergessen = (): void => schreiben(GERAET, undefined);
 
-export const rueckwegLaden = (jetzt: number): Rueckweg | undefined => rueckwegLesen(lesen(RUECKWEG), jetzt);
+export const rueckwegLaden = (jetzt: number): Rueckweg | undefined => laden(RUECKWEG, rueckwegLesen, jetzt);
 export const rueckwegSpeichern = (r: Rueckweg): void => schreiben(RUECKWEG, JSON.stringify(r));
 export const rueckwegVergessen = (): void => schreiben(RUECKWEG, undefined);
