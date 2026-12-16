@@ -7,6 +7,8 @@ without a warning. This module estimates the printed height from the text, mirro
 The estimate errs on the safe side: character widths are those of DejaVu Sans Bold (the widest font of the
 stack, wider than Segoe UI) plus 2 %, and the German gloss is measured with them too. Calibrated against
 Chromium renders of the two lessons and of random stories: the estimate was never below the rendered height.
+Row heights do not depend on the font: `.page` sets `line-height:1.164` (DejaVu's own), so Segoe UI (1.33 em
+by itself, Edge on Windows) prints the same heights.
 """
 
 from math import ceil
@@ -52,7 +54,11 @@ CHORUS_LEGEND = ("= abwechselnd lesen, jede Nummer ist ein Leseteil", "= alle zu
 LINE_PX = 22
 LINE_TEXT_WIDTH_MM = CONTENT_WIDTH_MM - 6 - 22 - 2 * 3
 LINE_BASE_MM = 4.7  # padding 2 × 3.2 mm and the border, less one row gap
-LINE_ROW_MM = 12.75  # one row of English with its gloss, plus the row gap
+LINE_ROW_MM = 13.0  # one row of English with its gloss, plus the row gap
+# The speaker pill of a line is 22 mm wide (`.sline .role`, nowrap); a longer name runs left-aligned into the
+# right padding. It must end at least 1 mm inside the 2 px border.
+SPEAKER_PILL_MM = 22
+SPEAKER_NAME_MAX_MM = SPEAKER_PILL_MM - 1.1 / 2 - 3 - 1
 
 # A sentence card (`.scard`, 87 mm, 30 px): padding 5/7 mm, 2 px border, head up to 14 mm + 5 mm margin.
 CARD_PX = 30
@@ -122,7 +128,8 @@ def line_mm(text: str) -> float:
 
 
 def story_fit_errors(story: dict, per_page: int) -> list[str]:
-    """Pages of the printed story whose lines would be cut off at the bottom. Expects a valid story."""
+    """Pages of the printed story whose lines would be cut off, and speaker names wider than their pill.
+    Expects a valid story."""
     errors = []
     lines = story["lines"]
     for i, start in enumerate(range(0, len(lines), per_page)):
@@ -131,6 +138,14 @@ def story_fit_errors(story: dict, per_page: int) -> list[str]:
         if height > PAGE_BOTTOM_MM:
             errors.append(f"story page {i + 1} (lines {start + 1}–{start + len(page)}): needs about {ceil(height)} mm, "
                           f"only {PAGE_BOTTOM_MM} mm fit on the page – lower linesPerPage or shorten the lines")
+    # With chorusRoles only the chorus lines show the pill, the others a turn number.
+    shown = [k for k in story["roles"] if any(l["role"] == k for l in lines)
+             and ("chorusRoles" not in story or k in story["chorusRoles"])]
+    for key in shown:
+        name = story["roles"][key]["name"]
+        if text_width_mm(name, LEGEND_PX) > SPEAKER_NAME_MAX_MM:
+            errors.append(f"story: role '{key}' name '{name}' is too wide for the {SPEAKER_PILL_MM} mm speaker pill "
+                          "(it would run into the text) – shorten the name")
     for n, line in enumerate(lines, 1):
         for word in too_wide_tokens(line["text"], LINE_PX, LINE_TEXT_WIDTH_MM):
             errors.append(f"story line {n}: '{word}' is wider than the line")

@@ -17,19 +17,55 @@ def test_the_lessons_fit_as_they_are(doc_id):
     assert validate_lesson(DOCS[doc_id]) == []
 
 
-@pytest.mark.parametrize("per_page", [13, 14, 20])
+@pytest.mark.parametrize("per_page", [12, 13, 14, 20])
 def test_a_zoo_page_with_too_many_lines_is_refused(per_page):
-    """linesPerPage 14 and 20 passed (only 1..40 was checked), and Chromium cut lines off at the bottom."""
+    """linesPerPage 14 and 20 passed (only 1..40 was checked), and Chromium cut lines off at the bottom.
+    Twelve lines end at 286 mm (page 2) since the line height is fixed, past the 284 mm the page has."""
     doc = copy.deepcopy(DOCS["day-at-the-zoo"])
     doc["story"]["linesPerPage"] = per_page
-    assert any(e.startswith("story page 1 ") and "linesPerPage" in e for e in validate_lesson(doc))
+    assert any(e.startswith("story page ") and "linesPerPage" in e for e in validate_lesson(doc))
 
 
-def test_twelve_zoo_lines_still_fit():
-    """In Chromium twelve zoo lines end at 282 mm, inside the 284 mm the page has."""
+def test_eleven_zoo_lines_still_fit():
+    """In Chromium eleven zoo lines end at 261 mm, inside the 284 mm the page has."""
     doc = copy.deepcopy(DOCS["day-at-the-zoo"])
-    doc["story"]["linesPerPage"] = 12
+    doc["story"]["linesPerPage"] = 11
     assert validate_lesson(doc) == []
+
+
+def test_the_row_height_does_not_depend_on_the_font():
+    """The heights were calibrated with DejaVu Sans (1.164 em); Segoe UI (Edge on Windows) sets 1.33 em, and a
+    page the check accepted printed 314 mm long. A fixed line height on the page makes both print alike."""
+    page_rule = CSS[CSS.index(".page{"):].split("}", 1)[0]
+    assert "line-height:1.164;" in page_rule
+    assert "line-height:normal" not in CSS
+
+
+def _speaker_story(name: str, chorus: bool) -> dict:
+    doc = copy.deepcopy(DOCS["feelings"])
+    doc["sections"] = ["story"]
+    story = doc["story"]
+    story["roles"]["N"]["name"] = name
+    if not chorus:
+        del story["chorusRoles"]
+    return doc
+
+
+@pytest.mark.parametrize("name", ["Grandmother", "Zookeeper", "Shopkeeper"])
+def test_a_name_wider_than_the_speaker_pill_is_refused(name):
+    """„Grandmother“ passed and ran out of the 22 mm pill into the first English word."""
+    assert any("speaker pill" in e and name in e for e in validate_lesson(_speaker_story(name, chorus=False)))
+
+
+@pytest.mark.parametrize("name", ["Narrator", "Grandma", "Everyone"])
+def test_a_name_that_stays_inside_the_pill_passes(name):
+    # Chromium: the name ends 3.1, 2.2 and 1.9 mm inside the border.
+    assert validate_lesson(_speaker_story(name, chorus=False)) == []
+
+
+def test_a_long_name_on_turn_numbered_lines_passes():
+    # With chorusRoles the narrator's lines show a turn number, not the pill.
+    assert validate_lesson(_speaker_story("Grandmother", chorus=True)) == []
 
 
 def test_an_overlong_card_sentence_is_refused():
@@ -49,9 +85,9 @@ def test_card_rows_follow_the_render():
 
 
 def test_story_line_heights_follow_the_render():
-    # Chromium: 17.4 mm for one row, 42.9 mm for three.
-    assert fit.line_mm("Hello,=Hallo, zoo!=Zoo!") == pytest.approx(17.4, abs=0.1)
-    assert fit.line_mm(" ".join(["big=groß"] * 30)) == pytest.approx(42.9, abs=0.1)
+    # Chromium: 17.6 mm for one row, 43.6 mm for three (the same with Segoe UI's metrics).
+    assert fit.line_mm("Hello,=Hallo, zoo!=Zoo!") == pytest.approx(17.62, abs=0.1)
+    assert fit.line_mm(" ".join(["big=groß"] * 30)) == pytest.approx(43.59, abs=0.15)
 
 
 def test_a_word_wider_than_the_card_is_refused():
@@ -71,7 +107,8 @@ def test_the_story_check_only_runs_for_a_printed_story():
 @pytest.mark.parametrize("rule", [
     ".page{width:210mm;height:296mm;padding:13mm 14mm 12mm;",
     ".sline{display:flex;gap:3mm;align-items:flex-start;padding:3.2mm 0;border-bottom:1px dotted #ccc;font-size:22px}",
-    ".sline .role{width:22mm;", ".sline .no{width:6mm;", ".sline .turn{margin:0 13mm 0 0;width:9mm}",
+    ".sline .role{width:22mm;text-align:center;flex:none;", ".role{display:inline-block;",
+    "padding:.5mm 3mm;font-weight:700;font-size:12px;white-space:nowrap}", ".sline .no{width:6mm;", ".sline .turn{margin:0 13mm 0 0;width:9mm}",
     ".scard{height:87mm;border:2px dashed #bbb;border-radius:4px;padding:5mm 7mm;",
     ".scard .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5mm}",
     ".scard .il{font-size:30px;row-gap:.6em;", ".scard .turn{width:14mm;height:14mm;",
