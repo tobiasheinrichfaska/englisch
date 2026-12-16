@@ -47,10 +47,16 @@ export function naechsteFreie(frei: readonly boolean[], pos: number, rueckwaerts
 /**
  * A control that could not be used at the press and can now („Weiter“ after the right answer): it is what the
  * person wants next, so it comes before any neighbour. `vorher[i]` is undefined for a control that did not exist
- * at the press (new content never counts). Returns the first such index.
+ * at the press (new content never counts). `zeile[i]` marks a control of a row that moves (a child's ↑/↓ in the
+ * order list): it wakes up when the order changes, a side effect of the press, and the next Enter would reorder the
+ * children, so it never counts. Returns the first such index.
  */
-export function neuFreigegeben(vorher: readonly (boolean | undefined)[], jetzt: readonly boolean[]): number | undefined {
-  for (let i = 0; i < jetzt.length; i++) if (vorher[i] === false && jetzt[i]) return i;
+export function neuFreigegeben(
+  vorher: readonly (boolean | undefined)[],
+  jetzt: readonly boolean[],
+  zeile: readonly boolean[] = [],
+): number | undefined {
+  for (let i = 0; i < jetzt.length; i++) if (vorher[i] === false && jetzt[i] && !zeile[i]) return i;
   return undefined;
 }
 
