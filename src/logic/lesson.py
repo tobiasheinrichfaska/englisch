@@ -4,6 +4,7 @@ import re
 
 from src.logic.abc import validate_abc
 from src.logic.decode import contains_phrase, english, parse_decoded
+from src.logic.fit import card_fit_errors, story_fit_errors
 
 # Section name -> lesson key it needs.
 SECTION_REQUIREMENTS = {
@@ -21,7 +22,7 @@ SECTION_FIELDS = {
 
 # The colours html_page.py defines as `.c-*` classes.
 ROLE_COLORS = ("green", "blue", "purple", "orange", "grey", "red")
-MAX_LINES_PER_PAGE = 40
+MAX_LINES_PER_PAGE = 40  # an upper bound only; whether a page really fits is checked in fit.py
 FILE_NAME = re.compile(r"[A-Za-z0-9_-]+")
 
 
@@ -124,6 +125,10 @@ def validate_lesson(lesson: dict) -> list[str]:
         story_errors = _validate_story(story)
         errors += story_errors
         if not story_errors:
+            if "story" in lesson.get("sections", []):
+                errors += story_fit_errors(story, story.get("linesPerPage", 10))
+            if "cards" in lesson.get("sections", []):
+                errors += card_fit_errors(story)
             text = story_english(story)
             for item in worded:
                 for phrase in item.get("find", []):
