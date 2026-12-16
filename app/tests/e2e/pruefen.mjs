@@ -2452,7 +2452,7 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   await gastgeber.evaluate(() => { RTCDataChannel.prototype.send = window.__sendOrig; });
 
   await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
-  await gastgeber.getByLabel('Level', { exact: true }).waitFor({ timeout: 5000 });
+  await zuteilenBereit(gastgeber);
   await gastgeber.getByLabel('iPad 1 macht mit', { exact: true }).uncheck();
   await gastgeber.getByLabel('Übung', { exact: true }).selectOption({ label: 'Lesen › Geschichten' });
   await gastgeber.getByLabel('Level', { exact: true }).selectOption({ index: 3 });
@@ -2536,6 +2536,7 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   pruefe('Nach „Geschafft!“: iPad 2 geht zurück und arbeitet normal weiter',
     await ipad2.getByText('Dieses Gerät heißt jetzt „iPad 2“.').waitFor({ timeout: 5000 }).then(() => true, () => false));
   await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
+  await zuteilenBereit(gastgeber);
   await gastgeber.getByLabel('iPad 1 macht mit', { exact: true }).check();
   pruefe('Aufgabe beendet: das Lehrergerät teilt wieder zu', await gastgeber.getByLabel('Level', { exact: true }).isVisible());
   await fussVerdeckt(gastgeber, ipad1, ipad2, pruefe);
@@ -2595,7 +2596,21 @@ async function fussVerdeckt(gastgeber, ipad1, ipad2, pruefe) {
   pruefe('Gemeinsame Runde (Gespräch), 1024×480: beim Tab-Gang liegt kein Steuerelement hinter der unteren Leiste', verdeckt.length === 0 && tiefster > 0, `verdeckt: ${verdeckt.join(' | ')}, tiefster Scroll: ${tiefster}`);
   await d.setViewportSize({ width: 820, height: 1180 });
   await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
+  await zuteilenBereit(gastgeber);
+}
+
+/**
+ * After „Aufgabe beenden“ the teacher's device shows „Einladen“ again: the page is mounted anew, starts the camera
+ * (or is refused it) and makes a fresh invitation — gathering its addresses takes up to 4 s (SAMMELN_MS, io/netz.ts).
+ * Each of these moves „Geräte und Kinder“ and „Aufgabe zuteilen“ below them, the QR code by several hundred pixels,
+ * while „Level“ is already there. A click whose target moves between Playwright's hit check and its mousedown/mouseup
+ * lands on whatever lies there now: the box keeps its state („Clicking the checkbox did not change its state“, WebKit).
+ * Waits for the invitation, then until the section stands still.
+ */
+async function zuteilenBereit(gastgeber) {
   await gastgeber.getByLabel('Level', { exact: true }).waitFor({ timeout: 5000 });
+  await gastgeber.getByText(/^Einladung für das \d+\. iPad$/).waitFor({ timeout: 10000 });
+  await stehtStill(gastgeber.getByRole('region', { name: 'Übung für alle' }));
 }
 
 /** The app's newest peer connection on this page is connected — and it is not the one before `seit`. */
@@ -2952,7 +2967,7 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
     (await ipad2.getByText(/Du bist dran, (Tom|Ben)!/).count()) === 1
     && (await reiter.getByRole('button').filter({ hasText: /^Aufgabe \d/ }).count()) === 1);
   await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
-  await gastgeber.getByLabel('Level', { exact: true }).waitFor({ timeout: 5000 });
+  await zuteilenBereit(gastgeber);
   await ipad2.getByText('Dieses Gerät heißt jetzt „iPad 2“.').waitFor({ timeout: 5000 });
 
   // Order and giving a card: Mia (iPad 1), Tom (iPad 2), Lea (iPad 1), Ben (iPad 2).
@@ -3017,7 +3032,7 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
   pruefe('Eine spätere Karte vergeben: Karte 3 liest Mia',
     await ipad1.getByText('Du bist dran, Mia!').waitFor({ timeout: 5000 }).then(() => true, () => false));
   await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
-  await gastgeber.getByLabel('Level', { exact: true }).waitFor({ timeout: 5000 });
+  await zuteilenBereit(gastgeber);
 
   // „Schnappen“ with „Erst zuhören“ (preset for reading): both iPads see the text and offer „Ich lese!“.
   await gastgeber.getByLabel('Übung', { exact: true }).selectOption({ label: 'Lesen › Geschichten' });
@@ -3080,7 +3095,7 @@ async function paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe) {
       await ipad1.getByText('Du bist dran, Lea!').waitFor({ timeout: 5000 }).then(() => true, () => false));
   }
   await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
-  await gastgeber.getByLabel('Level', { exact: true }).waitFor({ timeout: 5000 });
+  await zuteilenBereit(gastgeber);
   await ipad1.getByText('Dieses Gerät heißt jetzt „iPad 1“.').waitFor({ timeout: 5000 });
 }
 
@@ -3124,6 +3139,8 @@ async function neuLaden(gastgeber, ipad1, ipad2, pruefe) {
       void d.accept();
     });
   }
+  // The rejoins above change the connection cards above „Aufgabe zuteilen“.
+  await zuteilenBereit(gastgeber);
   await gastgeber.getByLabel('Übung', { exact: true }).selectOption({ label: 'Lesen › Geschichten' });
   await gastgeber.getByLabel(/Erst zuhören/).uncheck();
   // „iPad 1 macht mit“ ticked Lea again: Mia (iPad 1), Tom (iPad 2), Lea (iPad 1), Ben (iPad 2).
