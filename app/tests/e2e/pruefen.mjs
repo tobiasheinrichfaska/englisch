@@ -929,9 +929,16 @@ async function uebungen(engine, pruefe) {
   await page.keyboard.press('Escape');
   pruefe('Escape außerhalb von „Neu anfangen?“ schließt die Rückfrage', nochOffen && (await frage.count()) === 0
     && (await page.getByRole('status').filter({ hasText: 'Moritz' }).count()) > 0);
-  // With the question open, „Namen ändern“ hides the round: the question must not stay behind as an invisible inner level.
+  // A tap on „Namen ändern“ next to the open question only closes it (the tap presses nothing else).
   await page.getByRole('button', { name: 'Level 1' }).click();
   await page.getByRole('button', { name: 'Namen ändern' }).click();
+  await page.waitForTimeout(300);
+  pruefe('Tipp auf „Namen ändern“ neben „Neu anfangen?“ schließt nur die Rückfrage', (await frage.count()) === 0
+    && (await page.getByRole('button', { name: /Los geht's mit 2 Personen/ }).count()) === 0);
+  // With the question open, „Namen ändern“ activated without a pointer (VoiceOver, voice control) hides the round: the
+  // question must not stay behind as an invisible inner level.
+  await page.getByRole('button', { name: 'Level 1' }).click();
+  await page.getByRole('button', { name: 'Namen ändern' }).evaluate((e) => e.click());
   await page.waitForTimeout(300);
   await page.getByRole('button', { name: /Los geht's mit 2 Personen/ }).click();
   await page.waitForTimeout(300);
@@ -1515,6 +1522,48 @@ async function uebungen(engine, pruefe) {
   await page.getByRole('button', { name: 'Level 5 – neu anfangen' }).click();
   pruefe('Preise Level 5: nach der Wahl im ersten Betrag fragt „Level 5“ „Neu anfangen?“', await neuFrage.isVisible());
   await neuFrage.getByRole('button', { name: 'Nein, weiter' }).click();
+  {
+    // On the second amount the question lies over the number choices. „Nein, weiter“ closed it with the first tap of a
+    // double tap and the second chose the number under the finger; a tap next to it closed it and chose the number tapped.
+    // Both taps only close it now. Touchscreen taps on purpose (not paced by klickTakt).
+    await page.getByRole('button', { name: /^Weiter: .* ▶$/ }).click();
+    const gewaehlt = () => page.evaluate(() => [...document.querySelectorAll('[aria-label="Zahlen zur Wahl"] button')]
+      .filter((e) => e.disabled || e.getAttribute('aria-pressed') === 'true').length + (/Richtig!|Nicht ganz/.test(document.body.innerText) ? 1 : 0));
+    const mitte = async (ort) => {
+      const b = await ort.boundingBox();
+      return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+    };
+    await page.getByRole('button', { name: 'Level 5 – neu anfangen' }).click();
+    // A spot of „Nein, weiter“ with a number choice under it (where they overlap depends on the engine's layout).
+    const nein = await page.evaluate(() => {
+      const knopf = [...document.querySelectorAll('[role=group][aria-label="Neu anfangen?"] button')].find((e) => e.textContent === 'Nein, weiter');
+      const k = knopf.getBoundingClientRect();
+      for (const z of document.querySelectorAll('[aria-label="Zahlen zur Wahl"] button')) {
+        const r = z.getBoundingClientRect();
+        const l = Math.max(k.left, r.left), o = Math.max(k.top, r.top), re = Math.min(k.right, r.right), u = Math.min(k.bottom, r.bottom);
+        if (re - l > 8 && u - o > 8) return { x: (l + re) / 2, y: (o + u) / 2 };
+      }
+      return { x: k.left + k.width / 2, y: k.top + k.height / 2, keine: true };
+    });
+    const darunter = !nein.keine;
+    await page.touchscreen.tap(nein.x, nein.y);
+    await page.waitForTimeout(120);
+    await page.touchscreen.tap(nein.x, nein.y);
+    await page.waitForTimeout(400);
+    pruefe('Preise Level 5: Doppeltipp auf „Nein, weiter“ über den Zahlen schließt die Frage und wählt keine Zahl',
+      darunter && (await neuFrage.count()) === 0 && (await gewaehlt()) === 0, `Zahl darunter: ${darunter} ${JSON.stringify(nein)}, gewählt: ${await gewaehlt()}`);
+    await page.waitForTimeout(400);
+    await page.getByRole('button', { name: 'Level 5 – neu anfangen' }).click();
+    const kante = await neuFrage.boundingBox();
+    const wahlen = await Promise.all([0, 1, 2].map((i) => mitte(wahl.nth(i))));
+    const daneben = wahlen.find((m) => m.x > kante.x + kante.width || m.y > kante.y + kante.height);
+    if (daneben) {
+      await page.touchscreen.tap(daneben.x, daneben.y);
+      await page.waitForTimeout(400);
+    }
+    pruefe('Preise Level 5: ein Tipp neben „Neu anfangen?“ auf eine Zahl schließt die Frage und wählt die Zahl nicht',
+      !!daneben && (await neuFrage.count()) === 0 && (await gewaehlt()) === 0, `Zahl neben der Frage: ${!!daneben}, gewählt: ${await gewaehlt()}`);
+  }
   await zurueck();
 
   await oeffne('Zahlen und Preise · Rechnen');
