@@ -3,7 +3,7 @@ import { aussenSchliesst } from '../../logic/navigation/aufklapper';
 import { schrittVersuch } from '../../logic/navigation/entprellen';
 import { neuAnfangenFragen } from '../../logic/uebungen/seite';
 import { useInnereEbene } from '../navigation/innereEbenen';
-import { schrittZeit, StempelKontext, useSchrittSperre } from './entprellen';
+import { folgeKlickSchlucken, schrittZeit, StempelKontext, useSchrittSperre } from './entprellen';
 import { FARBE, hauptknopf, knopf } from './stil';
 
 /**
@@ -12,8 +12,9 @@ import { FARBE, hauptknopf, knopf } from './stil';
  * Focus goes to the safe „Nein, weiter“ and comes back to the button when the question closes.
  * It covers the round below it, so it also closes (no focus move) when focus leaves it, at a tap next to it, at Escape
  * outside it and when the round moves to another step. Escape inside it (on the button too) closes it with focus on the
- * button. A tap on „Nein, weiter“ and a tap next to it only close it: both stamp the step guard, so neither that tap
- * nor the second tap of a double tap presses the answer, coin or button now under the finger.
+ * button. A tap on „Nein, weiter“ and a tap next to it only close it: both stamp the step guard, so the second tap of
+ * a double tap presses nothing now under the finger, and the click of a tap next to it is swallowed, even of a press
+ * held longer than the guard.
  */
 export function NeuAnfangen({
   levelNr,
@@ -63,13 +64,15 @@ export function NeuAnfangen({
   }, [offen]);
   // A tap next to the question or Escape with focus outside it closes it (focus stays where it is). Capture phase: a
   // control that stops the event still closes it. Safari gives no relatedTarget to the blur of a tap, so the tap is
-  // caught here, not by onBlur. The tap only closes it: it stamps the step guard, so its click (`useKlickSperre`) and a
-  // coin laid by its pointer events (`useGleichNachSchritt`) are dropped — this listener runs before both.
+  // caught here, not by onBlur. The tap only closes it: its click is swallowed however long the finger stays down
+  // (`folgeKlickSchlucken`), and it stamps the step guard, so a coin laid by its pointer events (`useGleichNachSchritt`)
+  // and the second tap of a double tap are dropped — this listener runs before both.
   useEffect(() => {
     if (!offen) return;
     const tipp = (e: PointerEvent) => {
       if (!aussenSchliesst(huelleRef.current, 'tipp', e.target)) return;
       schrittVersuch(stempel.current, false, schrittZeit());
+      folgeKlickSchlucken(document, e.pointerId);
       setOffenBei(null);
     };
     const taste = (e: KeyboardEvent) => {

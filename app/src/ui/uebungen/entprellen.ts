@@ -65,3 +65,51 @@ export function schrittZeit(): number {
 export function ohneTastenwiederholung(e: { repeat: boolean; key: string; target: EventTarget; preventDefault: () => void }): void {
   if (wiederholteTaste(e) && e.target instanceof Element && e.target.closest('button, summary, [role=button]')) e.preventDefault();
 }
+
+/** How long after the pointer is lifted its click may still come (Safari can send a tap's click late). */
+export const KLICK_NACH_ANHEBEN_MS = 1000;
+
+type Lauscher = (e: Event) => void;
+interface Ziel {
+  addEventListener(art: string, f: Lauscher, capture: boolean): void;
+  removeEventListener(art: string, f: Lauscher, capture: boolean): void;
+}
+
+/**
+ * Swallows the click that the pointer `zeiger` is about to make — called from its pointerdown, when that pointerdown
+ * already did all the tap should do (it closed a popup). Decided by the gesture, not by time: the click comes at the
+ * lift, so a press held past `SCHRITT_SPERRE_MS` would outlast the step guard and press the target as well. Only clicks
+ * of a pointer (`detail` > 0) are swallowed: an activation without one (VoiceOver, voice control, Enter) passes. Ends
+ * after that click, at a cancelled pointer (a scroll that began there makes no click), at the next pointerdown (a
+ * new gesture) and `KLICK_NACH_ANHEBEN_MS` after the lift without a click, so nothing stale stays behind. Capture
+ * phase on `ziel` (the document): it runs before React's handlers and the click filter.
+ */
+export function folgeKlickSchlucken(ziel: Ziel, zeiger: number): void {
+  let uhr: ReturnType<typeof setTimeout> | undefined;
+  const ende = () => {
+    ziel.removeEventListener('click', klick, true);
+    ziel.removeEventListener('pointerup', anheben, true);
+    ziel.removeEventListener('pointercancel', abbruch, true);
+    ziel.removeEventListener('pointerdown', neu, true);
+    if (uhr !== undefined) clearTimeout(uhr);
+  };
+  const klick: Lauscher = (e) => {
+    if ((e as MouseEvent).detail === 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    ende();
+  };
+  const anheben: Lauscher = (e) => {
+    if ((e as PointerEvent).pointerId !== zeiger || uhr !== undefined) return;
+    uhr = setTimeout(ende, KLICK_NACH_ANHEBEN_MS);
+  };
+  const abbruch: Lauscher = (e) => {
+    if ((e as PointerEvent).pointerId === zeiger) ende();
+  };
+  // Added while the closing pointerdown is dispatched: per the DOM spec it is not called for that one.
+  const neu: Lauscher = () => ende();
+  ziel.addEventListener('click', klick, true);
+  ziel.addEventListener('pointerup', anheben, true);
+  ziel.addEventListener('pointercancel', abbruch, true);
+  ziel.addEventListener('pointerdown', neu, true);
+}

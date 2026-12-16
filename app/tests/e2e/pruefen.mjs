@@ -1505,6 +1505,24 @@ async function uebungen(engine, pruefe) {
   await neuFrage.getByRole('button', { name: 'Nein, weiter' }).click();
   pruefe('Preise Level 4: „Nein, weiter“ lässt die Münze auf dem Tablett',
     (await neuFrage.count()) === 0 && (await page.getByRole('group', { name: 'Tablett' }).getByRole('button').count()) === 1);
+  {
+    // A press next to the open question held longer than the step guard (350 ms): the click comes at the lift, after
+    // the guard. It emptied the tray; it only closes the question now. The next tap on „Leeren“ works (nothing stale).
+    const tablett = () => page.getByRole('group', { name: 'Tablett' }).getByRole('button').count();
+    await page.getByRole('button', { name: 'Level 4 – neu anfangen' }).click();
+    const leeren = await page.getByRole('button', { name: 'Leeren' }).boundingBox();
+    const offen = (await neuFrage.count()) === 1;
+    await page.mouse.move(leeren.x + leeren.width / 2, leeren.y + leeren.height / 2);
+    await page.mouse.down();
+    await page.waitForTimeout(500);
+    await page.mouse.up();
+    await page.waitForTimeout(300);
+    pruefe('Preise Level 4: ein langer Druck (500 ms) neben „Neu anfangen?“ auf „Leeren“ schließt nur die Frage',
+      offen && (await neuFrage.count()) === 0 && (await tablett()) === 1, `offen: ${offen}, Tablett: ${await tablett()}`);
+    await page.waitForTimeout(400);
+    await page.getByRole('button', { name: 'Leeren' }).click();
+    pruefe('Preise Level 4: danach leert ein Tipp auf „Leeren“ das Tablett', (await tablett()) === 0);
+  }
   await zurueck();
 
   await oeffne('Zahlen und Preise · Rechnen');
