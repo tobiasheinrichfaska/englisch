@@ -4,6 +4,7 @@ from html import escape
 
 from src.logic.abc import abc_columns, abc_rows, letter_split, max_column_lines, row_lines
 from src.logic.decode import parse_decoded
+from src.logic.fit import CHORUS_LEGEND
 from src.logic.lesson import chunk, turn_labels
 
 CSS = """
@@ -97,9 +98,9 @@ def render_story(lesson):
     turns = turn_labels(story)
     if "chorusRoles" in story:
         legend = ('<span class="turn">1</span><span class="turn">2</span><span class="turn">3</span>'
-                  '<span class="legend-t1">= abwechselnd lesen, jede Nummer ist ein Leseteil</span>'
+                  f'<span class="legend-t1">{CHORUS_LEGEND[0]}</span>'
                   + "".join(_role(roles, k) for k in story["chorusRoles"])
-                  + '<span class="legend-t1">= alle zusammen</span>')
+                  + f'<span class="legend-t1">{CHORUS_LEGEND[1]}</span>')
     else:
         legend = "".join(_role(roles, k) for k in roles)
     pages = []
