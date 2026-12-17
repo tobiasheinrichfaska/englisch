@@ -212,6 +212,8 @@ function Aufgabe({
               <button
                 key={z}
                 type="button"
+                // The strike-through is only seen: a screen reader hears the ruled-out amount by its name (as WortRunde).
+                aria-label={falsch.includes(z) ? `${betragAnzeige(z)}, falsch` : undefined}
                 disabled={richtig || falsch.includes(z)}
                 style={{
                   ...knopf,

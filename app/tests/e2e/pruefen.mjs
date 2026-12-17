@@ -1875,6 +1875,9 @@ async function uebungen(engine, pruefe) {
       await tippe(zahlWahl.nth(i));
       if (await page.getByText(/^Richtig! 🎉/).isVisible()) break;
       falscheGedrueckt += 1;
+      // The strike-through is only seen; a screen reader must hear that this amount was ruled out (as „Bild N, falsch“).
+      const nameZ = await zahlWahl.nth(i).evaluate((b) => `${b.getAttribute('aria-label')}|${b.textContent}`);
+      pruefe(`Zahlen und Preise: falsche Zahl ${i + 1} heißt „<Betrag>, falsch“`, /^(.+), falsch\|\1$/.test(nameZ), nameZ);
       const aktivZ = await page.evaluate(() => {
         const a = document.activeElement;
         return a instanceof HTMLButtonElement && !a.disabled && !!a.closest('[role="group"][aria-label="Zahlen zur Wahl"]') ? 'in der Gruppe' : `${a?.tagName}`;

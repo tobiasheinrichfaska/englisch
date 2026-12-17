@@ -130,3 +130,34 @@ describe('MuenzRunde: the „Level“ button on the first amount', () => {
     expect(html).toContain('Los ▶');
   });
 });
+
+describe('MuenzRunde: a wrong number (Level „zahl“)', () => {
+  beforeEach(() => {
+    zustand.werte = new Map();
+    vi.stubGlobal('window', {});
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('is named „<amount>, falsch“ for a screen reader, the others keep the bare amount (R85-U1)', async () => {
+    const r = await runde('zahl');
+    r.zeichnen();
+    r.tippe((p) => text(p.children).includes('Los'));
+    const zahl = (p: Record<string, unknown>) => typeof p.onClick === 'function' && /^[£\d]/.test(text(p.children));
+    // The right number may be the first one: then start the round again (same seed, same amount) and take the next.
+    let falsch: Record<string, unknown> | undefined;
+    for (let nr = 0; nr < 3 && !falsch; nr += 1) {
+      const ziel = text(zustand.props.filter(zahl)[nr]?.children);
+      if (!r.tippe((p) => zahl(p) && text(p.children) === ziel).includes('Richtig!')) {
+        falsch = zustand.props.find((p) => zahl(p) && text(p.children) === ziel);
+      } else {
+        zustand.werte = new Map();
+        r.zeichnen();
+        r.tippe((p) => text(p.children).includes('Los'));
+      }
+    }
+    expect(falsch, 'a wrong number was tapped').toBeDefined();
+    expect(falsch?.disabled).toBe(true);
+    expect(falsch?.['aria-label']).toBe(`${text(falsch?.children)}, falsch`);
+    for (const p of zustand.props.filter((q) => zahl(q) && !q.disabled)) expect(p['aria-label']).toBeUndefined();
+  });
+});
