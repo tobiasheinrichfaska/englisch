@@ -2232,6 +2232,36 @@ async function verbindung(engine, pruefe) {
   }
   // Headless there is no camera: the page says so and takes the answer as text (the camera path: MT-30–33).
   await gastgeber.getByRole('img', { name: 'Einladung' }).waitFor({ timeout: 10000 });
+  // R85-T1: the invitation is made anew without a press (back online, or after a sleep of 30 s and more): the sound
+  // button keeps its focus, and a focus on the code text goes to the invitation's column, not to the top of the page.
+  {
+    const fokusNach = async (fokussieren) => {
+      const vorher = await gastgeber.getByTestId('einladung-link').inputValue();
+      await fokussieren();
+      await gastgeber.waitForTimeout(1100); // past the focus rescue's second: no press of ours is in play
+      await gastgeber.evaluate(() => window.dispatchEvent(new Event('online')));
+      await gastgeber.waitForFunction((alt) => {
+        const feld = document.querySelector('[data-testid="einladung-link"]');
+        return feld instanceof HTMLTextAreaElement && feld.value !== '' && feld.value !== alt;
+      }, vorher, { timeout: 10000 });
+      await gastgeber.waitForTimeout(300);
+      return gastgeber.evaluate(() => {
+        const e = document.activeElement;
+        return { tag: e?.tagName ?? '', name: (e?.getAttribute('aria-label') ?? e?.textContent ?? '').trim().slice(0, 40) };
+      });
+    };
+    const tonKnopf = gastgeber.getByRole('button', { name: '🔊 Einladung als Ton senden' });
+    const aufTon = await fokusNach(() => tonKnopf.focus());
+    pruefe('Neue Einladung ohne Tippen (wieder online): der Fokus bleibt auf „🔊 Einladung als Ton senden“',
+      aufTon.tag === 'BUTTON' && aufTon.name === '🔊 Einladung als Ton senden', JSON.stringify(aufTon));
+    const aufText = await fokusNach(async () => {
+      await gastgeber.getByRole('group', { name: 'Einladung' }).getByText('Code als Text').click();
+      await gastgeber.getByTestId('einladung-link').focus();
+    });
+    pruefe('Neue Einladung ohne Tippen: ein Fokus auf dem Code als Text geht in die Einladung, nicht an den Seitenanfang',
+      aufText.tag !== 'BODY' && aufText.name === 'Einladung', JSON.stringify(aufText));
+    await gastgeber.getByRole('img', { name: 'Einladung' }).waitFor({ timeout: 10000 });
+  }
   const link = await gastgeber.getByTestId('einladung-link').inputValue();
   pruefe('Einladung: kompakter Code', link.length < 200, `${link.length} Zeichen`);
   await gastgeber.locator('details').evaluateAll((els) => els.forEach((e) => (e.open = true)));
@@ -2251,9 +2281,16 @@ async function verbindung(engine, pruefe) {
   const antwort = await ipad.getByTestId('antwort-text').inputValue();
   pruefe('Antwort: kompakter Code', antwort.length < 130, `${antwort.length} Zeichen`);
   await gastgeber.getByTestId('antwort-eingabe').fill(antwort);
-  await gastgeber.getByRole('button', { name: 'Verbinden' }).click();
+  // As the camera reads it (no press, the focus stays where it was): the teacher's focus rests on the sound button.
+  await gastgeber.getByRole('button', { name: '🔊 Einladung als Ton senden' }).focus();
+  await gastgeber.getByRole('button', { name: 'Verbinden' }).dispatchEvent('click');
   try {
     await gastgeber.getByText(/Verbunden mit iPad 1 ✓/).waitFor({ timeout: 20000 });
+    await gastgeber.getByRole('img', { name: 'Einladung' }).waitFor({ timeout: 10000 });
+    await gastgeber.waitForTimeout(300);
+    const nachAntwort = await gastgeber.evaluate(() => `${document.activeElement?.tagName}|${(document.activeElement?.textContent ?? '').trim().slice(0, 40)}`);
+    pruefe('Antwort ohne Tippen angenommen (wie von der Kamera): der Fokus bleibt auf „🔊 Einladung als Ton senden“, nicht auf der Seite',
+      nachAntwort === 'BUTTON|🔊 Einladung als Ton senden', nachAntwort);
     await ipad.getByText(/Verbunden mit Lehrergerät ✓/).waitFor({ timeout: 20000 });
     await ipad.getByText('Dieses Gerät heißt jetzt „iPad 1“.').waitFor({ timeout: 5000 });
     // Joining uses the invitation up (the #fragment goes) but must keep the page entry's state, else a reload
