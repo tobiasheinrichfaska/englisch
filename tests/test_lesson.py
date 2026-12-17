@@ -464,3 +464,12 @@ def test_a_blank_vocab_word_is_reported():
     lesson = minimal_lesson()
     lesson["vocab"][0]["de"] = "  "
     assert "vocab 1: needs 'emoji', 'en' and 'de'" in validate_lesson(lesson)
+
+
+@pytest.mark.parametrize("blank", ["", "   "])
+@pytest.mark.parametrize("key", ["abcTitle", "abcSubtitle"])
+def test_a_given_abc_heading_must_not_be_blank(key, blank):
+    """The renderer only falls back when the key is absent: a blank value printed `<h1></h1>`."""
+    lesson = minimal_lesson()
+    lesson[key] = blank
+    assert f"'{key}' is a non-empty text" in validate_lesson(lesson)

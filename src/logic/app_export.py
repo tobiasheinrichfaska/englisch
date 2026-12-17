@@ -1073,6 +1073,8 @@ def _validate_uebung(uebung: dict, docs_by_id: dict[str, dict], vocab: dict[str,
         return errors
     if not _text(uebung.get("name")) and not (len(liste) == 1 and liste[0].get("art", "lesen") == "lesen"):
         return [f"app exercise '{name}': needs 'name'"]
+    if "name" in uebung and not _text(uebung["name"]):  # optional for one reading level, but never blank
+        return [f"app exercise '{name}': 'name' is a non-empty text"]
     for nr, stufe in enumerate(liste, 1):
         wo = f"app exercise '{name}'" + (f", level {nr}" if len(liste) > 1 else "")
         # Stories and conversations are named by their title.
@@ -1082,6 +1084,8 @@ def _validate_uebung(uebung: dict, docs_by_id: dict[str, dict], vocab: dict[str,
             errors.append(f"{wo}: 'name' is a non-empty text")
         if isinstance(stufe.get("name"), str) and not re.fullmatch(r"[^{}]*(\{[^{}]+\}[^{}]*)*", stufe["name"]):
             errors.append(f"{wo}: 'name' marks English parts with {{braces}}, each pair closed and not nested")
+        elif _text(stufe.get("name")) and not _text(name_teile(stufe["name"])[0]):
+            errors.append(f"{wo}: 'name' is a non-empty text")  # "{ }" leaves a blank label once the braces go
         errors += _validate_stufe(stufe, wo, docs_by_id, vocab, inhalte, geschichten)
     return list(dict.fromkeys(errors))  # levels sharing a file would repeat its faults
 
