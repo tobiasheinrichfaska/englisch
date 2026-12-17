@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FRIST_MS, ersteFreie, fokusEntscheid, naechsteFreie, neuFreigegeben, type FokusLage } from '../../../src/logic/fokus/rettung';
+import { FRIST_MS, ersteFreie, fokusEntscheid, haltOhneDruck, naechsteFreie, neuFreigegeben, ohneDruckRetten, zielOhneDruck, type FokusLage } from '../../../src/logic/fokus/rettung';
 
 const lage = (teil: Partial<FokusLage>): FokusLage => ({
   vergangenMs: 40,
@@ -87,5 +87,43 @@ describe('ersteFreie', () => {
   it('is undefined when no target is usable or there is none: the area takes the focus', () => {
     expect(ersteFreie([false, false])).toBeUndefined();
     expect(ersteFreie([])).toBeUndefined();
+  });
+});
+
+describe('haltOhneDruck (R86-T1..T3: a focus lost without a press)', () => {
+  it('takes the nearest area, labelled group or page that is still there', () => {
+    expect(haltOhneDruck([{ art: undefined, da: false }, { art: 'gruppe', da: true }, { art: 'seite', da: true }])).toBe(1);
+    expect(haltOhneDruck([{ art: 'gruppe', da: false }, { art: undefined, da: true }, { art: 'seite', da: true }])).toBe(2);
+    expect(haltOhneDruck([{ art: 'bereich', da: true }, { art: 'seite', da: true }])).toBe(0);
+  });
+
+  it('leaves a swapped page alone: when the page itself went, nothing outside it takes the focus', () => {
+    expect(haltOhneDruck([{ art: 'gruppe', da: false }, { art: 'seite', da: false }, { art: 'bereich', da: true }])).toBeUndefined();
+    expect(haltOhneDruck([{ art: undefined, da: true }])).toBeUndefined();
+    expect(haltOhneDruck([])).toBeUndefined();
+  });
+});
+
+describe('ohneDruckRetten', () => {
+  const lage = { druckLaeuft: false, eigen: false, weg: true, aufSeite: true, aufIhm: false };
+  it('moves a focus that fell to the page because its control went or was disabled', () => {
+    expect(ohneDruckRetten(lage)).toBe(true);
+    expect(ohneDruckRetten({ ...lage, aufSeite: false, aufIhm: true })).toBe(true);
+  });
+
+  it('leaves it to the rescue of a press, to a region that handles it, and to a person who moved it away', () => {
+    expect(ohneDruckRetten({ ...lage, druckLaeuft: true })).toBe(false);
+    expect(ohneDruckRetten({ ...lage, eigen: true })).toBe(false);
+    expect(ohneDruckRetten({ ...lage, weg: false })).toBe(false);
+    expect(ohneDruckRetten({ ...lage, aufSeite: false })).toBe(false);
+  });
+});
+
+describe('zielOhneDruck', () => {
+  it('gives the focus back to the control when it is usable again, else to the nearest region', () => {
+    const kette = [{ art: 'gruppe' as const, da: true }];
+    expect(zielOhneDruck(true, kette)).toBe('selbst');
+    expect(zielOhneDruck(false, kette)).toBe(0);
+    expect(zielOhneDruck(false, [{ art: 'seite' as const, da: false }])).toBeUndefined();
   });
 });

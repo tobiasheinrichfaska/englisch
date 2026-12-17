@@ -541,6 +541,12 @@
     Danach: Auf beiden Geräten bleibt der Fokus auf dem gedrückten Knopf (er heißt jetzt „… gewählt ✓“); „Weiter ▶“ ist freigeschaltet und mit Tab erreichbar. Der Fokus fällt nicht an den Seitenanfang und liegt auf dem Lehrergerät nie auf „später“ der Steuerung (eine weitere Eingabe dort würde die Kinder umsortieren).
 14. In einer gemeinsamen Runde auf dem Lehrergerät (Tastatur, kurzes Fenster oder iPad quer) mit **Tab** durch die ganze Seite gehen, bis wieder der Seitenanfang kommt.
     Danach: Jedes Steuerelement, das den Fokus bekommt, liegt über der unteren Leiste mit „Weiter ▶“ (die Seite rollt nach, nichts verschwindet dahinter). Das Halten von Eingabe auf einem Knopf blättert nur einen Schritt (siehe MT-82 in `08_netz.md`).
+15. Fokus ohne eigenes Tippen (externe Tastatur, dann mit VoiceOver wiederholen):
+    - Auf dem Lehrergerät („Einladen“) den Fokus auf **„Ping senden“** eines iPads legen. Dann an diesem iPad kurz das WLAN aus- und wieder einschalten.
+    - Auf einem iPad unter „Beitreten“ **„🎤 Mit dem Mikrofon hören“** wählen und den Fokus auf **„Abbrechen – lieber mit der Kamera“** legen. Dann das Lehrergerät den Ton senden lassen.
+    - Auf einem iPad mit „Wieder in die Stunde?“ den Fokus auf **„Code scannen“** legen und WLAN aus- und wieder einschalten.
+
+    Danach: Der Fokus bleibt jeweils in der Nähe: in der Karte des iPads („Verbindung: iPad …“), in „Beitreten“ bzw. auf der Seite „Wieder in die Stunde?“. Er springt nicht an den Seitenanfang (nicht auf „← Zurück zum Rad“), und die nächste Tab-Taste geht von dort weiter. **Nicht offensichtlich:** In allen drei Fällen verschwindet der Knopf mit dem Fokus (oder wird gesperrt), ohne dass jemand getippt hat.
 
 ## MT-MZ: Münze ziehen blättert nicht um (Zahlen und Preise)
 

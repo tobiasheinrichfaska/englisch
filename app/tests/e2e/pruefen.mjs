@@ -2747,12 +2747,21 @@ async function wiederverbinden(gastgeber, ipad1, ipad2, pruefe) {
   const wegVorher = await rueckweg(ipad1);
   pruefe('Verbunden heißt: das iPad hat seinen Rückweg (Platz vom Lehrergerät)', wegVorher !== null);
   const zahl1 = await ipad1.evaluate(() => window.__verbindungen.length);
+  // R86-T2: the teacher's focus rests on „Ping senden“ of iPad 1's card; the connection ends and comes back without a
+  // press (the button is disabled, the card's controls change): the focus must not fall to the top of the page.
+  const ping1 = gastgeber.getByRole('group', { name: 'Verbindung: iPad 1' }).getByRole('button', { name: 'Ping senden' });
+  await ping1.focus();
+  await gastgeber.waitForTimeout(1100); // past the focus rescue's second: no press of ours is in play
   await ipad1.evaluate(() => {
     for (const pc of window.__verbindungen) pc.close();
     document.dispatchEvent(new Event('visibilitychange'));
   });
   const zurueck1 = await neuVerbunden(ipad1, zahl1);
   const gemeldet1 = zurueck1 && (await gastgeber.getByText(/Verbunden mit iPad 1 ✓/).waitFor({ timeout: 10000 }).then(() => true, () => false));
+  await gastgeber.waitForTimeout(400);
+  const kartenFokus = await fokusOrt(gastgeber);
+  pruefe('Verbindung weg und von selbst zurück: der Fokus des Lehrergeräts bleibt bei iPad 1 (Karte oder „Ping senden“), nicht auf der Seite',
+    kartenFokus === 'DIV|Verbindung: iPad 1' || kartenFokus === 'BUTTON|Ping senden', kartenFokus);
   pruefe('Verbindung weg: iPad 1 ist von selbst zurück, ohne Code',
     gemeldet1
     && (await ipad1.getByText('Dieses Gerät heißt jetzt „iPad 1“.').waitFor({ timeout: 5000 }).then(() => true, () => false))
@@ -2946,6 +2955,21 @@ async function wiederverbinden(gastgeber, ipad1, ipad2, pruefe) {
   const schritte = await ipad2.getByRole('button', { name: 'Code scannen' }).waitFor({ timeout: 15000 }).then(() => true, () => false);
   pruefe('… iPad 2: „Wieder in die Stunde?“ mit „Code scannen“ und dem Hinweis auf „iPad 2 wieder aufnehmen“',
     schritte && (await ipad2.getByText('„iPad 2 wieder aufnehmen“', { exact: false }).count()) > 0);
+  if (schritte) {
+    // R86-T3: back online, the iPad tries its way back by itself: its buttons go while it tries and come back when the
+    // try fails. A focus on „Code scannen“ must stay on the page's content, not fall to the top.
+    await ipad2.getByRole('button', { name: 'Code scannen' }).focus();
+    await ipad2.waitForTimeout(2500); // an event starts a try at most every 2 s, and the rescue of a press is over
+    await ipad2.evaluate(() => window.dispatchEvent(new Event('online')));
+    const versuchtWieder = await ipad2.getByText('Verbinde wieder mit dem Lehrergerät …').waitFor({ timeout: 5000 }).then(() => true, () => false);
+    await ipad2.waitForTimeout(300);
+    const waehrend = await fokusOrt(ipad2);
+    await ipad2.getByRole('button', { name: 'Code scannen' }).waitFor({ timeout: 30000 }).catch(() => {});
+    await ipad2.waitForTimeout(300);
+    const danach = await fokusOrt(ipad2);
+    pruefe('„Wieder in die Stunde?“: ein Versuch von selbst (wieder online) – der Fokus fällt weder währenddessen noch danach an den Seitenanfang',
+      versuchtWieder && !waehrend.startsWith('BODY|') && !danach.startsWith('BODY|'), `versucht: ${versuchtWieder}, währenddessen: ${waehrend}, danach: ${danach}`);
+  }
   // Its connection ended without a reload (its entry is kept as ended): „Code scannen“ still opens the camera at
   // once, not the „Wieder beitreten“ panel of the join page. A runner without a camera device (Windows) refuses it
   // at once: then the camera's own error stands there instead of the hint — the camera was tried either way.
@@ -2999,6 +3023,12 @@ async function wiederverbinden(gastgeber, ipad1, ipad2, pruefe) {
     (await geraetVon('Mia')) === 'ipad-1' && (await geraetVon('Tom')) === 'ipad-2' && (await gastgeber.getByText(/iPad 3/).count()) === 0);
   for (const seite of [gastgeber, ipad1, ipad2]) seite.off('dialog', zustimmen);
 }
+
+/** Where the focus is: tag and name (aria-label, else text), e.g. „DIV|Verbindung: iPad 1“ or „BODY|…“. */
+const fokusOrt = (seite) => seite.evaluate(() => {
+  const e = document.activeElement;
+  return `${e?.tagName ?? ''}|${(e?.getAttribute('aria-label') ?? e?.textContent ?? '').trim().slice(0, 40)}`;
+});
 
 /** Whether the line „Jetzt liest: Mia“ at the bottom of a shared round is inside the screen, without scrolling. */
 const werDranImBild = (seite) =>
@@ -3495,6 +3525,9 @@ async function tonBeitritt(engine, pruefe) {
   await ipad.mouse.click(nabe.x + nabe.width / 2, nabe.y + nabe.height / 2);
   await ipad.getByRole('button', { name: 'Beitreten (iPad)' }).click();
   await ipad.getByRole('button', { name: '🎤 Mit dem Mikrofon hören' }).click({ timeout: 10000 });
+  // R86-T1: the iPad's focus rests on „Abbrechen – lieber mit der Kamera“ while it listens; once the invitation is heard
+  // the page goes on by itself (no press) and that button goes: the focus must stay in „Beitreten“.
+  await ipad.getByRole('button', { name: 'Abbrechen – lieber mit der Kamera' }).focus();
   const beginn = Date.now();
   const gehoert = await ipad.getByRole('img', { name: 'Antwort' }).waitFor({ timeout: 30000 }).then(() => true, () => false);
   // On failure say what the page showed (nothing heard, noise only, some parts, an error) and what the
@@ -3502,6 +3535,12 @@ async function tonBeitritt(engine, pruefe) {
   const gezeigt = gehoert ? '' : ` – ${(await ipad.locator('[role=status], [role=alert]').allTextContents()).join(' | ').slice(0, 300)}`
     + ` – Mikrofon-Spuren: ${await ipad.evaluate(() => window.__mikrofon?.getTracks().map((t) => t.readyState).join(',') ?? 'keine')}`;
   pruefe('Ton: das iPad hört die Einladung vom Lehrergerät und zeigt seine Antwort', gehoert, `${Math.round((Date.now() - beginn) / 100) / 10} s${gezeigt}`);
+  if (gehoert) {
+    await ipad.waitForTimeout(300);
+    const hoerFokus = await fokusOrt(ipad);
+    pruefe('Ton gehört: der Fokus des iPads bleibt in „Beitreten“ (nicht am Seitenanfang), obwohl „Abbrechen“ wegging',
+      hoerFokus === 'DIV|Beitreten' || (!hoerFokus.startsWith('BODY|') && !hoerFokus.startsWith('HTML|') && !hoerFokus.startsWith('MAIN|')), hoerFokus);
+  }
   if (gehoert) {
     await gastgeber.getByTestId('antwort-eingabe').fill(await ipad.getByTestId('antwort-text').inputValue());
     await gastgeber.getByRole('button', { name: 'Verbinden' }).click();

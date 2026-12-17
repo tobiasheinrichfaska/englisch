@@ -25,7 +25,6 @@ import { FARBE, hauptknopf, klein, knopf, ZIEL } from '../uebungen/stil';
 import { abstandErreicht } from '../../logic/meldungen/meldungen';
 import { hoerbar } from '../../logic/meldungen/wiederholung';
 import { ohneTastenwiederholung, useSchrittSperre } from '../uebungen/entprellen';
-import { bereichFokussieren } from '../fokusRettung';
 
 /** The line of a „details“ opener: a 44 px tap target (24 px line + 2 × 10 px). */
 const summe = (extra: CSSProperties): CSSProperties => ({ cursor: 'pointer', lineHeight: '24px', padding: '10px 0', ...extra });
@@ -89,16 +88,6 @@ export function Textfeld({ wert, testid, name }: { wert: string; testid: string;
   );
 }
 
-/**
- * The invitation goes (used up, or made anew after a sleep): the code text and „Kopieren“ go with it. An answer read by
- * the camera is no press, so the focus rescue does not act and a focus there would fall to the top of the page: the
- * invitation's column takes it instead (an Enter there does nothing). The sound button stays, and its focus with it.
- */
-function fokusAusEinladung(spalte: HTMLElement | null, tonKnopf: HTMLElement | null) {
-  const aktiv = document.activeElement;
-  if (spalte && aktiv instanceof HTMLElement && aktiv !== tonKnopf && spalte.contains(aktiv)) bereichFokussieren(spalte);
-}
-
 /** The camera picture; every code it sees goes to `onText` until the parent closes it. */
 function KameraScan({
   onText,
@@ -150,7 +139,9 @@ function KameraScan({
 function Verbindung({ v, onEntfernen, wiederLink }: { v: Verbunden; onEntfernen?: (() => void) | undefined; wiederLink?: string | undefined }) {
   const { ping } = useStunde();
   return (
-    <div onKeyDownCapture={ohneTastenwiederholung} style={{ display: 'flex', flexDirection: 'column', gap: 8, border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 12 }}>
+    // A labelled group: when the connection ends or comes back without a press, its controls change and a focus on
+    // one that went stays in this card (fokusRettung.ts).
+    <div role="group" aria-label={`Verbindung: ${v.name}`} onKeyDownCapture={ohneTastenwiederholung} style={{ display: 'flex', flexDirection: 'column', gap: 8, border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 12 }}>
       {/* The card arrives with its first text: Ansage shows it only once the region is in the page. */}
       <Ansage style={{ margin: 0, fontSize: 22, color: v.getrennt ? FARBE.fehler : FARBE.gruen, fontWeight: 700 }}>
         {v.getrennt ? `Verbindung zu ${v.name} beendet` : `Verbunden mit ${v.name} ✓ (${v.weg})`}
@@ -239,13 +230,9 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
   /** The page was left: an invitation still being made is closed again, none is started. */
   const weg = useRef(false);
   const [einladungFehlt, setEinladungFehlt] = useState(false);
-  // The column of the invitation and its sound button, which stays while a used-up invitation is replaced.
-  const spalte = useRef<HTMLDivElement>(null);
-  const tonKnopf = useRef<HTMLButtonElement>(null);
   /** `hinweisBehalten`: after a failed answer the reason stays next to the fresh invitation. */
   const neueEinladung = async (hinweisBehalten = false) => {
     if (weg.current) return;
-    fokusAusEinladung(spalte.current, tonKnopf.current);
     setEinladung(undefined);
     setEinladungFehlt(false);
     if (!hinweisBehalten) setHinweis(undefined);
@@ -355,7 +342,6 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
       return true;
     }
     aktuell.current = undefined;
-    fokusAusEinladung(spalte.current, tonKnopf.current);
     setEinladung(undefined); // used up: neither shown nor played any more
     setVerbindet(true);
     setHinweis(undefined);
@@ -400,7 +386,9 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
       <Ansage style={{ margin: 0, fontSize: 18 }}>{kamera === 'startet' ? 'Kamera wird gestartet – bitte erlauben …' : null}</Ansage>
       <Ansage style={{ margin: 0, fontSize: 18 }}>{verbindet ? 'Verbinde …' : null}</Ansage>
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'flex-start' }}>
-        <div ref={spalte} role="group" aria-label="Einladung" style={{ flex: '1 1 300px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+        {/* A labelled group: a focus on the code text or „Kopieren“ goes here when the invitation is replaced without a
+            press (fokusRettung.ts), and the sound button below stays, so its focus stays. */}
+        <div role="group" aria-label="Einladung" style={{ flex: '1 1 300px', display: 'flex', flexDirection: 'column', gap: 8 }}>
           {einladung ? (
             <>
               <QrAnzeige text={einladung.link} beschriftung="Einladung" breite={420} />
@@ -421,7 +409,7 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
               its focus is kept; the sound plays the next invitation as soon as there is one. */}
           {kamera !== 'startet' && (
             <>
-              <button ref={tonKnopf} type="button" style={{ ...knopf, alignSelf: 'flex-start' }} onClick={tonSchalten}>
+              <button type="button" style={{ ...knopf, alignSelf: 'flex-start' }} onClick={tonSchalten}>
                 {tonAn ? '🔇 Ton aus' : '🔊 Einladung als Ton senden'}
               </button>
               <Ansage style={{ margin: 0, fontSize: 16, color: FARBE.leise }}>
@@ -967,7 +955,13 @@ export function NetzSeite({
           </div>
         )}
         {rolle === 'gastgeber' && <Gastgeber daten={daten} onBeendet={() => setRolle('wahl')} onGestartet={onGestartet} />}
-        {rolle === 'beitreten' && <Beitreten eingeladen={eingeladen} scannen={scannen} />}
+        {/* A labelled group: when a step of joining follows by itself (the invitation heard, the answer taken), a focus on
+            a control that went stays here, not at the top of the page (fokusRettung.ts). */}
+        {rolle === 'beitreten' && (
+          <div role="group" aria-label="Beitreten" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+            <Beitreten eingeladen={eingeladen} scannen={scannen} />
+          </div>
+        )}
       </div>
     </main>
   );
