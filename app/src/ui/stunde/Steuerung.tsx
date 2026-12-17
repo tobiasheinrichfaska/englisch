@@ -28,7 +28,8 @@ export function Steuerung({ stand, u }: { stand: Stand; u: LaufendeUebung }) {
     anfragen({ typ: 'reihe', aufgabe: u.aufgabe, reihe: neu });
   };
   const naechste = Array.from({ length: Math.max(0, Math.min(NAECHSTE_KARTEN, u.karten - u.karte - 1)) }, (_, i) => u.karte + 1 + i);
-  if (reihe.length === 0 && naechste.length === 0) return null;
+  // The order list needs two children to reorder; with nothing to show the box would be an empty region.
+  if (reihe.length <= 1 && naechste.length === 0) return null;
   return (
     <section aria-label="Reihenfolge und nächste Karten" style={{ display: 'flex', gap: 18, flexWrap: 'wrap', border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 12 }}>
       {reihe.length > 1 && (
