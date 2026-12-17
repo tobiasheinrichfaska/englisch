@@ -343,7 +343,8 @@ def rechenaufgaben(stufe: dict) -> list[tuple[int, int]]:
     plus/mal result between `min` and `max` (at most 1000, the number words end there); `uebergang`
     true / false keeps only tasks whose last digits at the scale of `schritt` cross the next ten / do not
     (schritt 1: the ones cross ten; schritt 10: the tens cross the hundred); `auswahl` keeps that many, evenly spread
-    — the same every build, the MP3 list depends on it."""
+    — the same every build, the MP3 list depends on it. The real levels set `auswahl` only where they have more
+    than 100 tasks; a smaller level takes them all, so none can go missing (tested)."""
     mal = stufe["rechenart"] in ("mal", "geteilt")
     a_von, a_bis = stufe["a"]
     bs = stufe["reihen"] if "reihen" in stufe else range(stufe["b"][0], stufe["b"][1] + 1)

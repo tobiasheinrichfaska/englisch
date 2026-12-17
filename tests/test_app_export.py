@@ -308,6 +308,26 @@ def test_the_choice_covers_every_result():
     assert {a for a, _ in zehn} == {b for _, b in zehn} == set(range(11))
 
 
+def test_the_whole_times_table_has_every_task():
+    """R83-D1: with `auswahl` 40 the whole times table never asked 5 · 7, 6 · 7, 7 · 8, 6 · 10, 9 · 10 (35, 42,
+    56, 60, 90) — every tweak of the balance dropped something else. It takes all 100 tasks now."""
+    level = {id_: next(lv for lv in uebung_mit(id_)["level"] if lv["name"] == "Das ganze Einmaleins")
+             for id_ in ("einmaleins", "geteilt")}
+    alle = [(a, b) for a in range(1, 11) for b in range(1, 11)]
+    assert {rechnung(k) for k in level["einmaleins"]["karten"]} == {f"{a} · {b} = {a * b}" for a, b in alle}
+    assert {rechnung(k) for k in level["geteilt"]["karten"]} == {f"{a * b} : {b} = {a}" for a, b in alle}
+
+
+def test_only_big_levels_choose():
+    """A level whose tasks are 100 or fewer takes them all (complete by construction; a round still draws its
+    `anzahl` from them): `auswahl` is for the big levels only, where a balanced choice is needed."""
+    for key, stufen in INHALTE["level"].items():
+        rechenart = "mal" if key.startswith("mal") else "plus"
+        for stufe in stufen:
+            alle = rechenaufgaben({k: v for k, v in stufe.items() if k != "auswahl"} | {"rechenart": rechenart})
+            assert ("auswahl" in stufe) == (len(alle) > 100), stufe["name"]
+
+
 def test_crossing_at_the_scale_of_the_step():
     """`uebergang` with schritt 10: do the tens cross the hundred (110 + 90 = 200 yes, 110 + 10 = 120 no)?"""
     stufe = {"rechenart": "plus", "a": [110, 110], "b": [10, 90], "schritt": 10}
@@ -355,7 +375,8 @@ def test_real_arithmetic_levels_get_harder_and_stay_whole():
         levels = uebung_mit(id_)["level"]
         groesste = []
         for level in levels:
-            assert 10 <= len(level["karten"]) <= 40 and level["anzahl"] == 10
+            # 100 at most: a level of 100 tasks or fewer takes them all (R83-D1), a bigger one chooses 30 or 40.
+            assert 10 <= len(level["karten"]) <= 100 and level["anzahl"] == 10
             zahlen = []
             for k in level["karten"]:
                 tokens = k["zeilen"][0]["tokens"]
