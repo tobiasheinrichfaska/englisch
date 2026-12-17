@@ -65,3 +65,59 @@ export function ersteFreie(frei: readonly boolean[]): number | undefined {
   const i = frei.indexOf(true);
   return i < 0 ? undefined : i;
 }
+
+/**
+ * Kind of an ancestor of the focused control, for a focus lost without a press: 'bereich' (an area that takes the
+ * focus, data-fokus-bereich), 'gruppe' (a labelled group or region: an invitation, a connection card), 'seite' (the
+ * page itself: <main> or a dialog), or undefined (any other element).
+ */
+export type Halt = 'bereich' | 'gruppe' | 'seite' | undefined;
+
+export interface HaltLage {
+  readonly art: Halt;
+  /** Still in the page and shown. */
+  readonly da: boolean;
+}
+
+/**
+ * The focused control went away (or was disabled) without a press of this person — an answer read by the camera, a
+ * connection that ended, a retry by itself — and the focus fell to the page. `kette` is its ancestors from the
+ * nearest outwards, as they were when it took the focus. The nearest one of them that is an area, a labelled group
+ * or the page and is still there takes the focus. The page is the last: when it went too, the whole page was
+ * swapped, and the new page decides (undefined).
+ */
+export function haltOhneDruck(kette: readonly HaltLage[]): number | undefined {
+  for (let i = 0; i < kette.length; i++) {
+    const k = kette[i];
+    if (!k?.art) continue;
+    if (k.da) return i;
+    if (k.art === 'seite') return undefined;
+  }
+  return undefined;
+}
+
+export interface OhneDruckLage {
+  /** A press of this person is being looked after (the rescue above): it decides. */
+  readonly druckLaeuft: boolean;
+  /** The control sits in a region that puts the focus back itself (the lesson's bottom bar). */
+  readonly eigen: boolean;
+  /** The control left the page or was disabled (now, or when it lost the focus). */
+  readonly weg: boolean;
+  /** The focus sits on the page itself (nothing focused). */
+  readonly aufSeite: boolean;
+  /** The focus still sits on the control (WebKit keeps it on a disabled button). */
+  readonly aufIhm: boolean;
+}
+
+/** Whether a focus lost without a press is moved to the nearest stable region (`haltOhneDruck`). */
+export function ohneDruckRetten(l: OhneDruckLage): boolean {
+  return !l.druckLaeuft && !l.eigen && l.weg && (l.aufSeite || l.aufIhm);
+}
+
+/**
+ * Where a focus lost without a press goes: back to the control itself when it is usable again by now (a connection
+ * that ended and came back re-enables „Ping senden“), else the nearest stable region (`haltOhneDruck`), else nowhere.
+ */
+export function zielOhneDruck(wiederDa: boolean, kette: readonly HaltLage[]): 'selbst' | number | undefined {
+  return wiederDa ? 'selbst' : haltOhneDruck(kette);
+}

@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ersteFreie, fokusEntscheid, FRIST_MS, naechsteFreie, neuFreigegeben } from '../logic/fokus/rettung';
+import { ersteFreie, fokusEntscheid, FRIST_MS, naechsteFreie, neuFreigegeben, ohneDruckRetten, zielOhneDruck, type Halt } from '../logic/fokus/rettung';
 
 /** Attribute of an area of a page that takes the focus when a pressed button disappears (give it a label). */
 export const FOKUS_BEREICH = 'data-fokus-bereich';
@@ -151,6 +151,25 @@ function weiterZiel(b: Beobachtung): HTMLElement | undefined {
   return i === undefined ? undefined : treffer[i];
 }
 
+/** What a remembered ancestor is for a focus lost without a press (see `haltOhneDruck`). */
+function haltArt(e: HTMLElement): Halt {
+  if (e.hasAttribute(FOKUS_BEREICH)) return 'bereich';
+  if (e.tagName === 'MAIN' || e.getAttribute('role') === 'dialog') return 'seite';
+  const rolle = e.getAttribute('role');
+  const benannt = e.hasAttribute('aria-label') || e.hasAttribute('aria-labelledby');
+  if (benannt && (rolle === 'group' || rolle === 'region' || e.tagName === 'SECTION')) return 'gruppe';
+  return undefined;
+}
+
+/** The focused element and its ancestors as they were when it took the focus (it may be gone from the page later). */
+interface Gefokusst {
+  readonly element: HTMLElement;
+  readonly kette: readonly HTMLElement[];
+  readonly eigen: boolean;
+  /** It lost the focus while gone or disabled (it may be back and usable by the time the rescue looks). */
+  verloren: boolean;
+}
+
 /**
  * App-wide: when the button a person has just pressed (focused at the press) disappears or becomes disabled and
  * the focus falls to the page, it moves to the next enabled control after it in its group (before it only when it is gone), else to the nearest area
@@ -160,6 +179,65 @@ function weiterZiel(b: Beobachtung): HTMLElement | undefined {
 export function useFokusRettung() {
   useEffect(() => {
     let laufend: (() => void) | undefined;
+    // Without a press (an answer read by the camera, a connection that ended, a retry by itself) the focused control
+    // can go too, and the focus falls to the top of the page: it goes to the nearest region that is still there.
+    let zuletzt: Gefokusst | undefined;
+    let ohneDruckTimer: number | undefined;
+    const fokusGenommen = (e: FocusEvent) => {
+      const el = e.target;
+      if (!(el instanceof HTMLElement) || el === document.body) return;
+      const kette: HTMLElement[] = [];
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) kette.push(p);
+      zuletzt = { element: el, kette, eigen: el.closest(`[${FOKUS_EIGEN}]`) !== null, verloren: false };
+    };
+    const fokusAbgegeben = (e: FocusEvent) => {
+      const z = zuletzt;
+      if (!z || e.target !== z.element) return;
+      // Looked at once the change is done (a browser that blurs a removed element does so before removing it): gone
+      // or disabled, a loss to repair; still there and usable with nothing focused, the person moved the focus away
+      // (a tap on nothing). Another control that took the focus has replaced `zuletzt` already.
+      window.setTimeout(() => {
+        if (zuletzt !== z) return;
+        if (!sichtbar(z.element) || gesperrt(z.element)) z.verloren = true;
+        else if (document.activeElement !== z.element) zuletzt = undefined;
+      }, 0);
+    };
+    const ohneDruckPruefen = () => {
+      const z = zuletzt;
+      if (!z) return;
+      const aktiv = document.activeElement;
+      const retten = ohneDruckRetten({
+        druckLaeuft: laufend !== undefined,
+        eigen: z.eigen,
+        weg: z.verloren || !sichtbar(z.element) || gesperrt(z.element),
+        aufSeite: !aktiv || aktiv === document.body || aktiv === document.documentElement,
+        aufIhm: aktiv === z.element,
+      });
+      if (!retten) return;
+      const ziel = zielOhneDruck(
+        sichtbar(z.element) && !gesperrt(z.element),
+        z.kette.map((e) => ({ art: haltArt(e), da: sichtbar(e) })),
+      );
+      zuletzt = undefined;
+      if (ziel === 'selbst') z.element.focus({ preventScroll: true });
+      else if (ziel !== undefined) bereichFokussieren(z.kette[ziel] as HTMLElement);
+    };
+    const ohneDruckBeobachter = new MutationObserver(() => {
+      if (!zuletzt || laufend) return;
+      // Seen gone or disabled right after the change (a browser may drop the focus without a focusout).
+      if (!sichtbar(zuletzt.element) || gesperrt(zuletzt.element)) zuletzt.verloren = true;
+      window.clearTimeout(ohneDruckTimer);
+      // After the commit and the page's own focus effects.
+      ohneDruckTimer = window.setTimeout(ohneDruckPruefen, 60);
+    });
+    ohneDruckBeobachter.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['disabled', 'hidden'],
+    });
+    document.addEventListener('focusin', fokusGenommen);
+    document.addEventListener('focusout', fokusAbgegeben);
     const beachten = (e: MouseEvent | KeyboardEvent) => {
       // A control that acts on the key itself (and cancels the click, like the wheel's „Per QR aufnehmen“) gives no click.
       if (e instanceof KeyboardEvent && e.key !== 'Enter' && e.key !== ' ') return;
@@ -224,6 +302,10 @@ export function useFokusRettung() {
     return () => {
       document.removeEventListener('click', beachten, true);
       document.removeEventListener('keydown', beachten, true);
+      document.removeEventListener('focusin', fokusGenommen);
+      document.removeEventListener('focusout', fokusAbgegeben);
+      ohneDruckBeobachter.disconnect();
+      window.clearTimeout(ohneDruckTimer);
       laufend?.();
     };
   }, []);
