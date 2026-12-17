@@ -480,6 +480,8 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
    Danach: Wie in Schritt 7: Das iPad hört weiter oder zeigt die rote Meldung; bei der Meldung wieder **„🎤 Mit dem Mikrofon hören“** tippen.
 10. Auf dem Lehrergerät **„🔊 Einladung als Ton senden“** tippen.
     Danach: „Gehört: … von … Teilen“, dann der Antwort-Code. **Wichtig:** Zeigt das iPad „Das Mikrofon hört zu“, bleibt aber trotz Ton taub („Noch nichts gehört.“), ist das ein Fehler. Bitte notieren, was bei Siri und beim App-Wechsel passiert ist.
+11. Auf dem Lehrergerät mit externer Tastatur (oder VoiceOver) den Fokus auf **„🔇 Ton aus“** legen, ohne zu drücken. Dann den Antwort-Code aus Schritt 10 vor die Kamera des Lehrergeräts halten.
+    Danach: „Verbunden mit iPad … ✓“, ein neuer Code erscheint, das Zwitschern läuft weiter. Der Fokus liegt weiter auf **„🔇 Ton aus“** (Eingabe bzw. Doppeltippen schaltet den Ton aus). Er springt **nicht** an den Seitenanfang. **Nicht offensichtlich:** Mit jedem angenommenen iPad wird die Einladung ersetzt, ohne dass jemand tippt; der Knopf bleibt dabei stehen. Lag der Fokus im aufgeklappten „Code als Text“, geht er in die Einladung, nicht an den Seitenanfang.
 
 ## MT-74: Eine Aufgabe von „iPad aufnehmen“ aus starten
 
