@@ -64,6 +64,7 @@ describe('always-mounted live regions (Ansage)', () => {
     ['netz/NetzSeite.tsx', 'Kamera wird gestartet'],
     ['netz/NetzSeite.tsx', "'Verbinde …'"],
     ['netz/NetzSeite.tsx', 'Der Ton läuft in Schleife'],
+    ['netz/NetzSeite.tsx', 'Noch kein Ton: Er startet'],
     ['netz/NetzSeite.tsx', '!schonDabei && stunde.meldung'],
     ['netz/NetzSeite.tsx', 'Antwort wird vorbereitet'],
     ['netz/NetzSeite.tsx', "getrennt && wieder.verbindet ? 'Verbinde wieder"],
