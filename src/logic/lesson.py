@@ -119,6 +119,9 @@ def validate_lesson(lesson: dict) -> list[str]:
         if needed and not lesson.get(needed):
             errors.append(f"section '{section}' needs '{needed}'")
     errors += _missing_fields(lesson)
+    # Optional texts with a default in the renderer: when given, they must not print blank.
+    errors += [f"'{key}' is a non-empty text" for key in ("abcTitle", "abcSubtitle")
+               if key in lesson and not is_text(lesson[key])]
 
     # Entries without an English word are reported below; the checks that read it skip them.
     worded = [item for item in _vocab_items(lesson) if isinstance(item.get("en"), str) and item["en"]]

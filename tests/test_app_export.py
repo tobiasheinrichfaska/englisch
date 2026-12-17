@@ -1859,3 +1859,17 @@ def test_a_blank_menu_title_or_area_name_is_refused(blank):
     menu = menu_mit(lesen())
     menu["bereiche"][0]["name"] = blank
     assert "app area 'b': needs 'name' and 'uebungen'" in validate_menu(menu, DOCS)
+
+
+@pytest.mark.parametrize("blank", ["", "   "])
+def test_a_given_name_of_a_single_reading_exercise_must_not_be_blank(blank):
+    """The name may be left out (the story's title is used), but "   " shipped as the wheel label."""
+    assert validate_menu(menu_mit({**lesen(), "name": blank}), DOCS) == [
+        "app exercise 'zoo': 'name' is a non-empty text"]
+
+
+@pytest.mark.parametrize("name", ["{ }", "{ } ", "{  }{ }"])
+def test_a_level_name_of_only_braces_and_spaces_is_refused(name):
+    """'{ }' passed the text and brace checks; without its braces the label was ' '."""
+    menu = menu_mit({"id": "e", "name": "Mal", "level": [rechnen(name=name), rechnen(name="Zwei")]})
+    assert "app exercise 'e', level 1: 'name' is a non-empty text" in validate_menu(menu, DOCS)
