@@ -24,6 +24,7 @@ import { FARBE, hauptknopf, klein, knopf, ZIEL } from '../uebungen/stil';
 import { abstandErreicht } from '../../logic/meldungen/meldungen';
 import { hoerbar } from '../../logic/meldungen/wiederholung';
 import { ohneTastenwiederholung, useSchrittSperre } from '../uebungen/entprellen';
+import { bereichFokussieren } from '../fokusRettung';
 
 /** The line of a „details“ opener: a 44 px tap target (24 px line + 2 × 10 px). */
 const summe = (extra: CSSProperties): CSSProperties => ({ cursor: 'pointer', lineHeight: '24px', padding: '10px 0', ...extra });
@@ -85,6 +86,16 @@ export function Textfeld({ wert, testid, name }: { wert: string; testid: string;
       <StatusZeile text={rueckmeldung === '' ? '' : hoerbar(rueckmeldung, rueckmeldungNr)} />
     </details>
   );
+}
+
+/**
+ * The invitation goes (used up, or made anew after a sleep): the code text and „Kopieren“ go with it. An answer read by
+ * the camera is no press, so the focus rescue does not act and a focus there would fall to the top of the page: the
+ * invitation's column takes it instead (an Enter there does nothing). The sound button stays, and its focus with it.
+ */
+function fokusAusEinladung(spalte: HTMLElement | null, tonKnopf: HTMLElement | null) {
+  const aktiv = document.activeElement;
+  if (spalte && aktiv instanceof HTMLElement && aktiv !== tonKnopf && spalte.contains(aktiv)) bereichFokussieren(spalte);
 }
 
 /** The camera picture; every code it sees goes to `onText` until the parent closes it. */
@@ -227,9 +238,13 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
   /** The page was left: an invitation still being made is closed again, none is started. */
   const weg = useRef(false);
   const [einladungFehlt, setEinladungFehlt] = useState(false);
+  // The column of the invitation and its sound button, which stays while a used-up invitation is replaced.
+  const spalte = useRef<HTMLDivElement>(null);
+  const tonKnopf = useRef<HTMLButtonElement>(null);
   /** `hinweisBehalten`: after a failed answer the reason stays next to the fresh invitation. */
   const neueEinladung = async (hinweisBehalten = false) => {
     if (weg.current) return;
+    fokusAusEinladung(spalte.current, tonKnopf.current);
     setEinladung(undefined);
     setEinladungFehlt(false);
     if (!hinweisBehalten) setHinweis(undefined);
@@ -339,6 +354,7 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
       return true;
     }
     aktuell.current = undefined;
+    fokusAusEinladung(spalte.current, tonKnopf.current);
     setEinladung(undefined); // used up: neither shown nor played any more
     setVerbindet(true);
     setHinweis(undefined);
@@ -383,21 +399,12 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
       <Ansage style={{ margin: 0, fontSize: 18 }}>{kamera === 'startet' ? 'Kamera wird gestartet – bitte erlauben …' : null}</Ansage>
       <Ansage style={{ margin: 0, fontSize: 18 }}>{verbindet ? 'Verbinde …' : null}</Ansage>
       <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'flex-start' }}>
-        <div style={{ flex: '1 1 300px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div ref={spalte} role="group" aria-label="Einladung" style={{ flex: '1 1 300px', display: 'flex', flexDirection: 'column', gap: 8 }}>
           {einladung ? (
             <>
               <QrAnzeige text={einladung.link} beschriftung="Einladung" breite={420} />
               <span style={{ color: FARBE.leise }}>Einladung für das {stunde.naechste}. iPad</span>
               <Textfeld wert={einladung.link} testid="einladung-link" name="Einladungslink als Text" />
-              <button type="button" style={{ ...knopf, alignSelf: 'flex-start' }} onClick={tonSchalten}>
-                {tonAn ? '🔇 Ton aus' : '🔊 Einladung als Ton senden'}
-              </button>
-              <Ansage style={{ margin: 0, fontSize: 16, color: FARBE.leise }}>
-                {tonAn && !zuLang ? 'Der Ton läuft in Schleife. Auf dem iPad „Beitreten“ › „Mit dem Mikrofon hören“. Laut genug stellen.' : null}
-              </Ansage>
-              <Ansage rolle="alert" style={{ margin: 0, fontSize: 16, color: FARBE.fehler }}>
-                {tonAn && zuLang ? 'Diese Einladung ist für den Ton zu lang – bitte den Code scannen.' : null}
-              </Ansage>
             </>
           ) : (
             kamera !== 'startet' &&
@@ -408,6 +415,21 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
             ) : (
               <p style={{ margin: 0 }}>Einladung wird vorbereitet …</p>
             ))
+          )}
+          {/* Outside the invitation: it stays while a used-up invitation is replaced (after each iPad, after a sleep), so
+              its focus is kept; the sound plays the next invitation as soon as there is one. */}
+          {kamera !== 'startet' && (
+            <>
+              <button ref={tonKnopf} type="button" style={{ ...knopf, alignSelf: 'flex-start' }} onClick={tonSchalten}>
+                {tonAn ? '🔇 Ton aus' : '🔊 Einladung als Ton senden'}
+              </button>
+              <Ansage style={{ margin: 0, fontSize: 16, color: FARBE.leise }}>
+                {tonAn && !zuLang ? 'Der Ton läuft in Schleife. Auf dem iPad „Beitreten“ › „Mit dem Mikrofon hören“. Laut genug stellen.' : null}
+              </Ansage>
+              <Ansage rolle="alert" style={{ margin: 0, fontSize: 16, color: FARBE.fehler }}>
+                {tonAn && zuLang ? 'Diese Einladung ist für den Ton zu lang – bitte den Code scannen.' : null}
+              </Ansage>
+            </>
           )}
         </div>
         {kamera !== 'aus' && (
