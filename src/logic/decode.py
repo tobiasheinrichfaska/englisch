@@ -17,6 +17,11 @@ SPACE_MARK = "_"
 GERMAN_QUOTES = str.maketrans({"\u201c": "\u201e", "\u201d": "\u201c"})
 
 
+def is_text(x) -> bool:
+    """A required text field: a string that is not empty after stripping (" " would print an empty label)."""
+    return isinstance(x, str) and x.strip() != ""
+
+
 def german_quotes(text: str) -> str:
     """English “ ” to German „ “ (apostrophes and single quotes stay)."""
     return text.translate(GERMAN_QUOTES)

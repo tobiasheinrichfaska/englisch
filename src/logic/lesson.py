@@ -3,7 +3,7 @@
 import re
 
 from src.logic.abc import validate_abc
-from src.logic.decode import contains_phrase, english, parse_decoded
+from src.logic.decode import contains_phrase, english, is_text, parse_decoded
 from src.logic.fit import abc_fit_errors, card_fit_errors, story_fit_errors
 
 # Section name -> lesson key it needs.
@@ -45,7 +45,7 @@ def _missing_fields(lesson: dict) -> list[str]:
     for section, (key, fields) in SECTION_FIELDS.items():
         value = lesson.get(key)
         if section in lesson.get("sections", []) and isinstance(value, dict):
-            errors += [f"{key}: needs '{k}'" for k in fields if value.get(k) is None]
+            errors += [f"{key}: needs '{k}'" for k in fields if not is_text(value.get(k))]
     return errors
 
 
@@ -102,9 +102,11 @@ def chunk(items: list, size: int) -> list[list]:
 def validate_lesson(lesson: dict) -> list[str]:
     """Return human-readable problems; an empty list means the lesson is buildable."""
     errors = []
-    for key in ("id", "file", "title", "sections", "footer"):
-        if not lesson.get(key):
+    for key in ("id", "file", "title", "footer"):
+        if not is_text(lesson.get(key)):
             errors.append(f"missing '{key}'")
+    if not lesson.get("sections"):
+        errors.append("missing 'sections'")
     file_name = lesson.get("file")
     if file_name and not (isinstance(file_name, str) and FILE_NAME.fullmatch(file_name)):
         errors.append(f"file '{file_name}' may only contain letters, digits, '_' and '-' (it becomes stunden/<file>.html)")
@@ -140,7 +142,7 @@ def validate_lesson(lesson: dict) -> list[str]:
     for i, item in enumerate(lesson.get("vocab", []) if isinstance(lesson.get("vocab"), list) else [], 1):
         if not isinstance(item, dict):
             errors.append(f"vocab {i}: unresolved reference '{item}'")
-        elif not all(item.get(k) for k in ("emoji", "en", "de")):
+        elif not all(is_text(item.get(k)) for k in ("emoji", "en", "de")):
             errors.append(f"vocab {i}: needs 'emoji', 'en' and 'de'")
 
     if "abc_list" in lesson.get("sections", []):
@@ -156,17 +158,19 @@ def _vocab_items(lesson: dict) -> list[dict]:
 def _validate_story(story: dict) -> list[str]:
     errors = []
     roles = story.get("roles", {})
-    for key in ("title", "plainTitle", "subtitle", "lines"):
-        if not story.get(key):
+    for key in ("title", "plainTitle", "subtitle"):
+        if not is_text(story.get(key)):
             errors.append(f"story: missing '{key}'")
+    if not story.get("lines"):
+        errors.append("story: missing 'lines'")
     for name, role in roles.items():
-        errors += [f"story: role '{name}' needs '{k}'" for k in ("color", "name") if not role.get(k)]
+        errors += [f"story: role '{name}' needs '{k}'" for k in ("color", "name") if not is_text(role.get(k))]
         if role.get("color") and role["color"] not in ROLE_COLORS:
             errors.append(f"story: role '{name}' has unknown color '{role['color']}' (allowed: {', '.join(ROLE_COLORS)})")
     per_page = story.get("linesPerPage", 10)
     if isinstance(per_page, bool) or not isinstance(per_page, int) or not 1 <= per_page <= MAX_LINES_PER_PAGE:
         errors.append(f"story: linesPerPage must be a whole number from 1 to {MAX_LINES_PER_PAGE}")
-    if story.get("title"):
+    if is_text(story.get("title")):
         try:
             parse_decoded(story["title"])
         except ValueError as exc:
