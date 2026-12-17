@@ -424,3 +424,43 @@ def test_main_names_a_story_and_a_conversation_of_the_same_name(tmp_path, monkey
 def test_load_json_accepts_a_byte_order_mark(tmp_path):
     (tmp_path / "START.json").write_bytes(b'\xef\xbb\xbf{"id": "START", "items": []}')
     assert build.load_json(tmp_path / "START.json") == {"id": "START", "items": []}
+
+
+@pytest.mark.parametrize("blank", ["", "   "])
+@pytest.mark.parametrize("key", ["id", "file", "title", "footer"])
+def test_a_blank_top_level_text_is_missing(key, blank):
+    """'   ' passed `not lesson.get(key)` and printed an empty title or footer."""
+    lesson = minimal_lesson()
+    lesson[key] = blank
+    assert f"missing '{key}'" in validate_lesson(lesson)
+
+
+@pytest.mark.parametrize("blank", ["", "   "])
+@pytest.mark.parametrize("key", ["title", "plainTitle", "subtitle"])
+def test_a_blank_story_text_is_missing(key, blank):
+    lesson = minimal_lesson()
+    lesson["story"][key] = blank
+    assert f"story: missing '{key}'" in validate_lesson(lesson)
+
+
+@pytest.mark.parametrize("blank", ["", "   "])
+def test_a_blank_role_name_is_reported(blank):
+    lesson = minimal_lesson()
+    lesson["story"]["roles"]["M"]["name"] = blank
+    assert "story: role 'M' needs 'name'" in validate_lesson(lesson)
+
+
+@pytest.mark.parametrize("blank", ["", "   "])
+@pytest.mark.parametrize("key", ["title", "topic", "subtitle"])
+def test_a_blank_abc_blank_text_is_reported(key, blank):
+    """`is None` let "" through: the sheet printed `<h1></h1>`."""
+    lesson = minimal_lesson()
+    lesson["sections"].append("abc_blank")
+    lesson["abcBlank"] = {"title": "MY ABC LIST", "topic": "Words", "subtitle": "S", key: blank}
+    assert f"abcBlank: needs '{key}'" in validate_lesson(lesson)
+
+
+def test_a_blank_vocab_word_is_reported():
+    lesson = minimal_lesson()
+    lesson["vocab"][0]["de"] = "  "
+    assert "vocab 1: needs 'emoji', 'en' and 'de'" in validate_lesson(lesson)

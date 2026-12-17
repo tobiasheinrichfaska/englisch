@@ -48,7 +48,7 @@ Level kinds (`art`, default "lesen"):
 import re
 from collections import Counter
 
-from src.logic.decode import contains_phrase, english, parse_decoded
+from src.logic.decode import contains_phrase, english, is_text as _text, parse_decoded
 
 ID_ZEICHEN = set("abcdefghijklmnopqrstuvwxyz0123456789-")
 ARTEN = ("lesen", "rechnen", "vokabeln", "verben", "erklaeren", "zeitformen", "wortliste", "satzliste", "dialog",
@@ -471,10 +471,6 @@ def dialogkarte(item: dict, antwort_verdeckt: bool = False) -> dict:
 
 
 # --- validation ---
-
-def _text(x) -> bool:
-    return isinstance(x, str) and x.strip() != ""
-
 
 def _ganz(x, von: int, bis: int) -> bool:
     return isinstance(x, int) and not isinstance(x, bool) and von <= x <= bis
@@ -1107,7 +1103,7 @@ def _validate_vocab(vocab: dict[str, dict]) -> list[str]:
 def validate_menu(menu: dict, docs_by_id: dict[str, dict], vocab: dict[str, dict] | None = None,
                   inhalte: dict[str, dict] | None = None, geschichten: dict[str, dict] | None = None) -> list[str]:
     errors = _validate_vocab(vocab or {})
-    if not menu.get("titel"):
+    if not _text(menu.get("titel")):
         errors.append("app: missing 'titel'")
     ids = set()
     bereiche = menu.get("bereiche") or []
@@ -1115,7 +1111,7 @@ def validate_menu(menu: dict, docs_by_id: dict[str, dict], vocab: dict[str, dict
         errors.append("app: needs at least one 'bereiche' entry")
     for bereich in bereiche:
         uebungen = bereich.get("uebungen") or []
-        if not bereich.get("name") or not uebungen:
+        if not _text(bereich.get("name")) or not uebungen:
             errors.append(f"app area '{bereich.get('id')}': needs 'name' and 'uebungen'")
         for eintrag in [bereich, *uebungen]:
             eid = eintrag.get("id", "")

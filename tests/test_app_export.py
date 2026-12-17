@@ -1848,3 +1848,14 @@ def test_a_sentence_card_without_picture_has_no_picture_key():
 
 
 LINEAR_OHNE_BILD = {"titel": "A=Ein Test=Test", "start": "a", "szenen": [{"id": "a", "zeilen": [{"text": "Mia=Mia runs.=rennt."}]}]}
+
+
+@pytest.mark.parametrize("blank", ["", "   "])
+def test_a_blank_menu_title_or_area_name_is_refused(blank):
+    """' ' passed `not menu.get('titel')` and the wheel showed an empty label."""
+    menu = menu_mit(lesen())
+    menu["titel"] = blank
+    assert "app: missing 'titel'" in validate_menu(menu, DOCS)
+    menu = menu_mit(lesen())
+    menu["bereiche"][0]["name"] = blank
+    assert "app area 'b': needs 'name' and 'uebungen'" in validate_menu(menu, DOCS)
