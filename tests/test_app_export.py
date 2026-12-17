@@ -296,6 +296,18 @@ def test_the_choice_covers_both_ranges_evenly():
     assert set(zehner) == set(range(10, 100, 10)) and max(zehner.values()) <= 4
 
 
+def test_the_choice_covers_every_result():
+    """R82-D1: „Bis 20, mit Zehnerübergang“ dropped exactly the six biggest sums (16 − 8, 17 − 9, 18 − 9 never
+    came); „Bis 10, auch mit null“ never asked 2, 3, 5 and had 9 of 30 results 10."""
+    zwanzig = rechenaufgaben({"rechenart": "plus", "a": [2, 9], "b": [2, 9], "min": 11, "auswahl": 30})
+    assert {a + b for a, b in zwanzig} == set(range(11, 19))
+    assert {a for a, _ in zwanzig} == {b for _, b in zwanzig} == set(range(2, 10))
+    zehn = rechenaufgaben({"rechenart": "plus", "a": [0, 10], "b": [0, 10], "min": 1, "max": 10, "auswahl": 30})
+    summen = Counter(a + b for a, b in zehn)
+    assert set(summen) == set(range(1, 11)) and max(summen.values()) <= 5
+    assert {a for a, _ in zehn} == {b for _, b in zehn} == set(range(11))
+
+
 def test_crossing_at_the_scale_of_the_step():
     """`uebergang` with schritt 10: do the tens cross the hundred (110 + 90 = 200 yes, 110 + 10 = 120 no)?"""
     stufe = {"rechenart": "plus", "a": [110, 110], "b": [10, 90], "schritt": 10}

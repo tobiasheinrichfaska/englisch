@@ -46,6 +46,7 @@ Level kinds (`art`, default "lesen"):
 """
 
 import re
+from collections import Counter
 
 from src.logic.decode import contains_phrase, english, parse_decoded
 
@@ -360,30 +361,34 @@ def rechenaufgaben(stufe: dict) -> list[tuple[int, int]]:
             paare.append((a, b))
     auswahl = stufe.get("auswahl")
     if auswahl and len(paare) > auswahl:
-        paare = gleichmaessig(paare, auswahl)
+        paare = gleichmaessig(paare, auswahl, mal)
     return paare
 
 
-def gleichmaessig(paare: list[tuple[int, int]], auswahl: int) -> list[tuple[int, int]]:
-    """`auswahl` of the pairs, so that every value of a and of b comes about equally often: each step takes the
-    pair whose a and b have been used least so far; a tie goes to the pair nearest after the evenly spread
-    position i·n/auswahl. Deterministic; the pairs keep their order."""
+def gleichmaessig(paare: list[tuple[int, int]], auswahl: int, mal: bool = False) -> list[tuple[int, int]]:
+    """`auswahl` of the pairs, so that every value of a, of b and of the result (a + b, or a · b for `mal`) comes
+    about equally often. Each step takes the pair that brings the most values of a and b not used yet, then the
+    one whose a, b and result have been used least so far; a tie goes to the pair nearest after the evenly spread
+    position i·n/auswahl. Without the result the big sums of a triangle (7 + 9 … 9 + 9) were never chosen.
+    Deterministic; the pairs keep their order."""
     n = len(paare)
-    von_a: dict[int, int] = {}
-    von_b: dict[int, int] = {}
+    benutzt: Counter = Counter()
+
+    def werte(paar: tuple[int, int]) -> tuple[tuple[str, int], ...]:
+        a, b = paar
+        return ("a", a), ("b", b), ("=", a * b if mal else a + b)
+
     frei = set(range(n))
     for i in range(auswahl):
         start = i * n // auswahl
 
-        def rang(j: int) -> tuple[int, int, int]:
-            na, nb = von_a.get(paare[j][0], 0), von_b.get(paare[j][1], 0)
-            return na + nb, max(na, nb), (j - start) % n
+        def rang(j: int) -> tuple[int, int, int, int]:
+            na, nb, nr = (benutzt[w] for w in werte(paare[j]))
+            return -((na == 0) + (nb == 0)), na + nb + nr, max(na, nb, nr), (j - start) % n
 
         k = min(frei, key=rang)
         frei.remove(k)
-        a, b = paare[k]
-        von_a[a] = von_a.get(a, 0) + 1
-        von_b[b] = von_b.get(b, 0) + 1
+        benutzt.update(werte(paare[k]))
     return [p for j, p in enumerate(paare) if j not in frei]
 
 
