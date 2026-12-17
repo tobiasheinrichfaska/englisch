@@ -453,6 +453,7 @@
 9. Level 4 („antippen“): Münzen lassen sich nur antippen, nicht ziehen.
 10. Level 5 („Welche Zahl ist es?“): Drei Zahlen, eine falsche antippen.
     Danach: „Nicht ganz. Hör den Betrag noch einmal.“ Die falsche Zahl ist durchgestrichen und nicht mehr wählbar.
+    Mit VoiceOver auf die falsche Zahl wischen: VoiceOver liest „<Betrag>, falsch“ (z. B. „£1.85, falsch“), die anderen Zahlen nur den Betrag.
 11. Level 6 („Preis selbst sagen“): Preisschild lesen, laut sagen, dann **„Zum Vergleich anhören“**.
     Danach: „Weiter“ ist sofort frei.
 12. Mit zwei Kindern an einem iPad durchspielen.
