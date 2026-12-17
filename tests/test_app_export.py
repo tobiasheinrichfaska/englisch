@@ -1,6 +1,7 @@
 import copy
 import json
 import re
+from collections import Counter
 from functools import cache
 
 import pytest
@@ -277,9 +278,22 @@ def test_tens_rows_bounds_and_an_even_choice():
     assert rechenaufgaben({"rechenart": "plus", "a": [2, 9], "b": [2, 9], "min": 17}) == [(8, 9), (9, 8), (9, 9)]
     # The number words end at one thousand: larger results never appear.
     assert max(a * b for a, b in rechenaufgaben({"rechenart": "mal", "a": [1, 50], "b": [1, 50]})) == 1000
-    alle = rechenaufgaben({"rechenart": "mal", "a": [1, 10], "b": [1, 10]})
     zehn = rechenaufgaben({"rechenart": "mal", "a": [1, 10], "b": [1, 10], "auswahl": 10})
-    assert zehn == [alle[i * 10] for i in range(10)]  # evenly spread, the same every build
+    assert zehn == rechenaufgaben({"rechenart": "mal", "a": [1, 10], "b": [1, 10], "auswahl": 10})  # every build
+    assert sorted(a for a, _ in zehn) == list(range(1, 11)) and sorted(b for _, b in zehn) == list(range(1, 11))
+
+
+def test_the_choice_covers_both_ranges_evenly():
+    """R81-U1: the whole times table chose b only from 1, 3, 6, 8 (ten cards „÷ 1“), 2, 4, 5, 7, 9, 10 never."""
+    for rechenart in ("mal", "geteilt"):
+        paare = rechenaufgaben({"rechenart": rechenart, "a": [1, 10], "b": [1, 10], "auswahl": 40})
+        assert len(paare) == len(set(paare)) == 40
+        for seite in (0, 1):
+            assert Counter(p[seite] for p in paare) == {x: 4 for x in range(1, 11)}, (rechenart, seite)
+    # Hundreds and tens with carry: every ten from 10 to 90 appears as b, none more than a fair share.
+    zehner = Counter(b for _, b in rechenaufgaben({"rechenart": "plus", "a": [110, 890], "b": [10, 90], "schritt": 10,
+                                                  "max": 990, "uebergang": True, "auswahl": 30}))
+    assert set(zehner) == set(range(10, 100, 10)) and max(zehner.values()) <= 4
 
 
 def test_crossing_at_the_scale_of_the_step():

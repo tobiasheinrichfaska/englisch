@@ -78,8 +78,6 @@ IN_TEILEN: dict[str, tuple[str, ...]] = {
     "Five minus two is three": ("Five", "minus two is three"),
     "Five minus three is": ("Five", "minus three is"),
     "Five minus four is": ("Five", "minus four is"),
-    "Five minus five is": ("Five", "minus five is"),
-    "Five minus five is zero": ("Five", "minus five is zero"),
     "Eight minus five is three": ("Eight minus", "five is three"),
     "Nine minus five is": ("Nine", "minus five is"),
     "Nine minus five is four": ("Nine", "minus five is four"),

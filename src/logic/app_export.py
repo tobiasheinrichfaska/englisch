@@ -360,8 +360,31 @@ def rechenaufgaben(stufe: dict) -> list[tuple[int, int]]:
             paare.append((a, b))
     auswahl = stufe.get("auswahl")
     if auswahl and len(paare) > auswahl:
-        paare = [paare[i * len(paare) // auswahl] for i in range(auswahl)]
+        paare = gleichmaessig(paare, auswahl)
     return paare
+
+
+def gleichmaessig(paare: list[tuple[int, int]], auswahl: int) -> list[tuple[int, int]]:
+    """`auswahl` of the pairs, so that every value of a and of b comes about equally often: each step takes the
+    pair whose a and b have been used least so far; a tie goes to the pair nearest after the evenly spread
+    position i·n/auswahl. Deterministic; the pairs keep their order."""
+    n = len(paare)
+    von_a: dict[int, int] = {}
+    von_b: dict[int, int] = {}
+    frei = set(range(n))
+    for i in range(auswahl):
+        start = i * n // auswahl
+
+        def rang(j: int) -> tuple[int, int, int]:
+            na, nb = von_a.get(paare[j][0], 0), von_b.get(paare[j][1], 0)
+            return na + nb, max(na, nb), (j - start) % n
+
+        k = min(frei, key=rang)
+        frei.remove(k)
+        a, b = paare[k]
+        von_a[a] = von_a.get(a, 0) + 1
+        von_b[b] = von_b.get(b, 0) + 1
+    return [p for j, p in enumerate(paare) if j not in frei]
 
 
 def vokabelkarte(item: dict, richtung: str = "en-de") -> dict:
