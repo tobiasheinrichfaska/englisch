@@ -3384,6 +3384,60 @@ async function neuLaden(gastgeber, ipad1, ipad2, pruefe) {
 }
 
 /**
+ * R86-S1: the sound is on, then the invitation is made anew (back online) and that fails. Nothing plays then, so the
+ * line under the button must not say that the sound runs; it says the sound waits for an invitation, and the next
+ * invitation („Noch einmal“) plays again.
+ */
+async function tonOhneEinladung(engine, pruefe) {
+  const browser = await playwright[engine].launch({ args: engine === 'chromium' ? ['--autoplay-policy=no-user-gesture-required'] : [] });
+  const gastgeber = await (await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true })).newPage();
+  await gastgeber.addInitScript(() => {
+    window.__starts = 0;
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      window.__starts += 1;
+      return start.apply(this, args);
+    };
+    if (typeof RTCPeerConnection !== 'function') return;
+    const angebot = RTCPeerConnection.prototype.createOffer;
+    RTCPeerConnection.prototype.createOffer = function (...args) {
+      return window.__ohneAngebot ? Promise.reject(new DOMException('kein Angebot', 'OperationError')) : angebot.apply(this, args);
+    };
+  });
+  await gastgeber.goto(NETZ_SEITE);
+  await gastgeber.waitForTimeout(500);
+  const box = await gastgeber.getByRole('button', { name: 'Per QR aufnehmen' }).boundingBox();
+  await gastgeber.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await gastgeber.getByRole('button', { name: 'Einladen (Lehrergerät)' }).click();
+  if (!(await gastgeber.evaluate(() => typeof RTCPeerConnection === 'function'))) {
+    await browser.close(); // no WebRTC here (WebKit on Windows): no invitation at all
+    return;
+  }
+  await gastgeber.getByRole('img', { name: 'Einladung' }).waitFor({ timeout: 15000 });
+  await gastgeber.getByRole('button', { name: '🔊 Einladung als Ton senden' }).click();
+  const laeuft = gastgeber.getByText('Der Ton läuft in Schleife', { exact: false });
+  const lief = await laeuft.waitFor({ timeout: 5000 }).then(() => true, () => false);
+  await gastgeber.evaluate(() => {
+    window.__ohneAngebot = true;
+    window.dispatchEvent(new Event('online'));
+  });
+  await gastgeber.getByRole('button', { name: 'Noch einmal' }).waitFor({ timeout: 15000 });
+  await gastgeber.waitForTimeout(1200); // a live region shows its text a moment after it changes
+  const starts = await gastgeber.evaluate(() => window.__starts);
+  pruefe('Ton an, die neue Einladung scheitert: kein „Der Ton läuft in Schleife“, sondern „Noch kein Ton …“, und der Knopf bleibt „🔇 Ton aus“',
+    lief && (await laeuft.count()) === 0 && (await gastgeber.getByText('Noch kein Ton: Er startet', { exact: false }).count()) === 1
+      && (await gastgeber.getByRole('button', { name: '🔇 Ton aus' }).count()) === 1,
+    `lief vorher: ${lief}, „läuft“ jetzt: ${await laeuft.count()}`);
+  await gastgeber.evaluate(() => { window.__ohneAngebot = false; });
+  await gastgeber.getByRole('button', { name: 'Noch einmal' }).click();
+  await gastgeber.getByRole('img', { name: 'Einladung' }).waitFor({ timeout: 15000 });
+  const wieder = await laeuft.waitFor({ timeout: 5000 }).then(() => true, () => false);
+  pruefe('Nach „Noch einmal“ spielt der Ton die neue Einladung und sagt es wieder',
+    wieder && (await gastgeber.evaluate(() => window.__starts)) > starts && (await gastgeber.getByText('Noch kein Ton: Er startet', { exact: false }).count()) === 0);
+  await browser.close();
+}
+
+/**
  * The invitation as sound: the teacher's device plays it in a loop, an iPad listens with its
  * microphone instead of the camera. There is no microphone here: the iPad's getUserMedia gets a stream that
  * plays exactly the samples the teacher's page started — both sides of the app run unchanged. The air in
@@ -3902,6 +3956,7 @@ for (const engine of engines) {
     await verbindung(engine, pruefe);
     await langeNamen(engine, pruefe);
     await tonBeitritt(engine, pruefe);
+    await tonOhneEinladung(engine, pruefe);
     await antwortOhneVerbindung(engine, pruefe);
     await einladungVerbraucht(engine, pruefe);
     await losOhneNamenImVerbund(engine, pruefe);

@@ -10,6 +10,7 @@ import { eigeneIdentitaet } from '../../io/identitaet';
 import { kameraFehler, kameraFreigabe, scannerStarten } from '../../io/kamera';
 import { MIKROFON_WEG, einladungHoeren, einladungsSender, mikrofonFehler, type Sender, type Ton } from '../../io/ton';
 import { MAX_BYTES } from '../../logic/ton/modem';
+import { sendezustand } from '../../logic/ton/sendezustand';
 import { anbieten, antworten, beschreibungLesen, beschreibungPacken, neueId, type Kanal } from '../../io/netz';
 import type { AppDaten } from '../../logic/uebungen/typen';
 import { ausgewaehlt } from '../../logic/stunde/stunde';
@@ -280,7 +281,7 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
   const ton = useRef<Sender>(undefined);
   const [tonAn, setTonAn] = useState(false);
   const tonBytes = einladung && ausFragment(einladung.link);
-  const zuLang = tonBytes !== undefined && tonBytes.length > MAX_BYTES;
+  const tonZustand = sendezustand(tonAn, tonBytes, einladungFehlt);
   const tonSchalten = () => {
     if (ton.current) {
       ton.current.stop();
@@ -424,10 +425,14 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
                 {tonAn ? '🔇 Ton aus' : '🔊 Einladung als Ton senden'}
               </button>
               <Ansage style={{ margin: 0, fontSize: 16, color: FARBE.leise }}>
-                {tonAn && !zuLang ? 'Der Ton läuft in Schleife. Auf dem iPad „Beitreten“ › „Mit dem Mikrofon hören“. Laut genug stellen.' : null}
+                {tonZustand === 'laeuft'
+                  ? 'Der Ton läuft in Schleife. Auf dem iPad „Beitreten“ › „Mit dem Mikrofon hören“. Laut genug stellen.'
+                  : tonZustand === 'wartet'
+                    ? 'Noch kein Ton: Er startet, sobald es eine Einladung gibt („Noch einmal“).'
+                    : null}
               </Ansage>
               <Ansage rolle="alert" style={{ margin: 0, fontSize: 16, color: FARBE.fehler }}>
-                {tonAn && zuLang ? 'Diese Einladung ist für den Ton zu lang – bitte den Code scannen.' : null}
+                {tonZustand === 'zuLang' ? 'Diese Einladung ist für den Ton zu lang – bitte den Code scannen.' : null}
               </Ansage>
             </>
           )}

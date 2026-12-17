@@ -505,9 +505,9 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
 3. Auf dem iPad im Kontrollzentrum das WLAN ausschalten.
    Danach: Der Antwort-Code ist weiter zu sehen.
 4. Die Antwort vor die Kamera des Lehrergeräts halten.
-   Danach: „Verbinde …“. Solange das dasteht, gibt es **keinen** Einladungs-QR-Code (dort „Einladung wird vorbereitet …“) und **kein** Zwitschern.
+   Danach: „Verbinde …“. Solange das dasteht, gibt es **keinen** Einladungs-QR-Code (dort „Einladung wird vorbereitet …“) und **kein** Zwitschern. Der Knopf heißt weiter **„🔇 Ton aus“**, aber „Der Ton läuft in Schleife …“ steht **nicht** da (es läuft ja nichts).
 5. Warten (bis etwa 20 Sekunden).
-   Danach: Rot der Grund, z. B. „Die Verbindung kam nicht zustande (20 s). Am iPad „Noch einmal scannen“ antippen und den neuen Einladungscode scannen.“ Ein **neuer** Einladungscode erscheint und das Zwitschern beginnt wieder.
+   Danach: Rot der Grund, z. B. „Die Verbindung kam nicht zustande (20 s). Am iPad „Noch einmal scannen“ antippen und den neuen Einladungscode scannen.“ Ein **neuer** Einladungscode erscheint und das Zwitschern beginnt wieder. Unter dem Knopf steht wieder „Der Ton läuft in Schleife …“. **Nicht offensichtlich:** Lässt sich gar keine Einladung machen (rot ein Grund und „Noch einmal“ statt des Codes), steht dort „Noch kein Ton: Er startet, sobald es eine Einladung gibt („Noch einmal“).“
 6. Auf dem iPad das WLAN einschalten und warten, bis das WLAN-Symbol da ist.
    Danach: Das iPad ist wieder im WLAN.
 7. Auf dem iPad **„Noch einmal scannen“** tippen.
