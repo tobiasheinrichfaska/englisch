@@ -173,7 +173,7 @@
 4. **Erklären** öffnen, Level **7** „Ohne Hilfe – frei erklären“.
    Danach: Nur das Wort groß mit Bild, keine Sätze, keine Hilfswörter.
 5. **Plus** öffnen, Level **10** „Hunderter und Zehner, mit Übergang“, eine Karte mit 🔊 anhören.
-   Danach: z. B. „Two hundred and seventy plus ninety is …“ – das Ergebnis erst nach dem Aufdecken. **Nicht offensichtlich:** britisch mit „and“ („three hundred **and** sixty“).
+   Danach: z. B. „Three hundred and sixty plus seventy is …“ – das Ergebnis erst nach dem Aufdecken. **Nicht offensichtlich:** britisch mit „and“ („three hundred **and** sixty“).
 6. **Geschichten** öffnen, Level **8** „A Dragon in the Park – Deutsch verdeckt“ und „Los ▶“.
    Danach: Unter jedem Wort steht „Deutsch?“; ein Tipp zeigt das deutsche Wort. Nach den ersten Zeilen kommt eine Wahl mit zwei Reaktionen.
 7. **Gespräche** öffnen, Level **7** „At the market“.
