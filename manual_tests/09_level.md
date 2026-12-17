@@ -15,9 +15,9 @@
 2. Auf die **7** tippen.
    Danach: Die 7 ist grün, darunter „Level 7: Bis 100, mit Übergang“.
 3. Auf **„Los ▶“** tippen.
-   Danach: Oben links der Knopf „Level 7“ und „1 von 10“. Eine Aufgabe mit zweistelligen Zahlen, z. B. „Thirty-eight plus sixteen is ?“ über „38 + 16 = ?“.
+   Danach: Oben links der Knopf „Level 7“ und „1 von 10“. Eine Aufgabe mit zweistelligen Zahlen, z. B. „Twenty-nine plus forty-three is ?“ über „29 + 43 = ?“.
 4. Auf **„🔊 Anhören“** tippen.
-   Danach: Die Aufgabe ohne Ergebnis wird vorgelesen (z. B. „Thirty-eight plus sixteen is“).
+   Danach: Die Aufgabe ohne Ergebnis wird vorgelesen (z. B. „Twenty-nine plus forty-three is“).
 5. Oben links auf **„Level 7“** tippen.
    Danach: Wieder die Startseite mit der Level-Reihe; die 7 ist grün. **Nicht offensichtlich:** Auf der ersten Aufgabe fragt der Knopf nur nach, wenn dort schon etwas getan ist (ein Wort aufgedeckt, eine Wahl, bei „Zahlen und Preise“ eine Münze gelegt oder eine Zahl gewählt); hier ist nur vorgelesen, es geht nichts verloren.
 5a. Noch einmal auf **„Los ▶“**, dann **„Weiter: … ▶“** tippen (zweite Aufgabe), dann oben links **„Level 7“**.
