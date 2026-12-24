@@ -316,7 +316,12 @@ into the card padding, and a 72 px price is 1 px past the edge; in round 52 not 
   a Reihum task whose children were all removed keeps running (R84); every round starts with the first name
   (MT-21 step 6, R83); after a correct answer the right option is shown only visually (R85, R86); lesson saves
   ignore `namenSpeichern` false (R91); a refused whole name list leaves the iPad without a saved place (ghost-place
-  class, R77). Round 92 added no new not-counted point.
+  class, R77). Not counted in R92: the API floor list in `browser.test.ts` is incomplete (unpinned guard);
+  „Pence legen“ is not marked as English (`lang`); MT-63 step 3: Mia reads card 4 and card 5 one after the other
+  (R78 class); after „Stunde beenden“ the join page turns the camera on; child ids count up without a limit
+  (unreachable in practice); a `meldung` may carry bidi characters; `paket` and `pruefen` build on different
+  runners; a double tap on a Schreiben word chip inserts the word twice; the exercise frame is `role=dialog`
+  „Navigation“ without `aria-modal` (`Rahmen.tsx:42`), and the current breadcrumb step has no `aria-current`.
 
 ## Practical notes
 
