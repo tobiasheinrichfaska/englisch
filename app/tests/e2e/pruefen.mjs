@@ -3710,6 +3710,45 @@ async function stehtStill(knopf, ms = 300) {
   );
 }
 
+/**
+ * A lesson stored by an older version with a task this version's data do not have (regression R88-T1): after the
+ * reload the task has ended and the teacher is told, instead of „Bitte die Seite neu laden“ coming back on every reload.
+ */
+async function alteAufgabeNachVeroeffentlichung(engine, pruefe) {
+  const browser = await playwright[engine].launch();
+  const context = await browser.newContext({ viewport: { width: 820, height: 1180 } });
+  const page = await context.newPage();
+  const stand = {
+    kennung: 'salt1', version: 3,
+    geraete: [{ id: 'haupt', name: 'Lehrergerät' }, { id: 'ipad-1', name: 'iPad 1' }],
+    kinder: [{ id: 'k1', name: 'Mia' }],
+    sitzt: { k1: 'ipad-1' },
+    aufgaben: [{
+      aufgabe: 'a1', id: 'gibt-es-nicht', level: 0, karten: 26, seed: 7, karte: 3, reihe: ['k1'], wahlen: [],
+      zuhoeren: false, vorgelesen: false, modus: 'reihum', vergeben: {}, rundeAb: 0,
+    }],
+  };
+  try {
+    // Stored before the page's own script runs: set after a first load, that load could restore it itself (React
+    // renders after the load event) and the reload would find nothing to tell.
+    await page.addInitScript((s) => localStorage.setItem('englisch-stunde-gastgeber', JSON.stringify({ stand: s, zaehler: 1, zeit: Date.now() })), stand);
+    await page.goto(NETZ_SEITE);
+    const gesagt = await page.getByText('Aufgabe 1 ist beendet: Die Übung hat sich mit einer neuen App-Version geändert.').first()
+      .waitFor({ timeout: 10000 }).then(() => true, () => false);
+    const hinweis = await page.getByText('bitte die Seite neu laden', { exact: false }).count();
+    const { aufgaben, kinder } = await page.evaluate(() => JSON.parse(localStorage.getItem('englisch-stunde-gastgeber') ?? '{}').stand ?? {});
+    const namen = (kinder ?? []).map((k) => k.name).join(',');
+    pruefe(
+      'Lehrergerät: eine gespeicherte Aufgabe, die es in dieser Version nicht gibt, ist nach dem Neuladen beendet (Kinder bleiben)',
+      gesagt && hinweis === 0 && namen === 'Mia' && Array.isArray(aufgaben) && aufgaben.length === 0,
+      `gesagt=${gesagt} hinweis=${hinweis} kinder=${namen} aufgaben=${JSON.stringify(aufgaben)}`,
+    );
+  } catch (e) {
+    pruefe('Alte Aufgabe nach Veröffentlichung ohne Abbruch', false, abbruch(e));
+  }
+  await browser.close();
+}
+
 async function geraetEntfernenDoppeltipp(engine, pruefe) {
   const browser = await playwright[engine].launch();
   const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
@@ -4001,6 +4040,7 @@ for (const engine of engines) {
     await losOhneNamenImVerbund(engine, pruefe);
     await neuladenVerlauf(engine, pruefe);
     await geraetEntfernenDoppeltipp(engine, pruefe);
+    await alteAufgabeNachVeroeffentlichung(engine, pruefe);
     await doppeltippSchmal(engine, pruefe);
     await verlaufErweitert(engine, pruefe);
     await fokusNachSystemZurueck(engine, pruefe);

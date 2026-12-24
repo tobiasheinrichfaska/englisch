@@ -7,7 +7,7 @@
 // Pure: what is stored is read strictly, old entries are dropped.
 import { gleicheIdentitaet, identitaetLesen, identitaetText, type Identitaet } from '../netz/identitaet';
 import { hostNachrichtLesen, standText } from './nachrichten';
-import { ganzeZahl, gleicherName, istKennung, istName, normal, type Geraet, type Stand } from './stunde';
+import { ganzeZahl, gleicherName, istKennung, istName, normal, type Ablauf, type Geraet, type LaufendeUebung, type Stand } from './stunde';
 import { istPlatzCode, type Verbindungsnachricht } from './verbindung';
 
 /** After this long a stored lesson or device place counts as gone (far longer than a lesson). */
@@ -128,6 +128,28 @@ export function sicherungLesen(x: unknown, jetzt: number): Sicherung | undefined
   const ipads = ipadsLesen(x.ipads, stand);
   if (!ipads) return undefined;
   return { stand, zaehler: x.zaehler, zeit: x.zeit, ...(ipads.size > 0 ? { ipads } : {}) };
+}
+
+/**
+ * Whether a task still fits this device's exercise data: its exercise and level exist, the steps built from its
+ * seed and choices are as many as it counts, and every choice it made is still there. A lesson stored before a
+ * publication may hold a task the new data no longer have (an exercise renamed, a level shortened): restored as it
+ * was, the host and every up-to-date iPad would show „Bitte die Seite neu laden“, and a reload brings it back.
+ */
+export function aufgabePasst(u: LaufendeUebung, ablauf: Ablauf): boolean {
+  const schritte = ablauf(u.id, u.level, u.seed, u.wahlen);
+  if (!schritte || schritte.length !== u.karten) return false;
+  return schritte.filter((s) => s.art === 'wahl' && s.gewaehlt !== undefined).length === u.wahlen.length;
+}
+
+/**
+ * A restored lesson without the tasks that no longer fit (`aufgabePasst`): they end as if the teacher had ended
+ * them — the devices of such a task work on as normal; names, devices and seats stay. `beendet`: the tasks dropped.
+ * The version is not raised here — the restore raises it anyway (`nachNeustart`), so every iPad takes the state.
+ */
+export function passendeAufgaben(stand: Stand, ablauf: Ablauf): { readonly stand: Stand; readonly beendet: readonly LaufendeUebung[] } {
+  const beendet = stand.aufgaben.filter((u) => !aufgabePasst(u, ablauf));
+  return beendet.length === 0 ? { stand, beendet } : { stand: { ...stand, aufgaben: stand.aufgaben.filter((u) => !beendet.includes(u)) }, beendet };
 }
 
 export function sicherungText(s: Sicherung): string {

@@ -7,10 +7,10 @@ import roh from '../../../src/daten/uebungen.json';
 import type { Kanal } from '../../../src/io/netz';
 import { meldungenLaden, meldungenLeeren } from '../../../src/io/meldungen';
 import { namenLaden, namenSpeichern } from '../../../src/io/namen';
-import { ausweisLaden, sicherungLaden } from '../../../src/io/stundeSpeicher';
+import { ausweisLaden, sicherungLaden, sicherungSpeichern } from '../../../src/io/stundeSpeicher';
 import { BEENDEN_SPERRE_MS } from '../../../src/logic/stunde/anzeige';
 import { anfrageText, standText } from '../../../src/logic/stunde/nachrichten';
-import { MAX_GERAETE, geraetDazu, namenAmGeraet, stundeNeu, type Stand } from '../../../src/logic/stunde/stunde';
+import { MAX_GERAETE, geraetDazu, kindNeu, namenAmGeraet, stundeNeu, uebungStarten, weiter, type Ergebnis, type Stand } from '../../../src/logic/stunde/stunde';
 import { VOLL_TEXT, ZAEHLER_TEXT, verbindungText, type Verbindungsnachricht } from '../../../src/logic/stunde/verbindung';
 import { ANMELDE_MS, VOLL_SCHLIESSEN_MS } from '../../../src/logic/stunde/drossel';
 import { anmeldung, MAX_IPADS, VERSION_SPRUNG } from '../../../src/logic/stunde/wieder';
@@ -371,6 +371,32 @@ describe('audit 5: the host under load and after a reload', () => {
     const gespeichert = sicherungLaden(Date.now())?.stand.version ?? 0;
     const neu = anbieter();
     expect(neu.sitzung?.stand?.version).toBeGreaterThanOrEqual(gespeichert + VERSION_SPRUNG);
+  });
+});
+
+describe('a lesson stored before a publication (regression R88-T1)', () => {
+  const ok = (r: Ergebnis): Stand => {
+    if (!r.ok) throw new Error(r.fehler);
+    return r.stand;
+  };
+  it('a task the data of this version do not fit ends at the restore; the lesson stays and an iPad gets it without the task', () => {
+    let s = ok(stundeNeu({ id: 'haupt', name: 'Lehrergerät' }, 's1abc'));
+    s = ok(geraetDazu(s, { id: 'ipad-1', name: 'iPad 1' }));
+    s = ok(kindNeu(s, 'Mia', 'ipad-1'));
+    // „geschichten“ level 1 as an older version had it: 400 cards, now far fewer
+    s = ok(uebungStarten(s, 'geschichten', 400, 7, { kinder: ['k1'] }));
+    for (let i = 0; i < 300; i++) s = ok(weiter(s, 'haupt'));
+    sicherungSpeichern({ stand: s, zaehler: 1, zeit: Date.now() });
+    const api = anbieter();
+    expect(api.sitzung?.stand?.aufgaben).toEqual([]);
+    expect(api.sitzung?.stand?.kinder.map((k) => k.name)).toEqual(['Mia']);
+    expect(api.meldung).toBe('Aufgabe 1 ist beendet: Die Übung hat sich mit einer neuen App-Version geändert.');
+    // kept at once: the next reload neither brings the task back nor tells of it again
+    expect(sicherungLaden(Date.now())?.stand.aufgaben).toEqual([]);
+    expect(anbieter().meldung).toBeUndefined();
+    const { gesendet } = ipad(api);
+    const stand = gesendet.find((t) => t.startsWith('{"typ":"stand"'));
+    expect(stand).toContain('"aufgaben":[]');
   });
 });
 

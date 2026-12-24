@@ -23,12 +23,12 @@ import {
   geraetEmpfaengt,
   standText,
 } from '../../logic/stunde/nachrichten';
-import { geraetDazu, geraeteDerAufgabe, geraetWeg, keinPlatz, kinderAn, neueAufgabeId, stundeNeu, uebungBeenden, uebungStarten, type Ergebnis } from '../../logic/stunde/stunde';
+import { aufgabeName, geraetDazu, geraeteDerAufgabe, geraetWeg, keinPlatz, kinderAn, neueAufgabeId, stundeNeu, uebungBeenden, uebungStarten, type Ablauf, type Ergebnis } from '../../logic/stunde/stunde';
 import { vollText, verbindungLesen, verbindungText, type Verbindungsnachricht, type VollGrund } from '../../logic/stunde/verbindung';
 import { ortszeit, probeDazu, versatz, VORLAUF_MS, type Probe } from '../../logic/stunde/uhr';
 import { ANMELDE_MS, VOLL_SCHLIESSEN_MS, eimerNehmen, eimerNeu } from '../../logic/stunde/drossel';
 import { anAlle, endeSenden, nachholen } from '../../logic/stunde/nachholen';
-import { anmeldung, anspruchPruefen, MAX_IPADS, namenMerken, namenSenden, namenUebernommen, nachNeustart, wiederkehrer, type Ausweis } from '../../logic/stunde/wieder';
+import { anmeldung, anspruchPruefen, MAX_IPADS, namenMerken, namenSenden, namenUebernommen, nachNeustart, passendeAufgaben, wiederkehrer, type Ausweis } from '../../logic/stunde/wieder';
 import { BEENDEN_SPERRE_MS, MELDUNG_FRISCH_MS, hinweisZuruecknehmen, meldungZu } from '../../logic/stunde/anzeige';
 import type { AppDaten } from '../../logic/uebungen/typen';
 import { Kontext, type Sitzung, type StundeApi, type Verbunden } from './stunde';
@@ -50,12 +50,16 @@ const zufallsKennung = () => `s${Array.from(crypto.getRandomValues(new Uint8Arra
 
 /**
  * What the page starts with: a host's lesson stored before a reload comes back (its iPads count as
- * disconnected until they join again); otherwise an iPad may remember its place in a lesson.
+ * disconnected until they join again); otherwise an iPad may remember its place in a lesson. A task that does not
+ * fit this app version's data (stored before a publication) ends at once, and the teacher is told (regression: it
+ * came back on every reload with „Bitte die Seite neu laden“).
  */
-function anfang(jetzt: number) {
+function anfang(jetzt: number, ablauf: Ablauf) {
   const s = sicherungLaden(jetzt);
   if (s) {
-    const stand = nachNeustart(s.stand);
+    const { stand, beendet } = passendeAufgaben(nachNeustart(s.stand), ablauf);
+    // Kept at once: the next reload must not tell of the same ended task again.
+    if (beendet.length > 0) sicherungSpeichern({ ...s, stand, zeit: jetzt });
     const [haupt, ...andere] = stand.geraete;
     return {
       sitzung: { rolle: 'gastgeber', ich: haupt.id, stand } as Sitzung,
@@ -63,10 +67,14 @@ function anfang(jetzt: number) {
       zaehler: s.zaehler,
       ausweis: undefined,
       ipads: s.ipads ?? new Map<string, Identitaet>(),
+      meldung:
+        beendet.length === 0
+          ? undefined
+          : `${beendet.map((u) => aufgabeName(u.aufgabe)).join(', ')} ${beendet.length === 1 ? 'ist beendet: Die Übung hat' : 'sind beendet: Die Übungen haben'} sich mit einer neuen App-Version geändert.`,
     };
   }
   const ipads: ReadonlyMap<string, Identitaet> = new Map();
-  return { sitzung: null, verbunden: [] as Verbunden[], zaehler: 0, ausweis: ausweisLaden(jetzt), ipads };
+  return { sitzung: null, verbunden: [] as Verbunden[], zaehler: 0, ausweis: ausweisLaden(jetzt), ipads, meldung: undefined };
 }
 
 /**
@@ -78,13 +86,13 @@ function anfang(jetzt: number) {
  */
 export function StundeAnbieter({ daten, children }: { daten: AppDaten; children: ReactNode }) {
   const ablauf = useMemo(() => ablaufAus(daten), [daten]);
-  const [start] = useState(() => anfang(Date.now()));
+  const [start] = useState(() => anfang(Date.now(), ablauf));
   const [sitzung, setSitzung] = useState<Sitzung | null>(start.sitzung);
   const [verbunden, setVerbunden] = useState<readonly Verbunden[]>(start.verbunden);
-  const [meldung, setMeldungText] = useState<string>();
-  const [meldungNr, setMeldungNr] = useState(0);
+  const [meldung, setMeldungText] = useState<string | undefined>(start.meldung);
+  const [meldungNr, setMeldungNr] = useState(start.meldung === undefined ? 0 : 1);
   // Fresh for MELDUNG_FRISCH_MS after each message that is set (the effect below fades it).
-  const [meldungFrisch, setMeldungFrisch] = useState(false);
+  const [meldungFrisch, setMeldungFrisch] = useState(start.meldung !== undefined);
   const setMeldung = (neu: string | undefined) => {
     setMeldungText(neu);
     setMeldungFrisch(neu !== undefined);
