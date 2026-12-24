@@ -1873,3 +1873,22 @@ def test_a_level_name_of_only_braces_and_spaces_is_refused(name):
     """'{ }' passed the text and brace checks; without its braces the label was ' '."""
     menu = menu_mit({"id": "e", "name": "Mal", "level": [rechnen(name=name), rechnen(name="Zwei")]})
     assert "app exercise 'e', level 1: 'name' is a non-empty text" in validate_menu(menu, DOCS)
+
+
+@pytest.mark.parametrize("en", ["…", "–", "?", "\u200b"])
+def test_a_set_word_without_a_letter_is_reported(en):
+    """`wort_text` of „…“ is None, so the card had no `wort`: build.py stopped with a bare KeyError 'wort'."""
+    vocab = copy.deepcopy(VOCAB)
+    vocab["ESSEN"]["items"][0]["en"] = en
+    assert validate_menu(MENU, DOCS, vocab, INHALTE, GESCHICHTEN) == [
+        "vocabulary set 'ESSEN', entry 1: 'en' needs a letter"]
+
+
+@pytest.mark.parametrize("en", ["…", "–", "?", "\u200b"])
+def test_a_tabu_or_word_list_word_without_a_letter_is_reported(en):
+    tabu = {"karten": [{"wort": en, "de": "Katze", "bild": "🐱", "hilfen": [{"en": "pet", "de": "Haustier"}]}]}
+    assert validate_menu(menu_mit(eintrag("erklaeren", datei="probe")), DOCS, VOCAB, {"probe": tabu}) == [
+        "data/app/probe.json 'karten', entry 1: 'wort' needs a letter"]
+    liste = {"woerter": [{"en": en, "de": "Katze", "bild": "🐱"}]}
+    menu = menu_mit(eintrag("wortliste", datei="probe", liste="woerter"))
+    assert validate_menu(menu, DOCS, VOCAB, {"probe": liste}) == ["data/app/probe.json 'woerter', entry 1: 'en' needs a letter"]
