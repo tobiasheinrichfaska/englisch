@@ -603,7 +603,9 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
 2. Auf iPad 2 **„Neu laden“** tippen.
    Danach: Die aktuelle App wird geladen; iPad 2 kommt ohne Scan wieder in die Stunde (MT-67) und zeigt die Karte.
 3. Umgekehrt das Lehrergerät mit der älteren Version: Auf dem Lehrergerät läuft eine Aufgabe, die es nach der Veröffentlichung nicht mehr gibt oder deren Level jetzt weniger Karten hat, als die Aufgabe gerade zeigt. Das Lehrergerät neu laden.
-   Danach: Die Stunde ist wieder da (Kinder, iPads), die Aufgabe aber beendet: Rot steht „Aufgabe 1 ist beendet: Die Übung hat sich mit einer neuen App-Version geändert.“ Kein „Bitte die Seite neu laden“ auf dem Lehrergerät, und die iPads der Aufgabe zeigen nach ihrem Wiederbeitritt wieder ihre Übungen. Ein weiteres Neuladen bringt die Aufgabe nicht zurück und zeigt den Satz nicht noch einmal.
+   Danach: Die Aufgabe ist beendet, das Lehrergerät zeigt die Räder. Am Rad steht in der kleinen grauen Zeile, nur etwa 20 Sekunden, „Aufgabe 1 ist beendet: Die Übung hat sich mit einer neuen App-Version geändert.“ Kein „Bitte die Seite neu laden“ auf dem Lehrergerät.
+4. Auf dem Lehrergerät **„Per QR aufnehmen“** tippen.
+   Danach: Die Stunde ist noch da: Unter „Geräte und Kinder“ stehen die iPads und Kinder wie vorher, darunter rot derselbe Satz. Die iPads der Aufgabe zeigen nach ihrem Wiederbeitritt wieder ihre Übungen. Ein weiteres Neuladen bringt die Aufgabe nicht zurück und zeigt den Satz nicht noch einmal.
 
 ## MT-84: Name mit unsichtbaren Zeichen und ein abgewähltes Kind herausnehmen
 
