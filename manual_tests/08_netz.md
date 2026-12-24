@@ -602,6 +602,8 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
    Danach: Auf iPad 2 steht rot „Diese Aufgabe passt nicht zur App-Version dieses iPads. Bitte die Seite neu laden.“ mit dem Knopf **„Neu laden“**, keine leere Seite. Der Hinweis wird nicht vorgelesen. Fehlt die Übung auf dem iPad ganz, steht „Diese Übung gibt es auf diesem Gerät nicht – bitte die Seite neu laden.“
 2. Auf iPad 2 **„Neu laden“** tippen.
    Danach: Die aktuelle App wird geladen; iPad 2 kommt ohne Scan wieder in die Stunde (MT-67) und zeigt die Karte.
+3. Umgekehrt das Lehrergerät mit der älteren Version: Auf dem Lehrergerät läuft eine Aufgabe, die es nach der Veröffentlichung nicht mehr gibt oder deren Level jetzt weniger Karten hat, als die Aufgabe gerade zeigt. Das Lehrergerät neu laden.
+   Danach: Die Stunde ist wieder da (Kinder, iPads), die Aufgabe aber beendet: Rot steht „Aufgabe 1 ist beendet: Die Übung hat sich mit einer neuen App-Version geändert.“ Kein „Bitte die Seite neu laden“ auf dem Lehrergerät, und die iPads der Aufgabe zeigen nach ihrem Wiederbeitritt wieder ihre Übungen. Ein weiteres Neuladen bringt die Aufgabe nicht zurück und zeigt den Satz nicht noch einmal.
 
 ## MT-84: Name mit unsichtbaren Zeichen und ein abgewähltes Kind herausnehmen
 
