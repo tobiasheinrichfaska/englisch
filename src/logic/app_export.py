@@ -472,6 +472,12 @@ def dialogkarte(item: dict, antwort_verdeckt: bool = False) -> dict:
 
 # --- validation ---
 
+def _wort(x) -> bool:
+    """A word the app says on its own: text with a letter or digit (`wort_text` of „…“ or „–“ is None,
+    and the card that reads it would have nothing to say)."""
+    return _text(x) and wort_text(x) is not None
+
+
 def _ganz(x, von: int, bis: int) -> bool:
     return isinstance(x, int) and not isinstance(x, bool) and von <= x <= bis
 
@@ -526,6 +532,8 @@ def _validate_inhalt(art: str, wo_liste: str, eintraege: list) -> list[str]:
         elif art == "wortliste":
             if not all(_text(e.get(k)) for k in ("en", "de", "bild")):
                 errors.append(f"{wo}: needs 'en', 'de' and 'bild'")
+            elif not _wort(e["en"]):
+                errors.append(f"{wo}: 'en' needs a letter")
         elif art == "satzliste":
             errors += _dekodiert(e.get("text"), f"{wo} 'text'")
         elif art == "dialog":
@@ -537,6 +545,8 @@ def _validate_erklaerkarte(e: dict, wo: str) -> list[str]:
     hilfen = e.get("hilfen")
     if not all(_text(e.get(k)) for k in ("wort", "de", "bild")):
         return [f"{wo}: needs 'wort', 'de' and 'bild'"]
+    if not _wort(e["wort"]):
+        return [f"{wo}: 'wort' needs a letter"]
     if not isinstance(hilfen, list) or not 1 <= len(hilfen) <= MAX_HILFEN \
             or not all(isinstance(h, dict) and _text(h.get("en")) and _text(h.get("de")) for h in hilfen):
         return [f"{wo}: needs 1–{MAX_HILFEN} 'hilfen' with 'en' and 'de'"]
@@ -820,7 +830,7 @@ def _validate_dreistufen(stufe: dict, wo: str, vocab: dict) -> list[str]:
             and sum(1 for x in sets for i in vocab[x]["items"] if not (_text(i.get("en")) and i["en"].lower() in FUNKTIONSWOERTER)) < anzahl:  # a broken set is reported with the vocabulary
         errors.append(f"{wo}: the sets have fewer than {anzahl} words")
     elif not errors and all(isinstance(vocab[x].get("items"), list) and vocab[x]["items"] for x in sets) \
-            and all(isinstance(i, dict) and _text(i.get("en")) and _text(i.get("de")) and _text(i.get("emoji") or i.get("bild"))
+            and all(isinstance(i, dict) and _wort(i.get("en")) and _text(i.get("de")) and _text(i.get("emoji") or i.get("bild"))
                     for x in sets for i in vocab[x]["items"]) \
             and not _drei_verschieden(dreistufenwoerter(sets, vocab)):  # broken words are reported with the vocabulary
         errors.append(f"{wo}: no three words with different pictures and different words (the lesson would be empty)")
@@ -1101,6 +1111,8 @@ def _validate_vocab(vocab: dict[str, dict]) -> list[str]:
             continue
         errors += [f"{wo}, entry {nr}: needs 'emoji', 'en' and 'de'" for nr, item in enumerate(items, 1)
                    if not (isinstance(item, dict) and all(_text(item.get(k)) for k in ("emoji", "en", "de")))]
+        errors += [f"{wo}, entry {nr}: 'en' needs a letter" for nr, item in enumerate(items, 1)
+                   if isinstance(item, dict) and _text(item.get("en")) and not _wort(item["en"])]
     return errors + nah_fehler(vocab)
 
 
