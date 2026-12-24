@@ -2052,7 +2052,7 @@ async function statusLesbar(engine, pruefe) {
   await browser.close();
 }
 
-/** Storage blocked (Safari „Alle Cookies blockieren“): the story lives as long as the page, a level tap keeps it. */
+/** Storage blocked (Safari „Alle Cookies blockieren“): story, level and names live as long as the page. */
 async function geschichteOhneSpeicher(engine, pruefe) {
   const browser = await playwright[engine].launch();
   const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
@@ -2093,6 +2093,18 @@ async function geschichteOhneSpeicher(engine, pruefe) {
   await page.waitForTimeout(600);
   pruefe('Schreiben ohne Speicher: ein Level-Tipp behält die Geschichte und den Hinweis „nicht gespeichert“',
     vorher && (await steht()) && (await hinweis()), `vorher ${vorher}`);
+  // Leaving the exercise and opening it again: the level chosen stays (regression: back to level 1), and so do the story
+  // and the names (no „Wer macht mit?“).
+  await page.getByRole('button', { name: /Zurück/ }).last().click();
+  await rad.waitFor({ timeout: 10000 }).catch(() => undefined);
+  await page.waitForTimeout(700);
+  await s.focus();
+  await s.press('Enter');
+  await rad.waitFor({ state: 'detached', timeout: 10000 }).catch(() => undefined);
+  await page.waitForTimeout(800);
+  const gewaehlt = await page.getByRole('group', { name: 'Level wählen' }).getByRole('button', { name: /^Level 2/ }).getAttribute('aria-pressed').catch(() => null);
+  pruefe('Ohne Speicher: nach Verlassen und Wiederöffnen gilt noch Level 2, die Geschichte und die Namen sind noch da',
+    gewaehlt === 'true' && (await steht()) && (await page.getByLabel('Name', { exact: true }).count()) === 0, `Level 2 gedrückt: ${gewaehlt}`);
   await browser.close();
 }
 
