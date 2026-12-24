@@ -37,6 +37,7 @@ vi.mock('react', async (original) => {
 vi.mock('../../src/io/geschichte', () => ({
   geschichteLaden: () => ({ figuren: ['Rex'], eintraege: [{ art: 'beschreibung', von: 'Mia', text: 'It is a sunny day.' }] }),
   geschichteSpeichern: () => true,
+  geschichteNurAufDerSeite: () => false,
 }));
 
 interface Knoten {

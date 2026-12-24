@@ -35,6 +35,7 @@ vi.mock('../../src/io/geschichte', () => ({
     ],
   }),
   geschichteSpeichern: (stand: { eintraege: unknown[] }) => gespeichert(stand),
+  geschichteNurAufDerSeite: () => false,
 }));
 
 interface Knoten {

@@ -1,6 +1,6 @@
 import { Ansage } from '../Ansage';
 import { useEffect, useId, useRef, useState } from 'react';
-import { geschichteLaden, geschichteSpeichern } from '../../io/geschichte';
+import { geschichteLaden, geschichteNurAufDerSeite, geschichteSpeichern } from '../../io/geschichte';
 import { uebernehmen, eintragPruefen, gueltigeFigur, einfuegen, type Eintrag, type Gespeichert } from '../../logic/schreiben/geschichte';
 import { WISCH_GESPERRT, wischGesperrt } from '../../logic/navigation/wischsperre';
 import { zuPhase, type Phase, type SchreibSeite } from '../../logic/schreiben/seite';
@@ -101,7 +101,8 @@ export function SchreibRunde({
   const [gewaehlt, setFigur] = useState<string>();
   const [text, setText] = useState('');
   const [alleZeigen, setAlleZeigen] = useState(false);
-  const [nichtGespeichert, setNichtGespeichert] = useState(false);
+  // A story kept only in this page (storage off) says so again after a level tap or a return to the exercise.
+  const [nichtGespeichert, setNichtGespeichert] = useState(geschichteNurAufDerSeite);
   const speichern = (neu: Gespeichert) => {
     setStand(neu);
     setNichtGespeichert(!geschichteSpeichern(neu));

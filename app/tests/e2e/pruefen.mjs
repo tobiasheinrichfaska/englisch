@@ -2052,6 +2052,50 @@ async function statusLesbar(engine, pruefe) {
   await browser.close();
 }
 
+/** Storage blocked (Safari „Alle Cookies blockieren“): the story lives as long as the page, a level tap keeps it. */
+async function geschichteOhneSpeicher(engine, pruefe) {
+  const browser = await playwright[engine].launch();
+  const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
+  const { page } = await seiteMitTon(context);
+  await page.addInitScript(() => {
+    for (const f of ['getItem', 'setItem', 'removeItem', 'clear', 'key']) {
+      Storage.prototype[f] = () => {
+        throw new DOMException('blocked', 'SecurityError');
+      };
+    }
+  });
+  await page.goto(SEITE);
+  const rad = page.getByRole('button', { name: 'Per QR aufnehmen' });
+  await rad.waitFor({ timeout: 10000 });
+  const s = page.getByRole('button', { name: 'Schreiben · Lesen', exact: true });
+  await s.focus();
+  await s.press('Enter');
+  await rad.waitFor({ state: 'detached', timeout: 10000 }).catch(() => undefined);
+  await page.waitForTimeout(600);
+  for (const n of ['Mia', 'Tom']) {
+    await page.getByLabel('Name', { exact: true }).fill(n);
+    await page.getByRole('button', { name: 'Dazu' }).click();
+    await page.waitForTimeout(300);
+  }
+  await page.getByRole('button', { name: /^Los geht/ }).click();
+  await page.waitForTimeout(600);
+  await page.getByRole('button', { name: 'Los ▶' }).click();
+  await page.waitForTimeout(450);
+  await page.getByRole('textbox', { name: /auf Englisch|weitererzählen/ }).fill('It is sunny.');
+  await page.getByRole('button', { name: /^Fertig ✓/ }).click();
+  await page.waitForTimeout(450);
+  await page.getByRole('button', { name: 'Level 1', exact: true }).click();
+  await page.waitForTimeout(450);
+  const steht = () => page.getByText('Eure Geschichte hat schon 1 Teil.').isVisible();
+  const hinweis = () => page.getByText('Die Geschichte wird auf diesem Gerät nicht gespeichert.').isVisible();
+  const vorher = (await steht()) && (await hinweis());
+  await page.getByRole('group', { name: 'Level wählen' }).getByRole('button', { name: /^Level 2/ }).click();
+  await page.waitForTimeout(600);
+  pruefe('Schreiben ohne Speicher: ein Level-Tipp behält die Geschichte und den Hinweis „nicht gespeichert“',
+    vorher && (await steht()) && (await hinweis()), `vorher ${vorher}`);
+  await browser.close();
+}
+
 async function namenAllerSeiten(engine, pruefe) {
   const browser = await playwright[engine].launch();
   const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
@@ -4031,6 +4075,7 @@ for (const engine of engines) {
     await uebungen(engine, pruefe);
     await namenAllerSeiten(engine, pruefe);
     await statusLesbar(engine, pruefe);
+    await geschichteOhneSpeicher(engine, pruefe);
     await verbindung(engine, pruefe);
     await langeNamen(engine, pruefe);
     await tonBeitritt(engine, pruefe);
