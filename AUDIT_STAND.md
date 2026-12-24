@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-14, after round 76)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-24, after round 92)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -33,7 +33,8 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
 
 ## State
 
-- `origin/test` at `6a3739f` (after #265; later commits: `git log origin/main..origin/test`). `main` was released from `test` via #267 (2026-12-16).
+- `origin/test` at `769338a` (after #294; later commits: `git log origin/main..origin/test`). `main` was released from `test` via #267 (2026-12-16);
+  #268 to #294 are on `test` only.
 - Rounds 37 and 38 (fixed, merged): #155 to #161 (accessible name of "⚑ Klingt falsch?", wheel label
   contrast, unpinned guards in publishing, Stunde, `io/` and the generator). The Dependabot alert on
   `minimatch` is stale (`test` locks 11.0.10); resolved by the release `test` → `main` (#267, 2026-12-16), which
@@ -205,14 +206,47 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
   - Round 75 (base `6a3739f`): all five areas were clean (counter 1).
   - Round 76 (base `6a3739f`): all five areas were clean (counter 2). **Stop condition reached:** two consecutive
     complete audits without a finding.
+  - A second cycle started at round 77 (look for what earlier rounds missed, vary the methods: fuzzing, browser
+    runs, less-visited files). Counted findings and PRs merged into `test` (#268 before it: test-only wait in
+    `pruefen`):
+  - Round 77: #269 `CLAUDE.md` „Open points“ and this file's status after the release.
+  - Round 78: #270 print fit check for story pages and sentence cards (`src/logic/fit.py`); #271 focus rescue skips
+    a woken `FOKUS_ZEILE` reorder arrow (MT-80 step 6); #272 „Nein, weiter“ and a tap next to „Neu anfangen?“ only
+    close it and stamp the step guard (MT-50 5c').
+  - Round 79: #273 MT-80 steps 6–7 name Lea as the reader; #274 print fit: role names wider than the speaker pill
+    refused, fixed line height on print pages, zoo limit 11 lines; #275 the held press that closes „Neu
+    anfangen?“ from outside is swallowed (`folgeKlickSchlucken`).
+  - Round 80: #276 ABC list words wider than their cell refused; #277 MT-50 5c' taps the hidden result „?“.
+  - Round 81: #278 the arithmetic choice covers both ranges evenly (`gleichmaessig`).
+  - Round 82: #279 MT-58 example card, `tests/test_manual_tests.py` checks the arithmetic examples; #280
+    `gleichmaessig` also balances the result (Bis 20 reaches 18, Bis 10 covers 1–10, MT-50 example 29 + 43).
+  - Round 83: #281 levels with at most 100 tasks take all tasks; #282 Steuerung shows no empty order box with one
+    child and no next cards.
+  - Round 84: all five areas were clean (counter 1).
+  - Round 85: #283 blank required texts in lessons and the app menu refused (`is_text`); #284 the focus goes to
+    the „Einladung“ group when the invitation is replaced without a press, the Ton button stays (MT-76 step 11);
+    #285 a ruled-out number in Zahlen und Preise L5 is named „<Betrag>, falsch“. Counter 0.
+  - Round 86: #286 blank optional texts and brace-only level names refused; #287 „Der Ton läuft in Schleife“ only
+    while an invitation plays; #288 general focus rule without a press (`logic/fokus/rettung.ts`, groups
+    „Verbindung: iPad N“ and „Beitreten“, MT-FR step 15).
+  - Round 87: #289 MT-FR step 15 preconditions; #290 app words without a letter or digit are a FEHLER.
+  - Round 88: #291 restored host tasks that no longer fit the data are dropped with a notice (MT-83 step 3).
+  - Round 89: #292 MT-83 steps 3–4 (wheel status line, „Per QR aufnehmen“); #293 the Schreiben story is kept in
+    memory when storage is blocked.
+  - Round 90: #294 names and level are kept in memory when storage is blocked (also sent at a join).
+  - Round 91 (base `769338a`): all five areas were clean (counter 1).
+  - Round 92 (base `769338a`): all five areas were clean (counter 2). **Stop condition reached again:** two consecutive complete
+    audits without a finding.
   - No finding: round 59 all five areas; round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
 - The clean-round counter is **2** after round 76: round 51 was clean, rounds 52 to 58 had findings, round 59 was
   clean, rounds 60 to 65 had findings, round 66 was clean (counter 1), rounds 67 to 71 had findings (#230, #232,
   #233, #235 to #239, #241 to #243, #245, #246, #248, #249, #251 to #253, #255 to #261), round 72 was clean
-  (counter 1), rounds 73 and 74 had findings (#263 to #265), rounds 75 and 76 were clean (counter 2). The goal of
-  two consecutive clean whole-project rounds is reached.
+  (counter 1), rounds 73 and 74 had findings (#263 to #265), rounds 75 and 76 were clean (counter 2). Second
+  cycle: rounds 77 to 83 had findings (#269 to #282), round 84 was clean (counter 1), rounds 85 to 90 had findings
+  (#283 to #294), rounds 91 and 92 were clean. The counter is **2** after round 92: the goal of two consecutive
+  clean whole-project rounds is reached.
 
 ## Known and left (judgement calls, do not report again)
 
@@ -271,10 +305,23 @@ into the card padding, and a 72 px price is 1 px past the edge; in round 52 not 
 - Optional feature idea, not implemented: a reloaded removed iPad could be told "entfernt" without scanning
   an invitation.
 - Pronunciation of "read", "present", "close", "use" in the MP3 files was never listened to by an auditor.
-- Not counted in rounds 72 to 76, noted for a decision: the error page says „deine Namen bleiben erhalten“ even
-  when storage fails; an iPad on the released `main` build does not know the `entfernt` message (mixed versions
-  before the release only; not reproduced); MuenzRunde has no heading that takes the focus at a new task, unlike
-  WortRunde.
+- Listen to the new arithmetic clips („Nine minus six/seven is …“ and the other minus clips of #278/#280); listening
+  candidates: the fast „Did Lea drink juice yesterday?“ / „Was it cold yesterday?“, hyphenated numbers and the
+  pauses before „is“.
+- Hand tests of the second cycle: MT-FR step 15 (focus without a press, #288), MT-76 step 11 (replaced invitation,
+  #284), MT-83 steps 3–4 (#291, #292), MT-50 5c' (#272, #275, #277); the iPad silent switch may mute the sound
+  invitation (MT-76).
+- Not counted in rounds 72 to 92, noted for a decision: the error page says „deine Namen bleiben erhalten“ even
+  when storage fails (R73, R91); MuenzRunde has no heading that takes the focus at a new task, unlike WortRunde;
+  a Reihum task whose children were all removed keeps running (R84); every round starts with the first name
+  (MT-21 step 6, R83); after a correct answer the right option is shown only visually (R85, R86); lesson saves
+  ignore `namenSpeichern` false (R91); a refused whole name list leaves the iPad without a saved place (ghost-place
+  class, R77). Not counted in R92: the API floor list in `browser.test.ts` is incomplete (unpinned guard);
+  „Pence legen“ is not marked as English (`lang`); MT-63 step 3: Mia reads card 4 and card 5 one after the other
+  (R78 class); after „Stunde beenden“ the join page turns the camera on; child ids count up without a limit
+  (unreachable in practice); a `meldung` may carry bidi characters; `paket` and `pruefen` build on different
+  runners; a double tap on a Schreiben word chip inserts the word twice; the exercise frame is `role=dialog`
+  „Navigation“ without `aria-modal` (`Rahmen.tsx:42`), and the current breadcrumb step has no `aria-current`.
 
 ## Practical notes
 
