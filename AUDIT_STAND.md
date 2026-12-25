@@ -364,8 +364,8 @@ when the round took over; opening Meldungen from Netz aborts an open invitation 
 Chromium e2e is fixed (#195); one unexplained 10 s timeout remains, waiting for the img "Einladung" in "Lauf ohne
 Abbruch" (#189, second run): the invitation build (WebRTC) is probably slow on the Windows runner, not
 investigated; the Rahmen status repeat of an identical "Namen werden … nicht gespeichert" is not re-announced; the
-hint "Getrennt: … „Weiter ▶“" also shows on the finished page; `CLAUDE.md`'s hand-test list lacks MT-39 (new
-steps), MT-45 and MT-32 step 4 (listed in this file only); in round 50 not counted: "strawberries!" sits 14 px
+hint "Getrennt: … „Weiter ▶“" also shows on the finished page;
+in round 50 not counted: "strawberries!" sits 14 px
 into the card padding, and a 72 px price is 1 px past the edge; in round 52 not counted: the stunden PDFs are not in
 `.gitignore`, and Tabu helper words share a stem with the term. Left unguarded on purpose against the step guard (#249): „Per QR aufnehmen“, „iPad aufnehmen“, the task tabs and „Liste leeren“ (it goes through a system dialog).
 
