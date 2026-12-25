@@ -108,9 +108,11 @@ export function tastaturFokus(el: Element): boolean {
 /**
  * Marks (or unmarks) the keyboard focus on a field. Only a focus from the keyboard shows anything, so a tap leaves no
  * ring. An SVG piece gets a stroke on its own shape (not a box), a real button an outline. Written through the CSSOM
- * (`el.style`), which the CSP allows; removing the property restores what the element's attributes say.
+ * (`el.style`), which the CSP allows; removing the property restores what the element's attributes say. Its colour is the
+ * text colour around it (`currentColor`): it follows a switch between light and dark while the focus rests here
+ * (regression: the mark kept the old colour, dark on dark).
  */
-export function fokusMarke(el: Element, an: boolean, farbe: string): void {
+export function fokusMarke(el: Element, an: boolean): void {
   const stil = (el as HTMLElement | SVGElement).style;
   if (!stil) return;
   if (an && !tastaturFokus(el)) return;
@@ -119,7 +121,7 @@ export function fokusMarke(el: Element, an: boolean, farbe: string): void {
     const f = (form as SVGElement | null)?.style;
     if (!f) return;
     if (an) {
-      f.stroke = farbe;
+      f.stroke = 'currentColor';
       f.strokeOpacity = '1';
       f.strokeWidth = '3.5';
     } else {
@@ -128,7 +130,7 @@ export function fokusMarke(el: Element, an: boolean, farbe: string): void {
       f.removeProperty('stroke-width');
     }
   } else if (an) {
-    stil.outline = `2px solid ${farbe}`;
+    stil.outline = '2px solid currentColor';
     stil.outlineOffset = '-2px';
   } else {
     stil.outline = 'none';

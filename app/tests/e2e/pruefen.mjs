@@ -560,6 +560,19 @@ async function uebungen(engine, pruefe) {
     await page.keyboard.press('Tab');
     st = await stand();
     pruefe('Fokus: nach dem Weitertabben wandert die Markierung mit', st.markiert === 1, `${st.markiert} markiert`);
+    // The device switches between light and dark while the focus rests on a piece: the mark keeps the page's text colour.
+    const farben = () => page.evaluate(() => {
+      const p = document.activeElement?.querySelector('path, circle');
+      const text = document.activeElement?.closest('[role=dialog]');
+      return p && text ? [getComputedStyle(p).stroke, getComputedStyle(text).color] : ['', '-'];
+    });
+    const hell = await farben();
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.waitForFunction((alt) => getComputedStyle(document.querySelector('[role=dialog]')).color !== alt, hell[1], { timeout: 5000 });
+    const dunkel = await farben();
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.waitForFunction((alt) => getComputedStyle(document.querySelector('[role=dialog]')).color === alt, hell[1], { timeout: 5000 });
+    pruefe('Fokus: der Rand folgt dem Wechsel zwischen hell und dunkel', hell[0] === hell[1] && dunkel[0] === dunkel[1], `${hell} | ${dunkel}`);
     // A press with the mouse focuses the piece too, but draws nothing (fokusMarke: a tap is not keyboard focus).
     // Released elsewhere, so the press does not become a click that leaves the wheel.
     const stueck = page.locator('g[role=button]').first();
