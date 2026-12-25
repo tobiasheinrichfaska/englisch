@@ -204631,7 +204631,8 @@
          "nah": [
           "wetter",
           "heiss",
-          "sonne"
+          "sonne",
+          "sohn"
          ]
         },
         {
@@ -204675,7 +204676,10 @@
          "en": "yes",
          "de": "ja",
          "bild": "✅",
-         "sprechen": "yes"
+         "sprechen": "yes",
+         "nah": [
+          "rechts"
+         ]
         },
         {
          "en": "zebra",
@@ -204731,14 +204735,18 @@
          "bild": "👦",
          "sprechen": "he",
          "nah": [
-          "person"
+          "person",
+          "sohn"
          ]
         },
         {
          "en": "I",
          "de": "ich",
          "bild": "🙋",
-         "sprechen": "I"
+         "sprechen": "I",
+         "nah": [
+          "auge"
+         ]
         },
         {
          "en": "like",
@@ -204767,7 +204775,10 @@
          "en": "see",
          "de": "sehe, sehen",
          "bild": "👀",
-         "sprechen": "see"
+         "sprechen": "see",
+         "nah": [
+          "auge"
+         ]
         },
         {
          "en": "she",
@@ -204790,7 +204801,8 @@
          "bild": "👥",
          "sprechen": "they",
          "nah": [
-          "leute"
+          "leute",
+          "paar"
          ]
         },
         {
@@ -204799,20 +204811,27 @@
          "bild": "🫂",
          "sprechen": "we",
          "nah": [
-          "leute"
+          "leute",
+          "paar"
          ]
         },
         {
          "en": "you",
          "de": "du, ihr",
          "bild": "👉",
-         "sprechen": "you"
+         "sprechen": "you",
+         "nah": [
+          "rechts"
+         ]
         },
         {
          "en": "your",
          "de": "dein, deine",
          "bild": "👉",
-         "sprechen": "your"
+         "sprechen": "your",
+         "nah": [
+          "rechts"
+         ]
         }
        ],
        "anzahl": 3
@@ -205035,7 +205054,8 @@
          "bild": "✍️",
          "sprechen": "write",
          "nah": [
-          "stift"
+          "stift",
+          "rechts"
          ]
         },
         {
@@ -205185,7 +205205,8 @@
           "familie",
           "freund",
           "leute",
-          "person"
+          "person",
+          "paar"
          ]
         },
         {
@@ -205197,7 +205218,8 @@
           "familie",
           "freund",
           "leute",
-          "person"
+          "person",
+          "paar"
          ]
         },
         {
@@ -205406,7 +205428,8 @@
          "sprechen": "child",
          "nah": [
           "kind",
-          "person"
+          "person",
+          "sohn"
          ]
         },
         {
@@ -205682,7 +205705,10 @@
          "en": "pear",
          "de": "Birne",
          "bild": "🍐",
-         "sprechen": "pear"
+         "sprechen": "pear",
+         "nah": [
+          "paar"
+         ]
         },
         {
          "en": "lemon",
@@ -205738,7 +205764,8 @@
          "sprechen": "friend",
          "nah": [
           "freund",
-          "leute"
+          "leute",
+          "paar"
          ]
         },
         {
@@ -206169,7 +206196,8 @@
          "nah": [
           "wetter",
           "heiss",
-          "sonne"
+          "sonne",
+          "sohn"
          ]
         },
         {
@@ -206213,7 +206241,10 @@
          "en": "yes",
          "de": "ja",
          "bild": "✅",
-         "sprechen": "yes"
+         "sprechen": "yes",
+         "nah": [
+          "rechts"
+         ]
         },
         {
          "en": "zebra",
@@ -206261,14 +206292,18 @@
          "bild": "👦",
          "sprechen": "he",
          "nah": [
-          "person"
+          "person",
+          "sohn"
          ]
         },
         {
          "en": "I",
          "de": "ich",
          "bild": "🙋",
-         "sprechen": "I"
+         "sprechen": "I",
+         "nah": [
+          "auge"
+         ]
         },
         {
          "en": "like",
@@ -206297,7 +206332,10 @@
          "en": "see",
          "de": "sehe, sehen",
          "bild": "👀",
-         "sprechen": "see"
+         "sprechen": "see",
+         "nah": [
+          "auge"
+         ]
         },
         {
          "en": "she",
@@ -206320,7 +206358,8 @@
          "bild": "👥",
          "sprechen": "they",
          "nah": [
-          "leute"
+          "leute",
+          "paar"
          ]
         },
         {
@@ -206329,20 +206368,27 @@
          "bild": "🫂",
          "sprechen": "we",
          "nah": [
-          "leute"
+          "leute",
+          "paar"
          ]
         },
         {
          "en": "you",
          "de": "du, ihr",
          "bild": "👉",
-         "sprechen": "you"
+         "sprechen": "you",
+         "nah": [
+          "rechts"
+         ]
         },
         {
          "en": "your",
          "de": "dein, deine",
          "bild": "👉",
-         "sprechen": "your"
+         "sprechen": "your",
+         "nah": [
+          "rechts"
+         ]
         },
         {
          "en": "school",
@@ -206557,7 +206603,8 @@
          "bild": "✍️",
          "sprechen": "write",
          "nah": [
-          "stift"
+          "stift",
+          "rechts"
          ]
         },
         {
@@ -206699,7 +206746,8 @@
           "familie",
           "freund",
           "leute",
-          "person"
+          "person",
+          "paar"
          ]
         },
         {
@@ -206711,7 +206759,8 @@
           "familie",
           "freund",
           "leute",
-          "person"
+          "person",
+          "paar"
          ]
         },
         {
@@ -206920,7 +206969,8 @@
          "sprechen": "child",
          "nah": [
           "kind",
-          "person"
+          "person",
+          "sohn"
          ]
         },
         {
@@ -207188,7 +207238,10 @@
          "en": "pear",
          "de": "Birne",
          "bild": "🍐",
-         "sprechen": "pear"
+         "sprechen": "pear",
+         "nah": [
+          "paar"
+         ]
         },
         {
          "en": "lemon",
@@ -207236,7 +207289,8 @@
          "sprechen": "friend",
          "nah": [
           "freund",
-          "leute"
+          "leute",
+          "paar"
          ]
         },
         {
