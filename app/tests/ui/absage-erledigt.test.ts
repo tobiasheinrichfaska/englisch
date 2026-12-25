@@ -76,6 +76,8 @@ describe('a refused name', () => {
     let namen: readonly string[] = ['Mia', 'Tom'];
     const zeige = () => {
       platz = 0;
+      Teilnehmer({ namen, onNamen: () => undefined, onLos: () => undefined } as unknown as Parameters<typeof Teilnehmer>[0]);
+      platz = 0; // a state set while rendering: React renders once more
       return Teilnehmer({ namen, onNamen: (n: readonly string[]) => void (namen = n), onLos: () => undefined } as Parameters<typeof Teilnehmer>[0]);
     };
     const feld = finde(zeige(), (k) => k.type === 'input');
@@ -84,6 +86,23 @@ describe('a refused name', () => {
     expect(rot(zeige())).toBe('„mia“ ist schon dabei.');
     tippe(knopf(zeige(), 'Mia entfernen')?.props['onClick']);
     expect(namen).toEqual(['Tom']);
+    expect(rot(zeige())).toBe('');
+  });
+
+  it('… and when the teacher\'s device takes that child away', async () => {
+    const { Teilnehmer } = await import('../../src/ui/uebungen/Teilnehmer');
+    let namen: readonly string[] = ['Mia', 'Tom'];
+    const zeige = () => {
+      platz = 0;
+      Teilnehmer({ namen, onNamen: () => undefined, onLos: () => undefined } as unknown as Parameters<typeof Teilnehmer>[0]);
+      platz = 0; // a state set while rendering: React renders once more
+      return Teilnehmer({ namen, onNamen: () => undefined, onLos: () => undefined } as unknown as Parameters<typeof Teilnehmer>[0]);
+    };
+    (finde(zeige(), (k) => k.type === 'input')?.props['onChange'] as (e: unknown) => void)({ target: { value: 'mia' } });
+    tippe(finde(zeige(), (k) => k.type === 'form')?.props['onSubmit']);
+    namen = ['Mia', 'Tom']; // a new state of the lesson, the same children: the refusal still holds
+    expect(rot(zeige())).toBe('„mia“ ist schon dabei.');
+    namen = ['Tom'];
     expect(rot(zeige())).toBe('');
   });
 });

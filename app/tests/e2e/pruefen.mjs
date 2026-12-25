@@ -3636,8 +3636,23 @@ async function tonOhneEinladung(engine, pruefe) {
     return;
   }
   await gastgeber.getByRole('img', { name: 'Einladung' }).waitFor({ timeout: 15000 });
-  await gastgeber.getByRole('button', { name: '🔊 Einladung als Ton senden' }).click();
   const laeuft = gastgeber.getByText('Der Ton läuft in Schleife', { exact: false });
+  // R99-T1: a start that fails says so in red; the next tap that starts the sound takes it back.
+  const scheiterte = gastgeber.getByText('Der Ton ließ sich nicht starten', { exact: false });
+  await gastgeber.evaluate(() => {
+    const echt = window.AudioContext;
+    window.AudioContext = function () {
+      window.AudioContext = echt;
+      throw new Error('kein Ton');
+    };
+  });
+  await gastgeber.getByRole('button', { name: '🔊 Einladung als Ton senden' }).click();
+  const gemeldet = await scheiterte.waitFor({ timeout: 5000 }).then(() => true, () => false);
+  await gastgeber.getByRole('button', { name: '🔊 Einladung als Ton senden' }).click();
+  const danach = await laeuft.waitFor({ timeout: 5000 }).then(() => true, () => false);
+  pruefe('Der Ton startet erst beim zweiten Tipp: „… ließ sich nicht starten“ geht, wenn er läuft', gemeldet && danach && (await scheiterte.count()) === 0);
+  await gastgeber.getByRole('button', { name: '🔇 Ton aus' }).click();
+  await gastgeber.getByRole('button', { name: '🔊 Einladung als Ton senden' }).click();
   const lief = await laeuft.waitFor({ timeout: 5000 }).then(() => true, () => false);
   await gastgeber.evaluate(() => {
     window.__ohneAngebot = true;

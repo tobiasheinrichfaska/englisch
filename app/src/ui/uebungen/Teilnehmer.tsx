@@ -35,6 +35,14 @@ export function Teilnehmer({
     setFehlerText(neu);
     if (neu !== undefined) setFehlerNr((n) => n + 1);
   };
+  // The list changed, also from the teacher's device: „„mia“ ist schon dabei.“ or „Mehr als 30 …“ may no longer be
+  // true (adjusted while rendering).
+  const liste = namen.join('\n');
+  const [gesehen, setGesehen] = useState(liste);
+  if (gesehen !== liste) {
+    setGesehen(liste);
+    setFehler(undefined);
+  }
   const dazu = () => {
     const r = nameHinzufuegen(namen, eingabe);
     if (r.ok) {
@@ -137,8 +145,6 @@ export function Teilnehmer({
                 onClick={() => {
                   if (!schrittFrei(true)) return;
                   onNamen(nameEntfernen(namen, i));
-                  // „„mia“ ist schon dabei.“ or „Mehr als 30 …“ may no longer be true.
-                  setFehler(undefined);
                 }}
                 style={{ ...knopf, minWidth: ZIEL, minHeight: ZIEL, padding: '0 8px', fontSize: 18, background: 'transparent', borderRadius: 999 }}
               >
