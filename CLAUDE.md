@@ -111,7 +111,9 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
   teacher's camera.
 - One invitation admits one iPad; several join one after the other.
 - The system back gesture does nothing in a running round and on the rejoin page; leave through the page's own
-  buttons.
+  buttons. Exception: in Safari from iPadOS 16 a page that opened without a tap (a task that arrives, a reload, the
+  rejoin page) is protected only from the first tap in it on; a swipe before that leaves the app when another site was
+  open before it in the tab (WebKit skips history entries pushed more than 10 s after the last tap).
 - „entfernt“ is told only until the Lehrergerät reloads (`entfernte` in `StundeKontext.tsx` is memory-only); afterwards a removed iPad joins as a new iPad without a notice.
 - The Unicode denylist for emoji (test) is maintained by hand.
 - The browser checks run in Chromium on Windows and in WebKit on Linux (the Windows runner has no audio device

@@ -102,10 +102,13 @@ export function fragmentAbraeumen(fenster: Verlaufsfenster): boolean {
 /**
  * Pushes the entry of a page ({app:'seite'}). An invitation fragment stays on the new entry (a reload of the page
  * opens it again) but goes off the entry below: a reload of the used-up page steps back onto that one
- * (seiteneintragBeimStart), and it must not open the invitation a second time.
+ * (seiteneintragBeimStart), and it must not open the invitation a second time. `adresse`: the entry is pushed anew
+ * with the address it had.
  */
-export function seiteneintragAnlegen(fenster: Verlaufsfenster & { readonly history: { pushState(state: unknown, unused: string, url: string): void } }): void {
-  const adresse = fenster.location.pathname + fenster.location.search + fenster.location.hash;
+export function seiteneintragAnlegen(
+  fenster: Verlaufsfenster & { readonly history: { pushState(state: unknown, unused: string, url: string): void } },
+  adresse = fenster.location.pathname + fenster.location.search + fenster.location.hash,
+): void {
   fragmentAbraeumen(fenster);
   fenster.history.pushState({ app: 'seite' }, '', adresse);
 }
