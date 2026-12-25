@@ -16,14 +16,16 @@ import { abstandErreicht } from '../../logic/meldungen/meldungen';
 import { vorlesen } from '../../io/vorlesen';
 import { stundeSchuetzen } from '../../io/wachbleiben';
 import { ablaufAus, zuhoerenFuer } from '../../logic/stunde/ablauf';
+import { ALTES_IPAD_TEXT, abdruecke, type FremdeDaten } from '../../logic/stunde/passung';
 import {
+  abgelehntText,
   anfrageText,
   anwenden,
   gastgeberEmpfaengt,
   geraetEmpfaengt,
   standText,
 } from '../../logic/stunde/nachrichten';
-import { aufgabeName, geraetDazu, geraeteDerAufgabe, geraetWeg, keinPlatz, kinderAn, neueAufgabeId, stundeNeu, uebungBeenden, uebungStarten, type Ablauf, type Ergebnis } from '../../logic/stunde/stunde';
+import { aufgabeName, aufgabeVon, geraetDazu, geraeteDerAufgabe, geraetWeg, keinPlatz, kinderAn, neueAufgabeId, stundeNeu, uebungBeenden, uebungStarten, type Ablauf, type Ergebnis } from '../../logic/stunde/stunde';
 import { vollText, verbindungLesen, verbindungText, type Verbindungsnachricht, type VollGrund } from '../../logic/stunde/verbindung';
 import { ortszeit, probeDazu, versatz, VORLAUF_MS, type Probe } from '../../logic/stunde/uhr';
 import { ANMELDE_MS, VOLL_SCHLIESSEN_MS, eimerNehmen, eimerNeu } from '../../logic/stunde/drossel';
@@ -110,6 +112,8 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
   const gesendet = useRef(new Map<string, number>());
   /** iPads whose last send was skipped (full buffer): they get the current state when they next speak (nachholen.ts). */
   const verpasst = useRef(new Set<string>());
+  /** iPads with an app that sends no „daten“ → the task they were last told about (passung.ts). */
+  const alteIpads = useRef(new Map<string, string>());
   /** Ids the teacher took out of this lesson (cleared when the lesson ends); a claim of one is answered „entfernt“. */
   const entfernte = useRef(new Set<string>());
   const zaehler = useRef(start.zaehler);
@@ -157,8 +161,18 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
     };
     const geraetAendern = (id: string, f: (v: Verbunden) => Verbunden) => setVerbunden((alle) => alle.map((v) => (v.id === id ? f(v) : v)));
     const protokoll = (id: string, zeile: string) => geraetAendern(id, (v) => ({ ...v, log: [zeile, ...v.log].slice(0, 6) }));
+    const datenMerken = (id: string, werte: FremdeDaten) => geraetAendern(id, (v) => ({ ...v, daten: werte }));
+    /** An older app cannot compare its cards: it shows this as a refusal, once per task (its next state takes it away). */
+    const altesIpadWarnen = (id: string) => {
+      const s = sitzungRef.current;
+      const u = s?.rolle === 'gastgeber' ? aufgabeVon(s.stand, id) : undefined;
+      const lauf = u && `${u.aufgabe}:${u.seed}`;
+      if (!lauf || alteIpads.current.get(id) === lauf) return;
+      if (kanaele.current.get(id)?.senden(abgelehntText(id, ALTES_IPAD_TEXT))) alteIpads.current.set(id, lauf);
+    };
     const rundsenden = (text: string) => {
       anAlle(kanaele.current, text, verpasst.current);
+      for (const id of alteIpads.current.keys()) altesIpadWarnen(id);
     };
     /** The host's state changed: keep it and send it to every device. False when it was refused. */
     const neuerStand = (r: Ergebnis): boolean => {
@@ -233,6 +247,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
         verpasst.current.clear();
         gesendet.current.clear();
         gemeldet.current.clear();
+        alteIpads.current.clear();
         uhr.current = [];
         hatteKinder.current = false;
         namenAusstehend.current = undefined;
@@ -243,6 +258,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
       /** `platzFuer`: the connection came through that iPad's standing place — it is that iPad, whatever it says. */
       aufnehmen(kanal: Kanal, platzFuer?: string) {
         let id: string | undefined;
+        let datenDa = false;
         /** The device's first message decides who it is: its old place, or the next number. */
         const annehmen = (anspruch: { readonly id?: string | undefined; readonly kennung?: string | undefined }): string | undefined => {
           const s = sitzungRef.current;
@@ -286,9 +302,11 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
           verpasst.current.delete(geraet.id); // a new connection is caught up below
           const vorher = kanaele.current.get(geraet.id);
           kanaele.current.set(geraet.id, kanal);
+          alteIpads.current.delete(geraet.id);
           vorher?.schliessen(); // its old connection: only the new one counts (beiEnde below)
           const eintrag: Verbunden = { id: geraet.id, name: geraet.name, weg: kanal.weg, getrennt: false, log: [] };
           setVerbunden((alle) => (alle.some((v) => v.id === geraet.id) ? alle.map((v) => (v.id === geraet.id ? eintrag : v)) : [...alle, eintrag]));
+          kanal.senden(verbindungText({ t: 'daten', werte: abdruecke(daten) })); // before „hallo“: verbindung.ts
           kanal.senden(verbindungText({ t: 'hallo', name: geraet.name, id: geraet.id, gastgeber: s.ich }));
           if (zurueck) kanal.senden(standText(s.stand)); // nothing changed: only this device catches up
           else neuerStand(geraetDazu(s.stand, geraet));
@@ -315,7 +333,19 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
           if (kanaele.current.get(eigene) !== kanal) return; // replaced by a newer connection of the same iPad
           nachholen(kanal, eigene, verpasst.current, () => (sitzungRef.current?.rolle === 'gastgeber' ? standText(sitzungRef.current.stand) : undefined));
           if (v) {
-            if (v.t === 'uhr') kanal.senden(verbindungText({ t: 'zeit', a: v.a, b: Date.now() }));
+            if (v.t === 'uhr') {
+              kanal.senden(verbindungText({ t: 'zeit', a: v.a, b: Date.now() }));
+              // Messages keep their order: an app that knows „daten“ has answered it before it asks the time.
+              if (!datenDa) {
+                datenDa = true;
+                datenMerken(eigene, 'alt');
+                alteIpads.current.set(eigene, '');
+                altesIpadWarnen(eigene);
+              }
+            } else if (v.t === 'daten') {
+              datenDa = true;
+              datenMerken(eigene, v.werte);
+            }
             // „Klingt falsch?“ on an iPad: kept here under the iPad's name (never the name the iPad gives itself).
             else if (v.t === 'meldung') {
               const jetzt = Date.now();
@@ -358,12 +388,18 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
         setMeldung(undefined);
         setVerbunden([{ id: ZUM_GASTGEBER, name: GASTGEBER_NAME, weg: kanal.weg, getrennt: false, log: [] }]);
         // Who this iPad was before this connection, until the first state decides about the stored names.
+        let datenDa = false;
         let erstmals: { readonly vorher: Ausweis | undefined } | undefined;
         kanal.beiNachricht((text) => {
           if (kanaele.current.get(ZUM_GASTGEBER) !== kanal) return;
           const v = verbindungLesen(text);
           if (v) {
-            if (v.t === 'hallo') {
+            if (v.t === 'daten') {
+              datenDa = true;
+              datenMerken(ZUM_GASTGEBER, v.werte);
+              kanal.senden(verbindungText({ t: 'daten', werte: abdruecke(daten) }));
+            } else if (v.t === 'hallo') {
+              if (!datenDa) datenMerken(ZUM_GASTGEBER, 'alt');
               erstmals = { vorher: ausweisRef.current };
               setzen({ rolle: 'geraet', ich: v.id, name: v.name, gastgeber: v.gastgeber, stand: undefined });
               uhr.current = [];
@@ -550,7 +586,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
       verbunden: () => kanaele.current.has(ZUM_GASTGEBER),
     };
     return { api: stunde as StundeApi, verbund };
-  }, [ablauf, wieder]);
+  }, [ablauf, daten, wieder]);
   // Before any page's effect (children's effects run first): a page may hand over a rejoin code at once.
   useLayoutEffect(() => wieder.anbinden(verbund), [wieder, verbund]);
   // An iPad back from a reload takes its place by itself — unless it was opened with a code to use instead.

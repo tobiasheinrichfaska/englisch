@@ -16,7 +16,7 @@ import { FARBE, LEVEL_GEWAEHLT, NAME_UMBRUCH, NUR_VORLESEN, ZIEL, hauptknopf, kn
 import { Fuss } from './Fuss';
 import { ohneTastenwiederholung, useSchrittSperre } from '../uebungen/entprellen';
 import { VersionHinweis } from './VersionHinweis';
-import { schrittFehlt, unterRand } from '../../logic/stunde/passung';
+import { abdruecke, andereKarten, schrittFehlt, unterRand } from '../../logic/stunde/passung';
 import { endeDurchMeinenTipp } from './fussTipp';
 import { Steuerung } from './Steuerung';
 import { useStunde } from './stunde';
@@ -218,6 +218,10 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
   const meinZug = platz?.geraet.id === ich;
   const fertig = u.karte >= u.karten;
   const naechstes = uebung && rundenLevel(daten, u.id, u.level + 1) ? u.level + 1 : undefined;
+  // Another app version may build other cards from the same seed and number (passung.ts).
+  const fremd = (id: string) => andereKarten(abdruecke(daten), verbunden.find((v) => v.id === id && !v.getrennt)?.daten, u.id, u.level);
+  const andereIpads = gastgeber ? geraeteDerAufgabe(stand, u.aufgabe).filter((g) => fremd(g.id)).map((g) => g.name) : [];
+  const andererHost = gastgeber || !level || fertig || schrittFehlt(rundenSchritte(level, u.seed, u.wahlen), u.karte) ? undefined : fremd('gastgeber');
   const getrennte = verbunden.filter((v) => v.getrennt).map((v) => v.name);
   // A new round (or the end of the task) changes what lies under the finger: ask the guard, like the bar's steps.
   const nochmal = (level: number) => {
@@ -287,6 +291,23 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
             ? `Getrennt: ${getrennte.join(', ')} – über „iPad aufnehmen“ wieder beitreten lassen (alter Platz); bis dahin „Weiter ▶“ hier.`
             : null}
         </Ansage>
+        <Ansage style={{ margin: 0, fontSize: 17, color: FARBE.fehler }}>
+          {andereIpads.length > 0
+            ? `Andere App-Version: ${andereIpads.join(', ')}. Die Karten können dort anders sein. Bitte dort die Seite neu laden; hilft das nicht, dieses Lehrergerät neu laden.`
+            : null}
+        </Ansage>
+        {/* Out here, not in Schritt: it stays from card to card, so it is announced once. */}
+        {andererHost && (
+          <VersionHinweis
+            key={andererHost}
+            knopf={andererHost === 'anders'}
+            text={
+              andererHost === 'alt'
+                ? 'Das Lehrergerät hat eine ältere App-Version. Die Karten können anders sein. Bitte das Lehrergerät neu laden.'
+                : 'Dieses iPad hat eine andere App-Version als das Lehrergerät. Die Karten können anders sein. Bitte die Seite neu laden; hilft das nicht, das Lehrergerät neu laden.'
+            }
+          />
+        )}
         {!level ? (
           <VersionHinweis text="Diese Übung gibt es auf diesem Gerät nicht – bitte die Seite neu laden." />
         ) : fertig ? (

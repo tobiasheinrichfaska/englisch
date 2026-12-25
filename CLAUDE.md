@@ -102,6 +102,9 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
   the lesson on (below Safari 17 again after every return to the page).
 - Publishing deletes nothing: files of older versions stay in the storage until removed by hand.
 - A publication replaces the page of an open lesson at the next reload.
+- Devices of one round on different app versions can show different cards (each builds them from its own data). They
+  compare fingerprints per level (`logic/stunde/passung.ts`) and say which device to reload; the round goes on. An app
+  from before that (release of 2026-12-16) cannot compare: it is named in every task, also where the cards are the same.
 - A second browser tab on the same host device restores the stored lesson as a second host (both tabs write
   `englisch-stunde-gastgeber`); the iPad side has the `imBild` guard in `io/wiederaufnahme.ts`, the host has none.
 - The branch protection forces pull requests with green checks, it cannot tell who clicks merge.

@@ -611,6 +611,14 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
    Danach: Die Aufgabe ist beendet, das Lehrergerät zeigt die Räder. Am Rad steht in der kleinen grauen Zeile, nur etwa 20 Sekunden, „Aufgabe 1 ist beendet: Die Übung hat sich mit einer neuen App-Version geändert.“ Kein „Bitte die Seite neu laden“ auf dem Lehrergerät.
 4. Auf dem Lehrergerät **„Per QR aufnehmen“** tippen.
    Danach: Die Stunde ist noch da: Unter „Geräte und Kinder“ stehen die iPads und Kinder wie vorher, darunter rot derselbe Satz. Die iPads der Aufgabe zeigen nach ihrem Wiederbeitritt wieder ihre Übungen. Ein weiteres Neuladen bringt die Aufgabe nicht zurück und zeigt den Satz nicht noch einmal.
+5. **Andere Karten bei gleicher Anzahl:** iPad 2 hat noch die ältere App-Version offen (vor einer Veröffentlichung geöffnet, danach nicht neu geladen), Lehrergerät und iPad 1 haben die neue. Eine Übung starten, deren Karten sich geändert haben (zum Beispiel **Rechnen › Plus**, Level 2), für Kinder an beiden iPads.
+   Danach: Auf dem Lehrergerät steht rot über der Karte „Andere App-Version: iPad 2. Die Karten können dort anders sein. Bitte dort die Seite neu laden; hilft das nicht, dieses Lehrergerät neu laden.“ Auf iPad 2 steht rot „Dieses iPad hat eine andere App-Version als das Lehrergerät. …“ mit **„Neu laden“** über der Karte; iPad 1 zeigt nichts davon. Die Übung läuft weiter, der Satz bleibt beim Blättern stehen. **Nicht offensichtlich:** Kennt die App auf iPad 2 diesen Hinweis noch nicht (Veröffentlichung vom 16.12.2026 und älter), steht dort nur bei der ersten Karte unten „Dieses iPad hat eine ältere App-Version. …“, ohne Knopf, und das Lehrergerät nennt das iPad auch bei Übungen, deren Karten gleich sind.
+6. Auf iPad 2 die Seite neu laden.
+   Danach: iPad 2 kommt ohne Scan zurück und zeigt dieselbe Karte wie das Lehrergerät; der Satz ist auf beiden Geräten weg.
+7. Umgekehrt: Das Lehrergerät hat die ältere Version offen, die iPads die neue. Dieselbe Übung starten.
+   Danach: Auf den iPads steht rot „Das Lehrergerät hat eine ältere App-Version. Die Karten können anders sein. Bitte das Lehrergerät neu laden.“ (oder, wenn beide den Hinweis kennen, der Satz aus Schritt 5 auf beiden Seiten). Nach dem Neuladen des Lehrergeräts und dem Wiederaufnehmen der iPads (MT-68) ist er weg.
+8. Mit VoiceOver Schritt 5 wiederholen und dreimal weiterblättern.
+   Danach: Der Satz wird auf jedem Gerät einmal angesagt, nicht bei jeder Karte.
 
 ## MT-84: Name mit unsichtbaren Zeichen und ein abgewähltes Kind herausnehmen
 

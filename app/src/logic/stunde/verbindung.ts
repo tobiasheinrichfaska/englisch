@@ -8,10 +8,14 @@
 // clock is from the host's (uhr.ts), „spielen“ = the host has a clip played on the iPads of a task at a moment of
 // its clock, „meldung“ = an iPad passes on a „Klingt falsch?“ to the teacher's device; „platz“ = the host's
 // standing place for this iPad as a rejoin code (logic/netz/identitaet.ts): the iPad keeps it and takes it by
-// itself when its connection ends or after a reload. Read strictly.
+// itself when its connection ends or after a reload; „daten“ = the fingerprints of the sender's exercise data
+// (passung.ts). The host sends it right BEFORE „hallo“: an app from before it passes over everything unknown until it
+// is greeted, later it would show an error. An iPad answers with its own only then, so an older host never gets one
+// (it would take an unknown first message for a new iPad, and refuse a later one). Read strictly.
 import { meldungLesen } from '../meldungen/meldungen';
 import { ausBase64url } from '../netz/einladung';
 import { platzCodeLesen } from '../netz/identitaet';
+import { ABDRUECKE_WERT, type Abdruecke } from './passung';
 import { istKennung } from './stunde';
 import { MAX_GERAETE } from './typen';
 
@@ -29,7 +33,8 @@ export type Verbindungsnachricht =
   | { readonly t: 'zeit'; readonly a: number; readonly b: number }
   | { readonly t: 'spielen'; readonly text: string; readonly um: number }
   | { readonly t: 'meldung'; readonly text: string; readonly datei: string; readonly wo: string }
-  | { readonly t: 'platz'; readonly kennung: string; readonly code: string };
+  | { readonly t: 'platz'; readonly kennung: string; readonly code: string }
+  | { readonly t: 'daten'; readonly werte: Abdruecke };
 
 /** What a refused iPad shows (the host holds at most MAX_GERAETE devices, itself included). */
 export const VOLL_TEXT = `Die Stunde ist voll – es passen höchstens ${MAX_GERAETE - 1} iPads. Bitte beim Lehrergerät nachfragen.`;
@@ -71,6 +76,12 @@ export function verbindungLesen(text: string): Verbindungsnachricht | undefined 
   }
   if (o.t === 'platz') {
     return felder === 3 && istKennung(o.kennung) && istPlatzCode(o.code) ? { t: 'platz', kennung: o.kennung, code: o.code } : undefined;
+  }
+  if (o.t === 'daten') {
+    const w = o.werte;
+    if (felder !== 2 || typeof w !== 'object' || w === null || Array.isArray(w)) return undefined;
+    const gut = Object.entries(w).every(([id, x]) => istKennung(id) && typeof x === 'string' && ABDRUECKE_WERT.test(x));
+    return gut ? { t: 'daten', werte: w as Abdruecke } : undefined;
   }
   if (o.t === 'ende' && felder === 1) return { t: 'ende' };
   if (o.t === 'entfernt' && felder === 1) return { t: 'entfernt' };
