@@ -1,6 +1,5 @@
 // What the system's back gesture does on the full pages that replace the wheel (App.tsx). The wheel's own
-// pages are handled by useZurueckGeste in ReibNavi.
-import { ausFragment } from '../netz/einladung';
+// pages are handled by useZurueckGeste in ReibNavi. Also what marks the history entries (io/seitenVerlauf.ts).
 
 export type Seite = 'runde' | 'meldungen' | 'netz' | 'wieder';
 
@@ -55,31 +54,23 @@ export function zurueckAuf(seite: Seite): 'schliessen' | 'bleiben' {
   return seite === 'meldungen' || seite === 'netz' ? 'schliessen' : 'bleiben';
 }
 
-/** True for the state a page entry carries ({app:'seite'}, see useZurueckGeste). */
+/** True for the state a page's entry carries ({app:'seite'}, see io/seitenVerlauf.ts). */
 export function istSeitenzustand(state: unknown): boolean {
-  return typeof state === 'object' && state !== null && (state as { app?: unknown }).app === 'seite';
+  return appMarke(state)?.app === 'seite';
 }
 
-/**
- * What boot does with the history entry of a page that was open before a reload (state {app:'seite'}): the entry
- * and its state survive the reload, but the app boots at the wheel and has no page to close, so the first system
- * back would do nothing on screen. 'zurueck': step back onto the entry below (the same wheel) so that the next back
- * leaves the app. 'uebernehmen': the address holds an invitation fragment, so the Netz page opens again at boot;
- * it takes the entry over instead of pushing another one (else every reload would grow the history by one).
- * 'nichts': an ordinary entry.
- */
-export function seiteneintragBeimStart(state: unknown, hash: string): 'nichts' | 'uebernehmen' | 'zurueck' {
-  if (!istSeitenzustand(state)) return 'nichts';
-  return hash ? 'uebernehmen' : 'zurueck';
+/** True for the state of a used-up entry above the others, added by an address change ({app:'link'}). */
+export function istLinkzustand(state: unknown): boolean {
+  return appMarke(state)?.app === 'link';
 }
 
-/**
- * A popstate onto an entry with a page state while no page is open (forward after a back that closed the page):
- * the entry would show the wheel with a page state, and the next back would do nothing on screen. 'zurueck':
- * step back onto the entry below at once. 'nichts': anything else.
- */
-export function vorwaertsAufSeitenEintrag(state: unknown, seiteOffen: boolean): 'nichts' | 'zurueck' {
-  return !seiteOffen && istSeitenzustand(state) ? 'zurueck' : 'nichts';
+/** True for the state of a page's entry that was pushed without a tap (it survives a reload with the entry). */
+export function ohneTippGelegt(state: unknown): boolean {
+  return appMarke(state)?.ohneTipp === true;
+}
+
+function appMarke(state: unknown): { readonly app?: unknown; readonly ohneTipp?: unknown } | undefined {
+  return typeof state === 'object' && state !== null ? state : undefined;
 }
 
 /** The part of window the invitation fragment is taken off: the address and the history. */
@@ -90,8 +81,7 @@ export interface Verlaufsfenster {
 
 /**
  * Takes a used-up invitation fragment (#s=…) off the address of the current entry. The entry's state stays: it
- * may be the {app:'seite'} of the open page, and without it a reload or a forward onto the entry would boot at
- * the wheel above a landing entry (see seiteneintragBeimStart). True when a fragment was there.
+ * may be the {app:'seite'} of the open page, which tells it from the wheel's entry. True when a fragment was there.
  */
 export function fragmentAbraeumen(fenster: Verlaufsfenster): boolean {
   if (!fenster.location.hash) return false;
@@ -101,42 +91,23 @@ export function fragmentAbraeumen(fenster: Verlaufsfenster): boolean {
 
 /**
  * Pushes the entry of a page ({app:'seite'}). An invitation fragment stays on the new entry (a reload of the page
- * opens it again) but goes off the entry below: a reload of the used-up page steps back onto that one
- * (seiteneintragBeimStart), and it must not open the invitation a second time. `adresse`: the entry is pushed anew
- * with the address it had.
+ * opens it again) but goes off the entry below: the user ends there, and it must not open the invitation a second
+ * time. `adresse`: the entry is pushed anew with the address it had. `ohneTipp`: no tap or key press just before.
  */
 export function seiteneintragAnlegen(
   fenster: Verlaufsfenster & { readonly history: { pushState(state: unknown, unused: string, url: string): void } },
   adresse = fenster.location.pathname + fenster.location.search + fenster.location.hash,
+  ohneTipp = false,
 ): void {
   fragmentAbraeumen(fenster);
-  fenster.history.pushState({ app: 'seite' }, '', adresse);
+  fenster.history.pushState(ohneTipp ? { app: 'seite', ohneTipp } : { app: 'seite' }, '', adresse);
 }
 
 /**
- * A popstate that is no history traversal but an invitation link opened in this document (a fragment change
- * lands on a new entry without a page state). The system's back never lands on such an entry: the fragment
- * stays only on the entry of the open page, whose state marks it. The hooks must not take it for a back gesture.
+ * An invitation link opened inside the open document (no reload, so boot never sees it): whether the Netz page may open
+ * for it. It must not disturb a running round, the Meldungen, the Netz page itself or an exercise page of the wheel (its
+ * work is not saved). The wheel and the rejoin page give way.
  */
-export function istEinladungsLink(adresse: string, state: unknown): boolean {
-  return !istSeitenzustand(state) && ausFragment(adresse) !== undefined;
-}
-
-/**
- * An address change inside the open document (an invitation link pasted into the address bar of the open tab, or
- * tapped in another app that reuses it — no reload, so boot never sees it). Returns the packed invitation when the
- * Netz page may open for it, else undefined (no invitation, or the change must not disturb what is on screen).
- * It must not: a running round, the Meldungen, the Netz page itself, an exercise page of the wheel (its work is
- * not saved), or a traversal onto a page entry (forward after a back; that one steps back at once). The wheel
- * and the rejoin page give way.
- */
-export function einladungImOffenenTab(
-  adresse: string,
-  state: unknown,
-  zustand: { readonly seite: Seite | null; readonly radSeiteOffen: boolean },
-): Uint8Array | undefined {
-  if (!istEinladungsLink(adresse, state)) return undefined;
-  if (zustand.seite !== null && zustand.seite !== 'wieder') return undefined;
-  if (zustand.seite === null && zustand.radSeiteOffen) return undefined;
-  return ausFragment(adresse);
+export function einladungImOffenenTab(zustand: { readonly seite: Seite | null; readonly radSeiteOffen: boolean }): boolean {
+  return zustand.seite === 'wieder' || (zustand.seite === null && !zustand.radSeiteOffen);
 }

@@ -3815,7 +3815,7 @@ async function neuladenVerlauf(engine, pruefe) {
   pruefe('Verlauf: eine offene Seite legt einen Eintrag an', offen === 'seite', String(offen));
   await page.reload();
   await page.getByRole('button', { name: 'Per QR aufnehmen' }).waitFor({ timeout: 10000 });
-  await page.waitForTimeout(1500); // the boot steps back onto the entry below
+  await page.waitForTimeout(1500); // the app steps back onto the entry below
   await page.getByRole('button', { name: 'Per QR aufnehmen' }).waitFor({ timeout: 10000 });
   const nachher = await page.evaluate(() => history.state);
   pruefe('Verlauf: nach dem Neuladen trägt der Eintrag keinen Seitenzustand mehr', nachher === null, JSON.stringify(nachher));

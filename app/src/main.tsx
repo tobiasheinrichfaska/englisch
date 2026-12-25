@@ -2,8 +2,6 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { serviceWorkerAnmelden } from './io/serviceWorker';
 import { tonFreischaltenBeimErstenTipp } from './io/vorlesen';
-import { seiteneintragBeimStart } from './logic/navigation/zurueckSeite';
-import { eintragUebernehmen } from './ui/navigation/useZurueckGeste';
 import { App } from './ui/App';
 import { FehlerGrenze } from './ui/FehlerGrenze';
 
@@ -24,12 +22,6 @@ document.body.style.touchAction = 'manipulation';
 // min-content widths alone, so no button, chip or word card changes size and a word that fits never breaks.
 // A flex item sized by its min-content still needs NAME_UMBRUCH (ui/uebungen/stil.ts).
 document.documentElement.style.overflowWrap = 'break-word';
-
-// A reload keeps the history entry of the page that was open, but the app boots at the wheel: without this the
-// first system back would do nothing on screen and only the second would leave the app.
-const eintrag = seiteneintragBeimStart(window.history.state, window.location.hash);
-if (eintrag === 'zurueck') window.history.back();
-else if (eintrag === 'uebernehmen') eintragUebernehmen();
 
 // A clip the teacher's device starts on every iPad may only sound after a tap has played sound here (iPadOS).
 tonFreischaltenBeimErstenTipp();
