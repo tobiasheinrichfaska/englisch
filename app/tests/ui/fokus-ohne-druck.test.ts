@@ -25,12 +25,15 @@ class Attrappe {
   getAttribute(n: string) { return this.attribute[n] ?? null; }
   getClientRects() { return [1]; }
   closest() { return null; }
+  matches(auswahl: string) { return auswahl === ':disabled' && this.disabled; }
   focus() {
     if (this.disabled || seite.activeElement === this) return;
     seite.activeElement = this;
     melden('focusin', this);
   }
 }
+
+class KnopfAttrappe extends Attrappe {}
 
 const hoerer = new Map<string, Hoerer[]>();
 const melden = (art: string, target: Attrappe) => hoerer.get(art)?.forEach((f) => f({ target }));
@@ -63,11 +66,11 @@ beforeEach(async () => {
   vi.useFakeTimers();
   hoerer.clear();
   seite.activeElement = body;
-  ping = new Attrappe('BUTTON', karte);
+  ping = new KnopfAttrappe('BUTTON', karte);
   vi.stubGlobal('document', seite);
   vi.stubGlobal('window', { setTimeout: (f: () => void, ms: number) => setTimeout(f, ms), clearTimeout: (n: number) => clearTimeout(n) });
   vi.stubGlobal('HTMLElement', Attrappe);
-  vi.stubGlobal('HTMLButtonElement', Attrappe);
+  vi.stubGlobal('HTMLButtonElement', KnopfAttrappe);
   vi.stubGlobal('MutationObserver', class {
     constructor(f: () => void) { mutation = f; }
     observe() {}
@@ -108,5 +111,44 @@ describe('focus lost without a press: the control is disabled and back within mi
     sperren(true);
     vi.advanceTimersByTime(200);
     expect(wo()).toBe('BODY');
+  });
+});
+
+// R100-T1: the tick „iPad 1 macht mit“ is disabled when the only child leaves on the iPad; only buttons counted as
+// disabled, so the focus of the teacher's keyboard stayed at the top of the page.
+describe.each(['INPUT', 'SELECT', 'TEXTAREA'])('focus lost without a press: a disabled %s counts like a button', (art) => {
+  let feld: Attrappe;
+  const feldSperren = (an: boolean) => {
+    feld.disabled = an;
+    mutation();
+  };
+  const feldFallen = () => {
+    seite.activeElement = body;
+    melden('focusout', feld);
+  };
+  beforeEach(() => {
+    feld = new Attrappe(art, karte);
+    feld.focus();
+  });
+
+  it('the focus goes to its group', () => {
+    feldSperren(true);
+    feldFallen();
+    vi.advanceTimersByTime(200);
+    expect(wo()).toBe('DIV');
+  });
+
+  it('also when the browser keeps the focus on the disabled control (WebKit)', () => {
+    feldSperren(true);
+    vi.advanceTimersByTime(200);
+    expect(wo()).toBe('DIV');
+  });
+
+  it('usable again within milliseconds: back on it', () => {
+    feldSperren(true);
+    feldFallen();
+    feldSperren(false);
+    vi.advanceTimersByTime(200);
+    expect(wo()).toBe(art);
   });
 });

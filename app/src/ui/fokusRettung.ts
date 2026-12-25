@@ -51,8 +51,9 @@ interface Beobachtung {
   readonly start: number;
 }
 
+/** Any form control counts, not only buttons: the tick „iPad 1 macht mit“ is disabled when the last child leaves its iPad. */
 function gesperrt(knopf: HTMLElement) {
-  return (knopf instanceof HTMLButtonElement && knopf.disabled) || knopf.getAttribute('aria-disabled') === 'true';
+  return knopf.matches(':disabled') || knopf.getAttribute('aria-disabled') === 'true';
 }
 
 function bereichVon(b: Beobachtung): HTMLElement | undefined {
