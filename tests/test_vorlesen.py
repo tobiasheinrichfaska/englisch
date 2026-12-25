@@ -523,6 +523,46 @@ def test_the_hint_names_each_kind_of_text_that_did_not_fit(monkeypatch, tmp_path
     assert "„bed“ 5.0 s" in aus and "„go, went, gone“ (ein Wort zu lang)" in aus and "„Tom laughs.“ (Pause 1.5 s)" in aus
 
 
+@pytest.mark.parametrize("abbruch", [RuntimeError, KeyboardInterrupt])
+def test_a_clip_that_does_not_fit_is_named_after_a_failed_or_stopped_run(monkeypatch, tmp_path, capsys, abbruch):
+    """Regression: the misfit stayed in the cache and the next run published it without the hint. It is named until
+    its text gets a new take."""
+    kaputt = [abbruch]
+
+    def sprich(eingabe):
+        if eingabe.startswith("Mia") and kaputt:
+            raise kaputt[0]("Piper kaputt")
+        return 5.0 if eingabe.startswith("bed") else 1.0
+    argv, _, _ = _ohne_piper(monkeypatch, tmp_path, ["bed", "Mia sings."], sprich, {})
+    if abbruch is KeyboardInterrupt:
+        with pytest.raises(KeyboardInterrupt):
+            vorlesen.main(argv)
+    else:
+        assert vorlesen.main(argv) == 1
+        assert "„bed“ 5.0 s" in capsys.readouterr().out
+    kaputt.clear()
+    for _ in range(2):  # the run that publishes it and every later one
+        assert vorlesen.main(argv) == 0
+        assert "Hinweis – 1 Text(e)" in (aus := capsys.readouterr().out) and "„bed“ 5.0 s" in aus
+    (tmp_path / "fassungen.json").write_text('{"bed": 2}', encoding="utf-8")
+    monkeypatch.setattr(vorlesen, "einzelwort_grenze", lambda text: None)  # the new take fits
+    assert vorlesen.main(argv) == 0
+    assert "Hinweis" not in capsys.readouterr().out
+
+
+def test_a_committed_clip_takes_the_hint_of_the_cached_one_away(tmp_path):
+    """The note spoke of a cached clip that a committed one replaces."""
+    cache, ablage = tmp_path / "cache", tmp_path / "ablage"
+    cache.mkdir()
+    ablage.mkdir()
+    namen = vorlesen.clips(["bed"], vorlesen.einstellung("v", 1.15))
+    (ablage / namen["bed"]).write_bytes(rahmen(15))
+    (cache / namen["bed"]).write_bytes(rahmen(190))
+    vorlesen.hinweis_datei(cache / namen["bed"]).write_text("„bed“ 6.8 s", encoding="utf-8")
+    assert vorlesen.cache_abgleichen(namen, cache, ablage) == 1
+    assert not vorlesen.hinweis_datei(cache / namen["bed"]).exists()
+
+
 def test_a_sentence_in_parts_is_spoken_part_by_part():
     """Regression („five“ came out as „feef“): a text of IN_TEILEN is spoken part by part, each part as it
     stands (no comma for a one-word part: „Five,“ is sometimes closed, bare „Five“ is not), a part again
