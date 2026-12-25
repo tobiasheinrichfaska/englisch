@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import { rundenLevel, zuhoerenMoeglich, zuhoerenVoreingestellt } from '../../logic/stunde/ablauf';
-import { ichTue } from '../../logic/stunde/anzeige';
-import { ausgewaehlt, reiheFuer, type Modus } from '../../logic/stunde/stunde';
+import { ichTue, ohneKinderHinweis } from '../../logic/stunde/anzeige';
+import { reiheFuer, type Modus } from '../../logic/stunde/stunde';
 import type { AppDaten } from '../../logic/uebungen/typen';
 import { AUSWAHL, FARBE, hauptknopf, ZIEL } from '../uebungen/stil';
 import { NamenListe } from './NamenListe';
@@ -42,7 +42,6 @@ export function UebungFuerAlle({ daten, kinder, onGestartet }: { daten: AppDaten
   const reihe = reiheFuer(stand, kinder);
   const niemand = reihe.length === 0;
   const namen = reihe.map((id) => stand.kinder.find((k) => k.id === id)?.name ?? id);
-  const alleBesetzt = niemand && stand.aufgaben.length > 0 && ausgewaehlt(stand, new Set()).length === 0;
 
   return (
     <section aria-label="Übung für alle" style={{ display: 'flex', flexDirection: 'column', gap: 10, border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 14, background: '#fff' }}>
@@ -108,7 +107,7 @@ export function UebungFuerAlle({ daten, kinder, onGestartet }: { daten: AppDaten
       </fieldset>
       {niemand ? (
         <p style={{ margin: 0, color: FARBE.leise }}>
-          {alleBesetzt ? 'Alle iPads mit Kindern machen schon eine Aufgabe.' : 'Erst oben ein Kind an einem iPad ankreuzen.'}
+          {ohneKinderHinweis(stand)}
         </p>
       ) : modus === 'reihum' ? (
         <p data-testid="reihe" style={{ margin: 0, fontSize: 17 }}>

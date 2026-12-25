@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { dranZeile, hinweisZuruecknehmen, ichTue, meldungZu, mitGeraet, beitrittBesteht, naechster, offenFuer, phaseNach } from '../../../src/logic/stunde/anzeige';
+import { dranZeile, hinweisZuruecknehmen, ichTue, meldungZu, mitGeraet, beitrittBesteht, naechster, offenFuer, ohneKinderHinweis, phaseNach } from '../../../src/logic/stunde/anzeige';
 import {
   geraetDazu,
   geraetWeg,
   kindNeu,
+  kindVerlaesst,
   schnappen,
   stundeNeu,
   uebungStarten,
@@ -22,6 +23,20 @@ function ok(r: Ergebnis): Stand {
   if (!r.ok) throw new Error(`abgelehnt: ${r.fehler}`);
   return r.stand;
 }
+
+describe('ohneKinderHinweis', () => {
+  it('says what is missing: a child at an iPad, a tick, or a free iPad', () => {
+    let s = ok(geraetDazu(ok(geraetDazu(ok(stundeNeu(H, 'stunde-1')), A)), B));
+    expect(ohneKinderHinweis(s)).toBe('Erst oben ein Kind an ein iPad setzen.');
+    s = ok(kindNeu(s, 'Mia', A.id));
+    expect(ohneKinderHinweis(s)).toBe('Erst oben ein Kind an einem iPad ankreuzen.');
+    s = ok(uebungStarten(s, 'zoo', 26, 7, { kinder: s.kinder.map((k) => k.id) }));
+    expect(ohneKinderHinweis(s)).toBe('Alle iPads mit Kindern machen schon eine Aufgabe.');
+    // Her iPad is given up while the task runs and iPad 2 is free: nobody sits at an iPad.
+    s = ok(kindVerlaesst(s, (s.kinder[0] as { id: string }).id));
+    expect(ohneKinderHinweis(s)).toBe('Erst oben ein Kind an ein iPad setzen.');
+  });
+});
 
 describe('dranZeile', () => {
   const mia = { id: 'k1', name: 'Mia' };
