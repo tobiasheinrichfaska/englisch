@@ -96,6 +96,19 @@ export function namenLesen(gespeichert: unknown): readonly string[] {
   return namen;
 }
 
+/**
+ * A change of the names (`gezeigt` → `neu`) made on the list stored now: another tab may have changed it since the page
+ * read it. What was added and removed here counts; the names the other tab removed do not come back.
+ */
+export function namenZusammen(gespeichert: readonly string[], gezeigt: readonly string[], neu: readonly string[]): readonly string[] {
+  if (gleicheNamen(gespeichert, gezeigt)) return neu;
+  const bleiben = gespeichert.filter((n) => neu.includes(n) || !gezeigt.includes(n));
+  return namenLesen([...bleiben, ...neu.filter((n) => !gezeigt.includes(n))]);
+}
+
+/** The same names in the same order. */
+export const gleicheNamen = (a: readonly string[], b: readonly string[]): boolean => a.length === b.length && a.every((n, i) => n === b[i]);
+
 /** Who has card `karte`: the names in turn, from the first again after the last. */
 export function sprecher(namen: readonly string[], karte: number): string | undefined {
   if (namen.length === 0 || karte < 0) return undefined;

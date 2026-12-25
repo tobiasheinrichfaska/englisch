@@ -55,6 +55,15 @@ export function uebernehmen(
 }
 
 /**
+ * „Letzten Teil zurücknehmen“ on the story stored now: only the line the page shows last goes. When another tab has
+ * changed the story since, its lines stay.
+ */
+export function ohneLetzten(gespeichert: readonly Eintrag[], gezeigt: readonly Eintrag[]): readonly Eintrag[] {
+  const gleich = gespeichert.length === gezeigt.length && JSON.stringify(gespeichert.at(-1)) === JSON.stringify(gezeigt.at(-1));
+  return gleich ? gespeichert.slice(0, -1) : gespeichert;
+}
+
+/**
  * A starter or a word tapped into the text: „It is …“ adds „It is “ — only what stands before the „…“, so
  * „Where is …?“ adds „Where is “ and the child types the rest with its question mark (regression:
  * it added „Where is ? “); a word gets a space before it if needed.

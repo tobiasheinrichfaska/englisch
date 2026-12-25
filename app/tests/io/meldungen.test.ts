@@ -1,37 +1,49 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const m = new Map<string, string>();
-const GET = vi.fn((k: string) => m.get(k) ?? null);
+let voll = false; // the browser refuses to write
+let horcher = new EventTarget();
 
 beforeEach(() => {
   vi.resetModules();
-  vi.stubGlobal('window', {
-    localStorage: { getItem: GET, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k) },
-  });
+  voll = false;
+  horcher = new EventTarget();
+  const setItem = (k: string, v: string) => {
+    if (voll) throw new Error('QuotaExceededError');
+    m.set(k, v);
+  };
+  vi.stubGlobal(
+    'window',
+    Object.assign(horcher, { localStorage: { getItem: (k: string) => m.get(k) ?? null, setItem, removeItem: (k: string) => void m.delete(k) } }),
+  );
+  vi.stubGlobal('document', new EventTarget());
 });
 afterEach(() => {
   vi.unstubAllGlobals();
   m.clear();
-  GET.mockClear();
 });
 
 const MELDUNG = { text: 'It is a cat.', datei: '', wo: 'Lesen', von: 'dieses Gerät', zeit: 1 };
 
 describe('io/meldungen', () => {
-  it('reads storage once and then serves the list from memory', async () => {
-    const io = await import('../../src/io/meldungen');
-    io.meldungenLaden();
-    io.meldungenLaden();
-    expect(GET).toHaveBeenCalledTimes(1);
-  });
-
-  it('a saved report is visible at once, without reading storage again', async () => {
+  // Regression: the list was read once and the whole copy written back, so two tabs deleted each other's reports.
+  it('a new report joins what another tab stored in the meantime', async () => {
     const io = await import('../../src/io/meldungen');
     io.meldungSpeichern(MELDUNG);
-    GET.mockClear();
-    expect(io.meldungenLaden().map((x) => x.text)).toEqual(['It is a cat.']);
-    expect(GET).not.toHaveBeenCalled();
-    expect(JSON.parse(m.get('englisch-meldungen') ?? '[]')).toHaveLength(1);
+    const fremd = { ...MELDUNG, text: 'It is a dog.', zeit: 2, anzahl: 1 };
+    m.set('englisch-meldungen', JSON.stringify([fremd, ...JSON.parse(m.get('englisch-meldungen') ?? '[]')]));
+    expect(io.meldungenLaden().map((x) => x.text)).toEqual(['It is a dog.', 'It is a cat.']);
+    io.meldungSpeichern({ ...MELDUNG, text: 'It is a hen.', zeit: 3 });
+    expect(JSON.parse(m.get('englisch-meldungen') ?? '[]').map((x: { text: string }) => x.text)).toEqual(['It is a hen.', 'It is a dog.', 'It is a cat.']);
+  });
+
+  it('with storage refused the list lives as long as the page', async () => {
+    const io = await import('../../src/io/meldungen');
+    voll = true;
+    io.meldungSpeichern(MELDUNG);
+    io.meldungSpeichern({ ...MELDUNG, text: 'It is a dog.', zeit: 2 });
+    expect(io.meldungenLaden().map((x) => x.text)).toEqual(['It is a dog.', 'It is a cat.']);
+    expect(m.size).toBe(0);
   });
 
   it('tells listeners after every change, and not after they stopped', async () => {
@@ -43,8 +55,11 @@ describe('io/meldungen', () => {
     io.meldungenLeeren();
     expect(f).toHaveBeenCalledTimes(2);
     expect(io.meldungenLaden()).toEqual([]);
+    horcher.dispatchEvent(Object.assign(new Event('storage'), { key: 'englisch-meldungen' })); // another tab
+    expect(f).toHaveBeenCalledTimes(3);
     stop();
     io.meldungenLeeren();
-    expect(f).toHaveBeenCalledTimes(2);
+    horcher.dispatchEvent(Object.assign(new Event('storage'), { key: 'englisch-meldungen' }));
+    expect(f).toHaveBeenCalledTimes(3);
   });
 });
