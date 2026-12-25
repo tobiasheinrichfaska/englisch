@@ -471,6 +471,7 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
    Danach: Das Lehrergerät sperren (Seitentaste), wieder entsperren oder kurz zu einer anderen App wechseln und zurückkehren; das Zwitschern ist weiter zu hören (ohne neues Tippen). Bitte notieren, falls es still bleibt.
 2. iPad: **„QR aufnehmen“** › **„Beitreten (iPad)“** › **„🎤 Mit dem Mikrofon hören“**, das Mikrofon erlauben.
    Danach: „Gehört: … von … Teilen“, nach etwa 5–15 Sekunden der Antwort-Code. Bitte die Dauer und den Abstand notieren.
+   Danach: Der grüne Punkt für die **Kamera** (oben am Bildschirm) ist aus; der orange Punkt für das Mikrofon darf leuchten. Bitte auch einmal sehr schnell tippen, bevor das Kamerabild erscheint: Bleibt der grüne Punkt an, bitte notieren.
 3. Den Antwort-Code vor die Kamera des Lehrergeräts halten.
    Danach: „Verbunden mit iPad … ✓“. **Wichtig:** Klappt es hier nicht, obwohl es mit der Kamera klappt, bitte notieren.
 4. Schritt 2 mit einem zweiten iPad, dabei im Raum sprechen.

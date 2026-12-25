@@ -108,27 +108,19 @@ function KameraScan({
     rueckrufe.current = { onText, onBereit, onFehler };
   });
   useEffect(() => {
-    let scanner: { stop(): void } | undefined;
-    let aus = false;
+    const weg = new AbortController();
     const el = video.current;
     if (!el) return;
-    scannerStarten(el, (text) => rueckrufe.current.onText(text)).then(
-      (s) => {
-        if (aus) s.stop();
-        else {
-          scanner = s;
-          rueckrufe.current.onBereit?.();
-        }
+    scannerStarten(el, (text) => rueckrufe.current.onText(text), weg.signal).then(
+      () => {
+        if (!weg.signal.aborted) rueckrufe.current.onBereit?.();
       },
       // A refusal after the page was left must not act (it would still open a lesson).
       (e: unknown) => {
-        if (!aus) rueckrufe.current.onFehler(kameraFehler(e));
+        if (!weg.signal.aborted) rueckrufe.current.onFehler(kameraFehler(e));
       },
     );
-    return () => {
-      aus = true;
-      scanner?.stop();
-    };
+    return () => weg.abort();
   }, []);
   return <video ref={video} muted playsInline aria-label="Kamerabild" style={{ width: '100%', maxWidth: breite, borderRadius: 8, background: '#000' }} />;
 }
@@ -311,7 +303,6 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
     };
   }, []);
 
-  /** False when the text could not be looked at (no open invitation): the camera may read it again. */
   // The open invitation holds the addresses of the moment it was made: after a long sleep or a WLAN switch
   // (like the rejoin places, wiederaufnahme.ts) it is made anew — unless an answer is being read just now.
   useEffect(() => {
@@ -338,6 +329,7 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
     };
   }, []);
 
+  /** False when the text could not be looked at (no open invitation): the camera may read it again. */
   const antwortEinlesen = async (text: string): Promise<boolean> => {
     const e = aktuell.current;
     if (!e || verbindet) return false;

@@ -517,6 +517,74 @@ describe('Reihum: a child taken out in the middle of a card (regression)', () =>
     expect(leser(s, 0, 1, 2)).toEqual(['Mia', 'Lea', 'Mia']);
   });
 
+  it('gone back behind a new order: the turns go on as they were, only without the child that leaves (R102-S1)', () => {
+    // Mia, Tom, Ben, Lea; on card 2 (Ben) the order from card 3 on becomes Lea, Mia, Ben, Tom.
+    const neu = ok(reiheAendern(viere(2), [k('Lea'), k('Mia'), k('Ben'), k('Tom')]));
+    const zurueckAuf = (karte: number) => {
+      let s = neu;
+      while (an(s, 'a1').karte > karte) s = ok(zurueck(s, H.id));
+      return s;
+    };
+    const karten = [0, 1, 2, 3, 4, 5, 6, 7];
+    for (const karte of [2, 1, 0]) {
+      const s = zurueckAuf(karte);
+      for (const weg of ['Mia', 'Tom', 'Ben', 'Lea']) {
+        const vorher = leser(s, ...karten.slice(karte));
+        const nachher = vorher.filter((n) => n !== weg);
+        const t = ok(kindWeg(s, k(weg)));
+        expect(leser(t, ...karten.slice(karte, karte + nachher.length))).toEqual(nachher);
+        expect(kasten(t)).toEqual([...new Set(leser(t, ...[1, 2, 3, 4, 5, 6].map((i) => karte + i)))]);
+        expect(hostNachrichtLesen(standText(t)).ok).toBe(true);
+      }
+    }
+  });
+
+  it('two children taken out one after the other, the second after going back (R102-S1)', () => {
+    let s = ok(kindWeg(viere(3), k('Mia'))); // Mia, Tom, Ben read; Lea reads card 3
+    expect(leser(s, 3, 4, 5, 6)).toEqual(['Lea', 'Tom', 'Ben', 'Lea']);
+    s = ok(zurueck(ok(zurueck(s, H.id)), H.id)); // Tom reads card 1 again
+    expect(leser(ok(kindWeg(s, k('Tom'))), 1, 2, 3, 4)).toEqual(['Ben', 'Lea', 'Ben', 'Lea']);
+  });
+
+  it('a later card given by hand stays with its child; the child whose turn it took leaves: nobody else loses a turn', () => {
+    // Mia, Tom, Ben, Lea: card 2 (Ben's) goes to Mia, then Ben leaves.
+    const s = ok(kindWeg(ok(karteVergeben(viere(), 2, k('Mia'))), k('Ben')));
+    expect(leser(s, 0, 1, 2, 3, 4, 5)).toEqual(['Mia', 'Tom', 'Mia', 'Lea', 'Mia', 'Tom']);
+    // Another child leaves: the card stays given, and it is still Ben's turn it took, not Lea's.
+    const t = ok(kindWeg(ok(karteVergeben(viere(), 2, k('Mia'))), k('Tom')));
+    expect(leser(t, 0, 1, 2, 3, 4, 5)).toEqual(['Mia', 'Lea', 'Mia', 'Mia', 'Ben', 'Lea']);
+    expect(kasten(t)).toEqual(['Lea', 'Mia', 'Ben']);
+    // Its child leaves: the card goes back to the order.
+    const v = ok(kindWeg(ok(karteVergeben(viere(), 2, k('Mia'))), k('Mia')));
+    expect(leser(v, 0, 1, 2, 3)).toEqual(['Tom', 'Ben', 'Lea', 'Tom']);
+  });
+
+  it('gone back behind a new order: the order shown is who reads next, and a change of it counts from the next card on', () => {
+    const neu = ok(reiheAendern(viere(2), [k('Lea'), k('Mia'), k('Ben'), k('Tom')]));
+    const s = ok(zurueck(ok(zurueck(neu, H.id)), H.id)); // Mia again; then Tom and Ben, who read these cards
+    expect(kasten(s)).toEqual(['Tom', 'Ben', 'Lea', 'Mia']);
+    const t = ok(reiheAendern(s, [k('Ben'), k('Tom'), k('Lea'), k('Mia')]));
+    expect(kasten(t)).toEqual(['Ben', 'Tom', 'Lea', 'Mia']);
+    expect(leser(t, 0, 1, 2, 3, 4, 5)).toEqual(['Mia', 'Ben', 'Tom', 'Lea', 'Mia', 'Ben']);
+  });
+
+  it('gone back behind a new order, then a new choice: the order shown goes on from the next card', () => {
+    const wahl = (_u: string, _l: number, _s: number, w: readonly number[]) => [
+      { art: 'karte' as const },
+      { art: 'wahl' as const, optionen: 2, ...(w[0] === undefined ? {} : { gewaehlt: w[0] }) },
+      ...(w[0] === undefined ? [] : Array.from({ length: 6 }, () => ({ art: 'karte' as const }))),
+    ];
+    let s = ok(uebungStarten(s0, 'geschichten', 2, 7, { kinder: ids(s0, 'Mia', 'Tom', 'Lea', 'Ben') }));
+    s = ok(waehlen(ok(weiter(s, H.id)), H.id, 1, 0, wahl));
+    s = ok(weiter(ok(weiter(s, H.id)), H.id));
+    s = ok(reiheAendern(s, [k('Lea'), k('Mia'), k('Tom'), k('Ben')])); // Lea reads card 3
+    s = ok(zurueck(ok(zurueck(s, H.id)), H.id));
+    expect(leser(s, 1, 2, 3, 4, 5)).toEqual(['Tom', 'Ben', 'Lea', 'Lea', 'Mia']);
+    expect(kasten(s)).toEqual(['Ben', 'Lea', 'Mia', 'Tom']);
+    s = ok(waehlen(s, H.id, 1, 1, wahl));
+    expect(leser(s, 0, 1, 2, 3, 4, 5)).toEqual(['Mia', 'Tom', 'Ben', 'Lea', 'Mia', 'Tom']);
+  });
+
   it('a new choice after going back shortens the steps: the order counts from the next card on again', () => {
     const wahl = (_u: string, _l: number, _s: number, w: readonly number[]) => [
       { art: 'wahl' as const, optionen: 2, ...(w[0] === undefined ? {} : { gewaehlt: w[0] }) },

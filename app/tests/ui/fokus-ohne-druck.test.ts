@@ -24,7 +24,9 @@ class Attrappe {
   hasAttribute(n: string) { return n in this.attribute; }
   getAttribute(n: string) { return this.attribute[n] ?? null; }
   getClientRects() { return [1]; }
-  closest() { return null; }
+  closest(auswahl: string): Attrappe | null {
+    return this.hasAttribute(auswahl.slice(1, -1)) ? this : (this.parentElement?.closest(auswahl) ?? null);
+  }
   matches(auswahl: string) { return auswahl === ':disabled' && this.disabled; }
   focus() {
     if (this.disabled || seite.activeElement === this) return;
@@ -150,5 +152,64 @@ describe.each(['INPUT', 'SELECT', 'TEXTAREA'])('focus lost without a press: a di
     feldSperren(false);
     vi.advanceTimersByTime(200);
     expect(wo()).toBe(art);
+  });
+});
+
+// R102-U1: the focus rests on „Weiter ▶“ in the bottom bar of a shared round, and another device turns the card: the
+// button goes with the old card, and the focus stayed at the top of the page. The new „Weiter ▶“ acts on the next
+// child's card, so the bar itself takes the focus.
+describe('focus lost without a press in the bottom bar of a shared round', () => {
+  const leiste = new Attrappe('SECTION', main, { role: 'group', 'aria-label': 'Wer dran ist', 'data-fokus-eigen': '' });
+  let weiter: Attrappe;
+  const umblaettern = () => {
+    weiter.isConnected = false;
+    weiter.getClientRects = () => [];
+    seite.activeElement = body;
+    melden('focusout', weiter);
+    mutation();
+  };
+  beforeEach(() => {
+    leiste.getClientRects = () => [1];
+    weiter = new KnopfAttrappe('BUTTON', leiste);
+    weiter.focus();
+  });
+
+  it('another device turned the card: the bar takes it', () => {
+    umblaettern();
+    vi.advanceTimersByTime(200);
+    expect(seite.activeElement).toBe(leiste);
+  });
+
+  it('another device ended the round, the bar is gone too: nothing takes the focus (MT-FR step 9)', () => {
+    leiste.getClientRects = () => [];
+    umblaettern();
+    vi.advanceTimersByTime(200);
+    expect(seite.activeElement).toBe(body);
+  });
+
+  it('the focus on the bar itself, and the bar goes: nothing takes it', () => {
+    leiste.focus();
+    leiste.getClientRects = () => [];
+    seite.activeElement = body;
+    melden('focusout', leiste);
+    mutation();
+    vi.advanceTimersByTime(200);
+    expect(seite.activeElement).toBe(body);
+  });
+
+  it('the bar put it on a button itself (own tap): it stays there', () => {
+    const neu = new KnopfAttrappe('BUTTON', leiste);
+    umblaettern();
+    neu.focus();
+    vi.advanceTimersByTime(200);
+    expect(seite.activeElement).toBe(neu);
+  });
+
+  it('the person is elsewhere: it stays there', () => {
+    ping.focus();
+    weiter.isConnected = false;
+    mutation();
+    vi.advanceTimersByTime(200);
+    expect(seite.activeElement).toBe(ping);
   });
 });

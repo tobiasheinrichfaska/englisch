@@ -195,7 +195,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
   const { sitzung, beenden, beendenGesperrt, starten, meldung, meldungNr, verbunden, ansicht, ansehen } = useStunde();
   const [weitere, setWeitere] = useState(false);
   const [hoeren, setHoeren] = useState(true);
-  // Held here, not in Fuss: the bar is remounted with every card (see Fuss). The app's stamp: „Für … starten ▶“ stamps it
+  // Held here, not in Fuss: the bar's contents are remounted with every card (see Fuss). The app's stamp: „Für … starten ▶“ stamps it
   // too, so its second tap does not land on the bar's „Weiter ▶“.
   const schrittFrei = useSchrittSperre();
   const stand = sitzung?.stand;
@@ -358,11 +358,11 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
             >
               {dranZeile(leser, !!platz, meinZug, verbBei(level, rundenSchritte(level, u.seed, u.wahlen)[u.karte]), offenFuer(stand, ich, u))}
             </div>
-            {/* No `wahlen` in the keys: a choice must not remount the step and the bar (the pressed button would lose the focus). */}
+            {/* No `wahlen` in the keys: a choice must not remount the step and the bar's contents (the pressed button would lose the focus). */}
             <Schritt key={`${u.aufgabe}:${u.id}:${u.level}:${u.seed}:${u.karte}:${leser?.id ?? ''}`} stand={stand} u={u} level={level} ich={ich} hoeren={hoeren} onHoeren={setHoeren} />
             {gastgeber && <Steuerung stand={stand} u={u} />}
             <div style={{ flex: 1 }} />
-            <Fuss key={`${u.aufgabe}:${u.seed}:${u.karte}`} stand={stand} u={u} level={level} ich={ich} schrittFrei={schrittFrei} />
+            <Fuss stand={stand} u={u} level={level} ich={ich} schrittFrei={schrittFrei} />
           </>
         )}
       </div>

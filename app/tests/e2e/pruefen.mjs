@@ -2822,6 +2822,13 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
     /^4 von \d+$/.test(nachDoppel ?? '') && /^3 von \d+$/.test(vorDoppel ?? ''), `vorher: ${vorDoppel}, nachher: ${nachDoppel}`);
   pruefe('Abwechselnd je Gerät: Mia (iPad 1), Tom (iPad 2), Ben (iPad 2), dann wieder Mia',
     await ipad1.getByText('Du bist dran, Mia!').waitFor({ timeout: 5000 }).then(() => true, () => false));
+  // R102-U1: iPad 2 had the focus on „Weiter ▶“ of its card (checked above) and the host turned it: the focus goes to the
+  // bar, not to the top of the page and not to a button of the next child's card.
+  await ipad2.getByText('Hör zu – Mia ist dran').waitFor({ timeout: 5000 });
+  await ipad2.waitForTimeout(300);
+  const fremdGeblaettert = await ipad2.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? document.activeElement?.tagName);
+  pruefe('Das Lehrergerät blättert weiter: der Fokus auf „Weiter ▶“ an iPad 2 geht auf die untere Leiste, nicht an den Seitenanfang',
+    fremdGeblaettert === 'fuss', `Fokus: ${fremdGeblaettert}`);
   // „Vorgelesen ✓“ of the host: once it is applied the row of buttons moves up under the finger — a double tap
   // must not land on „◀ Zurück“.
   await gastgeber.waitForTimeout(450);

@@ -157,11 +157,11 @@ describe('double taps in the shared round', () => {
     api = { anfragen, meldung: undefined, meldungNr: 0 };
     // The parent's guard (GemeinsameRunde): one stamp for every bar of the task.
     const schrittFrei = (pruefen: boolean) => schrittVersuch(stempel.current, pruefen, performance.now());
-    const { Fuss } = await import('../../src/ui/stunde/Fuss');
+    const { FussInhalt } = await import('../../src/ui/stunde/Fuss');
     const fuss = () => {
       const u = s.aufgaben[0];
       if (!u) throw new Error('no task');
-      return Fuss({ stand: s, u, level, ich: 'ipad-1', schrittFrei });
+      return FussInhalt({ stand: s, u, level, ich: 'ipad-1', schrittFrei });
     };
     const ichLese = finde(fuss(), (k) => k.type === 'button' && k.props['data-fuss'] === 'schnappen');
     expect(ichLese).toBeDefined();
@@ -198,11 +198,11 @@ describe('double taps in the shared round', () => {
     });
     api = { anfragen, meldung: undefined, meldungNr: 0 };
     const schrittFrei = (pruefen: boolean) => schrittVersuch(stempel.current, pruefen, performance.now());
-    const { Fuss } = await import('../../src/ui/stunde/Fuss');
+    const { FussInhalt } = await import('../../src/ui/stunde/Fuss');
     const fuss = () => {
       const u = s.aufgaben[0];
       if (!u) throw new Error('no task');
-      return Fuss({ stand: s, u, level, ich: 'ipad-2', schrittFrei });
+      return FussInhalt({ stand: s, u, level, ich: 'ipad-2', schrittFrei });
     };
     const knopfIm = (name: string) => finde(fuss(), (k) => k.type === 'button' && k.props['data-fuss'] === name);
     tippe(knopfIm('zurueck')?.props.onClick, 1000);
@@ -245,11 +245,11 @@ describe('double taps in the shared round', () => {
     });
     api = { anfragen, meldung: undefined, meldungNr: 0 };
     const schrittFrei = (pruefen: boolean) => schrittVersuch(stempel.current, pruefen, performance.now());
-    const { Fuss } = await import('../../src/ui/stunde/Fuss');
+    const { FussInhalt } = await import('../../src/ui/stunde/Fuss');
     const fuss = () => {
       const u = s.aufgaben[0];
       if (!u) throw new Error('no task');
-      return Fuss({ stand: s, u, level, ich: 'ipad-2', schrittFrei });
+      return FussInhalt({ stand: s, u, level, ich: 'ipad-2', schrittFrei });
     };
     const knopfIm = (name: string) => finde(fuss(), (k) => k.type === 'button' && k.props['data-fuss'] === name);
     tippe(knopfIm('weiter')?.props.onClick, 1000);

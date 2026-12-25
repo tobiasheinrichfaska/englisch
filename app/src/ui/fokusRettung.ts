@@ -4,7 +4,11 @@ import { ersteFreie, fokusEntscheid, FRIST_MS, naechsteFreie, neuFreigegeben, oh
 /** Attribute of an area of a page that takes the focus when a pressed button disappears (give it a label). */
 export const FOKUS_BEREICH = 'data-fokus-bereich';
 
-/** Attribute of a region that puts the focus back itself (the lesson's bottom bar): the rescue leaves it alone. */
+/**
+ * Attribute of a region that puts the focus back itself after a press (the lesson's bottom bar): the rescue of a press
+ * leaves it alone. A focus lost there without a press (another device turned the card) goes to the region itself (give it
+ * a label), never further out: when the region went too, nothing takes the focus.
+ */
 export const FOKUS_EIGEN = 'data-fokus-eigen';
 
 /**
@@ -167,7 +171,6 @@ function haltArt(e: HTMLElement): Halt {
 interface Gefokusst {
   readonly element: HTMLElement;
   readonly kette: readonly HTMLElement[];
-  readonly eigen: boolean;
   /** It lost the focus while gone or disabled (it may be back and usable by the time the rescue looks). */
   verloren: boolean;
 }
@@ -188,9 +191,14 @@ export function useFokusRettung() {
     const fokusGenommen = (e: FocusEvent) => {
       const el = e.target;
       if (!(el instanceof HTMLElement) || el === document.body) return;
+      const eigen = el.closest<HTMLElement>(`[${FOKUS_EIGEN}]`);
       const kette: HTMLElement[] = [];
-      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) kette.push(p);
-      zuletzt = { element: el, kette, eigen: el.closest(`[${FOKUS_EIGEN}]`) !== null, verloren: false };
+      // Not beyond a FOKUS_EIGEN region: the lesson's bar goes when another device ends the round, which takes no focus.
+      for (let p = el === eigen ? null : el.parentElement; p && p !== document.body; p = p.parentElement) {
+        kette.push(p);
+        if (p === eigen) break;
+      }
+      zuletzt = { element: el, kette, verloren: false };
     };
     const fokusAbgegeben = (e: FocusEvent) => {
       const z = zuletzt;
@@ -211,7 +219,6 @@ export function useFokusRettung() {
       const aktiv = document.activeElement;
       const retten = ohneDruckRetten({
         druckLaeuft: laufend !== undefined,
-        eigen: z.eigen,
         weg: z.verloren || !sichtbar(z.element) || gesperrt(z.element),
         aufSeite: !aktiv || aktiv === document.body || aktiv === document.documentElement,
         aufIhm: aktiv === z.element,

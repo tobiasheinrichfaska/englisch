@@ -99,8 +99,6 @@ export function haltOhneDruck(kette: readonly HaltLage[]): number | undefined {
 export interface OhneDruckLage {
   /** A press of this person is being looked after (the rescue above): it decides. */
   readonly druckLaeuft: boolean;
-  /** The control sits in a region that puts the focus back itself (the lesson's bottom bar). */
-  readonly eigen: boolean;
   /** The control left the page or was disabled (now, or when it lost the focus). */
   readonly weg: boolean;
   /** The focus sits on the page itself (nothing focused). */
@@ -111,7 +109,7 @@ export interface OhneDruckLage {
 
 /** Whether a focus lost without a press is moved to the nearest stable region (`haltOhneDruck`). */
 export function ohneDruckRetten(l: OhneDruckLage): boolean {
-  return !l.druckLaeuft && !l.eigen && l.weg && (l.aufSeite || l.aufIhm);
+  return !l.druckLaeuft && l.weg && (l.aufSeite || l.aufIhm);
 }
 
 /**
