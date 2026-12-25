@@ -1,7 +1,7 @@
 import { Ansage } from '../Ansage';
 import { useEffect, useId, useRef, useState } from 'react';
 import { geschichteLaden, geschichteNurAufDerSeite, geschichteSpeichern } from '../../io/geschichte';
-import { uebernehmen, eintragPruefen, gueltigeFigur, einfuegen, type Eintrag, type Gespeichert } from '../../logic/schreiben/geschichte';
+import { uebernehmen, eintragPruefen, WER_SAGT_DAS, gueltigeFigur, einfuegen, type Eintrag, type Gespeichert } from '../../logic/schreiben/geschichte';
 import { WISCH_GESPERRT, wischGesperrt } from '../../logic/navigation/wischsperre';
 import { zuPhase, type Phase, type SchreibSeite } from '../../logic/schreiben/seite';
 import { sprecher } from '../../logic/uebungen/runde';
@@ -96,6 +96,8 @@ export function SchreibRunde({
     setSeite((s) => ({ ...s, fehler: neu }));
     if (neu !== undefined) setFehlerNr((n) => n + 1);
   };
+  // The question is answered (a character tapped) or gone (no speech any more); every other refusal still holds.
+  const figurFrageWeg = () => setSeite((s) => (s.fehler === WER_SAGT_DAS ? { ...s, fehler: undefined } : s));
   const setLoeschen = (neu: boolean) => setSeite((s) => ({ ...s, loeschen: neu }));
   const [art, setArt] = useState<Eintrag['art']>('beschreibung');
   const [gewaehlt, setFigur] = useState<string>();
@@ -312,7 +314,10 @@ export function SchreibRunde({
             ['rede', '💬 Jemand sagt etwas'],
           ] as const
         ).map(([wert, beschriftung]) => (
-          <button key={wert} type="button" aria-pressed={art === wert} onClick={() => setArt(wert)} style={art === wert ? { ...knopf, ...LEVEL_GEWAEHLT } : knopf}>
+          <button key={wert} type="button" aria-pressed={art === wert} onClick={() => {
+              setArt(wert);
+              if (wert !== 'rede') figurFrageWeg();
+            }} style={art === wert ? { ...knopf, ...LEVEL_GEWAEHLT } : knopf}>
             {beschriftung}
           </button>
         ))}
@@ -327,7 +332,10 @@ export function SchreibRunde({
                 key={f.name}
                 type="button"
                 aria-pressed={figur === f.name}
-                onClick={() => setFigur(f.name)}
+                onClick={() => {
+                  setFigur(f.name);
+                  figurFrageWeg();
+                }}
                 style={{ ...klein, ...(figur === f.name ? LEVEL_GEWAEHLT : {}) }}
               >
                 {f.bild} <span lang="en">{f.name}</span>

@@ -750,8 +750,14 @@ async function uebungen(engine, pruefe) {
   };
   // Max, Moritz, Zora: a name from the middle goes, the focus takes the NEXT name's „✕“ (the pressed button is gone,
   // so its place is remembered), then the last name goes: the one before it; the last of all: the names page.
+  await page.getByLabel('Name').fill('moritz');
+  await page.getByRole('button', { name: 'Dazu' }).click();
+  const schonDabei = page.getByText('„moritz“ ist schon dabei.');
+  const abgelehnt = await schonDabei.isVisible();
   await entfernen('Moritz');
+  pruefe('Namen: „„moritz“ ist schon dabei.“ geht weg, wenn Moritz entfernt ist', abgelehnt && (await schonDabei.count()) === 0);
   await fokusGenau('Namen: nach „Moritz entfernen“ liegt der Fokus auf „Zora entfernen“', 'BUTTON|Zora entfernen');
+  await page.getByLabel('Name').fill('');
   await entfernen('Zora');
   await fokusGenau('Namen: nach „Zora entfernen“ (letzter Name der Liste) liegt der Fokus auf „Max entfernen“', 'BUTTON|Max entfernen');
   await entfernen('Max');
@@ -1165,6 +1171,7 @@ async function uebungen(engine, pruefe) {
   pruefe('Schreiben: wörtliche Rede braucht eine Figur', await page.getByText('Wer sagt das? Bitte eine Figur antippen.').isVisible());
   await mindestens44('Schreiben: Figuren-Knöpfe zum Sagen sind mindestens 44 px hoch', page.getByRole('group', { name: 'Wer sagt es?' }).getByRole('button'));
   await page.getByRole('group', { name: 'Wer sagt es?' }).getByRole('button', { name: /Rex/ }).click();
+  pruefe('Schreiben: „Wer sagt das?“ geht weg, wenn eine Figur angetippt ist', (await page.getByText('Wer sagt das? Bitte eine Figur antippen.').count()) === 0);
   await page.getByRole('button', { name: /^Hello!/ }).click();
   await page.getByRole('button', { name: /^Fertig ✓/ }).click();
   pruefe('Schreiben: Rex sagt etwas', await page.getByText('“Woof! Hello!”').isVisible());
