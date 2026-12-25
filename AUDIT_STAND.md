@@ -1,13 +1,13 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-25, after round 105)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-25, after round 106)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
 
-## Handover to a new chat (Claude Code Web) (paused and taken up again 2026-12-25)
+## Handover to a new chat (Claude Code Web) (paused 2026-12-25 after round 106)
 
 The stop condition was reached (rounds 91 and 92 clean) and the work paused; the maintainer asked for it to go on the
-same day, so a third cycle runs from round 93. The counter is **0** after round 105. A new chat starts nothing on its
-own. A new Claude Code Web chat has a fresh clone: `.tmp/` and the old scratchpad are
+same day, so a third cycle ran from round 93 to 106. Then the maintainer paused the work again (goal not reached). The
+counter is **0** after round 106; the next round is 107. A new chat starts nothing on its own. A new Claude Code Web chat has a fresh clone: `.tmp/` and the old scratchpad are
 gone, so everything needed is in this file and `CLAUDE.md`.
 
 - **Rule for the main chat (maintainer, binding):** short and crisp, 1–2 German sentences per event, no rambling,
@@ -22,7 +22,7 @@ gone, so everything needed is in this file and `CLAUDE.md`.
   areas, read-only rules (scratch only, no dev server), output „NO FINDING“ or per finding ID/file:line/evidence/
   failure scenario/fix, plus the „Known and left“ list and every „not counted“ note here; never report those again.
   Each auditor uses a new method (earlier ones: code reading, mutation, a11y-tree crawler with double taps,
-  interrupted flows, data read in full).
+  interrupted flows, data read in full, and those under „Methods of rounds 93 to 106“).
 - **Start prompt:** „Lies `CLAUDE.md` und `AUDIT_STAND.md`. Die Qualitätsverbesserung ist pausiert; warte auf
   meinen Auftrag. Hauptchat kurz und knapp.“
 
@@ -329,6 +329,11 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     the next invitation; in „Schreiben“ the next child's turn began scrolled down, its name and the story out of sight (also the
     start page after a conversation in a small window). The wheel check of `pruefen.mjs` waited a fixed 600 ms, too short on
     a loaded machine: it waits for the result now.
+  - Round 106: six findings (Stunde/Netz two, one each in the other areas). A card turned by an iPad threw the teacher's page to
+    the top while the teacher assigned another task; in a shared conversation the answers lay below the screen
+    (rules now in `logic/stunde/rollen.ts`); the hint of a failed clip or a refused name was written out of sight (`ui/inSicht.ts`);
+    the keyboard focus mark kept its colour when the device switched between light and dark; MT-ZP step 12 quoted „legt“ for
+    levels that say „wählt“ and „sagt“; the note on #210 here was the wrong way round. Two browser checks waited a fixed time.
   - No finding: round 59 all five areas; round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
@@ -338,7 +343,7 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
   (counter 1), rounds 73 and 74 had findings (#263 to #265), rounds 75 and 76 were clean (counter 2). Second
   cycle: rounds 77 to 83 had findings (#269 to #282), round 84 was clean (counter 1), rounds 85 to 90 had findings
   (#283 to #294), rounds 91 and 92 were clean (counter 2, the goal of two consecutive clean whole-project rounds).
-  Third cycle: rounds 93 to 105 had findings; the counter is **0** after round 105.
+  Third cycle: rounds 93 to 106 had findings; the counter is **0** after round 106.
 
 ## Known and left (judgement calls, do not report again)
 
@@ -492,6 +497,69 @@ into the card padding, and a 72 px price is 1 px past the edge; in round 52 not 
   another app for more than 30 s makes it useless (the invitation was renewed; the message names the next step); a revert of
   a pull request with new MP3 needs new takes (used-up names); GitHub's fork dialog copies only `main` by default, and
   a fork's own push to `test` or `main` ends in a red publishing job (nothing is uploaded).
+- In round 106 not counted: „Lesen“ on the start page of „Schreiben“ carries over, so „Weiterschreiben ▶“ opens a long story whole; in
+  Erklären levels 1 and 2 in landscape „Jetzt erklärt: …“ lies below the first screen; the QR codes of invitation and answer are cut off in
+  low landscape windows until scrolled; a teacher who only watches with an order control in view counts as working there, so the page
+  stays put; step 2 on the teacher's join page names the camera also when it is off (the red reason stands beside it).
+- For the maintainer: the pull request checks take about 20 minutes, mostly the browser checks; they could be split over
+  several runners (nothing left out, one collecting job that keeps the name of the required check). Proposed, not decided.
+
+## Methods of rounds 93 to 106
+
+Do not repeat them in a new wave.
+
+- random model fuzz and provider simulation of the shared round; real host + iPad pages playing two parallel tasks
+  with drops; modem channel distortion, history walks, failure injection, touch physics on the wheels, resource
+  lifetimes; recomputation of cards, speech sweep over all clips, English read in full; full rounds of every level,
+  state-graph walks with special names and damaged storage; hand tests acted out, contributor and publishing runs
+  against a fake server; keyboard focus targets after every removing or ending control; WebKit source rules for wake
+  lock; about 150 single typing mistakes in every data file; German glosses read in full; every first card looked
+  at; manual tests 07 to 09 read in order; texts of all devices compared at the same moment, released and current
+  app in one lesson; WebKit platform rules (wake lock, history) with stand-ins; concordance of every word and gloss,
+  facts along every path, A4 print; zoom, forced colours, contrast from pixels, rotation; case graph and mechanical
+  text check of the manual tests, workflow event matrix; long lesson in virtual time with clock jumps and suspended
+  processes, faked level fingerprints; input matrix of the shell (12 press paths), accessibility press through
+  AT-SPI, back-gesture walks in real browsers; metamorphic round tests (same seed, forward/back, names 1/2/8/30),
+  clip against displayed row, model walk of Schreiben; look-alike pictures in all choices; claim table of docs,
+  commands and file headers, MT-83 and MT-VG acted out; join race matrix, 19 iPads / 30 children / 19 tasks,
+  teacher's page against truth, 30 join/leave cycles; sound state machine in virtual time, 13 missing or throwing
+  APIs, bad MP3 answers, bfcache; accessibility tree as a story, IME/paste/undo typing, fast and resting children,
+  keyboard-open viewports; answer uniqueness by meaning and sound, didactic order, 14 maintainer workflows, spoken
+  against shown text; file 08_netz.md acted out, FEATURES_REQUIRED, privacy sweep, partial uploads; bursts and drops
+  under every teacher action, three lessons in one page life with role change, refs-and-state audits of all areas,
+  camera/microphone life, reports page; long random journeys against a fresh page (also WebKit against Chromium),
+  two tabs; second generator implementation, stories as drama, grammar rules, print pages; docs against every
+  control, MDN browser data, workflow security; table of all message states and what ends them; two/three tabs of
+  one iPad in and out of a lesson, silent network loss in a LAN lab, full read of einladung/identitaet/verbindung/
+  passung/ablauf; focus rescue as state machine, wheel hit grid, forced exceptions, overlapping read-aloud taps;
+  two-tab random walks, wrong-answer paths, requirement sentences, language attributes; phonemizer against tap
+  clips, tools under other locales/paths/ interruptions, emoji versions, MP3 file analysis; docs against rounds 97
+  to 99, state chain of the hand tests, numbers, clean builds; window logic in virtual time, identities of many
+  iPads, order/grab rules rewritten from UI texts; leaks over repeated visits, back/forward cache, clocks, pointer
+  kinds; solo against shared, extreme names, entry paths and focus, German strings; answer uniqueness, broken data
+  edits, consistency, British norms; quoted texts of all hand tests, publishing under failures; mixed versions with
+  the released app, teacher workflows against the stored state, property test of the Reihum rule; WebKit runs of the
+  shell scripts, WebKit bug list, clock-simulated „Für alle“, sound invitation in a simulated room, camera left
+  while starting; keyboard-only use, component states, joined strings, generator fields against reader; blind
+  re-translation, print pages, generator line trace, child suitability; AUDIT_STAND as a document, comments against
+  code, test names, advisories; second implementation of „Schnappen“, lifetime of the state's fields; inventory of
+  all promises/timers/listeners, interrupted loads, split-view resizes, overlapping sound sources; axe-core over all
+  states, promise check of every exercise, undo paths; coherence between levels, stories backwards, validator
+  claims, take and used-up lists; hand tests of rounds 100 to 102 acted out, single-test preconditions, privacy
+  sweep, git index on Windows, licence notices; names/story storage cases, localStorage keys as contracts with the
+  released version, the wheel as a graph, modem/QR numbers recomputed; a school morning with 4 iPads and a spare
+  one, refusal texts, one iPad or one child; long-used page against a fresh one pixel by pixel, Schreiben as a
+  whole-class session, scroll position on every way through the names page; 228 sampled cards read as a teacher,
+  prices and number words recomputed, `vorlesen.py` killed at every file operation; hand tests MT-20 to 58 and
+  64/72/73/81/82/84 acted out, CLAUDE.md/AUDIT_STAND as claims, failure output of pruefen.mjs; permission questions
+  answered late or in another order, 12x/20x slow device, released app updated in place, answer carried as text; all
+  small lesson states (2 iPads, 3 children, 6 actions) with every refusal's advice tried, request against teacher
+  action matrix; scroll/focus/live text after every control at 5 sizes, 16 rounds with counts recomputed; all
+  conversations as an odd pupil, case and gender of every German noun, arithmetic lists against level names;
+  shared-round hand tests as one session, newcomer from a fresh clone, workflow for tags/reverts/forks; camera
+  reason through 14 states, system changes (dark mode, rotation) during an animation or a sound; what is in sight on
+  teacher and iPads after every step of another device; every failed clip and refused name in sight; single-device
+  hand tests as one session at 1180x740.
 
 ## Practical notes
 
