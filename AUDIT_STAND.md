@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-25, after round 104)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-25, after round 105)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -6,7 +6,7 @@ did, how they are run, and what is open. It is a snapshot, not a rule; delete it
 ## Handover to a new chat (Claude Code Web) (paused and taken up again 2026-12-25)
 
 The stop condition was reached (rounds 91 and 92 clean) and the work paused; the maintainer asked for it to go on the
-same day, so a third cycle runs from round 93. The counter is **0** after round 104. A new chat starts nothing on its
+same day, so a third cycle runs from round 93. The counter is **0** after round 105. A new chat starts nothing on its
 own. A new Claude Code Web chat has a fresh clone: `.tmp/` and the old scratchpad are
 gone, so everything needed is in this file and `CLAUDE.md`.
 
@@ -323,6 +323,12 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     zuteilen“ said that all iPads were busy when only no child sat at a free one; after „Namen ändern“ and „Los geht's“ the card kept
     the scroll position of the names page (its top out of sight in small windows or with many names); MT-55 and MT-FR did
     not fit the story question and an iPad whose bar has no control.
+  - Round 105: four findings (Stunde/Netz two, Ton/Shell and Übungen/UI one each; none in Daten and Build/Doku). „Noch einmal ▶“
+    asked to select a child although it starts with the task's own children (none of them at an iPad); a task without a child
+    said „Niemand sitzt an einem Gerät.“ while others sat at iPads; the reason why the teacher's camera is off vanished with
+    the next invitation; in „Schreiben“ the next child's turn began scrolled down, its name and the story out of sight (also the
+    start page after a conversation in a small window). The wheel check of `pruefen.mjs` waited a fixed 600 ms, too short on
+    a loaded machine: it waits for the result now.
   - No finding: round 59 all five areas; round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
@@ -332,7 +338,7 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
   (counter 1), rounds 73 and 74 had findings (#263 to #265), rounds 75 and 76 were clean (counter 2). Second
   cycle: rounds 77 to 83 had findings (#269 to #282), round 84 was clean (counter 1), rounds 85 to 90 had findings
   (#283 to #294), rounds 91 and 92 were clean (counter 2, the goal of two consecutive clean whole-project rounds).
-  Third cycle: rounds 93 to 104 had findings; the counter is **0** after round 104.
+  Third cycle: rounds 93 to 105 had findings; the counter is **0** after round 105.
 
 ## Known and left (judgement calls, do not report again)
 
@@ -480,6 +486,12 @@ into the card padding, and a 72 px price is 1 px past the edge; in round 52 not 
   `MITTE_AB_BEGINN_S`, `identitaet.ts` `UFRAG_LAENGE`) are slightly off; `pruefen.mjs` cuts abort messages at 120
   characters; with no line taken in yet, removing the only name drops a half-typed first line without a question.
 - For the maintainer: the story is deleted when a group member who wrote nothing is seated first.
+- In round 105 not counted: „Namen ändern“ on an iPad sends its whole list, so a child the teacher seats or renames there in the
+  same moment is lost without a message; two different answers at the same moment: the later one wins; a child added during a
+  round can end without a turn while the page says „Alle sind drangekommen.“; without a camera, fetching the answer text from
+  another app for more than 30 s makes it useless (the invitation was renewed; the message names the next step); a revert of
+  a pull request with new MP3 needs new takes (used-up names); GitHub's fork dialog copies only `main` by default, and
+  a fork's own push to `test` or `main` ends in a red publishing job (nothing is uploaded).
 
 ## Practical notes
 

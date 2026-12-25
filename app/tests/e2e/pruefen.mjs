@@ -665,16 +665,21 @@ async function uebungen(engine, pruefe) {
         g.dispatchEvent(new PointerEvent('pointerup', o));
         g.dispatchEvent(new PointerEvent('click', { ...o, detail: 1 }));
       });
-      await page.waitForTimeout(600);
       const [stueck, bereich] = name.split(' · ');
-      const nachher = await page.evaluate(() => ({
-        rad: !!document.querySelector('svg[data-kontakt]'),
-        weg: document.querySelector('nav[aria-label="Weg"]')?.textContent ?? '',
-        vorn: [...document.querySelectorAll('svg[data-kontakt] text[font-weight="700"]')].map((t) => t.closest('g[role=button]')?.getAttribute('aria-label') ?? ''),
-      }));
-      const richtig = bereich ? !nachher.rad && nachher.weg.includes(stueck) && nachher.weg.includes(bereich)
-        : name === 'Per QR aufnehmen' ? await page.getByRole('button', { name: 'Einladen (Lehrergerät)' }).isVisible()
-          : name.endsWith('Übung öffnen') ? !nachher.rad : nachher.rad && nachher.vorn.some((v) => v.endsWith(` · ${name}`));
+      // Waits for the result, not a fixed time: a page opens after a 260 ms glide, which took up to 1.2 s on a loaded machine.
+      let nachher;
+      let richtig = false;
+      for (const ende = Date.now() + 5000; ; await page.waitForTimeout(50)) {
+        nachher = await page.evaluate(() => ({
+          rad: !!document.querySelector('svg[data-kontakt]'),
+          weg: document.querySelector('nav[aria-label="Weg"]')?.textContent ?? '',
+          vorn: [...document.querySelectorAll('svg[data-kontakt] text[font-weight="700"]')].map((t) => t.closest('g[role=button]')?.getAttribute('aria-label') ?? ''),
+        }));
+        richtig = bereich ? !nachher.rad && nachher.weg.includes(stueck) && nachher.weg.includes(bereich)
+          : name === 'Per QR aufnehmen' ? await page.getByRole('button', { name: 'Einladen (Lehrergerät)' }).isVisible()
+            : name.endsWith('Übung öffnen') ? !nachher.rad : nachher.rad && nachher.vorn.some((v) => v.endsWith(` · ${name}`));
+        if (richtig || Date.now() > ende) break;
+      }
       if (!richtig) falsch.push(`${name} → ${nachher.weg || 'Rad'}`);
     }
     pruefe(`Rad: der Druck einer Vorlesehilfe (Klick auf die Gruppe bei 0, 0) wirkt an jedem der ${namen.length} Knöpfe`, falsch.length === 0 && namen.length > 6, falsch.slice(0, 3).join('; '));
@@ -1227,6 +1232,30 @@ async function uebungen(engine, pruefe) {
     await page.getByRole('button', { name: /Letzten Teil zurücknehmen/ }).click();
     await page.waitForTimeout(450);
   }
+  {
+    // iPad across: the pressed button sits at the bottom of the page. The next child must see its own name and the last line
+    // (regression: only „weiter: …“ with the child after it was in sight), after „Fertig ✓“ and after taking the part back.
+    await page.setViewportSize({ width: 1180, height: 746 });
+    const unten = () => page.locator('[data-seitenscroll]').evaluate((e) => ((e.scrollTop = e.scrollHeight), e.scrollTop));
+    const dran = page.getByRole('status').filter({ hasText: 'Jetzt schreibt' });
+    const imBild = (e) => e.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const s = el.closest('[data-seitenscroll]').getBoundingClientRect();
+      return r.top >= s.top - 1 && r.bottom <= s.bottom + 1;
+    });
+    await page.getByRole('textbox', { name: /auf Englisch|weitererzählen/ }).fill('Scrolled down.');
+    const vorher = [await unten()];
+    await page.getByRole('button', { name: /^Fertig ✓/ }).click();
+    await page.waitForTimeout(450);
+    const nachFertig = [await imBild(dran), await imBild(page.getByText('Scrolled down.'))];
+    vorher.push(await unten());
+    await page.getByRole('button', { name: /Letzten Teil zurücknehmen/ }).click();
+    await page.waitForTimeout(450);
+    const nachZurueck = [await imBild(dran), await imBild(page.getByText('It is a sunny day.'))];
+    pruefe('Schreiben: nach „Fertig ✓“ und „Letzten Teil zurücknehmen“ (quer) sind „Jetzt schreibt: …“ und die letzte Zeile im Bild',
+      vorher.every((v) => v > 0) && [...nachFertig, ...nachZurueck].every(Boolean), `gerollt ${vorher}; ${nachFertig}; ${nachZurueck}`);
+    await page.setViewportSize({ width: 820, height: 1180 });
+  }
   await page.getByRole('button', { name: '💬 Jemand sagt etwas' }).click();
   await page.getByRole('button', { name: /^Fertig ✓/ }).click();
   pruefe('Schreiben: leer geht nicht', await page.getByText('Bitte zuerst etwas auf Englisch schreiben.').isVisible());
@@ -1433,8 +1462,16 @@ async function uebungen(engine, pruefe) {
   await fokusAuf('Gespräch: Ende – Fokus liegt auf der Überschrift', 'H2');
   pruefe('Gespräch: Sprechblasen und Ende', verlauf && (await page.getByText('Geschafft! 🎉').isVisible()));
   pruefe('Gespräch: wer dran ist, steht unten über „Weiter“ – beide immer zu sehen', dranSichtbar);
+  // Small (enlarged) window: the start page after it begins at the top, not where the end page was scrolled (regression).
+  await page.setViewportSize({ width: 590, height: 410 });
+  const gerollt = () => page.locator('[data-seitenscroll]').evaluate((e) => e.scrollTop);
+  await page.locator('[data-seitenscroll]').evaluate((e) => (e.scrollTop = e.scrollHeight));
+  const endeGerollt = await gerollt();
   await page.getByRole('button', { name: /^Noch einmal ▶$/ }).click();
   await fokusAuf('Gespräch: nach „Noch einmal“ liegt der Fokus nicht auf der Seite', 'BUTTON');
+  const startGerollt = await gerollt();
+  pruefe('Gespräch: nach „Noch einmal“ beginnt die Startseite oben (590×410)', endeGerollt > 0 && startGerollt === 0, `${endeGerollt} → ${startGerollt}`);
+  await page.setViewportSize({ width: 820, height: 1180 });
   await zurueck();
   await oeffne('Gespräche · Sprechen');
   await level(1);
@@ -2565,8 +2602,8 @@ async function verbindung(engine, pruefe) {
   await gastgeber.getByRole('button', { name: 'Einladen (Lehrergerät)' }).click();
   if (!(await gastgeber.evaluate(() => typeof RTCPeerConnection === 'function'))) {
     // Playwright's WebKit on Windows has no WebRTC (Safari on the iPad has): the page must say so.
-    // with text: the page's alert regions are in it before their message (empty, WCAG 4.1.3)
-    await gastgeber.getByRole('alert').filter({ hasText: /\S/ }).first().waitFor({ timeout: 5000 }).catch(() => undefined);
+    // This very message: the reason why the camera is off is another alert beside it.
+    await gastgeber.getByRole('alert').filter({ hasText: 'WebRTC fehlt' }).waitFor({ timeout: 5000 }).catch(() => undefined);
     const meldung = (await gastgeber.getByRole('alert').filter({ hasText: /\S/ }).allTextContents()).join(' ');
     pruefe('Ohne WebRTC: verständliche Meldung statt Absturz', meldung.includes('WebRTC fehlt'), meldung.slice(0, 80));
     await browser.close();
@@ -2574,6 +2611,18 @@ async function verbindung(engine, pruefe) {
   }
   // Headless there is no camera: the page says so and takes the answer as text (the camera path: MT-30–33).
   await gastgeber.getByRole('img', { name: 'Einladung' }).waitFor({ timeout: 10000 });
+  // R105-T1: that reason stays, the same element untouched (a screen reader says it once), while invitations are
+  // replaced, a wrong answer is refused and an iPad joins.
+  const KAMERA_WEG = 'Die Antwort des iPads kann dann als Text eingefügt werden.';
+  const kameraGrund = gastgeber.getByRole('alert').filter({ hasText: KAMERA_WEG });
+  await kameraGrund.waitFor({ timeout: 5000 });
+  await kameraGrund.evaluate((e) => {
+    window.kameraGrundNeu = 0;
+    new MutationObserver((m) => (window.kameraGrundNeu += m.length)).observe(e, { childList: true, characterData: true, subtree: true });
+  });
+  const kameraGrundSteht = async (wann) =>
+    pruefe(`Lehrergerät ohne Kamera: der Grund steht noch da, nicht neu angesagt – ${wann}`,
+      (await kameraGrund.count()) === 1 && (await gastgeber.evaluate(() => window.kameraGrundNeu)) === 0, `${await kameraGrund.count()}`);
   // R85-T1: the invitation is made anew without a press (back online, or after a sleep of 30 s and more): the sound
   // button keeps its focus, and a focus on the code text goes to the invitation's column, not to the top of the page.
   {
@@ -2603,6 +2652,14 @@ async function verbindung(engine, pruefe) {
     pruefe('Neue Einladung ohne Tippen: ein Fokus auf dem Code als Text geht in die Einladung, nicht an den Seitenanfang',
       aufText.tag !== 'BODY' && aufText.name === 'Einladung', JSON.stringify(aufText));
     await gastgeber.getByRole('img', { name: 'Einladung' }).waitFor({ timeout: 10000 });
+  }
+  await kameraGrundSteht('nach neuen Einladungen ohne Tippen');
+  {
+    const falsch = gastgeber.getByRole('alert').filter({ hasText: 'Das ist keine Antwort auf diese Einladung.' });
+    await gastgeber.getByTestId('antwort-eingabe').fill('hallo');
+    await gastgeber.getByRole('button', { name: 'Verbinden' }).click();
+    await falsch.waitFor({ timeout: 5000 });
+    await kameraGrundSteht('neben „Das ist keine Antwort …“');
   }
   const link = await gastgeber.getByTestId('einladung-link').inputValue();
   pruefe('Einladung: kompakter Code', link.length < 200, `${link.length} Zeichen`);
@@ -2646,6 +2703,9 @@ async function verbindung(engine, pruefe) {
     pruefe('Verbindung ohne Server: verbunden, Name vom Lehrergerät, Ping zurück', true, (await gastgeber.getByTestId('netz-log').textContent()) ?? '');
     await gastgeber.getByText('Einladung für das 2. iPad').waitFor({ timeout: 10000 });
     pruefe('Gleich die nächste Einladung', true);
+    await kameraGrundSteht('nach dem ersten iPad');
+    pruefe('Nach dem Beitritt ist „Das ist keine Antwort …“ weg',
+      (await gastgeber.getByRole('alert').filter({ hasText: 'Das ist keine Antwort auf diese Einladung.' }).count()) === 0);
   } catch (e) {
     const meldung = await gastgeber.getByRole('alert').filter({ hasText: /\S/ }).allTextContents();
     pruefe('Verbindung ohne Server: verbunden, Name vom Lehrergerät, Ping zurück', false, meldung.join(' ') || String(e).slice(0, 120));

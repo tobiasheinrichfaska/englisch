@@ -142,7 +142,7 @@ export function Runde({
   // (other cards are scrolled back to the top at every step: the position of the previous card must not carry over).
   const dranZeile = useRef<HTMLDivElement>(null);
   const gespraech = level.art === 'geschichte' && level.rollen !== undefined;
-  const wurzel = useNachObenBei<HTMLDivElement>(index, gespraech);
+  const wurzel = useNachObenBei<HTMLDivElement>(index, gespraech && index >= 0);
   const wenigBewegung = useWenigBewegung();
   useEffect(() => {
     if (gespraech) dranZeile.current?.scrollIntoView?.({ block: 'nearest', behavior: scrollVerhalten(wenigBewegung) });

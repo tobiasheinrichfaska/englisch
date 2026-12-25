@@ -60,20 +60,25 @@ export function mitGeraet(stand: Stand, kind: Kind): string {
 /**
  * Who looks at a card still open to grab („Schnappen“): a device with a child who may grab it (`kannSchnappen`), the
  * teacher's device while children can grab it, the teacher's device when none can (`niemand`: the children left their
- * iPads — only the teacher can give the card or turn on), or an iPad without one (all its children read this round).
+ * iPads — only the teacher can give the card or turn on), or when none is left in the task (`leer`), or an iPad without one (all its children read this round).
  */
-export type OffenFuer = 'schnappen' | 'gastgeber' | 'niemand' | 'zusehen';
+export type OffenFuer = 'schnappen' | 'gastgeber' | 'niemand' | 'leer' | 'zusehen';
 
 /** What device `ich` makes of the current card of task `u`: false when it is not open to grab. */
 export function offenFuer(stand: Stand, ich: string, u: LaufendeUebung): OffenFuer | false {
   if (u.modus !== 'schnappen' || leserBei(stand, u.karte, u.aufgabe)) return false;
+  if (istGastgeber(stand, ich) && kinderDerAufgabe(stand, u.aufgabe).length === 0) return 'leer';
   if (istGastgeber(stand, ich)) return schnappenDarf(stand, u.aufgabe).length > 0 ? 'gastgeber' : 'niemand';
   return kannSchnappen(stand, ich, u.aufgabe) ? 'schnappen' : 'zusehen';
 }
 
+/** A task whose children all left the lesson. */
+export const KEIN_KIND_DABEI = 'Bei dieser Aufgabe ist kein Kind mehr dabei.';
+
 /**
  * The pill above a card of a shared round. The reader is named even when the child sits at no iPad
- * (then only the teacher's device can go on); „Niemand“ only when nobody has the card. An open card asks to grab it
+ * (then only the teacher's device can go on); without a reader the task has no child left — others may
+ * well sit at iPads (regression: „Niemand sitzt an einem Gerät.“). An open card asks to grab it
  * only where „Ich lese!“ is (regression: the teacher's device and an iPad whose children all read were told
  * „Schnapp dir den Text!“ without a button).
  */
@@ -82,7 +87,7 @@ export function dranZeile(leser: Kind | undefined, hatGeraet: boolean, meinZug: 
   if (offen === 'gastgeber') return `Wer ${verb}? Noch offen – die Kinder schnappen.`;
   if (offen === 'niemand') return 'Noch offen – kein Kind kann schnappen. Unten ein Kind wählen oder weiterblättern.';
   if (offen === 'zusehen') return `Wer ${verb}? Noch offen.`;
-  if (!leser) return 'Niemand sitzt an einem Gerät.';
+  if (offen === 'leer' || !leser) return KEIN_KIND_DABEI;
   if (meinZug) return `Du bist dran, ${leser.name}!`;
   if (!hatGeraet) return `${leser.name} ${verb} – ohne iPad. Weiter geht es nur am Lehrergerät.`;
   return `${leser.name} ${verb}`;

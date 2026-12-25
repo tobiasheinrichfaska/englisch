@@ -147,7 +147,15 @@ export function SchreibRunde({
       neuRef.current?.focus({ preventScroll: true });
     }
   }, [loeschen]);
-  const wurzel = useNachObenBei<HTMLDivElement>(phase);
+  // The turn passed on here („Fertig ✓“ taken in, a part taken back) begins at the top like a new card: who writes now and
+  // the last lines of the story. The buttons sit at the bottom, so without this the next child saw neither. Not at a
+  // refused line (its red hint stands at the buttons) and not at another tab's write (somebody may be typing here).
+  const [wechsel, setWechsel] = useState(0);
+  const wurzel = useNachObenBei<HTMLDivElement>(`${phase}:${wechsel}`);
+  const dranWechseln = () => {
+    setAlleZeigen(false); // the whole story (up to 80 parts) would push its last line and the field out of sight
+    setWechsel((n) => n + 1);
+  };
   const schrittFrei = useSchrittSperre();
   const gehe = (neu?: Phase) => setSeite((s) => zuPhase(s, neu));
   // A change of the phase asks the step guard (a double tap on „Los ▶“ landed on the writing page's buttons); the jump
@@ -307,6 +315,7 @@ export function SchreibRunde({
     setFigur(undefined);
     setArt('beschreibung');
     setFehler(undefined);
+    dranWechseln();
   };
   const letzte = alleZeigen ? stand.eintraege : stand.eintraege.slice(-4);
   return (
@@ -401,6 +410,7 @@ export function SchreibRunde({
               setFehler(undefined);
               const alt = jetzt();
               speichern({ ...alt, eintraege: ohneLetzten(alt.eintraege, stand.eintraege) });
+              dranWechseln();
             }}
           >
             ↩ Letzten Teil zurücknehmen

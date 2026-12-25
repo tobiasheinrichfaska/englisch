@@ -1,7 +1,7 @@
 import { Ansage } from '../Ansage';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { anhalten } from '../../io/vorlesen';
-import { ichTue, mitGeraet } from '../../logic/stunde/anzeige';
+import { KEIN_KIND_DABEI, ichTue, mitGeraet } from '../../logic/stunde/anzeige';
 import { zuhoerenMoeglich } from '../../logic/stunde/ablauf';
 import { darfBlaettern, dranBei, istGastgeber, kinderAn, kinderDerAufgabe, leserBei, schnappenDarf, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
 import { tippWirkt, type FussLage } from '../../logic/fokus/tipp';
@@ -157,7 +157,7 @@ export function FussInhalt({ stand, u, level, ich, schrittFrei }: FussDaten) {
             ? `Noch offen – wer ${verb}?`
             : leser
               ? `Jetzt ${verb}: ${meinZug ? `${leser.name} – du bist dran!` : mitGeraet(stand, leser)}`
-              : 'Niemand sitzt an einem Gerät.'}
+              : KEIN_KIND_DABEI}
         </p>
       )}
       {offen && gastgeber && (

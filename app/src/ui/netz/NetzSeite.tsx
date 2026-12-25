@@ -198,6 +198,8 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
   const [kamera, setKamera] = useState<'startet' | 'an' | 'aus'>('startet');
   const [einladung, setEinladung] = useState<Einladung>();
   const [hinweis, setHinweis] = useState<string>();
+  /** Why this device's camera is off. Apart from `hinweis`, whose text changes: it holds as long as the page is open. */
+  const [kameraGrund, setKameraGrund] = useState<string>();
   const [eingabe, setEingabe] = useState('');
   const [verbindet, setVerbindet] = useState(false);
   const [entfernt, setEntfernt] = useState('');
@@ -248,12 +250,11 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
   const gestartet = useRef(false);
   const kameraEntschieden = (an: boolean, fehler?: string) => {
     setKamera(an ? 'an' : 'aus');
-    const { hinweis: grund, hinweisBehalten } = kameraHinweis(fehler);
-    if (grund) setHinweis(grund);
+    setKameraGrund(kameraHinweis(fehler));
     if (!gestartet.current) {
       gestartet.current = true;
       stunde.eroeffnen();
-      void neueEinladung(hinweisBehalten); // else it clears the reason set just above
+      void neueEinladung();
       // The rejoin codes too: made now, with the camera on, they name this device's real address.
       wieder.bereitstellen(an);
     }
@@ -444,6 +445,10 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
           </button>
         </div>
       </details>
+      {/* A region of its own: said once, not again at every new invitation, and not wiped by one (R105-T1). */}
+      <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
+        {kameraGrund}
+      </Ansage>
       <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
         {hinweis}
       </Ansage>
