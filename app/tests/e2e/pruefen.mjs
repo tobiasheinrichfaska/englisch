@@ -1895,7 +1895,6 @@ async function uebungen(engine, pruefe) {
   await zurueck();
   // Full-page changes by keyboard: the whole page tree is swapped, the focus must still land on a real element.
   const seitenwechsel = async (titel, knopf) => {
-    await page.waitForTimeout(450); // „Zurück“ asks the step guard: a press within 350 ms of the last page change is ignored on purpose
     await knopf.focus();
     const alt = await knopf.elementHandle();
     await knopf.press('Enter');
@@ -1904,6 +1903,7 @@ async function uebungen(engine, pruefe) {
     const gewechselt = await page.waitForFunction((e) => !e.isConnected && document.activeElement && !['BODY', 'HTML'].includes(document.activeElement.tagName), alt, { timeout: 5000 }).then(() => true, () => false);
     const aktiv = await page.evaluate(() => `${document.activeElement?.tagName}|${(document.activeElement?.textContent ?? '').slice(0, 30)}`);
     pruefe(titel, gewechselt && !aktiv.startsWith('BODY|') && !aktiv.startsWith('HTML|'), `Fokus: ${aktiv}`);
+    await page.waitForTimeout(450); // „Zurück“ asks the step guard: whatever is pressed next must not fall into its 350 ms
   };
   await seitenwechsel('Seitenwechsel: Rad → „Per QR aufnehmen“ (Tastatur) lässt den Fokus nicht auf der Seite', rad());
   await seitenwechsel('Seitenwechsel: „⚑ Gemeldete Aussprachen“ (Tastatur) lässt den Fokus nicht auf der Seite',
