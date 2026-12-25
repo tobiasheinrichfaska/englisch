@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-25, after round 103)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-25, after round 104)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -6,7 +6,7 @@ did, how they are run, and what is open. It is a snapshot, not a rule; delete it
 ## Handover to a new chat (Claude Code Web) (paused and taken up again 2026-12-25)
 
 The stop condition was reached (rounds 91 and 92 clean) and the work paused; the maintainer asked for it to go on the
-same day, so a third cycle runs from round 93. The counter is **0** after round 103. A new chat starts nothing on its
+same day, so a third cycle runs from round 93. The counter is **0** after round 104. A new chat starts nothing on its
 own. A new Claude Code Web chat has a fresh clone: `.tmp/` and the old scratchpad are
 gone, so everything needed is in this file and `CLAUDE.md`.
 
@@ -319,6 +319,10 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     forgot that a round was over after „◀ Zurück“ and „Weiter ▶“ (a child refused as „schon dran“, or a card given by itself);
     the story of „Schreiben“ went with the last name without a question, also when only its spelling was corrected or the
     teacher put the child at another iPad by a slip; MT-FR step 7 and step 15 named a button the iPad does not show there.
+  - Round 104: four findings (Build/Doku two, Stunde/Netz and Übungen/UI one each; none in Ton/Shell and Daten). „Aufgabe
+    zuteilen“ said that all iPads were busy when only no child sat at a free one; after „Namen ändern“ and „Los geht's“ the card kept
+    the scroll position of the names page (its top out of sight in small windows or with many names); MT-55 and MT-FR did
+    not fit the story question and an iPad whose bar has no control.
   - No finding: round 59 all five areas; round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
@@ -328,7 +332,7 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
   (counter 1), rounds 73 and 74 had findings (#263 to #265), rounds 75 and 76 were clean (counter 2). Second
   cycle: rounds 77 to 83 had findings (#269 to #282), round 84 was clean (counter 1), rounds 85 to 90 had findings
   (#283 to #294), rounds 91 and 92 were clean (counter 2, the goal of two consecutive clean whole-project rounds).
-  Third cycle: rounds 93 to 103 had findings; the counter is **0** after round 103.
+  Third cycle: rounds 93 to 104 had findings; the counter is **0** after round 104.
 
 ## Known and left (judgement calls, do not report again)
 
@@ -470,6 +474,12 @@ into the card padding, and a 72 px price is 1 px past the edge; in round 52 not 
   the case of the only name („mia“ to „Mia“) is refused as „schon dabei“, so it needs a different name in between (the story
   is safe); a child the teacher renamed („Mia (iPad 2)“) no longer counts as the writer of its waiting story.
 - For the maintainer: when a child stays at another iPad its story is deleted on the old one without a notice (Known Limitation).
+- In round 104 not counted: a German gloss of about 17 letters or more would overflow the printed ABC list without a build
+  error (no current word does); the build accepts line breaks, double and no-break spaces in vocabulary words and two words
+  with the same gloss; an iPad that missed „ende“ is told it keeps its name but gets a new number; two comments (`modem.ts`
+  `MITTE_AB_BEGINN_S`, `identitaet.ts` `UFRAG_LAENGE`) are slightly off; `pruefen.mjs` cuts abort messages at 120
+  characters; with no line taken in yet, removing the only name drops a half-typed first line without a question.
+- For the maintainer: the story is deleted when a group member who wrote nothing is seated first.
 
 ## Practical notes
 
