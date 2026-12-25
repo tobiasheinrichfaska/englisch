@@ -467,7 +467,7 @@
 11. Level 6 („Preis selbst sagen“): Preisschild lesen, laut sagen, dann **„Zum Vergleich anhören“**.
     Danach: „Weiter“ ist sofort frei.
 12. Mit zwei Kindern an einem iPad durchspielen.
-    Danach: Jedes Kind hat eigene Einsätze, unten steht „Jetzt legt: Mia“.
+    Danach: Jedes Kind hat eigene Einsätze, unten steht, wer dran ist: in Level 1 bis 4 „Jetzt legt: Mia“, in Level 5 „Jetzt wählt: Mia“, in Level 6 „Jetzt sagt: Mia“, danach dasselbe mit Tom.
 
 ## MT-DS: Wörter in drei Schritten (ohne Lesen)
 

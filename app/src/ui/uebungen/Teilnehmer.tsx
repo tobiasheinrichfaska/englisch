@@ -132,7 +132,7 @@ export function Teilnehmer({
           Dazu
         </button>
       </form>
-      <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
+      <Ansage nr={fehlerNr} rolle="alert" style={{ scrollMarginTop: 90, margin: 0, color: FARBE.fehler, fontSize: 17 }}>
         {fehler !== undefined ? hoerbar(fehler, fehlerNr) : hinweis}
       </Ansage>
       {namen.length > 0 && (

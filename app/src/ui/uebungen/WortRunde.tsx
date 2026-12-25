@@ -195,7 +195,7 @@ export function WortRunde({
     </div>
   );
   const hinweis = (
-    <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
+    <Ansage nr={meldungNr} rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
       {meldung ? hoerbar(meldung, meldungNr) : null}
     </Ansage>
   );

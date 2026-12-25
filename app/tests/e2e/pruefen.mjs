@@ -91,6 +91,21 @@ function klickTakt(page) {
   };
 }
 
+/** Does the message come wholly into the visible part of its page (smooth scrolling takes a moment)? */
+async function kommtInsBild(meldung) {
+  return meldung.evaluate((e) => new Promise((fertig) => {
+    const ende = performance.now() + 2000;
+    const schau = () => {
+      const r = e.getBoundingClientRect();
+      const s = e.closest('[data-seitenscroll]').getBoundingClientRect();
+      if (r.top >= s.top - 1 && r.bottom <= s.bottom + 1) fertig(true);
+      else if (performance.now() > ende) fertig(false);
+      else requestAnimationFrame(schau);
+    };
+    schau();
+  }), undefined, { timeout: 5000 }).catch(() => false);
+}
+
 async function seiteMitTon(context) {
   const page = await context.newPage();
   klickTakt(page);
@@ -560,6 +575,19 @@ async function uebungen(engine, pruefe) {
     await page.keyboard.press('Tab');
     st = await stand();
     pruefe('Fokus: nach dem Weitertabben wandert die Markierung mit', st.markiert === 1, `${st.markiert} markiert`);
+    // The device switches between light and dark while the focus rests on a piece: the mark keeps the page's text colour.
+    const farben = () => page.evaluate(() => {
+      const p = document.activeElement?.querySelector('path, circle');
+      const text = document.activeElement?.closest('[role=dialog]');
+      return p && text ? [getComputedStyle(p).stroke, getComputedStyle(text).color] : ['', '-'];
+    });
+    const hell = await farben();
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.waitForFunction((alt) => getComputedStyle(document.querySelector('[role=dialog]')).color !== alt, hell[1], { timeout: 5000 });
+    const dunkel = await farben();
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.waitForFunction((alt) => getComputedStyle(document.querySelector('[role=dialog]')).color === alt, hell[1], { timeout: 5000 });
+    pruefe('Fokus: der Rand folgt dem Wechsel zwischen hell und dunkel', hell[0] === hell[1] && dunkel[0] === dunkel[1], `${hell} | ${dunkel}`);
     // A press with the mouse focuses the piece too, but draws nothing (fokusMarke: a tap is not keyboard focus).
     // Released elsewhere, so the press does not become a click that leaves the wheel.
     const stueck = page.locator('g[role=button]').first();
@@ -827,6 +855,20 @@ async function uebungen(engine, pruefe) {
   await page.getByRole('button', { name: /Los geht's/ }).click();
   pruefe('Namen: ein abgelehnter getippter Name hält „Los geht\'s“ an und nennt den Grund',
     (await page.getByText('„max“ ist schon dabei.').isVisible()) && (await page.getByText('Wer macht mit?').isVisible()));
+  {
+    // The reason stands above the list: in a small window (or with many names) it was out of sight at „Los geht's“. Twice
+    // the same reason: it comes into sight again.
+    await page.setViewportSize({ width: 820, height: 340 });
+    const gerollt = [];
+    const da = [];
+    for (let i = 0; i < 2; i += 1) {
+      gerollt.push(await page.locator('[data-seitenscroll]').evaluate((e) => ((e.scrollTop = e.scrollHeight), e.scrollTop)));
+      await page.getByRole('button', { name: /Los geht's/ }).click();
+      da.push(await kommtInsBild(page.getByText('„max“ ist schon dabei.')));
+    }
+    pruefe('Namen: der Grund einer Ablehnung kommt ins Bild (kleines Fenster), auch beim zweiten Mal', gerollt[0] > 0 && da.every(Boolean), `gerollt ${gerollt}, im Bild ${da}`);
+    await page.setViewportSize({ width: 820, height: 1180 });
+  }
   await page.getByLabel('Name').fill('Moritz');
   await page.getByRole('button', { name: /Los geht's mit 2 Personen/ }).click();
   await page.waitForTimeout(450); // „Namen ändern“ below asks the step guard: within 350 ms of „Los geht's“ it is ignored on purpose
@@ -1774,6 +1816,26 @@ async function uebungen(engine, pruefe) {
     const namen = g.map((x) => x.getAttribute('aria-label')).filter((n) => n === 'Das Wort' || /^Satz \d+$/.test(n ?? ''));
     return namen.length > 2 && namen.every((n, i) => n === (i === 0 ? 'Das Wort' : `Satz ${i}`));
   }));
+  {
+    // iPad across: the hint of a failed clip stands below the long card (regression: out of sight, the child saw nothing).
+    await page.setViewportSize({ width: 1180, height: 746 });
+    await page.evaluate(() => {
+      window.__playOrig = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('blockiert', 'NotSupportedError'));
+    });
+    const oben = () => page.locator('[data-seitenscroll]').evaluate((e) => (e.scrollTop = 0));
+    const hinweis = page.getByText('Vorlesen hat nicht geklappt', { exact: false });
+    const da = [];
+    for (let i = 0; i < 2; i += 1) {
+      await oben();
+      await page.getByRole('button', { name: /^🔊/ }).first().click();
+      da.push(await kommtInsBild(hinweis));
+    }
+    await page.evaluate(() => { HTMLMediaElement.prototype.play = window.__playOrig; });
+    pruefe('Erklären Level 1 (quer): der Hinweis „nicht geklappt“ kommt ins Bild, auch beim zweiten Mal', da.every(Boolean), `im Bild ${da}`);
+    await oben();
+    await page.setViewportSize({ width: 820, height: 1180 });
+  }
   pruefe('Erklären: Jetzt erklärt', (await page.getByRole('status').filter({ hasText: 'erklärt' }).count()) > 0);
   await levelKnopf('Level 1');
   await level(6);
@@ -1834,10 +1896,14 @@ async function uebungen(engine, pruefe) {
   // Full-page changes by keyboard: the whole page tree is swapped, the focus must still land on a real element.
   const seitenwechsel = async (titel, knopf) => {
     await knopf.focus();
+    const alt = await knopf.elementHandle();
     await knopf.press('Enter');
-    await page.waitForTimeout(400);
+    // Until the old page is gone and the focus lies on an element (not a fixed time: a loaded machine opened a page later);
+    // a focus left on the page fails below after 5 s.
+    const gewechselt = await page.waitForFunction((e) => !e.isConnected && document.activeElement && !['BODY', 'HTML'].includes(document.activeElement.tagName), alt, { timeout: 5000 }).then(() => true, () => false);
     const aktiv = await page.evaluate(() => `${document.activeElement?.tagName}|${(document.activeElement?.textContent ?? '').slice(0, 30)}`);
-    pruefe(titel, !aktiv.startsWith('BODY|') && !aktiv.startsWith('HTML|'), `Fokus: ${aktiv}`);
+    pruefe(titel, gewechselt && !aktiv.startsWith('BODY|') && !aktiv.startsWith('HTML|'), `Fokus: ${aktiv}`);
+    await page.waitForTimeout(450); // „Zurück“ asks the step guard: whatever is pressed next must not fall into its 350 ms
   };
   await seitenwechsel('Seitenwechsel: Rad → „Per QR aufnehmen“ (Tastatur) lässt den Fokus nicht auf der Seite', rad());
   await seitenwechsel('Seitenwechsel: „⚑ Gemeldete Aussprachen“ (Tastatur) lässt den Fokus nicht auf der Seite',
@@ -3082,6 +3148,7 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   await gastgeber.getByLabel('iPad 1 macht mit', { exact: true }).check();
   pruefe('Aufgabe beendet: das Lehrergerät teilt wieder zu', await gastgeber.getByLabel('Level', { exact: true }).isVisible());
   await fussVerdeckt(gastgeber, ipad1, ipad2, pruefe);
+  await rollenBeimBlaettern(gastgeber, ipad1, ipad2, pruefe);
   await paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe);
   await wiederverbinden(gastgeber, ipad1, ipad2, pruefe);
   await neuLaden(gastgeber, ipad1, ipad2, pruefe);
@@ -3139,6 +3206,104 @@ async function fussVerdeckt(gastgeber, ipad1, ipad2, pruefe) {
   await d.setViewportSize({ width: 820, height: 1180 });
   await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
   await zuteilenBereit(gastgeber);
+}
+
+/**
+ * Where the pages scroll when a card turns, on iPads held across. A step of an iPad takes nothing away from the teacher
+ * („Weitere Aufgabe“, the order: regression, the page jumped to the top), yet shows the new card to one who only
+ * watches; a conversation brings the answers of each turn into view above the bar (regression: they lay below it).
+ */
+async function rollenBeimBlaettern(gastgeber, ipad1, ipad2, pruefe) {
+  const quer = (hoehe) => Promise.all([gastgeber, ipad1, ipad2].map((s) => s.setViewportSize({ width: 1080, height: hoehe })));
+  const rollstand = () => gastgeber.evaluate(() => Math.round(document.querySelector('main').scrollTop));
+  const rollen = async (y) => {
+    await gastgeber.evaluate((n) => document.querySelector('main').scrollTo(0, n), y);
+    await gastgeber.waitForTimeout(100);
+    return rollstand();
+  };
+  const oben = (knopf) => knopf.evaluate((e) => Math.round(e.getBoundingClientRect().top));
+  const blaettern = async (seite) => {
+    await seite.getByRole('button', { name: 'Weiter ▶' }).click();
+    await gastgeber.waitForTimeout(800); // the state travels, a smooth scroll ends
+  };
+  const reiter = (n) => gastgeber.getByRole('group', { name: 'Aufgaben' }).getByRole('button', { name: new RegExp(`^Aufgabe ${n}:`) });
+  await quer(736);
+  await gastgeber.getByLabel('iPad 2 macht mit', { exact: true }).uncheck();
+  await gastgeber.getByLabel('Übung', { exact: true }).selectOption({ label: 'Lesen › Zeitformen' });
+  const zuhoeren = gastgeber.getByLabel(/Erst zuhören/);
+  if (await zuhoeren.isChecked()) await zuhoeren.uncheck();
+  await gastgeber.getByRole('button', { name: /^Für 2 Kinder starten ▶$/ }).click();
+  await ipad1.getByText('Du bist dran, Mia!').waitFor({ timeout: 5000 });
+
+  await gastgeber.getByRole('button', { name: '＋ Weitere Aufgabe' }).click();
+  const starten = gastgeber.getByRole('button', { name: /^Für 2 Kinder starten ▶$/ });
+  await starten.scrollIntoViewIfNeeded();
+  await gastgeber.getByLabel('Übung', { exact: true }).focus();
+  await gastgeber.waitForTimeout(200);
+  const feld = [await rollstand(), await oben(starten)];
+  await blaettern(ipad1);
+  const feldNachher = [await rollstand(), await oben(starten)];
+  pruefe('iPad blättert, während das Lehrergerät eine weitere Aufgabe zuteilt: der Knopf bleibt, wo er war',
+    feld[0] > 100 && feld[1] === feldNachher[1] && (await gastgeber.evaluate(() => document.activeElement?.tagName)) === 'SELECT', `${feld} → ${feldNachher}`);
+  await blaettern(gastgeber);
+  const karte = await gastgeber.getByText(/· 3 von \d+/).evaluate((e) => Math.round(e.getBoundingClientRect().top));
+  pruefe('Eigenes „Weiter ▶“ bei offenem „Weitere Aufgabe“: die Karte steht oben im Bild', karte >= 0 && karte < 80, `y ${karte}`);
+  await gastgeber.getByRole('button', { name: '＋ Weitere Aufgabe' }).click();
+
+  const spaeter = gastgeber.getByRole('button', { name: / später$/ }).first();
+  await rollen(9999);
+  const pfeil = [await rollstand(), await oben(spaeter)];
+  await blaettern(ipad1);
+  const pfeilNachher = [await rollstand(), await oben(spaeter)];
+  pruefe('iPad blättert, während das Lehrergerät bei „Reihenfolge ab der nächsten Karte“ ist: ↓ bleibt unter dem Finger',
+    pfeil[0] > 0 && Math.abs(pfeil[1] - pfeilNachher[1]) <= 1, `${pfeil} → ${pfeilNachher}`);
+  await blaettern(gastgeber);
+  pruefe('Eigenes „Weiter ▶“ von dort: die neue Karte beginnt oben', (await rollstand()) === 0, `${await rollstand()}`);
+  await quer(480);
+  const gelesen = await rollen(110);
+  await blaettern(ipad1);
+  pruefe('Das Lehrergerät schaut nur zu (Karte angerollt), das iPad blättert: die neue Karte beginnt oben',
+    gelesen > 0 && (await rollstand()) === 0, `${gelesen} → ${await rollstand()}`);
+  await quer(736);
+
+  // Task 2, a conversation on iPad 2.
+  await gastgeber.getByRole('button', { name: '＋ Weitere Aufgabe' }).click();
+  await gastgeber.getByLabel('Übung', { exact: true }).selectOption({ label: 'Sprechen › Gespräche' });
+  await gastgeber.getByLabel('Level', { exact: true }).selectOption({ index: 1 });
+  await starten.click();
+  await ipad2.getByText('Du bist dran, Tom!').waitFor({ timeout: 5000 });
+  /** The answers not wholly in view above the bar; at least two are asked for. */
+  const verdeckt = (seite) => seite.evaluate(() => {
+    const leiste = document.querySelector('[data-testid=fuss]').getBoundingClientRect().top;
+    const antworten = [...document.querySelectorAll('main [role=group][aria-label^="Antwort "]')];
+    const fehlt = antworten.filter((e) => e.getBoundingClientRect().top < 0 || e.getBoundingClientRect().bottom > leiste).map((e) => e.getAttribute('aria-label'));
+    return antworten.length < 2 ? ['zu wenige Antworten'] : fehlt;
+  });
+  const fehlt = [];
+  for (let i = 0; i < 5; i += 1) {
+    await ipad2.waitForTimeout(500);
+    fehlt.push(...(await verdeckt(ipad2)).map((x) => `iPad 2, Zeile ${i + 1}: ${x}`), ...(await verdeckt(gastgeber)).map((x) => `Lehrergerät, Zeile ${i + 1}: ${x}`));
+    if (i === 4) break;
+    await ipad2.getByRole('button', { name: /^A sagen$/ }).click();
+    await blaettern(ipad2);
+  }
+  pruefe('Gespräch quer (1080×736), 5 Zeilen: die Antworten stehen jedes Mal ganz über der unteren Leiste – iPad und Lehrergerät', fehlt.length === 0, fehlt.join(' | '));
+  const gelesenOben = await rollen(0);
+  await blaettern(ipad1);
+  pruefe('Eine Aufgabe, deren Reiter nicht offen ist, blättert: die Seite des Lehrergeräts rollt nicht', gelesenOben === 0 && (await rollstand()) === 0, `${await rollstand()}`);
+  await reiter(1).click();
+  await rollen(9999);
+  await reiter(2).evaluate((e) => e.click()); // no scrolling by the click itself
+  await gastgeber.waitForTimeout(800);
+  const nachReiter = await verdeckt(gastgeber);
+  pruefe('Reiter gewechselt zum Gespräch: die Antworten der jetzigen Zeile sind im Bild', nachReiter.length === 0, nachReiter.join(' | '));
+  await Promise.all([gastgeber, ipad1, ipad2].map((s) => s.setViewportSize({ width: 820, height: 1180 })));
+  for (let i = 0; i < 2; i += 1) {
+    await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
+    await gastgeber.waitForTimeout(1000); // the button rests for a moment after a task ended
+  }
+  await zuteilenBereit(gastgeber);
+  await gastgeber.getByLabel('iPad 2 macht mit', { exact: true }).check();
 }
 
 /**

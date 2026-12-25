@@ -4,6 +4,7 @@ import { serviceWorkerAnmelden } from './io/serviceWorker';
 import { tonFreischaltenBeimErstenTipp } from './io/vorlesen';
 import { App } from './ui/App';
 import { FehlerGrenze } from './ui/FehlerGrenze';
+import { druckBeobachten } from './ui/inSicht';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing #root element');
@@ -25,6 +26,8 @@ document.documentElement.style.overflowWrap = 'break-word';
 
 // A clip the teacher's device starts on every iPad may only sound after a tap has played sound here (iPadOS).
 tonFreischaltenBeimErstenTipp();
+// A message comes into sight only as the answer to the last press.
+druckBeobachten();
 
 createRoot(root).render(
   <StrictMode>

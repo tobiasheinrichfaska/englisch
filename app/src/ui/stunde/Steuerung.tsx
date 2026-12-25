@@ -3,6 +3,7 @@ import { naechsteReihe, type LaufendeUebung, type Stand } from '../../logic/stun
 import { FOKUS_ZEILE } from '../fokusRettung';
 import { FARBE, NAME_UMBRUCH, kopfknopf } from '../uebungen/stil';
 import { LeserWahl } from './LeserWahl';
+import { ARBEITSFELD } from './RundenRollen';
 import { useStunde } from './stunde';
 
 /** On the teacher's device: the readers of this many cards after the current one can be changed. */
@@ -31,7 +32,7 @@ export function Steuerung({ stand, u }: { stand: Stand; u: LaufendeUebung }) {
   // The order list needs two children to reorder; with nothing to show the box would be an empty region.
   if (reihe.length <= 1 && naechste.length === 0) return null;
   return (
-    <section aria-label="Reihenfolge und nächste Karten" style={{ display: 'flex', gap: 18, flexWrap: 'wrap', border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 12 }}>
+    <section aria-label="Reihenfolge und nächste Karten" {...{ [ARBEITSFELD]: '' }} style={{ display: 'flex', gap: 18, flexWrap: 'wrap', border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 12 }}>
       {reihe.length > 1 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flex: '1 1 260px', ...NAME_UMBRUCH }}>
           <h3 style={{ margin: 0, fontSize: 18 }}>Reihenfolge ab der nächsten Karte</h3>

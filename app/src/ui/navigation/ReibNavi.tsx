@@ -413,8 +413,8 @@ export function ReibNavi({
               tabIndex={0}
               aria-label={obenMitte.name}
               style={OHNE_KASTEN}
-              onFocus={(e) => fokusMarke(e.currentTarget, true, f.text)}
-              onBlur={(e) => fokusMarke(e.currentTarget, false, f.text)}
+              onFocus={(e) => fokusMarke(e.currentTarget, true)}
+              onBlur={(e) => fokusMarke(e.currentTarget, false)}
               opacity={deckung}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -458,8 +458,8 @@ export function ReibNavi({
             tabIndex={0}
             aria-label={`${mitte} – Übung öffnen`}
             style={OHNE_KASTEN}
-            onFocus={(e) => fokusMarke(e.currentTarget, true, f.text)}
-            onBlur={(e) => fokusMarke(e.currentTarget, false, f.text)}
+            onFocus={(e) => fokusMarke(e.currentTarget, true)}
+            onBlur={(e) => fokusMarke(e.currentTarget, false)}
             opacity={deckung}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
@@ -594,8 +594,8 @@ function Nachbarn({
         type="button"
         aria-label={`Nebenan: ${k.name}`}
         onClick={() => onWechseln(k)}
-        onFocus={(e) => fokusMarke(e.currentTarget, true, f.text)}
-        onBlur={(e) => fokusMarke(e.currentTarget, false, f.text)}
+        onFocus={(e) => fokusMarke(e.currentTarget, true)}
+        onBlur={(e) => fokusMarke(e.currentTarget, false)}
         style={{
           ...OHNE_KASTEN,
           background: 'none',
