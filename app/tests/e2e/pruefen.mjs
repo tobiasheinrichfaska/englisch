@@ -3816,6 +3816,81 @@ async function losOhneNamenImVerbund(engine, pruefe) {
 }
 
 /**
+ * R98-S1: the lesson ends while an iPad shows its join page. That page starts anew with the camera on; it must read the
+ * next lesson's invitation (it showed a live camera and ignored every code). The camera is a canvas showing `__code`.
+ */
+async function scannenNachEnde(engine, pruefe) {
+  const browser = await playwright[engine].launch();
+  const neu = async () => (await seiteMitTon(await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true }))).page;
+  const gastgeber = await neu();
+  const ipad = await neu();
+  await ipad.addInitScript(() => {
+    const kamera = async (wunsch) => {
+      if (!wunsch.video) throw new DOMException('no microphone here', 'NotFoundError');
+      const flaeche = document.createElement('canvas');
+      flaeche.width = flaeche.height = 480;
+      const stift = flaeche.getContext('2d');
+      const malen = () => {
+        stift.fillStyle = '#fff';
+        stift.fillRect(0, 0, 480, 480);
+        if (!window.__code) return;
+        stift.save();
+        stift.translate(10, 10);
+        stift.scale(460 / window.__code.seite, 460 / window.__code.seite);
+        stift.fillStyle = '#000';
+        stift.fill(new Path2D(window.__code.pfad));
+        stift.restore();
+      };
+      malen();
+      setInterval(malen, 100);
+      return flaeche.captureStream(10);
+    };
+    // A plain assignment does not stick in WebKit: the real (missing) camera would be asked.
+    Object.defineProperty(MediaDevices.prototype, 'getUserMedia', { configurable: true, writable: true, value: kamera });
+    Object.defineProperty(navigator.mediaDevices, 'getUserMedia', { configurable: true, writable: true, value: kamera });
+  });
+  await gastgeber.goto(NETZ_SEITE);
+  if (!(await gastgeber.evaluate(() => typeof RTCPeerConnection === 'function'))) {
+    await browser.close();
+    return;
+  }
+  /** The invitation the teacher's device shows, held in front of the iPad's camera; true when the iPad answers it. */
+  const scannen = async () => {
+    const bild = gastgeber.getByRole('img', { name: 'Einladung', exact: true });
+    await bild.waitFor({ timeout: 15000 });
+    const code = await bild.evaluate((e) => ({ seite: Number(e.getAttribute('viewBox').split(' ')[2]), pfad: e.querySelector('path').getAttribute('d') }));
+    await ipad.evaluate((c) => { window.__code = c; }, code);
+    const ok = await ipad.getByRole('img', { name: 'Antwort' }).waitFor({ timeout: 15000 }).then(() => true, () => false);
+    await ipad.evaluate(() => { window.__code = undefined; });
+    return ok;
+  };
+  const verbinden = async () => {
+    await gastgeber.getByTestId('antwort-eingabe').fill(await ipad.getByTestId('antwort-text').inputValue());
+    await gastgeber.getByRole('button', { name: 'Verbinden' }).click();
+    return ipad.getByText('Dieses Gerät heißt jetzt „iPad 1“.').waitFor({ timeout: 20000 }).then(() => true, () => false);
+  };
+  try {
+    await gastgeber.getByRole('button', { name: 'Per QR aufnehmen' }).click();
+    await gastgeber.getByRole('button', { name: 'Einladen (Lehrergerät)' }).click();
+    await ipad.goto(NETZ_SEITE);
+    await ipad.getByRole('button', { name: 'Per QR aufnehmen' }).click();
+    await ipad.getByRole('button', { name: 'Beitreten (iPad)' }).click();
+    pruefe('Einladung in der App gescannt: das iPad antwortet und ist in der Stunde', (await scannen()) && (await verbinden()));
+    await gastgeber.getByRole('button', { name: 'Stunde beenden' }).click();
+    await gastgeber.getByRole('button', { name: 'Ja, Stunde beenden' }).click();
+    await ipad.getByText('Die Kamera auf den Code des Lehrergeräts halten.').waitFor({ timeout: 10000 });
+    await gastgeber.waitForTimeout(1000); // past the step guard
+    await gastgeber.getByRole('button', { name: 'Einladen (Lehrergerät)' }).click();
+    const gelesen = await scannen();
+    pruefe('Stunde beendet, das iPad blieb auf „Beitreten“: seine Kamera liest die nächste Einladung', gelesen);
+    pruefe('… und das iPad ist in der neuen Stunde', gelesen && (await verbinden()));
+  } catch (e) {
+    pruefe('Scannen nach dem Ende der Stunde ohne Abbruch', false, abbruch(e));
+  }
+  await browser.close();
+}
+
+/**
  * An invitation link used up by „Zurück zum Rad“ must leave no #fragment on the entry the user ends on (a
  * reload would open the used-up invitation again), and opening and closing must not grow the history.
  */
@@ -4229,6 +4304,7 @@ for (const engine of engines) {
     await tonBeitritt(engine, pruefe);
     await tonOhneEinladung(engine, pruefe);
     await antwortOhneVerbindung(engine, pruefe);
+    await scannenNachEnde(engine, pruefe);
     await einladungVerbraucht(engine, pruefe);
     await losOhneNamenImVerbund(engine, pruefe);
     await neuladenVerlauf(engine, pruefe);

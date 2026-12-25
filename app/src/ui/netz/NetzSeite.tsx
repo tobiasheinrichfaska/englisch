@@ -1,5 +1,5 @@
 import { Ansage } from '../Ansage';
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { fragmentAbraeumen } from '../../logic/navigation/zurueckSeite';
 import { ausBase64url,ausFragment, base64url, einladungsLink, gleicheId } from '../../logic/netz/einladung';
 import { platzCodeLesen } from '../../logic/netz/identitaet';
@@ -684,11 +684,13 @@ function Beitreten({ eingeladen, scannen }: { eingeladen?: Uint8Array | undefine
     setFehler(undefined);
   }
   // The lesson ended (or this iPad was sent away) and no place is kept: nothing to rejoin, so a fresh join page.
-  const frisch = phase === 'verbunden' && !stunde.sitzung && stunde.verbunden.length > 0 && !schonDabei;
-  if (frisch) setPhase('scannen');
-  useEffect(() => {
-    if (frisch) laeuft.current = false;
-  }, [frisch]);
+  if (phase === 'verbunden' && !stunde.sitzung && stunde.verbunden.length > 0 && !schonDabei) setPhase('scannen');
+  // The camera is on: no code is being worked on, whichever way led here. Tied to the phase that is shown — a value of
+  // the render pass that calls `setPhase` above never reaches an effect (React drops that pass), so the iPad stayed
+  // „busy“ since its earlier join and read no code (R98-S1).
+  useLayoutEffect(() => {
+    if (phase === 'scannen') laeuft.current = false;
+  }, [phase]);
   const name = stunde.sitzung?.rolle === 'geraet' ? stunde.sitzung.name : undefined;
   // Joined before, now out of the lesson (connection ended): scan again — the host gives the old place back.
   const getrennt = phase === 'verbunden' && !stunde.sitzung;
