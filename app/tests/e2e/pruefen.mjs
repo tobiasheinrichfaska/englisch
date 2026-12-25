@@ -665,16 +665,21 @@ async function uebungen(engine, pruefe) {
         g.dispatchEvent(new PointerEvent('pointerup', o));
         g.dispatchEvent(new PointerEvent('click', { ...o, detail: 1 }));
       });
-      await page.waitForTimeout(600);
       const [stueck, bereich] = name.split(' · ');
-      const nachher = await page.evaluate(() => ({
-        rad: !!document.querySelector('svg[data-kontakt]'),
-        weg: document.querySelector('nav[aria-label="Weg"]')?.textContent ?? '',
-        vorn: [...document.querySelectorAll('svg[data-kontakt] text[font-weight="700"]')].map((t) => t.closest('g[role=button]')?.getAttribute('aria-label') ?? ''),
-      }));
-      const richtig = bereich ? !nachher.rad && nachher.weg.includes(stueck) && nachher.weg.includes(bereich)
-        : name === 'Per QR aufnehmen' ? await page.getByRole('button', { name: 'Einladen (Lehrergerät)' }).isVisible()
-          : name.endsWith('Übung öffnen') ? !nachher.rad : nachher.rad && nachher.vorn.some((v) => v.endsWith(` · ${name}`));
+      // Waits for the result, not a fixed time: a page opens after a 260 ms glide, which took up to 1.2 s on a loaded machine.
+      let nachher;
+      let richtig = false;
+      for (const ende = Date.now() + 5000; ; await page.waitForTimeout(50)) {
+        nachher = await page.evaluate(() => ({
+          rad: !!document.querySelector('svg[data-kontakt]'),
+          weg: document.querySelector('nav[aria-label="Weg"]')?.textContent ?? '',
+          vorn: [...document.querySelectorAll('svg[data-kontakt] text[font-weight="700"]')].map((t) => t.closest('g[role=button]')?.getAttribute('aria-label') ?? ''),
+        }));
+        richtig = bereich ? !nachher.rad && nachher.weg.includes(stueck) && nachher.weg.includes(bereich)
+          : name === 'Per QR aufnehmen' ? await page.getByRole('button', { name: 'Einladen (Lehrergerät)' }).isVisible()
+            : name.endsWith('Übung öffnen') ? !nachher.rad : nachher.rad && nachher.vorn.some((v) => v.endsWith(` · ${name}`));
+        if (richtig || Date.now() > ende) break;
+      }
       if (!richtig) falsch.push(`${name} → ${nachher.weg || 'Rad'}`);
     }
     pruefe(`Rad: der Druck einer Vorlesehilfe (Klick auf die Gruppe bei 0, 0) wirkt an jedem der ${namen.length} Knöpfe`, falsch.length === 0 && namen.length > 6, falsch.slice(0, 3).join('; '));
