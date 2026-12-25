@@ -21,7 +21,8 @@ describe('Geräte und Kinder', () => {
       createElement(Kontext.Provider, { value: api }, createElement(GeraeteUndKinder, { abgewaehlt: new Set<string>(), onAbgewaehlt: () => {} })),
     );
     const bloecke = html.split('role="group"').slice(1);
-    expect(bloecke.map((b) => /^ aria-label="([^"]*)"/.exec(b)?.[1])).toEqual(['iPad 1', 'iPad 2']);
-    for (const b of bloecke) expect(b.split('>Dazu<')).toHaveLength(2);
+    // The whole block is a group too: the focus rescue must not leave it for „Für … starten ▶“ below.
+    expect(bloecke.map((b) => /^ aria-label="([^"]*)"/.exec(b)?.[1])).toEqual(['Geräte und Kinder', 'iPad 1', 'iPad 2']);
+    for (const b of bloecke.slice(1)) expect(b.split('>Dazu<')).toHaveLength(2);
   });
 });
