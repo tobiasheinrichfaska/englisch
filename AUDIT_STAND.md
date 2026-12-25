@@ -106,7 +106,7 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     (a BOM is accepted). Found while fixing: #208 the browser check for the wrong-number focus in Münzrunde depended on
     luck (it failed in about 1 of 730 runs and aborted the run); it now tries up to 20 times and has no stray „Zurück“.
   - Round 54: findings in Stunde/Netz, Daten and Übungen/UI; Ton/Shell and Build/Doku were clean (the full Chromium
-    `pruefen` run passed in Build/Doku). #210 four stories said „X goes red.“ where the text must read „is red“
+    `pruefen` run passed in Build/Doku). #210 four stories said „X is red.“ for blushing where the text must read „goes red“
     (MP3s regenerated), and `build.py` now rejects a story and a conversation with the same name; #211 long names and
     wide selects overflowed at 320 px: root `overflow-wrap: break-word` (`main.tsx`), `NAME_UMBRUCH` on the
     SchreibRunde chip and the „Fertig ✓ – weiter“ button, the selects in `ui/stunde` use the style `AUSWAHL`
