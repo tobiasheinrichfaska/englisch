@@ -792,6 +792,40 @@ describe('audit r38: an iPad in a lesson', () => {
     expect(namenLaden()).toEqual(['Mia']);
   });
 
+  it('a page opened before another tab joined comes as the same iPad, not as a second one with the same children (R100-S1)', () => {
+    namenSpeichern(['Mia', 'Tom']);
+    const alt = anbieter(); // the old tab
+    const s = verbinden(anbieter()); // the camera app's new tab joins
+    s.hallo();
+    s.stand(standMit([]));
+    s.stand(standMit(['Mia', 'Tom']));
+    const spaeter = verbinden(alt);
+    expect(JSON.parse(spaeter.gesendet[0] ?? '{}')).toEqual({ t: 'anmelden', id: 'ipad-1', kennung });
+    spaeter.hallo();
+    spaeter.stand(standMit(['Mia'])); // the teacher took Tom off meanwhile
+    expect(spaeter.namenGesendet()).toEqual([]);
+    expect(namenLaden()).toEqual(['Mia']);
+  });
+
+  it('a place another tab lost („ende“, „entfernt“) is claimed no more by an older page (R100-S1)', () => {
+    const erster = verbinden(anbieter());
+    erster.hallo();
+    erster.stand(standMit([]));
+    const alt = anbieter(); // starts with the stored place
+    const s = verbinden(anbieter());
+    s.empfangen(verbindungText({ t: 'entfernt' }));
+    expect(JSON.parse(verbinden(alt).gesendet[0] ?? '{}')).toEqual({ t: 'anmelden' });
+  });
+
+  it('with the storage off the page keeps its own place (R100-S1)', () => {
+    vi.stubGlobal('localStorage', undefined);
+    const api = anbieter();
+    const s = verbinden(api);
+    s.hallo();
+    s.stand(standMit([]));
+    expect(JSON.parse(verbinden(api).gesendet[0] ?? '{}')).toMatchObject({ t: 'anmelden', id: 'ipad-1', kennung });
+  });
+
   it('coming back to a list the teacher emptied, the device forgets the names', () => {
     namenSpeichern(['Mia']);
     const api = anbieter();

@@ -6,12 +6,13 @@
 // the place is spent), the host shows the place as one code „iPad 2 wieder aufnehmen“: the iPad scans it and is
 // back, without showing an answer. The two-code join stays as the last way.
 // StundeKontext.tsx calls in at a few points (`Verbund` is what it lends back); the pages read `WiederApi`.
+import { Fenster, type Frage } from './fenster';
 import { eigeneIdentitaet } from './identitaet';
 import { platzBereiten, platzNehmen, type Kanal, type Platz } from './netz';
 import { rueckwegLaden, rueckwegSpeichern, rueckwegVergessen } from './stundeSpeicher';
 import { hoechstens } from './zeit';
 import { abstandErreicht } from '../logic/meldungen/meldungen';
-import { EREIGNIS_MIN_MS, GEHALTEN_MS, MACHEN_MS, MACHEN_WIEDER_MS, MAX_VERSUCHE, NEU_MS, WIEDER_MS, langeWeg, streuen } from '../logic/stunde/wiederzeiten';
+import { EREIGNIS_MIN_MS, FENSTER_MS, GEHALTEN_MS, MACHEN_MS, MACHEN_WIEDER_MS, MAX_VERSUCHE, NEU_MS, WIEDER_MS, langeWeg, streuen } from '../logic/stunde/wiederzeiten';
 import { ausBase64url, base64url } from '../logic/netz/einladung';
 import { fuerMich, gleicheIdentitaet, nurVerdeckt, platzCode, platzCodeLesen, type Identitaet } from '../logic/netz/identitaet';
 import { verbindungText } from '../logic/stunde/verbindung';
@@ -22,6 +23,9 @@ export { EREIGNIS_MIN_MS, GEHALTEN_MS, streuen };
 export const FREMDER_CODE =
   'Dieser Code ist für ein anderes iPad – oder dieses iPad kennt die Stunde nicht mehr. Bitte am Lehrergerät „Einladen“ wählen und den Code der Einladung scannen.';
 const KEIN_CODE = 'Das ist kein Code von „QR aufnehmen“.';
+/** Another window of the app on this iPad has the lesson: this one waits; the tap takes it over. */
+export const ANDERES_FENSTER =
+  'Die Stunde läuft in einem anderen Fenster auf diesem iPad. Soll sie hier weitergehen: „Noch einmal versuchen“ antippen.';
 const VON_SELBST_NICHT = 'Von selbst ging es nicht zurück in die Stunde.';
 const GLEICH_NOCHMAL = 'Noch nicht zurück – das iPad versucht es gleich noch einmal.';
 /** An iPad is on its way back by itself (trying, or waiting for the next try): its screen stays awake. */
@@ -30,8 +34,9 @@ export const kommtZurueck = (z: { readonly verbindet: boolean; readonly hinweis:
 
 /**
  * Only a page in sight takes the lesson back by itself (regression: a second tab of the same iPad took the
- * lesson, and the first one tried in vain from then on). On an iPad one tab is in sight at a time; a hidden one
- * comes back when it is shown again. While the screen is locked a try could not work anyway.
+ * lesson, and the first one tried in vain from then on). Mostly one page is in sight at a time; a hidden one
+ * comes back when it is shown again. Two windows side by side (Split View) ask each other (fenster.ts). While the
+ * screen is locked a try could not work anyway.
  */
 const imBild = (): boolean => typeof document === 'undefined' || document.visibilityState !== 'hidden';
 
@@ -109,18 +114,22 @@ export class Wiederaufnahme {
   /** Before this moment an event-driven try does not use up the counter (the backoff pause is still running). */
   private zaehlenStart = -Infinity; // start of the pause an event waits for (a clock set back counts it as over)
   private zaehlenPause = 0;
+  /** The number of the try that asks the other windows just now, and of the one on its way into the lesson (`hatStunde`). */
+  private fragt = 0;
+  private nimmt = 0;
 
   constructor(
     identitaeten: ReadonlyMap<string, Identitaet>,
     rueckweg: Rueckweg | undefined,
     private readonly zufall: () => number = Math.random,
+    private readonly fenster?: Fenster,
   ) {
     this.bekannt = new Map(identitaeten);
     this.rueckweg = rueckweg;
   }
 
   static laden(identitaeten: ReadonlyMap<string, Identitaet>): Wiederaufnahme {
-    return new Wiederaufnahme(identitaeten, rueckwegLaden(Date.now()));
+    return new Wiederaufnahme(identitaeten, rueckwegLaden(Date.now()), Math.random, new Fenster());
   }
 
   anbinden(v: Verbund): void {
@@ -158,8 +167,10 @@ export class Wiederaufnahme {
     };
     document.addEventListener('visibilitychange', sichtbar);
     window.addEventListener('online', online);
+    const zu = this.fenster?.oeffnen((frage) => this.hatStunde(frage));
     if (sofort) this.draussen(true);
     return () => {
+      zu?.();
       document.removeEventListener('visibilitychange', sichtbar);
       window.removeEventListener('online', online);
     };
@@ -393,13 +404,33 @@ export class Wiederaufnahme {
     this.setzen({});
   }
 
-  /** iPad: no way back any more (the lesson ended, the iPad left it, or this device leads now). */
-  vergessen(): void {
+  /** iPad: another window of this device has the lesson; this one waits. */
+  anderswo(): boolean {
+    return this.zustand.hinweis === ANDERES_FENSTER;
+  }
+
+  /** What another window's question gets: yes from a page in sight that has the lesson or is ahead in taking it. */
+  private hatStunde(frage: Frage): boolean {
+    if (!imBild()) return false; // it gives way, and comes back when it is shown again
+    if (this.v?.verbunden() || this.nimmt !== 0) return true;
+    if (this.fragt === 0 || !this.fenster) return false;
+    // Both ask at about the same moment (back online): one goes first, the other gives way, whoever asked earlier.
+    const rang = this.anderswo() ? 0 : 1;
+    const voran = rang > frage.rang || (rang === frage.rang && this.fenster.ich > frage.von);
+    if (!voran) this.fenster.nachgeben();
+    return voran;
+  }
+
+  /**
+   * iPad: no way back any more (the lesson ended, the iPad left it, or this device leads now). `nurHier`: only this
+   * page forgets it; what is stored belongs to another page of the device.
+   */
+  vergessen(nurHier = false): void {
     this.versuch += 1;
     this.versuche = 0;
     window.clearTimeout(this.wieder);
     this.rueckweg = undefined;
-    rueckwegVergessen();
+    if (!nurHier) rueckwegVergessen();
     this.setzen({ verbindet: false, hinweis: undefined });
   }
 
@@ -407,7 +438,7 @@ export class Wiederaufnahme {
   zurueck(ausEreignis = false): void {
     if (!imBild()) return; // when it is shown again (beobachten)
     if (this.versuche >= MAX_VERSUCHE) this.setzen({});
-    else void this.versuchen(ausEreignis ? abstandErreicht(this.zaehlenStart, Date.now(), this.zaehlenPause) : true);
+    else void this.versuchen(ausEreignis ? abstandErreicht(this.zaehlenStart, Date.now(), this.zaehlenPause) : true, true);
   }
 
   /**
@@ -421,7 +452,8 @@ export class Wiederaufnahme {
     this.zurueck(ausEreignis);
   }
 
-  async versuchen(zaehlen = true): Promise<void> {
+  /** `selbst`: no tap asked for it, so another window in sight that has the lesson keeps it. */
+  async versuchen(zaehlen = true, selbst = false): Promise<void> {
     const v = this.v;
     window.clearTimeout(this.wieder);
     // A newer place may lie on the device (another page of it received one): the newest counts.
@@ -436,8 +468,26 @@ export class Wiederaufnahme {
     }
     const nr = ++this.versuch;
     this.letzterStart = Date.now();
+    if (selbst && this.fenster) {
+      // A waiting window looks silently, again and again: its screen must not change each time.
+      if (!this.anderswo()) this.setzen({ verbindet: true, hinweis: undefined });
+      this.fragt = nr;
+      const belegt = await this.fenster.belegt(this.anderswo() ? 0 : 1);
+      if (this.fragt === nr) this.fragt = 0;
+      if (nr !== this.versuch) return;
+      if (v.verbunden()) {
+        this.setzen({ verbindet: false });
+        return;
+      }
+      if (belegt) {
+        this.setzen({ verbindet: false, hinweis: ANDERES_FENSTER });
+        this.wieder = window.setTimeout(() => this.draussen(), FENSTER_MS); // that window may close or crash
+        return;
+      }
+    }
     if (zaehlen) this.versuche += 1;
     this.setzen({ verbindet: true, hinweis: undefined });
+    this.nimmt = nr;
     try {
       const kanal = await this.nehmen(bytes);
       if (nr !== this.versuch) {
@@ -463,9 +513,16 @@ export class Wiederaufnahme {
           this.zaehlenStart = Date.now();
           this.zaehlenPause = pause;
         } // only a counted try starts the pause an event waits for
-        this.wieder = window.setTimeout(() => this.draussen(), pause);
+        // A tap asked for the lesson here: its next tries do not ask the other window either.
+        this.wieder = window.setTimeout(() => (selbst ? this.draussen() : void this.nochmal()), pause);
       }
+    } finally {
+      if (this.nimmt === nr) this.nimmt = 0;
     }
+  }
+
+  private nochmal(): Promise<void> | undefined {
+    return this.v?.verbunden() || !imBild() || this.versuche >= MAX_VERSUCHE ? undefined : this.versuchen();
   }
 
   async mitCode(bytes: Uint8Array): Promise<void> {

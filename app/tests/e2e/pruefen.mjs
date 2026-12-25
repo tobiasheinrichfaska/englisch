@@ -2269,6 +2269,74 @@ async function zweiTabs(engine, pruefe) {
   await browser.close();
 }
 
+/**
+ * R100: one iPad with several pages of the app. Two of them side by side (Split View; here every page counts as in
+ * sight) do not take the lesson from each other: the second one waits, a tap moves the lesson once, and it comes back by
+ * itself when the other one is closed. A page opened before the join comes as the same iPad.
+ */
+async function zweiFenster(engine, pruefe) {
+  const browser = await playwright[engine].launch();
+  const seite = async (context) => (await seiteMitTon(context)).page;
+  const neu = () => browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
+  const gastgeber = await seite(await neu());
+  await gastgeber.goto(NETZ_SEITE);
+  if (!(await gastgeber.evaluate(() => typeof RTCPeerConnection === 'function'))) {
+    await browser.close();
+    return;
+  }
+  const steht = (ort, ms = 20000) => ort.waitFor({ timeout: ms }).then(() => true, () => false);
+  const drin = (p) => p.getByText('Dieses Gerät heißt jetzt „iPad 1“.');
+  const wartet = (p) => p.getByText(/Die Stunde läuft in einem anderen Fenster auf diesem iPad/);
+  const verbinden = async (p) => {
+    await gastgeber.getByTestId('antwort-eingabe').fill(await p.getByTestId('antwort-text').inputValue());
+    await gastgeber.getByRole('button', { name: 'Verbinden' }).click();
+  };
+  const einladung = async (nr) => {
+    await gastgeber.getByText(`Einladung für das ${nr}. iPad`).waitFor({ timeout: 15000 });
+    return gastgeber.getByTestId('einladung-link').inputValue();
+  };
+  try {
+    await gastgeber.getByRole('button', { name: 'Per QR aufnehmen' }).click();
+    await gastgeber.getByRole('button', { name: 'Einladen (Lehrergerät)' }).click();
+    const ipad = await neu();
+    const alt = await seite(ipad);
+    await namenAufDemGeraet(alt, ['Mia', 'Lea']);
+    await alt.goto(NETZ_SEITE);
+    const a = await seite(ipad);
+    await einladungOeffnen(a, await einladung(1));
+    await verbinden(a);
+    await steht(drin(a));
+    await a.waitForFunction(() => localStorage.getItem('englisch-stunde-rueckweg') && localStorage.getItem('englisch-stunde-geraet'), null, { timeout: 15000 });
+    const b = await seite(ipad);
+    await b.goto(NETZ_SEITE);
+    const sagtEs = await steht(wartet(b));
+    await b.waitForTimeout(6000); // it looks again after 5 s
+    pruefe('Zwei Fenster auf einem iPad: das zweite wartet und sagt es, das erste bleibt in der Stunde',
+      sagtEs && (await wartet(b).isVisible()) && (await drin(a).isVisible()));
+    await b.getByRole('button', { name: 'Noch einmal versuchen' }).click();
+    const weg = await steht(wartet(a));
+    await a.waitForTimeout(6000);
+    // Out of the rejoin page b stands at the wheel; the host sees one iPad.
+    pruefe('Zwei Fenster: ein Tipp holt die Stunde einmal herüber, das erste wartet dann',
+      weg && (await wartet(a).isVisible()) && (await b.getByRole('button', { name: 'Per QR aufnehmen' }).isVisible()));
+    await b.close();
+    pruefe('Zwei Fenster: ist das andere zu, kommt das wartende von selbst zurück', await steht(drin(a)));
+    await a.close();
+    // The camera app's link in the tab that was open all the time: the app stays, no new start.
+    const link = await einladung(2);
+    await alt.evaluate((h) => { window.location.hash = h; }, new URL(link).hash);
+    await alt.getByRole('button', { name: 'Beitreten ▶' }).click();
+    await alt.getByRole('img', { name: 'Antwort' }).waitFor({ timeout: 10000 });
+    await verbinden(alt);
+    const wieder = await steht(drin(alt));
+    const kinder = await gastgeber.evaluate(() => JSON.parse(localStorage.getItem('englisch-stunde-gastgeber')).stand.kinder.map((k) => k.name).join(','));
+    pruefe('Ein Tab von vor dem Beitritt kommt als dasselbe iPad, ohne doppelte Kinder', wieder && kinder === 'Mia,Lea', kinder);
+  } catch (e) {
+    pruefe('Zwei Fenster ohne Abbruch', false, abbruch(e));
+  }
+  await browser.close();
+}
+
 async function namenAllerSeiten(engine, pruefe) {
   const browser = await playwright[engine].launch();
   const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
@@ -4408,6 +4476,7 @@ for (const engine of engines) {
     await statusLesbar(engine, pruefe);
     await geschichteOhneSpeicher(engine, pruefe);
     await zweiTabs(engine, pruefe);
+    await zweiFenster(engine, pruefe);
     await verbindung(engine, pruefe);
     await langeNamen(engine, pruefe);
     await tonBeitritt(engine, pruefe);

@@ -5,9 +5,11 @@ import type { Kanal } from '../../io/netz';
 import { ausFragment } from '../../logic/netz/einladung';
 import type { Identitaet } from '../../logic/netz/identitaet';
 import {
+  ausweisJetzt,
   ausweisLaden,
   ausweisSpeichern,
   ausweisVergessen,
+  beiFremdemAusweis,
   sicherungLaden,
   sicherungSpeichern,
   sicherungVergessen,
@@ -109,6 +111,8 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
   const [ausweis, setAusweis] = useState<Ausweis | undefined>(start.ausweis);
   const sitzungRef = useRef<Sitzung | null>(start.sitzung);
   const ausweisRef = useRef<Ausweis | undefined>(start.ausweis);
+  /** The place in `ausweisRef` is the one stored by this page (ausweisJetzt). */
+  const ausweisGespeichert = useRef(start.ausweis !== undefined);
   const kanaele = useRef(new Map<string, Kanal>());
   const gesendet = useRef(new Map<string, number>());
   /** iPads whose last send was skipped (full buffer): they get the current state when they next speak (nachholen.ts). */
@@ -153,7 +157,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
   const wach = sitzung !== null || kommtZurueck(wiederZustand);
   useEffect(() => (wach ? stundeSchuetzen() : undefined), [wach]);
 
-  const { api, verbund } = useMemo(() => {
+  const { api, verbund, ausweisNachfuehren } = useMemo(() => {
     /** The host's lesson, kept on the device with the iPads' identities (wieder.ts). */
     const sichern = () => {
       const s = sitzungRef.current;
@@ -171,8 +175,22 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
     const ausweisSetzen = (a: Ausweis | undefined) => {
       ausweisRef.current = a;
       setAusweis(a);
-      if (a) ausweisSpeichern(a);
-      else ausweisVergessen();
+      ausweisGespeichert.current = a !== undefined && ausweisSpeichern(a);
+      if (!a) ausweisVergessen();
+    };
+    /** Another page of this device may have taken this iPad's place, or lost it for good. */
+    const ausweisAuffrischen = () => {
+      const a = ausweisJetzt(ausweisRef.current, ausweisGespeichert.current, Date.now());
+      if (a !== ausweisRef.current) ausweisGespeichert.current = a !== undefined;
+      ausweisRef.current = a;
+    };
+    /** Out of the lesson with an old place: this page follows the other one (a page without a place stays as it is). */
+    const ausweisNachfuehren = () => {
+      if (sitzungRef.current || kanaele.current.has(ZUM_GASTGEBER) || !ausweisRef.current) return;
+      ausweisAuffrischen();
+      const a = ausweisRef.current;
+      setAusweis((alt) => (alt && a && alt.kennung === a.kennung && alt.ich === a.ich ? alt : a));
+      if (!a) wieder.vergessen(true); // „Stunde beenden“, „entfernt“ or „Nicht mehr in der Stunde“ reached the other page
     };
     const geraetAendern = (id: string, f: (v: Verbunden) => Verbunden) => setVerbunden((alle) => alle.map((v) => (v.id === id ? f(v) : v)));
     const protokoll = (id: string, zeile: string) => geraetAendern(id, (v) => ({ ...v, log: [zeile, ...v.log].slice(0, 6) }));
@@ -400,6 +418,8 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
         const vorher = kanaele.current.get(ZUM_GASTGEBER);
         kanaele.current.set(ZUM_GASTGEBER, kanal);
         vorher?.schliessen();
+        // Else a tab opened before another one joined would come as a second iPad with the same children (R100-S1).
+        ausweisAuffrischen();
         setMeldung(undefined);
         setVerbunden([{ id: ZUM_GASTGEBER, name: GASTGEBER_NAME, weg: kanal.weg, getrennt: false, log: [] }]);
         // Who this iPad was before this connection, until the first state decides about the stored names.
@@ -494,7 +514,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
             // Its place in this lesson, for a reload (kept on the device only; the screen shows it after one).
             const a = { kennung: e.stand.kennung, ich: s.ich, name: s.name, gastgeber: s.gastgeber, zeit: Date.now() };
             ausweisRef.current = a;
-            if (!wartet) ausweisSpeichern(a);
+            ausweisGespeichert.current = !wartet && ausweisSpeichern(a);
           } else if (e.art === 'abgelehnt' || e.art === 'fehler') setMeldung(e.fehler);
         }));
         kanal.beiEnde(() => {
@@ -587,8 +607,15 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
         setMeldung(undefined);
       },
       ohneStunde() {
-        ausweisSetzen(undefined);
-        wieder.vergessen();
+        if (wieder.anderswo()) {
+          // The lesson runs on in another window: its stored place and way back stay.
+          ausweisRef.current = undefined;
+          setAusweis(undefined);
+          wieder.vergessen(true);
+        } else {
+          ausweisSetzen(undefined);
+          wieder.vergessen();
+        }
         setMeldung(undefined);
       },
     } satisfies StundeApi;
@@ -602,10 +629,12 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
       ausweis: () => ausweisRef.current,
       verbunden: () => kanaele.current.has(ZUM_GASTGEBER),
     };
-    return { api: stunde as StundeApi, verbund };
+    return { api: stunde as StundeApi, verbund, ausweisNachfuehren };
   }, [ablauf, daten, wieder]);
   // Before any page's effect (children's effects run first): a page may hand over a rejoin code at once.
   useLayoutEffect(() => wieder.anbinden(verbund), [wieder, verbund]);
+  // Registered before `beobachten`: shown again, the place is looked up first, then the way back is tried.
+  useEffect(() => beiFremdemAusweis(ausweisNachfuehren), [ausweisNachfuehren]);
   // An iPad back from a reload takes its place by itself — unless it was opened with a code to use instead.
   useEffect(() => wieder.beobachten(!ausFragment(window.location.hash)), [wieder]);
 

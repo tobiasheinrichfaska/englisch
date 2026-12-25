@@ -11,6 +11,8 @@ export const EREIGNIS_MIN_MS = 2000;
 export function streuen(ms: number, zufall: () => number = Math.random): number {
   return Math.round(ms * (0.7 + 0.6 * Math.min(1, Math.max(0, zufall()))));
 }
+/** A window that waits because another one on this iPad has the lesson looks this often whether that one is still there. */
+export const FENSTER_MS = 5000;
 /** Automatic tries of one stored way back (connection ended, reload, back online, visible again, the pauses above). */
 export const MAX_VERSUCHE = WIEDER_MS.length + 1;
 /** A spent place is made anew after this pause — no tight loop when something keeps reaching it. */

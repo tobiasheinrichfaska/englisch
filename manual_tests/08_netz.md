@@ -647,3 +647,17 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
    Danach: Es kommt in die Stunde.
 3. Nur mit viel Geduld von Hand zu prüfen: In derselben Stunde 99 Mal ein iPad beitreten lassen und jedes, nachdem es getrennt ist, mit „iPad N entfernen“ wieder herausnehmen, dann ein weiteres einladen.
    Danach: Das iPad zeigt **„Diese Stunde hat schon sehr viele iPads gesehen. Das Lehrergerät muss die Stunde neu starten und neu einladen.“** (nicht den Satz von Schritt 1, denn es sind nur wenige iPads da); das Lehrergerät zeigt „Mehr als 99 iPads gehen in einer Stunde nicht – bitte „Stunde beenden“ und neu einladen.“ Dieser Schritt ist von einem Test mit 99 Beitritten abgedeckt (`tests/logic/stunde/anbieter.test.ts`) und darf bei der Handprüfung ausgelassen werden.
+
+## MT-86: Zwei Fenster der App auf einem iPad
+
+**Voraussetzungen:** MT-34: iPad 1 ist in Safari (nicht in der installierten App) in der Stunde, zwei Kinder sitzen dort.
+
+**Schritte:**
+1. Auf iPad 1 ein zweites Safari-Fenster daneben öffnen (Split View) und dort die Adresse der App eingeben.
+   Danach: Das neue Fenster zeigt „Wieder in die Stunde?“ und „Die Stunde läuft in einem anderen Fenster auf diesem iPad. …“. Das erste Fenster bleibt in der Stunde, auch nach einer Minute.
+2. Im neuen Fenster **„Noch einmal versuchen“** tippen.
+   Danach: Die Stunde ist jetzt dort; das erste Fenster sagt, dass sie in einem anderen Fenster läuft. Es wechselt danach nicht mehr von selbst hin und her.
+3. Das neue Fenster schließen.
+   Danach: Das erste Fenster ist nach etwa 5 bis 10 Sekunden von selbst wieder in der Stunde, ohne Scan.
+4. **„Stunde beenden“** auf dem Lehrergerät, neu einladen. Auf iPad 1 einen Safari-Tab mit der App am Rad offen lassen und den Einladungscode mit der Kamera-App scannen (öffnet einen neuen Tab), beitreten, dann diesen Tab schließen. Im alten Tab **„Per QR aufnehmen“ › „Beitreten (iPad)“** und die Einladung scannen, die das Lehrergerät jetzt zeigt.
+   Danach: Es heißt wieder „iPad 1“, die zwei Kinder stehen auf dem Lehrergerät nur einmal (kein „Mia (iPad 2)“).
