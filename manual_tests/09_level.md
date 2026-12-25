@@ -179,7 +179,7 @@
 5. **Plus** öffnen, Level **10** „Hunderter und Zehner, mit Übergang“, eine Karte mit 🔊 anhören.
    Danach: z. B. „Three hundred and sixty plus seventy is …“ – das Ergebnis erst nach dem Aufdecken. **Nicht offensichtlich:** britisch mit „and“ („three hundred **and** sixty“).
 6. **Geschichten** öffnen, Level **8** „A Dragon in the Park – Deutsch verdeckt“ und „Los ▶“.
-   Danach: Unter jedem Wort steht „Deutsch?“; ein Tipp zeigt das deutsche Wort. Nach den ersten Zeilen kommt eine Wahl mit zwei Reaktionen.
+   Danach: Unter jedem Wort steht „Deutsch?“; ein Tipp zeigt das deutsche Wort. Nach 18 Zeilen kommt die erste Wahl mit zwei Reaktionen.
 7. **Gespräche** öffnen, Level **7** „At the market“.
    Danach: Wer dran ist, hört die Sätze an (oder zeigt sie mit „Text zeigen“) und wählt einen („A sagen“); die üblichen Preise bleiben auf jedem Weg gleich (z. B. Brot £2 / „two pounds“); Scherzzeilen dürfen einen Rabatt geben.
 8. **Basiswortschatz** öffnen, Level **14** „Alle 200 Wörter: Deutsch → Englisch“.
