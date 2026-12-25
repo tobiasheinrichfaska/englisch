@@ -4,6 +4,7 @@ import type { Kanal } from '../../io/netz';
 import type { VorlesErgebnis } from '../../io/vorlesen';
 import type { Meldung } from '../../logic/meldungen/meldungen';
 import type { Anfrage } from '../../logic/stunde/nachrichten';
+import type { FremdeDaten } from '../../logic/stunde/passung';
 import type { Modus, Stand } from '../../logic/stunde/stunde';
 import type { Ausweis } from '../../logic/stunde/wieder';
 
@@ -14,6 +15,8 @@ export interface Verbunden {
   readonly weg: string;
   readonly getrennt: boolean;
   readonly log: readonly string[];
+  /** What its app said about its exercise data on this connection (passung.ts). */
+  readonly daten?: FremdeDaten;
 }
 
 export type Sitzung =

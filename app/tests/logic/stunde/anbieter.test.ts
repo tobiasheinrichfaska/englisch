@@ -10,6 +10,7 @@ import { namenLaden, namenSpeichern } from '../../../src/io/namen';
 import { ausweisLaden, sicherungLaden, sicherungSpeichern } from '../../../src/io/stundeSpeicher';
 import { BEENDEN_SPERRE_MS } from '../../../src/logic/stunde/anzeige';
 import { anfrageText, standText } from '../../../src/logic/stunde/nachrichten';
+import { ALTES_IPAD_TEXT, abdruecke } from '../../../src/logic/stunde/passung';
 import { MAX_GERAETE, geraetDazu, kindNeu, namenAmGeraet, stundeNeu, uebungStarten, weiter, type Ergebnis, type Stand } from '../../../src/logic/stunde/stunde';
 import { VOLL_TEXT, ZAEHLER_TEXT, verbindungText, type Verbindungsnachricht } from '../../../src/logic/stunde/verbindung';
 import { ANMELDE_MS, VOLL_SCHLIESSEN_MS } from '../../../src/logic/stunde/drossel';
@@ -204,7 +205,7 @@ describe('a full lesson (regression)', () => {
     api.eroeffnen();
     for (let i = 1; i < MAX_GERAETE; i += 1) {
       const drin = ipad(api);
-      expect(drin.gesendet[0]).toContain('hallo');
+      expect(drin.gesendet[1]).toContain('hallo');
       expect(drin.zu.geschlossen).toBe(false);
     }
     const zuViel = ipad(api);
@@ -218,7 +219,7 @@ describe('a full lesson (regression)', () => {
     const api = anbieter();
     api.eroeffnen();
     for (let i = 1; i <= MAX_IPADS; i += 1) {
-      expect(ipad(api).gesendet[0]).toContain('hallo');
+      expect(ipad(api).gesendet[1]).toContain('hallo');
       api.geraetEntfernen(`ipad-${i}`);
     }
     const zuViel = ipad(api);
@@ -486,7 +487,7 @@ describe('an iPad taken out while it was away is told when it comes back (regres
     const neu = kanalMit(api);
     api.aufnehmen(neu.kanal);
     neu.empfangen(verbindungText(anmeldung(undefined)));
-    expect(neu.gesendet[0]).toContain('"name":"iPad 2"');
+    expect(neu.gesendet[1]).toContain('"name":"iPad 2"');
     expect(neu.gesendet).not.toContain(entfernt);
   });
 
@@ -496,7 +497,7 @@ describe('an iPad taken out while it was away is told when it comes back (regres
     api.aufnehmen(b.kanal);
     b.empfangen(verbindungText({ t: 'anmelden', id: 'ipad-1', kennung: 'AAAAAAAA' }));
     expect(b.gesendet).not.toContain(entfernt);
-    expect(b.gesendet[0]).toContain('hallo');
+    expect(b.gesendet[1]).toContain('hallo');
   });
 
   it('after the lesson ended the claim is an ordinary one again', () => {
@@ -507,7 +508,7 @@ describe('an iPad taken out while it was away is told when it comes back (regres
     api.aufnehmen(b.kanal);
     b.empfangen(verbindungText({ t: 'anmelden', id: 'ipad-1', kennung: k }));
     expect(b.gesendet).not.toContain(entfernt);
-    expect(b.gesendet[0]).toContain('hallo');
+    expect(b.gesendet[1]).toContain('hallo');
   });
 });
 
@@ -564,7 +565,7 @@ describe('audit r38: the host dispatches what an iPad sends', () => {
     neu.empfangen(verbindungText(anmeldung(undefined)));
     const stand = gespeichert();
     expect(stand?.kinder.map((k) => k.name)).toEqual(['Mia']);
-    expect(neu.gesendet[0]).toContain('"hallo"');
+    expect(neu.gesendet[1]).toContain('"hallo"');
     expect(neu.gesendet.at(-1)).toBe(standText(stand as Stand)); // nothing changed: only this device catches up
     expect(standTexte(b)).toHaveLength(bVorher);
   });
@@ -892,5 +893,79 @@ describe('audit r38: an iPad in a lesson', () => {
       vi.advanceTimersByTime(60000);
       expect(alt.gesendet).toHaveLength(schonGefragt);
     });
+  });
+});
+
+describe('devices on different app versions (R96-S1)', () => {
+  const daten = verbindungText({ t: 'daten', werte: abdruecke(datenLesen(roh)) });
+  const arten = (k: { gesendet: string[] }) => k.gesendet.map((t) => (JSON.parse(t) as { t?: string; typ?: string }).t ?? (JSON.parse(t) as { typ?: string }).typ);
+  /** What the device cards got for `daten` (set through an updater on the list of connections). */
+  const gemerkt = () =>
+    gesetzt.flatMap(([, f]) => {
+      if (typeof f !== 'function') return [];
+      try {
+        const r = (f as (x: unknown) => unknown)([{ id: 'ipad-1', log: [] }, { id: 'gastgeber', log: [] }]);
+        return Array.isArray(r) ? (r as { daten?: unknown }[]).flatMap((v) => (v.daten === undefined ? [] : [v.daten])) : [];
+      } catch {
+        return [];
+      }
+    });
+
+  function mitAufgabe() {
+    const api = anbieter();
+    api.eroeffnen();
+    const s = strom();
+    api.aufnehmen(s.kanal);
+    s.empfangen(verbindungText(anmeldung(undefined)));
+    api.anfragen({ typ: 'kindNeu', name: 'Mia', geraet: 'ipad-1' });
+    return { api, s };
+  }
+  const warnung = JSON.stringify({ typ: 'abgelehnt', an: 'ipad-1', fehler: ALTES_IPAD_TEXT });
+
+  it('the host says its data before the greeting: only there an older iPad passes over it without an error', () => {
+    const { s } = mitAufgabe();
+    expect(arten(s).slice(0, 3)).toEqual(['daten', 'hallo', 'stand']);
+    expect(s.gesendet[0]).toBe(daten);
+  });
+
+  it('an iPad that asks the time without having answered is an older one: noted, and told once per task', () => {
+    const { api, s } = mitAufgabe();
+    s.empfangen(verbindungText({ t: 'uhr', a: 1 }));
+    s.empfangen(verbindungText({ t: 'uhr', a: 2 }));
+    expect(gemerkt()).toEqual(['alt']);
+    expect(s.gesendet).not.toContain(warnung); // no task yet
+    api.starten('plus', 1, false, ['k1']);
+    expect(s.gesendet.at(-1)).toBe(warnung); // after the state, which takes an older message away
+    api.anfragen({ typ: 'weiter', aufgabe: 'a1', karte: 0 });
+    expect(s.gesendet.filter((t) => t === warnung)).toHaveLength(1);
+    api.starten('plus', 1, false, ['k1'], { ersetzt: 'a1' });
+    expect(s.gesendet.filter((t) => t === warnung)).toHaveLength(2);
+  });
+
+  it('an iPad that answered is compared, never told that', () => {
+    const { api, s } = mitAufgabe();
+    s.empfangen(daten);
+    s.empfangen(verbindungText({ t: 'uhr', a: 1 }));
+    api.starten('plus', 1, false, ['k1']);
+    expect(gemerkt()).toEqual([abdruecke(datenLesen(roh))]);
+    expect(s.gesendet).not.toContain(warnung);
+    expect(arten(s)).not.toContain('abgelehnt');
+  });
+
+  it('an iPad answers the host’s data with its own; an older host gets nothing it does not know', () => {
+    const neu = strom();
+    anbieter().beitreten(neu.kanal);
+    neu.empfangen(daten);
+    neu.empfangen(verbindungText({ t: 'hallo', name: 'iPad 1', id: 'ipad-1', gastgeber: 'haupt' }));
+    vi.advanceTimersByTime(0);
+    expect(arten(neu)).toEqual(['anmelden', 'daten', 'uhr']);
+    expect(gemerkt()).toEqual([abdruecke(datenLesen(roh))]);
+    gesetzt.length = 0;
+    const alt = strom();
+    anbieter().beitreten(alt.kanal);
+    alt.empfangen(verbindungText({ t: 'hallo', name: 'iPad 1', id: 'ipad-1', gastgeber: 'haupt' }));
+    vi.advanceTimersByTime(0);
+    expect(arten(alt)).toEqual(['anmelden', 'uhr']);
+    expect(gemerkt()).toEqual(['alt']);
   });
 });

@@ -102,6 +102,9 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
   the lesson on (below Safari 17 again after every return to the page).
 - Publishing deletes nothing: files of older versions stay in the storage until removed by hand.
 - A publication replaces the page of an open lesson at the next reload.
+- Devices of one round on different app versions can show different cards (each builds them from its own data). They
+  compare fingerprints per level (`logic/stunde/passung.ts`) and say which device to reload; the round goes on. An app
+  from before that (release of 2026-12-16) cannot compare: it is named in every task, also where the cards are the same.
 - A second browser tab on the same host device restores the stored lesson as a second host (both tabs write
   `englisch-stunde-gastgeber`); the iPad side has the `imBild` guard in `io/wiederaufnahme.ts`, the host has none.
 - The branch protection forces pull requests with green checks, it cannot tell who clicks merge.
@@ -111,7 +114,9 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
   teacher's camera.
 - One invitation admits one iPad; several join one after the other.
 - The system back gesture does nothing in a running round and on the rejoin page; leave through the page's own
-  buttons.
+  buttons. Exception: in Safari from iPadOS 16 a page that opened without a tap (a task that arrives, a reload, the
+  rejoin page) is protected only from the first tap in it on; a swipe before that leaves the app when another site was
+  open before it in the tab (WebKit skips history entries pushed more than 10 s after the last tap).
 - „entfernt“ is told only until the Lehrergerät reloads (`entfernte` in `StundeKontext.tsx` is memory-only); afterwards a removed iPad joins as a new iPad without a notice.
 - The Unicode denylist for emoji (test) is maintained by hand.
 - The browser checks run in Chromium on Windows and in WebKit on Linux (the Windows runner has no audio device
@@ -122,7 +127,7 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
 - Last release: #267 (2026-12-16). `test` may be ahead of `main`; what waits for the next release:
   `git fetch`, then `git log origin/main..origin/test --oneline` (empty: same state). The maintainer tries the test
   area first, then `test` → `main`.
-- Hand tests still open on real iPads (not tried before the release of 2026-12-16): MT-HM, MT-BF, MT-ZP, MT-DS, MT-BA, MT-VG, MT-FR, MT-MZ, MT-UE, MT-NM (`manual_tests/07_app.md`), MT-82 (double tap and held key, needs a real iPad), MT-83 (hint „Bitte die Seite neu laden“ at a different app version) and MT-85 (refused iPad, reason text) (`manual_tests/08_netz.md`) (MT-VG: system back gesture, reload and forward on a real iPad; MT-FR: focus rescue with an external keyboard and VoiceOver; MT-MZ: dragging a coin must not swipe the page; MT-UE: hidden headings in the VoiceOver rotor; MT-NM: what VoiceOver and voice control read for covered words, conversation lines, cards, levels and answers).
+- Hand tests still open on real iPads (not tried before the release of 2026-12-16): MT-HM, MT-BF, MT-ZP, MT-DS, MT-BA, MT-VG, MT-FR, MT-MZ, MT-UE, MT-NM (`manual_tests/07_app.md`), MT-82 (double tap and held key, needs a real iPad), MT-60 (screen stays on after one tap), MT-83 (hint „Bitte die Seite neu laden“ at a different app version) and MT-85 (refused iPad, reason text) (`manual_tests/08_netz.md`) (MT-VG: system back gesture, reload and forward on a real iPad; MT-FR: focus rescue with an external keyboard and VoiceOver; MT-MZ: dragging a coin must not swipe the page; MT-UE: hidden headings in the VoiceOver rotor; MT-NM: what VoiceOver and voice control read for covered words, conversation lines, cards, levels and answers).
 - Not tried on real devices: sound join (MT-76 and following). Open from the audit, waiting for that test:
   `resume()` timeout, 20 s hint and receiver buffer cap in `logic/ton/modem.ts` and `io/ton.ts`.
 - To decide: after a task, „Zurück zu den Übungen“ on an iPad shows the join page it came from, not the

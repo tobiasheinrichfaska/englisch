@@ -509,6 +509,10 @@
    Danach: Nach jedem Neuladen erscheint wieder die Beitreten-Seite. Ein Zurück schließt sie (Räder); nach dem Neuladen waren nicht mehrere Zurück nötig.
 6. Noch einmal Zurück wischen.
    Danach: Die App wird verlassen (die Seite davor erscheint), die Räder kommen nicht noch einmal.
+7. Wieder in einem Tab, in dem vorher eine andere Webseite offen war: am Lehrergerät eine Aufgabe für alle starten (Einrichten: MT-30 bis MT-32 in `08_netz.md`), 15 Sekunden nichts antippen, dann dreimal hintereinander vom linken Rand wischen, jeweils mit einigen Sekunden Abstand.
+   Danach: Die Aufgabe bleibt jedes Mal stehen, die App wird nicht verlassen.
+8. Dieselbe Seite neu laden, einmal in die laufende Aufgabe tippen (zum Beispiel auf „Weiter ▶“), 15 Sekunden warten und zweimal vom linken Rand wischen.
+   Danach: Die Aufgabe bleibt stehen. **Nicht offensichtlich:** Ohne den Tipp nach dem Neuladen verlässt der Wisch die App (Safari überspringt Seiten, die ohne Tipp aufgegangen sind); das ist bekannt und kein Fehler. Dasselbe gilt auf einem iPad, auf dem eine Aufgabe ohne Tipp erschienen ist, und auf der Seite „Wieder in die Stunde?“.
 
 ## MT-FR: Fokus bleibt in der Übung (Tastatur und VoiceOver)
 

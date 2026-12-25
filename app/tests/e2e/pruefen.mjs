@@ -2618,7 +2618,7 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   const hinweis = ipad2.getByRole('alert').filter({ hasText: 'App-Version' });
   const hinweisDa = await hinweis.waitFor({ timeout: 5000 }).then(() => true, () => false);
   pruefe('Karte fehlt auf diesem iPad (andere App-Version): Hinweis „bitte neu laden“ mit dem Knopf „Neu laden“ statt einer leeren Seite',
-    hinweisDa && (await hinweis.getByRole('button', { name: 'Neu laden' }).isVisible()));
+    hinweisDa && (await ipad2.getByRole('button', { name: 'Neu laden' }).isVisible()));
   await gastgeber.evaluate(() => { RTCDataChannel.prototype.send = window.__sendOrig; });
 
   await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
