@@ -2974,6 +2974,7 @@ async function wiederverbinden(gastgeber, ipad1, ipad2, pruefe) {
       await neuesKind5.press('Enter');
       await gastgeber.getByLabel(`Name von ${n}`, { exact: true }).waitFor({ timeout: 5000 });
     }
+    await ohneDoppelteNamen(pruefe, 'Geräte und Kinder: „Dazu“ sitzt je iPad in einer benannten Gruppe', gastgeber, 'section[aria-label="Geräte und Kinder"]');
     await gastgeber.waitForTimeout(450); // a removal within 350 ms of the one before (Udo) is taken for a double tap
     await gastgeber.getByRole('button', { name: 'Ada aus der Stunde nehmen' }).focus();
     await gastgeber.keyboard.press('Enter');
