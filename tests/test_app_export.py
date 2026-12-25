@@ -1358,6 +1358,21 @@ BILD_AEHNLICH = [
     {"friend", "sister", "brother"},  # people holding hands or standing together
     {"morning", "sun"},  # sunrise and sun
     {"listen", "headphones", "music"},  # ear, headphones, note: all fit „zuhören“
+    {"we", "they", "friend", "sister", "brother", "family"},  # several people together
+    {"he", "child", "brother"}, {"she", "child", "sister"},  # a boy, a girl
+    {"he", "dad", "grandpa"}, {"she", "mum", "grandma", "queen", "dance"},  # a man, a woman
+    {"bag", "pencil case"},  # the pouch is a small bag
+    {"egg", "kitchen"},  # the pan holds a fried egg
+    {"clean", "soap", "toothbrush"},  # all fit „putzen“
+    {"eat", "hungry"},  # empty plate and licking lips
+    {"play", "game", "video game", "playground"}, {"play", "sport", "tennis", "basketball"},  # the football
+    {"sport", "run", "skateboard"},
+    {"music", "guitar"}, {"talk", "sing"},  # the speaking head also sings
+    {"homework", "pencil", "pen", "write", "draw"},  # the sheet shows a pencil writing
+    {"art", "picture"}, {"art", "paint", "draw"},
+    {"cool", "cold"},  # „cool, kühl“ and the freezing face
+    {"water", "rain"},  # a drop
+    {"big", "elephant"}, {"big", "fish"},  # the whale is a big animal and looks like a fish
 ]
 
 

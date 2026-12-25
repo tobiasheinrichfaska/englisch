@@ -7,7 +7,7 @@
     {"emoji": "🍞", "en": "bread", "de": "Brot", "nah": ["brot"], "find": ["bread"]},
     {"emoji": "🥛", "en": "milk", "de": "Milch", "nah": ["getraenk"], "find": ["milk"]},
     {"emoji": "🧀", "en": "cheese", "de": "Käse", "find": ["cheese"]},
-    {"emoji": "🥚", "en": "egg", "de": "Ei", "find": ["egg"]},
+    {"emoji": "🥚", "en": "egg", "de": "Ei", "nah": ["kochen"], "find": ["egg"]},
     {"emoji": "🍕", "en": "pizza", "de": "Pizza", "nah": ["fastfood"], "find": ["pizza"]},
     {"emoji": "🍝", "en": "pasta", "de": "Nudeln", "find": ["pasta"]},
     {"emoji": "🍟", "en": "chips", "de": "Pommes", "nah": ["fastfood"], "find": ["chips"]},

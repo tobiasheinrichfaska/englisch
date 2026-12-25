@@ -204476,7 +204476,10 @@
          "en": "cool",
          "de": "cool, kühl",
          "bild": "😎",
-         "sprechen": "cool"
+         "sprechen": "cool",
+         "nah": [
+          "kalt"
+         ]
         },
         {
          "en": "drink",
@@ -204491,13 +204494,19 @@
          "en": "elephant",
          "de": "Elefant",
          "bild": "🐘",
-         "sprechen": "elephant"
+         "sprechen": "elephant",
+         "nah": [
+          "gross"
+         ]
         },
         {
          "en": "fish",
          "de": "Fisch",
          "bild": "🐟",
-         "sprechen": "fish"
+         "sprechen": "fish",
+         "nah": [
+          "fisch"
+         ]
         },
         {
          "en": "giraffe",
@@ -204515,7 +204524,10 @@
          "en": "hungry",
          "de": "hungrig",
          "bild": "😋",
-         "sprechen": "hungry"
+         "sprechen": "hungry",
+         "nah": [
+          "hunger"
+         ]
         },
         {
          "en": "ice cream",
@@ -204598,14 +204610,18 @@
          "bild": "👸",
          "sprechen": "queen",
          "nah": [
-          "krone"
+          "krone",
+          "person"
          ]
         },
         {
          "en": "run",
          "de": "rennen",
          "bild": "🏃",
-         "sprechen": "run"
+         "sprechen": "run",
+         "nah": [
+          "sport"
+         ]
         },
         {
          "en": "sun",
@@ -204645,7 +204661,8 @@
          "bild": "💧",
          "sprechen": "water",
          "nah": [
-          "getraenk"
+          "getraenk",
+          "regen"
          ]
         },
         {
@@ -204684,7 +204701,11 @@
          "en": "big",
          "de": "groß",
          "bild": "🐋",
-         "sprechen": "big"
+         "sprechen": "big",
+         "nah": [
+          "gross",
+          "fisch"
+         ]
         },
         {
          "en": "happy",
@@ -204735,7 +204756,12 @@
          "en": "play",
          "de": "spiele, spielen",
          "bild": "⚽",
-         "sprechen": "play"
+         "sprechen": "play",
+         "nah": [
+          "spiel",
+          "sport",
+          "ball"
+         ]
         },
         {
          "en": "see",
@@ -204762,13 +204788,19 @@
          "en": "they",
          "de": "sie (mehrere)",
          "bild": "👥",
-         "sprechen": "they"
+         "sprechen": "they",
+         "nah": [
+          "leute"
+         ]
         },
         {
          "en": "we",
          "de": "wir",
          "bild": "🫂",
-         "sprechen": "we"
+         "sprechen": "we",
+         "nah": [
+          "leute"
+         ]
         },
         {
          "en": "you",
@@ -204857,13 +204889,19 @@
          "en": "pencil case",
          "de": "Mäppchen",
          "bild": "👝",
-         "sprechen": "pencil case"
+         "sprechen": "pencil case",
+         "nah": [
+          "tasche"
+         ]
         },
         {
          "en": "bag",
          "de": "Tasche",
          "bild": "🎒",
-         "sprechen": "bag"
+         "sprechen": "bag",
+         "nah": [
+          "tasche"
+         ]
         },
         {
          "en": "paper",
@@ -204917,7 +204955,8 @@
          "sprechen": "music",
          "nah": [
           "singen",
-          "hoeren"
+          "hoeren",
+          "musik"
          ]
         },
         {
@@ -204933,7 +204972,10 @@
          "en": "homework",
          "de": "Hausaufgaben",
          "bild": "📝",
-         "sprechen": "homework"
+         "sprechen": "homework",
+         "nah": [
+          "stift"
+         ]
         },
         {
          "en": "bell",
@@ -205009,7 +205051,10 @@
          "en": "talk",
          "de": "reden",
          "bild": "🗣️",
-         "sprechen": "talk"
+         "sprechen": "talk",
+         "nah": [
+          "singen"
+         ]
         },
         {
          "en": "sing",
@@ -205107,7 +205152,8 @@
          "bild": "👪",
          "sprechen": "family",
          "nah": [
-          "familie"
+          "familie",
+          "leute"
          ]
         },
         {
@@ -205116,7 +205162,8 @@
          "bild": "👩",
          "sprechen": "mum",
          "nah": [
-          "familie"
+          "familie",
+          "person"
          ]
         },
         {
@@ -205125,7 +205172,8 @@
          "bild": "👨",
          "sprechen": "dad",
          "nah": [
-          "familie"
+          "familie",
+          "person"
          ]
         },
         {
@@ -205135,7 +205183,9 @@
          "sprechen": "sister",
          "nah": [
           "familie",
-          "freund"
+          "freund",
+          "leute",
+          "person"
          ]
         },
         {
@@ -205145,7 +205195,9 @@
          "sprechen": "brother",
          "nah": [
           "familie",
-          "freund"
+          "freund",
+          "leute",
+          "person"
          ]
         },
         {
@@ -205163,7 +205215,8 @@
          "bild": "👵",
          "sprechen": "grandma",
          "nah": [
-          "familie"
+          "familie",
+          "person"
          ]
         },
         {
@@ -205172,7 +205225,8 @@
          "bild": "👴",
          "sprechen": "grandpa",
          "nah": [
-          "familie"
+          "familie",
+          "person"
          ]
         },
         {
@@ -205301,7 +205355,8 @@
          "bild": "🖼️",
          "sprechen": "picture",
          "nah": [
-          "foto"
+          "foto",
+          "kunst"
          ]
         },
         {
@@ -205320,7 +205375,10 @@
          "en": "eat",
          "de": "essen",
          "bild": "🍽️",
-         "sprechen": "eat"
+         "sprechen": "eat",
+         "nah": [
+          "hunger"
+         ]
         },
         {
          "en": "sleep",
@@ -205347,7 +205405,8 @@
          "bild": "🧒",
          "sprechen": "child",
          "nah": [
-          "kind"
+          "kind",
+          "person"
          ]
         },
         {
@@ -205378,7 +205437,10 @@
          "en": "clean",
          "de": "putzen",
          "bild": "🧹",
-         "sprechen": "clean"
+         "sprechen": "clean",
+         "nah": [
+          "putzen"
+         ]
         },
         {
          "en": "spoon",
@@ -205390,13 +205452,19 @@
          "en": "toothbrush",
          "de": "Zahnbürste",
          "bild": "🪥",
-         "sprechen": "toothbrush"
+         "sprechen": "toothbrush",
+         "nah": [
+          "putzen"
+         ]
         },
         {
          "en": "soap",
          "de": "Seife",
          "bild": "🧼",
-         "sprechen": "soap"
+         "sprechen": "soap",
+         "nah": [
+          "putzen"
+         ]
         },
         {
          "en": "mirror",
@@ -205449,7 +205517,10 @@
          "en": "egg",
          "de": "Ei",
          "bild": "🥚",
-         "sprechen": "egg"
+         "sprechen": "egg",
+         "nah": [
+          "kochen"
+         ]
         },
         {
          "en": "pizza",
@@ -205666,7 +205737,8 @@
          "bild": "🧑‍🤝‍🧑",
          "sprechen": "friend",
          "nah": [
-          "freund"
+          "freund",
+          "leute"
          ]
         },
         {
@@ -205688,7 +205760,10 @@
          "en": "dance",
          "de": "tanzen",
          "bild": "💃",
-         "sprechen": "dance"
+         "sprechen": "dance",
+         "nah": [
+          "person"
+         ]
         },
         {
          "en": "video game",
@@ -205741,7 +205816,8 @@
          "bild": "🌧️",
          "sprechen": "rain",
          "nah": [
-          "wetter"
+          "wetter",
+          "regen"
          ]
         },
         {
@@ -205835,7 +205911,8 @@
          "bild": "🎠",
          "sprechen": "playground",
          "nah": [
-          "pferd"
+          "pferd",
+          "spiel"
          ]
         },
         {
@@ -205862,7 +205939,10 @@
          "en": "skateboard",
          "de": "Skateboard",
          "bild": "🛹",
-         "sprechen": "skateboard"
+         "sprechen": "skateboard",
+         "nah": [
+          "sport"
+         ]
         },
         {
          "en": "climb",
@@ -205877,7 +205957,10 @@
          "en": "guitar",
          "de": "Gitarre",
          "bild": "🎸",
-         "sprechen": "guitar"
+         "sprechen": "guitar",
+         "nah": [
+          "musik"
+         ]
         },
         {
          "en": "paint",
@@ -205931,7 +206014,10 @@
          "en": "cool",
          "de": "cool, kühl",
          "bild": "😎",
-         "sprechen": "cool"
+         "sprechen": "cool",
+         "nah": [
+          "kalt"
+         ]
         },
         {
          "en": "drink",
@@ -205946,13 +206032,19 @@
          "en": "elephant",
          "de": "Elefant",
          "bild": "🐘",
-         "sprechen": "elephant"
+         "sprechen": "elephant",
+         "nah": [
+          "gross"
+         ]
         },
         {
          "en": "fish",
          "de": "Fisch",
          "bild": "🐟",
-         "sprechen": "fish"
+         "sprechen": "fish",
+         "nah": [
+          "fisch"
+         ]
         },
         {
          "en": "giraffe",
@@ -205970,7 +206062,10 @@
          "en": "hungry",
          "de": "hungrig",
          "bild": "😋",
-         "sprechen": "hungry"
+         "sprechen": "hungry",
+         "nah": [
+          "hunger"
+         ]
         },
         {
          "en": "ice cream",
@@ -206053,14 +206148,18 @@
          "bild": "👸",
          "sprechen": "queen",
          "nah": [
-          "krone"
+          "krone",
+          "person"
          ]
         },
         {
          "en": "run",
          "de": "rennen",
          "bild": "🏃",
-         "sprechen": "run"
+         "sprechen": "run",
+         "nah": [
+          "sport"
+         ]
         },
         {
          "en": "sun",
@@ -206100,7 +206199,8 @@
          "bild": "💧",
          "sprechen": "water",
          "nah": [
-          "getraenk"
+          "getraenk",
+          "regen"
          ]
         },
         {
@@ -206131,7 +206231,11 @@
          "en": "big",
          "de": "groß",
          "bild": "🐋",
-         "sprechen": "big"
+         "sprechen": "big",
+         "nah": [
+          "gross",
+          "fisch"
+         ]
         },
         {
          "en": "happy",
@@ -206182,7 +206286,12 @@
          "en": "play",
          "de": "spiele, spielen",
          "bild": "⚽",
-         "sprechen": "play"
+         "sprechen": "play",
+         "nah": [
+          "spiel",
+          "sport",
+          "ball"
+         ]
         },
         {
          "en": "see",
@@ -206209,13 +206318,19 @@
          "en": "they",
          "de": "sie (mehrere)",
          "bild": "👥",
-         "sprechen": "they"
+         "sprechen": "they",
+         "nah": [
+          "leute"
+         ]
         },
         {
          "en": "we",
          "de": "wir",
          "bild": "🫂",
-         "sprechen": "we"
+         "sprechen": "we",
+         "nah": [
+          "leute"
+         ]
         },
         {
          "en": "you",
@@ -206296,13 +206411,19 @@
          "en": "pencil case",
          "de": "Mäppchen",
          "bild": "👝",
-         "sprechen": "pencil case"
+         "sprechen": "pencil case",
+         "nah": [
+          "tasche"
+         ]
         },
         {
          "en": "bag",
          "de": "Tasche",
          "bild": "🎒",
-         "sprechen": "bag"
+         "sprechen": "bag",
+         "nah": [
+          "tasche"
+         ]
         },
         {
          "en": "paper",
@@ -206356,7 +206477,8 @@
          "sprechen": "music",
          "nah": [
           "singen",
-          "hoeren"
+          "hoeren",
+          "musik"
          ]
         },
         {
@@ -206372,7 +206494,10 @@
          "en": "homework",
          "de": "Hausaufgaben",
          "bild": "📝",
-         "sprechen": "homework"
+         "sprechen": "homework",
+         "nah": [
+          "stift"
+         ]
         },
         {
          "en": "bell",
@@ -206448,7 +206573,10 @@
          "en": "talk",
          "de": "reden",
          "bild": "🗣️",
-         "sprechen": "talk"
+         "sprechen": "talk",
+         "nah": [
+          "singen"
+         ]
         },
         {
          "en": "sing",
@@ -206538,7 +206666,8 @@
          "bild": "👪",
          "sprechen": "family",
          "nah": [
-          "familie"
+          "familie",
+          "leute"
          ]
         },
         {
@@ -206547,7 +206676,8 @@
          "bild": "👩",
          "sprechen": "mum",
          "nah": [
-          "familie"
+          "familie",
+          "person"
          ]
         },
         {
@@ -206556,7 +206686,8 @@
          "bild": "👨",
          "sprechen": "dad",
          "nah": [
-          "familie"
+          "familie",
+          "person"
          ]
         },
         {
@@ -206566,7 +206697,9 @@
          "sprechen": "sister",
          "nah": [
           "familie",
-          "freund"
+          "freund",
+          "leute",
+          "person"
          ]
         },
         {
@@ -206576,7 +206709,9 @@
          "sprechen": "brother",
          "nah": [
           "familie",
-          "freund"
+          "freund",
+          "leute",
+          "person"
          ]
         },
         {
@@ -206594,7 +206729,8 @@
          "bild": "👵",
          "sprechen": "grandma",
          "nah": [
-          "familie"
+          "familie",
+          "person"
          ]
         },
         {
@@ -206603,7 +206739,8 @@
          "bild": "👴",
          "sprechen": "grandpa",
          "nah": [
-          "familie"
+          "familie",
+          "person"
          ]
         },
         {
@@ -206732,7 +206869,8 @@
          "bild": "🖼️",
          "sprechen": "picture",
          "nah": [
-          "foto"
+          "foto",
+          "kunst"
          ]
         },
         {
@@ -206751,7 +206889,10 @@
          "en": "eat",
          "de": "essen",
          "bild": "🍽️",
-         "sprechen": "eat"
+         "sprechen": "eat",
+         "nah": [
+          "hunger"
+         ]
         },
         {
          "en": "sleep",
@@ -206778,7 +206919,8 @@
          "bild": "🧒",
          "sprechen": "child",
          "nah": [
-          "kind"
+          "kind",
+          "person"
          ]
         },
         {
@@ -206809,7 +206951,10 @@
          "en": "clean",
          "de": "putzen",
          "bild": "🧹",
-         "sprechen": "clean"
+         "sprechen": "clean",
+         "nah": [
+          "putzen"
+         ]
         },
         {
          "en": "spoon",
@@ -206821,13 +206966,19 @@
          "en": "toothbrush",
          "de": "Zahnbürste",
          "bild": "🪥",
-         "sprechen": "toothbrush"
+         "sprechen": "toothbrush",
+         "nah": [
+          "putzen"
+         ]
         },
         {
          "en": "soap",
          "de": "Seife",
          "bild": "🧼",
-         "sprechen": "soap"
+         "sprechen": "soap",
+         "nah": [
+          "putzen"
+         ]
         },
         {
          "en": "mirror",
@@ -206872,7 +207023,10 @@
          "en": "egg",
          "de": "Ei",
          "bild": "🥚",
-         "sprechen": "egg"
+         "sprechen": "egg",
+         "nah": [
+          "kochen"
+         ]
         },
         {
          "en": "pizza",
@@ -207081,7 +207235,8 @@
          "bild": "🧑‍🤝‍🧑",
          "sprechen": "friend",
          "nah": [
-          "freund"
+          "freund",
+          "leute"
          ]
         },
         {
@@ -207103,7 +207258,10 @@
          "en": "dance",
          "de": "tanzen",
          "bild": "💃",
-         "sprechen": "dance"
+         "sprechen": "dance",
+         "nah": [
+          "person"
+         ]
         },
         {
          "en": "video game",
@@ -207156,7 +207314,8 @@
          "bild": "🌧️",
          "sprechen": "rain",
          "nah": [
-          "wetter"
+          "wetter",
+          "regen"
          ]
         },
         {
@@ -207250,7 +207409,8 @@
          "bild": "🎠",
          "sprechen": "playground",
          "nah": [
-          "pferd"
+          "pferd",
+          "spiel"
          ]
         },
         {
@@ -207277,7 +207437,10 @@
          "en": "skateboard",
          "de": "Skateboard",
          "bild": "🛹",
-         "sprechen": "skateboard"
+         "sprechen": "skateboard",
+         "nah": [
+          "sport"
+         ]
         },
         {
          "en": "climb",
@@ -207292,7 +207455,10 @@
          "en": "guitar",
          "de": "Gitarre",
          "bild": "🎸",
-         "sprechen": "guitar"
+         "sprechen": "guitar",
+         "nah": [
+          "musik"
+         ]
         },
         {
          "en": "paint",
