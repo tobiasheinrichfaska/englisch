@@ -198,7 +198,8 @@ export function useFokusRettung() {
       // or disabled, a loss to repair; still there and usable with nothing focused, the person moved the focus away
       // (a tap on nothing). Another control that took the focus has replaced `zuletzt` already.
       window.setTimeout(() => {
-        if (zuletzt !== z) return;
+        // A loss already seen stays one: a connection back within milliseconds has the control usable again by now.
+        if (zuletzt !== z || z.verloren) return;
         if (!sichtbar(z.element) || gesperrt(z.element)) z.verloren = true;
         else if (document.activeElement !== z.element) zuletzt = undefined;
       }, 0);
@@ -219,6 +220,10 @@ export function useFokusRettung() {
         sichtbar(z.element) && !gesperrt(z.element),
         z.kette.map((e) => ({ art: haltArt(e), da: sichtbar(e) })),
       );
+      if (ziel === 'selbst' && aktiv === z.element) {
+        z.verloren = false; // disabled and back before the browser dropped the focus: it is still there, keep watching
+        return;
+      }
       zuletzt = undefined;
       if (ziel === 'selbst') z.element.focus({ preventScroll: true });
       else if (ziel !== undefined) bereichFokussieren(z.kette[ziel] as HTMLElement);
