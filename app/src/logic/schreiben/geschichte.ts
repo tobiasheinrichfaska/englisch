@@ -86,6 +86,14 @@ export interface Gespeichert {
   readonly eintraege: readonly Eintrag[];
 }
 
+/** Who wrote the lines of a stored story (each name once), whatever its characters are. */
+export function schreiberLesen(gespeichert: unknown): readonly string[] {
+  const zeilen = (gespeichert as { eintraege?: unknown } | null | undefined)?.eintraege;
+  if (!Array.isArray(zeilen)) return [];
+  const von = zeilen.map((z) => (z as { von?: unknown } | null)?.von).filter((v): v is string => typeof v === 'string');
+  return [...new Set(von)];
+}
+
 /** A stored story, read with the typing rules: unknown characters and broken lines drop out. */
 export function geschichteLesen(gespeichert: unknown, bekannt: readonly string[]): Gespeichert {
   if (typeof gespeichert !== 'object' || gespeichert === null) return { figuren: [], eintraege: [] };

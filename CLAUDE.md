@@ -120,6 +120,9 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
   the wheel, a round or rejoin page shown by itself at a start) is protected only from the first tap in it on; a swipe before that leaves the app when another site was
   open before it in the tab (WebKit skips history entries pushed more than 10 s after the last tap).
 - „entfernt“ is told only until the Lehrergerät reloads (`entfernte` in `StundeKontext.tsx` is memory-only); afterwards a removed iPad joins as a new iPad without a notice.
+- The story of „Schreiben“ stays on the iPad it was written on and goes with the last name: „Wer macht mit?“ asks first; when the
+  teacher takes the last child off the iPad it waits until other children come or the lesson is over there, then goes without a
+  notice on either device.
 - The Unicode denylist for emoji (test) is maintained by hand.
 - The browser checks run in Chromium on Windows and in WebKit on Linux (the Windows runner has no audio device
   and its WebKit has no WebRTC); a hung run can be started again.

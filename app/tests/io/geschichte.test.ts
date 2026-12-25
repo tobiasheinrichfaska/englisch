@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { geschichteLaden, geschichteNurAufDerSeite, geschichteSpeichern, geschichteVergessen } from '../../src/io/geschichte';
+import { geschichteLaden, geschichteNurAufDerSeite, geschichteSchreiber, geschichteSpeichern, geschichteVergessen } from '../../src/io/geschichte';
 
 const m = new Map<string, string>();
 let gesperrt = false; // Safari „Alle Cookies blockieren“: every access throws
@@ -20,6 +20,19 @@ afterEach(() => {
 });
 
 const EINTRAG = { art: 'beschreibung', text: 'It is sunny.', von: 'Kind 1' } as const;
+
+describe('geschichteSchreiber', () => {
+  it('names who wrote lines, once each; nobody without a line or with a broken entry', () => {
+    geschichteSpeichern({ figuren: ['Tom'], eintraege: [EINTRAG, { ...EINTRAG, von: 'Mia' }, EINTRAG] });
+    expect(geschichteSchreiber()).toEqual(['Kind 1', 'Mia']);
+    geschichteSpeichern({ figuren: ['Tom'], eintraege: [] });
+    expect(geschichteSchreiber()).toEqual([]);
+    for (const kaputt of ['{', 'null', '{"eintraege":5}', '{"eintraege":[null,{"von":7}]}']) {
+      m.set('englisch-geschichte', kaputt);
+      expect(geschichteSchreiber(), kaputt).toEqual([]);
+    }
+  });
+});
 
 describe('geschichteSpeichern', () => {
   it('deletes the stored story when it has neither characters nor lines', () => {

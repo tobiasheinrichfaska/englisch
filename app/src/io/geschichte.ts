@@ -1,7 +1,7 @@
 // The story being written, kept on this device (localStorage) so a reload or the next lesson can go on.
 // Nothing leaves the device; „Neue Geschichte“ deletes it. Storage can be off (private mode, blocked site data, full):
 // then the story lives as long as the page, like the names (a level tap or leaving the exercise must not lose it).
-import { geschichteLesen, type Gespeichert } from '../logic/schreiben/geschichte';
+import { geschichteLesen, schreiberLesen, type Gespeichert } from '../logic/schreiben/geschichte';
 import { beiFremderAenderung, lesen, loeschen, schreiben } from './speicher';
 
 const SCHLUESSEL = 'englisch-geschichte';
@@ -14,6 +14,15 @@ export function geschichteLaden(figuren: readonly string[]): Gespeichert {
     return geschichteLesen(text ? JSON.parse(text) : undefined, figuren);
   } catch {
     return { figuren: [], eintraege: [] };
+  }
+}
+
+/** Who wrote lines of the story kept on this device; empty: there is no line that could be lost. */
+export function geschichteSchreiber(): readonly string[] {
+  try {
+    return schreiberLesen(JSON.parse(imSpeicher ?? lesen(SCHLUESSEL) ?? 'null'));
+  } catch {
+    return [];
   }
 }
 

@@ -8,12 +8,13 @@ import { festerLeser, runde, rundeOffen } from './abfragen';
  */
 export function geordnet(stand: Stand, u: LaufendeUebung): LaufendeUebung {
   // „Schnappen“: the round's first card moves on when a round ended; a round that lasted RUECKBLICK cards ends (the
-  // readers it walks are always kept, and `vergeben` stays within MAX_VERGEBEN).
-  let anfang = u.modus === 'schnappen' ? runde(stand, u).anfang : u.rundeAb;
+  // readers it walks are always kept, and `vergeben` stays within MAX_VERGEBEN). Going back does not take it along: that
+  // round is over, and who has read since waits when the cards come again (regression: one card back and forward began
+  // the round anew) — only not past the cards whose readers are kept (VORAUS ahead).
+  let anfang = u.modus === 'schnappen' ? Math.min(runde(stand, u).anfang, u.karte + VORAUS + 1) : u.rundeAb;
   if (u.modus === 'schnappen' && u.karte - anfang > RUECKBLICK) anfang = u.karte;
-  // „Schnappen“: never ahead of the current card. Going back, or a new choice that shortens the steps (`karten`), would
-  // leave a round start no state may have (regression: every iPad then refused the state).
-  anfang = Math.min(anfang, u.modus === 'schnappen' ? u.karte : u.karten);
+  // Never past the last step: a new choice may shorten the steps (`karten`), and no device takes such a state.
+  anfang = Math.min(anfang, u.karten);
   const fern = (k: string) => Number(k) < u.karte - RUECKBLICK || Number(k) > u.karte + VORAUS || Number(k) >= u.karten;
   // A child taken out of the lesson holds no card any more: it goes back to the order, or is open again.
   const weg = (k: string) => !stand.kinder.some((x) => x.id === u.vergeben[k]);

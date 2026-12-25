@@ -335,7 +335,7 @@
     Danach: Gleich die Startseite mit „Es fängt an: **Mia**“.
 13. Oben rechts auf **„Namen ändern“** tippen.
     Danach: Die Liste zeigt Mia, Tom und Ben.
-14. Bei allen drei Namen auf **✕** tippen.
+14. Bei allen drei Namen auf **✕** tippen (kommt beim letzten eine Frage nach der Geschichte: **„Ja, Geschichte löschen“**).
     Danach: Die Liste ist leer; der grüne Knopf ist blass und heißt „Erst Namen eintragen“. **Nicht offensichtlich:** Damit sind auch die gespeicherten Namen gelöscht – jede Übung fragt wieder „Wer macht mit?“. Die Namen liegen nur auf diesem iPad in diesem Browser; nichts geht an den Server, ein anderes iPad hat seine eigene Liste.
 15. **MT-21 wiederholen** (Mia und Tom neu eintragen), bevor MT-49 und die folgenden Fälle laufen – sie setzen die gespeicherten Namen voraus.
 
@@ -364,6 +364,14 @@
    Danach: **„Ja, Geschichte löschen“** und „Nein“.
 10. **„Namen ändern“** tippen, dann **„Los geht's mit 2 Personen ▶“**.
     Danach: Wieder „Unsere Geschichte 🎉“, die Zeile ist noch da, und der Knopf heißt wieder **„Neue Geschichte“**. **Nicht offensichtlich:** Löschen muss man neu verlangen – „Ja, Geschichte löschen“ bleibt nicht scharf stehen.
+11. **„Namen ändern“** tippen, bei Mia auf **✕** und dann bei Tom auf **✕**.
+    Danach: Mia ist weg. Tom steht noch da, darunter „Ohne Namen wird eure Geschichte gelöscht. …“ mit **„Ja, Geschichte löschen“** und „Nein“.
+12. **„Nein“** tippen, `Tim` eintippen, **„Dazu“**, bei Tom auf **✕**, dann **„Los geht's mit 1 Person ▶“**.
+    Danach: Keine Frage mehr; „Unsere Geschichte 🎉“ mit der Zeile ist noch da. **Nicht offensichtlich:** So verbessert man den einzigen Namen, ohne die Geschichte zu verlieren.
+13. **„Namen ändern“**, bei Tim auf **✕**, dann **„Ja, Geschichte löschen“**.
+    Danach: Die Liste ist leer. **Nicht offensichtlich:** Mit dem letzten Namen geht die Geschichte, damit die nächste Gruppe sie nicht sieht.
+14. `Mia` und `Tom` neu eintragen, **„Los geht's mit 2 Personen ▶“**.
+    Danach: Die Startseite von Schreiben ohne alte Geschichte, der Knopf heißt „Los ▶“.
 
 ## MT-47: Schwierige Aufnahmen klingen klar
 
@@ -534,7 +542,7 @@
 6. **Nur mit VoiceOver:** Schritt 3 wiederholen (falsche Zahl doppeltippen).
    Danach: VoiceOver bleibt in der Aufgabe. **Nicht offensichtlich:** Ohne Rettung des Fokus liest VoiceOver nach dem Sperren des Knopfes plötzlich den Seitenanfang.
 7. Mit der externen Tastatur in einer Übung mit mehreren Seiten (z. B. eine Geschichte) mit Tab zu **„Weiter: … ▶“** (in der gemeinsamen Runde **„Weiter ▶“**) gehen und drücken.
-   Danach: Die nächste Seite erscheint, der Knopf „Weiter: … ▶“ bleibt bestehen und behält den Fokus (sichtbarer Fokusrahmen, nur der Beschriftungstext wechselt), der Fokus springt nicht an den Seitenanfang. Die nächste Tab-Taste geht in der Übung weiter.
+   Danach: Die nächste Seite erscheint, der Knopf „Weiter: … ▶“ bleibt bestehen und behält den Fokus (sichtbarer Fokusrahmen, nur der Beschriftungstext wechselt), der Fokus springt nicht an den Seitenanfang. Die nächste Tab-Taste geht in der Übung weiter. **Nicht offensichtlich:** In der gemeinsamen Runde bleibt „Weiter ▶“ nur am Lehrergerät immer stehen. Auf einem iPad verschwindet der Knopf, wenn das nächste Kind an einem anderen iPad sitzt; der Fokus liegt dann auf der unteren Leiste („Wer dran ist“, ohne sichtbaren Fokusrahmen), und die nächste Tab-Taste geht von dort weiter.
 8. In einer gemeinsamen Runde (zwei iPads in derselben Aufgabe): Bis zur letzten Karte weiterblättern. **Einmal „Fertig ✓“** drücken, und zwar auf dem Gerät, das blättern darf (das Kind am Zug bzw. das Lehrergerät); das andere iPad hat diesen Knopf nicht.
    Danach: Der Zustand der Aufgabe ist geteilt, ein einziges „Fertig ✓“ beendet die Runde auf **allen** iPads dieser Aufgabe: Überall steht „Geschafft! 🎉“. Der Fokus liegt nur auf dem Gerät, auf dem gedrückt wurde, auf dieser Überschrift (die nächste Tab-Taste geht von dort weiter).
 9. Das andere iPad beobachten.
@@ -553,9 +561,9 @@
     - Auf dem Lehrergerät („Einladen“) den Fokus auf **„Ping senden“** eines iPads legen. Dann an diesem iPad das WLAN ausschalten und etwa 15 Sekunden warten, bis auf dem Lehrergerät „Verbindung zu iPad … beendet“ steht und „Ping senden“ gesperrt ist (ein kurzes Aus reicht nicht: die Verbindung endet erst einige Sekunden nach der letzten Antwort, siehe MT-66 Schritt 1). Danach das WLAN wieder einschalten.
     - Auf einem iPad unter „Beitreten“ **„🎤 Mit dem Mikrofon hören“** wählen und den Fokus auf **„Abbrechen – lieber mit der Kamera“** legen. Dann das Lehrergerät den Ton senden lassen.
     - In einer gemeinsamen Runde (zwei iPads, Tom ist dran) auf dem Lehrergerät den Fokus auf **„Weiter ▶“** in der unteren Leiste legen, ohne zu drücken. Dann auf Toms iPad „Weiter ▶“ tippen. Danach auf dem Lehrergerät einmal Eingabe drücken.
-    - Das Lehrergerät neu laden, während ein iPad in der Runde ist, und warten, bis dieses iPad „Wieder in die Stunde?“ mit **„Code scannen“** zeigt (mit dem Neuladen ist sein Platz weg, es kommt nicht von selbst zurück). Dort den Fokus auf „Code scannen“ legen, dann an diesem iPad das WLAN aus- und wieder einschalten. Beim Wieder-Online versucht es das iPad von selbst („Verbinde wieder mit dem Lehrergerät …“, die Knöpfe verschwinden), der Versuch scheitert, die Knöpfe kommen zurück. **Nicht offensichtlich:** Hält das Lehrergerät den Platz noch (nur das WLAN des iPads war aus, wie in MT-66), kehrt das iPad beim Wieder-Online von selbst in die Übung zurück, und die Seite ist weg – dann ist dieser Teil nicht prüfbar.
+    - Das Lehrergerät neu laden, während ein iPad in der Runde ist, und warten, bis dieses iPad „Wieder in die Stunde?“ mit **„Code scannen“** zeigt – oder, wenn es seit dem Beitreten nicht am Rad war, die Seite „Beitreten“ mit **„Wieder beitreten“** (mit dem Neuladen ist sein Platz weg, es kommt nicht von selbst zurück). Den Fokus auf diesen Knopf legen, dann an diesem iPad das WLAN aus- und wieder einschalten. Beim Wieder-Online versucht es das iPad von selbst („Verbinde wieder mit dem Lehrergerät …“, die Knöpfe verschwinden), der Versuch scheitert, die Knöpfe kommen zurück. **Nicht offensichtlich:** Hält das Lehrergerät den Platz noch (nur das WLAN des iPads war aus, wie in MT-66), kehrt das iPad beim Wieder-Online von selbst in die Übung zurück, und die Seite ist weg – dann ist dieser Teil nicht prüfbar.
 
-    Danach: Der Fokus bleibt jeweils in der Nähe: in der Karte des iPads („Verbindung: iPad …“), in „Beitreten“, auf der unteren Leiste („Wer dran ist“, ohne sichtbaren Fokusrahmen; die Eingabe blättert dort nicht um, die nächste Tab-Taste erreicht die Bedienelemente der Leiste) bzw. auf der Seite „Wieder in die Stunde?“. Er springt nicht an den Seitenanfang (auf „Einladen“ und „Beitreten“ nicht auf „← Zurück zum Rad“), und die nächste Tab-Taste geht von dort weiter. **Nicht offensichtlich:** In allen vier Fällen verschwindet der Knopf mit dem Fokus (oder wird gesperrt), ohne dass jemand getippt hat.
+    Danach: Der Fokus bleibt jeweils in der Nähe: in der Karte des iPads („Verbindung: iPad …“), in „Beitreten“, auf der unteren Leiste („Wer dran ist“, ohne sichtbaren Fokusrahmen; die Eingabe blättert dort nicht um, die nächste Tab-Taste erreicht die Bedienelemente der Leiste) bzw. auf der Seite „Wieder in die Stunde?“ (oder in „Beitreten“). Er springt nicht an den Seitenanfang (auf „Einladen“ und „Beitreten“ nicht auf „← Zurück zum Rad“), und die nächste Tab-Taste geht von dort weiter. **Nicht offensichtlich:** In allen vier Fällen verschwindet der Knopf mit dem Fokus (oder wird gesperrt), ohne dass jemand getippt hat.
 
 ## MT-MZ: Münze ziehen blättert nicht um (Zahlen und Preise)
 

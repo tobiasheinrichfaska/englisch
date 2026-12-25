@@ -307,7 +307,9 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
    Danach: Auf iPad 2 steht „Tom war in dieser Runde schon dran – erst die anderen.“ und nur noch „Ich lese! (Ben)“; auf iPad 1 haben Mia und Lea „Ich lese!“. Hätte ein iPad kein Kind mehr, das schnappen darf, stünde dort oben nur „Wer liest? Noch offen.“.
 4. Mia schnappt die nächste Karte, danach Ben die übernächste (jeweils vorlesen, „Vorgelesen ✓“, „Weiter ▶“).
    Danach: Bei der vierten Karte ist **Lea von selbst dran** („Du bist dran, Lea!“) – niemand muss schnappen. **Nicht offensichtlich:** Wer als Letzter übrig ist, bekommt die Karte; danach beginnt eine neue Runde, und alle vier dürfen wieder schnappen.
-5. Bei einer offenen Karte auf dem Lehrergerät unten bei „Jetzt liest:“ ein Kind wählen, das in dieser Runde schon gelesen hat.
+4a. Lea liest vor, **„Vorgelesen ✓“**, **„Weiter ▶“**. Dann auf dem Lehrergerät **„◀ Zurück“** und gleich wieder **„Weiter ▶“** (je eine halbe Sekunde warten).
+   Danach: Bei der fünften Karte dürfen wieder alle vier schnappen, auch Lea („Dürfen schnappen: Mia (iPad 1), Tom (iPad 2), Lea (iPad 1), Ben (iPad 2)“). **Nicht offensichtlich:** Eine fertige Runde bleibt fertig, auch wenn man zurückblättert.
+5. Mia schnappt und liest die fünfte Karte, **„Weiter ▶“**. Bei der nächsten, offenen Karte auf dem Lehrergerät unten bei „Jetzt liest:“ wieder **Mia** wählen (sie hat in dieser Runde schon gelesen).
    Danach: Dieses Kind ist dran – das Lehrergerät darf jede Karte jedem Kind der Aufgabe geben.
 6. Bei einer offenen Karte, die niemand schnappt, auf dem Lehrergerät **„Weiter ▶“** tippen.
    Danach: Die nächste Karte; die übersprungene zählt für niemanden. **Nicht offensichtlich:** Auf den iPads gibt es „Weiter ▶“ erst, wenn ein Kind die Karte hat.
@@ -435,10 +437,12 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
    Danach: Eine Meldung sagt, dass „Tom“ schon dabei ist; im Feld steht wieder „Mia“.
 2. In „＋ Kind an iPad 1“ „Tom“ eintippen und „Dazu“ tippen.
    Danach: Die Meldung erscheint, „Tom“ bleibt im Eingabefeld stehen.
-3. iPad 1: eine Übung öffnen, „Namen ändern“, bei Mia ✕ tippen.
+3. iPad 1: eine Übung öffnen, „Namen ändern“, bei Mia ✕ tippen (liegt auf dem iPad noch eine Geschichte aus Schreiben, danach **„Ja, Geschichte löschen“**).
    Danach: Die Liste ist leer, der Start-Knopf ist gesperrt. Auf dem Lehrergerät ist Mia verschwunden (nur Tom steht noch ohne Gerät), und die Meldung aus Schritt 2 ist weg – eine Änderung von einem iPad ersetzt sie wie auf dem iPad. **Nicht offensichtlich:** Nur ein Kind mit laufender Aufgabe bliebe ohne Gerät stehen.
 4. iPad 1: `Ida` eintippen, **nicht** auf „Dazu“ tippen, und **einmal** auf **„Los geht's mit 1 Person ▶“** tippen.
    Danach: Nach einem Augenblick startet die Runde mit „Es fängt an: **Ida**“ – ein zweiter Tipp ist nicht nötig. Auf dem Lehrergerät sitzt Ida an iPad 1. **Nicht offensichtlich:** Der Name geht erst an das Lehrergerät; bis er zurückkommt, ist die Liste auf dem iPad kurz leer.
+5. iPad 1: **Schreiben** öffnen und mit „Fertig ✓“ einen Satz schreiben. Lehrergerät: Ida in der Geräte-Auswahl auf **„kein Gerät“** stellen, dann wieder auf **„iPad 1“**.
+   Danach: Auf iPad 1 kommt erst „Wer macht mit?“, dann steht Ida wieder da; nach „Los geht's“ hat die Geschichte noch 1 Teil. **Nicht offensichtlich:** Kommt statt Ida ein anderes Kind an das iPad oder endet die Stunde ohne ein Kind am iPad, ist die Geschichte gelöscht – ohne Frage, auch das Lehrergerät sagt es nicht.
 
 ## MT-73: Hinweise auf dem iPad sind zu sehen
 
