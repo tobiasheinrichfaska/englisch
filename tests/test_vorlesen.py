@@ -540,6 +540,18 @@ def test_a_sentence_in_parts_is_spoken_part_by_part():
     assert vorlesen.text_einstellung(einst, "Ninety-five") == f"{einst}|wort ninety-five"
 
 
+def test_a_sum_with_a_closed_five_or_nine_is_always_spoken_in_parts():
+    """Regression: a level dropped „Five minus five is“, its entry in IN_TEILEN went, the level took the sum back
+    and the clip said „fiv minus five is“ again. Every sum once measured with a closed first word is listed here
+    for good; as long as the app reads it, it is spoken in parts."""
+    zu = {"Five minus one is", "Five minus one is four", "Five minus two is three", "Five minus three is",
+          "Five minus four is", "Five minus four is one", "Five minus five is", "Five minus five is zero",
+          "Five minus zero is five", "Eight minus five is three", "Nine minus five is", "Nine minus five is four",
+          "Nine minus four is five", "Nine minus nine is zero"}
+    texte = set(json.loads((ROOT / "app" / "src" / "daten" / "sprechtexte.json").read_text(encoding="utf-8")))
+    assert zu & texte <= set(vorlesen.IN_TEILEN), "spoken in one go: " + ", ".join(sorted(zu & texte - set(vorlesen.IN_TEILEN)))
+
+
 def test_every_sentence_in_parts_is_a_text_and_its_parts_are_its_words():
     texte = set(json.loads((ROOT / "app" / "src" / "daten" / "sprechtexte.json").read_text(encoding="utf-8")))
     for text, teile in vorlesen.IN_TEILEN.items():

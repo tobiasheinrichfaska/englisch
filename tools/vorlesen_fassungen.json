@@ -279,7 +279,7 @@
   "Nine plus eight is seventeen": 2,
   "Nine plus eight is": 2,
   "Ten plus forty is": 2,
-  "Ten plus fifty is": 2,
+  "Ten plus fifty is": 3,
   "Ten plus seventy is eighty": 2,
   "Ten plus seventy is": 2,
   "Twenty plus ten is": 2,
@@ -433,5 +433,7 @@
   "Nine hundred minus three hundred is six hundred": 2,
   "Nine hundred minus three hundred is": 2,
   "One thousand minus three hundred is seven hundred": 2,
-  "One thousand minus three hundred is": 2
+  "One thousand minus three hundred is": 2,
+  "Five minus five is": 2,
+  "Five minus five is zero": 2
 }
