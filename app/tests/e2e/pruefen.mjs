@@ -1240,6 +1240,18 @@ async function uebungen(engine, pruefe) {
   await page.getByRole('textbox', { name: /sagt \(auf Englisch\)/ }).fill('Half a line of the old');
   await page.getByRole('button', { name: 'Geschichte beenden' }).click();
   await fokusAuf('Schreiben: Ende – Fokus liegt auf der Überschrift', 'H2');
+  // The half line is not in the story: the end page says so, and „Weiterschreiben ▶“ brings it back.
+  const zeileFehlt = page.getByText('Die angefangene Zeile fehlt hier noch.');
+  pruefe('Schreiben: Ende – die angefangene Zeile fehlt, und die Seite sagt es', await zeileFehlt.isVisible());
+  await page.getByRole('button', { name: 'Weiterschreiben ▶' }).click();
+  const zeile = page.getByRole('textbox', { name: /sagt \(auf Englisch\)/ });
+  pruefe('Schreiben: „Weiterschreiben ▶“ bringt die angefangene Zeile zurück', (await zeile.inputValue()) === 'Half a line of the old');
+  await zeile.fill('');
+  await page.getByRole('button', { name: 'Geschichte beenden' }).click();
+  pruefe('Schreiben: Ende ohne angefangene Zeile – kein Hinweis', (await zeileFehlt.count()) === 0);
+  await page.getByRole('button', { name: 'Weiterschreiben ▶' }).click();
+  await zeile.fill('Half a line of the old');
+  await page.getByRole('button', { name: 'Geschichte beenden' }).click();
   await page.getByRole('button', { name: 'Neue Geschichte' }).click();
   await page.waitForTimeout(450); // „Ja“ refuses a tap within 350 ms of „Neue Geschichte“ (double tap)
   await page.getByRole('button', { name: 'Ja, Geschichte löschen' }).click();

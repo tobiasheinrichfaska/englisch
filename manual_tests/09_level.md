@@ -126,9 +126,13 @@
    Danach: Im Rahmen grün hinterlegt „🐶 **Rex:** “Woof! I am hungry.”“; „Jetzt schreibt: **Mia**“.
 10. Auf **„↩ Letzten Teil zurücknehmen“** tippen.
     Danach: Rex' Satz ist weg; wieder „Jetzt schreibt: **Tom**“.
-11. Die Seite neu laden und **Schreiben** wieder öffnen.
+11. Auf **„📝 Erzählen“** tippen, im Textfeld `The dog is` eintippen und auf **„Geschichte beenden“** tippen (nicht auf „Fertig ✓“).
+    Danach: „Unsere Geschichte 🎉“, darunter „Die angefangene Zeile fehlt hier noch. „Weiterschreiben ▶“ bringt dich zu ihr zurück.“ und nur der Satz „It is a sunny day.“
+12. Auf **„Weiterschreiben ▶“** tippen.
+    Danach: „The dog is“ steht noch im Feld.
+13. Die Seite neu laden und **Schreiben** wieder öffnen.
     Danach: „Eure Geschichte hat schon 1 Teil.“ und „Weiterschreiben ▶“. **Nicht offensichtlich:** Die Geschichte bleibt nur auf diesem Gerät; sie wird nie vorgelesen (für Getipptes gibt es keine Tondatei).
-12. Auf **„Neue Geschichte“** und dann **„Ja, Geschichte löschen“** tippen.
+14. Auf **„Neue Geschichte“** und dann **„Ja, Geschichte löschen“** tippen.
     Danach: Der Hinweis auf die alte Geschichte ist weg, der Knopf heißt wieder „Los ▶“.
 
 ## MT-56: Zeitformen selbst sagen

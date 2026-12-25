@@ -213,10 +213,17 @@ export function SchreibRunde({
 
   if (phase !== 'schreiben') {
     const ende = phase === 'ende';
+    const zumSchreiben = stand.eintraege.length > 0 ? 'Weiterschreiben ▶' : 'Los ▶';
     return (
       <div ref={wurzel} style={{ display: 'flex', flexDirection: 'column', gap: 18, color: FARBE.text }}>
         {kopf}
         {ende ? <h2 ref={endeUeberschrift} tabIndex={-1} style={{ margin: 0, fontSize: 34, outline: 'none' }}>Unsere Geschichte 🎉</h2> : <LevelWahl namen={levelNamen} nr={levelNr} onLevel={onLevel} />}
+        {/* A line typed but not taken in with „Fertig ✓“ is no part of the story: say so where it is missing. */}
+        {ende && text.trim() !== '' && (
+          <p style={{ margin: 0, fontSize: 20, fontWeight: 700 }}>
+            Die angefangene Zeile fehlt hier noch. „{zumSchreiben}“ bringt dich zu ihr zurück.
+          </p>
+        )}
         {!ende && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <span style={{ fontSize: 18, fontWeight: 700 }}>Wer kommt in der Geschichte vor?</span>
@@ -258,7 +265,7 @@ export function SchreibRunde({
         {hinweis}
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <button ref={losKnopf} type="button" style={hauptknopf} onClick={() => schrittZu('schreiben')}>
-            {stand.eintraege.length > 0 ? 'Weiterschreiben ▶' : 'Los ▶'}
+            {zumSchreiben}
           </button>
           {stand.eintraege.length > 0 && neuKnopf}
         </div>
