@@ -58,6 +58,41 @@ describe('scannerStarten', () => {
     expect(video.srcObject).toBeNull();
   });
 
+  /** A camera of two tracks and a video whose play() never settles (WebKit, once the video is out of the page). */
+  const haengend = () => {
+    const stop = vi.fn();
+    const spuren = { getTracks: () => [{ stop }, { stop }] };
+    const video = { srcObject: null as unknown, muted: false, setAttribute: () => undefined, play: vi.fn(() => new Promise<void>(() => undefined)) };
+    return { stop, spuren, video, el: video as unknown as HTMLVideoElement };
+  };
+
+  it('regression: left before the camera was there, it goes off although play() would never settle', async () => {
+    const { stop, spuren, video, el } = haengend();
+    let da: (s: unknown) => void = () => undefined;
+    vi.stubGlobal('navigator', { mediaDevices: { getUserMedia: () => new Promise((r) => (da = r)) } });
+    const weg = new AbortController();
+    const lauf = scannerStarten(el, () => undefined, weg.signal);
+    lauf.catch(() => undefined);
+    weg.abort();
+    da(spuren);
+    await vi.waitFor(() => expect(stop).toHaveBeenCalledTimes(2));
+    await expect(lauf).rejects.toThrow('left');
+    expect(video.play).not.toHaveBeenCalled();
+    expect(video.srcObject).toBeNull();
+  });
+
+  it('regression: left while play() is pending, the camera goes off at once', async () => {
+    const { stop, spuren, video, el } = haengend();
+    vi.stubGlobal('navigator', { mediaDevices: { getUserMedia: () => Promise.resolve(spuren) } });
+    const weg = new AbortController();
+    void scannerStarten(el, () => undefined, weg.signal);
+    await vi.waitFor(() => expect(video.play).toHaveBeenCalled());
+    expect(stop).not.toHaveBeenCalled();
+    weg.abort();
+    expect(stop).toHaveBeenCalledTimes(2);
+    expect(video.srcObject).toBeNull();
+  });
+
   it('regression: an exception in one tick does not stop the scanning', async () => {
     vi.useFakeTimers();
     vi.stubGlobal('navigator', {

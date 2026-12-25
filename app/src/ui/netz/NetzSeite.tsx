@@ -108,27 +108,19 @@ function KameraScan({
     rueckrufe.current = { onText, onBereit, onFehler };
   });
   useEffect(() => {
-    let scanner: { stop(): void } | undefined;
-    let aus = false;
+    const weg = new AbortController();
     const el = video.current;
     if (!el) return;
-    scannerStarten(el, (text) => rueckrufe.current.onText(text)).then(
-      (s) => {
-        if (aus) s.stop();
-        else {
-          scanner = s;
-          rueckrufe.current.onBereit?.();
-        }
+    scannerStarten(el, (text) => rueckrufe.current.onText(text), weg.signal).then(
+      () => {
+        if (!weg.signal.aborted) rueckrufe.current.onBereit?.();
       },
       // A refusal after the page was left must not act (it would still open a lesson).
       (e: unknown) => {
-        if (!aus) rueckrufe.current.onFehler(kameraFehler(e));
+        if (!weg.signal.aborted) rueckrufe.current.onFehler(kameraFehler(e));
       },
     );
-    return () => {
-      aus = true;
-      scanner?.stop();
-    };
+    return () => weg.abort();
   }, []);
   return <video ref={video} muted playsInline aria-label="Kamerabild" style={{ width: '100%', maxWidth: breite, borderRadius: 8, background: '#000' }} />;
 }

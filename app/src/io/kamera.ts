@@ -41,26 +41,41 @@ export async function kameraFreigabe(): Promise<Scanner> {
   };
 }
 
-export async function scannerStarten(video: HTMLVideoElement, onCode: (text: string) => void): Promise<Scanner> {
+/**
+ * The camera picture in `video`; every code it sees goes to `onCode` until stopped. `weg` = the camera view was left:
+ * the camera goes off at once, also while it is still starting — in WebKit play() may never settle once the video is
+ * out of the page, so nothing may wait for it.
+ */
+export async function scannerStarten(video: HTMLVideoElement, onCode: (text: string) => void, weg?: AbortSignal): Promise<Scanner> {
   if (!navigator.mediaDevices?.getUserMedia) throw new DOMException('no mediaDevices', 'NotFoundError');
   const stream = await navigator.mediaDevices.getUserMedia({
     video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
     audio: false,
   });
+  let gestoppt = false;
+  let takt = 0;
+  const stop = () => {
+    gestoppt = true;
+    clearTimeout(takt);
+    for (const spur of stream.getTracks()) spur.stop();
+    if (video.srcObject === stream) video.srcObject = null;
+  };
+  if (weg?.aborted) {
+    stop();
+    throw new DOMException('left while the camera was starting', 'AbortError');
+  }
+  weg?.addEventListener('abort', stop, { once: true });
   video.srcObject = stream;
   video.muted = true;
   video.setAttribute('playsinline', 'true');
   try {
     await video.play();
   } catch (fehler) {
-    for (const spur of stream.getTracks()) spur.stop(); // else the camera stays lit and held
-    video.srcObject = null;
+    stop(); // else the camera stays lit and held
     throw fehler;
   }
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  let gestoppt = false;
-  let takt = 0;
   const schauen = () => {
     if (gestoppt) return;
     try {
@@ -80,12 +95,5 @@ export async function scannerStarten(video: HTMLVideoElement, onCode: (text: str
     }
   };
   schauen();
-  return {
-    stop() {
-      gestoppt = true;
-      window.clearTimeout(takt);
-      for (const spur of stream.getTracks()) spur.stop();
-      video.srcObject = null;
-    },
-  };
+  return { stop };
 }
