@@ -48,7 +48,7 @@ Level kinds (`art`, default "lesen"):
 import re
 from collections import Counter
 
-from src.logic.decode import contains_phrase, english, is_text as _text, parse_decoded
+from src.logic.decode import WORD_FIELDS, contains_phrase, english, is_text as _text, parse_decoded, unknown_fields
 
 ID_ZEICHEN = set("abcdefghijklmnopqrstuvwxyz0123456789-")
 ARTEN = ("lesen", "rechnen", "vokabeln", "verben", "erklaeren", "zeitformen", "wortliste", "satzliste", "dialog",
@@ -69,6 +69,36 @@ SICHTBAR = ("alle", "past", "present", "future", "wechselnd")
 VERDECKEN = ("en", "de")
 SCHREIB_HILFEN = ("anfaenge", "woerter", "keine")  # sentence starters + words, words only, none
 SCHREIB_ARTEN = ("beschreibung", "rede")  # a description, or a character says something
+# Every field that is read, per object; any other one is a typing error. A level may carry a setting of another
+# kind (it is not read), so its fields are those of all kinds together.
+MENU_FELDER = ("titel", "bereiche")
+BEREICH_FELDER = ("id", "name", "uebungen")
+STUFE_FELDER = ("name", "art", "anzahl", "mischen",
+                "quelle", "geschichte", "verdecken",  # lesen (verdecken: satzliste and dialog too)
+                "rechenart", "a", "b", "reihen", "schritt", "min", "max", "uebergang", "auswahl",  # rechnen
+                "sets", "richtung",  # vokabeln (sets: schreiben and dreistufen, richtung: wortliste)
+                "datei", "liste",  # every kind with a file in data/app/
+                "erste", "modus",  # verben (modus: preise too)
+                "saetze", "hilfen", "verboten",  # erklaeren (saetze: zeitformen, hilfen: schreiben)
+                "sichtbar", "deutsch",  # zeitformen
+                "gespraech",  # gespraech
+                "von", "bis", "muenzen")  # preise (and schritt)
+UEBUNG_FELDER = ("id", "level", *STUFE_FELDER)
+SET_FELDER = ("id", "source", "label", "color", "items")
+EINTRAG_FELDER = {"verben": ("de", "formen", "sprechen"), "erklaeren": ("wort", "de", "bild", "saetze", "hilfen"),
+                  "zeitformen": ("past", "present", "future", "bild"), "wortliste": ("en", "de", "bild"),
+                  "satzliste": ("text", "bild"), "dialog": ("frage", "antwort", "bild")}
+HILFE_FELDER = ("en", "de")
+GESCHICHTE_FELDER = ("titel", "start", "szenen")
+SZENE_FELDER = ("id", "zeilen", "wahl", "weiter")
+ZEILE_FELDER = ("text", "bild")
+WAHL_FELDER = ("frage", "optionen")
+WAHL_OPTION_FELDER = ("text", "ziel")  # a story's option shows no picture
+GESPRAECH_FELDER = ("titel", "rollen", "start", "schritte")
+SCHRITT_FELDER = ("id", "rolle", "optionen")
+SCHRITT_OPTION_FELDER = ("text", "ziel", "bild")
+SCHREIBEN_FELDER = ("figuren", "anfaenge")
+FIGUR_FELDER = ("name", "bild")
 MAX_FIGUREN = 12
 ROLLEN = ("A", "B")
 MAX_NAME = 20
@@ -513,6 +543,8 @@ def _validate_inhalt(art: str, wo_liste: str, eintraege: list) -> list[str]:
                               f"- remove one or give it its own picture")
             gesehen_wort.setdefault(wort, i)
             gesehen_paar.setdefault(paar, i)
+        if isinstance(e, dict):
+            errors += unknown_fields(e, EINTRAG_FELDER[art], wo)
         if not isinstance(e, dict):
             errors.append(f"{wo}: not an object")
         elif art == "verben":
@@ -552,10 +584,10 @@ def _validate_erklaerkarte(e: dict, wo: str) -> list[str]:
         return [f"{wo}: needs 1–{MAX_HILFEN} 'hilfen' with 'en' and 'de'"]
     if any(h["en"].strip().lower() == e["wort"].strip().lower() for h in hilfen):
         return [f"{wo}: a helper word is the word itself ('{e['wort']}')"]
+    errors = [f for j, h in enumerate(hilfen, 1) for f in unknown_fields(h, HILFE_FELDER, f"{wo}, helper word {j}")]
     saetze = e.get("saetze", [])
     if not isinstance(saetze, list) or len(saetze) > MAX_SAETZE:
-        return [f"{wo}: 'saetze' lists up to {MAX_SAETZE} decoded sentences"]
-    errors = []
+        return errors + [f"{wo}: 'saetze' lists up to {MAX_SAETZE} decoded sentences"]
     for j, satz in enumerate(saetze, 1):
         fehler = _dekodiert(satz, f"{wo}, sentence {j}")
         if not fehler and contains_phrase(english(parse_decoded(satz)), e["wort"]):
@@ -570,7 +602,7 @@ def _validate_geschichte(story, wo: str) -> list[str]:
     a circle (a story always ends)."""
     if not isinstance(story, dict):
         return [f"{wo}: not an object"]
-    errors = _dekodiert(story.get("titel"), f"{wo}, title")
+    errors = unknown_fields(story, GESCHICHTE_FELDER, wo) + _dekodiert(story.get("titel"), f"{wo}, title")
     szenen = story.get("szenen")
     if not isinstance(szenen, list) or not szenen:
         return errors + [f"{wo}: needs a list 'szenen'"]
@@ -585,6 +617,7 @@ def _validate_geschichte(story, wo: str) -> list[str]:
             continue
         ids[sid] = szene
         swo = f"{wo}, scene '{sid}'"
+        errors += unknown_fields(szene, SZENE_FELDER, swo)
         zeilen = szene.get("zeilen")
         if not isinstance(zeilen, list) or not zeilen:
             errors.append(f"{swo}: needs 'zeilen'")
@@ -593,6 +626,7 @@ def _validate_geschichte(story, wo: str) -> list[str]:
                 if not isinstance(zeile, dict):
                     errors.append(f"{swo}, line {j}: not an object")
                     continue
+                errors += unknown_fields(zeile, ZEILE_FELDER, f"{swo}, line {j}")
                 errors += _dekodiert(zeile.get("text"), f"{swo}, line {j}")
                 if "bild" in zeile and not _text(zeile["bild"]):
                     errors.append(f"{swo}, line {j}: 'bild' is one picture (emoji)")
@@ -604,11 +638,13 @@ def _validate_geschichte(story, wo: str) -> list[str]:
             if not isinstance(optionen, list) or not 2 <= len(optionen) <= MAX_OPTIONEN:
                 errors.append(f"{swo}: 'wahl' needs 'frage' and 2–{MAX_OPTIONEN} 'optionen'")
                 continue
+            errors += unknown_fields(wahl, WAHL_FELDER, f"{swo}, 'wahl'")
             errors += _dekodiert(wahl.get("frage"), f"{swo}, question")
             for k, option in enumerate(optionen, 1):
                 if not isinstance(option, dict) or not _text(option.get("ziel")):
                     errors.append(f"{swo}, option {k}: needs 'text' and 'ziel'")
                     continue
+                errors += unknown_fields(option, WAHL_OPTION_FELDER, f"{swo}, option {k}")
                 errors += _dekodiert(option.get("text"), f"{swo}, option {k}")
         if "weiter" in szene and not _text(szene["weiter"]):
             errors.append(f"{swo}: 'weiter' names a scene")
@@ -669,7 +705,7 @@ def _validate_gespraech(g, wo: str, bilder: dict | None = None) -> list[str]:
     reached, no way runs in a circle and every way ends (an option without `ziel`)."""
     if not isinstance(g, dict):
         return [f"{wo}: not an object"]
-    errors = _dekodiert(g.get("titel"), f"{wo}, title")
+    errors = unknown_fields(g, GESPRAECH_FELDER, wo) + _dekodiert(g.get("titel"), f"{wo}, title")
     rollen = g.get("rollen")
     if not isinstance(rollen, dict) or set(rollen) != set(ROLLEN) or not all(_text(v) for v in rollen.values()):
         errors.append(f"{wo}: 'rollen' gives A and B a picture")
@@ -687,6 +723,7 @@ def _validate_gespraech(g, wo: str, bilder: dict | None = None) -> list[str]:
             continue
         ids[sid] = schritt
         swo = f"{wo}, step '{sid}'"
+        errors += unknown_fields(schritt, SCHRITT_FELDER, swo)
         if schritt.get("rolle") not in ROLLEN:
             errors.append(f"{swo}: 'rolle' is A or B")
         optionen = schritt.get("optionen")
@@ -694,6 +731,8 @@ def _validate_gespraech(g, wo: str, bilder: dict | None = None) -> list[str]:
             errors.append(f"{swo}: needs 2–{MAX_OPTIONEN} 'optionen'")
             continue
         for k, o in enumerate(optionen, 1):
+            if isinstance(o, dict):
+                errors += unknown_fields(o, SCHRITT_OPTION_FELDER, f"{swo}, option {k}")
             if not isinstance(o, dict) or ("ziel" in o and not _text(o["ziel"])):
                 errors.append(f"{swo}, option {k}: needs 'text' and maybe 'ziel'")
                 continue
@@ -923,7 +962,7 @@ def _validate_schreiben(stufe: dict, wo: str, vocab: dict, inhalte: dict) -> lis
     if not isinstance(inhalt, dict):
         return [f"{wo}: no file data/app/{stufe.get('datei')}.json"]
     datei = f"data/app/{stufe['datei']}.json"
-    errors = []
+    errors = unknown_fields(inhalt, SCHREIBEN_FELDER, datei)
     if stufe.get("hilfen", "anfaenge") not in SCHREIB_HILFEN:
         errors.append(f"{wo}: 'hilfen' is one of {', '.join(SCHREIB_HILFEN)}")
     figuren = inhalt.get("figuren")
@@ -931,13 +970,17 @@ def _validate_schreiben(stufe: dict, wo: str, vocab: dict, inhalte: dict) -> lis
             isinstance(f, dict) and _text(f.get("name")) and len(f["name"]) <= MAX_NAME and _text(f.get("bild"))
             for f in figuren):
         errors.append(f"{datei}: 'figuren' lists 1–{MAX_FIGUREN} characters with 'name' (≤ {MAX_NAME}) and 'bild'")
-    elif len({f["name"].lower() for f in figuren}) != len(figuren):
-        errors.append(f"{datei}: a character's name is used twice")
+    else:
+        for i, f in enumerate(figuren, 1):
+            errors += unknown_fields(f, FIGUR_FELDER, f"{datei} 'figuren', entry {i}")
+        if len({f["name"].lower() for f in figuren}) != len(figuren):
+            errors.append(f"{datei}: a character's name is used twice")
     anfaenge = inhalt.get("anfaenge")
     if not isinstance(anfaenge, dict) or not all(isinstance(anfaenge.get(a), list) and anfaenge[a]
                                                  for a in SCHREIB_ARTEN):
         errors.append(f"{datei}: 'anfaenge' has the lists {' and '.join(SCHREIB_ARTEN)}")
     else:
+        errors += unknown_fields(anfaenge, SCHREIB_ARTEN, f"{datei} 'anfaenge'")
         for a in SCHREIB_ARTEN:
             for i, text in enumerate(anfaenge[a], 1):
                 errors += _dekodiert(text, f"{datei} '{a}', entry {i}")
@@ -1083,10 +1126,13 @@ def _validate_uebung(uebung: dict, docs_by_id: dict[str, dict], vocab: dict[str,
         return errors
     if not _text(uebung.get("name")) and not (len(liste) == 1 and liste[0].get("art", "lesen") == "lesen"):
         return [f"app exercise '{name}': needs 'name'"]
+    errors += unknown_fields(uebung, UEBUNG_FELDER, f"app exercise '{name}'")
     if "name" in uebung and not _text(uebung["name"]):  # optional for one reading level, but never blank
         return [f"app exercise '{name}': 'name' is a non-empty text"]
     for nr, stufe in enumerate(liste, 1):
         wo = f"app exercise '{name}'" + (f", level {nr}" if len(liste) > 1 else "")
+        # The exercise's own fields are the defaults of every level and are checked once, above.
+        errors += unknown_fields({k: v for k, v in stufe.items() if k not in uebung}, STUFE_FELDER, wo)
         # Stories and conversations are named by their title.
         if len(liste) > 1 and stufe.get("art", "lesen") not in ("lesen", "gespraech") and not _text(stufe.get("name")):
             errors.append(f"{wo}: needs 'name'")
@@ -1105,10 +1151,14 @@ def _validate_vocab(vocab: dict[str, dict]) -> list[str]:
     errors = []
     for set_id, vocab_set in vocab.items():
         wo = f"vocabulary set '{set_id}'"
+        errors += unknown_fields(vocab_set, SET_FELDER, wo)
         items = vocab_set.get("items")
         if not isinstance(items, list) or not items:
             errors.append(f"{wo}: needs a list 'items'")
             continue
+        for nr, item in enumerate(items, 1):
+            if isinstance(item, dict):
+                errors += unknown_fields(item, WORD_FIELDS, f"{wo}, entry {nr}")
         errors += [f"{wo}, entry {nr}: needs 'emoji', 'en' and 'de'" for nr, item in enumerate(items, 1)
                    if not (isinstance(item, dict) and all(_text(item.get(k)) for k in ("emoji", "en", "de")))]
         errors += [f"{wo}, entry {nr}: 'en' needs a letter" for nr, item in enumerate(items, 1)
@@ -1118,7 +1168,7 @@ def _validate_vocab(vocab: dict[str, dict]) -> list[str]:
 
 def validate_menu(menu: dict, docs_by_id: dict[str, dict], vocab: dict[str, dict] | None = None,
                   inhalte: dict[str, dict] | None = None, geschichten: dict[str, dict] | None = None) -> list[str]:
-    errors = _validate_vocab(vocab or {})
+    errors = _validate_vocab(vocab or {}) + unknown_fields(menu, MENU_FELDER, "app")
     if not _text(menu.get("titel")):
         errors.append("app: missing 'titel'")
     ids = set()
@@ -1126,6 +1176,7 @@ def validate_menu(menu: dict, docs_by_id: dict[str, dict], vocab: dict[str, dict
     if not bereiche:
         errors.append("app: needs at least one 'bereiche' entry")
     for bereich in bereiche:
+        errors += unknown_fields(bereich, BEREICH_FELDER, f"app area '{bereich.get('id')}'")
         uebungen = bereich.get("uebungen") or []
         if not _text(bereich.get("name")) or not uebungen:
             errors.append(f"app area '{bereich.get('id')}': needs 'name' and 'uebungen'")

@@ -1892,3 +1892,38 @@ def test_a_tabu_or_word_list_word_without_a_letter_is_reported(en):
     liste = {"woerter": [{"en": en, "de": "Katze", "bild": "🐱"}]}
     menu = menu_mit(eintrag("wortliste", datei="probe", liste="woerter"))
     assert validate_menu(menu, DOCS, VOCAB, {"probe": liste}) == ["data/app/probe.json 'woerter', entry 1: 'en' needs a letter"]
+
+
+def test_a_mistyped_level_setting_is_reported():
+    """„verdeckt“ for „verdecken“ was ignored: the answer to be said stood open on the card."""
+    menu = menu_mit({"id": "x", "name": "X", "level": [{"name": "A", "quelle": "feelings", "verdeckt": "en"}]})
+    fehler = validate_menu(menu, DOCS, VOCAB)
+    assert len(fehler) == 1 and fehler[0].startswith("app exercise 'x': unknown field 'verdeckt' (allowed: ")
+    # an exercise's own setting is the default of all its levels: told once
+    fehler = validate_menu(menu_mit(rechnen("plus", anzal=5, level=[{"name": "A"}, {"name": "B"}])), DOCS, VOCAB)
+    assert len(fehler) == 1 and fehler[0].startswith("app exercise 'e': unknown field 'anzal' (allowed: ")
+
+
+def _objekte(node, pfad=()):
+    """Every object in the data with its path."""
+    if isinstance(node, dict):
+        yield pfad, node
+    for key, wert in node.items() if isinstance(node, dict) else enumerate(node) if isinstance(node, list) else ():
+        yield from _objekte(wert, (*pfad, key))
+
+
+def test_no_object_of_the_app_data_takes_an_unknown_field():
+    """Every kind of object, by its path without the list positions: one mistyped field is reported."""
+    alles = copy.deepcopy({"menu": MENU, "vocab": VOCAB, "inhalte": INHALTE, "geschichten": GESCHICHTEN})
+    # Not objects with fields: files by name, words by their picture, and lists by a name of their own.
+    frei = {("vocab",), ("geschichten",), ("inhalte",), ("inhalte", "bilder"),
+            *(("inhalte", datei) for datei in ("level", "gefuehle", "verben", "erklaeren", "zeitformen"))}
+    felder: dict[tuple, str] = {}
+    for pfad, objekt in list(_objekte(alles)):
+        art = tuple("*" if isinstance(p, int) else p for p in pfad)
+        if pfad and pfad not in frei and art not in felder and pfad[-1] != "rollen":  # `rollen` is checked as a whole
+            felder[art] = f"tippfehler{len(felder)}"
+            objekt[felder[art]] = "x"
+    assert len(felder) > 60
+    fehler = "\n".join(validate_menu(alles["menu"], DOCS, alles["vocab"], alles["inhalte"], alles["geschichten"]))
+    assert not [art for art, feld in felder.items() if f"unknown field '{feld}'" not in fehler]

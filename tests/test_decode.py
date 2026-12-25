@@ -27,6 +27,13 @@ def test_incomplete_token_raises(bad):
         parse_decoded(bad)
 
 
+@pytest.mark.parametrize("bad", ["sunny=sonnigerday.=Tag.", "a==b", "a=b="])
+def test_a_token_with_two_equals_signs_raises(bad):
+    """A missing space: the card and the speech text lost the second English word („It is a sunny“)."""
+    with pytest.raises(ValueError, match="more than one '='"):
+        parse_decoded(f"It=Es is=ist a=ein {bad}")
+
+
 def test_empty_text_gives_no_tokens():
     assert parse_decoded("") == []
 
