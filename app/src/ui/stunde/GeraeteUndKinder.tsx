@@ -2,6 +2,7 @@ import { Ansage } from '../Ansage';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { abgewaehltBereinigt, aufgabeName, aufgabeVon, kinderAn, ohneGeraet, type Kind, type Stand } from '../../logic/stunde/stunde';
 import { AUSWAHL, FARBE, ZIEL, hauptknopf, klein } from '../uebungen/stil';
+import { NamenListe } from './NamenListe';
 import { useStunde } from './stunde';
 import { hoerbar } from '../../logic/meldungen/wiederholung';
 import { ohneTastenwiederholung, useSchrittSperre } from '../uebungen/entprellen';
@@ -256,7 +257,7 @@ export function AmGeraet() {
   return (
     <section aria-label="Kinder an diesem Gerät" style={{ display: 'flex', flexDirection: 'column', gap: 8, border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 14 }}>
       <h2 style={{ margin: 0, fontSize: 24 }}>Kinder an diesem Gerät</h2>
-      <p style={{ margin: 0, fontSize: 22 }}>{hier.length > 0 ? hier.map((k) => k.name).join(', ') : 'Noch niemand.'}</p>
+      <p style={{ margin: 0, fontSize: 22 }}>{hier.length > 0 ? <NamenListe namen={hier.map((k) => k.name)} /> : 'Noch niemand.'}</p>
       <p style={{ margin: 0, color: FARBE.leise }}>Wer hier sitzt, legt das Lehrergerät fest. „Namen ändern“ in einer Übung schickt Änderungen dorthin.</p>
       <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
         {meldung ? hoerbar(meldung, meldungNr) : null}

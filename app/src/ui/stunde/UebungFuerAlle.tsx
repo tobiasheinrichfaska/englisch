@@ -4,6 +4,7 @@ import { ichTue } from '../../logic/stunde/anzeige';
 import { ausgewaehlt, reiheFuer, type Modus } from '../../logic/stunde/stunde';
 import type { AppDaten } from '../../logic/uebungen/typen';
 import { AUSWAHL, FARBE, hauptknopf, ZIEL } from '../uebungen/stil';
+import { NamenListe } from './NamenListe';
 import { useStunde } from './stunde';
 import { useSchrittSperre } from '../uebungen/entprellen';
 
@@ -111,11 +112,11 @@ export function UebungFuerAlle({ daten, kinder, onGestartet }: { daten: AppDaten
         </p>
       ) : modus === 'reihum' ? (
         <p data-testid="reihe" style={{ margin: 0, fontSize: 17 }}>
-          Reihenfolge: {namen.join(' → ')}
+          Reihenfolge: <NamenListe namen={namen} trenner=" → " />
         </p>
       ) : (
         <p data-testid="reihe" style={{ margin: 0, fontSize: 17 }}>
-          Kinder: {namen.join(', ')} – wer in einer Runde schon dran war, wartet, bis alle einmal dran waren.
+          Kinder: <NamenListe namen={namen} /> – wer in einer Runde schon dran war, wartet, bis alle einmal dran waren.
         </p>
       )}
       <button
