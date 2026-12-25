@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-25, after round 94)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-25, after round 95)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -6,7 +6,7 @@ did, how they are run, and what is open. It is a snapshot, not a rule; delete it
 ## Handover to a new chat (Claude Code Web) (paused and taken up again 2026-12-25)
 
 The stop condition was reached (rounds 91 and 92 clean) and the work paused; the maintainer asked for it to go on the
-same day, so a third cycle runs from round 93. The counter is **0** after round 94. A new chat starts nothing on its
+same day, so a third cycle runs from round 93. The counter is **0** after round 95. A new chat starts nothing on its
 own. A new Claude Code Web chat has a fresh clone: `.tmp/` and the old scratchpad are
 gone, so everything needed is in this file and `CLAUDE.md`.
 
@@ -266,12 +266,18 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     847 Chromium checks). One finding in Daten: #297 „Five minus five is“ said „fiv“ again (its entries in
     `IN_TEILEN` went with #278, the sum came back with #281); two more sums said „fave“, „Ten plus fifty is“ held
     0.74 s of silence. A test now lists the closed sums for good.
-  - Round 94 (base `3b31b9d`): Ton/Shell was clean; four findings, fixed in one PR. „Dazu“ on the teacher's device
+  - Round 94 (base `ffd2378`): Ton/Shell was clean; four findings, fixed in one PR. „Dazu“ on the teacher's device
     sits in a group named after its iPad; „… ist schon dabei.“, „Mehr als 30 …“ and „Wer sagt das? …“ go once their
     cause is gone; „Sixty minus thirty is“ said „thirteen“ and „Thirty plus sixty is“ „sixteen“ (respoken); the
     release status in `CLAUDE.md` no longer goes stale. Speech sweep over all 5,458 clips: no other wrong number.
     **For a new take of „… thirty is“:** Piper says „thirteen“ in about 9 of 12 takes — make several, choose with a
     phoneme recogniser (wav2vec2 `lv-60-espeak-cv-ft`) and Vosk, not by the length gates.
+  - Round 95 (base `2893ac4`, content of #298): Übungen/UI was clean; findings in the other four areas, fixed in one
+    PR. The wake lock is asked for again with the next tap (Safari refuses it without a tap in the last 5 s: joined,
+    rejoined and reloaded devices went dark), the docs name iPadOS 18.4 for the installed app; removing a child without
+    a device, or ending one of two finished tasks, with the keyboard no longer moves the focus to a button that starts a
+    task; the build refuses unknown (mistyped) fields and a second „=“ in a word pair; „Dies Keks“ → „Dieser Keks“; MT-39,
+    MT-80/MT-64, MT-VG and MT-28 left or assumed a state in which the next case misled the tester.
   - No finding: round 59 all five areas; round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
@@ -281,7 +287,7 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
   (counter 1), rounds 73 and 74 had findings (#263 to #265), rounds 75 and 76 were clean (counter 2). Second
   cycle: rounds 77 to 83 had findings (#269 to #282), round 84 was clean (counter 1), rounds 85 to 90 had findings
   (#283 to #294), rounds 91 and 92 were clean (counter 2, the goal of two consecutive clean whole-project rounds).
-  Third cycle: rounds 93 and 94 had findings; the counter is **0** after round 94.
+  Third cycle: rounds 93 to 95 had findings; the counter is **0** after round 95.
 
 ## Known and left (judgement calls, do not report again)
 
@@ -371,6 +377,14 @@ into the card padding, and a 72 px price is 1 px past the edge; in round 52 not 
   the next card; a name added on the „Geschafft!“ page leaves „Alle sind drangekommen.“; a refusal stays while typing
   until the next try (names, writing). Clips to listen to: „Ten plus seventy is“, „Eighty minus ten is“, „Thirteen
   minus five is“, „big“ in „Big, please!“, „And your weekend?“.
+
+- Not counted in round 95, noted for a decision: `tonFreischaltenBeimErstenTipp` may be spent by a `pointerdown` that
+  is no tap (MT-59 step 3a tests it); „Los! – Übung öffnen“ does not name the exercise; the card text appears silently on
+  the listening iPads after „Vorgelesen ✓“; the three choices of Geschichten level 8 show their German without a tap; a
+  full story (80 parts) still offers „Weiterschreiben ▶“; „👥 Alle sprechen den Satz …“ stays when another answer is
+  played; two error texts say „QR aufnehmen“ for „Per QR aufnehmen“; a half-typed name in „Dazu“ is added by the next
+  Enter after a removal; a correctly spelled setting of another level kind is accepted (pinned on purpose), a word list
+  named twice, a Tabu helper word given twice and `anzahl` on a level that is not shuffled too.
 
 ## Practical notes
 
