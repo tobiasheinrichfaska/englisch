@@ -103,7 +103,7 @@
 
 ## MT-55: Geschichten schreiben
 
-**Voraussetzungen:** Mia und Tom sind gespeichert. Die Übung **Schreiben** (Bereich Lesen) ist offen. In Schreiben gibt es noch keine Geschichte (sonst „Neue Geschichte“ › „Ja, Geschichte löschen“); MT-49 aus `07_app.md` lässt eine gespeicherte Geschichte zurück.
+**Voraussetzungen:** Mia und Tom sind gespeichert. Die Übung **Schreiben** (Bereich Lesen) ist offen. In Schreiben gibt es noch keine Geschichte (sonst „Neue Geschichte“ › „Ja, Geschichte löschen“); MT-72 aus `08_netz.md` kann eine zurücklassen.
 
 **Schritte:**
 1. Die Seite ansehen.

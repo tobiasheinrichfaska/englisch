@@ -1,6 +1,14 @@
 import type { RundenLevel } from '../uebungen/typen';
 import type { Kind, LaufendeUebung, Stand } from './stunde';
-import { geraetVon, istGastgeber, kannSchnappen, kinderDerAufgabe, leserBei, schnappenDarf } from './stunde';
+import { ausgewaehlt, geraetVon, istGastgeber, kannSchnappen, kinderAn, kinderDerAufgabe, leserBei, schnappenDarf } from './stunde';
+
+/** Why no task can be given with nobody ticked: what the teacher has to do first, by who sits where. */
+export function ohneKinderHinweis(stand: Stand): string {
+  // Without a child at an iPad there is no tick box (regression: „Alle iPads mit Kindern machen schon eine Aufgabe.“).
+  if (!stand.geraete.slice(1).some((g) => kinderAn(stand, g.id).length > 0)) return 'Erst oben ein Kind an ein iPad setzen.';
+  if (ausgewaehlt(stand, new Set()).length === 0) return 'Alle iPads mit Kindern machen schon eine Aufgabe.';
+  return 'Erst oben ein Kind an einem iPad ankreuzen.';
+}
 
 /** What a click on a clip reports: undefined = it played, else the hint under the card. */
 export function meldungZu(ergebnis: 'mp3' | 'fehlt' | 'fehler', text: string): string | undefined {
