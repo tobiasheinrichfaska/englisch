@@ -1321,6 +1321,17 @@ async function uebungen(engine, pruefe) {
     await page.waitForTimeout(450); // ✕ and the round's steps refuse a tap within 350 ms of a page change (double tap)
     await page.getByRole('button', { name: `${name} entfernen` }).click();
   }
+  // The last name takes the story along: asked first, „Nein“ keeps both (regression R103-U1: gone without a word).
+  await fokusGenau('Namen: die Frage nach der Geschichte beginnt auf „Nein“', 'BUTTON|Nein');
+  await page.getByRole('button', { name: 'Nein', exact: true }).click();
+  await fokusGenau('Namen: nach „Nein“ liegt der Fokus wieder auf „Moritz entfernen“', 'BUTTON|Moritz entfernen');
+  pruefe('Namen: das ✕ am letzten Namen löscht die Geschichte nicht ohne Frage',
+    (await page.evaluate(() => localStorage.getItem('englisch-geschichte') ?? '')).includes('Old line') && (await page.locator('ol > li').count()) === 1);
+  await page.waitForTimeout(450);
+  await page.getByRole('button', { name: 'Moritz entfernen' }).click();
+  await page.waitForTimeout(450);
+  await page.getByRole('button', { name: 'Ja, Geschichte löschen' }).click();
+  await fokusGenau('Namen: nach „Ja, Geschichte löschen“ liegt der Fokus auf dem Feld „Name“', 'INPUT|Name');
   await page.getByLabel('Name').fill('Zoe');
   await page.getByRole('button', { name: 'Dazu' }).click();
   await page.getByRole('button', { name: /Los geht's/ }).click();
@@ -2239,6 +2250,8 @@ async function zweiTabs(engine, pruefe) {
   await b.getByRole('button', { name: 'Namen ändern' }).click();
   await b.getByRole('button', { name: 'Mia entfernen' }).click();
   await b.getByRole('button', { name: 'Tom entfernen' }).click();
+  await b.waitForTimeout(450); // „Ja“ refuses a tap within 350 ms of the ✕ (double tap)
+  await b.getByRole('button', { name: 'Ja, Geschichte löschen' }).click();
   await dazu(b, 'Lea');
   await a.bringToFront();
   // A shows „Wer macht mit?“ again: the last name went for a moment.
@@ -4000,6 +4013,39 @@ async function losOhneNamenImVerbund(engine, pruefe) {
     pruefe('iPad in der Stunde ohne Namen: ein getippter Name und ein Tipp auf „Los geht\'s“ starten die Runde',
       gestartet && (await ipad.getByText('Wer macht mit?').count()) === 0
       && (await gastgeber.getByLabel('Name von Ida', { exact: true }).waitFor({ timeout: 5000 }).then(() => true, () => false)));
+    // The teacher takes Ida off the iPad and seats her again: her story waited. For Ben, or after the lesson, it is gone
+    // (regression R103-U1: it was wiped the moment she was seated elsewhere).
+    const wer = (texte) => ipad.waitForFunction((t) => (localStorage.getItem('englisch-namen') ?? '') === t, texte, { timeout: 5000 });
+    const geschichte = () => ipad.evaluate(() => localStorage.getItem('englisch-geschichte') ?? '');
+    await ipad.waitForTimeout(450); // „Zurück“ refuses a tap within 350 ms of „Los geht's“
+    await ipad.getByRole('button', { name: /Zurück/ }).last().click();
+    await ipad.getByRole('button', { name: 'Schreiben · Lesen', exact: true }).click();
+    await ipad.waitForTimeout(600);
+    await ipad.getByRole('button', { name: 'Los ▶' }).click();
+    await ipad.getByRole('textbox', { name: 'Auf Englisch weitererzählen:' }).fill('Line by Ida.');
+    await ipad.getByRole('button', { name: /^Fertig ✓/ }).click();
+    const platz = gastgeber.getByLabel('Gerät von Ida', { exact: true });
+    const umsetzen = async (ziel, namen) => {
+      await platz.selectOption(ziel);
+      await wer(namen);
+    };
+    await umsetzen({ index: 0 }, '');
+    await umsetzen({ label: 'iPad 1' }, '["Ida"]');
+    pruefe('Kind abgesetzt und zurückgesetzt: seine Geschichte ist noch da', (await geschichte()).includes('Line by Ida.'));
+    await umsetzen({ index: 0 }, '');
+    await gastgeber.getByRole('textbox', { name: 'Neues Kind an iPad 1', exact: true }).fill('Ben');
+    await gastgeber.keyboard.press('Enter');
+    await wer('["Ben"]');
+    pruefe('… für ein anderes Kind nicht, auch nicht auf der offenen Seite',
+      (await geschichte()) === '' && (await ipad.getByText('Line by Ida.').count()) === 0 && (await ipad.getByText('Eure Geschichte hat schon').count()) === 0);
+    await ipad.evaluate(() => localStorage.setItem('englisch-geschichte', JSON.stringify({ figuren: [], eintraege: [{ art: 'beschreibung', text: 'Line by Ben.', von: 'Ben' }] })));
+    await gastgeber.getByLabel('Gerät von Ben', { exact: true }).selectOption({ index: 0 });
+    await wer('');
+    const wartet = (await geschichte()).includes('Line by Ben.');
+    await gastgeber.getByRole('button', { name: 'Stunde beenden' }).click();
+    await gastgeber.getByRole('button', { name: 'Ja, Stunde beenden' }).click();
+    const weg = await ipad.waitForFunction(() => localStorage.getItem('englisch-geschichte') === null, undefined, { timeout: 10000 }).then(() => true, () => false);
+    pruefe('Stunde vorbei, kein Kind am iPad: die Geschichte ist gelöscht', wartet && weg, `vorher da: ${wartet}`);
   } catch (e) {
     pruefe('iPad in der Stunde ohne Namen: „Los geht\'s“ ohne Abbruch', false, abbruch(e));
   }

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { namenLaden, namenSpeichern } from '../../io/namen';
+import { namenLaden, namenVomLehrergeraet } from '../../io/namen';
 import type { Kanal } from '../../io/netz';
 import { ausFragment } from '../../logic/netz/einladung';
 import type { Identitaet } from '../../logic/netz/identitaet';
@@ -509,7 +509,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
             const wartet = namenAusstehend.current !== undefined;
             if (!wartet && (hier.length > 0 || hatteKinder.current)) {
               hatteKinder.current = hier.length > 0 || hatteKinder.current;
-              namenSpeichern(namenMerken(namenLaden(), hier));
+              namenVomLehrergeraet(namenMerken(namenLaden(), hier));
             }
             // Its place in this lesson, for a reload (kept on the device only; the screen shows it after one).
             const a = { kennung: e.stand.kennung, ich: s.ich, name: s.name, gastgeber: s.gastgeber, zeit: Date.now() };

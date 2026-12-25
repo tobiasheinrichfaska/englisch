@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import roh from '../../../src/daten/uebungen.json';
 import type { Kanal } from '../../../src/io/netz';
 import { meldungenLaden, meldungenLeeren } from '../../../src/io/meldungen';
+import { geschichteSchreiber, geschichteSpeichern } from '../../../src/io/geschichte';
 import { namenLaden, namenSpeichern } from '../../../src/io/namen';
 import { ausweisLaden, sicherungLaden, sicherungSpeichern } from '../../../src/io/stundeSpeicher';
 import { BEENDEN_SPERRE_MS } from '../../../src/logic/stunde/anzeige';
@@ -765,6 +766,22 @@ describe('audit r38: an iPad in a lesson', () => {
     s.stand(standMit(['Mia']));
     s.stand(standMit([])); // the teacher took the children off
     expect(namenLaden()).toEqual([]);
+  });
+
+  it('the story of a child seated elsewhere waits: back again it is there, for other children it is gone (R103-U1)', () => {
+    for (const [naechste, schreiber] of [['Mia', ['Mia']], ['Tom', []]] as const) {
+      namenSpeichern(['Mia']);
+      geschichteSpeichern({ figuren: ['Rex'], eintraege: [{ art: 'beschreibung', text: 'It is sunny.', von: 'Mia' }] });
+      const s = verbinden(anbieter());
+      s.hallo();
+      s.stand(standMit([]));
+      s.stand(standMit(['Mia']));
+      s.stand(standMit([]));
+      expect(geschichteSchreiber(), naechste).toEqual(['Mia']);
+      s.stand(standMit([naechste]));
+      expect(geschichteSchreiber(), naechste).toEqual(schreiber);
+      s.empfangen(verbindungText({ t: 'ende' }));
+    }
   });
 
   it('before the host seated anything here, an empty list wipes nothing', () => {

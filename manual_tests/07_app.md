@@ -335,7 +335,7 @@
     Danach: Gleich die Startseite mit „Es fängt an: **Mia**“.
 13. Oben rechts auf **„Namen ändern“** tippen.
     Danach: Die Liste zeigt Mia, Tom und Ben.
-14. Bei allen drei Namen auf **✕** tippen.
+14. Bei allen drei Namen auf **✕** tippen (kommt beim letzten eine Frage nach der Geschichte: **„Ja, Geschichte löschen“**).
     Danach: Die Liste ist leer; der grüne Knopf ist blass und heißt „Erst Namen eintragen“. **Nicht offensichtlich:** Damit sind auch die gespeicherten Namen gelöscht – jede Übung fragt wieder „Wer macht mit?“. Die Namen liegen nur auf diesem iPad in diesem Browser; nichts geht an den Server, ein anderes iPad hat seine eigene Liste.
 15. **MT-21 wiederholen** (Mia und Tom neu eintragen), bevor MT-49 und die folgenden Fälle laufen – sie setzen die gespeicherten Namen voraus.
 
@@ -364,6 +364,14 @@
    Danach: **„Ja, Geschichte löschen“** und „Nein“.
 10. **„Namen ändern“** tippen, dann **„Los geht's mit 2 Personen ▶“**.
     Danach: Wieder „Unsere Geschichte 🎉“, die Zeile ist noch da, und der Knopf heißt wieder **„Neue Geschichte“**. **Nicht offensichtlich:** Löschen muss man neu verlangen – „Ja, Geschichte löschen“ bleibt nicht scharf stehen.
+11. **„Namen ändern“** tippen, bei Mia auf **✕** und dann bei Tom auf **✕**.
+    Danach: Mia ist weg. Tom steht noch da, darunter „Ohne Namen wird eure Geschichte gelöscht. …“ mit **„Ja, Geschichte löschen“** und „Nein“.
+12. **„Nein“** tippen, `Tim` eintippen, **„Dazu“**, bei Tom auf **✕**, dann **„Los geht's mit 1 Person ▶“**.
+    Danach: Keine Frage mehr; „Unsere Geschichte 🎉“ mit der Zeile ist noch da. **Nicht offensichtlich:** So verbessert man den einzigen Namen, ohne die Geschichte zu verlieren.
+13. **„Namen ändern“**, bei Tim auf **✕**, dann **„Ja, Geschichte löschen“**.
+    Danach: Die Liste ist leer. **Nicht offensichtlich:** Mit dem letzten Namen geht die Geschichte, damit die nächste Gruppe sie nicht sieht.
+14. `Mia` und `Tom` neu eintragen, **„Los geht's mit 2 Personen ▶“**.
+    Danach: Die Startseite von Schreiben ohne alte Geschichte, der Knopf heißt „Los ▶“.
 
 ## MT-47: Schwierige Aufnahmen klingen klar
 

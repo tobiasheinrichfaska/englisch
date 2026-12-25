@@ -437,10 +437,12 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
    Danach: Eine Meldung sagt, dass „Tom“ schon dabei ist; im Feld steht wieder „Mia“.
 2. In „＋ Kind an iPad 1“ „Tom“ eintippen und „Dazu“ tippen.
    Danach: Die Meldung erscheint, „Tom“ bleibt im Eingabefeld stehen.
-3. iPad 1: eine Übung öffnen, „Namen ändern“, bei Mia ✕ tippen.
+3. iPad 1: eine Übung öffnen, „Namen ändern“, bei Mia ✕ tippen (liegt auf dem iPad noch eine Geschichte aus Schreiben, danach **„Ja, Geschichte löschen“**).
    Danach: Die Liste ist leer, der Start-Knopf ist gesperrt. Auf dem Lehrergerät ist Mia verschwunden (nur Tom steht noch ohne Gerät), und die Meldung aus Schritt 2 ist weg – eine Änderung von einem iPad ersetzt sie wie auf dem iPad. **Nicht offensichtlich:** Nur ein Kind mit laufender Aufgabe bliebe ohne Gerät stehen.
 4. iPad 1: `Ida` eintippen, **nicht** auf „Dazu“ tippen, und **einmal** auf **„Los geht's mit 1 Person ▶“** tippen.
    Danach: Nach einem Augenblick startet die Runde mit „Es fängt an: **Ida**“ – ein zweiter Tipp ist nicht nötig. Auf dem Lehrergerät sitzt Ida an iPad 1. **Nicht offensichtlich:** Der Name geht erst an das Lehrergerät; bis er zurückkommt, ist die Liste auf dem iPad kurz leer.
+5. iPad 1: **Schreiben** öffnen und mit „Fertig ✓“ einen Satz schreiben. Lehrergerät: Ida in der Geräte-Auswahl auf **„kein Gerät“** stellen, dann wieder auf **„iPad 1“**.
+   Danach: Auf iPad 1 kommt erst „Wer macht mit?“, dann steht Ida wieder da; nach „Los geht's“ hat die Geschichte noch 1 Teil. **Nicht offensichtlich:** Kommt statt Ida ein anderes Kind an das iPad oder endet die Stunde ohne ein Kind am iPad, ist die Geschichte gelöscht – ohne Frage, auch das Lehrergerät sagt es nicht.
 
 ## MT-73: Hinweise auf dem iPad sind zu sehen
 

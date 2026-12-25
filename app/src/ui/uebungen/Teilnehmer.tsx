@@ -1,5 +1,6 @@
 import { Ansage } from '../Ansage';
-import { useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { geschichteSchreiber, geschichteVergessen } from '../../io/geschichte';
 import { nameEntfernen, nameHinzufuegen } from '../../logic/uebungen/runde';
 import { FARBE, ZIEL, hauptknopf, knopf } from './stil';
 import { useFokusBei } from './fokus';
@@ -35,6 +36,19 @@ export function Teilnehmer({
     setFehlerText(neu);
     if (neu !== undefined) setFehlerNr((n) => n + 1);
   };
+  // The last name takes the story written here along (io/namen.ts): asked first, as at „Neue Geschichte“.
+  const [frage, setFrage] = useState(false);
+  const frageId = useId();
+  const neinRef = useRef<HTMLButtonElement>(null);
+  const eingabeRef = useRef<HTMLInputElement>(null);
+  const letztesX = useRef<HTMLButtonElement>(null);
+  // „Nein“ and „Ja“ are gone after their press: focus goes back to the ✕, or to the field for the next name.
+  const nachFrage = useRef<'nein' | 'ja' | undefined>(undefined);
+  useEffect(() => {
+    if (frage) neinRef.current?.focus({ preventScroll: true });
+    else if (nachFrage.current) (nachFrage.current === 'ja' ? eingabeRef : letztesX).current?.focus({ preventScroll: true });
+    nachFrage.current = undefined;
+  }, [frage]);
   // The list changed, also from the teacher's device: „„mia“ ist schon dabei.“ or „Mehr als 30 …“ may no longer be
   // true (adjusted while rendering).
   const liste = namen.join('\n');
@@ -42,6 +56,7 @@ export function Teilnehmer({
   if (gesehen !== liste) {
     setGesehen(liste);
     setFehler(undefined);
+    setFrage(false);
   }
   const dazu = () => {
     const r = nameHinzufuegen(namen, eingabe);
@@ -94,6 +109,7 @@ export function Teilnehmer({
         style={{ display: 'flex', gap: 8 }}
       >
         <input
+          ref={eingabeRef}
           value={eingabe}
           onChange={(e) => setEingabe(e.target.value)}
           aria-label="Name"
@@ -140,10 +156,12 @@ export function Teilnehmer({
             >
               <span style={{ color: FARBE.leise, fontSize: 15 }}>{i + 1}.</span> {name}
               <button
+                ref={namen.length === 1 ? letztesX : undefined}
                 type="button"
                 aria-label={`${name} entfernen`}
                 onClick={() => {
                   if (!schrittFrei(true)) return;
+                  if (namen.length === 1 && geschichteSchreiber().length > 0) return setFrage(true);
                   onNamen(nameEntfernen(namen, i));
                 }}
                 style={{ ...knopf, minWidth: ZIEL, minHeight: ZIEL, padding: '0 8px', fontSize: 18, background: 'transparent', borderRadius: 999 }}
@@ -153,6 +171,42 @@ export function Teilnehmer({
             </li>
           ))}
         </ol>
+      )}
+      {frage && (
+        <div role="group" aria-labelledby={frageId} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <p id={frageId} style={{ margin: 0, fontSize: 20 }}>
+            Ohne Namen wird eure Geschichte gelöscht. Ist nur der Name falsch? Dann tippe auf „Nein“, trage erst den
+            richtigen Namen ein und entferne danach den falschen.
+          </p>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              data-fokus-nie=""
+              style={{ ...knopf, background: FARBE.fehlerHell, color: FARBE.fehler }}
+              onClick={() => {
+                // The second tap of a double tap on the ✕ must not delete the story.
+                if (!schrittFrei(true)) return;
+                nachFrage.current = 'ja';
+                setFrage(false);
+                geschichteVergessen();
+                onNamen([]);
+              }}
+            >
+              Ja, Geschichte löschen
+            </button>
+            <button
+              ref={neinRef}
+              type="button"
+              style={knopf}
+              onClick={() => {
+                nachFrage.current = 'nein';
+                setFrage(false);
+              }}
+            >
+              Nein
+            </button>
+          </div>
+        </div>
       )}
       <button
         type="button"

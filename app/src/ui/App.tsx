@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import roh from '../daten/uebungen.json';
-import { beiFremdenNamen, namenLaden, namenSpeichern } from '../io/namen';
+import { beiFremdenNamen, geschichteOhneKinder, namenLaden, namenSpeichern } from '../io/namen';
+import { ausweisLaden } from '../io/stundeSpeicher';
 import { eineSeiteOffen, einladungAnnehmen } from '../io/seitenVerlauf';
 import { ausFragment } from '../logic/netz/einladung';
 import { aufgabeVon, imAuftrag, kinderAn } from '../logic/stunde/stunde';
@@ -77,6 +78,12 @@ function Uebungen({ daten }: { daten: AppDaten }) {
       setLokal((alt) => (gleicheNamen(alt, neu) ? alt : neu));
     });
   }, [inStunde]);
+  // The teacher took the last child off this iPad: its story waited (namenVomLehrergeraet). Once the iPad is out of the
+  // lesson and cannot come back into it, also not in another window, the story goes.
+  const stundeOffen = sitzung?.rolle === 'geraet' || !!ausweis;
+  useEffect(() => {
+    if (!stundeOffen && !ausweisLaden(Date.now())) geschichteOhneKinder();
+  }, [stundeOffen, lokal]);
   const namen = amGeraet && amGeraet.length > 0 ? amGeraet : lokal;
   const setNamen = (neu: readonly string[]) => {
     if (imVerbund) {

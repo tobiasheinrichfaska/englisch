@@ -42,10 +42,11 @@ export function UebungSeite({
   }, [uebung.name, nr]);
   // Leaving the page (wheel, breadcrumb, swipe) ends a clip that is still sounding.
   useEffect(() => anhalten, []);
-  // With the last name gone the stored story is gone too (io/namen.ts): every round starts afresh, so no
-  // in-memory state of the removed children survives to be written back or shown to the next ones.
+  // With the last name gone the stored story is gone too, at the latest when other children come (io/namen.ts): every
+  // round starts afresh, then and when names are back, so no in-memory state of the removed children survives to be
+  // written back or shown to the next ones.
   const [gruppe, setGruppe] = useState({ nr: 0, leer: namen.length === 0 });
-  if (gruppe.leer !== (namen.length === 0)) setGruppe({ nr: gruppe.nr + (namen.length === 0 ? 1 : 0), leer: namen.length === 0 });
+  if (gruppe.leer !== (namen.length === 0)) setGruppe({ nr: gruppe.nr + 1, leer: namen.length === 0 });
   const nachgefuehrt = namenGeaendert(seite, namen.length);
   if (nachgefuehrt !== seite) setSeite(nachgefuehrt);
   const ansicht = seitenAnsicht(nachgefuehrt, namen.length);
