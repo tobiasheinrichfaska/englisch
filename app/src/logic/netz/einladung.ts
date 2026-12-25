@@ -12,6 +12,7 @@
 export const FRAGMENT = 's=';
 /** Every invitation has its own id: an answer is accepted only by the invitation it answers. */
 export const ID_BYTES = 6;
+/** Released apps refuse a code with more addresses: `sdpLesen` chooses which ones travel (`rang`). */
 export const MAX_KANDIDATEN = 4;
 /** A data-channel offer or answer with its candidates stays far below this. */
 export const MAX_SDP = 6000;
@@ -98,6 +99,19 @@ export function adresseText(a: Adresse): string {
   return a.text;
 }
 
+/** What browsers write behind a WLAN address (WebRTC: 0 or nothing = cable, 10 = WLAN, 50 = unknown, 900 = mobile). */
+const WLAN = /\snetwork-cost 10(?:\s|$)/;
+
+/**
+ * Which addresses go first when there are more than MAX_KANDIDATEN: a laptop with virtual machines lists the
+ * adapters of those before its WLAN address, and no iPad can reach them. First the WLAN, last the IPv4 addresses
+ * ending in .1 (the computer's own end of a virtual network) — so a computer on a cable keeps its address too.
+ */
+function rang(zeile: string, a: Adresse): number {
+  if (WLAN.test(zeile)) return 0;
+  return a.art === 'ipv4' && a.bytes[3] === 1 ? 2 : 1;
+}
+
 /**
  * The parts of an offer or answer a data channel needs — or undefined when the description does not fit
  * the template (then it travels whole): exactly one data-channel section with mid 0 and SCTP port 5000,
@@ -114,21 +128,23 @@ export function sdpLesen(sdp: string): Beschreibung | undefined {
   if (wert('a=mid:') !== '0' || wert('a=sctp-port:') !== '5000') return undefined;
   if (!ufrag || !pwd || !ICE.test(ufrag) || !ICE.test(pwd) || ufrag.length > 255 || pwd.length > 255) return undefined;
   if (!fp || !/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/i.test(fp) || !setup || !SETUPS.includes(setup)) return undefined;
-  const kandidaten: Kandidat[] = [];
+  const alle: { readonly rang: number; readonly kandidat: Kandidat }[] = [];
   for (const z of zeilen) {
     const k = /^a=candidate:\S+ 1 udp \d+ (\S+) (\d+) typ host(?: |$)/i.exec(z);
-    if (!k || kandidaten.length >= MAX_KANDIDATEN) continue;
+    if (!k) continue;
     const adresse = adresseLesen(k[1] ?? '');
     const port = Number(k[2]);
     if (port < 1 || port > 65535 || (adresse.art === 'name' && adresse.text.length > 255)) continue;
-    kandidaten.push({ adresse, port });
+    alle.push({ rang: rang(z, adresse), kandidat: { adresse, port } });
   }
+  // The best ones, in the browser's order (a stable sort: equal ranks keep the browser's choice too).
+  const beste = new Set([...alle].sort((x, y) => x.rang - y.rang).slice(0, MAX_KANDIDATEN));
   return {
     ufrag,
     pwd,
     fingerabdruck: Uint8Array.from(fp.split(':').map((h) => parseInt(h, 16))),
     setup,
-    kandidaten,
+    kandidaten: alle.filter((x) => beste.has(x)).map((x) => x.kandidat),
   };
 }
 
