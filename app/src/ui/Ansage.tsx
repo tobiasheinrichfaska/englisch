@@ -1,4 +1,5 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { useInSicht } from './inSicht';
 
 /** An empty region: out of the flow (no room, no flex gap), still in the accessibility tree. */
 const LEER: CSSProperties = { position: 'absolute', width: 1, height: 1, margin: 0, padding: 0, border: 0, overflow: 'hidden' };
@@ -17,15 +18,18 @@ export const ANSAGE_VERZUG_MS = 100;
  * a region mounted empty shows its text at once.
  * Without text it takes no room; `style` applies only while there is text, so the margin or gap of a message
  * does not show while it is empty.
+ * With `nr` (the count of its messages) every new message comes into sight, see `useInSicht`.
  */
 export function Ansage({
   children,
   rolle = 'status',
   style,
+  nr = 0,
 }: {
   children?: ReactNode;
   rolle?: 'status' | 'alert';
   style?: CSSProperties | undefined;
+  nr?: number;
 }) {
   const hatText = children !== undefined && children !== null && children !== false && children !== '';
   // Mounted empty, the region is ready at once; mounted with a text, it waits once.
@@ -36,8 +40,9 @@ export function Ansage({
     return () => clearTimeout(t);
   }, [bereit]);
   const da = bereit && hatText;
+  const ref = useInSicht<HTMLParagraphElement>(nr, da);
   return (
-    <p role={rolle} style={da ? style : LEER}>
+    <p ref={ref} role={rolle} style={da ? style : LEER}>
       {da ? children : null}
     </p>
   );

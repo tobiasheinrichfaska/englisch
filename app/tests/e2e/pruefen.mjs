@@ -91,6 +91,21 @@ function klickTakt(page) {
   };
 }
 
+/** Does the message come wholly into the visible part of its page (smooth scrolling takes a moment)? */
+async function kommtInsBild(meldung) {
+  return meldung.evaluate((e) => new Promise((fertig) => {
+    const ende = performance.now() + 2000;
+    const schau = () => {
+      const r = e.getBoundingClientRect();
+      const s = e.closest('[data-seitenscroll]').getBoundingClientRect();
+      if (r.top >= s.top - 1 && r.bottom <= s.bottom + 1) fertig(true);
+      else if (performance.now() > ende) fertig(false);
+      else requestAnimationFrame(schau);
+    };
+    schau();
+  }), undefined, { timeout: 5000 }).catch(() => false);
+}
+
 async function seiteMitTon(context) {
   const page = await context.newPage();
   klickTakt(page);
@@ -840,6 +855,20 @@ async function uebungen(engine, pruefe) {
   await page.getByRole('button', { name: /Los geht's/ }).click();
   pruefe('Namen: ein abgelehnter getippter Name hält „Los geht\'s“ an und nennt den Grund',
     (await page.getByText('„max“ ist schon dabei.').isVisible()) && (await page.getByText('Wer macht mit?').isVisible()));
+  {
+    // The reason stands above the list: in a small window (or with many names) it was out of sight at „Los geht's“. Twice
+    // the same reason: it comes into sight again.
+    await page.setViewportSize({ width: 820, height: 340 });
+    const gerollt = [];
+    const da = [];
+    for (let i = 0; i < 2; i += 1) {
+      gerollt.push(await page.locator('[data-seitenscroll]').evaluate((e) => ((e.scrollTop = e.scrollHeight), e.scrollTop)));
+      await page.getByRole('button', { name: /Los geht's/ }).click();
+      da.push(await kommtInsBild(page.getByText('„max“ ist schon dabei.')));
+    }
+    pruefe('Namen: der Grund einer Ablehnung kommt ins Bild (kleines Fenster), auch beim zweiten Mal', gerollt[0] > 0 && da.every(Boolean), `gerollt ${gerollt}, im Bild ${da}`);
+    await page.setViewportSize({ width: 820, height: 1180 });
+  }
   await page.getByLabel('Name').fill('Moritz');
   await page.getByRole('button', { name: /Los geht's mit 2 Personen/ }).click();
   await page.waitForTimeout(450); // „Namen ändern“ below asks the step guard: within 350 ms of „Los geht's“ it is ignored on purpose
@@ -1787,6 +1816,26 @@ async function uebungen(engine, pruefe) {
     const namen = g.map((x) => x.getAttribute('aria-label')).filter((n) => n === 'Das Wort' || /^Satz \d+$/.test(n ?? ''));
     return namen.length > 2 && namen.every((n, i) => n === (i === 0 ? 'Das Wort' : `Satz ${i}`));
   }));
+  {
+    // iPad across: the hint of a failed clip stands below the long card (regression: out of sight, the child saw nothing).
+    await page.setViewportSize({ width: 1180, height: 746 });
+    await page.evaluate(() => {
+      window.__playOrig = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('blockiert', 'NotSupportedError'));
+    });
+    const oben = () => page.locator('[data-seitenscroll]').evaluate((e) => (e.scrollTop = 0));
+    const hinweis = page.getByText('Vorlesen hat nicht geklappt', { exact: false });
+    const da = [];
+    for (let i = 0; i < 2; i += 1) {
+      await oben();
+      await page.getByRole('button', { name: /^🔊/ }).first().click();
+      da.push(await kommtInsBild(hinweis));
+    }
+    await page.evaluate(() => { HTMLMediaElement.prototype.play = window.__playOrig; });
+    pruefe('Erklären Level 1 (quer): der Hinweis „nicht geklappt“ kommt ins Bild, auch beim zweiten Mal', da.every(Boolean), `im Bild ${da}`);
+    await oben();
+    await page.setViewportSize({ width: 820, height: 1180 });
+  }
   pruefe('Erklären: Jetzt erklärt', (await page.getByRole('status').filter({ hasText: 'erklärt' }).count()) > 0);
   await levelKnopf('Level 1');
   await level(6);
