@@ -1148,8 +1148,23 @@ async function uebungen(engine, pruefe) {
     const nachher = await stand();
     const kopfOben = await page.getByRole('button', { name: 'Namen ändern' }).evaluate((e) => e.getBoundingClientRect().top >= 0);
     pruefe('Zeitformen: nach „Weiter“ (kurzer Bildschirm) beginnt die neue Karte oben', vorher > 0 && nachher === 0 && kopfOben, `scrollTop ${vorher} → ${nachher}, Kopf sichtbar: ${kopfOben}`);
+    // „Los geht's“ sits at the bottom of the names page: the round shown in its place must not keep that position, nor
+    // the names page the one of the round.
+    await page.setViewportSize({ width: 320, height: 420 });
+    const unten = () => behaelter.evaluate((e) => (e.scrollTop = e.scrollHeight, e.scrollTop));
+    const runde = await unten();
+    await page.getByRole('button', { name: 'Namen ändern' }).evaluate((e) => e.click());
+    await page.getByRole('button', { name: /^Los geht's/ }).waitFor();
+    const namenOben = await stand();
+    const namen = await unten();
+    await page.waitForTimeout(450); // both page changes ask the step guard: a tap within 350 ms of the last is ignored on purpose
+    await page.getByRole('button', { name: /^Los geht's/ }).click();
+    await page.getByRole('button', { name: 'Namen ändern' }).waitFor();
+    const rundeOben = await stand();
+    pruefe('Zeitformen: „Wer macht mit?“ und die Karte danach beginnen oben (kurzer Bildschirm)', runde > 0 && namenOben === 0 && namen > 0 && rundeOben === 0,
+      `Runde ${runde} → Namen ${namenOben}, Namen ${namen} → Runde ${rundeOben}`);
     await page.setViewportSize({ width: 820, height: 1180 });
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(450); // the step guard again: „Level 1“ below would be refused right after „Los geht's“
   }
   await levelKnopf('Level 1');
   await level(4);

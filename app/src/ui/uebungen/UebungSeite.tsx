@@ -9,6 +9,7 @@ import { ohneTastenwiederholung, useKlickSperre, useSchrittSperre } from './entp
 import { Runde } from './Runde';
 import { WortRunde } from './WortRunde';
 import { Teilnehmer } from './Teilnehmer';
+import { useNachObenBei } from './fokus';
 import { NUR_VORLESEN } from './stil';
 
 const neuerSeed = () => Math.floor(Math.random() * 2 ** 31);
@@ -51,6 +52,9 @@ export function UebungSeite({
   if (nachgefuehrt !== seite) setSeite(nachgefuehrt);
   const ansicht = seitenAnsicht(nachgefuehrt, namen.length);
   const levelNamen = uebung.level;
+  // The names page and the round take each other's place in one scroll container: both begin at the top. The top is also
+  // where the round was left („Namen ändern“ sits there), so no position is kept.
+  const wurzel = useNachObenBei<HTMLDivElement>(ansicht.namen);
   // „Los geht's“ closes the names page, which holds the focus: it goes to the round (unless the round took it already).
   const rundeRef = useRef<HTMLDivElement>(null);
   const warNamen = useRef(ansicht.namen);
@@ -98,7 +102,7 @@ export function UebungSeite({
   // The round stays mounted behind „Wer macht mit?“: unmounting it would lose where it stands.
   return (
     // `display: contents`: only the click filter, no box of its own.
-    <div onClickCapture={klickSperre} style={{ display: 'contents' }}>
+    <div ref={wurzel} onClickCapture={klickSperre} style={{ display: 'contents' }}>
       <h1 style={NUR_VORLESEN}>{uebung.name}</h1>
       {ansicht.namen && (
         <Teilnehmer uebung={uebung.name} namen={namen} onNamen={namenBearbeiten} onLos={losGehtsMit} hinweis={hinweis} />
