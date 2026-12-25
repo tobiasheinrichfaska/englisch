@@ -3,6 +3,27 @@
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
 
+## Handover to a new chat (Claude Code Web) — work paused 2026-12-25
+
+The stop condition is reached (rounds 91 and 92 clean). The work is **paused on the maintainer's request**; a new
+chat starts nothing on its own. A new Claude Code Web chat has a fresh clone: `.tmp/` and the old scratchpad are
+gone, so everything needed is in this file and `CLAUDE.md`.
+
+- **Rule for the main chat (maintainer, binding):** short and crisp, 1–2 German sentences per event, no rambling,
+  no repetition. Report only: a new finding, a merge, a finished round (with the counter), the stop condition.
+  A notification that brings nothing new gets „Keine Änderung.“ Details belong in agent briefs, not in the chat.
+- **Open PRs:** none. `test` holds #268 to #295; `main` is the release #267.
+- **Next steps (only on request):** the maintainer tries the test area (hand tests under „What stays with the
+  maintainer“). A `test` → `main` PR is opened only after their approval, and only the maintainer merges it.
+  A new audit wave starts with the counter at 0.
+- **Auditor brief for a new wave:** rebuild it from this file — the counting rule (Standing order), the five
+  areas, read-only rules (scratch only, no dev server), output „NO FINDING“ or per finding ID/file:line/evidence/
+  failure scenario/fix, plus the „Known and left“ list and every „not counted“ note here; never report those again.
+  Each auditor uses a new method (earlier ones: code reading, mutation, a11y-tree crawler with double taps,
+  interrupted flows, data read in full).
+- **Start prompt:** „Lies `CLAUDE.md` und `AUDIT_STAND.md`. Die Qualitätsverbesserung ist pausiert; warte auf
+  meinen Auftrag. Hauptchat kurz und knapp.“
+
 ## Standing order from the maintainer
 
 - Fix the defects found. Run full audit waves with **refutation and repair**: every finding is first checked
@@ -33,7 +54,7 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
 
 ## State
 
-- `origin/test` at `769338a` (after #294; later commits: `git log origin/main..origin/test`). `main` was released from `test` via #267 (2026-12-16);
+- `origin/test` at `39e136d` (after #295; later commits: `git log origin/main..origin/test`). `main` was released from `test` via #267 (2026-12-16);
   #268 to #294 are on `test` only.
 - Rounds 37 and 38 (fixed, merged): #155 to #161 (accessible name of "⚑ Klingt falsch?", wheel label
   contrast, unpinned guards in publishing, Stunde, `io/` and the generator). The Dependabot alert on
