@@ -215,8 +215,8 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
 **Voraussetzungen:** MT-34; am iPad ist die automatische Sperre kurz eingestellt (z. B. 1 Minute).
 
 **Schritte:**
-1. Das iPad in der Stunde zwei Minuten nicht berühren.
-   Danach: Der Bildschirm bleibt an, solange die Stunde läuft. **Nicht offensichtlich:** Ältere iPads (vor iPadOS 16.4) kennen das nicht – dort geht der Bildschirm aus, und das iPad kommt danach von selbst zurück (sonst mit „Wieder beitreten“).
+1. Das iPad in der Stunde einmal antippen (eine leere Stelle genügt), dann zwei Minuten nicht berühren.
+   Danach: Der Bildschirm bleibt an, solange die Stunde läuft. **Nicht offensichtlich:** Safari erlaubt das erst nach einem Tipp – nach dem Beitreten, nach dem Neuladen und nach dem automatischen Wiederkommen also einmal tippen (vor iPadOS 17 auch nach jedem Wechsel in eine andere App). iPads vor iPadOS 16.4 kennen es gar nicht, die installierte App (Home-Bildschirm) erst ab iPadOS 18.4 – dort geht der Bildschirm aus, und das iPad kommt danach von selbst zurück (sonst mit „Wieder beitreten“).
 
 ## MT-61: Zwei Aufgaben gleichzeitig – und wer dran ist, steht unten
 
