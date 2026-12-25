@@ -1,6 +1,8 @@
+import re
 import shutil
 import subprocess
 from pathlib import Path
+from urllib.parse import unquote
 
 import pytest
 
@@ -65,3 +67,23 @@ def test_print_pdf_reports_a_pdf_it_could_not_replace(tmp_path):
     assert "FEHLER" in lauf.stdout
     assert (tmp_path / "blatt.pdf").read_bytes() == b"old"
     assert not (tmp_path / "blatt.neu.pdf").exists()
+
+
+@pytest.mark.skipif(POWERSHELL is None, reason="Windows PowerShell missing (scripts run only on Windows)")
+@pytest.mark.parametrize("ordner", ["Kurs #1", "a%20b", "Kurs [1]"])
+def test_print_pdf_gives_the_browser_the_address_of_the_sheet(tmp_path, ordner):
+    """Regression: with „#“ or „%20“ in the path Edge printed its error page, which replaced the PDF; a folder with
+    brackets was read as a pattern."""
+    (tmp_path / ordner).mkdir()
+    (tmp_path / ordner / "blatt.html").write_text("<p>x</p>", encoding="utf-8")
+    browser = tmp_path / "browser.cmd"
+    browser.write_text('@echo %* > "%~dp0args.txt"\n', encoding="ascii")
+    lauf = subprocess.run(
+        [POWERSHELL, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(TOOLS / "print-pdf.ps1"),
+         "-Ordner", str(tmp_path / ordner), "-Browser", str(browser)],
+        capture_output=True, text=True, timeout=120,
+    )
+    assert (tmp_path / "args.txt").is_file(), lauf.stdout + lauf.stderr
+    adresse = re.search(r'"file:///([^"]+)"', (tmp_path / "args.txt").read_text(encoding="ascii"))[1]
+    assert "#" not in adresse
+    assert Path(unquote(adresse)) == (tmp_path / ordner / "blatt.html")

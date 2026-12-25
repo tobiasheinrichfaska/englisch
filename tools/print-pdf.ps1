@@ -9,19 +9,20 @@ param(
 
 if (-not $Browser) {
     $Browser = "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe"
-    if (-not (Test-Path $Browser)) { $Browser = "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe" }
+    if (-not (Test-Path -LiteralPath $Browser)) { $Browser = "$env:ProgramFiles\Microsoft\Edge\Application\msedge.exe" }
 }
-if (-not (Test-Path $Browser)) { Write-Host "FEHLER: Microsoft Edge nicht gefunden."; exit 1 }
+if (-not (Test-Path -LiteralPath $Browser)) { Write-Host "FEHLER: Microsoft Edge nicht gefunden."; exit 1 }
 
 $name = $Datei -replace '\.html$', ''
-$blaetter = @(Get-ChildItem -Path $Ordner -Filter "$name.html")
+$blaetter = @(Get-ChildItem -LiteralPath $Ordner -Filter "$name.html")
 if ($blaetter.Count -eq 0) { Write-Host "FEHLER: keine Datei $name.html in $Ordner"; exit 1 }
 
 $fehler = 0
 foreach ($blatt in $blaetter) {
     $pdf = [IO.Path]::ChangeExtension($blatt.FullName, ".pdf")
     $neu = [IO.Path]::ChangeExtension($blatt.FullName, ".neu.pdf")
-    $url = "file:///" + ($blatt.FullName -replace '\\', '/')
+    # In an address '#' starts a fragment and '%20' is a space: unescaped, Edge prints its error page or nothing.
+    $url = "file:///" + ($blatt.FullName -replace '\\', '/' -replace '%', '%25' -replace '#', '%23')
     if (Test-Path -LiteralPath $neu) { Remove-Item -LiteralPath $neu -Force }
     Start-Process -FilePath $Browser -Wait -ArgumentList @(
         "--headless", "--disable-gpu", "--no-pdf-header-footer", "--print-to-pdf=`"$neu`"", "`"$url`"")

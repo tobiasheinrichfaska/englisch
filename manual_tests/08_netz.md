@@ -323,7 +323,7 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
    Danach: Beide Reiter sind wieder da, jede Aufgabe an derselben Karte; oben „Getrennt: iPad 1, iPad 2“.
 2. Beide iPads wieder aufnehmen: auf „Einladen“ mit dem Code „iPad 1 wieder aufnehmen“ bzw. „iPad 2 wieder aufnehmen“ (ein Scan, MT-68) – oder wie in MT-38 Schritt 3–6 mit der Einladung.
    Danach: iPad 1 zeigt wieder seine Geschichte, iPad 2 sein Gespräch – jedes an seiner Stelle.
-3. Beide Aufgaben mit „Aufgabe beenden“ beenden.
+3. Auf dem Lehrergerät **„← Zurück zum Rad“** tippen (es zeigt wieder die Aufgaben), dann beide Aufgaben mit „Aufgabe beenden“ beenden (nach dem ersten Tipp etwa eine Sekunde warten).
 
 ## MT-59: „🔊 Für alle“ und Meldungen von den iPads
 
@@ -369,7 +369,7 @@ die Prüfung, ob Safari auf dem iPad die feste Identität annimmt.
 **Schritte:**
 1. Auf iPad 2 die Seite neu laden (Neuladen-Symbol neben der Adresse).
    Danach: Kurz „Wieder in die Stunde?“ mit „Verbinde wieder mit dem Lehrergerät …“, nach ein bis zwei Sekunden wieder die laufende Übung als „iPad 2“. Kein Code, keine Kamera. **Nicht offensichtlich:** Auf dem Lehrergerät erscheint „Getrennt: iPad 2“ vielleicht gar nicht oder nur einen Augenblick.
-2. Auf dem Lehrergerät unter „Geräte und Kinder“ schauen.
+2. Auf dem Lehrergerät **„＋ Weitere Aufgabe“** tippen und unter „Geräte und Kinder“ schauen.
    Danach: Tom und Ben an iPad 2, **kein** „iPad 3“.
 3. Schritt 1 gleich noch einmal.
    Danach: Wieder ohne Scan zurück – nach jedem Zurückkommen bekommt das iPad einen neuen Platz (ein Platz gilt nur einmal).
@@ -647,3 +647,17 @@ Verbindung hält“ auf „Einladen“) – ein gesperrtes iPad fehlt in der Run
    Danach: Es kommt in die Stunde.
 3. Nur mit viel Geduld von Hand zu prüfen: In derselben Stunde 99 Mal ein iPad beitreten lassen und jedes, nachdem es getrennt ist, mit „iPad N entfernen“ wieder herausnehmen, dann ein weiteres einladen.
    Danach: Das iPad zeigt **„Diese Stunde hat schon sehr viele iPads gesehen. Das Lehrergerät muss die Stunde neu starten und neu einladen.“** (nicht den Satz von Schritt 1, denn es sind nur wenige iPads da); das Lehrergerät zeigt „Mehr als 99 iPads gehen in einer Stunde nicht – bitte „Stunde beenden“ und neu einladen.“ Dieser Schritt ist von einem Test mit 99 Beitritten abgedeckt (`tests/logic/stunde/anbieter.test.ts`) und darf bei der Handprüfung ausgelassen werden.
+
+## MT-86: Zwei Fenster der App auf einem iPad
+
+**Voraussetzungen:** MT-34: iPad 1 ist in Safari (nicht in der installierten App) in der Stunde, zwei Kinder sitzen dort.
+
+**Schritte:**
+1. Auf iPad 1 ein zweites Safari-Fenster daneben öffnen (Split View) und dort die Adresse der App eingeben.
+   Danach: Das neue Fenster zeigt „Wieder in die Stunde?“ und „Die Stunde läuft in einem anderen Fenster auf diesem iPad. …“. Das erste Fenster bleibt in der Stunde, auch nach einer Minute.
+2. Im neuen Fenster **„Noch einmal versuchen“** tippen.
+   Danach: Die Stunde ist jetzt dort; das erste Fenster sagt, dass sie in einem anderen Fenster läuft. Es wechselt danach nicht mehr von selbst hin und her.
+3. Das neue Fenster schließen.
+   Danach: Das erste Fenster ist nach etwa 5 bis 10 Sekunden von selbst wieder in der Stunde, ohne Scan.
+4. **„Stunde beenden“** auf dem Lehrergerät, neu einladen. Auf iPad 1 einen Safari-Tab mit der App am Rad offen lassen und den Einladungscode mit der Kamera-App scannen (öffnet einen neuen Tab), beitreten, dann diesen Tab schließen. Im alten Tab **„Per QR aufnehmen“ › „Beitreten (iPad)“** und die Einladung scannen, die das Lehrergerät jetzt zeigt.
+   Danach: Es heißt wieder „iPad 1“, die zwei Kinder stehen auf dem Lehrergerät nur einmal (kein „Mia (iPad 2)“).

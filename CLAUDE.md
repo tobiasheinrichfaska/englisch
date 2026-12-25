@@ -106,7 +106,9 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
   compare fingerprints per level (`logic/stunde/passung.ts`) and say which device to reload; the round goes on. An app
   from before that (release of 2026-12-16) cannot compare: it is named in every task, also where the cards are the same.
 - A second browser tab on the same host device restores the stored lesson as a second host (both tabs write
-  `englisch-stunde-gastgeber`); the iPad side has the `imBild` guard in `io/wiederaufnahme.ts`, the host has none.
+  `englisch-stunde-gastgeber`); the iPad side has guards (`imBild` in `io/wiederaufnahme.ts`, windows side by side ask
+  each other in `io/fenster.ts`), the host has none. A window with an app from before that (release of 2026-12-16) does not
+  answer: next to it the lesson still moves back and forth until it is reloaded.
 - The branch protection forces pull requests with green checks, it cannot tell who clicks merge.
 - `docs/data-model.html` and `docs/` in general are missing.
 - The hosting must send `Permissions-Policy: camera=(self), microphone=(self)` for camera and microphone.
@@ -127,7 +129,7 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
 - Last release: #267 (2026-12-16). `test` may be ahead of `main`; what waits for the next release:
   `git fetch`, then `git log origin/main..origin/test --oneline` (empty: same state). The maintainer tries the test
   area first, then `test` → `main`.
-- Hand tests still open on real iPads (not tried before the release of 2026-12-16): MT-HM, MT-BF, MT-ZP, MT-DS, MT-BA, MT-VG, MT-FR, MT-MZ, MT-UE, MT-NM (`manual_tests/07_app.md`), MT-82 (double tap and held key, needs a real iPad), MT-60 (screen stays on after one tap), MT-83 (hint „Bitte die Seite neu laden“ at a different app version) and MT-85 (refused iPad, reason text) (`manual_tests/08_netz.md`) (MT-VG: system back gesture, reload and forward on a real iPad; MT-FR: focus rescue with an external keyboard and VoiceOver; MT-MZ: dragging a coin must not swipe the page; MT-UE: hidden headings in the VoiceOver rotor; MT-NM: what VoiceOver and voice control read for covered words, conversation lines, cards, levels and answers).
+- Hand tests still open on real iPads (not tried before the release of 2026-12-16): MT-HM, MT-BF, MT-ZP, MT-DS, MT-BA, MT-VG, MT-FR, MT-MZ, MT-UE, MT-NM (`manual_tests/07_app.md`), MT-82 (double tap and held key, needs a real iPad), MT-60 (screen stays on after one tap), MT-83 (hint „Bitte die Seite neu laden“ at a different app version), MT-85 (refused iPad, reason text) and MT-86 (two windows on one iPad) (`manual_tests/08_netz.md`) (MT-VG: system back gesture, reload and forward on a real iPad; MT-FR: focus rescue with an external keyboard and VoiceOver; MT-MZ: dragging a coin must not swipe the page; MT-UE: hidden headings in the VoiceOver rotor; MT-NM: what VoiceOver and voice control read for covered words, conversation lines, cards, levels and answers).
 - Not tried on real devices: sound join (MT-76 and following). Open from the audit, waiting for that test:
   `resume()` timeout, 20 s hint and receiver buffer cap in `logic/ton/modem.ts` and `io/ton.ts`.
 - To decide: after a task, „Zurück zu den Übungen“ on an iPad shows the join page it came from, not the

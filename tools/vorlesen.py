@@ -14,8 +14,8 @@ end of a clip — every new clip is therefore checked to be at least as long as 
 single words alone (several seconds; a word is normally under about 1 s). A clip of ONE word is
 therefore spoken again until its length fits its letters (`einzelwort_grenze`): first with „,“ (the steadiest:
 „bed,“ 0.5–0.6 s in every try, „bed“ 2–4.7 s), then as it is, then with „!“; if no try fits, the shortest is
-kept and named (give its text a new take, below, to try again). A list of words („say, said, said“) is spoken
-word by word, each like one word, with LISTEN_PAUSE_MS between them; a sentence whose take holds a pause longer
+kept and named in every run (from a note next to it in the cache) until its text gets a new take (below). A
+list of words („say, said, said“) is spoken word by word, each like one word, with LISTEN_PAUSE_MS between them; a sentence whose take holds a pause longer
 than its limit is spoken again (`laengste_pause`, `pause_grenze`: 0.8 s, 0.6 s without a mark inside). A run speaks
 only texts that have no clip yet. The committed
 clips in app/public/vorlesen/ are the clips: at the start of a run each one is copied into the cache
@@ -388,6 +388,12 @@ def _piper_wav():
     return modul
 
 
+def hinweis_datei(clip: Path) -> Path:
+    """The note next to a clip in the cache that fits after no try: what the hint says about it. Without it a run that
+    failed or was stopped after that clip would leave it to the next run, which publishes it without a word."""
+    return clip.with_suffix(".hinweis")
+
+
 def cache_abgleichen(namen: dict[str, str], cache: Path, ablage: Path) -> int:
     """The committed clips are the clips: every one in `ablage` (app/public/vorlesen/) that the cache lacks or
     holds in another version is copied into `cache` — a fresh checkout has no cache (.tmp/ is not in git), an
@@ -397,6 +403,7 @@ def cache_abgleichen(namen: dict[str, str], cache: Path, ablage: Path) -> int:
     for name in dict.fromkeys(namen.values()):
         quelle, ziel = ablage / name, cache / name
         if quelle.is_file() and not (ziel.is_file() and ziel.read_bytes() == quelle.read_bytes()):
+            hinweis_datei(ziel).unlink(missing_ok=True)  # it spoke of the clip that goes
             shutil.copyfile(quelle, ziel)
             kopiert += 1
     return kopiert
@@ -465,7 +472,6 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Zwischenspeicher: {uebernommen} Clip(s) aus app/public/vorlesen/ übernommen")
     neu = [text for text, name in namen.items() if not (CACHE / name).is_file()]
     fehler: list[str] = []
-    passt_nicht: list[str] = []
 
     if neu:
         pw = _piper_wav()
@@ -479,14 +485,18 @@ def main(argv: list[str] | None = None) -> int:
                 mp3 = mp3_kodieren(pcm, rate)
                 if not ende_vollstaendig(mp3, len(pcm) // 2, rate):
                     raise ValueError("die MP3 ist kürzer als der Ton – das Ende fehlt")
-                if not passt and (einzelwort_grenze(text) or phrasen_grenze(text)):
-                    passt_nicht.append(f"„{text}“ {mp3_dauer(mp3):.1f} s")
-                elif not passt and ist_wortliste(text):
-                    passt_nicht.append(f"„{text}“ (ein Wort zu lang)")
-                elif not passt and text in IN_TEILEN:
-                    passt_nicht.append(f"„{text}“ (ein Teil passt nicht)")
-                elif not passt:
-                    passt_nicht.append(f"„{text}“ (Pause {laengste_pause(pcm, rate):.1f} s)")
+                if passt:
+                    hinweis_datei(ziel).unlink(missing_ok=True)
+                else:
+                    if einzelwort_grenze(text) or phrasen_grenze(text):
+                        hinweis = f"„{text}“ {mp3_dauer(mp3):.1f} s"
+                    elif ist_wortliste(text):
+                        hinweis = f"„{text}“ (ein Wort zu lang)"
+                    elif text in IN_TEILEN:
+                        hinweis = f"„{text}“ (ein Teil passt nicht)"
+                    else:
+                        hinweis = f"„{text}“ (Pause {laengste_pause(pcm, rate):.1f} s)"
+                    hinweis_datei(ziel).write_text(hinweis, encoding="utf-8")  # before the clip: never one without it
                 teil = ziel.with_suffix(".teil")
                 teil.write_bytes(mp3)
                 teil.replace(ziel)
@@ -495,14 +505,17 @@ def main(argv: list[str] | None = None) -> int:
             if nr % 250 == 0:
                 print(f"  … {nr} von {len(neu)} gesprochen")
 
+    # From the notes, so also the clips of an earlier run that failed, was stopped or was a trial.
+    passt_nicht = [hinweis_datei(CACHE / name).read_text(encoding="utf-8") for name in namen.values()
+                   if (CACHE / name).is_file() and hinweis_datei(CACHE / name).is_file()]
+    if passt_nicht:
+        print(f"Hinweis – {len(passt_nicht)} Text(e) passen nach allen Versuchen nicht (es bleibt der beste "
+              f"Versuch): {', '.join(passt_nicht)}")
     if fehler:
         print(f"FEHLER – {len(fehler)} Problem(e), nichts geschrieben:")
         for zeile in fehler:
             print(f"  {zeile}")
         return 1
-    if passt_nicht:
-        print(f"Hinweis – {len(passt_nicht)} Text(e) passen nach allen Versuchen nicht (es bleibt der beste "
-              f"Versuch): {', '.join(passt_nicht)}")
     if probe:
         print(f"Probelauf (Stimme „{stimme_name}“, Tempo {tempo_text(args.tempo)}): {len(neu)} Clip(s) nur in "
               f"{CACHE} – app/public/vorlesen/, vorlesen.json und die Liste bleiben; übernehmen mit --umstellen")

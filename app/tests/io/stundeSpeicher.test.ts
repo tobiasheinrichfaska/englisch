@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ausweisLaden, rueckwegLaden, sicherungLaden } from '../../src/io/stundeSpeicher';
+import { ausweisJetzt, ausweisLaden, rueckwegLaden, sicherungLaden } from '../../src/io/stundeSpeicher';
 import { MAX_ALTER_MS } from '../../src/logic/stunde/wieder';
 
 const m = new Map<string, string>();
@@ -32,6 +32,19 @@ describe('reading removes what is expired or broken (children keep no names on t
     m.set('englisch-stunde-geraet', JSON.stringify(AUSWEIS));
     expect(ausweisLaden(JETZT)).toEqual(AUSWEIS);
     expect(m.has('englisch-stunde-geraet')).toBe(true);
+  });
+
+  it('the stored place counts over the one this page knows, unless its own was not stored and is newer (R100-S1)', () => {
+    const anderer = { ...AUSWEIS, ich: 'neuneune', zeit: JETZT - 1000 };
+    expect(ausweisJetzt(undefined, false, JETZT)).toBeUndefined();
+    expect(ausweisJetzt(AUSWEIS, true, JETZT)).toBeUndefined(); // another page gave it up
+    expect(ausweisJetzt(AUSWEIS, false, JETZT)).toEqual(AUSWEIS); // storage off: all there is
+    m.set('englisch-stunde-geraet', JSON.stringify(anderer));
+    expect(ausweisJetzt(undefined, false, JETZT)).toEqual(anderer);
+    expect(ausweisJetzt(AUSWEIS, true, JETZT)).toEqual(anderer);
+    expect(ausweisJetzt(AUSWEIS, false, JETZT)).toEqual(AUSWEIS);
+    expect(ausweisJetzt({ ...AUSWEIS, zeit: JETZT - 2000 }, false, JETZT)).toEqual(anderer);
+    expect(ausweisJetzt(undefined, false, JETZT + MAX_ALTER_MS)).toBeUndefined(); // expired
   });
 
   it('deletes an expired way back', () => {

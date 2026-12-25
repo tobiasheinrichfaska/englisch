@@ -108,9 +108,31 @@ describe('Kompakte Codes', () => {
     expect(n && 'voll' in n && n.art === 'antwort' && Array.from(n.voll)).toEqual([1, 9, 9]);
   });
 
-  it('only the first four candidates travel', () => {
+  it('at most four candidates travel', () => {
     const viele = Array.from({ length: 6 }, (_, i) => `a=candidate:${i} 1 udp 1 10.0.0.${i + 1} ${5000 + i} typ host`).join('\r\n');
     expect(sdpLesen(mitZeile('a=ice-ufrag:', `${viele}\r\na=ice-ufrag:`))?.kandidaten.length).toBe(MAX_KANDIDATEN);
+  });
+
+  /** An offer of a computer with these addresses, in the browser's order; `wlan`: the browser knows it as WLAN. */
+  const mitAdressen = (...adressen: readonly { readonly a: string; readonly wlan?: boolean }[]) => {
+    const zeilen = adressen.map(({ a, wlan }, i) => `a=candidate:${i} 1 udp ${2122260223 - i} ${a} ${5000 + i} typ host generation 0 network-id ${i + 1}${wlan ? ' network-cost 10' : ''}`);
+    const ohne = ANGEBOT.split('\r\n').filter((z) => !z.startsWith('a=candidate:')).join('\r\n');
+    return sdpLesen(ohne.replace('a=ice-ufrag:', `${zeilen.join('\r\n')}\r\na=ice-ufrag:`))?.kandidaten.map((k) => adresseText(k.adresse));
+  };
+  const VIRTUELL = ['192.168.56.1', '192.168.80.1', '192.168.133.1', '172.28.160.1', '172.20.0.1'].map((a) => ({ a }));
+
+  it('the WLAN address travels although adapters of virtual machines stand before it', () => {
+    expect(mitAdressen(...VIRTUELL, { a: '192.168.178.23', wlan: true })).toEqual(['192.168.56.1', '192.168.80.1', '192.168.133.1', '192.168.178.23']);
+    // Also when it ends in .1 itself (a hotspot of this computer).
+    expect(mitAdressen(...VIRTUELL, { a: '192.168.137.1', wlan: true })).toContain('192.168.137.1');
+    // The browser does not say which one is the WLAN (Firefox), or the computer is on a cable.
+    expect(mitAdressen(...VIRTUELL, { a: '10.20.30.40' })).toContain('10.20.30.40');
+  });
+
+  it('WLAN and cable both travel; up to four addresses stay as the browser lists them', () => {
+    const v6 = '2001:0db8:0000:0000:0000:0000:0000:0005';
+    expect(mitAdressen(...VIRTUELL, { a: '10.20.30.40' }, { a: '192.168.178.23', wlan: true }, { a: v6, wlan: true })).toEqual(['192.168.56.1', '10.20.30.40', '192.168.178.23', v6]);
+    expect(mitAdressen(...VIRTUELL.slice(0, 3), { a: '192.168.178.23', wlan: true })).toEqual(['192.168.56.1', '192.168.80.1', '192.168.133.1', '192.168.178.23']);
   });
 
   it('refuses other codes, cut or padded ones and impossible values', () => {
