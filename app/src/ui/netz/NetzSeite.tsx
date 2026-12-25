@@ -311,7 +311,6 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
     };
   }, []);
 
-  /** False when the text could not be looked at (no open invitation): the camera may read it again. */
   // The open invitation holds the addresses of the moment it was made: after a long sleep or a WLAN switch
   // (like the rejoin places, wiederaufnahme.ts) it is made anew — unless an answer is being read just now.
   useEffect(() => {
@@ -338,6 +337,7 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
     };
   }, []);
 
+  /** False when the text could not be looked at (no open invitation): the camera may read it again. */
   const antwortEinlesen = async (text: string): Promise<boolean> => {
     const e = aktuell.current;
     if (!e || verbindet) return false;

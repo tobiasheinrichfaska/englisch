@@ -364,7 +364,7 @@ into the card padding, and a 72 px price is 1 px past the edge; in round 52 not 
 
 - Done: merge `test` → `main` (#267, 2026-12-16). The hand tests on real iPads below are still open.
 - Hand tests on real iPads: MT-HM, MT-BF, MT-ZP, MT-DS, MT-BA, MT-VG, MT-FR, MT-MZ, MT-UE, MT-NM
-  (`manual_tests/07_app.md`), MT-82, MT-83, MT-85 and MT-39 (new steps) (`manual_tests/08_netz.md`); MT-45 now asks to re-enter the
+  (`manual_tests/07_app.md`), MT-60, MT-82, MT-83, MT-85, MT-86 and MT-39 (new steps) (`manual_tests/08_netz.md`); MT-45 now asks to re-enter the
   names; MT-32 step 4 (camera refused on the teacher device: the red hint must stay next to the first
   invitation, #183).
 - Joining by sound has never been tried on real devices (MT-76 and following, including an interruption on

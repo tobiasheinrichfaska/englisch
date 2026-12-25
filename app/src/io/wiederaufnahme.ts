@@ -366,9 +366,9 @@ export class Wiederaufnahme {
     this.senden(id);
     if (alt && hielt) {
       // The iPad holds the old place as its way back, and nothing says the new one arrived (a dead channel still
-      // looks open for a few seconds): the old one stays open next to the new one (its code) and those held before,
-      // until the iPad is back or GEHALTEN_MS have passed; a channel that was not open gets the new place with the
-      // next one.
+      // looks open for a few seconds): the old one stays open next to the new one (its code), until the iPad is
+      // back or GEHALTEN_MS have passed; one held before that is closed (`gehaltenSetzen`). A channel that was not
+      // open gets the new place with the next one.
       this.gehaltenSetzen(id, alt.platz);
     } else alt?.platz.schliessen();
     neu.kommt.then(
