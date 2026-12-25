@@ -3,7 +3,7 @@ import { useZurueckGeste } from './useZurueckGeste';
 import { ZIEL } from '../uebungen/stil';
 import { useSchrittSperre } from '../uebungen/entprellen';
 import { hintergrundradAn, verhaeltnis, zahnradzug } from '../../logic/navigation/getriebe';
-import { entfalten, sanft } from '../../logic/navigation/rad';
+import { entfalten, ohneZeiger, sanft } from '../../logic/navigation/rad';
 import {
   OBEN,
   reibmasse,
@@ -423,7 +423,7 @@ export function ReibNavi({
                 }
               }}
               onClick={(e) => {
-                if (e.detail === 0) obenMitte.onTippen();
+                if (ohneZeiger(e)) obenMitte.onTippen();
               }}
             >
               <circle cx={cx} cy={knopfY} r={knopfR} fill={f.grund} opacity={0.92} stroke={f.text} strokeOpacity={0.25} />
@@ -468,7 +468,7 @@ export function ReibNavi({
               }
             }}
             onClick={(e) => {
-              if (e.detail === 0) mitteTippen();
+              if (ohneZeiger(e)) mitteTippen();
             }}
           >
             <circle

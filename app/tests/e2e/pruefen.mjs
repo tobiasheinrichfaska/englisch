@@ -644,6 +644,55 @@ async function uebungen(engine, pruefe) {
   }
   await page.setViewportSize({ width: 820, height: 1180 });
   await page.waitForTimeout(400);
+  // A screen reader's press in Chromium: pointerdown and pointerup on the button's <g> at (0, 0), then a click with
+  // detail 1. No browser API here triggers the real one, so the same events are dispatched; the check also holds what the
+  // app tells them apart by: a real tap never has a <g> or <text> as its target.
+  {
+    const frisch = async () => {
+      await page.goto('about:blank');
+      await page.goto(SEITE);
+      await rad().waitFor({ timeout: 5000 });
+      await page.waitForTimeout(300);
+    };
+    await frisch();
+    const namen = await page.locator('svg g[role=button]').evaluateAll((a) => a.map((g) => g.getAttribute('aria-label')));
+    const falsch = [];
+    for (const name of namen) {
+      await frisch();
+      await page.getByRole('button', { name, exact: true }).evaluate((g) => {
+        const o = { bubbles: true, cancelable: true, composed: true, clientX: 0, clientY: 0, pointerId: 1, pointerType: 'mouse', isPrimary: true };
+        g.dispatchEvent(new PointerEvent('pointerdown', { ...o, buttons: 1 }));
+        g.dispatchEvent(new PointerEvent('pointerup', o));
+        g.dispatchEvent(new PointerEvent('click', { ...o, detail: 1 }));
+      });
+      await page.waitForTimeout(600);
+      const [stueck, bereich] = name.split(' · ');
+      const nachher = await page.evaluate(() => ({
+        rad: !!document.querySelector('svg[data-kontakt]'),
+        weg: document.querySelector('nav[aria-label="Weg"]')?.textContent ?? '',
+        vorn: [...document.querySelectorAll('svg[data-kontakt] text[font-weight="700"]')].map((t) => t.closest('g[role=button]')?.getAttribute('aria-label') ?? ''),
+      }));
+      const richtig = bereich ? !nachher.rad && nachher.weg.includes(stueck) && nachher.weg.includes(bereich)
+        : name === 'Per QR aufnehmen' ? await page.getByRole('button', { name: 'Einladen (Lehrergerät)' }).isVisible()
+          : name.endsWith('Übung öffnen') ? !nachher.rad : nachher.rad && nachher.vorn.some((v) => v.endsWith(` · ${name}`));
+      if (!richtig) falsch.push(`${name} → ${nachher.weg || 'Rad'}`);
+    }
+    pruefe(`Rad: der Druck einer Vorlesehilfe (Klick auf die Gruppe bei 0, 0) wirkt an jedem der ${namen.length} Knöpfe`, falsch.length === 0 && namen.length > 6, falsch.slice(0, 3).join('; '));
+    await frisch();
+    await page.evaluate(() => {
+      window.__ziele = [];
+      for (const art of ['pointerdown', 'pointerup', 'click']) window.addEventListener(art, (e) => window.__ziele.push(e.target.nodeName), true);
+    });
+    for (const art of ['tippen', 'klicken']) {
+      const b = await page.getByRole('button', { name: 'Rechnen', exact: true }).locator('text').boundingBox();
+      if (art === 'tippen') await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2);
+      else await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+      await page.waitForTimeout(500);
+    }
+    const ziele = await page.evaluate(() => window.__ziele);
+    pruefe('Rad: ein echter Tipp oder Klick trifft nie eine Gruppe oder einen Text', ziele.length >= 5 && !ziele.some((z) => z === 'g' || z === 'text'), ziele.join(' '));
+    await frisch();
+  }
   pruefe('Rad: „QR aufnehmen“ sichtbar', await page.getByRole('button', { name: 'Per QR aufnehmen' }).isVisible());
   // The system's back on the page „Gerät aufnehmen“ goes to the wheel, not out of the app.
   await rad().click();

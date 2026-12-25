@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import type { Knoten, SeitenId } from '../../logic/navigation/baum';
-import { abwurf, darfGreifen, istGriffFinger, radWinkel, schwung, winkelDiff } from '../../logic/navigation/rad';
+import { abwurf, darfGreifen, istGriffFinger, ohneTreffer, radWinkel, schwung, winkelDiff } from '../../logic/navigation/rad';
 import {
   gliederung,
   gruppenMitte,
@@ -241,7 +241,8 @@ export function useGriff(
   };
   return {
     onPointerDown: (e: PointerEvent<SVGSVGElement>) => {
-      if (gesperrt || !darfGreifen(griff.current)) return;
+      // A screen reader's press names no place on the wheel: its click opens the button (`ohneZeiger`).
+      if (gesperrt || ohneTreffer(e.target) || !darfGreifen(griff.current)) return;
       const { x, y } = punkt(e);
       const rad = radAn(x, y);
       if (!rad) return;
