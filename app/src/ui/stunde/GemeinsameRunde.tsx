@@ -1,5 +1,5 @@
 import { Ansage } from '../Ansage';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { anhalten, beimAbspielen, ortSetzen, vorlesen, vorlesenFehler } from '../../io/vorlesen';
 import { dranZeile, hinweisZuruecknehmen, ichTue, kartenVerborgen, meldungZu, offenFuer } from '../../logic/stunde/anzeige';
 import { rundenLevel, zuhoerenMoeglich } from '../../logic/stunde/ablauf';
@@ -10,7 +10,6 @@ import type { AppDaten, RundenLevel, Token } from '../../logic/uebungen/typen';
 import { KlingtFalsch } from '../meldungen/KlingtFalsch';
 import { KartenAnsicht } from '../uebungen/Runde';
 import { GespraechVerlauf } from '../uebungen/GespraechVerlauf';
-import { useNachObenBei } from '../uebungen/fokus';
 import { WahlKarte } from '../uebungen/WahlKarte';
 import { FARBE, LEVEL_GEWAEHLT, NAME_UMBRUCH, NUR_VORLESEN, ZIEL, hauptknopf, knopf, kopfknopf } from '../uebungen/stil';
 import { Fuss } from './Fuss';
@@ -18,6 +17,7 @@ import { ohneTastenwiederholung, useSchrittSperre } from '../uebungen/entprellen
 import { VersionHinweis } from './VersionHinweis';
 import { abdruecke, andereKarten, schrittFehlt, unterRand } from '../../logic/stunde/passung';
 import { endeDurchMeinenTipp } from './fussTipp';
+import { RundenRollen } from './RundenRollen';
 import { Steuerung } from './Steuerung';
 import { useStunde } from './stunde';
 import { WeitereAufgabe } from './WeitereAufgabe';
@@ -67,6 +67,7 @@ function Schritt({
   ich,
   hoeren,
   onHoeren,
+  zugRef,
 }: {
   stand: Stand;
   u: LaufendeUebung;
@@ -75,6 +76,8 @@ function Schritt({
   /** Listening mode of this device; lives in the parent because every card and choice makes a new Schritt. */
   hoeren: boolean;
   onHoeren: (hoeren: boolean) => void;
+  /** The step without the conversation so far (RundenRollen brings it into view). */
+  zugRef?: RefObject<HTMLDivElement | null>;
 }) {
   const { anfragen, fuerAlle } = useStunde();
   const schritte = useMemo(() => rundenSchritte(level, u.seed, u.wahlen), [level, u.seed, u.wahlen]);
@@ -137,47 +140,49 @@ function Schritt({
       {level.art === 'geschichte' && level.rollen && (
         <GespraechVerlauf schritte={schritte} bis={u.karte} rollen={level.rollen} onWort={wort} />
       )}
-      {!zuhoeren && schritt.art === 'wahl' && schritt.rolle && level.art === 'geschichte' && level.rollen && meinZug && (
-        <span style={{ fontSize: 22, fontWeight: 700 }}>
-          {level.rollen[schritt.rolle]} {gespraechAnweisung(hoeren)}
-        </span>
-      )}
-      {verborgen && offen ? (
-        // Nobody has grabbed the card yet: there is no explainer to name (regression: „Rate mit – … erklärt“ above „Ich erkläre!“).
-        <p role="status" style={{ margin: 0, fontSize: 28, fontWeight: 700, ...NAME_UMBRUCH }}>
-          🤫 Wer „{ichTue(verbBei(level, schritt))}“ tippt, sieht die Karte – die anderen raten.
-        </p>
-      ) : verborgen ? (
-        <p role="status" style={{ margin: 0, fontSize: 28, fontWeight: 700, ...NAME_UMBRUCH }}>
-          🤫 Rate mit – {name} erklärt. Du siehst die Karte nicht.
-        </p>
-      ) : zuhoeren ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'flex-start' }}>
-          {bild && (
-            <div aria-hidden="true" style={{ fontSize: 96, lineHeight: 1 }}>
-              {bild}
-            </div>
-          )}
+      <div ref={zugRef} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        {!zuhoeren && schritt.art === 'wahl' && schritt.rolle && level.art === 'geschichte' && level.rollen && meinZug && (
+          <span style={{ fontSize: 22, fontWeight: 700 }}>
+            {level.rollen[schritt.rolle]} {gespraechAnweisung(hoeren)}
+          </span>
+        )}
+        {verborgen && offen ? (
+          // Nobody has grabbed the card yet: there is no explainer to name (regression: „Rate mit – … erklärt“ above „Ich erkläre!“).
           <p role="status" style={{ margin: 0, fontSize: 28, fontWeight: 700, ...NAME_UMBRUCH }}>
-            Hör zu – {name} ist dran
+            🤫 Wer „{ichTue(verbBei(level, schritt))}“ tippt, sieht die Karte – die anderen raten.
           </p>
-        </div>
-      ) : schritt.art === 'karte' && karte ? (
-        <KartenAnsicht karte={schritt.karte} stand={karte} onStand={setKarte} onWort={wort} onAnhoeren={abspielen} />
-      ) : schritt.art === 'wahl' ? (
-        <WahlKarte
-          key={`${u.aufgabe}-${u.karte}`}
-          nurHoeren={level.art === 'geschichte' && !!level.rollen}
-          hoerenStart={hoeren}
-          onHoeren={onHoeren}
-          wahl={schritt.wahl}
-          gewaehlt={schritt.gewaehlt}
-          waehlbar={meinZug || gastgeber}
-          onWaehlen={(option) => anfragen({ typ: 'waehlen', aufgabe: u.aufgabe, karte: u.karte, option, leser: leserBei(stand, u.karte, u.aufgabe)?.id ?? null })}
-          onWort={wort}
-          onAnhoeren={abspielen}
-        />
-      ) : null}
+        ) : verborgen ? (
+          <p role="status" style={{ margin: 0, fontSize: 28, fontWeight: 700, ...NAME_UMBRUCH }}>
+            🤫 Rate mit – {name} erklärt. Du siehst die Karte nicht.
+          </p>
+        ) : zuhoeren ? (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14, alignItems: 'flex-start' }}>
+            {bild && (
+              <div aria-hidden="true" style={{ fontSize: 96, lineHeight: 1 }}>
+                {bild}
+              </div>
+            )}
+            <p role="status" style={{ margin: 0, fontSize: 28, fontWeight: 700, ...NAME_UMBRUCH }}>
+              Hör zu – {name} ist dran
+            </p>
+          </div>
+        ) : schritt.art === 'karte' && karte ? (
+          <KartenAnsicht karte={schritt.karte} stand={karte} onStand={setKarte} onWort={wort} onAnhoeren={abspielen} />
+        ) : schritt.art === 'wahl' ? (
+          <WahlKarte
+            key={`${u.aufgabe}-${u.karte}`}
+            nurHoeren={level.art === 'geschichte' && !!level.rollen}
+            hoerenStart={hoeren}
+            onHoeren={onHoeren}
+            wahl={schritt.wahl}
+            gewaehlt={schritt.gewaehlt}
+            waehlbar={meinZug || gastgeber}
+            onWaehlen={(option) => anfragen({ typ: 'waehlen', aufgabe: u.aufgabe, karte: u.karte, option, leser: leserBei(stand, u.karte, u.aufgabe)?.id ?? null })}
+            onWort={wort}
+            onAnhoeren={abspielen}
+          />
+        ) : null}
+      </div>
       <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 17 }}>
         {meldung ? hoerbar(meldung, meldungNr) : null}
       </Ansage>
@@ -208,10 +213,8 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
   // a moment just ahead (regression: the iPads read the old card on). A layout effect: done before the new card can be
   // seen and tapped, so it never stops a clip of the new card.
   useLayoutEffect(() => () => anhalten(), [u?.aufgabe, u?.karte]);
-  // A new card or another task starts at the top of the page, not at the scroll position of the previous one.
-  // (A conversation grows downwards and stays where it is.)
-  const lv = u ? rundenLevel(daten, u.id, u.level) : undefined;
-  const wurzel = useNachObenBei<HTMLElement>(`${u?.aufgabe}:${u?.karte}`, lv?.art === 'geschichte' && lv.rollen !== undefined);
+  const kopf = useRef<HTMLDivElement>(null);
+  const zug = useRef<HTMLDivElement>(null);
   if (!sitzung || !stand || !u) return null;
   const ich = sitzung.ich;
   const level = rundenLevel(daten, u.id, u.level);
@@ -220,6 +223,9 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
   const leser = leserBei(stand, u.karte, u.aufgabe);
   const meinZug = platz?.geraet.id === ich;
   const fertig = u.karte >= u.karten;
+  const gespraech = level?.art === 'geschichte' && level.rollen !== undefined && !fertig;
+  // On an iPad the answers of a conversation also come, or gain buttons, without a new card.
+  const hoertZu = u.zuhoeren && !u.vorgelesen && !meinZug && !(u.modus === 'schnappen' && !leser);
   const naechstes = uebung && rundenLevel(daten, u.id, u.level + 1) ? u.level + 1 : undefined;
   // Another app version may build other cards from the same seed and number (passung.ts).
   const fremd = (id: string) => andereKarten(abdruecke(daten), verbunden.find((v) => v.id === id && !v.getrennt)?.daten, u.id, u.level);
@@ -240,7 +246,6 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
 
   return (
     <main
-      ref={wurzel}
       onKeyDownCapture={ohneTastenwiederholung}
       style={{ position: 'fixed', inset: 0, overflowY: 'auto', touchAction: 'manipulation', background: '#fff', color: FARBE.text, fontFamily: 'system-ui, sans-serif', padding: `16px 16px ${mitFuss ? 0 : unterRand(16)}`, boxSizing: 'border-box' }}
     >
@@ -270,7 +275,7 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
           </div>
         )}
         {gastgeber && weitere && <WeitereAufgabe daten={daten} onFertig={() => setWeitere(false)} />}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', color: FARBE.leise, fontSize: 16 }}>
+        <div ref={kopf} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', color: FARBE.leise, fontSize: 16 }}>
           <span style={NAME_UMBRUCH}>
             {uebung?.name ?? u.id} · Level {u.level + 1}
             {level?.art === 'karten' && !fertig ? ` · ${u.karte + 1} von ${u.karten}` : ''}
@@ -359,13 +364,23 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
               {dranZeile(leser, !!platz, meinZug, verbBei(level, rundenSchritte(level, u.seed, u.wahlen)[u.karte]), offenFuer(stand, ich, u))}
             </div>
             {/* No `wahlen` in the keys: a choice must not remount the step and the bar's contents (the pressed button would lose the focus). */}
-            <Schritt key={`${u.aufgabe}:${u.id}:${u.level}:${u.seed}:${u.karte}:${leser?.id ?? ''}`} stand={stand} u={u} level={level} ich={ich} hoeren={hoeren} onHoeren={setHoeren} />
+            <Schritt key={`${u.aufgabe}:${u.id}:${u.level}:${u.seed}:${u.karte}:${leser?.id ?? ''}`} stand={stand} u={u} level={level} ich={ich} hoeren={hoeren} onHoeren={setHoeren} zugRef={zug} />
             {gastgeber && <Steuerung stand={stand} u={u} />}
             <div style={{ flex: 1 }} />
             <Fuss stand={stand} u={u} level={level} ich={ich} schrittFrei={schrittFrei} />
           </>
         )}
       </div>
+      <RundenRollen
+        kopf={kopf}
+        zug={zug}
+        aufgabe={u.aufgabe}
+        karte={u.karte}
+        fertig={fertig}
+        gastgeber={gastgeber}
+        gespraech={gespraech}
+        inhalt={gespraech && !gastgeber ? `${meinZug}:${hoertZu}` : ''}
+      />
     </main>
   );
 }

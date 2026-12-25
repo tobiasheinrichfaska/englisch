@@ -21,6 +21,12 @@ export const tippVergessen = () => {
 };
 export const tippHolen = (): Tipp | undefined => zuletztGetippt;
 
+/** True when this device's own „Weiter ▶“ or „◀ Zurück“ on card `vorher` turned it. Asks only: the bar still needs the tap. */
+export const schrittDurchMeinenTipp = (vorher: number): boolean => {
+  const t = zuletztGetippt;
+  return !!t && (t.knopf === 'weiter' || t.knopf === 'zurueck') && t.bis >= Date.now() && t.vorher.karte === vorher;
+};
+
 /**
  * True once, when the round has just ended through this device's own tap on „Fertig ✓“ (a fresh tap on „Weiter ▶“
  * from the last card). The bar is gone by then, so the end page asks; a finish made by another device is none

@@ -3098,6 +3098,7 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   await gastgeber.getByLabel('iPad 1 macht mit', { exact: true }).check();
   pruefe('Aufgabe beendet: das Lehrergerät teilt wieder zu', await gastgeber.getByLabel('Level', { exact: true }).isVisible());
   await fussVerdeckt(gastgeber, ipad1, ipad2, pruefe);
+  await rollenBeimBlaettern(gastgeber, ipad1, ipad2, pruefe);
   await paralleleAufgaben(gastgeber, ipad1, ipad2, pruefe);
   await wiederverbinden(gastgeber, ipad1, ipad2, pruefe);
   await neuLaden(gastgeber, ipad1, ipad2, pruefe);
@@ -3155,6 +3156,104 @@ async function fussVerdeckt(gastgeber, ipad1, ipad2, pruefe) {
   await d.setViewportSize({ width: 820, height: 1180 });
   await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
   await zuteilenBereit(gastgeber);
+}
+
+/**
+ * Where the pages scroll when a card turns, on iPads held across. A step of an iPad takes nothing away from the teacher
+ * („Weitere Aufgabe“, the order: regression, the page jumped to the top), yet shows the new card to one who only
+ * watches; a conversation brings the answers of each turn into view above the bar (regression: they lay below it).
+ */
+async function rollenBeimBlaettern(gastgeber, ipad1, ipad2, pruefe) {
+  const quer = (hoehe) => Promise.all([gastgeber, ipad1, ipad2].map((s) => s.setViewportSize({ width: 1080, height: hoehe })));
+  const rollstand = () => gastgeber.evaluate(() => Math.round(document.querySelector('main').scrollTop));
+  const rollen = async (y) => {
+    await gastgeber.evaluate((n) => document.querySelector('main').scrollTo(0, n), y);
+    await gastgeber.waitForTimeout(100);
+    return rollstand();
+  };
+  const oben = (knopf) => knopf.evaluate((e) => Math.round(e.getBoundingClientRect().top));
+  const blaettern = async (seite) => {
+    await seite.getByRole('button', { name: 'Weiter ▶' }).click();
+    await gastgeber.waitForTimeout(800); // the state travels, a smooth scroll ends
+  };
+  const reiter = (n) => gastgeber.getByRole('group', { name: 'Aufgaben' }).getByRole('button', { name: new RegExp(`^Aufgabe ${n}:`) });
+  await quer(736);
+  await gastgeber.getByLabel('iPad 2 macht mit', { exact: true }).uncheck();
+  await gastgeber.getByLabel('Übung', { exact: true }).selectOption({ label: 'Lesen › Zeitformen' });
+  const zuhoeren = gastgeber.getByLabel(/Erst zuhören/);
+  if (await zuhoeren.isChecked()) await zuhoeren.uncheck();
+  await gastgeber.getByRole('button', { name: /^Für 2 Kinder starten ▶$/ }).click();
+  await ipad1.getByText('Du bist dran, Mia!').waitFor({ timeout: 5000 });
+
+  await gastgeber.getByRole('button', { name: '＋ Weitere Aufgabe' }).click();
+  const starten = gastgeber.getByRole('button', { name: /^Für 2 Kinder starten ▶$/ });
+  await starten.scrollIntoViewIfNeeded();
+  await gastgeber.getByLabel('Übung', { exact: true }).focus();
+  await gastgeber.waitForTimeout(200);
+  const feld = [await rollstand(), await oben(starten)];
+  await blaettern(ipad1);
+  const feldNachher = [await rollstand(), await oben(starten)];
+  pruefe('iPad blättert, während das Lehrergerät eine weitere Aufgabe zuteilt: der Knopf bleibt, wo er war',
+    feld[0] > 100 && feld[1] === feldNachher[1] && (await gastgeber.evaluate(() => document.activeElement?.tagName)) === 'SELECT', `${feld} → ${feldNachher}`);
+  await blaettern(gastgeber);
+  const karte = await gastgeber.getByText(/· 3 von \d+/).evaluate((e) => Math.round(e.getBoundingClientRect().top));
+  pruefe('Eigenes „Weiter ▶“ bei offenem „Weitere Aufgabe“: die Karte steht oben im Bild', karte >= 0 && karte < 80, `y ${karte}`);
+  await gastgeber.getByRole('button', { name: '＋ Weitere Aufgabe' }).click();
+
+  const spaeter = gastgeber.getByRole('button', { name: / später$/ }).first();
+  await rollen(9999);
+  const pfeil = [await rollstand(), await oben(spaeter)];
+  await blaettern(ipad1);
+  const pfeilNachher = [await rollstand(), await oben(spaeter)];
+  pruefe('iPad blättert, während das Lehrergerät bei „Reihenfolge ab der nächsten Karte“ ist: ↓ bleibt unter dem Finger',
+    pfeil[0] > 0 && Math.abs(pfeil[1] - pfeilNachher[1]) <= 1, `${pfeil} → ${pfeilNachher}`);
+  await blaettern(gastgeber);
+  pruefe('Eigenes „Weiter ▶“ von dort: die neue Karte beginnt oben', (await rollstand()) === 0, `${await rollstand()}`);
+  await quer(480);
+  const gelesen = await rollen(110);
+  await blaettern(ipad1);
+  pruefe('Das Lehrergerät schaut nur zu (Karte angerollt), das iPad blättert: die neue Karte beginnt oben',
+    gelesen > 0 && (await rollstand()) === 0, `${gelesen} → ${await rollstand()}`);
+  await quer(736);
+
+  // Task 2, a conversation on iPad 2.
+  await gastgeber.getByRole('button', { name: '＋ Weitere Aufgabe' }).click();
+  await gastgeber.getByLabel('Übung', { exact: true }).selectOption({ label: 'Sprechen › Gespräche' });
+  await gastgeber.getByLabel('Level', { exact: true }).selectOption({ index: 1 });
+  await starten.click();
+  await ipad2.getByText('Du bist dran, Tom!').waitFor({ timeout: 5000 });
+  /** The answers not wholly in view above the bar; at least two are asked for. */
+  const verdeckt = (seite) => seite.evaluate(() => {
+    const leiste = document.querySelector('[data-testid=fuss]').getBoundingClientRect().top;
+    const antworten = [...document.querySelectorAll('main [role=group][aria-label^="Antwort "]')];
+    const fehlt = antworten.filter((e) => e.getBoundingClientRect().top < 0 || e.getBoundingClientRect().bottom > leiste).map((e) => e.getAttribute('aria-label'));
+    return antworten.length < 2 ? ['zu wenige Antworten'] : fehlt;
+  });
+  const fehlt = [];
+  for (let i = 0; i < 5; i += 1) {
+    await ipad2.waitForTimeout(500);
+    fehlt.push(...(await verdeckt(ipad2)).map((x) => `iPad 2, Zeile ${i + 1}: ${x}`), ...(await verdeckt(gastgeber)).map((x) => `Lehrergerät, Zeile ${i + 1}: ${x}`));
+    if (i === 4) break;
+    await ipad2.getByRole('button', { name: /^A sagen$/ }).click();
+    await blaettern(ipad2);
+  }
+  pruefe('Gespräch quer (1080×736), 5 Zeilen: die Antworten stehen jedes Mal ganz über der unteren Leiste – iPad und Lehrergerät', fehlt.length === 0, fehlt.join(' | '));
+  const gelesenOben = await rollen(0);
+  await blaettern(ipad1);
+  pruefe('Eine Aufgabe, deren Reiter nicht offen ist, blättert: die Seite des Lehrergeräts rollt nicht', gelesenOben === 0 && (await rollstand()) === 0, `${await rollstand()}`);
+  await reiter(1).click();
+  await rollen(9999);
+  await reiter(2).evaluate((e) => e.click()); // no scrolling by the click itself
+  await gastgeber.waitForTimeout(800);
+  const nachReiter = await verdeckt(gastgeber);
+  pruefe('Reiter gewechselt zum Gespräch: die Antworten der jetzigen Zeile sind im Bild', nachReiter.length === 0, nachReiter.join(' | '));
+  await Promise.all([gastgeber, ipad1, ipad2].map((s) => s.setViewportSize({ width: 820, height: 1180 })));
+  for (let i = 0; i < 2; i += 1) {
+    await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).first().click();
+    await gastgeber.waitForTimeout(1000); // the button rests for a moment after a task ended
+  }
+  await zuteilenBereit(gastgeber);
+  await gastgeber.getByLabel('iPad 2 macht mit', { exact: true }).check();
 }
 
 /**
