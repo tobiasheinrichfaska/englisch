@@ -307,7 +307,9 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
    Danach: Auf iPad 2 steht „Tom war in dieser Runde schon dran – erst die anderen.“ und nur noch „Ich lese! (Ben)“; auf iPad 1 haben Mia und Lea „Ich lese!“. Hätte ein iPad kein Kind mehr, das schnappen darf, stünde dort oben nur „Wer liest? Noch offen.“.
 4. Mia schnappt die nächste Karte, danach Ben die übernächste (jeweils vorlesen, „Vorgelesen ✓“, „Weiter ▶“).
    Danach: Bei der vierten Karte ist **Lea von selbst dran** („Du bist dran, Lea!“) – niemand muss schnappen. **Nicht offensichtlich:** Wer als Letzter übrig ist, bekommt die Karte; danach beginnt eine neue Runde, und alle vier dürfen wieder schnappen.
-5. Bei einer offenen Karte auf dem Lehrergerät unten bei „Jetzt liest:“ ein Kind wählen, das in dieser Runde schon gelesen hat.
+4a. Lea liest vor, **„Vorgelesen ✓“**, **„Weiter ▶“**. Dann auf dem Lehrergerät **„◀ Zurück“** und gleich wieder **„Weiter ▶“** (je eine halbe Sekunde warten).
+   Danach: Bei der fünften Karte dürfen wieder alle vier schnappen, auch Lea („Dürfen schnappen: Mia (iPad 1), Tom (iPad 2), Lea (iPad 1), Ben (iPad 2)“). **Nicht offensichtlich:** Eine fertige Runde bleibt fertig, auch wenn man zurückblättert.
+5. Mia schnappt und liest die fünfte Karte, **„Weiter ▶“**. Bei der nächsten, offenen Karte auf dem Lehrergerät unten bei „Jetzt liest:“ wieder **Mia** wählen (sie hat in dieser Runde schon gelesen).
    Danach: Dieses Kind ist dran – das Lehrergerät darf jede Karte jedem Kind der Aufgabe geben.
 6. Bei einer offenen Karte, die niemand schnappt, auf dem Lehrergerät **„Weiter ▶“** tippen.
    Danach: Die nächste Karte; die übersprungene zählt für niemanden. **Nicht offensichtlich:** Auf den iPads gibt es „Weiter ▶“ erst, wenn ein Kind die Karte hat.

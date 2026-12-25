@@ -82,7 +82,8 @@ export interface LaufendeUebung {
   /**
    * „Schnappen“: the first card of the current round (regression: counted from a window that moved with the
    * card, the rounds split wrongly past card 40). A round ends when every child of the task at a device has read —
-   * or when it has lasted RUECKBLICK cards (the readers before stay for going back, not for the round).
+   * or when it has lasted RUECKBLICK cards (the readers before stay for going back, not for the round). After going
+   * back it may stand ahead of the current card: the rounds before are over, their cards count for nobody any more.
    * „Reihum“: the first card the order `reihe` counts from — the teacher set it anew, or a child left; who reads the
    * cards before is written down in `vergeben`, from there on an entry is a card given by hand. Only the host reads it
    * (`turnusLeser`).

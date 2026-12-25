@@ -958,8 +958,40 @@ describe('Schnappen: begrenzt, und Zurück behält die Leser', () => {
     expect(leserBei(s, 2, 'a1')?.name).toBe('Ben');
     s = ok(zurueck(s, H.id, 2));
     expect(leserBei(s, 1, 'a1')?.name).toBe('Tom');
-    // The round's start never stands ahead of the card: the state stays one every iPad takes.
-    expect(an(s, 'a1').rundeAb).toBeLessThanOrEqual(an(s, 'a1').karte);
+    // The round that is over stays over (it began anew at the current card), and every iPad takes the state.
+    expect(an(s, 'a1').rundeAb).toBe(3);
     expect(geraetEmpfaengt(undefined, standText(s), H.id, A.id).art).toBe('stand');
+  });
+  it('„◀ Zurück“ und „Weiter ▶“ über den Anfang einer Runde: es dürfen dieselben Kinder schnappen wie vorher', () => {
+    let s = lang();
+    for (const [k, name] of [[0, 'Mia'], [1, 'Tom'], [2, 'Ben']] as const) {
+      s = ok(weiter(ok(schnappen(s, s.sitzt[kid(s, name)] ?? '', kid(s, name), k)), H.id, k));
+    }
+    const hinUndHer = (n: number) => {
+      for (let i = 0; i < n; i += 1) s = ok(zurueck(s, H.id));
+      for (let i = 0; i < n; i += 1) s = ok(weiter(s, H.id));
+      return schnappenDarf(s, 'a1').map((k) => k.name);
+    };
+    // A new round: all three. Regression: Ben „war in dieser Runde schon dran“.
+    expect(hinUndHer(1)).toEqual(['Mia', 'Tom', 'Ben']);
+    // Mia has read in the new round: the two others. Regression: Tom got the card by himself, Ben could not grab it.
+    s = ok(weiter(ok(schnappen(s, s.sitzt[kid(s, 'Mia')] ?? '', kid(s, 'Mia'), 3)), H.id, 3));
+    expect(hinUndHer(3)).toEqual(['Tom', 'Ben']);
+    expect(leserBei(s, 4, 'a1')).toBeUndefined();
+  });
+  it('weiter zurück, als die Leser behalten werden: an den wieder offenen Karten liest keiner zweimal hintereinander', () => {
+    let s = lang();
+    const lesen = () => {
+      const kind = schnappenDarf(s, 'a1')[0]; // the greediest of those who may
+      if (kind) s = ok(schnappen(s, s.sitzt[kind.id] ?? '', kind.id));
+      const name = leserBei(s, an(s, 'a1').karte, 'a1')?.name;
+      s = ok(weiter(s, H.id));
+      return name;
+    };
+    for (let k = 0; k < 30; k += 1) lesen();
+    for (let k = 0; k < 30; k += 1) s = ok(zurueck(s, H.id));
+    for (let k = 0; k <= VORAUS; k += 1) s = ok(weiter(s, H.id));
+    expect(leserBei(s, VORAUS + 1, 'a1')).toBeUndefined();
+    expect([lesen(), lesen(), lesen()]).toEqual(['Mia', 'Tom', 'Ben']);
   });
 });
