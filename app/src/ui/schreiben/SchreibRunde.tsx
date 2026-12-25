@@ -133,6 +133,9 @@ export function SchreibRunde({
   const neinRef = useRef<HTMLButtonElement>(null);
   // After „Ja, Geschichte löschen“ the pressed button and „Nein“ are gone: focus goes to the main button („Los ▶“).
   const losKnopf = useFokusBei<HTMLButtonElement>(phase !== 'schreiben' && stand.eintraege.length === 0);
+  // The exercise opens on its start page: the main button takes the focus as in every other exercise, with a story too
+  // („Weiterschreiben ▶“). Without this the focus fell to „Zurück zu englisch“ or outside the page. Once per mount only.
+  useEffect(() => losKnopf.current?.focus({ preventScroll: true }), [losKnopf]);
   // „Nein“ is gone after its press: focus goes back to „Neue Geschichte“, the button that opened the question (not a
   // „Level N“ / „Namen ändern“ control: those are data-fokus-nie). „Ja“ is not handled here: see „Los ▶“ above.
   const neuRef = useRef<HTMLButtonElement>(null);

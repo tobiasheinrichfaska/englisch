@@ -2058,6 +2058,14 @@ async function uebungen(engine, pruefe) {
   await tippe(page.getByRole('button', { name: /Weiterschreiben/ }));
   await fokusNichtBody('Fokus: „Weiterschreiben ▶“');
   await zurueck();
+  // With a story begun the start page takes the focus like every other one: it stayed on „Zurück zu englisch“ (coming
+  // from the exercise beside it) or outside the page (from the wheel), and the next Enter left the exercise.
+  await oeffne('Schreiben · Lesen');
+  await fokusGenau('Fokus: „Schreiben“ mit angefangener Geschichte vom Rad – der Fokus liegt auf „Weiterschreiben ▶“', 'BUTTON|Weiterschreiben ▶');
+  await tippe(page.getByRole('button', { name: /^Nebenan: / }).first());
+  await tippe(page.getByRole('button', { name: 'Nebenan: Schreiben' }));
+  await fokusGenau('Fokus: „Schreiben“ mit angefangener Geschichte von nebenan – der Fokus liegt auf „Weiterschreiben ▶“', 'BUTTON|Weiterschreiben ▶');
+  await zurueck();
 
   pruefe('Übungen: keine Fehler in der Konsole', fehler.length === 0, fehler.join(' | '));
   await browser.close();

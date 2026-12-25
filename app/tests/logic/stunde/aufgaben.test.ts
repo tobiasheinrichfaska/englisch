@@ -42,6 +42,7 @@ import {
   uebungBeenden,
   uebungStarten,
   vorgelesen,
+  waehlen,
   weiter,
   zurueck,
   type Ergebnis,
@@ -475,6 +476,60 @@ describe('Reihum: a child taken out in the middle of a card (regression)', () =>
   it('a card given by hand: nobody is skipped when the child whose place it took leaves', () => {
     const t = ok(kindWeg(ok(karteVergeben(mitten(), 1, k('Mia'))), k('Tom')));
     expect(leser(t, 1, 2, 3)).toEqual(['Mia', 'Ben', 'Mia']);
+  });
+
+  // Mia → Tom → Ben → Lea, on card `karte`.
+  const viere = (karte = 0): Stand => {
+    let s = ok(uebungStarten(s0, 'zoo', 26, 7, { kinder: ids(s0, 'Mia', 'Tom', 'Lea', 'Ben') }));
+    for (let i = 0; i < karte; i += 1) s = ok(weiter(s, H.id, i));
+    return s;
+  };
+  const kasten = (s: Stand) => naechsteReihe(s).map((x) => x.name);
+
+  it('the order was set anew on this card: its first child takes over, not the last (R101-S1)', () => {
+    for (const karte of [0, 5]) {
+      const s = viere(karte);
+      const jetzt = leser(s, karte)[0] as string;
+      const [a, b, c] = kasten(s).filter((n) => n !== jetzt) as [string, string, string];
+      const neu = ok(reiheAendern(s, [k(a), k(b), k(jetzt), k(c)]));
+      expect(hostNachrichtLesen(standText(neu)).ok).toBe(true);
+      for (const t of [neu, ok(zurueck(ok(weiter(neu, H.id)), H.id))]) {
+        const u = ok(kindWeg(t, k(jetzt)));
+        expect(leser(u, karte, karte + 1, karte + 2, karte + 3)).toEqual([a, b, c, a]);
+        expect(kasten(u)).toEqual([b, c, a]);
+      }
+      // Another child leaves first, then the reader: the same rule.
+      const zwei = ok(kindWeg(ok(kindWeg(neu, k(c))), k(jetzt)));
+      expect(leser(zwei, karte, karte + 1, karte + 2)).toEqual([a, b, a]);
+    }
+  });
+
+  it('a card given by hand, then the child whose turn it was leaves, then the reader: the first of the order takes over', () => {
+    const s = ok(kindWeg(ok(karteVergeben(viere(), 0, k('Ben'))), k('Mia')));
+    expect(kasten(s)).toEqual(['Tom', 'Ben', 'Lea']);
+    const t = ok(kindWeg(s, k('Ben')));
+    expect(leser(t, 0, 1, 2)).toEqual(['Tom', 'Lea', 'Tom']);
+  });
+
+  it('a card given by hand goes back to the child whose turn it was, also after another child left', () => {
+    let s = ok(kindWeg(viere(), k('Ben')));
+    s = ok(kindWeg(ok(karteVergeben(s, 0, k('Tom'))), k('Tom')));
+    expect(leser(s, 0, 1, 2)).toEqual(['Mia', 'Lea', 'Mia']);
+  });
+
+  it('a new choice after going back shortens the steps: the order counts from the next card on again', () => {
+    const wahl = (_u: string, _l: number, _s: number, w: readonly number[]) => [
+      { art: 'wahl' as const, optionen: 2, ...(w[0] === undefined ? {} : { gewaehlt: w[0] }) },
+      ...Array.from({ length: w[0] === 1 ? 1 : 6 }, () => ({ art: 'karte' as const })),
+    ];
+    let s = ok(uebungStarten(s0, 'geschichten', 7, 7, { kinder: ids(s0, 'Mia', 'Tom', 'Ben') }));
+    s = ok(waehlen(s, H.id, 0, 0, wahl));
+    for (let i = 0; i < 4; i += 1) s = ok(weiter(s, H.id));
+    s = ok(reiheAendern(s, naechsteReihe(s).map((x) => x.id).reverse()));
+    for (let i = 0; i < 4; i += 1) s = ok(zurueck(s, H.id));
+    s = ok(waehlen(s, H.id, 0, 1, wahl));
+    expect(an(s, 'a1').karten).toBe(2);
+    expect(hostNachrichtLesen(standText(s)).ok).toBe(true);
   });
 
   it('all of them taken out: the order is never empty, every device takes the state', () => {
