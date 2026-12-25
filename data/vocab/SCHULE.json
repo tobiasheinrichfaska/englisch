@@ -30,7 +30,7 @@
     {"emoji": "🔤", "en": "letter", "de": "Buchstabe", "find": ["letter"]},
     {"emoji": "🎲", "en": "game", "de": "Spiel", "nah": ["spiel"], "find": ["game"]},
     {"emoji": "📖", "en": "read", "de": "lesen", "nah": ["buch", "stift"], "find": ["read"]},
-    {"emoji": "✍️", "en": "write", "de": "schreiben", "nah": ["stift"], "find": ["write"]},
+    {"emoji": "✍️", "en": "write", "de": "schreiben", "nah": ["stift", "rechts"], "find": ["write"]},
     {"emoji": "👂", "en": "listen", "de": "zuhören", "nah": ["hoeren"], "find": ["listen"]},
     {"emoji": "🗣️", "en": "talk", "de": "reden", "nah": ["singen"], "find": ["talk"]},
     {"emoji": "🎤", "en": "sing", "de": "singen", "nah": ["singen"], "find": ["sing"]},

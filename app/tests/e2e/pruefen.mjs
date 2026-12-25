@@ -2325,6 +2325,23 @@ async function langeNamen(engine, pruefe) {
   await browser.close();
 }
 
+/**
+ * Runs in the page: while `window.__stau` is a list, incoming messages wait there; `window.__stauLos()` delivers them in one
+ * go — like a hiccup of the WLAN, after which SCTP hands over everything it had to send again at once.
+ */
+function nachrichtenStauen() {
+  const lauschen = RTCDataChannel.prototype.addEventListener;
+  RTCDataChannel.prototype.addEventListener = function (art, f, ...rest) {
+    if (art !== 'message') return lauschen.call(this, art, f, ...rest);
+    return lauschen.call(this, art, (e) => (window.__stau ? window.__stau.push(() => f.call(this, e)) : f.call(this, e)), ...rest);
+  };
+  window.__stauLos = () => {
+    const wartend = window.__stau ?? [];
+    window.__stau = undefined;
+    for (const zustellen of wartend) zustellen();
+  };
+}
+
 async function verbindung(engine, pruefe) {
   const browser = await playwright[engine].launch();
   // With the sound hook (seiteMitTon): „🔊 Für alle“ is checked on every device of the lesson; and every peer
@@ -2334,6 +2351,7 @@ async function verbindung(engine, pruefe) {
   const neu = async (uhrVorgehen = 0) => {
     const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
     await context.addInitScript(verbindungenMerken);
+    await context.addInitScript(nachrichtenStauen);
     if (uhrVorgehen) {
       await context.addInitScript((ms) => {
         const echt = Date.now;
@@ -2552,15 +2570,44 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   const spanne = zeiten.every(Number.isFinite) ? Math.max(...zeiten) - Math.min(...zeiten) : Infinity;
   pruefe('„🔊 Für alle“: der Satz beginnt am Lehrergerät und auf beiden iPads gleichzeitig (< 300 ms) – auch mit einer Uhr, die 3 s vorgeht', spanne < 300,
     zeiten.every(Number.isFinite) ? `Abstand ${spanne} ms` : `gestartet: ${zeiten.map((z) => (Number.isFinite(z) ? 'ja' : 'nein')).join(', ')}`);
-  await gastgeber.getByLabel(/Für alle/).uncheck();
+  {
+    // iPad 1 refuses the clip (as iPadOS before the first tap): the red hint shows there. The next clip for all sounds:
+    // the hint goes with it, not only with the next card.
+    const hinweis = ipad1.getByText('Vorlesen hat nicht geklappt', { exact: false });
+    await ipad1.evaluate(() => {
+      window.__playOrig = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('blockiert', 'NotAllowedError'));
+    });
+    await gastgeber.getByRole('button', { name: '🔊 Anhören' }).click();
+    const gezeigt = await hinweis.waitFor({ timeout: 5000 }).then(() => true, () => false);
+    await ipad1.evaluate(() => {
+      HTMLMediaElement.prototype.play = window.__playOrig;
+      window.__beginn = [];
+    });
+    await gastgeber.getByRole('button', { name: '🔊 Anhören' }).click();
+    const klingt = Number.isFinite(await beginn(ipad1));
+    const weg = await hinweis.waitFor({ state: 'detached', timeout: 2000 }).then(() => true, () => false);
+    pruefe('„🔊 Für alle“: der Hinweis „nicht geklappt“ am iPad verschwindet, sobald dort der nächste Clip klingt', gezeigt && klingt && weg,
+      `Hinweis gezeigt: ${gezeigt}, Clip klingt: ${klingt}, Hinweis weg: ${weg}`);
+  }
   // A wrong pronunciation can be reported to the teacher's device.
   await ipad1.getByRole('button', { name: /Klingt falsch\? Aussprache von/ }).click();
   pruefe('„Klingt falsch?“ am iPad kommt beim Lehrergerät an – unter „iPad 1“, mit der Übung der Aufgabe', await gastgeber
     .waitForFunction(() => JSON.parse(localStorage.getItem('englisch-meldungen') ?? '[]')
       .some((m) => m.von === 'iPad 1' && m.wo.startsWith('Geschichten · Level ')), null, { timeout: 5000 })
     .then(() => true, () => false));
+  // The new card and its „🔊 Für alle“ reach iPad 1 in one go (a hiccup of the WLAN): the clip sounds there all the same.
+  await ipad1.evaluate(() => {
+    window.__stau = [];
+    window.__beginn = [];
+  });
   await gastgeber.getByRole('button', { name: 'Weiter ▶' }).click();
   await ipad2.getByText('Du bist dran, Ben!').waitFor({ timeout: 5000 });
+  await gastgeber.getByRole('button', { name: '🔊 Anhören' }).click();
+  await ipad1.waitForFunction(() => window.__stau.length >= 2, null, { timeout: 5000 });
+  await ipad1.evaluate(() => window.__stauLos());
+  pruefe('„🔊 Für alle“: neue Karte und Satz kommen am iPad auf einmal an – der Satz klingt trotzdem', Number.isFinite(await beginn(ipad1)));
+  await gastgeber.getByLabel(/Für alle/).uncheck();
   // Card 3 (Ben on iPad 2): „◀ Zurück“ is enabled. With a slow answer from the host (250 ms) the keyboard focus must not drift to
   // „◀ Zurück“ while „Vorgelesen ✓“ waits; it ends on „Weiter ▶“ (the bar's own focus handling).
   const vorgelesen = ipad2.getByRole('button', { name: 'Vorgelesen ✓', exact: true });
@@ -3769,6 +3816,81 @@ async function losOhneNamenImVerbund(engine, pruefe) {
 }
 
 /**
+ * R98-S1: the lesson ends while an iPad shows its join page. That page starts anew with the camera on; it must read the
+ * next lesson's invitation (it showed a live camera and ignored every code). The camera is a canvas showing `__code`.
+ */
+async function scannenNachEnde(engine, pruefe) {
+  const browser = await playwright[engine].launch();
+  const neu = async () => (await seiteMitTon(await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true }))).page;
+  const gastgeber = await neu();
+  const ipad = await neu();
+  await ipad.addInitScript(() => {
+    const kamera = async (wunsch) => {
+      if (!wunsch.video) throw new DOMException('no microphone here', 'NotFoundError');
+      const flaeche = document.createElement('canvas');
+      flaeche.width = flaeche.height = 480;
+      const stift = flaeche.getContext('2d');
+      const malen = () => {
+        stift.fillStyle = '#fff';
+        stift.fillRect(0, 0, 480, 480);
+        if (!window.__code) return;
+        stift.save();
+        stift.translate(10, 10);
+        stift.scale(460 / window.__code.seite, 460 / window.__code.seite);
+        stift.fillStyle = '#000';
+        stift.fill(new Path2D(window.__code.pfad));
+        stift.restore();
+      };
+      malen();
+      setInterval(malen, 100);
+      return flaeche.captureStream(10);
+    };
+    // A plain assignment does not stick in WebKit: the real (missing) camera would be asked.
+    Object.defineProperty(MediaDevices.prototype, 'getUserMedia', { configurable: true, writable: true, value: kamera });
+    Object.defineProperty(navigator.mediaDevices, 'getUserMedia', { configurable: true, writable: true, value: kamera });
+  });
+  await gastgeber.goto(NETZ_SEITE);
+  if (!(await gastgeber.evaluate(() => typeof RTCPeerConnection === 'function'))) {
+    await browser.close();
+    return;
+  }
+  /** The invitation the teacher's device shows, held in front of the iPad's camera; true when the iPad answers it. */
+  const scannen = async () => {
+    const bild = gastgeber.getByRole('img', { name: 'Einladung', exact: true });
+    await bild.waitFor({ timeout: 15000 });
+    const code = await bild.evaluate((e) => ({ seite: Number(e.getAttribute('viewBox').split(' ')[2]), pfad: e.querySelector('path').getAttribute('d') }));
+    await ipad.evaluate((c) => { window.__code = c; }, code);
+    const ok = await ipad.getByRole('img', { name: 'Antwort' }).waitFor({ timeout: 15000 }).then(() => true, () => false);
+    await ipad.evaluate(() => { window.__code = undefined; });
+    return ok;
+  };
+  const verbinden = async () => {
+    await gastgeber.getByTestId('antwort-eingabe').fill(await ipad.getByTestId('antwort-text').inputValue());
+    await gastgeber.getByRole('button', { name: 'Verbinden' }).click();
+    return ipad.getByText('Dieses Gerät heißt jetzt „iPad 1“.').waitFor({ timeout: 20000 }).then(() => true, () => false);
+  };
+  try {
+    await gastgeber.getByRole('button', { name: 'Per QR aufnehmen' }).click();
+    await gastgeber.getByRole('button', { name: 'Einladen (Lehrergerät)' }).click();
+    await ipad.goto(NETZ_SEITE);
+    await ipad.getByRole('button', { name: 'Per QR aufnehmen' }).click();
+    await ipad.getByRole('button', { name: 'Beitreten (iPad)' }).click();
+    pruefe('Einladung in der App gescannt: das iPad antwortet und ist in der Stunde', (await scannen()) && (await verbinden()));
+    await gastgeber.getByRole('button', { name: 'Stunde beenden' }).click();
+    await gastgeber.getByRole('button', { name: 'Ja, Stunde beenden' }).click();
+    await ipad.getByText('Die Kamera auf den Code des Lehrergeräts halten.').waitFor({ timeout: 10000 });
+    await gastgeber.waitForTimeout(1000); // past the step guard
+    await gastgeber.getByRole('button', { name: 'Einladen (Lehrergerät)' }).click();
+    const gelesen = await scannen();
+    pruefe('Stunde beendet, das iPad blieb auf „Beitreten“: seine Kamera liest die nächste Einladung', gelesen);
+    pruefe('… und das iPad ist in der neuen Stunde', gelesen && (await verbinden()));
+  } catch (e) {
+    pruefe('Scannen nach dem Ende der Stunde ohne Abbruch', false, abbruch(e));
+  }
+  await browser.close();
+}
+
+/**
  * An invitation link used up by „Zurück zum Rad“ must leave no #fragment on the entry the user ends on (a
  * reload would open the used-up invitation again), and opening and closing must not grow the history.
  */
@@ -4182,6 +4304,7 @@ for (const engine of engines) {
     await tonBeitritt(engine, pruefe);
     await tonOhneEinladung(engine, pruefe);
     await antwortOhneVerbindung(engine, pruefe);
+    await scannenNachEnde(engine, pruefe);
     await einladungVerbraucht(engine, pruefe);
     await losOhneNamenImVerbund(engine, pruefe);
     await neuladenVerlauf(engine, pruefe);

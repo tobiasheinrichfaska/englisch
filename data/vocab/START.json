@@ -25,13 +25,13 @@
     {"emoji": "📸", "en": "photo", "de": "Foto", "nah": ["foto"], "find": ["photo"]},
     {"emoji": "👸", "en": "queen", "de": "Königin", "nah": ["krone", "person"], "find": ["queen"]},
     {"emoji": "🏃", "en": "run", "de": "rennen", "nah": ["sport"], "find": ["run"]},
-    {"emoji": "☀️", "en": "sun", "de": "Sonne", "nah": ["wetter", "heiss", "sonne"], "find": ["sun"]},
+    {"emoji": "☀️", "en": "sun", "de": "Sonne", "nah": ["wetter", "heiss", "sonne", "sohn"], "find": ["sun"]},
     {"emoji": "🐯", "en": "tiger", "de": "Tiger", "nah": ["grosskatze"], "find": ["tiger"]},
     {"emoji": "⬆️", "en": "up", "de": "hoch, oben", "find": ["up"]},
     {"emoji": "🎬", "en": "video", "de": "Video", "find": ["video"]},
     {"emoji": "💧", "en": "water", "de": "Wasser", "nah": ["getraenk", "regen"], "find": ["water"]},
     {"emoji": "6️⃣", "en": "six", "de": "sechs", "abc": "x", "find": ["six"]},
-    {"emoji": "✅", "en": "yes", "de": "ja", "find": ["yes"]},
+    {"emoji": "✅", "en": "yes", "de": "ja", "nah": ["rechts"], "find": ["yes"]},
     {"emoji": "🦓", "en": "zebra", "de": "Zebra", "find": ["zebra"]},
     {"emoji": "🐾", "en": "zoo", "de": "Zoo", "find": ["zoo"]}
   ]

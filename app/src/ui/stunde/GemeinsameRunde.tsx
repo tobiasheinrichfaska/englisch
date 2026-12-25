@@ -1,6 +1,6 @@
 import { Ansage } from '../Ansage';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { anhalten, ortSetzen, vorlesen, vorlesenFehler } from '../../io/vorlesen';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { anhalten, beimAbspielen, ortSetzen, vorlesen, vorlesenFehler } from '../../io/vorlesen';
 import { dranZeile, hinweisZuruecknehmen, ichTue, kartenVerborgen, meldungZu, offenFuer } from '../../logic/stunde/anzeige';
 import { rundenLevel, zuhoerenMoeglich } from '../../logic/stunde/ablauf';
 import { aufgabeName, aufgabeVon, dranBei, geraeteDerAufgabe, istGastgeber, leserBei, type LaufendeUebung, type Stand } from '../../logic/stunde/stunde';
@@ -92,6 +92,8 @@ function Schritt({
     setMeldungText(neu);
     if (neu !== undefined) setMeldungNr((n) => n + 1);
   };
+  // A clip that sounds takes an older hint back, also a clip „🔊 Für alle“ from the teacher's device.
+  useEffect(() => beimAbspielen(() => setMeldungText(undefined)), []);
   // Synchronous playback on all devices: on the teacher's device
   // every 🔊 can sound on all iPads of the task at once.
   // A secret card (Tabu) is never played on all iPads at once: it would say the word to guess aloud.
@@ -203,8 +205,9 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
   const ort = u ? `${uebungMitId(daten, u.id)?.name ?? u.id} · Level ${u.level + 1}` : '';
   useEffect(() => ortSetzen(ort), [ort]);
   // A new card, another task or its end stops a clip still sounding here — also one „🔊 Für alle“ started or set for
-  // a moment just ahead (regression: the iPads read the old card on).
-  useEffect(() => () => anhalten(), [u?.aufgabe, u?.karte]);
+  // a moment just ahead (regression: the iPads read the old card on). A layout effect: done before the new card can be
+  // seen and tapped, so it never stops a clip of the new card.
+  useLayoutEffect(() => () => anhalten(), [u?.aufgabe, u?.karte]);
   // A new card or another task starts at the top of the page, not at the scroll position of the previous one.
   // (A conversation grows downwards and stays where it is.)
   const lv = u ? rundenLevel(daten, u.id, u.level) : undefined;

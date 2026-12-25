@@ -16,10 +16,9 @@ describe('a late clip takes its hint back', () => {
       expect(quelle).toMatch(/setMeldungText\(hinweisZuruecknehmen\(hinweis\)\)/);
     },
   );
-  it('the shared round takes back the hint of a clip played for all (iPad and host)', () => {
+  // The iPad's side of „🔊 Für alle“ (beimAbspielen instead of a callback) is run in fuer-alle-ipad.test.ts.
+  it('the host hands the late-start callback of a clip played for all on', () => {
     const quelle = readFileSync('src/ui/stunde/StundeKontext.tsx', 'utf8');
-    expect(quelle).toMatch(/vorlesen\(v\.text, [^\n]*, spaet\)/);
-    expect(quelle).toMatch(/setMeldungText\(hinweisZuruecknehmen\(hinweis\)\)/);
     expect(quelle).toMatch(/return vorlesen\(text, um, spaet\)/);
     expect(quelle).toMatch(/return vorlesen\(text, undefined, spaet\)/);
   });

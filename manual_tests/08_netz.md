@@ -192,6 +192,8 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
    Danach: Die Rückfrage „Die Stunde auf allen Geräten beenden? Kinder und Plätze werden vergessen.“ mit „Ja, Stunde beenden“ und „Nein“.
 5. Auf **„Ja, Stunde beenden“** tippen.
    Danach: Das Lehrergerät zeigt wieder „Einladen (Lehrergerät)“ / „Beitreten (iPad)“; iPad 1 zeigt „Das Lehrergerät hat die Stunde beendet.“ Auf der offenen Beitreten-Seite von iPad 1 steht weder „Wieder beitreten“ noch „… wieder aufnehmen“.
+   Nun auf dem Lehrergerät **„Einladen (Lehrergerät)“** tippen und auf iPad 1, ohne die Beitreten-Seite zu verlassen, die neue Einladung scannen.
+   Danach: iPad 1 zeigt seine Antwort. Die Antwort **nicht** vor das Lehrergerät halten.
 6. Auf iPad 1 die Seite neu laden.
    Danach: Die Räder – **kein** „Wieder in die Stunde?“.
 7. Eine neue Stunde: iPad 1 tritt über die **Kamera-App** bei (den Code des Lehrergeräts mit der Kamera-App scannen, den

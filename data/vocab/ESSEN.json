@@ -27,7 +27,7 @@
     {"emoji": "🍗", "en": "chicken", "de": "Hähnchen", "nah": ["fleisch"], "find": ["chicken"]},
     {"emoji": "🥩", "en": "meat", "de": "Fleisch", "nah": ["fleisch"], "find": ["meat"]},
     {"emoji": "🍓", "en": "strawberry", "de": "Erdbeere", "nah": ["rotfrucht"], "find": ["strawberry"]},
-    {"emoji": "🍐", "en": "pear", "de": "Birne", "find": ["pear"]},
+    {"emoji": "🍐", "en": "pear", "de": "Birne", "nah": ["paar"], "find": ["pear"]},
     {"emoji": "🍋", "en": "lemon", "de": "Zitrone", "find": ["lemon"]},
     {"emoji": "🍇", "en": "grapes", "de": "Weintrauben", "find": ["grapes"]},
     {"emoji": "🍒", "en": "cherry", "de": "Kirsche", "nah": ["rotfrucht"], "find": ["cherry"]},

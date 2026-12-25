@@ -1376,6 +1376,16 @@ BILD_AEHNLICH = [
 ]
 
 
+# Step 2 is heard only: a word that sounds like another English word (British) whose meaning stands on another
+# word's picture (maintained by hand). The word must share a near-set id with each of those pictures' words.
+GLEICHKLANG = {
+    "I": {"see"},  # „eye“: the picture of „see“ is a pair of eyes
+    "sun": {"he", "child"},  # „son“: the boy, the child
+    "write": {"yes", "you", "your"},  # „right“: the tick, the hand pointing right
+    "pear": {"friend", "sister", "brother", "they", "we"},  # „pair“: two people together
+}
+
+
 def test_look_alike_pictures_share_a_near_set_in_every_vocabulary_set():
     woerter = {i["en"]: i for s in VOCAB.values() for i in s["items"]}
     gruppen = [{en for en, i in woerter.items() if _bildfamilie(i["emoji"]) == fam}
@@ -1387,6 +1397,14 @@ def test_look_alike_pictures_share_a_near_set_in_every_vocabulary_set():
             for b in sorted(g):
                 if a < b and woerter[a]["emoji"] != woerter[b]["emoji"] and not set(woerter[a].get("nah", ())) & set(woerter[b].get("nah", ())):
                     fehler.append(f"{a} {woerter[a]['emoji']} / {b} {woerter[b]['emoji']}")
+    assert fehler == [], fehler
+
+
+def test_words_that_sound_like_the_meaning_of_another_picture_share_a_near_set():
+    woerter = {i["en"]: i for v in VOCAB.values() for i in v["items"]}
+    fehler = [f"{wort} / {anderes} {woerter[anderes]['emoji']}"
+              for wort, andere in GLEICHKLANG.items() for anderes in sorted(andere)
+              if not set(woerter[wort].get("nah", ())) & set(woerter[anderes].get("nah", ()))]
     assert fehler == [], fehler
 
 

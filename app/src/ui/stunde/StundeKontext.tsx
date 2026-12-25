@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { namenLaden, namenSpeichern } from '../../io/namen';
 import type { Kanal } from '../../io/netz';
 import { ausFragment } from '../../logic/netz/einladung';
@@ -13,7 +14,7 @@ import {
 } from '../../io/stundeSpeicher';
 import { meldungSpeichern } from '../../io/meldungen';
 import { abstandErreicht } from '../../logic/meldungen/meldungen';
-import { vorlesen } from '../../io/vorlesen';
+import { beimAbspielen, vorlesen } from '../../io/vorlesen';
 import { stundeSchuetzen } from '../../io/wachbleiben';
 import { ablaufAus, zuhoerenFuer } from '../../logic/stunde/ablauf';
 import { ALTES_IPAD_TEXT, abdruecke, type FremdeDaten } from '../../logic/stunde/passung';
@@ -128,6 +129,20 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
   const namenAusstehend = useRef<readonly string[] | undefined>(undefined);
   /** On an iPad: its clock samples against the host's (uhr.ts), for clips the host has played on every iPad. */
   const uhr = useRef<readonly Probe[]>([]);
+  /**
+   * On an iPad: the last hint about a clip of „🔊 Für alle“ („Vorlesen hat nicht geklappt …“). Any clip that sounds
+   * here later takes it back — this one after all, the next one for all, or this iPad's own 🔊.
+   */
+  const tonHinweis = useRef<string | undefined>(undefined);
+  useEffect(
+    () =>
+      beimAbspielen(() => {
+        const hinweis = tonHinweis.current;
+        tonHinweis.current = undefined;
+        setMeldungText(hinweisZuruecknehmen(hinweis));
+      }),
+    [],
+  );
   /** On the host: when each iPad last sent a report — at most one a second counts. */
   const gemeldet = useRef(new Map<string, number>());
   // Back without the two codes (wiederaufnahme.ts): the host's standing places, an iPad's way back.
@@ -390,7 +405,10 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
         // Who this iPad was before this connection, until the first state decides about the stored names.
         let datenDa = false;
         let erstmals: { readonly vorher: Ausweis | undefined } | undefined;
-        kanal.beiNachricht((text) => {
+        // flushSync: each message is on the screen, its effects done, before the next one is handled. After a hiccup of
+        // the WLAN „stand“ (new card) and „spielen“ arrive in one go; the old card's late clean-up then stopped the
+        // new clip, without a hint (regression).
+        kanal.beiNachricht((text) => flushSync(() => {
           if (kanaele.current.get(ZUM_GASTGEBER) !== kanal) return;
           const v = verbindungLesen(text);
           if (v) {
@@ -419,12 +437,11 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
             } else if (v.t === 'zeit') uhr.current = probeDazu(uhr.current, { gesendet: v.a, gastgeber: v.b, zurueck: Date.now() });
             // „🔊 Für alle“ on the teacher's device: this iPad plays the clip when its clock shows the host's moment.
             else if (v.t === 'spielen') {
-              let hinweis: string | undefined;
-              // A clip that sounds after its hint was shown takes the hint back.
-              const spaet = () => setMeldungText(hinweisZuruecknehmen(hinweis));
-              void vorlesen(v.text, ortszeit(v.um, versatz(uhr.current)), spaet).then((ergebnis) => {
-                hinweis = meldungZu(ergebnis, v.text);
-                if (hinweis) setMeldung(hinweis);
+              void vorlesen(v.text, ortszeit(v.um, versatz(uhr.current))).then((ergebnis) => {
+                const hinweis = meldungZu(ergebnis, v.text);
+                if (!hinweis) return;
+                tonHinweis.current = hinweis;
+                setMeldung(hinweis);
               });
             }
             else if (v.t === 'voll') {
@@ -479,7 +496,7 @@ export function StundeAnbieter({ daten, children }: { daten: AppDaten; children:
             ausweisRef.current = a;
             if (!wartet) ausweisSpeichern(a);
           } else if (e.art === 'abgelehnt' || e.art === 'fehler') setMeldung(e.fehler);
-        });
+        }));
         kanal.beiEnde(() => {
           if (kanaele.current.get(ZUM_GASTGEBER) !== kanal) return;
           vomGastgeberGetrennt('Die Verbindung zum Lehrergerät ist beendet.');
