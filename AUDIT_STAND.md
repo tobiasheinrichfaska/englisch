@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-25, after round 96)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-25, after round 97)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -6,7 +6,7 @@ did, how they are run, and what is open. It is a snapshot, not a rule; delete it
 ## Handover to a new chat (Claude Code Web) (paused and taken up again 2026-12-25)
 
 The stop condition was reached (rounds 91 and 92 clean) and the work paused; the maintainer asked for it to go on the
-same day, so a third cycle runs from round 93. The counter is **0** after round 96. A new chat starts nothing on its
+same day, so a third cycle runs from round 93. The counter is **0** after round 97. A new chat starts nothing on its
 own. A new Claude Code Web chat has a fresh clone: `.tmp/` and the old scratchpad are
 gone, so everything needed is in this file and `CLAUDE.md`.
 
@@ -282,6 +282,13 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     PR. In Safari the system back left a running round when another site was open before the app in the tab (WebKit
     skips history entries pushed without a recent tap; only a real „Zurück“ of the browser shows it, `page.goBack()` does
     not); devices on different app versions showed different sums without a hint (now compared per level).
+  - Round 97: five findings (Ton/Shell three, Übungen/UI and Daten one each; none in Stunde/Netz and Build/Doku),
+    each checked by a skeptic (half of the finding on Schreiben was refuted: already noted in round 59). „we“ and „they“
+    and further pairs of look-alike pictures could stand in one choice; a line typed but not taken in was missing from
+    the finished story without a word; a screen reader's press in Chromium opened the wrong exercise on the wheel; in
+    Safari the second back out of „Gemeldete Aussprachen“ left the app; an invitation link opened in a reloaded round
+    blocked the app's own history steps (from the fix of round 96). The app's history entry now has one owner,
+    `io/seitenVerlauf.ts`, checked by random walks over a fake Safari history.
   - No finding: round 59 all five areas; round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
@@ -291,7 +298,7 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
   (counter 1), rounds 73 and 74 had findings (#263 to #265), rounds 75 and 76 were clean (counter 2). Second
   cycle: rounds 77 to 83 had findings (#269 to #282), round 84 was clean (counter 1), rounds 85 to 90 had findings
   (#283 to #294), rounds 91 and 92 were clean (counter 2, the goal of two consecutive clean whole-project rounds).
-  Third cycle: rounds 93 to 96 had findings; the counter is **0** after round 96.
+  Third cycle: rounds 93 to 97 had findings; the counter is **0** after round 97.
 
 ## Known and left (judgement calls, do not report again)
 
@@ -396,6 +403,15 @@ into the card padding, and a 72 px price is 1 px past the edge; in round 52 not 
   first; MT-VG steps 2 and 3 end outside the app; disabled buttons that carry an instruction („Erst lösen“) have a contrast of
   1.8:1 (exempt); printing the app gives one page; `d10-shop` can end without the sandwiches being paid; „Meow“ is usually
   „miaow“ in British spelling, „student“ (g5) next to „pupil“. MT-60 is open on real iPads too.
+- In round 97 not counted: picture pairs left out on purpose (big/giraffe or mountain, sweets/ice cream, video/TV or
+  photo, burger/sandwich, I/hello or pupil, light/sun, cheese/butter, sport/bike or dance, happy/hungry); „hungry“ and
+  „play“ rarely meet the like pictures of the conversations; an uncovered conversation line is covered again after forward
+  and back; „⚑ Klingt falsch?“ stays up to 20 s, also on the next card; „Wörter in drei Schritten“ and „Zahlen und
+  Preise“ have no „◀ Zurück“; when the teacher's device was asleep for 30 s the iPads may need one scan each; the next way
+  back can take up to 4 s to reach an iPad; a clock set back by more than 5 minutes in a lesson can lose the stored
+  lesson at a reload; a press over 500 ms on the wheel does nothing; held Enter on „Text kopieren“ copies repeatedly;
+  a back within the few milliseconds of an own history step can be swallowed; the docstring of `src/logic/app_export.py` omits
+  two level kinds (`preise`, `dreistufen`).
 
 ## Practical notes
 
