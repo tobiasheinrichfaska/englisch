@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { jsonLesen, lesen, loeschen, schreiben } from '../../src/io/speicher';
+import { beiFremderAenderung, jsonLesen, lesen, loeschen, schreiben } from '../../src/io/speicher';
 
 function speicher(): Storage {
   const m = new Map<string, string>();
@@ -20,6 +20,34 @@ function mitFenster(localStorage: unknown): void {
 }
 
 afterEach(() => vi.unstubAllGlobals());
+
+describe('beiFremderAenderung (another tab changed an entry)', () => {
+  it('hears the entry, a cleared storage and the page shown again, nothing else, and nothing after the stop', () => {
+    const fenster = new EventTarget();
+    const seite = Object.assign(new EventTarget(), { visibilityState: 'hidden' });
+    vi.stubGlobal('window', fenster);
+    vi.stubGlobal('document', seite);
+    const f = vi.fn();
+    const stop = beiFremderAenderung('a', f);
+    const fremd = (key: string | null) => fenster.dispatchEvent(Object.assign(new Event('storage'), { key }));
+    const sichtbar = () => seite.dispatchEvent(new Event('visibilitychange'));
+    fremd('b');
+    sichtbar(); // hidden: nobody looks
+    expect(f).not.toHaveBeenCalled();
+    fremd('a');
+    fremd(null);
+    expect(f).toHaveBeenCalledTimes(2);
+    seite.visibilityState = 'visible';
+    sichtbar();
+    fenster.dispatchEvent(new Event('pageshow'));
+    expect(f).toHaveBeenCalledTimes(4);
+    stop();
+    fremd('a');
+    sichtbar();
+    fenster.dispatchEvent(new Event('pageshow'));
+    expect(f).toHaveBeenCalledTimes(4);
+  });
+});
 
 describe('speicher', () => {
   it('works normally', () => {

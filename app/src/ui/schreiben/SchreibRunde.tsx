@@ -1,7 +1,7 @@
 import { Ansage } from '../Ansage';
 import { useEffect, useId, useRef, useState } from 'react';
-import { geschichteLaden, geschichteNurAufDerSeite, geschichteSpeichern } from '../../io/geschichte';
-import { uebernehmen, eintragPruefen, WER_SAGT_DAS, gueltigeFigur, einfuegen, type Eintrag, type Gespeichert } from '../../logic/schreiben/geschichte';
+import { beiFremderGeschichte, geschichteLaden, geschichteNurAufDerSeite, geschichteSpeichern } from '../../io/geschichte';
+import { uebernehmen, eintragPruefen, WER_SAGT_DAS, gueltigeFigur, ohneLetzten, einfuegen, type Eintrag, type Gespeichert } from '../../logic/schreiben/geschichte';
 import { WISCH_GESPERRT, wischGesperrt } from '../../logic/navigation/wischsperre';
 import { zuPhase, type Phase, type SchreibSeite } from '../../logic/schreiben/seite';
 import { sprecher } from '../../logic/uebungen/runde';
@@ -109,6 +109,20 @@ export function SchreibRunde({
     setStand(neu);
     setNichtGespeichert(!geschichteSpeichern(neu));
   };
+  // Another tab wrote on, took a part back or deleted the story: this page shows what is stored now; the line typed here
+  // stays. The question „Ja, Geschichte löschen“ was asked about another story then: it goes.
+  useEffect(
+    () =>
+      beiFremderGeschichte(() => {
+        const neu = geschichteLaden(level.figuren.map((f) => f.name));
+        if (JSON.stringify(neu) === JSON.stringify(stand)) return;
+        setStand(neu);
+        setSeite((s) => ({ ...s, loeschen: false }));
+      }),
+    [level, stand],
+  );
+  // Every change is made on the story stored now, not on the copy this page read: another tab's lines are not lost.
+  const jetzt = () => geschichteLaden(alleFiguren);
   const figuren = stand.figuren.length > 0 ? stand.figuren : alleFiguren;
   const figur = gueltigeFigur(gewaehlt, figuren);
   const wer = sprecher(namen, stand.eintraege.length) ?? '';
@@ -169,7 +183,7 @@ export function SchreibRunde({
   const neuAnfangen = () => {
     // „Ja“ appears where „Neue Geschichte“ was: the second tap of a double tap on that one must not delete the story.
     if (!schrittFrei(true)) return;
-    speichern({ figuren: stand.figuren, eintraege: [] });
+    speichern({ figuren: jetzt().figuren, eintraege: [] });
     setLoeschen(false);
     setFehler(undefined);
     // The deleted story's half-typed line, mode and figure must not open the new story (regression: one „Fertig ✓“
@@ -235,12 +249,10 @@ export function SchreibRunde({
                     key={f.name}
                     type="button"
                     aria-pressed={dabei}
-                    onClick={() =>
-                      speichern({
-                        ...stand,
-                        figuren: dabei ? stand.figuren.filter((n) => n !== f.name) : alleFiguren.filter((n) => n === f.name || stand.figuren.includes(n)),
-                      })
-                    }
+                    onClick={() => {
+                      const alt = jetzt();
+                      speichern({ ...alt, figuren: alleFiguren.filter((n) => (n === f.name ? !dabei : alt.figuren.includes(n))) });
+                    }}
                     style={{ ...klein, ...(dabei ? LEVEL_GEWAEHLT : {}) }}
                   >
                     {f.bild} <span lang="en">{f.name}</span>
@@ -281,12 +293,13 @@ export function SchreibRunde({
       setFehler(r.fehler);
       return;
     }
-    const neu = uebernehmen(stand.eintraege, r.eintrag);
+    const alt = jetzt();
+    const neu = uebernehmen(alt.eintraege, r.eintrag);
     if (!neu.ok) {
       setFehler(neu.fehler);
       return;
     }
-    speichern({ ...stand, eintraege: neu.eintraege });
+    speichern({ ...alt, eintraege: neu.eintraege });
     setText('');
     setFigur(undefined);
     setArt('beschreibung');
@@ -383,7 +396,8 @@ export function SchreibRunde({
               // A double press would take back two parts: the second one is the previous child's, lost for good.
               if (!schrittFrei(true)) return;
               setFehler(undefined);
-              speichern({ ...stand, eintraege: stand.eintraege.slice(0, -1) });
+              const alt = jetzt();
+              speichern({ ...alt, eintraege: ohneLetzten(alt.eintraege, stand.eintraege) });
             }}
           >
             ↩ Letzten Teil zurücknehmen

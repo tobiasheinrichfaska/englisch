@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import roh from '../daten/uebungen.json';
-import { namenLaden, namenSpeichern } from '../io/namen';
+import { beiFremdenNamen, namenLaden, namenSpeichern } from '../io/namen';
 import { eineSeiteOffen, einladungAnnehmen } from '../io/seitenVerlauf';
 import { ausFragment } from '../logic/netz/einladung';
 import { aufgabeVon, imAuftrag, kinderAn } from '../logic/stunde/stunde';
 import { baumAus, uebungMitId } from '../logic/uebungen/menue';
 import { einladungImOffenenTab, type Seite, einmaligesVerbraucht, fragmentAbraeumen, seiteVon, zurueckAuf } from '../logic/navigation/zurueckSeite';
-import { namenNachgefuehrt } from '../logic/uebungen/runde';
+import { gleicheNamen, namenNachgefuehrt, namenZusammen } from '../logic/uebungen/runde';
 import { datenLesen, type AppDaten } from '../logic/uebungen/typen';
 import { MeldungenSeite } from './meldungen/MeldungenSeite';
 import { ReibNavi } from './navigation/ReibNavi';
@@ -59,23 +59,33 @@ function Uebungen({ daten }: { daten: AppDaten }) {
     () => (imVerbund?.stand ? kinderAn(imVerbund.stand, imVerbund.ich).map((k) => k.name) : undefined),
     [imVerbund],
   );
-  // After the lesson the iPad keeps the names it last had there (adjusted while rendering, not in an effect).
+  // After the lesson the iPad keeps the names it last had there, as they are stored (adjusted while rendering, not in an effect).
   const [zuletzt, setZuletzt] = useState<string>();
   const nach = namenNachgefuehrt(amGeraet, zuletzt, amGeraet?.length === 0 ? namenLaden() : undefined);
   // A message of the lesson stands on the wheel for a while (MELDUNG_FRISCH_MS), not until the next lesson.
   const amRad = meldungFrisch ? meldung : undefined;
   if (nach) {
     setZuletzt(nach.zuletzt);
-    if (nach.lokal) setLokal(nach.lokal);
+    setLokal(nach.lokal ?? namenLaden());
   }
+  // Another tab changed the names: this one follows. In a lesson the teacher's device has the word.
+  const inStunde = !!imVerbund;
+  useEffect(() => {
+    if (inStunde) return undefined;
+    return beiFremdenNamen(() => {
+      const neu = namenLaden();
+      setLokal((alt) => (gleicheNamen(alt, neu) ? alt : neu));
+    });
+  }, [inStunde]);
   const namen = amGeraet && amGeraet.length > 0 ? amGeraet : lokal;
   const setNamen = (neu: readonly string[]) => {
     if (imVerbund) {
       anfragen({ typ: 'namen', namen: neu });
       return;
     }
-    setLokal(neu);
-    setNichtGespeichert(!namenSpeichern(neu));
+    const alle = namenZusammen(namenLaden(), lokal, neu);
+    setLokal(alle);
+    setNichtGespeichert(!namenSpeichern(alle));
   };
   // An iPad left a done task („Zurück zu den Übungen“): that task no longer takes the screen.
   const [verlassen, setVerlassen] = useState<string>();

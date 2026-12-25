@@ -430,7 +430,8 @@ export class Wiederaufnahme {
     const weg = rueckwegFuer(v?.ausweis(), this.rueckweg);
     const bytes = weg && ausBase64url(weg.code);
     if (!v || !bytes || v.verbunden() || this.zustand.verbindet) {
-      this.setzen({});
+      // No try follows (the timer is stopped above): „… versucht es gleich noch einmal“ from before would be wrong.
+      this.setzen({ hinweis: undefined });
       return;
     }
     const nr = ++this.versuch;

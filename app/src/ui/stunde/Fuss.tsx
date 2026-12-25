@@ -63,7 +63,7 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
   const hier = gastgeber ? [] : kinderAn(stand, ich).filter((k) => kinderDerAufgabe(stand, u.aufgabe).some((x) => x.id === k.id));
   // „Ich lese!“ was tapped: wait for the host — the grab wins (a new state) or is refused (then tap again).
   // The waiting flags remember the reader they were set for: the bar is not remounted when the reader of the card
-  // changes (that would drop the focus of the teacher's chooser), so a flag of another reader simply does not count.
+  // changes (that would drop the focus of the teacher's chooser), so a flag of another reader does not count.
   const leserId = leser?.id;
   const lesernr = leserId ?? '';
   const [geschnapptBei, setGeschnapptBei] = useState<string | null>(null);
@@ -78,6 +78,10 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
   const [keineAntwortBei, setKeineAntwortBei] = useState<string | null>(null);
   const gesendet = gesendetBei === lesernr;
   const keineAntwort = keineAntwortBei === lesernr;
+  // Another reader has the card: the old tap is over. Given back later, the card must not come with „… hat nicht
+  // geantwortet“ before anything was tapped (adjusted while rendering).
+  if (gesendetBei !== null && !gesendet) setGesendetBei(null);
+  if (keineAntwortBei !== null && !keineAntwort) setKeineAntwortBei(null);
   useEffect(() => {
     if (gesendetBei === null || u.vorgelesen) return undefined;
     const t = window.setTimeout(() => {

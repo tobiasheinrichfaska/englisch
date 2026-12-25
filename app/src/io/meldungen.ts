@@ -2,9 +2,10 @@
 // teacher's device they also hold what the iPads of the lesson sent. Without storage the list lives as long as
 // the page.
 import { meldungDazu, meldungenLesen, type Meldung } from '../logic/meldungen/meldungen';
-import { lesen, schreiben } from './speicher';
+import { beiFremderAenderung, lesen, schreiben } from './speicher';
 
 const SCHLUESSEL = 'englisch-meldungen';
+/** The list while this browser refused to keep it; undefined while the storage holds it (another tab adds there too). */
 let imSpeicher: Meldung[] | undefined;
 const beobachter = new Set<() => void>();
 
@@ -12,16 +13,14 @@ export function meldungenLaden(): Meldung[] {
   if (imSpeicher) return imSpeicher;
   try {
     const text = lesen(SCHLUESSEL);
-    imSpeicher = meldungenLesen(text ? JSON.parse(text) : []);
+    return meldungenLesen(text ? JSON.parse(text) : []);
   } catch {
-    imSpeicher = [];
+    return [];
   }
-  return imSpeicher;
 }
 
 function speichern(liste: Meldung[]): void {
-  imSpeicher = liste;
-  schreiben(SCHLUESSEL, JSON.stringify(liste)); // storage off: the list lives as long as the page
+  imSpeicher = schreiben(SCHLUESSEL, JSON.stringify(liste)) ? undefined : liste;
   for (const f of beobachter) f();
 }
 
@@ -33,8 +32,12 @@ export function meldungenLeeren(): void {
   speichern([]);
 }
 
-/** Called after every change (for the counter on the page); returns the way to stop listening. */
+/** Called after every change, also one of another tab; returns the way to stop listening. */
 export function beiMeldungen(f: () => void): () => void {
   beobachter.add(f);
-  return () => beobachter.delete(f);
+  const fremd = beiFremderAenderung(SCHLUESSEL, f);
+  return () => {
+    beobachter.delete(f);
+    fremd();
+  };
 }

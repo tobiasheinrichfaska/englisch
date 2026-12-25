@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-25, after round 98)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-25, after round 99)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -6,7 +6,7 @@ did, how they are run, and what is open. It is a snapshot, not a rule; delete it
 ## Handover to a new chat (Claude Code Web) (paused and taken up again 2026-12-25)
 
 The stop condition was reached (rounds 91 and 92 clean) and the work paused; the maintainer asked for it to go on the
-same day, so a third cycle runs from round 93. The counter is **0** after round 98. A new chat starts nothing on its
+same day, so a third cycle runs from round 93. The counter is **0** after round 99. A new chat starts nothing on its
 own. A new Claude Code Web chat has a fresh clone: `.tmp/` and the old scratchpad are
 gone, so everything needed is in this file and `CLAUDE.md`.
 
@@ -294,6 +294,12 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     read no code (also in the release of 2026-12-16); after a hiccup of the WLAN an iPad stayed silent when a new card and
     its „🔊 Für alle“ clip arrived in one go; the red hint of a failed clip for all stayed although the next clips sounded;
     „I“ sounds like „eye“ and could stand next to the eyes of „see“ (now a pinned list of sound-alikes, `GLEICHKLANG`).
+  - Round 99: four findings (Ton/Shell, Übungen/UI and Build/Doku one each, one from a browser check that failed now and
+    then; none in Stunde/Netz and Daten). „Der Ton ließ sich nicht starten“ stayed beside „Der Ton läuft“ (all message
+    states gone through, five more outlived their cause); a second tab on one device lost lines of the story and reports and
+    brought removed names back; MT-39 step 5 (from round 98) named the wrong iPad; the teacher's keyboard focus fell to the
+    page when a connection was back within milliseconds (seen in a newer Chromium than the pinned one: run the browser
+    checks now and then with the global Playwright too).
   - No finding: round 59 all five areas; round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
@@ -303,7 +309,7 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
   (counter 1), rounds 73 and 74 had findings (#263 to #265), rounds 75 and 76 were clean (counter 2). Second
   cycle: rounds 77 to 83 had findings (#269 to #282), round 84 was clean (counter 1), rounds 85 to 90 had findings
   (#283 to #294), rounds 91 and 92 were clean (counter 2, the goal of two consecutive clean whole-project rounds).
-  Third cycle: rounds 93 to 98 had findings; the counter is **0** after round 98.
+  Third cycle: rounds 93 to 99 had findings; the counter is **0** after round 99.
 
 ## Known and left (judgement calls, do not report again)
 
@@ -423,6 +429,10 @@ into the card padding, and a 72 px price is 1 px past the edge; in round 52 not 
   conversation is not announced; „Wieder beitreten“ can flash before the greeting; a clip for all that arrives late starts
   late on that iPad; a clip tapped just before another device turns the card can still go out; a raw English browser text
   when WebRTC or the audio context throws; the single-device hint stays while the repeated clip sounds.
+- In round 99 not counted: a camera that is granted but gives no picture leaves the host at „Kamera wird gestartet“ (no
+  proven way there); while the microphone question is open the page already says it listens; a refusal at the teacher's
+  device stays when only the task tab changes; the advice after a failed join stays when that iPad comes back by itself;
+  with storage refused in only one of two tabs that tab keeps its own copy.
 
 ## Practical notes
 

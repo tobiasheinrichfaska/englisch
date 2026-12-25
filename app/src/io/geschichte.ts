@@ -2,7 +2,7 @@
 // Nothing leaves the device; „Neue Geschichte“ deletes it. Storage can be off (private mode, blocked site data, full):
 // then the story lives as long as the page, like the names (a level tap or leaving the exercise must not lose it).
 import { geschichteLesen, type Gespeichert } from '../logic/schreiben/geschichte';
-import { lesen, loeschen, schreiben } from './speicher';
+import { beiFremderAenderung, lesen, loeschen, schreiben } from './speicher';
 
 const SCHLUESSEL = 'englisch-geschichte';
 /** The story as JSON while this browser refused to keep it; undefined while the storage holds the story. */
@@ -19,6 +19,9 @@ export function geschichteLaden(figuren: readonly string[]): Gespeichert {
 
 /** True while the story lives only in this page because the browser refused to keep it (the page then says so). */
 export const geschichteNurAufDerSeite = (): boolean => imSpeicher !== undefined;
+
+/** Called when another tab may have changed the story; returns the way to stop listening. */
+export const beiFremderGeschichte = (f: () => void): (() => void) => beiFremderAenderung(SCHLUESSEL, f);
 
 /** Deletes the stored story. */
 export function geschichteVergessen(): boolean {

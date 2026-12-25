@@ -14,7 +14,7 @@ import { sendezustand } from '../../logic/ton/sendezustand';
 import { anbieten, antworten, beschreibungLesen, beschreibungPacken, neueId, type Kanal } from '../../io/netz';
 import type { AppDaten } from '../../logic/uebungen/typen';
 import { ausgewaehlt } from '../../logic/stunde/stunde';
-import { beitrittBesteht, phaseNach } from '../../logic/stunde/anzeige';
+import { beitrittBesteht, hinweisZuruecknehmen, phaseNach } from '../../logic/stunde/anzeige';
 import { AmGeraet, GeraeteUndKinder } from '../stunde/GeraeteUndKinder';
 import { UebungFuerAlle } from '../stunde/UebungFuerAlle';
 import { useStunde, type Verbunden } from '../stunde/stunde';
@@ -62,10 +62,12 @@ export function StatusZeile({ text, style }: { text: string; style?: CSSProperti
 }
 
 export function Textfeld({ wert, testid, name }: { wert: string; testid: string; name: string }) {
-  const [rueckmeldung, setRueckmeldungText] = useState('');
+  // Said of this very text: a renewed code (the host was away) stands in the same field, and nobody copied that one.
+  const [kopie, setKopie] = useState({ wert, text: '' });
+  const rueckmeldung = kopie.wert === wert ? kopie.text : '';
   const [rueckmeldungNr, setRueckmeldungNr] = useState(0);
-  const setRueckmeldung = (neu: string) => {
-    setRueckmeldungText(neu);
+  const setRueckmeldung = (text: string) => {
+    setKopie({ wert, text });
     setRueckmeldungNr((n) => n + 1);
   };
   const kopieren = () => {
@@ -269,7 +271,10 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
   const [tonAn, setTonAn] = useState(false);
   const tonBytes = einladung && ausFragment(einladung.link);
   const tonZustand = sendezustand(tonAn, tonBytes, einladungFehlt);
+  /** The last „Der Ton ließ sich nicht starten …“: the next tap on the sound button takes it back. */
+  const tonHinweis = useRef<string>(undefined);
   const tonSchalten = () => {
+    setHinweis(hinweisZuruecknehmen(tonHinweis.current));
     if (ton.current) {
       ton.current.stop();
       ton.current = undefined;
@@ -280,7 +285,8 @@ function Gastgeber({ daten, onBeendet, onGestartet }: { daten: AppDaten; onBeend
       ton.current = einladungsSender();
       setTonAn(true);
     } catch (e) {
-      setHinweis(`Der Ton ließ sich nicht starten: ${meldung(e)}`);
+      tonHinweis.current = `Der Ton ließ sich nicht starten: ${meldung(e)}`;
+      setHinweis(tonHinweis.current);
     }
   };
   const einladungsText = einladung?.link;
@@ -739,6 +745,7 @@ function Beitreten({ eingeladen, scannen }: { eingeladen?: Uint8Array | undefine
               const zuletzt = fehlgeschlagen.current;
               if (!bytes || laeuft.current || (zuletzt?.text === text && !abstandErreicht(zuletzt.von, Date.now(), NICHT_NOCHMAL_MS))) return;
               laeuft.current = true;
+              setFehler(undefined); // why the code before did not work is no word of this one
               if (platzCodeLesen(bytes)) {
                 setPhase('wieder');
                 void wiederAnnehmen(bytes, true).then((ok) => {

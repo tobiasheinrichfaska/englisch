@@ -105,6 +105,23 @@ describe('Wiederaufnahme: tries of an iPad', () => {
     expect(n).toHaveBeenCalledTimes(2);
   });
 
+  it('„versucht es gleich noch einmal“ goes when no way back is left to try (joined another lesson, dropped again)', async () => {
+    let ausweis = AUSWEIS;
+    w.anbinden({ ...v, ausweis: () => ausweis });
+    w.zurueck();
+    await machen(0);
+    expect(w.lesen().hinweis).toMatch(/gleich noch einmal/);
+    ausweis = { ...AUSWEIS, kennung: 'k2' }; // by the two codes into the next lesson, whose place has not come yet
+    verbunden = true;
+    await machen(6000);
+    verbunden = false;
+    w.zurueck();
+    await machen(120_000);
+    expect(nehmen).toHaveBeenCalledTimes(1);
+    expect(w.lesen()).toMatchObject({ verbindet: false, kannVersuchen: false, hinweis: undefined });
+    expect(kommtZurueck(w.lesen())).toBe(false);
+  });
+
   it('events within 2 s of the last try are dropped', async () => {
     w.beobachten(false);
     w.zurueck();

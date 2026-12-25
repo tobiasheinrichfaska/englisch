@@ -2176,6 +2176,99 @@ async function geschichteOhneSpeicher(engine, pruefe) {
   await browser.close();
 }
 
+/** Two tabs of one device (every link the camera app scans opens a new one): neither writes over the other. */
+async function zweiTabs(engine, pruefe) {
+  const browser = await playwright[engine].launch();
+  const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
+  const tab = async () => {
+    const { page } = await seiteMitTon(context);
+    await page.goto(NETZ_SEITE);
+    await page.getByRole('button', { name: 'Per QR aufnehmen' }).waitFor({ timeout: 10000 });
+    return page;
+  };
+  const oeffne = async (page, name) => {
+    const rad = page.getByRole('button', { name: 'Per QR aufnehmen' });
+    const s = page.getByRole('button', { name, exact: true });
+    await s.focus();
+    await s.press('Enter');
+    await rad.waitFor({ state: 'detached', timeout: 10000 }).catch(() => undefined);
+    await page.waitForTimeout(600);
+  };
+  const feld = (page) => page.getByRole('textbox', { name: 'Auf Englisch weitererzählen:' });
+  const schreibe = async (page, text) => {
+    await feld(page).fill(text);
+    await page.getByRole('button', { name: /^Fertig ✓/ }).click();
+  };
+  const dazu = async (page, name) => {
+    await page.getByLabel('Name', { exact: true }).fill(name);
+    await page.getByRole('button', { name: 'Dazu' }).click();
+  };
+  const lies = (page, k) => page.evaluate((s) => JSON.parse(localStorage.getItem(`englisch-${s}`) ?? 'null'), k);
+  const zeilen = async (page) => ((await lies(page, 'geschichte'))?.eintraege ?? []).map((e) => e.text).join(' | ');
+  const steht = (ort) => ort.waitFor({ timeout: 5000 }).then(() => true, () => false);
+  const a = await tab();
+  await oeffne(a, 'Schreiben · Lesen');
+  await dazu(a, 'Mia');
+  await dazu(a, 'Tom');
+  await a.getByRole('button', { name: /^Los geht/ }).click();
+  await a.waitForTimeout(450); // „Los ▶“ refuses a tap within 350 ms of a page change
+  await a.getByRole('button', { name: 'Los ▶' }).click();
+  await schreibe(a, 'One from A.');
+  await feld(a).fill('Two from A.'); // half-typed while the other tab writes
+  const b = await tab();
+  await oeffne(b, 'Schreiben · Lesen');
+  await b.getByRole('button', { name: 'Weiterschreiben ▶' }).click();
+  await schreibe(b, 'Two from B.');
+  await schreibe(b, 'Three from B.');
+  await a.bringToFront();
+  pruefe('Zwei Tabs: die Zeilen des anderen Tabs erscheinen, die angefangene Zeile bleibt',
+    (await steht(a.getByText('Three from B.'))) && (await feld(a).inputValue()) === 'Two from A.');
+  await a.getByRole('button', { name: /^Fertig ✓/ }).click();
+  const zusammen = await zeilen(a);
+  pruefe('Zwei Tabs: „Fertig ✓“ behält die Zeilen des anderen Tabs', zusammen === 'One from A. | Two from B. | Three from B. | Two from A.', zusammen);
+  // The other tab swaps the children: they and their story do not come back.
+  await b.bringToFront();
+  await b.getByRole('button', { name: 'Namen ändern' }).click();
+  await b.getByRole('button', { name: 'Mia entfernen' }).click();
+  await b.getByRole('button', { name: 'Tom entfernen' }).click();
+  await dazu(b, 'Lea');
+  await a.bringToFront();
+  // A shows „Wer macht mit?“ again: the last name went for a moment.
+  const neueKinder = (await steht(a.getByRole('button', { name: 'Lea entfernen' }))) && (await a.getByRole('button', { name: /^(Mia|Tom) entfernen$/ }).count()) === 0
+    && (await a.getByText('from B.').count()) === 0;
+  await dazu(a, 'Ben');
+  await a.waitForTimeout(200);
+  const namen = JSON.stringify(await lies(a, 'namen'));
+  pruefe('Zwei Tabs: entfernte Kinder und ihre Geschichte kommen nicht zurück, ein neuer Name kommt dazu',
+    neueKinder && namen === '["Lea","Ben"]' && (await zeilen(a)) === '', `${neueKinder} ${namen} ${await zeilen(a)}`);
+  // Reports of both tabs stay.
+  const melde = async (page) => {
+    await page.bringToFront();
+    await page.goto('about:blank');
+    await page.goto(NETZ_SEITE);
+    await page.getByRole('button', { name: 'Per QR aufnehmen' }).waitFor({ timeout: 10000 });
+    await oeffne(page, 'Plus · Rechnen');
+    await page.getByRole('button', { name: 'Los ▶' }).click();
+  };
+  const klingt = async (page) => {
+    await page.bringToFront();
+    await page.getByRole('button', { name: /Weiter: / }).click();
+    await page.getByRole('button', { name: /🔊/ }).first().click();
+    await page.getByRole('button', { name: /^Klingt falsch\?/ }).click();
+    await page.getByText(/^Gemeldet ✓/).waitFor({ timeout: 5000 });
+  };
+  await melde(a);
+  await melde(b);
+  await klingt(a);
+  await klingt(b);
+  await klingt(a);
+  const meldungen = (await lies(a, 'meldungen')) ?? [];
+  // The same task may come up twice: the count tells.
+  const summe = meldungen.reduce((n, x) => n + x.anzahl, 0);
+  pruefe('Zwei Tabs: „Klingt falsch?“ aus beiden Tabs steht in der Liste', summe === 3, `${summe} Meldungen`);
+  await browser.close();
+}
+
 async function namenAllerSeiten(engine, pruefe) {
   const browser = await playwright[engine].launch();
   const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
@@ -3636,8 +3729,23 @@ async function tonOhneEinladung(engine, pruefe) {
     return;
   }
   await gastgeber.getByRole('img', { name: 'Einladung' }).waitFor({ timeout: 15000 });
-  await gastgeber.getByRole('button', { name: '🔊 Einladung als Ton senden' }).click();
   const laeuft = gastgeber.getByText('Der Ton läuft in Schleife', { exact: false });
+  // R99-T1: a start that fails says so in red; the next tap that starts the sound takes it back.
+  const scheiterte = gastgeber.getByText('Der Ton ließ sich nicht starten', { exact: false });
+  await gastgeber.evaluate(() => {
+    const echt = window.AudioContext;
+    window.AudioContext = function () {
+      window.AudioContext = echt;
+      throw new Error('kein Ton');
+    };
+  });
+  await gastgeber.getByRole('button', { name: '🔊 Einladung als Ton senden' }).click();
+  const gemeldet = await scheiterte.waitFor({ timeout: 5000 }).then(() => true, () => false);
+  await gastgeber.getByRole('button', { name: '🔊 Einladung als Ton senden' }).click();
+  const danach = await laeuft.waitFor({ timeout: 5000 }).then(() => true, () => false);
+  pruefe('Der Ton startet erst beim zweiten Tipp: „… ließ sich nicht starten“ geht, wenn er läuft', gemeldet && danach && (await scheiterte.count()) === 0);
+  await gastgeber.getByRole('button', { name: '🔇 Ton aus' }).click();
+  await gastgeber.getByRole('button', { name: '🔊 Einladung als Ton senden' }).click();
   const lief = await laeuft.waitFor({ timeout: 5000 }).then(() => true, () => false);
   await gastgeber.evaluate(() => {
     window.__ohneAngebot = true;
@@ -4299,6 +4407,7 @@ for (const engine of engines) {
     await namenAllerSeiten(engine, pruefe);
     await statusLesbar(engine, pruefe);
     await geschichteOhneSpeicher(engine, pruefe);
+    await zweiTabs(engine, pruefe);
     await verbindung(engine, pruefe);
     await langeNamen(engine, pruefe);
     await tonBeitritt(engine, pruefe);
