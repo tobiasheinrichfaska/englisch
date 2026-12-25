@@ -137,6 +137,8 @@ export function Teilnehmer({
                 onClick={() => {
                   if (!schrittFrei(true)) return;
                   onNamen(nameEntfernen(namen, i));
+                  // „„mia“ ist schon dabei.“ or „Mehr als 30 …“ may no longer be true.
+                  setFehler(undefined);
                 }}
                 style={{ ...knopf, minWidth: ZIEL, minHeight: ZIEL, padding: '0 8px', fontSize: 18, background: 'transparent', borderRadius: 999 }}
               >

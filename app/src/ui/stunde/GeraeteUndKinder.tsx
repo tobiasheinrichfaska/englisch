@@ -172,7 +172,8 @@ export function GeraeteUndKinder({
         return (
           // Removing a child sends at once: the focus never moves on to the next child's ✕ (FOKUS_NIE); the rescue lands on this block's „Dazu“ (harmless with an empty field).
           // No data-fokus-weiter here: „Dazu“ is always a free neighbour in the block, and marking it FOKUS_NIE would send the focus on to the next block's controls.
-          <div key={g.id} style={{ display: 'flex', flexDirection: 'column', gap: 8, borderTop: `1px solid ${FARBE.rand}`, paddingTop: 10 }}>
+          // A named group: „Dazu“ is there once per iPad, and the focus lands on it after a removal.
+          <div key={g.id} role="group" aria-label={g.name} style={{ display: 'flex', flexDirection: 'column', gap: 8, borderTop: `1px solid ${FARBE.rand}`, paddingTop: 10 }}>
             <label style={{ ...kastenFlaeche, justifyContent: 'flex-start', flexWrap: 'wrap', fontSize: 20 }}>
               <input
                 type="checkbox"

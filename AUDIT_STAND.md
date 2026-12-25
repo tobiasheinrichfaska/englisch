@@ -1,18 +1,20 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-24, after round 92)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-25, after round 94)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
 
-## Handover to a new chat (Claude Code Web) — work paused 2026-12-25
+## Handover to a new chat (Claude Code Web) (paused and taken up again 2026-12-25)
 
-The stop condition is reached (rounds 91 and 92 clean). The work is **paused on the maintainer's request**; a new
-chat starts nothing on its own. A new Claude Code Web chat has a fresh clone: `.tmp/` and the old scratchpad are
+The stop condition was reached (rounds 91 and 92 clean) and the work paused; the maintainer asked for it to go on the
+same day, so a third cycle runs from round 93. The counter is **0** after round 94. A new chat starts nothing on its
+own. A new Claude Code Web chat has a fresh clone: `.tmp/` and the old scratchpad are
 gone, so everything needed is in this file and `CLAUDE.md`.
 
 - **Rule for the main chat (maintainer, binding):** short and crisp, 1–2 German sentences per event, no rambling,
   no repetition. Report only: a new finding, a merge, a finished round (with the counter), the stop condition.
   A notification that brings nothing new gets „Keine Änderung.“ Details belong in agent briefs, not in the chat.
-- **Open PRs:** none. `test` holds #268 to #295; `main` is the release #267.
+- **Open PRs:** none. `main` is the release #267 (with #268); everything after it is on `test` only:
+  `git log origin/main..origin/test`.
 - **Next steps (only on request):** the maintainer tries the test area (hand tests under „What stays with the
   maintainer“). A `test` → `main` PR is opened only after their approval, and only the maintainer merges it.
   A new audit wave starts with the counter at 0.
@@ -55,7 +57,7 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
 ## State
 
 - `origin/test` at `39e136d` (after #295; later commits: `git log origin/main..origin/test`). `main` was released from `test` via #267 (2026-12-16);
-  #268 to #294 are on `test` only.
+  #268 was released with it; #269 and later are on `test` only until the next release.
 - Rounds 37 and 38 (fixed, merged): #155 to #161 (accessible name of "⚑ Klingt falsch?", wheel label
   contrast, unpinned guards in publishing, Stunde, `io/` and the generator). The Dependabot alert on
   `minimatch` is stale (`test` locks 11.0.10); resolved by the release `test` → `main` (#267, 2026-12-16), which
@@ -258,6 +260,18 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
   - Round 91 (base `769338a`): all five areas were clean (counter 1).
   - Round 92 (base `769338a`): all five areas were clean (counter 2). **Stop condition reached again:** two consecutive complete
     audits without a finding.
+  - Third cycle (from round 93, new methods each round):
+  - Round 93 (base `b1fd622`): Stunde/Netz, Ton/Shell, Übungen/UI and Build/Doku were clean (model and provider
+    simulation, modem distortion, failure injection, every level played by keyboard and touch, hand tests acted out,
+    847 Chromium checks). One finding in Daten: #297 „Five minus five is“ said „fiv“ again (its entries in
+    `IN_TEILEN` went with #278, the sum came back with #281); two more sums said „fave“, „Ten plus fifty is“ held
+    0.74 s of silence. A test now lists the closed sums for good.
+  - Round 94 (base `3b31b9d`): Ton/Shell was clean; four findings, fixed in one PR. „Dazu“ on the teacher's device
+    sits in a group named after its iPad; „… ist schon dabei.“, „Mehr als 30 …“ and „Wer sagt das? …“ go once their
+    cause is gone; „Sixty minus thirty is“ said „thirteen“ and „Thirty plus sixty is“ „sixteen“ (respoken); the
+    release status in `CLAUDE.md` no longer goes stale. Speech sweep over all 5,458 clips: no other wrong number.
+    **For a new take of „… thirty is“:** Piper says „thirteen“ in about 9 of 12 takes — make several, choose with a
+    phoneme recogniser (wav2vec2 `lv-60-espeak-cv-ft`) and Vosk, not by the length gates.
   - No finding: round 59 all five areas; round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
@@ -266,8 +280,8 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
   #233, #235 to #239, #241 to #243, #245, #246, #248, #249, #251 to #253, #255 to #261), round 72 was clean
   (counter 1), rounds 73 and 74 had findings (#263 to #265), rounds 75 and 76 were clean (counter 2). Second
   cycle: rounds 77 to 83 had findings (#269 to #282), round 84 was clean (counter 1), rounds 85 to 90 had findings
-  (#283 to #294), rounds 91 and 92 were clean. The counter is **2** after round 92: the goal of two consecutive
-  clean whole-project rounds is reached.
+  (#283 to #294), rounds 91 and 92 were clean (counter 2, the goal of two consecutive clean whole-project rounds).
+  Third cycle: rounds 93 and 94 had findings; the counter is **0** after round 94.
 
 ## Known and left (judgement calls, do not report again)
 
@@ -343,6 +357,20 @@ into the card padding, and a 72 px price is 1 px past the edge; in round 52 not 
   (unreachable in practice); a `meldung` may carry bidi characters; `paket` and `pruefen` build on different
   runners; a double tap on a Schreiben word chip inserts the word twice; the exercise frame is `role=dialog`
   „Navigation“ without `aria-modal` (`Rahmen.tsx:42`), and the current breadcrumb step has no `aria-current`.
+
+- Not counted in rounds 93 and 94, noted for a decision: a failed renewal of an iPad's standing place is not retried
+  while the old one is stored (`io/wiederaufnahme.ts`, only shown with a stand-in); a refused name list leaves the
+  iPad without a saved place; a camera track that ends by itself stops without a message (`io/kamera.ts`); „Wer
+  erklärt? Schnapp dir den Text!“ in secret Tabu shows no text; „eighteen“ in MT-46 step 4; „cool“ gives itself away
+  through its gloss „cool, kühl“; with the text-spacing override long words push the page 30 px sideways at 320 px;
+  at 568x320 the keyboard focus can sit on „Weiter“ below the view, and three children with „Schnappen“ make the
+  bottom bar 236 px high; a figure tapped within 350 ms after a refused „Fertig ✓“ is ignored; a child added during a
+  task stays out of „Nächstes Level ▶“ / „Noch einmal ▶“; a focus on „Weiter ▶“ in an iPad's bottom bar falls to the
+  page when the teacher turns the card; an iPad that left after „Fertig ✓“ still „macht Aufgabe 1“ until „Aufgabe
+  beenden“; a tap on an empty spot stops the running wheel between two pages; with one name nothing is announced at
+  the next card; a name added on the „Geschafft!“ page leaves „Alle sind drangekommen.“; a refusal stays while typing
+  until the next try (names, writing). Clips to listen to: „Ten plus seventy is“, „Eighty minus ten is“, „Thirteen
+  minus five is“, „big“ in „Big, please!“, „And your weekend?“.
 
 ## Practical notes
 

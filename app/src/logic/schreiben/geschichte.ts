@@ -19,6 +19,9 @@ export function gueltigeFigur(figur: string | undefined, figuren: readonly strin
   return figur !== undefined && figuren.includes(figur) ? figur : undefined;
 }
 
+/** Speech without a character: refused by `eintragPruefen`, answered by a tap on one. */
+export const WER_SAGT_DAS = 'Wer sagt das? Bitte eine Figur antippen.';
+
 /** A line typed in: trimmed, not empty, not too long; speech needs one of the story's characters. */
 export function eintragPruefen(
   art: Eintrag['art'],
@@ -31,7 +34,7 @@ export function eintragPruefen(
   if (text === '') return { ok: false, fehler: 'Bitte zuerst etwas auf Englisch schreiben.' };
   if ([...text].length > MAX_TEXT) return { ok: false, fehler: `Höchstens ${MAX_TEXT} Zeichen – lieber zwei kurze Sätze.` };
   if (art === 'beschreibung') return { ok: true, eintrag: { art, text, von } };
-  if (!figur || !figuren.includes(figur)) return { ok: false, fehler: 'Wer sagt das? Bitte eine Figur antippen.' };
+  if (!figur || !figuren.includes(figur)) return { ok: false, fehler: WER_SAGT_DAS };
   return { ok: true, eintrag: { art, figur, text, von } };
 }
 
