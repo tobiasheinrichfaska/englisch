@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { dranZeile, hinweisZuruecknehmen, ichTue, meldungZu, mitGeraet, beitrittBesteht, naechster, offenFuer, ohneKinderHinweis, phaseNach } from '../../../src/logic/stunde/anzeige';
+import { KEIN_KIND_DABEI, dranZeile, hinweisZuruecknehmen, ichTue, meldungZu, mitGeraet, beitrittBesteht, naechster, offenFuer, ohneKinderHinweis, phaseNach } from '../../../src/logic/stunde/anzeige';
 import {
   geraetDazu,
   geraetWeg,
   kindNeu,
   kindVerlaesst,
+  kindWeg,
   schnappen,
   stundeNeu,
   uebungStarten,
@@ -46,7 +47,18 @@ describe('dranZeile', () => {
   it('keeps the plain cases', () => {
     expect(dranZeile(mia, true, false, 'liest', false)).toBe('Mia liest');
     expect(dranZeile(mia, true, true, 'liest', false)).toBe('Du bist dran, Mia!');
-    expect(dranZeile(undefined, false, false, 'liest', false)).toBe('Niemand sitzt an einem Gerät.');
+    expect(dranZeile(undefined, false, false, 'liest', false)).toBe(KEIN_KIND_DABEI);
+  });
+  it('a task whose only child was taken out does not say that nobody sits at an iPad (regression)', () => {
+    let s = ok(geraetDazu(ok(geraetDazu(ok(stundeNeu(H, 'stunde-1')), A)), B));
+    s = ok(kindNeu(ok(kindNeu(s, 'Mia', A.id)), 'Tom', B.id));
+    const mia = (s.kinder[0] as { id: string }).id;
+    for (const modus of ['reihum', 'schnappen'] as const) {
+      const ohne = ok(kindWeg(ok(uebungStarten(s, 'zoo', 26, 7, { kinder: [mia], modus })), mia));
+      const u = ohne.aufgaben[0];
+      if (!u) throw new Error('Aufgabe fehlt');
+      expect(dranZeile(undefined, false, false, 'liest', offenFuer(ohne, H.id, u))).toBe('Bei dieser Aufgabe ist kein Kind mehr dabei.');
+    }
   });
   it('an open card: only a device that can grab is told to grab, each with the level\'s verb', () => {
     expect(dranZeile(undefined, false, false, 'liest', 'schnappen')).toBe('Wer liest? Schnapp dir den Text!');

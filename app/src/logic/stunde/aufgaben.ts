@@ -33,7 +33,9 @@ export function uebungStarten(
   const alt = mehr.ersetzt === undefined ? undefined : aufgabeMitId(stand, mehr.ersetzt);
   if (mehr.ersetzt !== undefined && !alt) return nein(KEINE_AUFGABE);
   const reihe = reiheFuer(stand, mehr.kinder);
-  if (reihe.length === 0) return nein('Erst ein Kind an einem iPad auswählen.');
+  // „Noch einmal“ and „Nächstes Level“ start with the children of the old task, not with the ticks (regression: the teacher
+  // was told to select a child, and selecting one did not help).
+  if (reihe.length === 0) return nein(alt ? 'Kein Kind dieser Aufgabe sitzt noch an einem iPad. Bitte die Aufgabe beenden und eine neue zuteilen.' : 'Erst ein Kind an einem iPad auswählen.');
   for (const id of reihe) {
     const g = geraetVon(stand, id);
     const dort = g && aufgabeVon(stand, g.id);

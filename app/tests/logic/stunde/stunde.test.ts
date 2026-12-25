@@ -637,6 +637,16 @@ describe('Wer ist dran', () => {
     expect(imAuftrag(nurTom, 'ipad-9')).toBe(false);
   });
 
+  it('„Noch einmal“ without a child of the task at an iPad does not ask to select one (regression: selecting did not help)', () => {
+    const s = beispiel();
+    const nurTom = ok(uebungStarten(s, 'zoo', 26, 7, { kinder: [kid(s, 'Tom')] }));
+    const alt = nurTom.aufgaben[0]?.aufgabe ?? '';
+    const ohne = ok(kindWeg(nurTom, kid(s, 'Tom')));
+    expect(nein(uebungStarten(ohne, 'zoo', 26, 8, { kinder: [kid(s, 'Tom')], ersetzt: alt }))).toBe(
+      'Kein Kind dieser Aufgabe sitzt noch an einem iPad. Bitte die Aufgabe beenden und eine neue zuteilen.',
+    );
+  });
+
   it('a start needs a chosen child at an iPad, a known exercise id, 1–500 cards and a 32-bit seed', () => {
     const s = beispiel();
     const kinder = alle(s);
