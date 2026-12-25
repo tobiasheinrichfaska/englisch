@@ -2325,6 +2325,23 @@ async function langeNamen(engine, pruefe) {
   await browser.close();
 }
 
+/**
+ * Runs in the page: while `window.__stau` is a list, incoming messages wait there; `window.__stauLos()` delivers them in one
+ * go — like a hiccup of the WLAN, after which SCTP hands over everything it had to send again at once.
+ */
+function nachrichtenStauen() {
+  const lauschen = RTCDataChannel.prototype.addEventListener;
+  RTCDataChannel.prototype.addEventListener = function (art, f, ...rest) {
+    if (art !== 'message') return lauschen.call(this, art, f, ...rest);
+    return lauschen.call(this, art, (e) => (window.__stau ? window.__stau.push(() => f.call(this, e)) : f.call(this, e)), ...rest);
+  };
+  window.__stauLos = () => {
+    const wartend = window.__stau ?? [];
+    window.__stau = undefined;
+    for (const zustellen of wartend) zustellen();
+  };
+}
+
 async function verbindung(engine, pruefe) {
   const browser = await playwright[engine].launch();
   // With the sound hook (seiteMitTon): „🔊 Für alle“ is checked on every device of the lesson; and every peer
@@ -2334,6 +2351,7 @@ async function verbindung(engine, pruefe) {
   const neu = async (uhrVorgehen = 0) => {
     const context = await browser.newContext({ viewport: { width: 820, height: 1180 }, hasTouch: true });
     await context.addInitScript(verbindungenMerken);
+    await context.addInitScript(nachrichtenStauen);
     if (uhrVorgehen) {
       await context.addInitScript((ms) => {
         const echt = Date.now;
@@ -2552,15 +2570,44 @@ async function gemeinsameRunde(gastgeber, ipad1, neu, pruefe) {
   const spanne = zeiten.every(Number.isFinite) ? Math.max(...zeiten) - Math.min(...zeiten) : Infinity;
   pruefe('„🔊 Für alle“: der Satz beginnt am Lehrergerät und auf beiden iPads gleichzeitig (< 300 ms) – auch mit einer Uhr, die 3 s vorgeht', spanne < 300,
     zeiten.every(Number.isFinite) ? `Abstand ${spanne} ms` : `gestartet: ${zeiten.map((z) => (Number.isFinite(z) ? 'ja' : 'nein')).join(', ')}`);
-  await gastgeber.getByLabel(/Für alle/).uncheck();
+  {
+    // iPad 1 refuses the clip (as iPadOS before the first tap): the red hint shows there. The next clip for all sounds:
+    // the hint goes with it, not only with the next card.
+    const hinweis = ipad1.getByText('Vorlesen hat nicht geklappt', { exact: false });
+    await ipad1.evaluate(() => {
+      window.__playOrig = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('blockiert', 'NotAllowedError'));
+    });
+    await gastgeber.getByRole('button', { name: '🔊 Anhören' }).click();
+    const gezeigt = await hinweis.waitFor({ timeout: 5000 }).then(() => true, () => false);
+    await ipad1.evaluate(() => {
+      HTMLMediaElement.prototype.play = window.__playOrig;
+      window.__beginn = [];
+    });
+    await gastgeber.getByRole('button', { name: '🔊 Anhören' }).click();
+    const klingt = Number.isFinite(await beginn(ipad1));
+    const weg = await hinweis.waitFor({ state: 'detached', timeout: 2000 }).then(() => true, () => false);
+    pruefe('„🔊 Für alle“: der Hinweis „nicht geklappt“ am iPad verschwindet, sobald dort der nächste Clip klingt', gezeigt && klingt && weg,
+      `Hinweis gezeigt: ${gezeigt}, Clip klingt: ${klingt}, Hinweis weg: ${weg}`);
+  }
   // A wrong pronunciation can be reported to the teacher's device.
   await ipad1.getByRole('button', { name: /Klingt falsch\? Aussprache von/ }).click();
   pruefe('„Klingt falsch?“ am iPad kommt beim Lehrergerät an – unter „iPad 1“, mit der Übung der Aufgabe', await gastgeber
     .waitForFunction(() => JSON.parse(localStorage.getItem('englisch-meldungen') ?? '[]')
       .some((m) => m.von === 'iPad 1' && m.wo.startsWith('Geschichten · Level ')), null, { timeout: 5000 })
     .then(() => true, () => false));
+  // The new card and its „🔊 Für alle“ reach iPad 1 in one go (a hiccup of the WLAN): the clip sounds there all the same.
+  await ipad1.evaluate(() => {
+    window.__stau = [];
+    window.__beginn = [];
+  });
   await gastgeber.getByRole('button', { name: 'Weiter ▶' }).click();
   await ipad2.getByText('Du bist dran, Ben!').waitFor({ timeout: 5000 });
+  await gastgeber.getByRole('button', { name: '🔊 Anhören' }).click();
+  await ipad1.waitForFunction(() => window.__stau.length >= 2, null, { timeout: 5000 });
+  await ipad1.evaluate(() => window.__stauLos());
+  pruefe('„🔊 Für alle“: neue Karte und Satz kommen am iPad auf einmal an – der Satz klingt trotzdem', Number.isFinite(await beginn(ipad1)));
+  await gastgeber.getByLabel(/Für alle/).uncheck();
   // Card 3 (Ben on iPad 2): „◀ Zurück“ is enabled. With a slow answer from the host (250 ms) the keyboard focus must not drift to
   // „◀ Zurück“ while „Vorgelesen ✓“ waits; it ends on „Weiter ▶“ (the bar's own focus handling).
   const vorgelesen = ipad2.getByRole('button', { name: 'Vorgelesen ✓', exact: true });
