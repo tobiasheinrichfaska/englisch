@@ -53,7 +53,7 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
 3. Ein viertes iPad (oder eines, auf dem die Kamera für die Seite abgelehnt ist) scannt mit der Kamera-App, tippt „Beitreten ▶“ und **lehnt die Kamera ab**.
    Danach: Der Antwort-Code erscheint trotzdem, darunter rot „Ohne Kamera findet das iPad das Lehrergerät im WLAN vielleicht nicht …“. **Nicht offensichtlich:** Ob es dann verbindet, hängt am WLAN – bitte notieren.
 4. Auf einem Gerät, das die Kamera **ablehnt**, „Einladen (Lehrergerät)“ antippen.
-   Danach: Rot „Die Kamera ist hier nicht erlaubt … Die Antwort des iPads kann dann als Text eingefügt werden.“; der Bereich „Antwort als Text einfügen“ ist aufgeklappt, die Einladung erscheint trotzdem.
+   Danach: Rot „Die Kamera ist hier nicht erlaubt … Die Antwort des iPads kann dann als Text eingefügt werden.“; der Bereich „Antwort als Text einfügen“ ist aufgeklappt, die Einladung erscheint trotzdem. **Nicht offensichtlich:** Dieser rote Satz bleibt stehen, solange die Seite offen ist – auch neben einer von selbst erneuerten Einladung, neben anderen roten Meldungen und nach jedem iPad. Hat man die Kamera später erlaubt: „← Zurück zum Rad“ und „QR aufnehmen“ noch einmal öffnen, dann ist er weg.
 5. Auf dem iPad **„Code als Text“** › **„Kopieren“**, den Text zum Lehrergerät bringen (AirDrop, Nachricht an sich selbst), in „Antwort des iPads“ einsetzen und **„Verbinden“** antippen.
    Danach: „Verbunden mit **iPad …** ✓“ wie oben.
 

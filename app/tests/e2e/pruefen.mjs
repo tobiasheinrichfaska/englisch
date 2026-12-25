@@ -2570,8 +2570,8 @@ async function verbindung(engine, pruefe) {
   await gastgeber.getByRole('button', { name: 'Einladen (Lehrergerät)' }).click();
   if (!(await gastgeber.evaluate(() => typeof RTCPeerConnection === 'function'))) {
     // Playwright's WebKit on Windows has no WebRTC (Safari on the iPad has): the page must say so.
-    // with text: the page's alert regions are in it before their message (empty, WCAG 4.1.3)
-    await gastgeber.getByRole('alert').filter({ hasText: /\S/ }).first().waitFor({ timeout: 5000 }).catch(() => undefined);
+    // This very message: the reason why the camera is off is another alert beside it.
+    await gastgeber.getByRole('alert').filter({ hasText: 'WebRTC fehlt' }).waitFor({ timeout: 5000 }).catch(() => undefined);
     const meldung = (await gastgeber.getByRole('alert').filter({ hasText: /\S/ }).allTextContents()).join(' ');
     pruefe('Ohne WebRTC: verständliche Meldung statt Absturz', meldung.includes('WebRTC fehlt'), meldung.slice(0, 80));
     await browser.close();
@@ -2579,6 +2579,18 @@ async function verbindung(engine, pruefe) {
   }
   // Headless there is no camera: the page says so and takes the answer as text (the camera path: MT-30–33).
   await gastgeber.getByRole('img', { name: 'Einladung' }).waitFor({ timeout: 10000 });
+  // R105-T1: that reason stays, the same element untouched (a screen reader says it once), while invitations are
+  // replaced, a wrong answer is refused and an iPad joins.
+  const KAMERA_WEG = 'Die Antwort des iPads kann dann als Text eingefügt werden.';
+  const kameraGrund = gastgeber.getByRole('alert').filter({ hasText: KAMERA_WEG });
+  await kameraGrund.waitFor({ timeout: 5000 });
+  await kameraGrund.evaluate((e) => {
+    window.kameraGrundNeu = 0;
+    new MutationObserver((m) => (window.kameraGrundNeu += m.length)).observe(e, { childList: true, characterData: true, subtree: true });
+  });
+  const kameraGrundSteht = async (wann) =>
+    pruefe(`Lehrergerät ohne Kamera: der Grund steht noch da, nicht neu angesagt – ${wann}`,
+      (await kameraGrund.count()) === 1 && (await gastgeber.evaluate(() => window.kameraGrundNeu)) === 0, `${await kameraGrund.count()}`);
   // R85-T1: the invitation is made anew without a press (back online, or after a sleep of 30 s and more): the sound
   // button keeps its focus, and a focus on the code text goes to the invitation's column, not to the top of the page.
   {
@@ -2608,6 +2620,14 @@ async function verbindung(engine, pruefe) {
     pruefe('Neue Einladung ohne Tippen: ein Fokus auf dem Code als Text geht in die Einladung, nicht an den Seitenanfang',
       aufText.tag !== 'BODY' && aufText.name === 'Einladung', JSON.stringify(aufText));
     await gastgeber.getByRole('img', { name: 'Einladung' }).waitFor({ timeout: 10000 });
+  }
+  await kameraGrundSteht('nach neuen Einladungen ohne Tippen');
+  {
+    const falsch = gastgeber.getByRole('alert').filter({ hasText: 'Das ist keine Antwort auf diese Einladung.' });
+    await gastgeber.getByTestId('antwort-eingabe').fill('hallo');
+    await gastgeber.getByRole('button', { name: 'Verbinden' }).click();
+    await falsch.waitFor({ timeout: 5000 });
+    await kameraGrundSteht('neben „Das ist keine Antwort …“');
   }
   const link = await gastgeber.getByTestId('einladung-link').inputValue();
   pruefe('Einladung: kompakter Code', link.length < 200, `${link.length} Zeichen`);
@@ -2651,6 +2671,9 @@ async function verbindung(engine, pruefe) {
     pruefe('Verbindung ohne Server: verbunden, Name vom Lehrergerät, Ping zurück', true, (await gastgeber.getByTestId('netz-log').textContent()) ?? '');
     await gastgeber.getByText('Einladung für das 2. iPad').waitFor({ timeout: 10000 });
     pruefe('Gleich die nächste Einladung', true);
+    await kameraGrundSteht('nach dem ersten iPad');
+    pruefe('Nach dem Beitritt ist „Das ist keine Antwort …“ weg',
+      (await gastgeber.getByRole('alert').filter({ hasText: 'Das ist keine Antwort auf diese Einladung.' }).count()) === 0);
   } catch (e) {
     const meldung = await gastgeber.getByRole('alert').filter({ hasText: /\S/ }).allTextContents();
     pruefe('Verbindung ohne Server: verbunden, Name vom Lehrergerät, Ping zurück', false, meldung.join(' ') || String(e).slice(0, 120));
