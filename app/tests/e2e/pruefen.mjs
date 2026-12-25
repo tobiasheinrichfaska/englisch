@@ -3000,6 +3000,26 @@ async function wiederverbinden(gastgeber, ipad1, ipad2, pruefe) {
     const cy = gastgeber.getByRole('button', { name: 'Cy aus der Stunde nehmen' });
     if (await cy.count()) await cy.click();
     await gastgeber.getByLabel('Name von Cy', { exact: true }).waitFor({ state: 'detached', timeout: 5000 }).catch(() => {});
+    // A child without a device has no „Dazu“ beside it: the focus went on to „Für … starten ▶“, and the next Enter
+    // started a task on the iPads.
+    for (const n of ['Uli', 'Vera']) {
+      await neuesKind5.fill(n);
+      await neuesKind5.press('Enter');
+      await gastgeber.getByLabel(`Gerät von ${n}`, { exact: true }).selectOption('');
+    }
+    await gastgeber.getByText('Ohne Gerät', { exact: true }).waitFor({ timeout: 5000 });
+    for (const n of ['Uli', 'Vera']) {
+      await gastgeber.waitForTimeout(450);
+      await gastgeber.getByRole('button', { name: `${n} aus der Stunde nehmen` }).focus();
+      await gastgeber.keyboard.press('Enter');
+      await gastgeber.getByLabel(`Name von ${n}`, { exact: true }).waitFor({ state: 'detached', timeout: 5000 });
+      await gastgeber.waitForTimeout(500);
+      const im = await gastgeber.evaluate(() => [!!document.activeElement?.closest('[aria-label="Geräte und Kinder"]'), document.activeElement?.textContent ?? '']);
+      await gastgeber.keyboard.press('Enter');
+      await gastgeber.waitForTimeout(500);
+      pruefe(`„✕“ an einem Kind ohne Gerät (${n}): der Fokus bleibt in „Geräte und Kinder“, das nächste Enter startet keine Aufgabe`,
+        im[0] === true && (await gastgeber.getByRole('button', { name: 'Aufgabe beenden' }).count()) === 0, im[1]);
+    }
   }
 
   // (c) The teacher's device reloads: the places the iPads keep are gone with its page.
@@ -3461,7 +3481,7 @@ async function neuLaden(gastgeber, ipad1, ipad2, pruefe) {
   await ipad1.getByRole('button', { name: '← Zurück zum Rad' }).click();
   await ipad1.getByRole('button', { name: 'Per QR aufnehmen' }).click();
   await ipad1.getByRole('button', { name: 'Einladen (Lehrergerät)' }).click();
-  const eigeneStunde = await ipad1.getByRole('region', { name: 'Geräte und Kinder' }).waitFor({ timeout: 15000 }).then(() => true, () => false);
+  const eigeneStunde = await ipad1.getByRole('group', { name: 'Geräte und Kinder' }).waitFor({ timeout: 15000 }).then(() => true, () => false);
   pruefe('Ein iPad nach „Stunde beendet“ lädt selbst ein: die neue Stunde zeigt die alte Meldung nicht',
     eigeneStunde && (await ipad1.getByText('Das Lehrergerät hat die Stunde beendet.').count()) === 0);
   // Nor does its ended connection as an iPad stand there as a device of the new lesson (R71-S1).
@@ -3827,7 +3847,7 @@ async function geraetEntfernenDoppeltipp(engine, pruefe) {
   await page.evaluate((s) => localStorage.setItem('englisch-stunde-gastgeber', JSON.stringify({ stand: s, zaehler: 3, zeit: Date.now() })), stand);
   await page.reload();
   await page.getByRole('button', { name: 'Per QR aufnehmen' }).click();
-  const ipads = () => page.getByRole('region', { name: 'Geräte und Kinder' }).locator('strong').allInnerTexts();
+  const ipads = () => page.getByRole('group', { name: 'Geräte und Kinder' }).locator('strong').allInnerTexts();
   try {
     // The page settles first: the camera's failure opens „Antwort als Text einfügen“ and shows its reason, then the
     // invitation (some seconds later, WebRTC) takes the place of „Einladung wird vorbereitet …“ and clears the reason.

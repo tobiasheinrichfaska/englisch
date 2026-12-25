@@ -29,6 +29,8 @@ VERBOTEN = [
     (re.compile(r"\blost\W*=verloren", re.I), "lost=verloren (use verirrt)"),
     # An adjective inside a title is lowercase in German (The=Der new=neue Boy=Junge), only nouns are capitalised.
     (re.compile(r"[\w']+=[\w'?!.,]+\s+New=Neue\b"), "capitalised adjective New=Neue inside a title (use New=neue)"),
+    # "this" directly before a noun agrees with it (dieser Keks, diese Musik); short "dies" only fits a neuter noun.
+    (re.compile(r"\b[Tt]his=\W*[Dd]ies\s+\w+=(?!(?:Foto|Sandwich)\b)[A-ZÄÖÜ]"), "this=dies before a noun that is not neuter (use dieser/diese)"),
     (re.compile(r"\bTV=Fernseher\s+man=Mann\b"), "TV=Fernseher man=Mann (use TV_man=Fernsehmann)"),
 ]
 

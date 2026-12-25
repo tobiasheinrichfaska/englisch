@@ -160,7 +160,9 @@ export function GeraeteUndKinder({
   };
 
   return (
-    <section ref={wurzel} aria-label="Geräte und Kinder" onKeyDownCapture={ohneTastenwiederholung} style={{ display: 'flex', flexDirection: 'column', gap: 14, border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 14 }}>
+    // role=group: the focus rescue stops here. A child without a device has no „Dazu“ beside it, and the rescue went on to
+    // „Für … starten ▶“ below, where the next Enter started a task.
+    <section ref={wurzel} role="group" aria-label="Geräte und Kinder" onKeyDownCapture={ohneTastenwiederholung} style={{ display: 'flex', flexDirection: 'column', gap: 14, border: `2px solid ${FARBE.rand}`, borderRadius: 14, padding: 14 }}>
       <h2 style={{ margin: 0, fontSize: 24 }}>Geräte und Kinder</h2>
       {ipads.length === 0 && <p style={{ margin: 0, color: FARBE.leise }}>Noch kein iPad verbunden.</p>}
       {ipads.map((g) => {

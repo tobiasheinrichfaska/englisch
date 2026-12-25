@@ -74,4 +74,41 @@ describe('stundeSchuetzen', () => {
     expect(e.returnValue).toBe('');
     ende();
   });
+
+  // Regression: Safari refuses a request without a tap in the last 5 s — always on an iPad whose lesson starts when the
+  // teacher's camera has read its answer — and nothing asked again, so its screen went dark in the lesson.
+  it('asks again with a tap when it was refused, when the browser took the lock back, and not while it holds one', async () => {
+    const warte = () => new Promise((r) => setTimeout(r, 0));
+    let getippt = false;
+    const sperren: { released: boolean; release: () => Promise<void> }[] = [];
+    const request = vi.fn(async () => {
+      if (!getippt) throw new Error('NotAllowedError');
+      const s = { released: false, release: async () => void (s.released = true) };
+      sperren.push(s);
+      return s;
+    });
+    const fenster = umgebung('visible', request);
+    const entfernt: string[] = [];
+    vi.stubGlobal('window', { ...(globalThis as unknown as { window: object }).window, removeEventListener: (art: string) => entfernt.push(art) });
+    const ende = stundeSchuetzen();
+    await warte();
+    expect(request).toHaveBeenCalledTimes(1);
+    getippt = true;
+    fenster['touchend']?.({});
+    await warte();
+    expect(request).toHaveBeenCalledTimes(2);
+    expect(sperren).toHaveLength(1);
+    fenster['click']?.({}); // held: nothing to ask
+    fenster['keydown']?.({});
+    await warte();
+    expect(request).toHaveBeenCalledTimes(2);
+    if (sperren[0]) sperren[0].released = true; // taken back by the browser
+    fenster['click']?.({});
+    await warte();
+    expect(sperren).toHaveLength(2);
+    ende();
+    await warte();
+    expect(sperren[1]?.released).toBe(true);
+    expect(entfernt).toEqual(expect.arrayContaining(['touchend', 'click', 'keydown']));
+  });
 });

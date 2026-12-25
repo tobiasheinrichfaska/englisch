@@ -294,12 +294,13 @@ export function GemeinsameRunde({ daten, onAufnehmen, onFertig }: { daten: AppDa
             <Geschafft letzteKarte={u.karten - 1} />
             {gastgeber ? (
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                {/* Never an automatic focus target: „Aufgabe beenden“ of one finished task shows the next finished one with the same buttons. */}
                 {naechstes !== undefined && (
-                  <button type="button" style={hauptknopf} onClick={() => nochmal(naechstes)}>
+                  <button type="button" data-fokus-nie="" style={hauptknopf} onClick={() => nochmal(naechstes)}>
                     Nächstes Level ▶
                   </button>
                 )}
-                <button type="button" style={knopf} onClick={() => nochmal(u.level)}>
+                <button type="button" data-fokus-nie="" style={knopf} onClick={() => nochmal(u.level)}>
                   Noch einmal ▶
                 </button>
                 <button type="button" data-fokus-nie="" disabled={beendenGesperrt} style={{ ...knopf, opacity: beendenGesperrt ? 0.5 : 1 }} onClick={aufgabeBeenden}>

@@ -473,3 +473,22 @@ def test_a_given_abc_heading_must_not_be_blank(key, blank):
     lesson = minimal_lesson()
     lesson[key] = blank
     assert f"'{key}' is a non-empty text" in validate_lesson(lesson)
+
+
+@pytest.mark.parametrize("wo,key,where", [
+    (lambda le: le, "abcTitel", "lesson"),
+    (lambda le: le["abcBlank"], "titel", "abcBlank"),
+    (lambda le: le["story"], "linesPerpage", "story"),
+    (lambda le: le["story"]["roles"]["M"], "colour", "story: role 'M'"),
+    (lambda le: le["story"]["lines"][0], "Bild", "story line 1"),
+    (lambda le: le["vocab"][0], "finds", "vocab 1"),
+])
+def test_an_unknown_field_is_reported(wo, key, where):
+    """A mistyped optional field was ignored: „linesPerpage“ printed the default ten lines without a word."""
+    lesson = minimal_lesson()
+    lesson["sections"].append("abc_blank")
+    lesson["abcBlank"] = {"title": "MY ABC LIST", "topic": "Words", "subtitle": "S"}
+    assert validate_lesson(lesson) == []
+    wo(lesson)[key] = "x"
+    errors = validate_lesson(lesson)
+    assert len(errors) == 1 and errors[0].startswith(f"{where}: unknown field '{key}' (allowed: "), errors

@@ -13,6 +13,8 @@ import re
 from dataclasses import dataclass
 
 SPACE_MARK = "_"
+# The fields a vocabulary word may have (its set's `label` and `color` are added by `resolve_vocab`).
+WORD_FIELDS = ("emoji", "en", "de", "find", "nah", "abc")
 # The data writes the German gloss with the English quotation marks; German sets „opening“ and closing “.
 GERMAN_QUOTES = str.maketrans({"\u201c": "\u201e", "\u201d": "\u201c"})
 
@@ -20,6 +22,11 @@ GERMAN_QUOTES = str.maketrans({"\u201c": "\u201e", "\u201d": "\u201c"})
 def is_text(x) -> bool:
     """A required text field: a string that is not empty after stripping (" " would print an empty label)."""
     return isinstance(x, str) and x.strip() != ""
+
+
+def unknown_fields(obj: dict, allowed, where: str) -> list[str]:
+    """Fields nobody reads: a mistyped optional field would be ignored and its default taken without a word."""
+    return [f"{where}: unknown field '{key}' (allowed: {', '.join(allowed)})" for key in obj if key not in allowed]
 
 
 def german_quotes(text: str) -> str:
@@ -41,6 +48,8 @@ def parse_decoded(text: str) -> list[Token]:
             de = en
         if not en or not de:
             raise ValueError(f"incomplete token {raw!r} in {text!r}")
+        if "=" in de:  # a missing space: the second English word would vanish into the gloss of the first
+            raise ValueError(f"token {raw!r} has more than one '=' in {text!r}")
         tokens.append(Token(en.replace(SPACE_MARK, " "), german_quotes(de.replace(SPACE_MARK, " "))))
     return tokens
 

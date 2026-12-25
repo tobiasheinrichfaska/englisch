@@ -9,7 +9,8 @@ export const FOKUS_EIGEN = 'data-fokus-eigen';
 
 /**
  * Attribute of a control that is never an automatic focus target: it goes backwards or ends or discards something
- * („◀ Zurück“, „Neu anfangen“, the header's level and „Namen ändern“, „Geschichte beenden“, „Aufgabe beenden“, „Stunde beenden“, „⚑ Klingt falsch?“, „Liste leeren“). The next Enter on it would
+ * („◀ Zurück“, „Neu anfangen“, the header's level and „Namen ändern“, „Geschichte beenden“, „Aufgabe beenden“, „Stunde beenden“, „⚑ Klingt falsch?“, „Liste leeren“) or starts a round for every
+ * device („Nächstes Level ▶“, „Noch einmal ▶“ of the shared round). The next Enter on it would
  * do harm, so when no forward control is left the area takes the focus instead.
  */
 export const FOKUS_NIE = 'data-fokus-nie';

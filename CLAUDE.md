@@ -7,7 +7,8 @@ printable sheets. One HTML file (React 19, Vite singlefile, strict CSP), UI Germ
 Several iPads can share a round without a server (WebRTC, joined by QR code or sound). Names stay on the
 devices.
 Minimum: iPadOS 15.4 / Safari 15.4 (`build.target` `safari15.4`; no regex lookbehind, no API newer than that —
-`app/tests/build/browser.test.ts` scans the built bundle). Wake Lock and reading a packed join code need 16.4.
+`app/tests/build/browser.test.ts` scans the built bundle). Wake Lock (installed app: iPadOS 18.4) and reading a
+packed join code need 16.4.
 
 ## Branches and releases (binding)
 
@@ -95,7 +96,10 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
 ## Known Limitations
 
 - Below Safari 16.4 the screen may go dark in a round (no Wake Lock), and a packed join code made by a newer iPad
-  cannot be read (no DecompressionStream); everything else works from 15.4.
+  cannot be read (no DecompressionStream); everything else works from 15.4. In the installed app below iPadOS 18.4 the
+  lock is granted but does nothing (WebKit bug 254545).
+- Safari grants the Wake Lock only after a tap: a joined, rejoined or reloaded iPad is protected from its first tap in
+  the lesson on (below Safari 17 again after every return to the page).
 - Publishing deletes nothing: files of older versions stay in the storage until removed by hand.
 - A publication replaces the page of an open lesson at the next reload.
 - A second browser tab on the same host device restores the stored lesson as a second host (both tabs write

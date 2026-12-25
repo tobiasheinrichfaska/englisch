@@ -3,7 +3,7 @@
 import re
 
 from src.logic.abc import validate_abc
-from src.logic.decode import contains_phrase, english, is_text, parse_decoded
+from src.logic.decode import WORD_FIELDS, contains_phrase, english, is_text, parse_decoded, unknown_fields
 from src.logic.fit import abc_fit_errors, card_fit_errors, story_fit_errors
 
 # Section name -> lesson key it needs.
@@ -19,6 +19,12 @@ SECTION_FIELDS = {
     "abc_blank": ("abcBlank", ("title", "topic", "subtitle")),
 }
 
+# Every field that is read, per object; any other one is a typing error.
+LESSON_FIELDS = ("id", "file", "title", "footer", "sections", "vocab", "source", "abcTitle", "abcSubtitle", "abcBlank",
+                 "story")
+STORY_FIELDS = ("title", "plainTitle", "subtitle", "linesPerPage", "roles", "chorusRoles", "lines")
+ROLE_FIELDS = ("name", "color")
+LINE_FIELDS = ("role", "text", "bild")
 
 # The colours html_page.py defines as `.c-*` classes.
 ROLE_COLORS = ("green", "blue", "purple", "orange", "grey", "red")
@@ -46,6 +52,7 @@ def _missing_fields(lesson: dict) -> list[str]:
         value = lesson.get(key)
         if section in lesson.get("sections", []) and isinstance(value, dict):
             errors += [f"{key}: needs '{k}'" for k in fields if not is_text(value.get(k))]
+            errors += unknown_fields(value, fields, key)
     return errors
 
 
@@ -101,7 +108,7 @@ def chunk(items: list, size: int) -> list[list]:
 
 def validate_lesson(lesson: dict) -> list[str]:
     """Return human-readable problems; an empty list means the lesson is buildable."""
-    errors = []
+    errors = unknown_fields(lesson, LESSON_FIELDS, "lesson")
     for key in ("id", "file", "title", "footer"):
         if not is_text(lesson.get(key)):
             errors.append(f"missing '{key}'")
@@ -147,6 +154,8 @@ def validate_lesson(lesson: dict) -> list[str]:
             errors.append(f"vocab {i}: unresolved reference '{item}'")
         elif not all(is_text(item.get(k)) for k in ("emoji", "en", "de")):
             errors.append(f"vocab {i}: needs 'emoji', 'en' and 'de'")
+        if isinstance(item, dict) and "set" not in item:  # a set's own words are checked with the vocabulary
+            errors += unknown_fields(item, WORD_FIELDS, f"vocab {i}")
 
     if "abc_list" in lesson.get("sections", []):
         errors += validate_abc(worded) + abc_fit_errors(worded)
@@ -159,7 +168,7 @@ def _vocab_items(lesson: dict) -> list[dict]:
 
 
 def _validate_story(story: dict) -> list[str]:
-    errors = []
+    errors = unknown_fields(story, STORY_FIELDS, "story")
     roles = story.get("roles", {})
     for key in ("title", "plainTitle", "subtitle"):
         if not is_text(story.get(key)):
@@ -167,6 +176,7 @@ def _validate_story(story: dict) -> list[str]:
     if not story.get("lines"):
         errors.append("story: missing 'lines'")
     for name, role in roles.items():
+        errors += unknown_fields(role, ROLE_FIELDS, f"story: role '{name}'")
         errors += [f"story: role '{name}' needs '{k}'" for k in ("color", "name") if not is_text(role.get(k))]
         if role.get("color") and role["color"] not in ROLE_COLORS:
             errors.append(f"story: role '{name}' has unknown color '{role['color']}' (allowed: {', '.join(ROLE_COLORS)})")
@@ -182,6 +192,7 @@ def _validate_story(story: dict) -> list[str]:
     if unknown_chorus:
         errors.append(f"story: chorusRoles not in roles {unknown_chorus}")
     for i, line in enumerate(story.get("lines", []), 1):
+        errors += unknown_fields(line, LINE_FIELDS, f"story line {i}")
         if line.get("role") not in roles:
             errors.append(f"story line {i}: unknown role '{line.get('role')}'")
         try:
