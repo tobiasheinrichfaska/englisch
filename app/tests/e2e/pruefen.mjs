@@ -1232,6 +1232,30 @@ async function uebungen(engine, pruefe) {
     await page.getByRole('button', { name: /Letzten Teil zurücknehmen/ }).click();
     await page.waitForTimeout(450);
   }
+  {
+    // iPad across: the pressed button sits at the bottom of the page. The next child must see its own name and the last line
+    // (regression: only „weiter: …“ with the child after it was in sight), after „Fertig ✓“ and after taking the part back.
+    await page.setViewportSize({ width: 1180, height: 746 });
+    const unten = () => page.locator('[data-seitenscroll]').evaluate((e) => ((e.scrollTop = e.scrollHeight), e.scrollTop));
+    const dran = page.getByRole('status').filter({ hasText: 'Jetzt schreibt' });
+    const imBild = (e) => e.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const s = el.closest('[data-seitenscroll]').getBoundingClientRect();
+      return r.top >= s.top - 1 && r.bottom <= s.bottom + 1;
+    });
+    await page.getByRole('textbox', { name: /auf Englisch|weitererzählen/ }).fill('Scrolled down.');
+    const vorher = [await unten()];
+    await page.getByRole('button', { name: /^Fertig ✓/ }).click();
+    await page.waitForTimeout(450);
+    const nachFertig = [await imBild(dran), await imBild(page.getByText('Scrolled down.'))];
+    vorher.push(await unten());
+    await page.getByRole('button', { name: /Letzten Teil zurücknehmen/ }).click();
+    await page.waitForTimeout(450);
+    const nachZurueck = [await imBild(dran), await imBild(page.getByText('It is a sunny day.'))];
+    pruefe('Schreiben: nach „Fertig ✓“ und „Letzten Teil zurücknehmen“ (quer) sind „Jetzt schreibt: …“ und die letzte Zeile im Bild',
+      vorher.every((v) => v > 0) && [...nachFertig, ...nachZurueck].every(Boolean), `gerollt ${vorher}; ${nachFertig}; ${nachZurueck}`);
+    await page.setViewportSize({ width: 820, height: 1180 });
+  }
   await page.getByRole('button', { name: '💬 Jemand sagt etwas' }).click();
   await page.getByRole('button', { name: /^Fertig ✓/ }).click();
   pruefe('Schreiben: leer geht nicht', await page.getByText('Bitte zuerst etwas auf Englisch schreiben.').isVisible());
@@ -1438,8 +1462,16 @@ async function uebungen(engine, pruefe) {
   await fokusAuf('Gespräch: Ende – Fokus liegt auf der Überschrift', 'H2');
   pruefe('Gespräch: Sprechblasen und Ende', verlauf && (await page.getByText('Geschafft! 🎉').isVisible()));
   pruefe('Gespräch: wer dran ist, steht unten über „Weiter“ – beide immer zu sehen', dranSichtbar);
+  // Small (enlarged) window: the start page after it begins at the top, not where the end page was scrolled (regression).
+  await page.setViewportSize({ width: 590, height: 410 });
+  const gerollt = () => page.locator('[data-seitenscroll]').evaluate((e) => e.scrollTop);
+  await page.locator('[data-seitenscroll]').evaluate((e) => (e.scrollTop = e.scrollHeight));
+  const endeGerollt = await gerollt();
   await page.getByRole('button', { name: /^Noch einmal ▶$/ }).click();
   await fokusAuf('Gespräch: nach „Noch einmal“ liegt der Fokus nicht auf der Seite', 'BUTTON');
+  const startGerollt = await gerollt();
+  pruefe('Gespräch: nach „Noch einmal“ beginnt die Startseite oben (590×410)', endeGerollt > 0 && startGerollt === 0, `${endeGerollt} → ${startGerollt}`);
+  await page.setViewportSize({ width: 820, height: 1180 });
   await zurueck();
   await oeffne('Gespräche · Sprechen');
   await level(1);
