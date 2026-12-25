@@ -209,6 +209,9 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
    Danach: iPad 1 lädt selbst ein; unter „Geräte und Kinder“ steht **keine** rote Meldung der alten Stunde, und es gibt
    **keinen** Kasten „Verbindung zu Lehrergerät beendet“ (kein „Lehrergerät entfernen“, kein „Getrennt: Lehrergerät“ in
    einer Aufgabe).
+9. Auf iPad 1 ganz unten „Stunde beenden“ › „Ja, Stunde beenden“ tippen.
+   Danach: Wieder „Einladen (Lehrergerät)“ / „Beitreten (iPad)“. **Nicht offensichtlich:** Ohne diesen Schritt leitet
+   iPad 1 weiter seine eigene Stunde und tritt in den folgenden Fällen keiner Einladung bei (MT-79).
 
 ## MT-60: Bildschirm bleibt an
 
@@ -281,11 +284,13 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
 4. **„Weiter ▶“** tippen.
    Danach: iPad 1 „Du bist dran, Lea!“.
 5. Auf dem Lehrergerät **„Aufgabe beenden“** tippen.
-   Danach: „Geräte und Kinder“ ohne Mia und Ben. Für weitere Fälle beide wieder eintragen („＋ Kind an iPad …“, „Dazu“).
+   Danach: „Geräte und Kinder“ ohne Mia und Ben. Ohne externe Tastatur gleich weiter mit Schritt 8.
 6. **Mit externer Tastatur:** Erst Mia an iPad 1, dann Ben an iPad 2 wieder eintragen und die Aufgabe wie in den Voraussetzungen starten.
    Danach: Wieder eingetragene Kinder stehen hinten in der Liste, deshalb ist die Reihenfolge jetzt **Lea → Tom → Mia → Ben**: Lea liest die erste Karte, im Kasten steht „1. Tom (iPad 2) 2. Mia (iPad 1) 3. Ben (iPad 2) 4. Lea (iPad 1)“.
 7. **Mit externer Tastatur:** „＋ Weitere Aufgabe“ öffnen, mit Tab zu **Leas** **„✕“** gehen (sie liest gerade) und Eingabe drücken.
    Danach: Lea ist weg, auf derselben Karte ist Tom dran (iPad 2 „Du bist dran, Tom!“). Der Fokus liegt in „Geräte und Kinder“ (z. B. auf „Dazu“), **nicht** auf einem „↑“/„↓“ im Kasten „Reihenfolge ab der nächsten Karte“. **Nicht offensichtlich:** Tom rückt im Kasten vom ersten auf den letzten Platz („1. Mia 2. Ben 3. Tom“), dadurch wird sein „↑“ frei (das „↑“ von Mia, jetzt vorn, wird gesperrt); läge der Fokus auf Toms „↑“, würde eine zweite Eingabe die Kinder umsortieren. Wer Mia statt Lea herausnimmt, prüft nichts: Dann bleibt Tom vorn und kein Knopf wird frei.
+8. Läuft noch eine Aufgabe, **„Aufgabe beenden“** tippen. Dann alle Kinder mit **„✕“** herausnehmen und neu eintragen („＋ Kind an iPad …“, „Dazu“), genau in dieser Reihenfolge: Mia und Lea an iPad 1, dann Tom und Ben an iPad 2.
+   Danach: Die Kinder sitzen wieder wie in MT-34, die Reihenfolge ist Mia → Tom → Lea → Ben. Die folgenden Fälle setzen das voraus.
 
 ## MT-64: Schnappen – wer zuerst „Ich lese!“ tippt
 
@@ -296,7 +301,7 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
    Danach: Beide iPads zeigen die erste Zeile mit Deutsch, oben „Wer liest? Schnapp dir den Text!“, unten „Noch offen – wer liest?“; iPad 1 hat **„Ich lese! (Mia)“** und **„Ich lese! (Lea)“**, iPad 2 „Ich lese! (Tom)“ und „Ich lese! (Ben)“. Das Lehrergerät zeigt oben „Wer liest? Noch offen – die Kinder schnappen.“ (**nicht** „Schnapp dir den Text!“ – es hat kein „Ich lese!“), unten „Jetzt liest: — offen —“ und „Dürfen schnappen: Mia (iPad 1), Tom (iPad 2), Lea (iPad 1), Ben (iPad 2)“.
 2. Tom und Mia tippen möglichst gleichzeitig auf ihr „Ich lese!“.
    Danach: Wessen Tipp zuerst beim Lehrergerät ankam, ist dran (z. B. iPad 2 „Du bist dran, Tom!“); das andere iPad zeigt „Hör zu – Tom ist dran“, und war es zu spät, rot „Zu spät – Tom ist schon dran.“
-3. Tom liest vor, dann auf iPad 2 **„Vorgelesen ✓“** und **„Weiter ▶“**.
+3. War Mia schneller, auf dem Lehrergerät unten bei „Jetzt liest:“ zuerst **„Tom (iPad 2)“** wählen. Tom liest vor, dann auf iPad 2 **„Vorgelesen ✓“** und **„Weiter ▶“**.
    Danach: Auf iPad 2 steht „Tom war in dieser Runde schon dran – erst die anderen.“ und nur noch „Ich lese! (Ben)“; auf iPad 1 haben Mia und Lea „Ich lese!“. Hätte ein iPad kein Kind mehr, das schnappen darf, stünde dort oben nur „Wer liest? Noch offen.“.
 4. Mia schnappt die nächste Karte, danach Ben die übernächste (jeweils vorlesen, „Vorgelesen ✓“, „Weiter ▶“).
    Danach: Bei der vierten Karte ist **Lea von selbst dran** („Du bist dran, Lea!“) – niemand muss schnappen. **Nicht offensichtlich:** Wer als Letzter übrig ist, bekommt die Karte; danach beginnt eine neue Runde, und alle vier dürfen wieder schnappen.

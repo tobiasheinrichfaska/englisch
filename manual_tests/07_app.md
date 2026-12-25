@@ -187,6 +187,8 @@
    Danach: Die App startet **nicht**; das Gerät zeigt seine eigene Meldung, dass keine Verbindung besteht. So gewollt: Die App speichert nichts.
 3. Die App schließen, Flugmodus und WLAN wieder wie vorher einstellen, das Symbol antippen.
    Danach: Die App ist wieder da, mit den Rädern.
+4. Für die folgenden Fälle die installierte App schließen und die App wieder in **Safari** (auf Android in Chrome) öffnen.
+   Danach: Die Räder. **Nicht offensichtlich:** Auf dem iPad haben Safari und die installierte App getrennten Speicher – die Namen aus MT-21 gibt es nur in Safari, die installierte App fragt wieder „Wer macht mit?“.
 
 ## MT-40: Zeitformen (Lesen)
 
@@ -492,7 +494,7 @@
 
 ## MT-VG: Zurück-Geste des Systems, Neuladen und Vorwärts
 
-**Voraussetzungen:** Die veröffentlichte App ist im Safari-Tab (oder als installierte App) offen und zeigt die Räder. (Ist stattdessen eine Übung offen, bleibt sie beim Öffnen des Links unberührt und es erscheint keine Seite „Beitreten“.) Für Schritt 5 liegt ein Einladungslink bereit (Lehrergerät: „Per QR aufnehmen“ → den Link aus dem Textfeld unter dem QR-Code kopieren), sonst Schritt 5 und 6 auslassen.
+**Voraussetzungen:** Safari (nicht die installierte App: dort gibt es keine Seite davor und keine Adressleiste). In einem Tab zuerst eine andere Webseite öffnen, dann im selben Tab die Adresse der veröffentlichten App eingeben; sie zeigt die Räder. **Nicht offensichtlich:** Ohne eine Seite davor kann „Zurück“ die App nicht verlassen – dann passiert bei Schritt 2, 3 und 6 nichts, und das ist kein Fehler. (Ist stattdessen eine Übung offen, bleibt sie beim Öffnen des Links unberührt und es erscheint keine Seite „Beitreten“.) Für Schritt 5 liegt ein Einladungslink bereit (Lehrergerät: „Per QR aufnehmen“ → den Link aus dem Textfeld unter dem QR-Code kopieren), sonst Schritt 5 und 6 auslassen.
 
 **Schritte:**
 1. Eine Übung öffnen („Los!“), dann vom linken Rand nach rechts wischen (System-Zurück).
