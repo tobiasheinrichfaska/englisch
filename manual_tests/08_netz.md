@@ -323,7 +323,7 @@ direkten Verbindungen zwischen den Geräten zu. Bitte notieren: verbunden ja/nei
    Danach: Beide Reiter sind wieder da, jede Aufgabe an derselben Karte; oben „Getrennt: iPad 1, iPad 2“.
 2. Beide iPads wieder aufnehmen: auf „Einladen“ mit dem Code „iPad 1 wieder aufnehmen“ bzw. „iPad 2 wieder aufnehmen“ (ein Scan, MT-68) – oder wie in MT-38 Schritt 3–6 mit der Einladung.
    Danach: iPad 1 zeigt wieder seine Geschichte, iPad 2 sein Gespräch – jedes an seiner Stelle.
-3. Beide Aufgaben mit „Aufgabe beenden“ beenden.
+3. Auf dem Lehrergerät **„← Zurück zum Rad“** tippen (es zeigt wieder die Aufgaben), dann beide Aufgaben mit „Aufgabe beenden“ beenden (nach dem ersten Tipp etwa eine Sekunde warten).
 
 ## MT-59: „🔊 Für alle“ und Meldungen von den iPads
 
@@ -369,7 +369,7 @@ die Prüfung, ob Safari auf dem iPad die feste Identität annimmt.
 **Schritte:**
 1. Auf iPad 2 die Seite neu laden (Neuladen-Symbol neben der Adresse).
    Danach: Kurz „Wieder in die Stunde?“ mit „Verbinde wieder mit dem Lehrergerät …“, nach ein bis zwei Sekunden wieder die laufende Übung als „iPad 2“. Kein Code, keine Kamera. **Nicht offensichtlich:** Auf dem Lehrergerät erscheint „Getrennt: iPad 2“ vielleicht gar nicht oder nur einen Augenblick.
-2. Auf dem Lehrergerät unter „Geräte und Kinder“ schauen.
+2. Auf dem Lehrergerät **„＋ Weitere Aufgabe“** tippen und unter „Geräte und Kinder“ schauen.
    Danach: Tom und Ben an iPad 2, **kein** „iPad 3“.
 3. Schritt 1 gleich noch einmal.
    Danach: Wieder ohne Scan zurück – nach jedem Zurückkommen bekommt das iPad einen neuen Platz (ein Platz gilt nur einmal).
