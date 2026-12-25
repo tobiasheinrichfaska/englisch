@@ -233,10 +233,24 @@ export function kannSchnappen(stand: Stand, geraetId: string, aufgabe?: string):
   return kinderAn(stand, geraetId).some((k) => darf.some((x) => x.id === k.id));
 }
 
-/** „Reihum“: the order from the next card on — who reads next first (the teacher moves children up and down in it). */
+/**
+ * „Reihum“: whose turn card `karte` is by the order `reihe` (the children still in the lesson, never empty). The
+ * order counts from `rundeAb` on; the cards before have their readers written down in `vergeben`. From `rundeAb` on
+ * an entry there is a card given by hand: it goes over the order and does not change whose turn it was.
+ */
+export function turnusLeser(u: LaufendeUebung, reihe: readonly string[], karte: number): string {
+  return (karte < u.rundeAb ? festerLeser(u, karte) : undefined) ?? (reihe[karte % reihe.length] as string);
+}
+
+/**
+ * „Reihum“: the order from the next card on — who reads next first (the teacher moves children up and down in it).
+ * Also after going back behind a new order: first the readers written down for the next cards, then the order.
+ */
 export function naechsteReihe(stand: Stand, aufgabe?: string): readonly Kind[] {
   const u = welche(stand, aufgabe);
   if (!u || u.modus !== 'reihum') return [];
-  const r = aktuelleReihe(stand, u);
-  return r.map((_, i) => r[(u.karte + 1 + i) % r.length] as Kind);
+  const r = aktuelleReihe(stand, u).map((k) => k.id);
+  const ids = new Set<string>();
+  for (let k = u.karte + 1; ids.size < r.length; k += 1) ids.add(turnusLeser(u, r, k));
+  return [...ids].flatMap((id) => kindMitId(stand, id) ?? []);
 }
