@@ -4,10 +4,11 @@ import type { FussKnopf, FussLage, Tipp } from '../../logic/fokus/tipp';
 export const ANTWORT_MS = 4000;
 
 /**
- * Which button of the bottom bar was tapped last. The next card re-mounts the bar (its key holds the card), and
+ * Which button of the bottom bar was tapped last. The next card re-mounts the bar's contents (their key holds the card), and
  * „Vorgelesen ✓“ and „Ich lese!“ disappear: the focus would fall to the page. The bar puts it on the same-named
  * button of the new state, else on a neighbour, else on itself — but only when it really got lost, and only for
- * a tap of this device (a change made by another device never moves the focus).
+ * a tap of this device. A change made by another device never puts the focus on a button: lost with the old card, it
+ * goes to the bar itself (ui/fokusRettung.ts), where the next Enter does nothing.
  */
 let zuletztGetippt: Tipp | undefined;
 

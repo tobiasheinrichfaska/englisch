@@ -1,4 +1,4 @@
-# AUDIT_STAND.md — handover of the audit waves (state 2026-12-25, after round 101)
+# AUDIT_STAND.md — handover of the audit waves (state 2026-12-25, after round 102)
 
 For a new session: read `CLAUDE.md` first (binding rules), then this file. It records what the audit waves
 did, how they are run, and what is open. It is a snapshot, not a rule; delete it when the audit is closed.
@@ -6,7 +6,7 @@ did, how they are run, and what is open. It is a snapshot, not a rule; delete it
 ## Handover to a new chat (Claude Code Web) (paused and taken up again 2026-12-25)
 
 The stop condition was reached (rounds 91 and 92 clean) and the work paused; the maintainer asked for it to go on the
-same day, so a third cycle runs from round 93. The counter is **0** after round 101. A new chat starts nothing on its
+same day, so a third cycle runs from round 93. The counter is **0** after round 102. A new chat starts nothing on its
 own. A new Claude Code Web chat has a fresh clone: `.tmp/` and the old scratchpad are
 gone, so everything needed is in this file and `CLAUDE.md`.
 
@@ -310,6 +310,11 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
     instead of the next one got the card when the reader was taken out right after a new order; a page opened beside the
     lesson before its way back was stored waited for a scan for good; two right-to-left names in a row stood swapped in
     „Reihenfolge: A → B“; „Schreiben“ with a story begun opened with the focus on the way out.
+  - Round 102: four findings (Stunde/Netz, Ton/Shell, Übungen/UI and Build/Doku one each; none in Daten). After going back
+    behind a new order, taking a child out let the wrong child read (`aufgabeOhne` now follows one written rule, checked by
+    a property test); in WebKit the camera stayed on when its view was left while it was starting; the focus fell from the
+    lesson's bottom bar to the page whenever another device turned the card (noted without a reason in rounds 93/94, now
+    counted); a comment in `wiederaufnahme.ts` said the opposite about the held old place.
   - No finding: round 59 all five areas; round 53 Ton/Shell, Übungen/UI and Build/Doku; round 52 Ton/Shell, Daten/Generator and Stunde/Netz; round 51 all five areas; round 50 Ton/Shell, Daten/Generator and Build/Doku; round 49 Stunde/Netz, Ton/Shell, Daten/Generator and Build/Doku; round 41 Daten and Build/Doku; round 42 Daten and Build/Doku; round 43 Ton/Shell and
     Daten/Generator; round 44 Daten/Generator and Build/Doku/e2e; round 47 Ton/Shell and Build/Doku; round 48 Übungen/UI and
     Build/Doku.
@@ -319,7 +324,7 @@ per confirmed finding (own worktree, branch from `test`, PR into `test`). Mutati
   (counter 1), rounds 73 and 74 had findings (#263 to #265), rounds 75 and 76 were clean (counter 2). Second
   cycle: rounds 77 to 83 had findings (#269 to #282), round 84 was clean (counter 1), rounds 85 to 90 had findings
   (#283 to #294), rounds 91 and 92 were clean (counter 2, the goal of two consecutive clean whole-project rounds).
-  Third cycle: rounds 93 to 101 had findings; the counter is **0** after round 101.
+  Third cycle: rounds 93 to 102 had findings; the counter is **0** after round 102.
 
 ## Known and left (judgement calls, do not report again)
 
@@ -403,8 +408,7 @@ into the card padding, and a 72 px price is 1 px past the edge; in round 52 not 
   through its gloss „cool, kühl“; with the text-spacing override long words push the page 30 px sideways at 320 px;
   at 568x320 the keyboard focus can sit on „Weiter“ below the view, and three children with „Schnappen“ make the
   bottom bar 236 px high; a figure tapped within 350 ms after a refused „Fertig ✓“ is ignored; a child added during a
-  task stays out of „Nächstes Level ▶“ / „Noch einmal ▶“; a focus on „Weiter ▶“ in an iPad's bottom bar falls to the
-  page when the teacher turns the card; an iPad that left after „Fertig ✓“ still „macht Aufgabe 1“ until „Aufgabe
+  task stays out of „Nächstes Level ▶“ / „Noch einmal ▶“; an iPad that left after „Fertig ✓“ still „macht Aufgabe 1“ until „Aufgabe
   beenden“; a tap on an empty spot stops the running wheel between two pages; with one name nothing is announced at
   the next card; a name added on the „Geschafft!“ page leaves „Alle sind drangekommen.“; a refusal stays while typing
   until the next try (names, writing). Clips to listen to: „Ten plus seventy is“, „Eighty minus ten is“, „Thirteen
@@ -451,6 +455,12 @@ into the card padding, and a 72 px price is 1 px past the edge; in round 52 not 
   card; a page in sight that is busy for more than 300 ms could lose the lesson to a waiting window (shown only with late
   messages made by hand); README's `&&` line is refused by Windows PowerShell 5.1 and „Python 3“ means 3.10 or newer;
   „at the break“ where a British school says „at break“ (wording, needs new MP3).
+- In round 102 not counted: a later card given by hand is dropped when the child whose turn it took is taken out and the
+  order is then set anew before that card (visible in „Nächste Karten“; needs a new field the released app refuses); an
+  *earlier* card of a child taken out goes to whoever the order names; the sound invitation needs the direct sound clearly
+  above the room's echo (range, MT-76); a teacher's clock that jumps in the lesson makes „Für alle“ start up to about 2 s
+  late for up to about 160 s; in very small windows (1024x620, 320x568) the focused start button can lie below the view;
+  hedgehogs eating apples; the gloss „Orange Saft“; „blaue Zeile“ on a black-and-white print; „Follow me“ in d8/d9.
 
 ## Practical notes
 

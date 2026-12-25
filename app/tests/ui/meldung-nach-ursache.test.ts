@@ -222,12 +222,12 @@ describe('„Vorgelesen ✓“ without an answer', () => {
     s = ok(S.kindNeu(s, 'Tom', 'ipad-2'));
     const schritte = ablaufAus(daten)('geschichten', 0, 3, []) ?? [];
     s = ok(S.uebungStarten(s, 'geschichten', schritte.length, 3, { level: 0, zuhoeren: true, kinder: ['k1', 'k2'] }));
-    const { Fuss } = await import('../../src/ui/stunde/Fuss');
+    const { FussInhalt } = await import('../../src/ui/stunde/Fuss');
     const { Kontext } = await import('../../src/ui/stunde/stunde');
     h.kontext.set(Kontext, { anfragen: () => true, meldung: undefined, meldungNr: 0 });
     const level = rundenLevel(daten, 'geschichten', 0);
     if (!level) throw new Error('kein Level');
-    const zeige = () => rendere(() => Fuss({ stand: s, u: s.aufgaben[0] as S.LaufendeUebung, level, ich: 'ipad-1', schrittFrei: () => true }));
+    const zeige = () => rendere(() => FussInhalt({ stand: s, u: s.aufgaben[0] as S.LaufendeUebung, level, ich: 'ipad-1', schrittFrei: () => true }));
     druecke(finde(zeige(), (k) => k.props['data-fuss'] === 'vorgelesen'));
     zeige();
     fristen.forEach((f) => f());

@@ -105,15 +105,14 @@ describe('haltOhneDruck (R86-T1..T3: a focus lost without a press)', () => {
 });
 
 describe('ohneDruckRetten', () => {
-  const lage = { druckLaeuft: false, eigen: false, weg: true, aufSeite: true, aufIhm: false };
+  const lage = { druckLaeuft: false, weg: true, aufSeite: true, aufIhm: false };
   it('moves a focus that fell to the page because its control went or was disabled', () => {
     expect(ohneDruckRetten(lage)).toBe(true);
     expect(ohneDruckRetten({ ...lage, aufSeite: false, aufIhm: true })).toBe(true);
   });
 
-  it('leaves it to the rescue of a press, to a region that handles it, and to a person who moved it away', () => {
+  it('leaves it to the rescue of a press and to a person who moved it away', () => {
     expect(ohneDruckRetten({ ...lage, druckLaeuft: true })).toBe(false);
-    expect(ohneDruckRetten({ ...lage, eigen: true })).toBe(false);
     expect(ohneDruckRetten({ ...lage, weg: false })).toBe(false);
     expect(ohneDruckRetten({ ...lage, aufSeite: false })).toBe(false);
   });

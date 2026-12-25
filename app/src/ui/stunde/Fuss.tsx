@@ -19,7 +19,8 @@ import { hoerbar } from '../../logic/meldungen/wiederholung';
 function fokusNachTipp(fuss: HTMLElement, jetzt: FussLage) {
   const tipp = tippHolen();
   const aktiv = document.activeElement;
-  if (!tipp || (aktiv && aktiv !== document.body && document.contains(aktiv))) return;
+  // The bar itself holding the focus (after an earlier card, or put there by the rescue) counts as lost, too.
+  if (!tipp || (aktiv && aktiv !== document.body && aktiv !== fuss && document.contains(aktiv))) return;
   if (tipp.bis < Date.now()) {
     vergissTipp();
     return;
@@ -35,16 +36,64 @@ function fokusNachTipp(fuss: HTMLElement, jetzt: FussLage) {
   vergissTipp();
 }
 
+interface FussDaten { stand: Stand; u: LaufendeUebung; level: RundenLevel; ich: string; schrittFrei: (pruefen: boolean) => boolean }
 
 /**
  * The bottom of the task, always in sight, so the name of who is on turn is seen at once (in a
  * conversation the bubbles would push it out of view): who reads now
  * (on the teacher's device a chooser to give the card to another child), „Ich lese!“ while a card is open to
  * grab, „Vorgelesen ✓“ and the buttons to turn.
- * `schrittFrei` is the double-tap guard (ui/uebungen/entprellen.ts) of the PARENT: the bar is remounted with every
+ * The bar itself stays from card to card, its contents are made anew: a „Weiter ▶“ that kept the focus while another
+ * device turned the card would act on the next child's card. That focus goes to the bar instead (the group, which does
+ * nothing on Enter; ui/fokusRettung.ts), so the next Tab goes on here and not at the top of the page.
+ */
+export function Fuss(daten: FussDaten) {
+  const { stand, u } = daten;
+  const leserId = leserBei(stand, u.karte, u.aufgabe)?.id;
+  const fuss = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (fuss.current) fokusNachTipp(fuss.current, { karte: u.karte, vorgelesen: u.vorgelesen, leser: leserId });
+  }, [u.karte, u.vorgelesen, u.wahlen, leserId]);
+  // The bar sits inside the scroll container (sticky) and covers its bottom: tell the container its height, so keyboard
+  // focus and scrollIntoView keep a focused control above the bar (WCAG 2.4.11). Set through the CSSOM (CSP: no style tags).
+  useEffect(() => {
+    const leiste = fuss.current;
+    const behaelter = leiste?.parentElement?.closest('main');
+    if (!leiste || !behaelter) return undefined;
+    const setzen = () => { behaelter.style.scrollPaddingBottom = `${leiste.offsetHeight}px`; };
+    setzen();
+    if (typeof ResizeObserver === 'undefined') return () => { behaelter.style.scrollPaddingBottom = ''; };
+    const beobachter = new ResizeObserver(setzen);
+    beobachter.observe(leiste);
+    return () => {
+      beobachter.disconnect();
+      behaelter.style.scrollPaddingBottom = '';
+    };
+  }, []);
+
+  return (
+    <div
+      ref={fuss}
+      tabIndex={-1}
+      role="group"
+      aria-label="Wer dran ist"
+      data-testid="fuss"
+      // After a press fokusNachTipp puts the focus back once the host's state arrives; the global rescue would pick
+      // „Zurück“ early.
+      data-fokus-eigen=""
+      style={{ outline: 'none', position: 'sticky', bottom: 0, zIndex: 1, background: '#fff', borderTop: `2px solid ${FARBE.rand}`, padding: `10px 0 ${unterRand(16)}`, display: 'flex', flexDirection: 'column', gap: 10 }}
+    >
+      <FussInhalt key={`${u.aufgabe}:${u.seed}:${u.karte}`} {...daten} />
+    </div>
+  );
+}
+
+/**
+ * What stands in the bar for one card.
+ * `schrittFrei` is the double-tap guard (ui/uebungen/entprellen.ts) of the PARENT: this is remounted with every
  * card, and the new „Weiter“ sits where the old one was, so a stamp held in here would not survive the second tap.
  */
-export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: LaufendeUebung; level: RundenLevel; ich: string; schrittFrei: (pruefen: boolean) => boolean }) {
+export function FussInhalt({ stand, u, level, ich, schrittFrei }: FussDaten) {
   const { anfragen, meldung, meldungNr } = useStunde();
   const gastgeber = istGastgeber(stand, ich);
   const platz = dranBei(stand, u.karte, u.aufgabe);
@@ -62,7 +111,7 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
   const duerfen = schnappenDarf(stand, u.aufgabe);
   const hier = gastgeber ? [] : kinderAn(stand, ich).filter((k) => kinderDerAufgabe(stand, u.aufgabe).some((x) => x.id === k.id));
   // „Ich lese!“ was tapped: wait for the host — the grab wins (a new state) or is refused (then tap again).
-  // The waiting flags remember the reader they were set for: the bar is not remounted when the reader of the card
+  // The waiting flags remember the reader they were set for: this is not remounted when the reader of the card
   // changes (that would drop the focus of the teacher's chooser), so a flag of another reader does not count.
   const leserId = leser?.id;
   const lesernr = leserId ?? '';
@@ -90,39 +139,12 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
     }, ANTWORT_MS);
     return () => window.clearTimeout(t);
   }, [gesendetBei, u.vorgelesen]);
-  const fuss = useRef<HTMLDivElement>(null);
   const lage: FussLage = { karte: u.karte, vorgelesen: u.vorgelesen, leser: leser?.id };
-  useEffect(() => {
-    if (fuss.current) fokusNachTipp(fuss.current, { karte: u.karte, vorgelesen: u.vorgelesen, leser: leserId });
-  }, [u.karte, u.vorgelesen, u.wahlen, leserId]);
-  // The bar sits inside the scroll container (sticky) and covers its bottom: tell the container its height, so keyboard
-  // focus and scrollIntoView keep a focused control above the bar (WCAG 2.4.11). Set through the CSSOM (CSP: no style tags).
-  useEffect(() => {
-    const leiste = fuss.current;
-    const behaelter = leiste?.parentElement?.closest('main');
-    if (!leiste || !behaelter) return undefined;
-    const setzen = () => { behaelter.style.scrollPaddingBottom = `${leiste.offsetHeight}px`; };
-    setzen();
-    if (typeof ResizeObserver === 'undefined') return () => { behaelter.style.scrollPaddingBottom = ''; };
-    const beobachter = new ResizeObserver(setzen);
-    beobachter.observe(leiste);
-    return () => {
-      beobachter.disconnect();
-      behaelter.style.scrollPaddingBottom = '';
-    };
-  }, []);
   // NAME_UMBRUCH as well as the inherited break-word: WebKit let the reader's iPad line overflow without it.
   const zeile: CSSProperties = { margin: 0, fontSize: 22, fontWeight: 700, color: meinZug ? FARBE.gruen : FARBE.text, ...NAME_UMBRUCH };
 
   return (
-    <div
-      ref={fuss}
-      tabIndex={-1}
-      data-testid="fuss"
-      // fokusNachTipp puts the focus back once the host's state arrives; the global rescue would pick „Zurück“ early.
-      data-fokus-eigen=""
-      style={{ outline: 'none', position: 'sticky', bottom: 0, zIndex: 1, background: '#fff', borderTop: `2px solid ${FARBE.rand}`, padding: `10px 0 ${unterRand(16)}`, display: 'flex', flexDirection: 'column', gap: 10 }}
-    >
+    <>
       {gastgeber ? (
         <label data-testid="wer-dran" style={{ ...zeile, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           Jetzt {verb}:
@@ -222,6 +244,6 @@ export function Fuss({ stand, u, level, ich, schrittFrei }: { stand: Stand; u: L
       <Ansage rolle="alert" style={{ margin: 0, color: FARBE.fehler, fontSize: 18 }}>
         {meldung ? hoerbar(meldung, meldungNr) : null}
       </Ansage>
-    </div>
+    </>
   );
 }
