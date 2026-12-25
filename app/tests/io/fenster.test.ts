@@ -2,14 +2,22 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FRAGE_MS, Fenster } from '../../src/io/fenster';
 import type { Kanal } from '../../src/io/netz';
 import { ANDERES_FENSTER, Wiederaufnahme, type Verbund } from '../../src/io/wiederaufnahme';
+import type { Rueckweg } from '../../src/logic/stunde/wieder';
 import { FENSTER_MS } from '../../src/logic/stunde/wiederzeiten';
 
 vi.mock('../../src/io/stundeSpeicher', () => ({
-  rueckwegLaden: () => undefined,
+  rueckwegLaden: () => gespeichert,
+  beiFremdemRueckweg: (f: () => void) => {
+    fremd.add(f);
+    return () => fremd.delete(f);
+  },
   rueckwegSpeichern: () => undefined,
   rueckwegVergessen: () => vergessen(),
 }));
 const vergessen = vi.fn();
+/** What lies on the device as the way back, and who hears that another page changed it. */
+let gespeichert: Rueckweg | undefined;
+const fremd = new Set<() => void>();
 
 /** Every open channel of the device; a message reaches the others at once. */
 let kanaele: FakeKanal[] = [];
@@ -32,6 +40,8 @@ let sichtbar = true;
 beforeEach(() => {
   vi.useFakeTimers();
   vergessen.mockClear();
+  gespeichert = undefined;
+  fremd.clear();
   kanaele = [];
   sichtbar = true;
   vi.stubGlobal('BroadcastChannel', FakeKanal);
@@ -50,9 +60,9 @@ const warte = (ms: number) => vi.advanceTimersByTimeAsync(ms);
 
 /** One lesson that one window can hold: taking it ends the other window's connection, as the host does. */
 let halter: ReturnType<typeof fenster> | undefined;
-function fenster() {
+function fenster(rueckweg: Rueckweg | undefined = { kennung: 'k1', code: 'AAAA', zeit: Date.now() }, sofort = true) {
   const kanal: Kanal = { weg: '', gegenueber: undefined, senden: () => true, schliessen: () => undefined, beiNachricht: () => undefined, beiEnde: () => undefined };
-  const w = new Wiederaufnahme(new Map(), { kennung: 'k1', code: 'AAAA', zeit: Date.now() }, () => 0.5, new Fenster());
+  const w = new Wiederaufnahme(new Map(), rueckweg, () => 0.5, new Fenster());
   const nehmen = vi.fn<(b: Uint8Array) => Promise<Kanal>>().mockResolvedValue(kanal);
   (w as unknown as { nehmen: typeof nehmen }).nehmen = nehmen;
   const ich = {
@@ -82,7 +92,7 @@ function fenster() {
     verbunden: () => halter === ich,
   };
   w.anbinden(v);
-  ich.zu = w.beobachten(true);
+  ich.zu = w.beobachten(sofort);
   return ich;
 }
 beforeEach(() => {
@@ -189,5 +199,50 @@ describe('two windows of the app side by side on one iPad (R100-S2)', () => {
     b.w.vergessen(true);
     expect(vergessen).not.toHaveBeenCalled();
     expect(b.w.anderswo()).toBe(false);
+  });
+});
+
+describe('a second page opened before the way back of the first one is stored (R101-S2)', () => {
+  /** Another page of the device got the way back: it is stored, every other page hears it. */
+  const kommt = () => {
+    gespeichert = { kennung: 'k1', code: 'BBBB', zeit: Date.now() };
+    for (const f of [...fremd]) f();
+  };
+  /** `rueckweg: undefined` would take the default: a way back of another lesson is as good as none. */
+  const KEINER: Rueckweg = { kennung: 'anders', code: 'AAAA', zeit: 0 };
+
+  it('the first one in sight keeps the lesson, the second says so; once it is closed the second takes it', async () => {
+    const a = fenster();
+    await warte(FRAGE_MS);
+    const b = fenster(KEINER);
+    await warte(1000);
+    expect(b.w.lesen()).toMatchObject({ verbindet: false, kannVersuchen: false, hinweis: undefined });
+    kommt();
+    await warte(FRAGE_MS);
+    expect(a.drin()).toBe(true);
+    expect(b.w.lesen()).toMatchObject({ verbindet: false, kannVersuchen: true, hinweis: ANDERES_FENSTER });
+    halter = undefined;
+    a.zu();
+    await warte(FENSTER_MS + FRAGE_MS);
+    expect(b.drin()).toBe(true);
+  });
+
+  it('the first one hidden (a new tab over it): the second takes the lesson', async () => {
+    const a = fenster();
+    await warte(FRAGE_MS);
+    a.zu(); // a hidden page answers no question
+    const b = fenster(KEINER);
+    expect(b.nehmen).not.toHaveBeenCalled();
+    halter = undefined;
+    kommt();
+    await warte(FRAGE_MS);
+    expect(b.drin()).toBe(true);
+  });
+
+  it('a page opened with an invitation code does not take it by itself', async () => {
+    const b = fenster(KEINER, false);
+    kommt();
+    await warte(FENSTER_MS);
+    expect(b.nehmen).not.toHaveBeenCalled();
   });
 });

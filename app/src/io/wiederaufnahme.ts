@@ -9,7 +9,7 @@
 import { Fenster, type Frage } from './fenster';
 import { eigeneIdentitaet } from './identitaet';
 import { platzBereiten, platzNehmen, type Kanal, type Platz } from './netz';
-import { rueckwegLaden, rueckwegSpeichern, rueckwegVergessen } from './stundeSpeicher';
+import { beiFremdemRueckweg, rueckwegLaden, rueckwegSpeichern, rueckwegVergessen } from './stundeSpeicher';
 import { hoechstens } from './zeit';
 import { abstandErreicht } from '../logic/meldungen/meldungen';
 import { EREIGNIS_MIN_MS, FENSTER_MS, GEHALTEN_MS, MACHEN_MS, MACHEN_WIEDER_MS, MAX_VERSUCHE, NEU_MS, WIEDER_MS, langeWeg, streuen } from '../logic/stunde/wiederzeiten';
@@ -169,7 +169,10 @@ export class Wiederaufnahme {
     window.addEventListener('online', online);
     const zu = this.fenster?.oeffnen((frage) => this.hatStunde(frage));
     if (sofort) this.draussen(true);
+    // Not on a page opened with a code to use instead.
+    const ende = sofort ? beiFremdemRueckweg(() => this.nachgereicht()) : undefined;
     return () => {
+      ende?.();
       zu?.();
       document.removeEventListener('visibilitychange', sichtbar);
       window.removeEventListener('online', online);
@@ -450,6 +453,16 @@ export class Wiederaufnahme {
     if (!this.v?.ausweis() || this.v.verbunden()) return;
     if (ausEreignis && !abstandErreicht(this.letzterStart, Date.now(), EREIGNIS_MIN_MS)) return;
     this.zurueck(ausEreignis);
+  }
+
+  /**
+   * A page opened in the seconds between joining and the way back being stored has none and nothing to try: it takes
+   * it (or says that the other window has the lesson) once the other page of this device got it (regression: it
+   * waited for a scan for good, also after the other page was closed).
+   */
+  private nachgereicht(): void {
+    if (rueckwegFuer(this.v?.ausweis(), this.rueckweg) || !rueckwegLaden(Date.now())) return;
+    this.draussen();
   }
 
   /** `selbst`: no tap asked for it, so another window in sight that has the lesson keeps it. */

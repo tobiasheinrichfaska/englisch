@@ -54,3 +54,5 @@ export const beiFremdemAusweis = (f: () => void): (() => void) => beiFremderAend
 export const rueckwegLaden = (jetzt: number): Rueckweg | undefined => laden(RUECKWEG, rueckwegLesen, jetzt);
 export const rueckwegSpeichern = (r: Rueckweg): void => void schreiben(RUECKWEG, JSON.stringify(r));
 export const rueckwegVergessen = (): void => void schreiben(RUECKWEG, undefined);
+/** Called when another page of this device may have got a way back; returns the way to stop listening. */
+export const beiFremdemRueckweg = (f: () => void): (() => void) => beiFremderAenderung(RUECKWEG, f);

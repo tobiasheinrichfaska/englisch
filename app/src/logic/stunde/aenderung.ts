@@ -11,9 +11,9 @@ export function geordnet(stand: Stand, u: LaufendeUebung): LaufendeUebung {
   // readers it walks are always kept, and `vergeben` stays within MAX_VERGEBEN).
   let anfang = u.modus === 'schnappen' ? runde(stand, u).anfang : u.rundeAb;
   if (u.modus === 'schnappen' && u.karte - anfang > RUECKBLICK) anfang = u.karte;
-  // Never ahead of the current card: going back, or a new choice that shortens the steps (`karten`), would leave a
-  // round start no state may have (regression: every iPad then refused the state).
-  anfang = Math.min(anfang, u.karte);
+  // „Schnappen“: never ahead of the current card. Going back, or a new choice that shortens the steps (`karten`), would
+  // leave a round start no state may have (regression: every iPad then refused the state).
+  anfang = Math.min(anfang, u.modus === 'schnappen' ? u.karte : u.karten);
   const fern = (k: string) => Number(k) < u.karte - RUECKBLICK || Number(k) > u.karte + VORAUS || Number(k) >= u.karten;
   // A child taken out of the lesson holds no card any more: it goes back to the order, or is open again.
   const weg = (k: string) => !stand.kinder.some((x) => x.id === u.vergeben[k]);
