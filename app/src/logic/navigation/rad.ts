@@ -18,6 +18,21 @@ export function istGriffFinger(aktiv: { readonly id: number } | null, pointerId:
   return aktiv !== null && aktiv.id === pointerId;
 }
 
+/**
+ * An event no finger or mouse can have made: a real hit lands on a drawn shape (path, circle), never on a wheel button's
+ * group or its text (`pointer-events: none`). A screen reader or voice control does aim there: Chromium's press sends
+ * pointerdown, pointerup and a click with `detail` 1 to the group itself, all at (0, 0), as a group has no layout box.
+ */
+export function ohneTreffer(ziel: EventTarget): boolean {
+  const name = 'nodeName' in ziel ? ziel.nodeName : undefined;
+  return name === 'g' || name === 'text';
+}
+
+/** A click on a wheel button that did not go through the wheel's grip: Enter, a screen reader or voice control. */
+export function ohneZeiger(e: { readonly detail: number; readonly target: EventTarget }): boolean {
+  return e.detail === 0 || ohneTreffer(e.target);
+}
+
 /** The shortest signed turn from `von` to `nach`, in (-π, π]. */
 export function winkelDiff(von: number, nach: number): number {
   const d = (((nach - von) % VOLL) + VOLL) % VOLL;

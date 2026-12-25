@@ -1,6 +1,6 @@
 import type { KeyboardEvent } from 'react';
 import type { Knoten } from '../../logic/navigation/baum';
-import { keilPfad, type Keil } from '../../logic/navigation/rad';
+import { keilPfad, ohneZeiger, type Keil } from '../../logic/navigation/rad';
 import { schriftFuerStrahl, strahlSchrift } from '../../logic/navigation/ring';
 import { OHNE_KASTEN, fokusMarke, tastaturFokus, type Flaechen } from './farben';
 import { punkt } from './radZeichnung';
@@ -111,8 +111,8 @@ export function Ring({
                   s.waehlen?.();
                 }
               },
-              onClick: (e: { detail: number }) => {
-                if (e.detail === 0) s.waehlen?.();
+              onClick: (e: { detail: number; target: EventTarget }) => {
+                if (ohneZeiger(e)) s.waehlen?.();
               },
             }
           : {};

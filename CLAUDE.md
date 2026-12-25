@@ -75,7 +75,7 @@ Make the MP3 files with the venv's Python (any other lacks Piper): Linux
 | `tools/` | MP3 generation (Piper + LAME), PDF printing (Windows, Edge) |
 | `tests/` | pytest for generator and tools |
 | `app/src/logic/` | Exercises, writing, words, coins, messages, shared round, navigation, focus rescue, network codes, sound modem (pure) |
-| `app/src/io/` | Storage, WebRTC, camera, microphone, audio |
+| `app/src/io/` | Storage, WebRTC, camera, microphone, audio, the browser's history (`seitenVerlauf.ts`) |
 | `app/src/build/`, `app/scripts/` | Build steps (CSP, licence notices), icons, publishing (`veroeffentlichen.ts`) |
 | `app/src/ui/` | React |
 | `app/public/vorlesen/` | One MP3 per text read aloud |
@@ -114,8 +114,8 @@ lives on the teacher's device (`app/src/logic/stunde/typen.ts`). `docs/data-mode
   teacher's camera.
 - One invitation admits one iPad; several join one after the other.
 - The system back gesture does nothing in a running round and on the rejoin page; leave through the page's own
-  buttons. Exception: in Safari from iPadOS 16 a page that opened without a tap (a task that arrives, a reload, the
-  rejoin page) is protected only from the first tap in it on; a swipe before that leaves the app when another site was
+  buttons. Exception: in Safari from iPadOS 16 a page whose history entry was made without a tap (a task that arrives at
+  the wheel, a round or rejoin page shown by itself at a start) is protected only from the first tap in it on; a swipe before that leaves the app when another site was
   open before it in the tab (WebKit skips history entries pushed more than 10 s after the last tap).
 - „entfernt“ is told only until the Lehrergerät reloads (`entfernte` in `StundeKontext.tsx` is memory-only); afterwards a removed iPad joins as a new iPad without a notice.
 - The Unicode denylist for emoji (test) is maintained by hand.

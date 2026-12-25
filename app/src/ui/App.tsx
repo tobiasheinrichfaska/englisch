@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import roh from '../daten/uebungen.json';
 import { namenLaden, namenSpeichern } from '../io/namen';
+import { eineSeiteOffen, einladungAnnehmen } from '../io/seitenVerlauf';
 import { ausFragment } from '../logic/netz/einladung';
 import { aufgabeVon, imAuftrag, kinderAn } from '../logic/stunde/stunde';
 import { baumAus, uebungMitId } from '../logic/uebungen/menue';
@@ -9,7 +10,7 @@ import { namenNachgefuehrt } from '../logic/uebungen/runde';
 import { datenLesen, type AppDaten } from '../logic/uebungen/typen';
 import { MeldungenSeite } from './meldungen/MeldungenSeite';
 import { ReibNavi } from './navigation/ReibNavi';
-import { eineSeiteOffen, eintragUebernehmen, uebernahmeEnde, useZurueckGeste } from './navigation/useZurueckGeste';
+import { useZurueckGeste } from './navigation/useZurueckGeste';
 import { NetzSeite } from './netz/NetzSeite';
 import { GemeinsameRunde } from './stunde/GemeinsameRunde';
 import { StundeAnbieter } from './stunde/StundeKontext';
@@ -99,37 +100,19 @@ function Uebungen({ daten }: { daten: AppDaten }) {
   const inRunde = !!(sitzung?.stand && u && imAuftrag(sitzung.stand, sitzung.ich) && aufgabe !== verlassen && !(netz?.ausUebung && sitzung.rolle === 'gastgeber'));
   const wieder = !inRunde && !meldungen && !sitzung && !!ausweis && !netz;
   const netzZu = () => setNetz(null);
-  // The invitation is used up once the Netz page is gone: a reload must not answer it again. The hash is taken
-  // off the entry the user ends on, not only the current one — closing the page goes back to the entry below,
-  // which still holds it (checked on every popstate while the page is closed).
-  // An invitation link opened in the tab that already runs the app is no reload: the address changes, the app
-  // stays. It opens the Netz page like a fresh start would (einladungImOffenenTab says when it may); otherwise the
-  // fragment goes off the address as before. popstate and hashchange both come for such a change.
+  // The invitation is used up once the Netz page is gone: a reload must not answer it again, so the fragment goes off
+  // the address. An invitation link opened in the tab that already runs the app is no reload: the address changes, the
+  // app stays. It opens the Netz page like a fresh start would (einladungImOffenenTab says when it may).
   const aktuell = useRef<Seite | null>(null);
   useEffect(() => {
     if (netz) return undefined;
-    const pruefen = (adresse: string, state: unknown) => {
-      const eingeladen = einladungImOffenenTab(adresse, state, { seite: aktuell.current, radSeiteOffen: eineSeiteOffen() });
-      if (eingeladen) {
-        // From the wheel the link's own entry becomes the page's entry (as after a reload with the link).
-        if (!eineSeiteOffen()) {
-          window.history.replaceState({ app: 'seite' }, '', window.location.pathname + window.location.search + window.location.hash);
-          eintragUebernehmen();
-        }
-        setNetz((alt) => alt ?? { eingeladen });
-      } else fragmentAbraeumen(window);
-    };
-    const beiPopstate = (e: PopStateEvent) => pruefen(window.location.href, e.state);
-    const beiHashchange = (e: HashChangeEvent) => {
-      if (window.location.hash) pruefen(e.newURL, window.history.state);
-    };
     fragmentAbraeumen(window);
-    window.addEventListener('popstate', beiPopstate);
-    window.addEventListener('hashchange', beiHashchange);
-    return () => {
-      window.removeEventListener('popstate', beiPopstate);
-      window.removeEventListener('hashchange', beiHashchange);
-    };
+    einladungAnnehmen((eingeladen) => {
+      if (!einladungImOffenenTab({ seite: aktuell.current, radSeiteOffen: eineSeiteOffen() })) return false;
+      setNetz((alt) => alt ?? { eingeladen });
+      return true;
+    });
+    return () => einladungAnnehmen(null);
   }, [netz]);
   // The system's back on a full page: the same as its „Zurück“; in a running round and on the rejoin page it
   // does nothing (it must neither end the lesson nor drop the connection).
@@ -142,8 +125,6 @@ function Uebungen({ daten }: { daten: AppDaten }) {
     if (seite === 'meldungen') setMeldungen(false);
     else netzZu();
   });
-  // After the hook's first effect: a page entry kept over a reload that no page took over goes back.
-  useEffect(uebernahmeEnde, []);
   if (inRunde) {
     return (
       <GemeinsameRunde

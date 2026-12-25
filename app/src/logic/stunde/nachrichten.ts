@@ -1,7 +1,7 @@
 // The messages of a lesson over the network: the host sends its whole
 // state after every change and now and then (`stand`) and tells a device why its request was refused
-// (`abgelehnt`, addressed with `an`); the devices only send requests (`Anfrage`). The room hands every message
-// to everyone, so a device also sees the others' requests and passes them over. Whatever arrives is read
+// (`abgelehnt`, addressed with `an`); the devices only send requests (`Anfrage`). A device has a channel to
+// the host alone and never sees the others' requests; one that arrived would be passed over. Whatever arrives is read
 // strictly — unknown, oversized or malformed is refused with the reason, never half taken.
 import { MAX_TEILNEHMER } from '../uebungen/runde';
 import {

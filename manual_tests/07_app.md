@@ -511,8 +511,10 @@
    Danach: Die App wird verlassen (die Seite davor erscheint), die Räder kommen nicht noch einmal.
 7. Wieder in einem Tab, in dem vorher eine andere Webseite offen war: am Lehrergerät eine Aufgabe für alle starten (Einrichten: MT-30 bis MT-32 in `08_netz.md`), 15 Sekunden nichts antippen, dann dreimal hintereinander vom linken Rand wischen, jeweils mit einigen Sekunden Abstand.
    Danach: Die Aufgabe bleibt jedes Mal stehen, die App wird nicht verlassen.
-8. Dieselbe Seite neu laden, einmal in die laufende Aufgabe tippen (zum Beispiel auf „Weiter ▶“), 15 Sekunden warten und zweimal vom linken Rand wischen.
-   Danach: Die Aufgabe bleibt stehen. **Nicht offensichtlich:** Ohne den Tipp nach dem Neuladen verlässt der Wisch die App (Safari überspringt Seiten, die ohne Tipp aufgegangen sind); das ist bekannt und kein Fehler. Dasselbe gilt auf einem iPad, auf dem eine Aufgabe ohne Tipp erschienen ist, und auf der Seite „Wieder in die Stunde?“.
+8. Dieselbe Seite neu laden, den Einladungslink im selben Tab in die Adressleiste einfügen (ohne Link diesen Teil auslassen), einmal in die laufende Aufgabe tippen (zum Beispiel auf „Weiter ▶“), 15 Sekunden warten und zweimal vom linken Rand wischen.
+   Danach: Die Aufgabe bleibt die ganze Zeit stehen, auch beim Öffnen des Links. **Nicht offensichtlich:** Ist eine Aufgabe oder die Seite „Wieder in die Stunde?“ von selbst erschienen (ohne Tipp), verlässt ein Wisch vor dem ersten Tipp die App (Safari überspringt Seiten, die ohne Tipp aufgegangen sind); das ist bekannt und kein Fehler.
+9. Die Aufgabe beenden, zum Rad zurückgehen, **„Per QR aufnehmen“** und dort **„⚑ Gemeldete Aussprachen“** öffnen, 15 Sekunden nichts antippen, dann zweimal vom linken Rand wischen, mit einigen Sekunden Abstand.
+   Danach: Der erste Wisch schließt die Meldungen (die Seite „Zurück zum Rad“ erscheint), der zweite zeigt die Räder. Erst ein dritter verlässt die App.
 
 ## MT-FR: Fokus bleibt in der Übung (Tastatur und VoiceOver)
 

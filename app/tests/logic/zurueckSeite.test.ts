@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fragmentAbraeumen, seiteneintragAnlegen,seiteneintragBeimStart, vorwaertsAufSeitenEintrag } from '../../src/logic/navigation/zurueckSeite';
+import { fragmentAbraeumen, istLinkzustand, istSeitenzustand, ohneTippGelegt, seiteneintragAnlegen } from '../../src/logic/navigation/zurueckSeite';
 
 describe('fragmentAbraeumen', () => {
   const fenster = (hash: string, state: unknown) => {
@@ -36,28 +36,16 @@ describe('fragmentAbraeumen', () => {
   });
 });
 
-describe('seiteneintragBeimStart', () => {
-  it('steps back off the entry a page pushed before the reload', () => {
-    expect(seiteneintragBeimStart({ app: 'seite' }, '')).toBe('zurueck');
-  });
-  it('keeps the entry for the page that opens again from an invitation fragment (no new entry per reload)', () => {
-    expect(seiteneintragBeimStart({ app: 'seite' }, '#s=AAAA')).toBe('uebernehmen');
-  });
-  it('leaves other entries alone', () => {
-    expect(seiteneintragBeimStart(null, '')).toBe('nichts');
-    expect(seiteneintragBeimStart(undefined, '#s=AAAA')).toBe('nichts');
-    expect(seiteneintragBeimStart('seite', '')).toBe('nichts');
-    expect(seiteneintragBeimStart({ app: 'anderes' }, '')).toBe('nichts');
-  });
-});
-
-describe('vorwaertsAufSeitenEintrag', () => {
-  it('steps back off a page entry reached by forward while no page is open', () => {
-    expect(vorwaertsAufSeitenEintrag({ app: 'seite' }, false)).toBe('zurueck');
-  });
-  it('leaves the entry of an open page and ordinary entries alone', () => {
-    expect(vorwaertsAufSeitenEintrag({ app: 'seite' }, true)).toBe('nichts');
-    expect(vorwaertsAufSeitenEintrag(null, false)).toBe('nichts');
-    expect(vorwaertsAufSeitenEintrag({ app: 'anderes' }, false)).toBe('nichts');
+describe('the marks of the history entries', () => {
+  it.each([
+    [{ app: 'seite' }, true, false, false],
+    [{ app: 'seite', ohneTipp: true }, true, false, true],
+    [{ app: 'link' }, false, true, false],
+    [{ app: 'anderes' }, false, false, false],
+    ['seite', false, false, false],
+    [null, false, false, false],
+    [undefined, false, false, false],
+  ])('%j', (state, seite, link, ohneTipp) => {
+    expect([istSeitenzustand(state), istLinkzustand(state), ohneTippGelegt(state)]).toEqual([seite, link, ohneTipp]);
   });
 });
